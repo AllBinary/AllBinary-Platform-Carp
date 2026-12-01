@@ -1,0 +1,900 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.admin.inventory.download
+; jclass UpdateFileValidationView extends DownloadableInventoryItemView implements ValidationComponentInterface
+; jfield UpdateFileValidationView logUtil commonStrings
+(def UpdateFileValidationView__sinit 0l)
+(register UpdateFileValidationView__clinit (Fn [] Long) "UpdateFileValidationView__clinit")
+(defn UpdateFileValidationView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= UpdateFileValidationView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! UpdateFileValidationView__sinit 1l)
+        (ignore (DownloadableInventoryItemView__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__initFields (Fn [Long] Long) "UpdateFileValidationView__initFields")
+(defn UpdateFileValidationView__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (UpdateFileValidationView__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UpdateFileValidationView__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__init_1 (Fn [Long Long] Long) "UpdateFileValidationView__init_1")
+(defn UpdateFileValidationView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (DownloadableInventoryItemView__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UpdateFileValidationView__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__new_1 (Fn [Long] Long) "UpdateFileValidationView__new_1")
+(defn UpdateFileValidationView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (UpdateFileValidationView__clinit))
+    (set! this (jnew jcid_UpdateFileValidationView jsize_UpdateFileValidationView))
+    (ignore (UpdateFileValidationView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__m_isValid_0 (Fn [Long] Long) "UpdateFileValidationView__m_isValid_0")
+(defn UpdateFileValidationView__m_isValid_0 [this]
+  (let-do [l_command 0l l_inventoryEntity 0l l_e 0l l_storeFrontInterface 0l l_fullCategory 0l l_categoryFile 0l l_downloadableFileObject 0l l_fileItem 0l l_fileName 0l l_size 0l l_licenseFileObject 0l l_extraFilesObject 0l l_hashMap 0l l_licenseObject 0l l_fileObject 0l l_downloadableItemValidation 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_command (jm_get_1__hS (jm_getRequestHashMap_0 this) (GLOBALS2__sget_ADMINCOMMAND)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jb (or (jt (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_command)) (jt (jb (not (Long.= (jm_compareTo_1__hS l_command (jgetf_UPDATE (UpdateFileValidationView__uget_commonStrings this))) 0l)))))))
+            (do
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jr_concat (jr_str "Invalid AdminCommand=") l_command) this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (while (Long.= jx 0l)
+              (do
+                (set! l_inventoryEntity (jm_getInventoryEntityInstance_0 (InventoryEntityFactory__s_getInstance_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (UpdateFileValidationView__uset_itemInterface this (jm_getItem_1__hU l_inventoryEntity (UpdateFileValidationView__uget_id this))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (set! jx 2l))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (and (not (Long.= jexc 0l)) (jr_catch jcid_MoneyException))
+              (do
+                (set! l_e jexc)
+                (set! jexc 0l)
+                (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                  (do
+                    (ignore (jm_put_4__hSOSU (UpdateFileValidationView__uget_logUtil this) (jr_str "Existing Item With MoneyException") this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this)) l_e))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (set! jx 2l)))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (UpdateFileValidationView__uget_itemInterface this) 0l)))
+            (do
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jr_str "Item Does Not Exist") this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (jm_isValid_0 (BasicItemValidation__new_1 (UpdateFileValidationView__uget_itemInterface this))) 0l)))
+            (do
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jr_str "BasicItem is not valid") this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_storeFrontInterface (StoreFrontFactory__s_getInstance_1__hS (jm_getStoreName_0 (jm_getWeblisketSession_0 this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fullCategory (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (URLGLOBALS__s_getWebappPath_0)) (jm_getCurrentHostNamePath_0 l_storeFrontInterface)) (jm_getCategory_0 (UpdateFileValidationView__uget_itemInterface this)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_categoryFile (AbFile__s_createAbFile_1__hS l_fullCategory))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_isDirectory_0 l_categoryFile)))
+            (do
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jr_concat (jr_str "Category Does Not Exist: ") l_fullCategory) this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_downloadableFileObject (jm_get_1__hU (jm_getRequestHashMap_0 this) (DownloadItemData__sget_FILE)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isValid_1__hO (HttpFileUploadUtil__s_getInstance_0) l_downloadableFileObject))
+            (do
+              (set! l_fileItem l_downloadableFileObject)
+              (set! l_fileName (jm_getName_0 l_fileItem))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_size (jm_getSize_0 l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (HttpFileUploadUtil__s_log_1__hO l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (if (jt (jb (Long.= (jm_isValid_2__hSL this l_fileName l_size) 0l)))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))
+                  (do
+                    (ignore (jm_processFile_1__hO this l_fileItem))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_put_2__hSS (jm_getRequestHashMap_0 this) (DownloadItemData__sget_SIZE) (jr_strOfLong l_size)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))
+            (do
+              (ignore (jm_remove_1__hU (jm_getRequestHashMap_0 this) (DownloadItemData__sget_FILE)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_licenseFileObject (jm_get_1__hS (jm_getRequestHashMap_0 this) (DownloadItemData__sget_LICENSE_FILE)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isValid_1__hO (HttpFileUploadUtil__s_getInstance_0) l_licenseFileObject))
+            (do
+              (set! l_fileItem l_licenseFileObject)
+              (set! l_fileName (jm_getName_0 l_fileItem))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_size (jm_getSize_0 l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (HttpFileUploadUtil__s_log_1__hO l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (if (jt (jb (Long.= (jm_isValid_2__hSL this l_fileName l_size) 0l)))
+                  ()
+                  (do
+                    (ignore (jm_processFile_1__hO this l_fileItem))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (do
+              (ignore (jm_remove_1__hS (jm_getRequestHashMap_0 this) (DownloadItemData__sget_LICENSE_FILE)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_extraFilesObject (jm_get_1__hS (jm_getRequestHashMap_0 this) (DownloadItemData__sget_EXTRA_FILES)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isValid_1__hO (HttpFileUploadUtil__s_getInstance_0) l_extraFilesObject))
+            (do
+              (set! l_fileItem l_extraFilesObject)
+              (set! l_fileName (jm_getName_0 l_fileItem))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_size (jm_getSize_0 l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (HttpFileUploadUtil__s_log_1__hO l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (if (jt (jb (Long.= (jm_isValid_2__hSL this l_fileName l_size) 0l)))
+                  ()
+                  (do
+                    (ignore (jm_processFile_1__hO this l_fileItem))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_unzip_1__hO this l_fileItem))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))
+            (do
+              (ignore (jm_remove_1__hS (jm_getRequestHashMap_0 this) (DownloadItemData__sget_EXTRA_FILES)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_hashMap (jm_getRequestHashMap_0 this))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashMap (jgetf_ID (UpdateFileValidationView__uget_basicItemData this)) (jm_getId_0 (UpdateFileValidationView__uget_itemInterface this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_licenseObject (jm_get_1__hS l_hashMap (DownloadItemData__sget_LICENSE_FILE)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= l_licenseObject 0l))))
+            (do
+              (ignore (jm_put_2__hSS l_hashMap (DownloadItemData__sget_LICENSE_FILE) (jm_getName_0 l_licenseObject)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (do
+              (ignore (jm_put_2__hSS l_hashMap (DownloadItemData__sget_LICENSE_FILE) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileObject (jm_get_1__hU l_hashMap (DownloadItemData__sget_FILE)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= l_fileObject 0l))))
+            (do
+              (ignore (jm_put_2__hUS l_hashMap (DownloadItemData__sget_FILE) (jm_getName_0 l_fileObject)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (do
+              (ignore (jm_put_2__hUS l_hashMap (DownloadItemData__sget_FILE) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (UpdateFileValidationView__uset_downloadableItem this (DownloadableItem__new_1 l_hashMap)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_downloadableItemValidation (DownloadableItemValidation__new_1 (UpdateFileValidationView__uget_downloadableItem this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (jm_isValid_0 l_downloadableItemValidation) 0l)))
+            (do
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jr_str "DownloadableItem is not valid") this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UpdateFileValidationView__uget_logUtil this) (jr_str "Exception in validation") this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__m_toValidationInfoDoc_0 (Fn [Long] Long) "UpdateFileValidationView__m_toValidationInfoDoc_0")
+(defn UpdateFileValidationView__m_toValidationInfoDoc_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__m_toValidationInfoNode_1__pO (Fn [Long Long] Long) "UpdateFileValidationView__m_toValidationInfoNode_1__pO")
+(defn UpdateFileValidationView__m_toValidationInfoNode_1__pO [this p_document]
+  (let-do [l_document 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__m_validationInfo_0 (Fn [Long] Long) "UpdateFileValidationView__m_validationInfo_0")
+(defn UpdateFileValidationView__m_validationInfo_0 [this]
+  (let-do [l_stringBuffer 0l l_command 0l l_ITEM_NOT_FOUND 0l l_basicItemValidation 0l l_storeFrontInterface 0l l_fullCategory 0l l_categoryFile 0l l_downloadableFileObject 0l l_fileItem 0l l_fileName 0l l_size 0l l_licenseFileObject 0l l_extraFilesObject 0l l_downloadableItemValidation 0l l_log 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_command (jm_get_1__hS (jm_getRequestHashMap_0 this) (GLOBALS2__sget_ADMINCOMMAND)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (or (jt (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_command)) (jt (jb (not (Long.= (jm_compareTo_1__hS l_command (jgetf_UPDATE (UpdateFileValidationView__uget_commonStrings this))) 0l)))))))
+            (do
+              (set! jret (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (UpdateFileValidationView__uget_itemInterface this) 0l)))
+            (do
+              (set! l_ITEM_NOT_FOUND (jr_str "Item Does Not Exist"))
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) l_ITEM_NOT_FOUND this (jr_str "validationInfo()")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret l_ITEM_NOT_FOUND)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_basicItemValidation (BasicItemValidation__new_1 (UpdateFileValidationView__uget_itemInterface this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (jm_isValid_0 l_basicItemValidation) 0l)))
+            (do
+              (ignore (jm_append_1__hU l_stringBuffer (jm_validationInfo_0 l_basicItemValidation)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "<br/>")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_storeFrontInterface (StoreFrontFactory__s_getInstance_1__hS (jm_getStoreName_0 (jm_getWeblisketSession_0 this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fullCategory (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (URLGLOBALS__s_getWebappPath_0)) (jm_getCurrentHostNamePath_0 l_storeFrontInterface)) (jm_getCategory_0 (UpdateFileValidationView__uget_itemInterface this)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jr_concat (jr_str "Category: ") l_fullCategory) this (jr_str "validationInfo()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_categoryFile (AbFile__s_createAbFile_1__hS l_fullCategory))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_isDirectory_0 l_categoryFile)))
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str "Category ")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_getCategory_0 (UpdateFileValidationView__uget_itemInterface this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str " does not exist.")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "<br />")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_downloadableFileObject (jm_get_1__hU (jm_getRequestHashMap_0 this) (DownloadItemData__sget_FILE)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isValid_1__hO (HttpFileUploadUtil__s_getInstance_0) l_downloadableFileObject))
+            (do
+              (set! l_fileItem l_downloadableFileObject)
+              (set! l_fileName (jm_getName_0 l_fileItem))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_size (jm_getSize_0 l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_validationInfo_3__hOSL this l_stringBuffer l_fileName l_size))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str "Download File Missing")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "<br/>")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_licenseFileObject (jm_get_1__hS (jm_getRequestHashMap_0 this) (DownloadItemData__sget_LICENSE_FILE)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isValid_1__hO (HttpFileUploadUtil__s_getInstance_0) l_licenseFileObject))
+            (do
+              (set! l_fileItem l_licenseFileObject)
+              (set! l_fileName (jm_getName_0 l_fileItem))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_size (jm_getSize_0 l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_validationInfo_3__hOSL this l_stringBuffer l_fileName l_size))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            ()))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_extraFilesObject (jm_get_1__hS (jm_getRequestHashMap_0 this) (DownloadItemData__sget_EXTRA_FILES)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isValid_1__hO (HttpFileUploadUtil__s_getInstance_0) l_extraFilesObject))
+            (do
+              (set! l_fileItem l_extraFilesObject)
+              (set! l_fileName (jm_getName_0 l_fileItem))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_size (jm_getSize_0 l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_validationInfo_3__hOSL this l_stringBuffer l_fileName l_size))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            ()))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= (UpdateFileValidationView__uget_downloadableItem this) 0l))))
+            (do
+              (set! l_downloadableItemValidation (DownloadableItemValidation__new_1 (UpdateFileValidationView__uget_downloadableItem this)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (when (jt (jb (Long.= (jm_isValid_0 l_downloadableItemValidation) 0l)))
+                  (do
+                    (set! l_log (jm_validationInfo_0 l_downloadableItemValidation))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                        (do
+                          (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) l_log this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer l_log))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jr_str "<br/>")))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_toString_0 l_stringBuffer))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UpdateFileValidationView__uget_logUtil this) (jr_str "Failed to generate validation error info") this (jr_str "validationInfo()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jr_str "Error Getting Validation Info"))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__m_isValid_2__pSL (Fn [Long Long Long] Long) "UpdateFileValidationView__m_isValid_2__pSL")
+(defn UpdateFileValidationView__m_isValid_2__pSL [this p_fileName p_size]
+  (let-do [l_fileName 0l l_size 0l l_fileData 0l l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_fileName p_fileName)
+    (set! l_size p_size)
+    (set! l_fileData (FileData__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> l_size (jgetf_MINDOWNLOADABLEFILESIZE l_fileData))))
+        (if (jt (jb (Long.< l_size (jgetf_MAXDOWNLOADABLEFILESIZE l_fileData))))
+          (if (jt (jnot (jm_isValidRequired_3__hSII (StringValidationUtil__s_getInstance_0) l_fileName (jgetf_MINLEN l_fileData) (jgetf_MAXLEN l_fileData))))
+            (do
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (set! l_stringBuffer (StringMaker__new_0))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_append_1__hS l_stringBuffer (jr_str "File name is not valid: ")))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_append_1__hS l_stringBuffer l_fileName))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))
+            ())
+          (do
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (set! l_stringBuffer (StringMaker__new_0))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str "File Size To Large: ")))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_appendlong_1__hL l_stringBuffer l_size))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str ">")))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_appendint_1__hI l_stringBuffer (jgetf_MAXDOWNLOADABLEFILESIZE l_fileData)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (do
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (set! l_stringBuffer (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "File Size To Small: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_appendlong_1__hL l_stringBuffer l_size))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str ">")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_appendint_1__hI l_stringBuffer (jgetf_MINDOWNLOADABLEFILESIZE l_fileData)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_putF_3__hSOS (UpdateFileValidationView__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jgetf_IS_VALID (UpdateFileValidationView__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__m_validationInfo_3__pOSL (Fn [Long Long Long Long] Long) "UpdateFileValidationView__m_validationInfo_3__pOSL")
+(defn UpdateFileValidationView__m_validationInfo_3__pOSL [this p_stringBuffer p_fileName p_size]
+  (let-do [l_stringBuffer 0l l_fileName 0l l_size 0l l_fileData 0l jret 0l jx 0l]
+    (set! l_stringBuffer p_stringBuffer)
+    (set! l_fileName p_fileName)
+    (set! l_size p_size)
+    (set! l_fileData (FileData__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> l_size (jgetf_MINDOWNLOADABLEFILESIZE l_fileData))))
+        (if (jt (jb (Long.< l_size (jgetf_MAXDOWNLOADABLEFILESIZE l_fileData))))
+          (if (jt (jnot (jm_isValidRequired_3__hSII (StringValidationUtil__s_getInstance_0) l_fileName (jgetf_MINLEN l_fileData) (jgetf_MAXLEN l_fileData))))
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str "File Name must be more than ")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_appendint_1__hI l_stringBuffer (jgetf_MINLEN l_fileData)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str " and less than ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_appendint_1__hI l_stringBuffer (jgetf_MAXLEN l_fileData)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str " characters in length: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer l_fileName))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "<br/>")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))
+            ())
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str "File Is Not The Right Size. ")))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendint_1__hI l_stringBuffer (jgetf_MINDOWNLOADABLEFILESIZE l_fileData)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str "< >")))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendint_1__hI l_stringBuffer (jgetf_MAXDOWNLOADABLEFILESIZE l_fileData)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str "<br/>")))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UpdateFileValidationView__m_getTransformInfoInterface_0 (Fn [Long] Long) "UpdateFileValidationView__m_getTransformInfoInterface_0")
+(defn UpdateFileValidationView__m_getTransformInfoInterface_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (DownloadableInventoryItemView__m_getTransformInfoInterface_0 this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,127 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai
+; jclass TopUBoundBounceAIFactory extends Object implements ArtificialIntelligenceInterfaceFactoryInterface
+(def TopUBoundBounceAIFactory__sinit 0l)
+(register TopUBoundBounceAIFactory__clinit (Fn [] Long) "TopUBoundBounceAIFactory__clinit")
+(defn TopUBoundBounceAIFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TopUBoundBounceAIFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TopUBoundBounceAIFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TopUBoundBounceAIFactory__initFields (Fn [Long] Long) "TopUBoundBounceAIFactory__initFields")
+(defn TopUBoundBounceAIFactory__initFields [this]
+  0l)
+(register TopUBoundBounceAIFactory__init_0 (Fn [Long] Long) "TopUBoundBounceAIFactory__init_0")
+(defn TopUBoundBounceAIFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (TopUBoundBounceAIFactory__initFields this))
+        (set! jx 1l)))
+    jret))
+(register TopUBoundBounceAIFactory__new_0 (Fn [] Long) "TopUBoundBounceAIFactory__new_0")
+(defn TopUBoundBounceAIFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TopUBoundBounceAIFactory__clinit))
+    (set! this (jnew jcid_TopUBoundBounceAIFactory jsize_TopUBoundBounceAIFactory))
+    (ignore (TopUBoundBounceAIFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TopUBoundBounceAIFactory__m_getInstance_3__pOOO (Fn [Long Long Long Long] Long) "TopUBoundBounceAIFactory__m_getInstance_3__pOOO")
+(defn TopUBoundBounceAIFactory__m_getInstance_3__pOOO [this p_hashtable p_ownerLayerInterface p_gameInput]
+  (let-do [l_hashtable 0l l_ownerLayerInterface 0l l_gameInput 0l l_velocityInterfaceCompositeInterface 0l l_velocityInterface 0l l_maxDistancePerTick 0l l_halfWidth 0l l_halfHeight 0l l_point 0l l_displayInfo 0l l_rectangle 0l jret 0l jx 0l]
+    (set! l_hashtable p_hashtable)
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (set! l_velocityInterfaceCompositeInterface l_ownerLayerInterface)
+    (set! l_velocityInterface (jm_getVelocityProperties_0 l_velocityInterfaceCompositeInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_maxDistancePerTick (jishr (jm_getMaxForwardVelocity_0 l_velocityInterface) (jm_getScaledFactor_0 (jm_getVelocityXBasicDecimalP_0 l_velocityInterface))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_halfWidth (ji (Long.+ (ji (Long.+ (ji (Long.* (jm_getWidth_0 l_ownerLayerInterface) 2l)) l_maxDistancePerTick)) 1l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_halfHeight (ji (Long.+ (ji (Long.+ (ji (Long.* (jm_getHeight_0 l_ownerLayerInterface) 2l)) l_maxDistancePerTick)) 1l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_point (jm_createXY_2__hII (PointFactory__s_getInstance_0) l_halfWidth (ji (Long.+ l_halfHeight 60l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_displayInfo (DisplayInfoSingleton__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_rectangle (Rectangle__new_3 l_point (ji (Long.- (ji (Long.- (jm_getLastWidth_0 l_displayInfo) l_halfWidth)) (jm_getX_0 l_point))) (ji (Long.- (ji (Long.- (jm_getLastHeight_0 l_displayInfo) l_halfHeight)) (jm_getY_0 l_point)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (BoundBounceAI__new_4 l_ownerLayerInterface l_gameInput (TopULayerBounds__new_1 l_rectangle) (ReverseVelocityBoundsVisitor__new_1 l_ownerLayerInterface)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

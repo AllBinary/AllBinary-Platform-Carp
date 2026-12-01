@@ -1,0 +1,215 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.util
+; jclass HashtableUtil extends Object
+; jfield HashtableUtil enumerationUtil
+(def HashtableUtil__sinit 0l)
+(def HashtableUtil__sv_instance 0l)
+(register HashtableUtil__sget_instance (Fn [] Long) "HashtableUtil__sget_instance")
+(defn HashtableUtil__sget_instance []
+  (do
+    (ignore (HashtableUtil__clinit))
+    HashtableUtil__sv_instance))
+(register HashtableUtil__sset_instance (Fn [Long] Long) "HashtableUtil__sset_instance")
+(defn HashtableUtil__sset_instance [v]
+  (do
+    (ignore (HashtableUtil__clinit))
+    (set! HashtableUtil__sv_instance v)
+    v))
+(register HashtableUtil__clinit (Fn [] Long) "HashtableUtil__clinit")
+(defn HashtableUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= HashtableUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! HashtableUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! HashtableUtil__sv_instance (HashtableUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HashtableUtil__initFields (Fn [Long] Long) "HashtableUtil__initFields")
+(defn HashtableUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HashtableUtil__uset_enumerationUtil this (EnumerationUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HashtableUtil__init_0 (Fn [Long] Long) "HashtableUtil__init_0")
+(defn HashtableUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (HashtableUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register HashtableUtil__new_0 (Fn [] Long) "HashtableUtil__new_0")
+(defn HashtableUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (HashtableUtil__clinit))
+    (set! this (jnew jcid_HashtableUtil jsize_HashtableUtil))
+    (ignore (HashtableUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register HashtableUtil__s_getInstance_0 (Fn [] Long) "HashtableUtil__s_getInstance_0")
+(defn HashtableUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (HashtableUtil__clinit))
+    (set! jret (HashtableUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HashtableUtil__m_putAll_2__pOO (Fn [Long Long Long] Long) "HashtableUtil__m_putAll_2__pOO")
+(defn HashtableUtil__m_putAll_2__pOO [this p_fromHashtable p_hashtable]
+  (let-do [l_fromHashtable 0l l_hashtable 0l l_enumeration 0l l_keyCanBeNull 0l l_valueCanBeNull 0l jret 0l jx 0l]
+    (set! l_fromHashtable p_fromHashtable)
+    (set! l_hashtable p_hashtable)
+    (set! l_enumeration (jm_keys_0 l_fromHashtable))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_keyCanBeNull 0l)
+        (set! l_valueCanBeNull 0l)
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+          (do
+            (set! l_keyCanBeNull (jm_nextElement_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_valueCanBeNull (jm_get_1__hO l_hashtable l_keyCanBeNull))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (if (jt (jb (Long.= l_valueCanBeNull 0l)))
+                ()
+                (do
+                  (ignore (jm_put_2__hOO l_hashtable l_keyCanBeNull l_valueCanBeNull))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HashtableUtil__m_getKeysAsArray_1__pO (Fn [Long Long] Long) "HashtableUtil__m_getKeysAsArray_1__pO")
+(defn HashtableUtil__m_getKeysAsArray_1__pO [this p_hashtable]
+  (let-do [l_hashtable 0l l_objectArray 0l l_index 0l l_enumeration 0l jret 0l jx 0l]
+    (set! l_hashtable p_hashtable)
+    (set! l_objectArray (jr_newArray (jm_size_0 l_hashtable)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! l_enumeration (jm_keys_0 l_hashtable))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+          (do
+            (ignore (jr_aset l_objectArray (let [jo1 l_index] (do (set! l_index (ji (Long.+ jo1 1l))) jo1)) (jm_nextElement_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_objectArray)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HashtableUtil__m_getKeysAsList_1__pO (Fn [Long Long] Long) "HashtableUtil__m_getKeysAsList_1__pO")
+(defn HashtableUtil__m_getKeysAsList_1__pO [this p_hashtable]
+  (let-do [l_hashtable 0l l_list 0l l_enumeration 0l jret 0l jx 0l]
+    (set! l_hashtable p_hashtable)
+    (set! l_list (BasicArrayListS__new_1 (jm_size_0 l_hashtable)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_enumeration (jm_keys_0 l_hashtable))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+          (do
+            (ignore (jm_add_1__hU l_list (jm_nextElement_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_list)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

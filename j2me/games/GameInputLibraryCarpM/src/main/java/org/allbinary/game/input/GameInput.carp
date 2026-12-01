@@ -1,0 +1,273 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.input
+; jclass GameInput extends Object
+; jfield GameInput logUtil commonStrings gameKeyEventList removalGameKeyEventList isRemoveDuplicateKeyPresses
+(def GameInput__sinit 0l)
+(register GameInput__clinit (Fn [] Long) "GameInput__clinit")
+(defn GameInput__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GameInput__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GameInput__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__initFields (Fn [Long] Long) "GameInput__initFields")
+(defn GameInput__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (GameInput__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameInput__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__init_2 (Fn [Long Long Long] Long) "GameInput__init_2")
+(defn GameInput__init_2 [this p_gameKeyEventList p_removalGameKeyEventList]
+  (let-do [l_gameKeyEventList 0l l_removalGameKeyEventList 0l jret 0l jx 0l]
+    (set! l_gameKeyEventList p_gameKeyEventList)
+    (set! l_removalGameKeyEventList p_removalGameKeyEventList)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameInput__initFields this))
+        (ignore (GameInput__uset_gameKeyEventList this l_gameKeyEventList))
+        (ignore (GameInput__uset_removalGameKeyEventList this l_removalGameKeyEventList))
+        (ignore (GameInput__uset_isRemoveDuplicateKeyPresses this (jm_isFeature_1__hU (Features__s_getInstance_0) (jgetf_REMOVE_DUPLICATE_KEY_PRESSES (InputFeatureFactory__s_getInstance_0)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__new_2 (Fn [Long Long] Long) "GameInput__new_2")
+(defn GameInput__new_2 [p_gameKeyEventList p_removalGameKeyEventList]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GameInput__clinit))
+    (set! this (jnew jcid_GameInput jsize_GameInput))
+    (ignore (GameInput__init_2 this p_gameKeyEventList p_removalGameKeyEventList))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GameInput__m_add_1__pO (Fn [Long Long] Long) "GameInput__m_add_1__pO")
+(defn GameInput__m_add_1__pO [this p_gameKeyEvent]
+  (let-do [l_gameKeyEvent 0l jret 0l jx 0l]
+    (set! l_gameKeyEvent p_gameKeyEvent)
+    (when (jt (jb (and (jt (GameInput__uget_isRemoveDuplicateKeyPresses this)) (jt (jm_contains_1__hO (GameInput__uget_gameKeyEventList this) l_gameKeyEvent)))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= l_gameKeyEvent 0l))))
+        (do
+          (ignore (jm_add_1__hO (GameInput__uget_gameKeyEventList this) l_gameKeyEvent))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (ignore (jm_putF_3__hSOS (GameInput__uget_logUtil this) (jr_str "Danger Passed Null GameKeyEvent") this (jgetf_ADD (GameInput__uget_commonStrings this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__m_addForRemoval_1__pO (Fn [Long Long] Long) "GameInput__m_addForRemoval_1__pO")
+(defn GameInput__m_addForRemoval_1__pO [this p_gameKeyEvent]
+  (let-do [l_gameKeyEvent 0l jret 0l jx 0l]
+    (set! l_gameKeyEvent p_gameKeyEvent)
+    (ignore (jm_add_1__hO (GameInput__uget_removalGameKeyEventList this) l_gameKeyEvent))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__m_isForRemoval_1__pO (Fn [Long Long] Long) "GameInput__m_isForRemoval_1__pO")
+(defn GameInput__m_isForRemoval_1__pO [this p_gameKeyEvent]
+  (let-do [l_gameKeyEvent 0l jret 0l jx 0l]
+    (set! l_gameKeyEvent p_gameKeyEvent)
+    (set! jret (jm_contains_1__hO (GameInput__uget_removalGameKeyEventList this) l_gameKeyEvent))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__m_clear_0 (Fn [Long] Long) "GameInput__m_clear_0")
+(defn GameInput__m_clear_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_clear_0 (GameInput__uget_gameKeyEventList this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__m_removeNonAIInputGameKeyEvents_0 (Fn [Long] Long) "GameInput__m_removeNonAIInputGameKeyEvents_0")
+(defn GameInput__m_removeNonAIInputGameKeyEvents_0 [this]
+  (let-do [l_list 0l l_gameKeyEvent 0l l_index 0l jfirst_N69046 false jret 0l jx 0l]
+    (set! l_list (GameInput__uget_gameKeyEventList this))
+    (set! l_gameKeyEvent 0l)
+    (set! l_index (jm_size_0 l_list))
+    (set! jfirst_N69046 true)
+    (while (Long.= jx 0l)
+      (do
+        (set! jfirst_N69046 false)
+        (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_gameKeyEvent (jr_aget (jgetf_objectArray l_list) l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= (jm_getSourceId_0 l_gameKeyEvent) 1l))))
+            (do
+              (ignore (jm_removeAt_1__hI l_list l_index))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__m_update_0 (Fn [Long] Long) "GameInput__m_update_0")
+(defn GameInput__m_update_0 [this]
+  (let-do [l_removeList 0l l_list 0l l_size 0l l_index 0l jfirst_N69389 false l_anyType 0l l_index2 0l jfirst_N69452 false jret 0l jx 0l]
+    (set! l_removeList (GameInput__uget_removalGameKeyEventList this))
+    (set! l_list (GameInput__uget_gameKeyEventList this))
+    (set! l_size (jm_size_0 l_removeList))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N69389 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69389)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69389 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_anyType (jr_aget (jgetf_objectArray l_removeList) l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_index2 (jm_size_0 l_list))
+                (set! jfirst_N69452 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (set! jfirst_N69452 false)
+                    (when (not (jt (jb (not (Long.< (do (set! l_index2 (ji (Long.- l_index2 1l))) l_index2) 0l)))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (when (jt (jb (Long.= (jr_aget (jgetf_objectArray l_list) l_index2) l_anyType)))
+                        (do
+                          (ignore (jm_removeAt_1__hI l_list l_index2))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_clear_0 l_removeList))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__m_getRemovalGameKeyEventList_0 (Fn [Long] Long) "GameInput__m_getRemovalGameKeyEventList_0")
+(defn GameInput__m_getRemovalGameKeyEventList_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (GameInput__uget_removalGameKeyEventList this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInput__m_getGameKeyEventList_0 (Fn [Long] Long) "GameInput__m_getGameKeyEventList_0")
+(defn GameInput__m_getGameKeyEventList_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (GameInput__uget_gameKeyEventList this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

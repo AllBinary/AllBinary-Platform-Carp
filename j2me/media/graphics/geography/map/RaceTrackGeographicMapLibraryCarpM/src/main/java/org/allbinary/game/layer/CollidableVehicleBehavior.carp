@@ -1,0 +1,243 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.layer
+; jclass CollidableVehicleBehavior extends CollidableDestroyableDamageableBehavior
+; jfield CollidableVehicleBehavior totalImpactVelocity halfImpactVelocityX halfImpactVelocityY
+(def CollidableVehicleBehavior__sinit 0l)
+(register CollidableVehicleBehavior__clinit (Fn [] Long) "CollidableVehicleBehavior__clinit")
+(defn CollidableVehicleBehavior__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CollidableVehicleBehavior__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CollidableVehicleBehavior__sinit 1l)
+        (ignore (CollidableDestroyableDamageableBehavior__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableVehicleBehavior__initFields (Fn [Long] Long) "CollidableVehicleBehavior__initFields")
+(defn CollidableVehicleBehavior__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (CollidableVehicleBehavior__uset_totalImpactVelocity this 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableVehicleBehavior__init_1 (Fn [Long Long] Long) "CollidableVehicleBehavior__init_1")
+(defn CollidableVehicleBehavior__init_1 [this p_collidable]
+  (let-do [l_collidable 0l jret 0l jx 0l]
+    (set! l_collidable p_collidable)
+    (ignore (CollidableDestroyableDamageableBehavior__init_1 this l_collidable))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CollidableVehicleBehavior__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableVehicleBehavior__new_1 (Fn [Long] Long) "CollidableVehicleBehavior__new_1")
+(defn CollidableVehicleBehavior__new_1 [p_collidable]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CollidableVehicleBehavior__clinit))
+    (set! this (jnew jcid_CollidableVehicleBehavior jsize_CollidableVehicleBehavior))
+    (ignore (CollidableVehicleBehavior__init_1 this p_collidable))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register CollidableVehicleBehavior__m_collide_2__pOO (Fn [Long Long Long] Long) "CollidableVehicleBehavior__m_collide_2__pOO")
+(defn CollidableVehicleBehavior__m_collide_2__pOO [this p_ownerLayer p_collidableInterfaceCompositeInterface]
+  (let-do [l_ownerLayer 0l l_collidableInterfaceCompositeInterface 0l l_collisionTypeFactory 0l l_collisionType 0l l_collidableDestroyableDamageableLayer 0l jret 0l jx 0l]
+    (set! l_ownerLayer p_ownerLayer)
+    (set! l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface)
+    (set! l_collisionTypeFactory (CollisionTypeFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_collisionType (jm_getCollisionTypeWith_1__hO (jm_getCollidableInferface_0 l_collidableInterfaceCompositeInterface) l_ownerLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= l_collisionType (jgetf_PICKUP l_collisionTypeFactory))))
+        (do
+          (set! l_collidableDestroyableDamageableLayer l_ownerLayer)
+          (ignore (jm_doPickupLayer_1__hO (jm_getPickupBehavior_0 l_collidableDestroyableDamageableLayer) l_collidableInterfaceCompositeInterface))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (if (jt (jb (Long.= l_collisionType (jgetf_COLLISION l_collisionTypeFactory))))
+          (do
+            (ignore (CollidableDestroyableDamageableBehavior__m_collide_2__hOO this l_ownerLayer l_collidableInterfaceCompositeInterface))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))
+          (do
+            (ignore (jm_collideVehicle_2__hOO this l_ownerLayer l_collidableInterfaceCompositeInterface))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableVehicleBehavior__m_collideInterface_2__pOO (Fn [Long Long Long] Long) "CollidableVehicleBehavior__m_collideInterface_2__pOO")
+(defn CollidableVehicleBehavior__m_collideInterface_2__pOO [this p_ownerLayer p_collidableInterfaceCompositeInterface]
+  (let-do [l_ownerLayer 0l l_collidableInterfaceCompositeInterface 0l jret 0l jx 0l]
+    (set! l_ownerLayer p_ownerLayer)
+    (set! l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface)
+    (ignore (ForcedLogUtil__s_log_2__hSO (jr_str "Don't Use Interface Version It Is Slower") this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableVehicleBehavior__m_collideVehicle_2__pOO (Fn [Long Long Long] Long) "CollidableVehicleBehavior__m_collideVehicle_2__pOO")
+(defn CollidableVehicleBehavior__m_collideVehicle_2__pOO [this p_ownerLayer p_vehiclePropertiesCompositeInterface]
+  (let-do [l_ownerLayer 0l l_vehiclePropertiesCompositeInterface 0l l_ownerVehicleLayerInterface 0l l_ownerVehicleProperties 0l l_vehicleProperties 0l l_impactVelocityX 0l l_impactVelocityY 0l jret 0l jx 0l]
+    (set! l_ownerLayer p_ownerLayer)
+    (set! l_vehiclePropertiesCompositeInterface p_vehiclePropertiesCompositeInterface)
+    (set! l_ownerVehicleLayerInterface l_ownerLayer)
+    (set! l_ownerVehicleProperties (jm_getVehicleProperties_0 l_ownerVehicleLayerInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_vehicleProperties (jm_getVehicleProperties_0 l_vehiclePropertiesCompositeInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_impactVelocityX (jlsub (jm_getUnscaled_0 (jm_getVelocityXBasicDecimalP_0 (jm_getVelocityProperties_0 l_ownerVehicleProperties))) (jm_getUnscaled_0 (jm_getVelocityXBasicDecimalP_0 (jm_getVelocityProperties_0 l_vehicleProperties)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_impactVelocityY (jlsub (jm_getUnscaled_0 (jm_getVelocityYBasicDecimalP_0 (jm_getVelocityProperties_0 l_ownerVehicleProperties))) (jm_getUnscaled_0 (jm_getVelocityYBasicDecimalP_0 (jm_getVelocityProperties_0 l_vehicleProperties)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= l_impactVelocityX 0l))))
+        (do
+          (ignore (CollidableVehicleBehavior__uset_halfImpactVelocityX this (jlshr l_impactVelocityX 1l)))
+          (ignore (jm_addlong_1__hL (jm_getVelocityXBasicDecimalP_0 (jm_getVelocityProperties_0 l_ownerVehicleProperties)) (CollidableVehicleBehavior__uget_halfImpactVelocityX this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_addlong_1__hL (jm_getVelocityXBasicDecimalP_0 (jm_getVelocityProperties_0 l_vehicleProperties)) (CollidableVehicleBehavior__uget_halfImpactVelocityX this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        ()))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= l_impactVelocityY 0l))))
+        (do
+          (ignore (CollidableVehicleBehavior__uset_halfImpactVelocityY this (jlshr l_impactVelocityY 1l)))
+          (ignore (jm_addlong_1__hL (jm_getVelocityYBasicDecimalP_0 (jm_getVelocityProperties_0 l_ownerVehicleProperties)) (CollidableVehicleBehavior__uget_halfImpactVelocityY this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_addlong_1__hL (jm_getVelocityXBasicDecimalP_0 (jm_getVelocityProperties_0 l_vehicleProperties)) (CollidableVehicleBehavior__uget_halfImpactVelocityY this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        ()))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_collideFriction_1__hO this l_ownerVehicleLayerInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_collideFriction_1__hO this l_vehiclePropertiesCompositeInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CollidableVehicleBehavior__uset_totalImpactVelocity this (jladd l_impactVelocityX l_impactVelocityY)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableVehicleBehavior__m_collideFriction_1__pO (Fn [Long Long] Long) "CollidableVehicleBehavior__m_collideFriction_1__pO")
+(defn CollidableVehicleBehavior__m_collideFriction_1__pO [this p_vehiclePropertiesCompositeInterface]
+  (let-do [l_vehiclePropertiesCompositeInterface 0l l_vehicleFrictionProperties 0l jret 0l jx 0l]
+    (set! l_vehiclePropertiesCompositeInterface p_vehiclePropertiesCompositeInterface)
+    (set! l_vehicleFrictionProperties (jm_getVehicleFrictionProperties_0 (jm_getVehicleProperties_0 l_vehiclePropertiesCompositeInterface)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_friction_2__hUI (jm_getVehicleFrictionProperties_0 (jm_getVehicleProperties_0 l_vehiclePropertiesCompositeInterface)) (jm_getVelocityProperties_0 (jm_getVehicleProperties_0 l_vehiclePropertiesCompositeInterface)) (jm_getCrashFrictionNominator_0 l_vehicleFrictionProperties)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

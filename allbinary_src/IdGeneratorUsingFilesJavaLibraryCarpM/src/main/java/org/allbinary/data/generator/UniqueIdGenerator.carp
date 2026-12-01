@@ -1,0 +1,260 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.data.generator
+; jclass UniqueIdGenerator extends Object implements IdGeneratorInterface
+; jfield UniqueIdGenerator logUtil newFile id
+(def UniqueIdGenerator__sinit 0l)
+(def UniqueIdGenerator__sv_EXT 0l)
+(register UniqueIdGenerator__sget_EXT (Fn [] Long) "UniqueIdGenerator__sget_EXT")
+(defn UniqueIdGenerator__sget_EXT []
+  (do
+    (ignore (UniqueIdGenerator__clinit))
+    UniqueIdGenerator__sv_EXT))
+(register UniqueIdGenerator__sset_EXT (Fn [Long] Long) "UniqueIdGenerator__sset_EXT")
+(defn UniqueIdGenerator__sset_EXT [v]
+  (do
+    (ignore (UniqueIdGenerator__clinit))
+    (set! UniqueIdGenerator__sv_EXT v)
+    v))
+(register UniqueIdGenerator__clinit (Fn [] Long) "UniqueIdGenerator__clinit")
+(defn UniqueIdGenerator__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= UniqueIdGenerator__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! UniqueIdGenerator__sinit 1l)
+        (ignore (Object__clinit))
+        (set! UniqueIdGenerator__sv_EXT (jr_str ".unq"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UniqueIdGenerator__initFields (Fn [Long] Long) "UniqueIdGenerator__initFields")
+(defn UniqueIdGenerator__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (UniqueIdGenerator__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UniqueIdGenerator__uset_id this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UniqueIdGenerator__init_0 (Fn [Long] Long) "UniqueIdGenerator__init_0")
+(defn UniqueIdGenerator__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UniqueIdGenerator__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UniqueIdGenerator__new_0 (Fn [] Long) "UniqueIdGenerator__new_0")
+(defn UniqueIdGenerator__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (UniqueIdGenerator__clinit))
+    (set! this (jnew jcid_UniqueIdGenerator jsize_UniqueIdGenerator))
+    (ignore (UniqueIdGenerator__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register UniqueIdGenerator__m_initialize_1__pI (Fn [Long Long] Long) "UniqueIdGenerator__m_initialize_1__pI")
+(defn UniqueIdGenerator__m_initialize_1__pI [this p_value]
+  (let-do [l_value 0l l_idData 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_createNewFile_0 (UniqueIdGenerator__uget_newFile this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idData (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) (UniqueIdGenerator__uget_newFile this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_writeLong_1__hI l_idData l_value))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_IDLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (set! l_commonStrings (CommonStrings__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_4__hSOSU (UniqueIdGenerator__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "initialize") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UniqueIdGenerator__m_setFile_2__pSS (Fn [Long Long Long] Long) "UniqueIdGenerator__m_setFile_2__pSS")
+(defn UniqueIdGenerator__m_setFile_2__pSS [this p_filePathName p_name]
+  (let-do [l_filePathName 0l l_name 0l jret 0l jx 0l]
+    (set! l_filePathName p_filePathName)
+    (set! l_name p_name)
+    (ignore (UniqueIdGenerator__uset_newFile this (AbFile__s_createAbFile_1__hS l_filePathName)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UniqueIdGenerator__m_getNext_0 (Fn [Long] Long) "UniqueIdGenerator__m_getNext_0")
+(defn UniqueIdGenerator__m_getNext_0 [this]
+  (let-do [l_idData 0l l_idOutData 0l l_idFile 0l l_idOutFile 0l l_idLong 0l l_e 0l l_commonStrings 0l jsave_N73346 0l jret 0l jx 0l]
+    (set! l_idData 0l)
+    (set! l_idOutData 0l)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_idFile (AbFileInputStream__s_createFromAbFile_1__hO (UniqueIdGenerator__uget_newFile this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idData (AbDataInputStream__new_1 l_idFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (UniqueIdGenerator__uset_id this (jm_readLong_0 l_idData)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idOutFile (AbFileOutputStream__s_createFromAbFile_1__hO (UniqueIdGenerator__uget_newFile this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idOutData (AbDataOutputStream__new_1 l_idOutFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_writeLong_1__hL l_idOutData (jladd (UniqueIdGenerator__uget_id this) 1l)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idLong (Long__new_1 (UniqueIdGenerator__uget_id this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_toString_0 l_idLong))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_IDLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (set! l_commonStrings (CommonStrings__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (UniqueIdGenerator__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "getNext") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jr_str "Error"))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N73346 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_idData))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_idOutData))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N73346)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,221 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2006 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.graphics.geography.pathfinding
+; jclass PathFindingNodeCostInfo extends Object implements Comparable
+; jfield PathFindingNodeCostInfo pathFindingNodeCostInfoData costFromStartP costToEndP totalCostP
+(def PathFindingNodeCostInfo__sinit 0l)
+(register PathFindingNodeCostInfo__clinit (Fn [] Long) "PathFindingNodeCostInfo__clinit")
+(defn PathFindingNodeCostInfo__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PathFindingNodeCostInfo__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PathFindingNodeCostInfo__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFindingNodeCostInfo__initFields (Fn [Long] Long) "PathFindingNodeCostInfo__initFields")
+(defn PathFindingNodeCostInfo__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PathFindingNodeCostInfo__uset_pathFindingNodeCostInfoData this (PathFindingNodeCostInfoData__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFindingNodeCostInfo__init_2 (Fn [Long Long Long] Long) "PathFindingNodeCostInfo__init_2")
+(defn PathFindingNodeCostInfo__init_2 [this p_costFromStart p_costToGoal]
+  (let-do [l_costFromStart 0l l_costToGoal 0l jret 0l jx 0l]
+    (set! l_costFromStart p_costFromStart)
+    (set! l_costToGoal p_costToGoal)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PathFindingNodeCostInfo__initFields this))
+        (ignore (PathFindingNodeCostInfo__uset_costFromStartP this l_costFromStart))
+        (ignore (PathFindingNodeCostInfo__uset_costToEndP this l_costToGoal))
+        (ignore (jm_setCalculatedTotalCost_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFindingNodeCostInfo__new_2 (Fn [Long Long] Long) "PathFindingNodeCostInfo__new_2")
+(defn PathFindingNodeCostInfo__new_2 [p_costFromStart p_costToGoal]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PathFindingNodeCostInfo__clinit))
+    (set! this (jnew jcid_PathFindingNodeCostInfo jsize_PathFindingNodeCostInfo))
+    (ignore (PathFindingNodeCostInfo__init_2 this p_costFromStart p_costToGoal))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PathFindingNodeCostInfo__m_setCostToEnd_1__pL (Fn [Long Long] Long) "PathFindingNodeCostInfo__m_setCostToEnd_1__pL")
+(defn PathFindingNodeCostInfo__m_setCostToEnd_1__pL [this p_costToEnd]
+  (let-do [l_costToEnd 0l]
+    (set! l_costToEnd p_costToEnd)
+    (ignore (PathFindingNodeCostInfo__uset_costToEndP this l_costToEnd))
+    0l))
+(register PathFindingNodeCostInfo__m_setTotalCost_1__pL (Fn [Long Long] Long) "PathFindingNodeCostInfo__m_setTotalCost_1__pL")
+(defn PathFindingNodeCostInfo__m_setTotalCost_1__pL [this p_totalCost]
+  (let-do [l_totalCost 0l]
+    (set! l_totalCost p_totalCost)
+    (ignore (PathFindingNodeCostInfo__uset_totalCostP this l_totalCost))
+    0l))
+(register PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 (Fn [Long] Long) "PathFindingNodeCostInfo__m_setCalculatedTotalCost_0")
+(defn PathFindingNodeCostInfo__m_setCalculatedTotalCost_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PathFindingNodeCostInfo__uset_totalCostP this (jladd (PathFindingNodeCostInfo__uget_costFromStartP this) (PathFindingNodeCostInfo__uget_costToEndP this))))
+    (when (jt (jb (Long.> (PathFindingNodeCostInfo__uget_totalCostP this) (jgetf_MAX_NODE_COST (PathFindingNodeCostInfo__uget_pathFindingNodeCostInfoData this)))))
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_str "Max Cost Exceeded"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFindingNodeCostInfo__m_setCostFromStart_1__pL (Fn [Long Long] Long) "PathFindingNodeCostInfo__m_setCostFromStart_1__pL")
+(defn PathFindingNodeCostInfo__m_setCostFromStart_1__pL [this p_cost]
+  (let-do [l_cost 0l]
+    (set! l_cost p_cost)
+    (ignore (PathFindingNodeCostInfo__uset_costFromStartP this l_cost))
+    0l))
+(register PathFindingNodeCostInfo__m_addCostFromStart_1__pL (Fn [Long Long] Long) "PathFindingNodeCostInfo__m_addCostFromStart_1__pL")
+(defn PathFindingNodeCostInfo__m_addCostFromStart_1__pL [this p_cost]
+  (let-do [l_cost 0l]
+    (set! l_cost p_cost)
+    (ignore (PathFindingNodeCostInfo__uset_costFromStartP this (jladd (PathFindingNodeCostInfo__uget_costFromStartP this) l_cost)))
+    0l))
+(register PathFindingNodeCostInfo__m_compareTo_1__pO (Fn [Long Long] Long) "PathFindingNodeCostInfo__m_compareTo_1__pO")
+(defn PathFindingNodeCostInfo__m_compareTo_1__pO [this p_pathFindingNodeCostInfo]
+  (let-do [l_pathFindingNodeCostInfo 0l jret 0l jx 0l]
+    (set! l_pathFindingNodeCostInfo p_pathFindingNodeCostInfo)
+    (if (jt (jb (Long.< (PathFindingNodeCostInfo__uget_totalCostP this) (jgetf_totalCostP l_pathFindingNodeCostInfo))))
+      (do
+        (set! jret -1l)
+        (set! jx 1l))
+      (when (jt (jb (Long.> (PathFindingNodeCostInfo__uget_totalCostP this) (jgetf_totalCostP l_pathFindingNodeCostInfo))))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFindingNodeCostInfo__m_toString_0 (Fn [Long] Long) "PathFindingNodeCostInfo__m_toString_0")
+(defn PathFindingNodeCostInfo__m_toString_0 [this]
+  (let-do [l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_classNameOf this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jgetf_COLON_SEP (CommonLabels__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str "CostFromStart: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendlong_1__hL l_stringBuffer (PathFindingNodeCostInfo__uget_costFromStartP this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " CostToEnd: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendlong_1__hL l_stringBuffer (PathFindingNodeCostInfo__uget_costToEndP this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " TotalCost: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendlong_1__hL l_stringBuffer (PathFindingNodeCostInfo__uget_totalCostP this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

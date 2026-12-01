@@ -1,0 +1,406 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.loader
+; jclass AbeFactory extends Object
+; jfield AbeFactory logUtil useCustomLoader
+(def AbeFactory__sinit 0l)
+(def AbeFactory__sv_instance 0l)
+(register AbeFactory__sget_instance (Fn [] Long) "AbeFactory__sget_instance")
+(defn AbeFactory__sget_instance []
+  (do
+    (ignore (AbeFactory__clinit))
+    AbeFactory__sv_instance))
+(register AbeFactory__sset_instance (Fn [Long] Long) "AbeFactory__sset_instance")
+(defn AbeFactory__sset_instance [v]
+  (do
+    (ignore (AbeFactory__clinit))
+    (set! AbeFactory__sv_instance v)
+    v))
+(register AbeFactory__clinit (Fn [] Long) "AbeFactory__clinit")
+(defn AbeFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbeFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbeFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AbeFactory__sv_instance (AbeFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeFactory__initFields (Fn [Long] Long) "AbeFactory__initFields")
+(defn AbeFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbeFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeFactory__uset_useCustomLoader this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeFactory__s_getInstance_0 (Fn [] Long) "AbeFactory__s_getInstance_0")
+(defn AbeFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (AbeFactory__clinit))
+    (set! jret (AbeFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeFactory__init_0 (Fn [Long] Long) "AbeFactory__init_0")
+(defn AbeFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeFactory__new_0 (Fn [] Long) "AbeFactory__new_0")
+(defn AbeFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbeFactory__clinit))
+    (set! this (jnew jcid_AbeFactory jsize_AbeFactory))
+    (ignore (AbeFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbeFactory__m_getInstance_2__pOS (Fn [Long Long Long] Long) "AbeFactory__m_getInstance_2__pOS")
+(defn AbeFactory__m_getInstance_2__pOS [this p_abeClientInformation p_className]
+  (let-do [l_abeClientInformation 0l l_className 0l l_e 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_className p_className)
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (jm_newInstance_0 (jm_getClass_2__hOS this l_abeClientInformation l_className)))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (if (and (not (Long.= jexc 0l)) (jr_catch jcid_LicensingException))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (AbeFactory__uget_logUtil this) (jr_concat (jr_str "Failure for: ") l_className) this (jr_str "getInstance(classname)") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_put_4__hSOSU (AbeFactory__uget_logUtil this) (jr_concat (jr_str "Failure for: ") l_className) this (jr_str "getInstance(classname)") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeFactory__m_getInstance_4__pOSAA (Fn [Long Long Long Long Long] Long) "AbeFactory__m_getInstance_4__pOSAA")
+(defn AbeFactory__m_getInstance_4__pOSAA [this p_abeClientInformation p_className p_classes p_params]
+  (let-do [l_abeClientInformation 0l l_className 0l l_classes 0l l_params 0l l_constructor 0l l_parent 0l l_loader 0l l_myClass 0l l_e 0l l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_className p_className)
+    (set! l_classes p_classes)
+    (set! l_params p_params)
+    (set! l_constructor 0l)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_parent (WebappClassLoaderInfo__s_getLoader_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (AbeFactory__uget_useCustomLoader this))
+            (do
+              (set! l_loader (AbeClassLoader__new_2 l_parent (jm_getKey_2__hOS (AbKeys__s_getInstance_0) l_abeClientInformation l_className)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_myClass (jm_loadClass_1__hS l_loader l_className))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_constructor (jm_getConstructor_1__hA l_myClass l_classes))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret (jm_newInstance_1__hA l_constructor l_params))
+                  (set! jx 1l))))
+            (do
+              (set! l_myClass (jm_loadClass_1__hS l_parent l_className))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_constructor (jm_getConstructor_1__hA l_myClass l_classes))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret (jm_newInstance_1__hA l_constructor l_params))
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (if (and (not (Long.= jexc 0l)) (jr_catch jcid_LicensingException))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (set! l_stringBuffer (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "Failure for: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer l_className))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_SPACE (CommonSeps__s_getInstance_0))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (ConstructorUtil__s_view_2__hOS l_constructor (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (AbeFactory__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "getInstance(className,params)") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (set! l_stringBuffer (StringMaker__new_0))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str "Failure for: ")))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer l_className))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jgetf_SPACE (CommonSeps__s_getInstance_0))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (ConstructorUtil__s_view_2__hOS l_constructor (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_put_4__hSOSU (AbeFactory__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "getInstance(className,params)") l_e))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeFactory__m_getClass_2__pOS (Fn [Long Long Long] Long) "AbeFactory__m_getClass_2__pOS")
+(defn AbeFactory__m_getClass_2__pOS [this p_abeClientInformation p_className]
+  (let-do [l_abeClientInformation 0l l_className 0l l_parent 0l l_loader 0l l_c 0l l_e 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_className p_className)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_parent (WebappClassLoaderInfo__s_getLoader_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (AbeFactory__uget_useCustomLoader this))
+            (do
+              (set! l_loader (AbeClassLoader__new_2 l_parent (jm_getKey_2__hOS (AbKeys__s_getInstance_0) l_abeClientInformation l_className)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_c (jm_loadClass_1__hS l_loader l_className))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret l_c)
+                  (set! jx 1l))))
+            (do
+              (set! l_c (jm_loadClass_1__hS l_parent l_className))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret l_c)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (if (and (not (Long.= jexc 0l)) (jr_catch jcid_LicensingException))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (AbeFactory__uget_logUtil this) (jr_concat (jr_str "Failure for: ") l_className) this (jr_str "getClass(className)") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_put_4__hSOSU (AbeFactory__uget_logUtil this) (jr_concat (jr_str "Failure for: ") l_className) this (jr_str "getClass(className)") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

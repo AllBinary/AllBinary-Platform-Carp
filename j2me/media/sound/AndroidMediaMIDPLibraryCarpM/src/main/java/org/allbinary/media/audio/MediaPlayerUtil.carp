@@ -1,0 +1,128 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.audio
+; jclass MediaPlayerUtil extends Object
+; jfield MediaPlayerUtil logUtil
+(def MediaPlayerUtil__sinit 0l)
+(def MediaPlayerUtil__sv_instance 0l)
+(register MediaPlayerUtil__sget_instance (Fn [] Long) "MediaPlayerUtil__sget_instance")
+(defn MediaPlayerUtil__sget_instance []
+  (do
+    (ignore (MediaPlayerUtil__clinit))
+    MediaPlayerUtil__sv_instance))
+(register MediaPlayerUtil__sset_instance (Fn [Long] Long) "MediaPlayerUtil__sset_instance")
+(defn MediaPlayerUtil__sset_instance [v]
+  (do
+    (ignore (MediaPlayerUtil__clinit))
+    (set! MediaPlayerUtil__sv_instance v)
+    v))
+(register MediaPlayerUtil__clinit (Fn [] Long) "MediaPlayerUtil__clinit")
+(defn MediaPlayerUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MediaPlayerUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MediaPlayerUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! MediaPlayerUtil__sv_instance (MediaPlayerUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MediaPlayerUtil__initFields (Fn [Long] Long) "MediaPlayerUtil__initFields")
+(defn MediaPlayerUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (MediaPlayerUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MediaPlayerUtil__init_0 (Fn [Long] Long) "MediaPlayerUtil__init_0")
+(defn MediaPlayerUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (MediaPlayerUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register MediaPlayerUtil__new_0 (Fn [] Long) "MediaPlayerUtil__new_0")
+(defn MediaPlayerUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MediaPlayerUtil__clinit))
+    (set! this (jnew jcid_MediaPlayerUtil jsize_MediaPlayerUtil))
+    (ignore (MediaPlayerUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MediaPlayerUtil__s_getInstance_0 (Fn [] Long) "MediaPlayerUtil__s_getInstance_0")
+(defn MediaPlayerUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (MediaPlayerUtil__clinit))
+    (set! jret (MediaPlayerUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MediaPlayerUtil__m_waitForMediaPlayer_1__pO (Fn [Long Long] Long) "MediaPlayerUtil__m_waitForMediaPlayer_1__pO")
+(defn MediaPlayerUtil__m_waitForMediaPlayer_1__pO [this p_mediaPlayer]
+  (let-do [l_mediaPlayer 0l l_MESSAGE 0l l_METHOD_NAME 0l l_index 0l jret 0l jx 0l]
+    (set! l_mediaPlayer p_mediaPlayer)
+    (set! l_MESSAGE (jr_str "Not Stopped Waiting"))
+    (set! l_METHOD_NAME (jr_str "wait"))
+    (set! l_index 0l)
+    (while (and (Long.= jx 0l) (jt (jb (and (jt (jm_isPlaying_0 l_mediaPlayer)) (jt (jb (Long.< l_index 50l)))))))
+      (do
+        (ignore (jm_putF_3__hSOS (MediaPlayerUtil__uget_logUtil this) l_MESSAGE this l_METHOD_NAME))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (Thread__s_sleep_1__hI 100l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! l_index (ji (Long.+ l_index 1l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

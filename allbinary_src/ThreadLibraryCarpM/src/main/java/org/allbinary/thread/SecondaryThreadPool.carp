@@ -1,0 +1,141 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.thread
+; jclass SecondaryThreadPool extends ThreadPool
+(def SecondaryThreadPool__sinit 0l)
+(def SecondaryThreadPool__sv_instance 0l)
+(register SecondaryThreadPool__sget_instance (Fn [] Long) "SecondaryThreadPool__sget_instance")
+(defn SecondaryThreadPool__sget_instance []
+  (do
+    (ignore (SecondaryThreadPool__clinit))
+    SecondaryThreadPool__sv_instance))
+(register SecondaryThreadPool__sset_instance (Fn [Long] Long) "SecondaryThreadPool__sset_instance")
+(defn SecondaryThreadPool__sset_instance [v]
+  (do
+    (ignore (SecondaryThreadPool__clinit))
+    (set! SecondaryThreadPool__sv_instance v)
+    v))
+(register SecondaryThreadPool__clinit (Fn [] Long) "SecondaryThreadPool__clinit")
+(defn SecondaryThreadPool__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SecondaryThreadPool__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SecondaryThreadPool__sinit 1l)
+        (ignore (ThreadPool__clinit))
+        (set! SecondaryThreadPool__sv_instance (SecondaryThreadPool__new_3 (jr_str "Secondary") 1l (ThreadPool__sget_NORMAL_PRIORITY)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SecondaryThreadPool__initFields (Fn [Long] Long) "SecondaryThreadPool__initFields")
+(defn SecondaryThreadPool__initFields [this]
+  0l)
+(register SecondaryThreadPool__s_getInstance_0 (Fn [] Long) "SecondaryThreadPool__s_getInstance_0")
+(defn SecondaryThreadPool__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (SecondaryThreadPool__clinit))
+    (set! jret (SecondaryThreadPool__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SecondaryThreadPool__init_3 (Fn [Long Long Long Long] Long) "SecondaryThreadPool__init_3")
+(defn SecondaryThreadPool__init_3 [this p_poolName p_numThreads p_priority]
+  (let-do [l_poolName 0l l_numThreads 0l l_priority 0l jret 0l jx 0l]
+    (set! l_poolName p_poolName)
+    (set! l_numThreads p_numThreads)
+    (set! l_priority p_priority)
+    (ignore (ThreadPool__init_3 this l_poolName l_numThreads l_priority))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SecondaryThreadPool__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SecondaryThreadPool__new_3 (Fn [Long Long Long] Long) "SecondaryThreadPool__new_3")
+(defn SecondaryThreadPool__new_3 [p_poolName p_numThreads p_priority]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SecondaryThreadPool__clinit))
+    (set! this (jnew jcid_SecondaryThreadPool jsize_SecondaryThreadPool))
+    (ignore (SecondaryThreadPool__init_3 this p_poolName p_numThreads p_priority))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register SecondaryThreadPool__m_runTask_1__pO (Fn [Long Long] Long) "SecondaryThreadPool__m_runTask_1__pO")
+(defn SecondaryThreadPool__m_runTask_1__pO [this p_task]
+  (let-do [l_task 0l jret 0l jx 0l]
+    (set! l_task p_task)
+    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (StringMaker__new_0) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_ADD_TASK (SecondaryThreadPool__uget_threadPoolStrings this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ThreadPool__m_runTask_1__hO this l_task))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SecondaryThreadPool__m_startTask_1__pO (Fn [Long Long] Long) "SecondaryThreadPool__m_startTask_1__pO")
+(defn SecondaryThreadPool__m_startTask_1__pO [this p_task]
+  (let-do [l_task 0l jret 0l jx 0l]
+    (set! l_task p_task)
+    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_TASK (SecondaryThreadPool__uget_threadPoolStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_RUN (SecondaryThreadPool__uget_commonStrings this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SecondaryThreadPool__m_completedTask_1__pO (Fn [Long Long] Long) "SecondaryThreadPool__m_completedTask_1__pO")
+(defn SecondaryThreadPool__m_completedTask_1__pO [this p_task]
+  (let-do [l_task 0l jret 0l jx 0l]
+    (set! l_task p_task)
+    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_COMPLETE_TASK (SecondaryThreadPool__uget_threadPoolStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_RUN (SecondaryThreadPool__uget_commonStrings this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

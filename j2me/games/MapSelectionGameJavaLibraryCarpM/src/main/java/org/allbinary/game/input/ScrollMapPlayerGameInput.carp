@@ -1,0 +1,658 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.input
+; jclass ScrollMapPlayerGameInput extends PlayerGameInput
+; jfield ScrollMapPlayerGameInput inputProcessorArray border inputList isSingleKeyProcessing geographicMapInterface maxBottom maxRight scrollMapEvent
+(def ScrollMapPlayerGameInput__sinit 0l)
+(register ScrollMapPlayerGameInput__clinit (Fn [] Long) "ScrollMapPlayerGameInput__clinit")
+(defn ScrollMapPlayerGameInput__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ScrollMapPlayerGameInput__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ScrollMapPlayerGameInput__sinit 1l)
+        (ignore (PlayerGameInput__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__initFields (Fn [Long] Long) "ScrollMapPlayerGameInput__initFields")
+(defn ScrollMapPlayerGameInput__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ScrollMapPlayerGameInput__uset_inputProcessorArray this (jr_newArray (jgetf_MAX (InputFactory__s_getInstance_0)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ScrollMapPlayerGameInput__uset_border this 150l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ScrollMapPlayerGameInput__uset_isSingleKeyProcessing this (jb (or (jt (jm_isFeature_1__hU (Features__s_getInstance_0) (jgetf_SINGLE_KEY_REPEAT_PRESS (InputFeatureFactory__s_getInstance_0)))) (jt (jm_isFeature_1__hU (Features__s_getInstance_0) (jgetf_SINGLE_KEY_PRESS (InputFeatureFactory__s_getInstance_0))))))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ScrollMapPlayerGameInput__uset_scrollMapEvent this (ScrollMapEvent__new_1 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__init_3 (Fn [Long Long Long Long] Long) "ScrollMapPlayerGameInput__init_3")
+(defn ScrollMapPlayerGameInput__init_3 [this p_geographicMapInterface p_list p_playerInputId]
+  (let-do [l_geographicMapInterface 0l l_list 0l l_playerInputId 0l jret 0l jx 0l]
+    (set! l_geographicMapInterface p_geographicMapInterface)
+    (set! l_list p_list)
+    (set! l_playerInputId p_playerInputId)
+    (ignore (PlayerGameInput__init_3 this l_list (BasicArrayListD__new_0) l_playerInputId))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ScrollMapPlayerGameInput__initFields this))
+        (ignore (jm_initInputProcessors_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ScrollMapPlayerGameInput__uset_geographicMapInterface this l_geographicMapInterface))
+        (ignore (ScrollMapPlayerGameInput__uset_inputList this l_list))
+        (ignore (jm_init_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__new_3 (Fn [Long Long Long] Long) "ScrollMapPlayerGameInput__new_3")
+(defn ScrollMapPlayerGameInput__new_3 [p_geographicMapInterface p_list p_playerInputId]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ScrollMapPlayerGameInput__clinit))
+    (set! this (jnew jcid_ScrollMapPlayerGameInput jsize_ScrollMapPlayerGameInput))
+    (ignore (ScrollMapPlayerGameInput__init_3 this p_geographicMapInterface p_list p_playerInputId))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_move_2__pII (Fn [Long Long Long] Long) "ScrollMapPlayerGameInput__m_move_2__pII")
+(defn ScrollMapPlayerGameInput__m_move_2__pII [this p_dx p_dy]
+  (let-do [l_dx 0l l_dy 0l l_terrainTiledLayer 0l jret 0l jx 0l]
+    (set! l_dx p_dx)
+    (set! l_dy p_dy)
+    (set! l_terrainTiledLayer (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_moveDXY_2__hII l_terrainTiledLayer (ji (Long.- 0l l_dx)) (ji (Long.- 0l l_dy))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setDxDy_2__hII (ScrollMapPlayerGameInput__uget_scrollMapEvent this) (ji (Long.- 0l l_dx)) (ji (Long.- 0l l_dy))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_fireEvent_1__hO (ScrollMapEventHandler__s_getInstance_0) (ScrollMapPlayerGameInput__uget_scrollMapEvent this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_init_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_init_0")
+(defn ScrollMapPlayerGameInput__m_init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ScrollMapPlayerGameInput__uset_maxBottom this (jm_getSpecialHeight_0 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ScrollMapPlayerGameInput__uset_maxRight this (jm_getSpecialWidth_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_scrollMiddleX_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_scrollMiddleX_0")
+(defn ScrollMapPlayerGameInput__m_scrollMiddleX_0 [this]
+  (let-do [l_terrainTiledLayer 0l l_displayInfo 0l l_diffX 0l jret 0l jx 0l]
+    (set! l_terrainTiledLayer (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_displayInfo (DisplayInfoSingleton__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_move_2__hII this (ji (Long.- 0l (jm_getXP_0 l_terrainTiledLayer))) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.< (jm_getWidth_0 l_terrainTiledLayer) (jm_getLastWidth_0 l_displayInfo))))
+        (do
+          (set! l_diffX (jishr (ji (Long.- (jm_getLastWidth_0 l_displayInfo) (jm_getWidth_0 l_terrainTiledLayer))) 1l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_move_2__hII this (ji (Long.- 0l l_diffX)) 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (set! l_diffX (jishr (ji (Long.- (jm_getWidth_0 l_terrainTiledLayer) (jm_getLastWidth_0 l_displayInfo))) 1l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_move_2__hII this l_diffX 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_scrollY_1__pI (Fn [Long Long] Long) "ScrollMapPlayerGameInput__m_scrollY_1__pI")
+(defn ScrollMapPlayerGameInput__m_scrollY_1__pI [this p_anchor]
+  (let-do [l_anchor 0l l_terrainTiledLayer 0l l_displayInfo 0l l_diffY 0l jret 0l jx 0l]
+    (set! l_anchor p_anchor)
+    (set! l_terrainTiledLayer (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_displayInfo (DisplayInfoSingleton__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= l_anchor (Graphics__sget_TOP))))
+        (do
+          (ignore (jm_putF_3__hSOS (ScrollMapPlayerGameInput__uget_logUtil this) (jr_str "Top") this (jr_str "scrollY")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (if (jt (jb (Long.= l_anchor (Graphics__sget_BOTTOM))))
+          (do
+            (ignore (jm_putF_3__hSOS (ScrollMapPlayerGameInput__uget_logUtil this) (jr_str "Bottom") this (jr_str "scrollY")))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_diffY (ji (Long.- (jm_getHeight_0 l_terrainTiledLayer) (jm_getLastHeight_0 l_displayInfo))))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_move_2__hII this 0l l_diffY))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (if (jt (jb (Long.= l_anchor (Graphics__sget_VCENTER))))
+            (do
+              (ignore (jm_putF_3__hSOS (ScrollMapPlayerGameInput__uget_logUtil this) (jr_str "Center") this (jr_str "scrollY")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_diffY (jidiv (ji (Long.- (jm_getHeight_0 l_terrainTiledLayer) (jm_getLastHeight_0 l_displayInfo))) 2l))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_move_2__hII this 0l l_diffY))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_str "No Such Anchor Supported"))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_up_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_up_0")
+(defn ScrollMapPlayerGameInput__m_up_0 [this]
+  (let-do [l_y 0l jret 0l jx 0l]
+    (set! l_y (ji (Long.- (jm_getYP_0 (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this))) 10l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_keepOnMapMinY_1__hI this l_y))
+        (do
+          (ignore (jm_move_2__hII this 0l -10l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_down_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_down_0")
+(defn ScrollMapPlayerGameInput__m_down_0 [this]
+  (let-do [l_y 0l jret 0l jx 0l]
+    (set! l_y (ji (Long.+ (ji (Long.- 0l (jm_getYP_0 (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this))))) 10l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_keepOnMapMaxY_1__hI this l_y))
+        (do
+          (ignore (jm_move_2__hII this 0l 10l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_right_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_right_0")
+(defn ScrollMapPlayerGameInput__m_right_0 [this]
+  (let-do [l_x 0l jret 0l jx 0l]
+    (set! l_x (ji (Long.+ (jm_getYP_0 (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this))) 10l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_keepOnMapMinX_1__hI this l_x))
+        (do
+          (ignore (jm_move_2__hII this 10l 0l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_left_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_left_0")
+(defn ScrollMapPlayerGameInput__m_left_0 [this]
+  (let-do [l_x 0l jret 0l jx 0l]
+    (set! l_x (ji (Long.- (ji (Long.- 0l (jm_getYP_0 (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this))))) 10l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_keepOnMapMaxX_1__hI this l_x))
+        (do
+          (ignore (jm_move_2__hII this -10l 0l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_initInputProcessors_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_initInputProcessors_0")
+(defn ScrollMapPlayerGameInput__m_initInputProcessors_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jr_aset (ScrollMapPlayerGameInput__uget_inputProcessorArray this) (Canvas__sget_UP) (ScrollMapUpGameInputProcessor__new_1 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (ScrollMapPlayerGameInput__uget_inputProcessorArray this) (Canvas__sget_DOWN) (ScrollMapDownGameInputProcessor__new_1 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (ScrollMapPlayerGameInput__uget_inputProcessorArray this) (Canvas__sget_KEY_NUM9) (ScrollMapRightGameInputProcessor__new_1 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (ScrollMapPlayerGameInput__uget_inputProcessorArray this) (Canvas__sget_KEY_NUM7) (ScrollMapLeftGameInputProcessor__new_1 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameInputProcessorUtil__s_init_1__hA (ScrollMapPlayerGameInput__uget_inputProcessorArray this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_processInputKey_1__pI (Fn [Long Long] Long) "ScrollMapPlayerGameInput__m_processInputKey_1__pI")
+(defn ScrollMapPlayerGameInput__m_processInputKey_1__pI [this p_key]
+  (let-do [l_key 0l jret 0l jx 0l]
+    (set! l_key p_key)
+    (ignore (jm_processEvent_2__hUU (jr_aget (ScrollMapPlayerGameInput__uget_inputProcessorArray this) l_key) (AllBinaryGameLayerManager__s_getNullInstance_0) (GameKeyEvent__sget_NONE)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_processInput_1__pO (Fn [Long Long] Long) "ScrollMapPlayerGameInput__m_processInput_1__pO")
+(defn ScrollMapPlayerGameInput__m_processInput_1__pO [this p_layerManager]
+  (let-do [l_layerManager 0l l_size 0l l_key 0l l_index 0l jfirst_N81940 false l_gameKeyEvent 0l l_e 0l jret 0l jx 0l]
+    (set! l_layerManager p_layerManager)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 (ScrollMapPlayerGameInput__uget_inputList this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_key 0l)
+            (set! l_index 0l)
+            (set! jfirst_N81940 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N81940)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N81940 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_gameKeyEvent (jm_get_1__hI (ScrollMapPlayerGameInput__uget_inputList this) l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_key (jm_getKey_0 l_gameKeyEvent))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_processInputKey_1__hI this l_key))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (ScrollMapPlayerGameInput__uget_isSingleKeyProcessing this))
+            (do
+              (ignore (jm_clear_0 this))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (do
+              (ignore (jm_update_0 this))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (ScrollMapPlayerGameInput__uget_logUtil this) (jgetf_EXCEPTION (ScrollMapPlayerGameInput__uget_commonStrings this)) this (jgetf_PROCESS_INPUT (ScrollMapPlayerGameInput__uget_gameInputStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_getSpecialHeight_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_getSpecialHeight_0")
+(defn ScrollMapPlayerGameInput__m_getSpecialHeight_0 [this]
+  (let-do [l_terrainTiledLayer 0l l_displayInfo 0l jret 0l jx 0l]
+    (set! l_terrainTiledLayer (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_displayInfo (DisplayInfoSingleton__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> (jm_getHeight_0 l_terrainTiledLayer) (jm_getLastHeight_0 l_displayInfo))))
+        (do
+          (set! jret (ji (Long.- (jm_getHeight_0 l_terrainTiledLayer) (jm_getLastHeight_0 l_displayInfo))))
+          (set! jx 1l))
+        (do
+          (set! jret (ji (Long.+ (ji (Long.- (jm_getLastHeight_0 l_displayInfo) (jm_getHeight_0 l_terrainTiledLayer))) (jm_getCellHeight_0 l_terrainTiledLayer))))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_getSpecialWidth_0 (Fn [Long] Long) "ScrollMapPlayerGameInput__m_getSpecialWidth_0")
+(defn ScrollMapPlayerGameInput__m_getSpecialWidth_0 [this]
+  (let-do [l_terrainTiledLayer 0l l_displayInfo 0l jret 0l jx 0l]
+    (set! l_terrainTiledLayer (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_displayInfo (DisplayInfoSingleton__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> (jm_getWidth_0 l_terrainTiledLayer) (jm_getLastWidth_0 l_displayInfo))))
+        (do
+          (set! jret (ji (Long.- (jm_getWidth_0 l_terrainTiledLayer) (jm_getLastWidth_0 l_displayInfo))))
+          (set! jx 1l))
+        (do
+          (set! jret (ji (Long.+ (ji (Long.- (jm_getLastWidth_0 l_displayInfo) (jm_getWidth_0 l_terrainTiledLayer))) (jm_getCellWidth_0 l_terrainTiledLayer))))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_keepOnMapMaxY_1__pI (Fn [Long Long] Long) "ScrollMapPlayerGameInput__m_keepOnMapMaxY_1__pI")
+(defn ScrollMapPlayerGameInput__m_keepOnMapMaxY_1__pI [this p_newY]
+  (let-do [l_newY 0l l_y 0l jret 0l jx 0l]
+    (set! l_newY p_newY)
+    (set! l_y (jm_getYP_0 (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> l_y (ji (Long.+ (ScrollMapPlayerGameInput__uget_maxBottom this) (ScrollMapPlayerGameInput__uget_border this))))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_keepOnMapMinY_1__pI (Fn [Long Long] Long) "ScrollMapPlayerGameInput__m_keepOnMapMinY_1__pI")
+(defn ScrollMapPlayerGameInput__m_keepOnMapMinY_1__pI [this p_newY]
+  (let-do [l_newY 0l l_y 0l jret 0l jx 0l]
+    (set! l_newY p_newY)
+    (set! l_y (jm_getYP_0 (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.< l_y (ji (Long.- 0l (ScrollMapPlayerGameInput__uget_border this))))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_keepOnMapMaxX_1__pI (Fn [Long Long] Long) "ScrollMapPlayerGameInput__m_keepOnMapMaxX_1__pI")
+(defn ScrollMapPlayerGameInput__m_keepOnMapMaxX_1__pI [this p_newX]
+  (let-do [l_newX 0l l_x 0l jret 0l jx 0l]
+    (set! l_newX p_newX)
+    (set! l_x (jm_getXP_0 (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.< l_x (ji (Long.- (ji (Long.- 0l (ScrollMapPlayerGameInput__uget_maxRight this))) (ScrollMapPlayerGameInput__uget_border this))))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollMapPlayerGameInput__m_keepOnMapMinX_1__pI (Fn [Long Long] Long) "ScrollMapPlayerGameInput__m_keepOnMapMinX_1__pI")
+(defn ScrollMapPlayerGameInput__m_keepOnMapMinX_1__pI [this p_newX]
+  (let-do [l_newX 0l l_x 0l jret 0l jx 0l]
+    (set! l_newX p_newX)
+    (set! l_x (jm_getXP_0 (jm_getAllBinaryTiledLayer_0 (ScrollMapPlayerGameInput__uget_geographicMapInterface this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> l_x (ScrollMapPlayerGameInput__uget_border this))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

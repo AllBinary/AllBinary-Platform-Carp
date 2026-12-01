@@ -1,0 +1,156 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.midlet
+; jclass ProgressMidlet extends AllBinaryMidlet
+; jfield ProgressMidlet abeClientInformation
+(def ProgressMidlet__sinit 0l)
+(register ProgressMidlet__clinit (Fn [] Long) "ProgressMidlet__clinit")
+(defn ProgressMidlet__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ProgressMidlet__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ProgressMidlet__sinit 1l)
+        (ignore (AllBinaryMidlet__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProgressMidlet__initFields (Fn [Long] Long) "ProgressMidlet__initFields")
+(defn ProgressMidlet__initFields [this]
+  0l)
+(register ProgressMidlet__init_1 (Fn [Long Long] Long) "ProgressMidlet__init_1")
+(defn ProgressMidlet__init_1 [this p_clientInformationFactory]
+  (let-do [l_clientInformationFactory 0l jret 0l jx 0l]
+    (set! l_clientInformationFactory p_clientInformationFactory)
+    (ignore (AllBinaryMidlet__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ProgressMidlet__initFields this))
+        (ignore (jm_preInit_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ProgressMidlet__uset_abeClientInformation this (jm_getInstance_0 l_clientInformationFactory)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProgressMidlet__new_1 (Fn [Long] Long) "ProgressMidlet__new_1")
+(defn ProgressMidlet__new_1 [p_clientInformationFactory]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ProgressMidlet__clinit))
+    (set! this (jnew jcid_ProgressMidlet jsize_ProgressMidlet))
+    (ignore (ProgressMidlet__init_1 this p_clientInformationFactory))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ProgressMidlet__m_preInit_0 (Fn [Long] Long) "ProgressMidlet__m_preInit_0")
+(defn ProgressMidlet__m_preInit_0 [this]
+  0l)
+(register ProgressMidlet__m_exitProgress_1__pZ (Fn [Long Long] Long) "ProgressMidlet__m_exitProgress_1__pZ")
+(defn ProgressMidlet__m_exitProgress_1__pZ [this p_isProgress]
+  (let-do [l_isProgress 0l l_processor 0l l_primaryThreadPool 0l l_runnable 0l l_e 0l l_e2 0l jret 0l jx 0l]
+    (set! l_isProgress p_isProgress)
+    (set! l_processor (jm_getExitInstance_1__hO (MidletExitProcessorFactory__s_getInstance_0) this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_primaryThreadPool (PrimaryThreadPool__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_runnable (ExitRunnable__new_3 this l_processor l_isProgress))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_runTask_1__hO l_primaryThreadPool l_runnable))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (jm_put_4__hSOSU (ProgressMidlet__uget_logUtil this) (jgetf_EXCEPTION (ProgressMidlet__uget_commonStrings this)) this (jr_str "exit") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (while (Long.= jx 0l)
+                  (do
+                    (ignore (jm_process_0 l_processor))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (set! jx 2l))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                  (do
+                    (set! l_e2 jexc)
+                    (set! jexc 0l)
+                    (ignore (jm_put_4__hSOSU (ProgressMidlet__uget_logUtil this) (jgetf_EXCEPTION (ProgressMidlet__uget_commonStrings this)) this (jr_str "exit") l_e))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))
+            (when (Long.= jx 0l)
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

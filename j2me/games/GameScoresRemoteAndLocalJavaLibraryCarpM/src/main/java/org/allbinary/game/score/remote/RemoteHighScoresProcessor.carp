@@ -1,0 +1,177 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.score.remote
+; jclass RemoteHighScoresProcessor extends Object implements RemoteHighScoresProcessorInterface
+; jfield RemoteHighScoresProcessor logUtil commonStrings noCrypt
+(def RemoteHighScoresProcessor__sinit 0l)
+(register RemoteHighScoresProcessor__clinit (Fn [] Long) "RemoteHighScoresProcessor__clinit")
+(defn RemoteHighScoresProcessor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= RemoteHighScoresProcessor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! RemoteHighScoresProcessor__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RemoteHighScoresProcessor__initFields (Fn [Long] Long) "RemoteHighScoresProcessor__initFields")
+(defn RemoteHighScoresProcessor__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (RemoteHighScoresProcessor__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RemoteHighScoresProcessor__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RemoteHighScoresProcessor__uset_noCrypt this (NoCrypt__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RemoteHighScoresProcessor__init_0 (Fn [Long] Long) "RemoteHighScoresProcessor__init_0")
+(defn RemoteHighScoresProcessor__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RemoteHighScoresProcessor__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RemoteHighScoresProcessor__new_0 (Fn [] Long) "RemoteHighScoresProcessor__new_0")
+(defn RemoteHighScoresProcessor__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (RemoteHighScoresProcessor__clinit))
+    (set! this (jnew jcid_RemoteHighScoresProcessor jsize_RemoteHighScoresProcessor))
+    (ignore (RemoteHighScoresProcessor__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register RemoteHighScoresProcessor__m_process_3__pOOO (Fn [Long Long Long Long] Long) "RemoteHighScoresProcessor__m_process_3__pOOO")
+(defn RemoteHighScoresProcessor__m_process_3__pOOO [this p_remoteHighScores p_abeClientInformation p_gameInfo]
+  (let-do [l_remoteHighScores 0l l_abeClientInformation 0l l_gameInfo 0l l_gameInfoData 0l l_hashtable 0l l_displayInfoSingleton 0l l_resultHashtable 0l jret 0l jx 0l]
+    (set! l_remoteHighScores p_remoteHighScores)
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_gameInfo p_gameInfo)
+    (ignore (jm_putF_3__hSOS (RemoteHighScoresProcessor__uget_logUtil this) (jr_str "Begin Remote HighScores Retrieval") this (jgetf_PROCESS (RemoteHighScoresProcessor__uget_commonStrings this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_gameInfoData (GameInfoData__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_hashtable (jm_toHashtable_0 l_abeClientInformation))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putAll_2__hUO (HashtableUtil__s_getInstance_0) (jm_toHashtable_0 l_gameInfo) l_hashtable))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashtable (jgetf_SOFTWARE_INFORMATION l_gameInfoData) (jm_toString_0 (jm_getSoftwareInformation_0 l_remoteHighScores))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashtable (jgetf_ASCENDING l_remoteHighScores) (jm_toString_0 (jm_getAscending_0 l_remoteHighScores))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_displayInfoSingleton (DisplayInfoSingleton__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hUS l_hashtable (jgetf_ORIENTATION l_displayInfoSingleton) (jm_toStringb_1__hZ (BooleanFactory__s_getInstance_0) (jm_isPortrait_0 l_displayInfoSingleton))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashtable (jgetf_GAME_CONFIGURATION (RemoteHighScoresData__s_getInstance_0)) (jm_toString_0 (GameConfigurationCentral__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (XmlRpcAbeClient__sget_isOnline))
+        (do
+          (set! l_resultHashtable (jm_get_2__hOO (XmlRpcRemoteHighScoresClient__new_3 l_abeClientInformation (jr_str "highscoresservicessl.php") (jr_str "HighScoresService.process")) l_hashtable (RemoteHighScoresProcessor__uget_noCrypt this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_update_1__hO l_remoteHighScores l_resultHashtable))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

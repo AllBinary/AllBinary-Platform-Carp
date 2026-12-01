@@ -1,0 +1,324 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io
+; jclass BufferedWriterUtil extends Object
+; jfield BufferedWriterUtil logUtil commonStrings commonLabels REMOVING_OLD
+(def BufferedWriterUtil__sinit 0l)
+(def BufferedWriterUtil__sv_instance 0l)
+(register BufferedWriterUtil__sget_instance (Fn [] Long) "BufferedWriterUtil__sget_instance")
+(defn BufferedWriterUtil__sget_instance []
+  (do
+    (ignore (BufferedWriterUtil__clinit))
+    BufferedWriterUtil__sv_instance))
+(register BufferedWriterUtil__sset_instance (Fn [Long] Long) "BufferedWriterUtil__sset_instance")
+(defn BufferedWriterUtil__sset_instance [v]
+  (do
+    (ignore (BufferedWriterUtil__clinit))
+    (set! BufferedWriterUtil__sv_instance v)
+    v))
+(register BufferedWriterUtil__clinit (Fn [] Long) "BufferedWriterUtil__clinit")
+(defn BufferedWriterUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BufferedWriterUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BufferedWriterUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! BufferedWriterUtil__sv_instance (BufferedWriterUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BufferedWriterUtil__initFields (Fn [Long] Long) "BufferedWriterUtil__initFields")
+(defn BufferedWriterUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BufferedWriterUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BufferedWriterUtil__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BufferedWriterUtil__uset_commonLabels this (CommonLabels__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BufferedWriterUtil__uset_REMOVING_OLD this (jr_str "Remove old for overwriting: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BufferedWriterUtil__init_0 (Fn [Long] Long) "BufferedWriterUtil__init_0")
+(defn BufferedWriterUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (BufferedWriterUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register BufferedWriterUtil__new_0 (Fn [] Long) "BufferedWriterUtil__new_0")
+(defn BufferedWriterUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BufferedWriterUtil__clinit))
+    (set! this (jnew jcid_BufferedWriterUtil jsize_BufferedWriterUtil))
+    (ignore (BufferedWriterUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BufferedWriterUtil__s_getInstance_0 (Fn [] Long) "BufferedWriterUtil__s_getInstance_0")
+(defn BufferedWriterUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (BufferedWriterUtil__clinit))
+    (set! jret (BufferedWriterUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BufferedWriterUtil__m_overwrite_2__pSS (Fn [Long Long Long] Long) "BufferedWriterUtil__m_overwrite_2__pSS")
+(defn BufferedWriterUtil__m_overwrite_2__pSS [this p_path p_data]
+  (let-do [l_path 0l l_data 0l l_abFile 0l l_name 0l l_abFileDirectory 0l l_stringBuilder 0l l_result 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_data p_data)
+    (set! l_abFile (AbFile__s_createAbFile_1__hS l_path))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jm_exists_0 l_abFile))
+        (do
+          (ignore (jm_putF_3__hSOS (BufferedWriterUtil__uget_logUtil this) (jr_concat (BufferedWriterUtil__uget_REMOVING_OLD this) l_path) this (jgetf_CREATE (BufferedWriterUtil__uget_commonStrings this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_delete_0 l_abFile))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (set! l_name (jm_removeNameFromPath_1__hS (AbPathData__s_getInstance_0) l_path))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_abFileDirectory (AbFile__s_createAbFile_1__hS l_name))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (if (jt (jm_exists_0 l_abFileDirectory))
+              ()
+              (do
+                (set! l_stringBuilder (StringMaker__new_0))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_putF_3__hSOS (BufferedWriterUtil__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuilder (jgetf_CREATE (BufferedWriterUtil__uget_commonStrings this))) (jgetf_COLON_SEP (BufferedWriterUtil__uget_commonLabels this))) l_name)) this (jgetf_CREATE (BufferedWriterUtil__uget_commonStrings this))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_result (jm_mkdirs_0 l_abFileDirectory))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_delete_2__hII l_stringBuilder 0l (jm_length_0 l_stringBuilder)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_putF_3__hSOS (BufferedWriterUtil__uget_logUtil this) (jm_toString_0 (jm_appendboolean_1__hZ (jm_append_1__hS l_stringBuilder (jgetf_RESULT_ (BufferedWriterUtil__uget_commonLabels this))) l_result)) this (jgetf_CREATE (BufferedWriterUtil__uget_commonStrings this))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_write_2__hOS this l_abFile l_data))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BufferedWriterUtil__m_overwrite_2__pOS (Fn [Long Long Long] Long) "BufferedWriterUtil__m_overwrite_2__pOS")
+(defn BufferedWriterUtil__m_overwrite_2__pOS [this p_abFile p_data]
+  (let-do [l_abFile 0l l_data 0l l_name 0l l_abFileDirectory 0l l_stringBuilder 0l l_result 0l jret 0l jx 0l]
+    (set! l_abFile p_abFile)
+    (set! l_data p_data)
+    (if (jt (jm_exists_0 l_abFile))
+      (do
+        (ignore (jm_putF_3__hSOS (BufferedWriterUtil__uget_logUtil this) (jr_concat (BufferedWriterUtil__uget_REMOVING_OLD this) (jm_getPath_0 l_abFile)) this (jgetf_CREATE (BufferedWriterUtil__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_delete_0 l_abFile))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))))
+      (do
+        (set! l_name (jm_removeNameFromPath_1__hS (AbPathData__s_getInstance_0) (jm_getAbsolutePath_0 l_abFile)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_abFileDirectory (AbFile__s_createAbFile_1__hS l_name))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_exists_0 l_abFileDirectory))
+            ()
+            (do
+              (set! l_stringBuilder (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_putF_3__hSOS (BufferedWriterUtil__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuilder (jgetf_CREATE (BufferedWriterUtil__uget_commonStrings this))) (jgetf_COLON_SEP (BufferedWriterUtil__uget_commonLabels this))) l_name)) this (jgetf_CREATE (BufferedWriterUtil__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_result (jm_mkdirs_0 l_abFileDirectory))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_delete_2__hII l_stringBuilder 0l (jm_length_0 l_stringBuilder)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_putF_3__hSOS (BufferedWriterUtil__uget_logUtil this) (jm_toString_0 (jm_appendboolean_1__hZ (jm_append_1__hS l_stringBuilder (jgetf_RESULT_ (BufferedWriterUtil__uget_commonLabels this))) l_result)) this (jgetf_CREATE (BufferedWriterUtil__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_write_2__hOS this l_abFile l_data))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BufferedWriterUtil__m_write_2__pOS (Fn [Long Long Long] Long) "BufferedWriterUtil__m_write_2__pOS")
+(defn BufferedWriterUtil__m_write_2__pOS [this p_abFile p_data]
+  (let-do [l_abFile 0l l_data 0l l_fileOut 0l jret 0l jx 0l]
+    (set! l_abFile p_abFile)
+    (set! l_data p_data)
+    (set! l_fileOut (BufferedWriter__new_1 (FileWriter__new_1 (AbFileNativeUtil__s_get_1__hO l_abFile))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_write_3__hSII l_fileOut l_data 0l (jm_length_0 l_data)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_newLine_0 l_fileOut))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_flush_0 l_fileOut))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

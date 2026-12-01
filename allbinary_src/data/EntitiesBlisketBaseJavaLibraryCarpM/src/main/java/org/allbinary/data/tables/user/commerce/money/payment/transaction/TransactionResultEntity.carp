@@ -1,0 +1,412 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2011 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.data.tables.user.commerce.money.payment.transaction
+; jclass TransactionResultEntity extends AbSqlBean implements TransactionResultEntityInterface
+; jfield TransactionResultEntity logUtil tableName
+(def TransactionResultEntity__sinit 0l)
+(register TransactionResultEntity__clinit (Fn [] Long) "TransactionResultEntity__clinit")
+(defn TransactionResultEntity__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TransactionResultEntity__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TransactionResultEntity__sinit 1l)
+        (ignore (AbSqlBean__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__initFields (Fn [Long] Long) "TransactionResultEntity__initFields")
+(defn TransactionResultEntity__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (TransactionResultEntity__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TransactionResultEntity__uset_tableName this (jr_str "vresults")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__init_0 (Fn [Long] Long) "TransactionResultEntity__init_0")
+(defn TransactionResultEntity__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbSqlBean__init_1 this (UserDbInitInfo__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TransactionResultEntity__initFields this))
+        (ignore (jm_setTableName_1__hS this (TransactionResultEntity__uget_tableName this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__new_0 (Fn [] Long) "TransactionResultEntity__new_0")
+(defn TransactionResultEntity__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TransactionResultEntity__clinit))
+    (set! this (jnew jcid_TransactionResultEntity jsize_TransactionResultEntity))
+    (ignore (TransactionResultEntity__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__m_remove_2__pSS (Fn [Long Long Long] Long) "TransactionResultEntity__m_remove_2__pSS")
+(defn TransactionResultEntity__m_remove_2__pSS [this p_userName p_orderNumber]
+  (let-do [l_userName 0l l_orderNumber 0l l_whereHashMap 0l l_e 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (set! l_orderNumber p_orderNumber)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_whereHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSO l_whereHashMap (OrderData__sget_ID) l_orderNumber))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_whereHashMap (UserData__sget_USERNAME) l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (AbSqlBean__m_deleteWhere_1__hO this l_whereHashMap))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (TransactionResultEntity__uget_logUtil this) (jgetf_SUCCESS (TransactionResultEntity__uget_commonStrings this)) this (jr_str "remove")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (TransactionResultEntity__uget_logUtil this) (jgetf_FAILURE (TransactionResultEntity__uget_commonStrings this)) this (jr_str "remove") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__m_add_3__pSSO (Fn [Long Long Long Long] Long) "TransactionResultEntity__m_add_3__pSSO")
+(defn TransactionResultEntity__m_add_3__pSSO [this p_userName p_orderNumber p_transactionResultInterface]
+  (let-do [l_userName 0l l_orderNumber 0l l_transactionResultInterface 0l l_values 0l l_calendar 0l l_time 0l l_e 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (set! l_orderNumber p_orderNumber)
+    (set! l_transactionResultInterface p_transactionResultInterface)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_values (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_values l_orderNumber))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_values l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_addAllList_1__hU l_values (jm_getValues_0 l_transactionResultInterface)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_calendar (Calendar__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_time (jm_toString_0 (Long__new_1 (jm_getTimeInMillis_0 l_calendar))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_values l_time))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_values l_time))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (AbSqlBean__m_insert_1__hO this l_values))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (TransactionResultEntity__uget_logUtil this) (jgetf_SUCCESS (TransactionResultEntity__uget_commonStrings this)) this (jr_str "add")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (TransactionResultEntity__uget_logUtil this) (jgetf_FAILURE (TransactionResultEntity__uget_commonStrings this)) this (jr_str "add") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__m_getTransactionResultInterface_1__pS (Fn [Long Long] Long) "TransactionResultEntity__m_getTransactionResultInterface_1__pS")
+(defn TransactionResultEntity__m_getTransactionResultInterface_1__pS [this p_orderNumber]
+  (let-do [l_orderNumber 0l l_resultHashMap 0l l_updateKeyAndValue 0l l_transactionResult 0l l_e 0l jret 0l jx 0l]
+    (set! l_orderNumber p_orderNumber)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_resultHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_updateKeyAndValue (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_updateKeyAndValue (OrderData__sget_ID) l_orderNumber))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_resultHashMap (AbSqlBean__m_getRow_1__hO this l_updateKeyAndValue))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= l_resultHashMap 0l))))
+            (do
+              (set! l_transactionResult (TransactionResult__new_1 l_resultHashMap))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+                  (do
+                    (ignore (jm_putF_3__hSOS (TransactionResultEntity__uget_logUtil this) (jgetf_SUCCESS (TransactionResultEntity__uget_commonStrings this)) this (jr_str "getTransactionResultInterface")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret l_transactionResult)
+                  (set! jx 1l))))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (TransactionResultEntity__uget_logUtil this) (jgetf_FAILURE (TransactionResultEntity__uget_commonStrings this)) this (jr_str "getTransactionResultInterface") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__m_createTableStatement_0 (Fn [Long] Long) "TransactionResultEntity__m_createTableStatement_0")
+(defn TransactionResultEntity__m_createTableStatement_0 [this]
+  (let-do [l_paymentTransactionKeysFactory 0l l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_paymentTransactionKeysFactory (PaymentTransactionKeysFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jgetf_CREATE_TABLE (TransactionResultEntity__uget_sqlStrings this))) (TransactionResultEntity__uget_tableName this)) (jgetf_START (TransactionResultEntity__uget_sqlStrings this))) (OrderData__sget_ID)) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (UserData__sget_USERNAME)) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jm_toString_0 (jgetf_RESULT l_paymentTransactionKeysFactory))) (jgetf_MAX_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_PNREF l_paymentTransactionKeysFactory))) (jgetf_TWELVE_CHAR_COLUMN_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jm_toString_0 (jgetf_RESPMSG l_paymentTransactionKeysFactory))) (jgetf_BLOB_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_AUTHCODE l_paymentTransactionKeysFactory))) (jgetf_SIX_CHAR_COLUMN_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_AVSADDR l_paymentTransactionKeysFactory))) (jgetf_ONE_CHAR_COLUMN_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jm_toString_0 (jgetf_AVSZIP l_paymentTransactionKeysFactory))) (jgetf_ONE_CHAR_COLUMN_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_ORIGRESULT l_paymentTransactionKeysFactory))) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_STATUS l_paymentTransactionKeysFactory))) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jm_toString_0 (jgetf_FRAUDCODE l_paymentTransactionKeysFactory))) (jgetf_TWO_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jm_toString_0 (jgetf_FRAUDMSG l_paymentTransactionKeysFactory))) (jgetf_MAX_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jm_toString_0 (jgetf_ERRCODE l_paymentTransactionKeysFactory))) (jgetf_MAX_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jm_toString_0 (jgetf_SCORE l_paymentTransactionKeysFactory))) (jgetf_THREE_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jm_toString_0 (jgetf_REASON1 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_REASON2 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_REASON3 l_paymentTransactionKeysFactory))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_EXCEPTION1 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_EXCEPTION2 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_EXCEPTION3 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_EXCEPTION4 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_EXCEPTION5 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_EXCEPTION6 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jm_toString_0 (jgetf_EXCEPTION7 l_paymentTransactionKeysFactory))) (jgetf_FOUR_INT_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jgetf_LASTMODIFIED (EntryData__s_getInstance_0))) (jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jgetf_TIMECREATED (EntryData__s_getInstance_0))) (jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL (TransactionResultEntity__uget_sqlTypeStrings this))) (jgetf_PRIMARY_KEY (TransactionResultEntity__uget_sqlStrings this))) (OrderData__sget_ID)) (jgetf_END (TransactionResultEntity__uget_sqlStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__m_createTable_0 (Fn [Long] Long) "TransactionResultEntity__m_createTable_0")
+(defn TransactionResultEntity__m_createTable_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbSqlBean__m_createTable_1__hO this (jm_createTableStatement_0 this)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransactionResultEntity__m_dropTable_0 (Fn [Long] Long) "TransactionResultEntity__m_dropTable_0")
+(defn TransactionResultEntity__m_dropTable_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbSqlBean__m_dropTable_0 this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

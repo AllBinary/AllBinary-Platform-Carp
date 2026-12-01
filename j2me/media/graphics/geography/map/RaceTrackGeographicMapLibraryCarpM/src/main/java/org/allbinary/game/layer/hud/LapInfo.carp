@@ -1,0 +1,182 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.layer.hud
+; jclass LapInfo extends Object
+; jfield LapInfo numberOfLaps totalLaps
+(def LapInfo__sinit 0l)
+(def LapInfo__sv_NULL_LAP_INFO 0l)
+(register LapInfo__sget_NULL_LAP_INFO (Fn [] Long) "LapInfo__sget_NULL_LAP_INFO")
+(defn LapInfo__sget_NULL_LAP_INFO []
+  (do
+    (ignore (LapInfo__clinit))
+    LapInfo__sv_NULL_LAP_INFO))
+(register LapInfo__sset_NULL_LAP_INFO (Fn [Long] Long) "LapInfo__sset_NULL_LAP_INFO")
+(defn LapInfo__sset_NULL_LAP_INFO [v]
+  (do
+    (ignore (LapInfo__clinit))
+    (set! LapInfo__sv_NULL_LAP_INFO v)
+    v))
+(register LapInfo__clinit (Fn [] Long) "LapInfo__clinit")
+(defn LapInfo__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= LapInfo__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! LapInfo__sinit 1l)
+        (ignore (Object__clinit))
+        (set! LapInfo__sv_NULL_LAP_INFO (LapInfo__new_1 -1l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LapInfo__initFields (Fn [Long] Long) "LapInfo__initFields")
+(defn LapInfo__initFields [this]
+  0l)
+(register LapInfo__init_1 (Fn [Long Long] Long) "LapInfo__init_1")
+(defn LapInfo__init_1 [this p_totalLaps]
+  (let-do [l_totalLaps 0l jret 0l jx 0l]
+    (set! l_totalLaps p_totalLaps)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LapInfo__initFields this))
+        (ignore (LapInfo__uset_totalLaps this l_totalLaps))
+        (ignore (LapInfo__uset_numberOfLaps this 1l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LapInfo__new_1 (Fn [Long] Long) "LapInfo__new_1")
+(defn LapInfo__new_1 [p_totalLaps]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (LapInfo__clinit))
+    (set! this (jnew jcid_LapInfo jsize_LapInfo))
+    (ignore (LapInfo__init_1 this p_totalLaps))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register LapInfo__m_add_0 (Fn [Long] Long) "LapInfo__m_add_0")
+(defn LapInfo__m_add_0 [this]
+  (do
+    (ignore (LapInfo__uset_numberOfLaps this (ji (Long.+ (LapInfo__uget_numberOfLaps this) 1l))))
+    0l))
+(register LapInfo__m_getCurrentLap_0 (Fn [Long] Long) "LapInfo__m_getCurrentLap_0")
+(defn LapInfo__m_getCurrentLap_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (LapInfo__uget_numberOfLaps this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LapInfo__m_getTotalLaps_0 (Fn [Long] Long) "LapInfo__m_getTotalLaps_0")
+(defn LapInfo__m_getTotalLaps_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (LapInfo__uget_totalLaps this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LapInfo__m_isDone_0 (Fn [Long] Long) "LapInfo__m_isDone_0")
+(defn LapInfo__m_isDone_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jb (not (Long.< (LapInfo__uget_numberOfLaps this) (LapInfo__uget_totalLaps this)))))
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LapInfo__m_toString_0 (Fn [Long] Long) "LapInfo__m_toString_0")
+(defn LapInfo__m_toString_0 [this]
+  (let-do [l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str "isDone: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendboolean_1__hZ l_stringBuffer (jm_isDone_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " CurrentLap: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer (jm_getCurrentLap_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " Total Laps: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer (jm_getTotalLaps_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

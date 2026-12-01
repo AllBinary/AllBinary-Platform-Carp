@@ -1,0 +1,118 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.image.filter
+; jclass ImageFileFilter extends FileFilter
+(def ImageFileFilter__sinit 0l)
+(register ImageFileFilter__clinit (Fn [] Long) "ImageFileFilter__clinit")
+(defn ImageFileFilter__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImageFileFilter__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImageFileFilter__sinit 1l)
+        (ignore (FileFilter__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageFileFilter__initFields (Fn [Long] Long) "ImageFileFilter__initFields")
+(defn ImageFileFilter__initFields [this]
+  0l)
+(register ImageFileFilter__init_0 (Fn [Long] Long) "ImageFileFilter__init_0")
+(defn ImageFileFilter__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (FileFilter__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (ImageFileFilter__initFields this))
+        (set! jx 1l)))
+    jret))
+(register ImageFileFilter__new_0 (Fn [] Long) "ImageFileFilter__new_0")
+(defn ImageFileFilter__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImageFileFilter__clinit))
+    (set! this (jnew jcid_ImageFileFilter jsize_ImageFileFilter))
+    (ignore (ImageFileFilter__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageFileFilter__m_accept_1__pO (Fn [Long Long] Long) "ImageFileFilter__m_accept_1__pO")
+(defn ImageFileFilter__m_accept_1__pO [this p_f]
+  (let-do [l_f 0l l_s 0l l_i 0l l_ext 0l jret 0l jx 0l]
+    (set! l_f p_f)
+    (when (jt (jm_isDirectory_0 l_f))
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_s (jm_getName_0 l_f))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_i (String__m_lastIndexOfChar_1 l_s 46l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (and (jt (jb (Long.> l_i 0l))) (jt (jb (Long.< l_i (ji (Long.- (jm_length_0 l_s) 1l))))))))
+        (do
+          (set! l_ext (jm_toLowerCase_0 (jm_substring_1__hI l_s (ji (Long.+ l_i 1l)))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (jt (jb (or (jt (jm_equals_1__hS l_ext (jr_str "jpg"))) (jt (jm_equals_1__hS l_ext (jr_str "jpeg"))))))
+              (do
+                (set! jret 1l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageFileFilter__m_getDescription_0 (Fn [Long] Long) "ImageFileFilter__m_getDescription_0")
+(defn ImageFileFilter__m_getDescription_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_str "Accepts .jpg and .jpeg files"))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

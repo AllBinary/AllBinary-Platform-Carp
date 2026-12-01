@@ -1,0 +1,559 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2006 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.layer.unit
+; jclass CollidableUnitBehavior extends CollidableRTSBehavior
+; jfield CollidableUnitBehavior layerPartialCellPositionsUtil simpleSteeringVisitor
+(def CollidableUnitBehavior__sinit 0l)
+(register CollidableUnitBehavior__clinit (Fn [] Long) "CollidableUnitBehavior__clinit")
+(defn CollidableUnitBehavior__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CollidableUnitBehavior__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CollidableUnitBehavior__sinit 1l)
+        (ignore (CollidableRTSBehavior__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableUnitBehavior__initFields (Fn [Long] Long) "CollidableUnitBehavior__initFields")
+(defn CollidableUnitBehavior__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (CollidableUnitBehavior__uset_layerPartialCellPositionsUtil this (LayerPartialCellPositionsUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CollidableUnitBehavior__uset_simpleSteeringVisitor this (SimpleSteeringVisitor__new_1 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableUnitBehavior__init_1 (Fn [Long Long] Long) "CollidableUnitBehavior__init_1")
+(defn CollidableUnitBehavior__init_1 [this p_collidable]
+  (let-do [l_collidable 0l jret 0l jx 0l]
+    (set! l_collidable p_collidable)
+    (ignore (CollidableRTSBehavior__init_1 this l_collidable))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CollidableUnitBehavior__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableUnitBehavior__new_1 (Fn [Long] Long) "CollidableUnitBehavior__new_1")
+(defn CollidableUnitBehavior__new_1 [p_collidable]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CollidableUnitBehavior__clinit))
+    (set! this (jnew jcid_CollidableUnitBehavior jsize_CollidableUnitBehavior))
+    (ignore (CollidableUnitBehavior__init_1 this p_collidable))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register CollidableUnitBehavior__m_collideNone_2__pOO (Fn [Long Long Long] Long) "CollidableUnitBehavior__m_collideNone_2__pOO")
+(defn CollidableUnitBehavior__m_collideNone_2__pOO [this p_ownerLayer p_collidableInterfaceCompositeInterface]
+  (let-do [l_ownerLayer 0l l_collidableInterfaceCompositeInterface 0l l_rtsLayer 0l jret 0l jx 0l]
+    (set! l_ownerLayer p_ownerLayer)
+    (set! l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface)
+    (ignore (jm_chase_2__hOO this l_ownerLayer l_collidableInterfaceCompositeInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_rtsLayer l_collidableInterfaceCompositeInterface)
+        (when (jt (jb (Long.= (jm_getType_0 l_rtsLayer) (UnitLayer__s_getStaticType_0))))
+          (do
+            (ignore (jm_collideUnit_2__hOO this l_ownerLayer l_rtsLayer))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableUnitBehavior__m_steer_2__pOO (Fn [Long Long Long] Long) "CollidableUnitBehavior__m_steer_2__pOO")
+(defn CollidableUnitBehavior__m_steer_2__pOO [this p_ownerLayer p_collidableInterfaceCompositeInterface]
+  (let-do [l_ownerLayer 0l l_collidableInterfaceCompositeInterface 0l l_ownerUnitLayer 0l l_unitLayer 0l l_angleInfo2 0l l_angleInfo 0l l_angle 0l jret 0l jx 0l]
+    (set! l_ownerLayer p_ownerLayer)
+    (set! l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface)
+    (set! l_ownerUnitLayer l_ownerLayer)
+    (set! l_unitLayer l_collidableInterfaceCompositeInterface)
+    (set! l_angleInfo2 (jm_getAngleInfoP_0 (jm_getRotationAnimationInterface_0 l_unitLayer)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_angleInfo (jm_getAngleInfoP_0 (jm_getRotationAnimationInterface_0 l_ownerUnitLayer)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_angle (ji (Long.- (jm_getAngle_0 l_angleInfo) (jm_getAngle_0 l_angleInfo2))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (or (jt (jb (Long.< l_angle 90l))) (jt (jb (Long.> l_angle 270l))))))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))
+        (when (jt (jb (or (jt (jb (not (Long.< l_angle 90l)))) (jt (jb (not (Long.> l_angle 270l)))))))
+          (do
+            (ignore (jm_add_1__hU (jm_getGameKeyEventList_0 l_ownerUnitLayer) (jm_getInstanceForKey_2__hOU (GameKeyEventFactory__s_getInstance_0) l_ownerUnitLayer (Canvas__sget_RIGHT))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_str "Error"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableUnitBehavior__m_chase_2__pOO (Fn [Long Long Long] Long) "CollidableUnitBehavior__m_chase_2__pOO")
+(defn CollidableUnitBehavior__m_chase_2__pOO [this p_ownerLayer p_collidableInterfaceCompositeInterface]
+  (let-do [l_ownerLayer 0l l_collidableInterfaceCompositeInterface 0l l_rtsLayer 0l l_ownerUnitLayer 0l l_list 0l jret 0l jx 0l]
+    (set! l_ownerLayer p_ownerLayer)
+    (set! l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface)
+    (set! l_rtsLayer l_collidableInterfaceCompositeInterface)
+    (when (jt (jb (Long.= (jm_getType_0 l_rtsLayer) (UnitLayer__s_getStaticType_0))))
+      (do
+        (when (jt (jnot (jm_contains_1__hO (jm_getList_0 (CollidableUnitBehavior__uget_simpleSteeringVisitor this)) l_collidableInterfaceCompositeInterface)))
+          (do
+            (ignore (jm_add_1__hO (jm_getList_0 (CollidableUnitBehavior__uget_simpleSteeringVisitor this)) l_collidableInterfaceCompositeInterface))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_ownerUnitLayer l_ownerLayer)
+            (set! l_list (jm_getSteeringVisitorList_0 (jm_getUnitWaypointBehavior_0 l_ownerUnitLayer)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_contains_1__hO l_list (CollidableUnitBehavior__uget_simpleSteeringVisitor this))))
+            (do
+              (ignore (jm_add_1__hO l_list (CollidableUnitBehavior__uget_simpleSteeringVisitor this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CollidableUnitBehavior__m_collideUnit_2__pOO (Fn [Long Long Long] Long) "CollidableUnitBehavior__m_collideUnit_2__pOO")
+(defn CollidableUnitBehavior__m_collideUnit_2__pOO [this p_ownerLayer p_unitLayer]
+  (let-do [l_ownerLayer 0l l_unitLayer 0l l_ownerUnitLayer 0l l_partialPositionList 0l l_geographicMapCompositeInterface 0l l_geographicMapInterface 0l l_basicGeographicMap 0l l_dropCellPositionHistory 0l l_tiledLayerUtil 0l l_tiledLayer 0l l_diff 0l l_x 0l l_y 0l jret 0l jx 0l]
+    (set! l_ownerLayer p_ownerLayer)
+    (set! l_unitLayer p_unitLayer)
+    (set! l_ownerUnitLayer l_ownerLayer)
+    (set! l_partialPositionList (UnitLayer__s_getPartialpositionlist_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_geographicMapCompositeInterface (jgetf_allBinaryGameLayerManagerP l_ownerUnitLayer))
+        (set! l_geographicMapInterface (jr_aget (jm_getGeographicMapInterface_0 l_geographicMapCompositeInterface) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_basicGeographicMap l_geographicMapInterface)
+        (set! l_dropCellPositionHistory (DropCellPositionHistory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_tiledLayerUtil (TiledLayerUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_tiledLayer (jm_getAllBinaryTiledLayer_0 l_basicGeographicMap))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (and (jt (jb (Long.< (jm_getXP_0 l_ownerLayer) (jm_getXP_0 l_unitLayer)))) (jt (jb (Long.> (jm_getX2_0 l_ownerLayer) (jm_getXP_0 l_unitLayer)))))))
+        (do
+          (set! l_diff (ji (Long.+ (jm_getWidth_0 l_ownerLayer) 1l)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_getAllDXY_5__hOOIIO (CollidableUnitBehavior__uget_layerPartialCellPositionsUtil this) l_basicGeographicMap l_ownerLayer (ji (Long.- 0l l_diff)) 0l l_partialPositionList))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jnot (jm_anyCellPositionWithDrop_1__hO l_dropCellPositionHistory l_partialPositionList)))
+              (do
+                (set! l_x (ji (Long.- (jm_getXP_0 l_unitLayer) l_diff)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_y (jm_getYP_0 l_ownerLayer))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_x (jm_keepOnMapX_3__hOII l_tiledLayerUtil l_tiledLayer l_x (jm_getWidth_0 l_ownerLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_y (jm_keepOnMapY_3__hOII l_tiledLayerUtil l_tiledLayer l_y (jm_getHeight_0 l_ownerLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setPosition_3__hIII l_ownerLayer l_x l_y (jm_getZP_0 l_ownerLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_getAllDXY_5__hOOIIO (CollidableUnitBehavior__uget_layerPartialCellPositionsUtil this) l_basicGeographicMap l_unitLayer l_diff 0l l_partialPositionList))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jnot (jm_anyCellPositionWithDrop_1__hO l_dropCellPositionHistory l_partialPositionList)))
+              (do
+                (set! l_x (ji (Long.+ (jm_getXP_0 l_unitLayer) l_diff)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_y (jm_getYP_0 l_unitLayer))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_x (jm_keepOnMapX_3__hOII l_tiledLayerUtil l_tiledLayer l_x (jm_getWidth_0 l_unitLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_y (jm_keepOnMapY_3__hOII l_tiledLayerUtil l_tiledLayer l_y (jm_getHeight_0 l_unitLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setPosition_3__hIII l_unitLayer l_x l_y (jm_getZP_0 l_unitLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (and (jt (jb (Long.< (jm_getYP_0 l_ownerLayer) (jm_getYP_0 l_unitLayer)))) (jt (jb (Long.> (jm_getY2_0 l_ownerLayer) (jm_getYP_0 l_unitLayer)))))))
+        (do
+          (set! l_diff (ji (Long.+ (jm_getHeight_0 l_ownerLayer) 1l)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_getAllDXY_5__hOOIIO (CollidableUnitBehavior__uget_layerPartialCellPositionsUtil this) l_basicGeographicMap l_ownerLayer 0l (ji (Long.- 0l l_diff)) l_partialPositionList))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jnot (jm_anyCellPositionWithDrop_1__hO l_dropCellPositionHistory l_partialPositionList)))
+              (do
+                (set! l_x (jm_getXP_0 l_ownerLayer))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_y (ji (Long.- (jm_getYP_0 l_unitLayer) l_diff)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_x (jm_keepOnMapX_3__hOII l_tiledLayerUtil l_tiledLayer l_x (jm_getWidth_0 l_ownerLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_y (jm_keepOnMapY_3__hOII l_tiledLayerUtil l_tiledLayer l_y (jm_getHeight_0 l_ownerLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setPosition_3__hIII l_ownerLayer l_x l_y (jm_getZP_0 l_ownerLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_getAllDXY_5__hOOIIO (CollidableUnitBehavior__uget_layerPartialCellPositionsUtil this) l_basicGeographicMap l_unitLayer 0l l_diff l_partialPositionList))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jnot (jm_anyCellPositionWithDrop_1__hO l_dropCellPositionHistory l_partialPositionList)))
+              (do
+                (set! l_x (jm_getXP_0 l_unitLayer))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_y (ji (Long.+ (jm_getYP_0 l_unitLayer) l_diff)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_x (jm_keepOnMapX_3__hOII l_tiledLayerUtil l_tiledLayer l_x (jm_getWidth_0 l_unitLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_y (jm_keepOnMapY_3__hOII l_tiledLayerUtil l_tiledLayer l_y (jm_getHeight_0 l_unitLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setPosition_3__hIII l_unitLayer l_x l_y (jm_getZP_0 l_unitLayer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass SimpleSteeringVisitor extends CollidableRTSBehavior
+; jfield SimpleSteeringVisitor jouter
+; jouter SimpleSteeringVisitor CollidableUnitBehavior
+(def SimpleSteeringVisitor__sinit 0l)
+(register SimpleSteeringVisitor__clinit (Fn [] Long) "SimpleSteeringVisitor__clinit")
+(defn SimpleSteeringVisitor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SimpleSteeringVisitor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SimpleSteeringVisitor__sinit 1l)
+        (ignore (CollidableRTSBehavior__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SimpleSteeringVisitor__initFields (Fn [Long] Long) "SimpleSteeringVisitor__initFields")
+(defn SimpleSteeringVisitor__initFields [this]
+  0l)
+(register SimpleSteeringVisitor__init_1 (Fn [Long Long] Long) "SimpleSteeringVisitor__init_1")
+(defn SimpleSteeringVisitor__init_1 [this p_jouter]
+  (let-do [jret 0l jx 0l]
+    (ignore (SimpleSteeringVisitor__uset_jouter this p_jouter))
+    (ignore (CollidableRTSBehavior__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (SimpleSteeringVisitor__initFields this))
+        (set! jx 1l)))
+    jret))
+(register SimpleSteeringVisitor__new_1 (Fn [Long] Long) "SimpleSteeringVisitor__new_1")
+(defn SimpleSteeringVisitor__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SimpleSteeringVisitor__clinit))
+    (set! this (jnew jcid_SimpleSteeringVisitor jsize_SimpleSteeringVisitor))
+    (ignore (SimpleSteeringVisitor__init_1 this p_jouter))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register CollidableUnitBehavior__m_visit_1__pO (Fn [Long Long] Long) "CollidableUnitBehavior__m_visit_1__pO")
+(defn CollidableUnitBehavior__m_visit_1__pO [this p_anyType]
+  (let-do [l_anyType 0l l_logUtil 0l l_ownerLayer 0l l_allbinaryLayer 0l l_clear 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (set! l_logUtil (LogUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_ownerLayer l_anyType)
+            (when (jt (jb (Long.> (jm_size_0 (jm_getList_0 this)) 0l)))
+              (do
+                (set! l_allbinaryLayer (jm_get_1__hI (jm_getList_0 this) 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_clear (jm_steer_2__hOO this l_ownerLayer l_allbinaryLayer))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt l_clear)
+                    (do
+                      (ignore (jm_clear_0 (jm_getList_0 this)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (set! jret (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+                          (set! jx 1l))))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! jret (jgetf_TRUE (BooleanFactory__s_getInstance_0)))
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_commonStrings (CommonStrings__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_4__hSOSU l_logUtil (jgetf_EXCEPTION l_commonStrings) this (jr_str "visit") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

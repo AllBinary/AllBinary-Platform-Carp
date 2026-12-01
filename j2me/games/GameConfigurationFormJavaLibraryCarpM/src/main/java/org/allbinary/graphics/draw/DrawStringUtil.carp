@@ -1,0 +1,233 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.graphics.draw
+; jclass DrawStringUtil extends Object
+; jfield DrawStringUtil EMPTY_STRING anchor
+(def DrawStringUtil__sinit 0l)
+(def DrawStringUtil__sv_instance 0l)
+(register DrawStringUtil__sget_instance (Fn [] Long) "DrawStringUtil__sget_instance")
+(defn DrawStringUtil__sget_instance []
+  (do
+    (ignore (DrawStringUtil__clinit))
+    DrawStringUtil__sv_instance))
+(register DrawStringUtil__sset_instance (Fn [Long] Long) "DrawStringUtil__sset_instance")
+(defn DrawStringUtil__sset_instance [v]
+  (do
+    (ignore (DrawStringUtil__clinit))
+    (set! DrawStringUtil__sv_instance v)
+    v))
+(register DrawStringUtil__clinit (Fn [] Long) "DrawStringUtil__clinit")
+(defn DrawStringUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= DrawStringUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! DrawStringUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! DrawStringUtil__sv_instance (DrawStringUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DrawStringUtil__initFields (Fn [Long] Long) "DrawStringUtil__initFields")
+(defn DrawStringUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (DrawStringUtil__uset_EMPTY_STRING this (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DrawStringUtil__uset_anchor this (Anchor__sget_TOP_LEFT)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DrawStringUtil__init_0 (Fn [Long] Long) "DrawStringUtil__init_0")
+(defn DrawStringUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (DrawStringUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register DrawStringUtil__new_0 (Fn [] Long) "DrawStringUtil__new_0")
+(defn DrawStringUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (DrawStringUtil__clinit))
+    (set! this (jnew jcid_DrawStringUtil jsize_DrawStringUtil))
+    (ignore (DrawStringUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register DrawStringUtil__s_getInstance_0 (Fn [] Long) "DrawStringUtil__s_getInstance_0")
+(defn DrawStringUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (DrawStringUtil__clinit))
+    (set! jret (DrawStringUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DrawStringUtil__m_drawCenterString_6__pOSIIII (Fn [Long Long Long Long Long Long Long] Long) "DrawStringUtil__m_drawCenterString_6__pOSIIII")
+(defn DrawStringUtil__m_drawCenterString_6__pOSIIII [this p_graphics p_string p_offset p_length p_x p_y]
+  (let-do [l_graphics 0l l_string 0l l_offset 0l l_length 0l l_x 0l l_y 0l l_width 0l l_e 0l jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (set! l_string p_string)
+    (set! l_offset p_offset)
+    (set! l_length p_length)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_width (jishr (jm_substringWidth_3__hSII (jm_getFont_0 l_graphics) l_string l_offset l_length) 1l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (ignore (jm_drawSubstring_6__hSIIIII l_graphics l_string l_offset l_length (ji (Long.- l_x l_width)) l_y (DrawStringUtil__uget_anchor this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jr_str "Exception: stringLength: ")) (jm_length_0 l_string)) (jr_str " offset: ")) l_offset) (jr_str " currentLength: ")) l_length)) this (jr_str "drawCenterString")))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DrawStringUtil__m_drawCenterStrings_6__pOAIIII (Fn [Long Long Long Long Long Long Long] Long) "DrawStringUtil__m_drawCenterStrings_6__pOAIIII")
+(defn DrawStringUtil__m_drawCenterStrings_6__pOAIIII [this p_graphics p_stringArray p_maxWidth p_charHeight p_x p_y]
+  (let-do [l_graphics 0l l_stringArray 0l l_maxWidth 0l l_charHeight 0l l_x 0l l_y 0l l_extraLines 0l l_index 0l jfirst_N69122 false l_string 0l l_width 0l l_minTotalLines 0l l_linePortion 0l l_offset 0l l_currentLength 0l l_size 0l jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (set! l_stringArray p_stringArray)
+    (set! l_maxWidth p_maxWidth)
+    (set! l_charHeight p_charHeight)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_extraLines 0l)
+    (set! l_index 0l)
+    (set! jfirst_N69122 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N69122)
+          (set! l_index (ji (Long.+ l_index 1l))))
+        (set! jfirst_N69122 false)
+        (when (not (jt (jb (Long.< l_index (jr_alen l_stringArray)))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_string (jr_aget l_stringArray l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_string (DrawStringUtil__uget_EMPTY_STRING this)))))
+            (do
+              (set! l_width (jm_stringWidth_1__hS (jm_getFont_0 l_graphics) l_string))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_minTotalLines 1l)
+                  (when (jt (jb (Long.> l_width l_maxWidth)))
+                    (set! l_minTotalLines (ji (Long.+ (jidiv l_width l_maxWidth) 1l))))
+                  (set! l_linePortion (jidiv (jm_length_0 l_string) l_minTotalLines))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_offset 0l)
+                  (set! l_currentLength l_linePortion)
+                  (set! l_size (jm_length_0 l_string))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (while (and (Long.= jx 0l) (jt (jb (Long.< l_offset l_size))))
+                    (do
+                      (when (jt (jb (Long.> (ji (Long.+ l_offset l_currentLength)) l_size)))
+                        (set! l_currentLength (ji (Long.- l_size l_offset))))
+                      (when (jt (jb (not (Long.= (ji (Long.+ l_offset l_currentLength)) l_size))))
+                        (do
+                          (while (jt (jb (and (jt (jb (Long.> l_currentLength 0l))) (jt (jb (not (Long.= (jm_charAt_1__hI (jr_aget l_stringArray l_index) (ji (Long.+ l_offset l_currentLength))) 32l)))))))
+                            (set! l_currentLength (ji (Long.- l_currentLength 1l))))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (when (jt (jb (not (Long.> l_currentLength 4l))))
+                              (set! l_currentLength l_linePortion)))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_drawCenterString_6__hOSIIII this l_graphics l_string l_offset l_currentLength l_x (ji (Long.+ l_y (ji (Long.* (ji (Long.+ l_index (let [jo1 l_extraLines] (do (set! l_extraLines (ji (Long.+ jo1 1l))) jo1)))) l_charHeight))))))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (set! l_offset (ji (Long.+ l_offset l_currentLength)))
+                          (set! l_currentLength l_linePortion)))))
+                  (when (Long.= jx 2l) (set! jx 0l))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (set! l_extraLines (ji (Long.- l_extraLines 1l)))))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

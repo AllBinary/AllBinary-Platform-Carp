@@ -1,0 +1,182 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.init.crypt.jcehelper
+; jclass BasicCryptUtil extends Object
+; jfield BasicCryptUtil logUtil tsUtil XML_START
+(def BasicCryptUtil__sinit 0l)
+(def BasicCryptUtil__sv_instance 0l)
+(register BasicCryptUtil__sget_instance (Fn [] Long) "BasicCryptUtil__sget_instance")
+(defn BasicCryptUtil__sget_instance []
+  (do
+    (ignore (BasicCryptUtil__clinit))
+    BasicCryptUtil__sv_instance))
+(register BasicCryptUtil__sset_instance (Fn [Long] Long) "BasicCryptUtil__sset_instance")
+(defn BasicCryptUtil__sset_instance [v]
+  (do
+    (ignore (BasicCryptUtil__clinit))
+    (set! BasicCryptUtil__sv_instance v)
+    v))
+(register BasicCryptUtil__clinit (Fn [] Long) "BasicCryptUtil__clinit")
+(defn BasicCryptUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicCryptUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicCryptUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! BasicCryptUtil__sv_instance (BasicCryptUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicCryptUtil__initFields (Fn [Long] Long) "BasicCryptUtil__initFields")
+(defn BasicCryptUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicCryptUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicCryptUtil__uset_tsUtil this (TsUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicCryptUtil__uset_XML_START this (jr_str "<?xml")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicCryptUtil__init_0 (Fn [Long] Long) "BasicCryptUtil__init_0")
+(defn BasicCryptUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (BasicCryptUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register BasicCryptUtil__new_0 (Fn [] Long) "BasicCryptUtil__new_0")
+(defn BasicCryptUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicCryptUtil__clinit))
+    (set! this (jnew jcid_BasicCryptUtil jsize_BasicCryptUtil))
+    (ignore (BasicCryptUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicCryptUtil__s_getInstance_0 (Fn [] Long) "BasicCryptUtil__s_getInstance_0")
+(defn BasicCryptUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicCryptUtil__clinit))
+    (set! jret (BasicCryptUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicCryptUtil__m_getDecryptedInputStream_2__pOO (Fn [Long Long Long] Long) "BasicCryptUtil__m_getDecryptedInputStream_2__pOO")
+(defn BasicCryptUtil__m_getDecryptedInputStream_2__pOO [this p_inputStream p_cryptInterface]
+  (let-do [l_inputStream 0l l_cryptInterface 0l l_buffer 0l l_ch 0l l_decrypted 0l l_decryptedString 0l l_index 0l jret 0l jx 0l]
+    (set! l_inputStream p_inputStream)
+    (set! l_cryptInterface p_cryptInterface)
+    (set! l_buffer (ByteArrayOutputStream__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_ch 0l)
+        (while (and (Long.= jx 0l) (jt 1l))
+          (do
+            (set! l_ch (jm_read_0 l_inputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= l_ch -1l)))
+                (set! jx 2l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_write_1__hI l_buffer l_ch))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_decrypted (jm_decrypt_1__hU l_cryptInterface (jm_toByteArray_0 l_buffer)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_decryptedString (jr_newString1 l_decrypted))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (jm_indexOf_1__hS l_decryptedString (BasicCryptUtil__uget_XML_START this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> l_index 0l)))
+        (do
+          (set! l_decryptedString (jm_substring_1__hI l_decryptedString l_index))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (ByteArrayInputStream__new_1 (jm_getByteArray_1__hS (BasicCryptUtil__uget_tsUtil this) l_decryptedString)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

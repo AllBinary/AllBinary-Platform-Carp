@@ -1,0 +1,169 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security.licensing
+; jclass MobileClientInformation extends AbeClientInformation
+(def MobileClientInformation__sinit 0l)
+(def MobileClientInformation__sv_DESC 0l)
+(register MobileClientInformation__sget_DESC (Fn [] Long) "MobileClientInformation__sget_DESC")
+(defn MobileClientInformation__sget_DESC []
+  (do
+    (ignore (MobileClientInformation__clinit))
+    MobileClientInformation__sv_DESC))
+(register MobileClientInformation__sset_DESC (Fn [Long] Long) "MobileClientInformation__sset_DESC")
+(defn MobileClientInformation__sset_DESC [v]
+  (do
+    (ignore (MobileClientInformation__clinit))
+    (set! MobileClientInformation__sv_DESC v)
+    v))
+(def MobileClientInformation__sv_ANDROID_DESC 0l)
+(register MobileClientInformation__sget_ANDROID_DESC (Fn [] Long) "MobileClientInformation__sget_ANDROID_DESC")
+(defn MobileClientInformation__sget_ANDROID_DESC []
+  (do
+    (ignore (MobileClientInformation__clinit))
+    MobileClientInformation__sv_ANDROID_DESC))
+(register MobileClientInformation__sset_ANDROID_DESC (Fn [Long] Long) "MobileClientInformation__sset_ANDROID_DESC")
+(defn MobileClientInformation__sset_ANDROID_DESC [v]
+  (do
+    (ignore (MobileClientInformation__clinit))
+    (set! MobileClientInformation__sv_ANDROID_DESC v)
+    v))
+(register MobileClientInformation__clinit (Fn [] Long) "MobileClientInformation__clinit")
+(defn MobileClientInformation__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MobileClientInformation__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MobileClientInformation__sinit 1l)
+        (ignore (AbeClientInformation__clinit))
+        (set! MobileClientInformation__sv_DESC (jr_str "Mobile"))
+        (set! MobileClientInformation__sv_ANDROID_DESC (jr_concat (jr_str "Android") (MobileClientInformation__sget_DESC)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MobileClientInformation__initFields (Fn [Long] Long) "MobileClientInformation__initFields")
+(defn MobileClientInformation__initFields [this]
+  0l)
+(register MobileClientInformation__init_4 (Fn [Long Long Long Long Long] Long) "MobileClientInformation__init_4")
+(defn MobileClientInformation__init_4 [this p_name p_version p_specialName p_shortName]
+  (let-do [l_name 0l l_version 0l l_specialName 0l l_shortName 0l l_string 0l l_number 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! l_version p_version)
+    (set! l_specialName p_specialName)
+    (set! l_shortName p_shortName)
+    (ignore (AbeClientInformation__init_4 this l_name l_version (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) l_specialName) (jgetf_SPACE (CommonSeps__s_getInstance_0))) (jm_get_0 (PartnerIdentifierFileUtil__s_getInstance_0)))) l_shortName))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MobileClientInformation__initFields this))
+        (set! l_string (jm_getSpecialName_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_number (jm_substring_1__hI l_string (ji (Long.- (jm_length_0 l_string) 1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= (Integer__s_getInteger_1__hS l_number) 0l)))
+        (do
+          (ignore (jm_setHardSale_1__hZ this 0l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_commonStrings (CommonStrings__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jm_isHardSale_0 this))
+        (do
+          (ignore (jm_putF_3__hSOS (MobileClientInformation__uget_logUtil this) (jr_str "Use Hard Coded Selling") this (jgetf_CONSTRUCTOR l_commonStrings)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (ignore (jm_putF_3__hSOS (MobileClientInformation__uget_logUtil this) (jr_str "Don't Use Hard Coded Selling") this (jgetf_CONSTRUCTOR l_commonStrings)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MobileClientInformation__new_4 (Fn [Long Long Long Long] Long) "MobileClientInformation__new_4")
+(defn MobileClientInformation__new_4 [p_name p_version p_specialName p_shortName]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MobileClientInformation__clinit))
+    (set! this (jnew jcid_MobileClientInformation jsize_MobileClientInformation))
+    (ignore (MobileClientInformation__init_4 this p_name p_version p_specialName p_shortName))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MobileClientInformation__m_toHashtable_0 (Fn [Long] Long) "MobileClientInformation__m_toHashtable_0")
+(defn MobileClientInformation__m_toHashtable_0 [this]
+  (let-do [l_hashtable 0l l_registrationConfiguration 0l jret 0l jx 0l]
+    (set! l_hashtable (AbeClientInformation__m_toHashtable_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_registrationConfiguration (RegistrationConfiguration__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashtable (jgetf_NAME l_registrationConfiguration) (jm_getRegistrationCode_0 l_registrationConfiguration)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_hashtable)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,401 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.animation
+; jclass PolygonRasterizer extends Object
+(def PolygonRasterizer__sinit 0l)
+(def PolygonRasterizer__sv_instance 0l)
+(register PolygonRasterizer__sget_instance (Fn [] Long) "PolygonRasterizer__sget_instance")
+(defn PolygonRasterizer__sget_instance []
+  (do
+    (ignore (PolygonRasterizer__clinit))
+    PolygonRasterizer__sv_instance))
+(register PolygonRasterizer__sset_instance (Fn [Long] Long) "PolygonRasterizer__sset_instance")
+(defn PolygonRasterizer__sset_instance [v]
+  (do
+    (ignore (PolygonRasterizer__clinit))
+    (set! PolygonRasterizer__sv_instance v)
+    v))
+(register PolygonRasterizer__clinit (Fn [] Long) "PolygonRasterizer__clinit")
+(defn PolygonRasterizer__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PolygonRasterizer__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PolygonRasterizer__sinit 1l)
+        (ignore (Object__clinit))
+        (set! PolygonRasterizer__sv_instance (PolygonRasterizer__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PolygonRasterizer__initFields (Fn [Long] Long) "PolygonRasterizer__initFields")
+(defn PolygonRasterizer__initFields [this]
+  0l)
+(register PolygonRasterizer__init_0 (Fn [Long] Long) "PolygonRasterizer__init_0")
+(defn PolygonRasterizer__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (PolygonRasterizer__initFields this))
+        (set! jx 1l)))
+    jret))
+(register PolygonRasterizer__new_0 (Fn [] Long) "PolygonRasterizer__new_0")
+(defn PolygonRasterizer__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PolygonRasterizer__clinit))
+    (set! this (jnew jcid_PolygonRasterizer jsize_PolygonRasterizer))
+    (ignore (PolygonRasterizer__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PolygonRasterizer__s_getInstance_0 (Fn [] Long) "PolygonRasterizer__s_getInstance_0")
+(defn PolygonRasterizer__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (PolygonRasterizer__clinit))
+    (set! jret (PolygonRasterizer__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PolygonRasterizer__m_getPixelBuffer_6__pSAAAII (Fn [Long Long Long Long Long Long Long] Long) "PolygonRasterizer__m_getPixelBuffer_6__pSAAAII")
+(defn PolygonRasterizer__m_getPixelBuffer_6__pSAAAII [this p_svgPath p_pathX p_pathY p_pixelBuffer p_width p_height]
+  (let-do [l_svgPath 0l l_pathX 0l l_pathY 0l l_pixelBuffer 0l l_width 0l l_height 0l l_pointCount 0l l_i 0l jfirst_N66157 false jret 0l jx 0l]
+    (set! l_svgPath p_svgPath)
+    (set! l_pathX p_pathX)
+    (set! l_pathY p_pathY)
+    (set! l_pixelBuffer p_pixelBuffer)
+    (set! l_width p_width)
+    (set! l_height p_height)
+    (set! l_pointCount (PathParser__s_parsePath_4__hSAAI l_svgPath l_pathX l_pathY (jr_alen l_pathX)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_i 0l)
+        (set! jfirst_N66157 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N66157)
+              (set! l_i (ji (Long.+ l_i 1l))))
+            (set! jfirst_N66157 false)
+            (when (not (jt (jb (Long.< l_i (jr_alen l_pixelBuffer)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_pixelBuffer l_i (ji 4294967295l)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_fillPolygon_7__hAAIAIII (PolygonRasterizer__s_getInstance_0) l_pathX l_pathY l_pointCount l_pixelBuffer l_width l_height (ji 4294902015l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_pixelBuffer)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PolygonRasterizer__m_fillPolygon_7__pAAIAIII (Fn [Long Long Long Long Long Long Long Long] Long) "PolygonRasterizer__m_fillPolygon_7__pAAIAIII")
+(defn PolygonRasterizer__m_fillPolygon_7__pAAIAIII [this p_polyX p_polyY p_numPoints p_buffer p_width p_height p_colorRGB]
+  (let-do [l_polyX 0l l_polyY 0l l_numPoints 0l l_buffer 0l l_width 0l l_height 0l l_colorRGB 0l l_fixedPoint 0l l_x 0l l_y 0l l_minY 0l l_maxY 0l l_i 0l jfirst_N66767 false l_scanlineX 0l l_scanY 0l jfirst_N67285 false l_intersectCount 0l jfirst_N67320 false l_next 0l l_x1 0l l_y1 0l l_x2 0l l_y2 0l l_interX 0l jfirst_N67922 false l_j 0l jfirst_N67930 false l_temp 0l jfirst_N68281 false l_startX 0l l_endX 0l l_rowOffset 0l l_pixelX 0l jfirst_N68566 false jret 0l jx 0l]
+    (set! l_polyX p_polyX)
+    (set! l_polyY p_polyY)
+    (set! l_numPoints p_numPoints)
+    (set! l_buffer p_buffer)
+    (set! l_width p_width)
+    (set! l_height p_height)
+    (set! l_colorRGB p_colorRGB)
+    (when (jt (jb (Long.< l_numPoints 3l)))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_fixedPoint (FixedPoint__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_x (jr_newArray l_numPoints))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_y (jr_newArray l_numPoints))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_minY l_height)
+        (set! l_maxY 0l)
+        (set! l_i 0l)
+        (set! jfirst_N66767 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N66767)
+              (set! l_i (ji (Long.+ l_i 1l))))
+            (set! jfirst_N66767 false)
+            (when (not (jt (jb (Long.< l_i l_numPoints))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_x l_i (jm_toInt_1__hI l_fixedPoint (jr_aget l_polyX l_i))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_y l_i (jm_toInt_1__hI l_fixedPoint (jr_aget l_polyY l_i))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.< (jr_aget l_y l_i) l_minY)))
+                (do
+                  (set! l_minY (jr_aget l_y l_i))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.> (jr_aget l_y l_i) l_maxY)))
+                (do
+                  (set! l_maxY (jr_aget l_y l_i))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (when (jt (jb (Long.< l_minY 0l)))
+          (set! l_minY 0l))
+        (when (jt (jb (not (Long.< l_maxY l_height))))
+          (set! l_maxY (ji (Long.- l_height 1l))))
+        (set! l_scanlineX (jr_newArray l_numPoints))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_scanY l_minY)
+        (set! jfirst_N67285 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N67285)
+              (set! l_scanY (ji (Long.+ l_scanY 1l))))
+            (set! jfirst_N67285 false)
+            (when (not (jt (jb (not (Long.> l_scanY l_maxY)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_intersectCount 0l)
+                (set! l_i 0l)
+                (set! jfirst_N67320 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (when (not jfirst_N67320)
+                      (set! l_i (ji (Long.+ l_i 1l))))
+                    (set! jfirst_N67320 false)
+                    (when (not (jt (jb (Long.< l_i l_numPoints))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_next (jirem (ji (Long.+ l_i 1l)) l_numPoints))
+                        (set! l_x1 (jr_aget l_x l_i))
+                        (set! l_y1 (jr_aget l_y l_i))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_x2 (jr_aget l_x l_next))
+                        (set! l_y2 (jr_aget l_y l_next))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (when (jt (jb (or (jt (jb (and (jt (jb (Long.< l_y1 l_scanY))) (jt (jb (not (Long.< l_y2 l_scanY))))))) (jt (jb (and (jt (jb (Long.< l_y2 l_scanY))) (jt (jb (not (Long.< l_y1 l_scanY))))))))))
+                        (when (jt (jb (not (Long.= l_y2 l_y1))))
+                          (do
+                            (set! l_interX (ji (Long.+ l_x1 (jidiv (ji (Long.* (ji (Long.- l_scanY l_y1)) (ji (Long.- l_x2 l_x1)))) (ji (Long.- l_y2 l_y1))))))
+                            (ignore (jr_aset l_scanlineX (let [jo1 l_intersectCount] (do (set! l_intersectCount (ji (Long.+ jo1 1l))) jo1)) l_interX))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_i 0l)
+                (set! jfirst_N67922 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (when (not jfirst_N67922)
+                      (set! l_i (ji (Long.+ l_i 1l))))
+                    (set! jfirst_N67922 false)
+                    (when (not (jt (jb (Long.< l_i (ji (Long.- l_intersectCount 1l))))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_j (ji (Long.+ l_i 1l)))
+                        (set! jfirst_N67930 true)
+                        (while (Long.= jx 0l)
+                          (do
+                            (when (not jfirst_N67930)
+                              (set! l_j (ji (Long.+ l_j 1l))))
+                            (set! jfirst_N67930 false)
+                            (when (not (jt (jb (Long.< l_j l_intersectCount))))
+                              (set! jx 2l))
+                            (when (Long.= jx 0l)
+                              (when (jt (jb (Long.> (jr_aget l_scanlineX l_i) (jr_aget l_scanlineX l_j))))
+                                (do
+                                  (set! l_temp (jr_aget l_scanlineX l_i))
+                                  (when (not (Long.= jexc 0l))
+                                    (set! jx 2l))
+                                  (when (Long.= jx 0l)
+                                    (do
+                                      (ignore (jr_aset l_scanlineX l_i (jr_aget l_scanlineX l_j)))
+                                      (when (not (Long.= jexc 0l))
+                                        (set! jx 2l))))
+                                  (when (Long.= jx 0l)
+                                    (do
+                                      (ignore (jr_aset l_scanlineX l_j l_temp))
+                                      (when (not (Long.= jexc 0l))
+                                        (set! jx 2l)))))))))
+                        (when (Long.= jx 2l) (set! jx 0l))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_i 0l)
+                (set! jfirst_N68281 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (when (not jfirst_N68281)
+                      (set! l_i (ji (Long.+ l_i 2l))))
+                    (set! jfirst_N68281 false)
+                    (when (not (jt (jb (Long.< l_i l_intersectCount))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (when (jt (jb (not (Long.< (ji (Long.+ l_i 1l)) l_intersectCount))))
+                        (set! jx 2l)))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_startX (jr_aget l_scanlineX l_i))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_endX (jr_aget l_scanlineX (ji (Long.+ l_i 1l))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (when (jt (jb (Long.< l_startX 0l)))
+                          (set! l_startX 0l))
+                        (when (jt (jb (not (Long.< l_endX l_width))))
+                          (set! l_endX (ji (Long.- l_width 1l))))
+                        (set! l_rowOffset (ji (Long.* l_scanY l_width)))
+                        (set! l_pixelX l_startX)
+                        (set! jfirst_N68566 true)
+                        (while (Long.= jx 0l)
+                          (do
+                            (when (not jfirst_N68566)
+                              (set! l_pixelX (ji (Long.+ l_pixelX 1l))))
+                            (set! jfirst_N68566 false)
+                            (when (not (jt (jb (not (Long.> l_pixelX l_endX)))))
+                              (set! jx 2l))
+                            (when (Long.= jx 0l)
+                              (do
+                                (ignore (jr_aset l_buffer (ji (Long.+ l_rowOffset l_pixelX)) l_colorRGB))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))))))
+                        (when (Long.= jx 2l) (set! jx 0l))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PolygonRasterizer__m_main_1__pA (Fn [Long Long] Long) "PolygonRasterizer__m_main_1__pA")
+(defn PolygonRasterizer__m_main_1__pA [this p_args]
+  (let-do [l_args 0l l_width 0l l_height 0l l_pathX 0l l_pathY 0l l_pixelBuffer 0l l_svgPath 0l jret 0l jx 0l]
+    (set! l_args p_args)
+    (set! l_width 100l)
+    (set! l_height 100l)
+    (set! l_pathX (jr_newArray 200l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_pathY (jr_newArray 200l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_pixelBuffer (jr_newArray (ji (Long.* l_width l_height))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_svgPath (jr_str "M 32.139812,81.554575 14.450128,74.294372 V 50.000034 25.705697 l 17.73231,-7.268329 C 41.935209,14.439788 49.953112,11.168898 50,11.168723 c 0.04689,-1.74e-4 8.064791,3.270238 17.817562,7.267583 l 17.73231,7.267899 V 50 74.295795 l -17.73231,7.2679 c -9.752771,3.997344 -17.789855,7.264116 -17.860188,7.259492 -0.07033,-0.0046 -8.088235,-3.275499 -17.817562,-7.268612 z"))
+        (ignore (jm_getPixelBuffer_6__hSAAAII (PolygonRasterizer__s_getInstance_0) l_svgPath l_pathX l_pathY l_pixelBuffer l_width l_height))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

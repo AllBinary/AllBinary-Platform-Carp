@@ -1,0 +1,268 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage admin.taghelpers
+; jclass WorkFlowRequestHelper extends ModifyTable
+; jfield WorkFlowRequestHelper logUtil abeClientInformation workFlowInterface
+(def WorkFlowRequestHelper__sinit 0l)
+(register WorkFlowRequestHelper__clinit (Fn [] Long) "WorkFlowRequestHelper__clinit")
+(defn WorkFlowRequestHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= WorkFlowRequestHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! WorkFlowRequestHelper__sinit 1l)
+        (ignore (ModifyTable__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkFlowRequestHelper__initFields (Fn [Long] Long) "WorkFlowRequestHelper__initFields")
+(defn WorkFlowRequestHelper__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (WorkFlowRequestHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (WorkFlowRequestHelper__uset_abeClientInformation this (ServiceClientInformationInterfaceFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkFlowRequestHelper__init_2 (Fn [Long Long Long] Long) "WorkFlowRequestHelper__init_2")
+(defn WorkFlowRequestHelper__init_2 [this p_hashMap p_pageContext]
+  (let-do [l_hashMap 0l l_pageContext 0l jret 0l jx 0l]
+    (set! l_hashMap p_hashMap)
+    (set! l_pageContext p_pageContext)
+    (ignore (ModifyTable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (WorkFlowRequestHelper__initFields this))
+        (ignore (WorkFlowRequestHelper__uset_workFlowInterface this (jm_getInstance_3__hOOO (NewWorkFlowFactory__s_getInstance_0) (WorkFlowRequestHelper__uget_abeClientInformation this) l_hashMap l_pageContext)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkFlowRequestHelper__new_2 (Fn [Long Long] Long) "WorkFlowRequestHelper__new_2")
+(defn WorkFlowRequestHelper__new_2 [p_hashMap p_pageContext]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (WorkFlowRequestHelper__clinit))
+    (set! this (jnew jcid_WorkFlowRequestHelper jsize_WorkFlowRequestHelper))
+    (ignore (WorkFlowRequestHelper__init_2 this p_hashMap p_pageContext))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register WorkFlowRequestHelper__m_delete_0 (Fn [Long] Long) "WorkFlowRequestHelper__m_delete_0")
+(defn WorkFlowRequestHelper__m_delete_0 [this]
+  (let-do [l_stringUtil 0l l_success 0l l_e 0l l_error 0l l_e2 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_stringUtil (StringUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_delete_2__hSS (jm_create2_0 (WorkFlowEntityFactory__s_getInstance_0)) (jm_getName_0 (WorkFlowRequestHelper__uget_workFlowInterface this)) (jgetf_EMPTY_STRING l_stringUtil)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jr_concat (jr_concat (jr_concat (jr_concat (jr_str "Successfully Removed the workflow with ") (jgetf_NAME (WorkFlowData__s_getInstance_0))) (jr_str "= ")) (jm_getName_0 (WorkFlowRequestHelper__uget_workFlowInterface this))) (jr_str " from ")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (WorkFlowRequestHelper__uget_logUtil this) l_success this (jr_str "delete()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (while (Long.= jx 0l)
+            (do
+              (set! l_error (jr_concat (jr_concat (jr_concat (jr_concat (jr_str "Failed to remove workflow with ") (jgetf_NAME (WorkFlowData__s_getInstance_0))) (jr_str "= ")) (jm_getName_0 (WorkFlowRequestHelper__uget_workFlowInterface this))) (jr_str " from ")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+                  (do
+                    (ignore (jm_put_4__hSOSU (WorkFlowRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (WorkFlowRequestHelper__uget_commonStrings this)) this (jr_str "delete()") l_e))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jthrow (Exception__new_1 l_e)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (set! jx 2l))))
+          (when (Long.= jx 2l) (set! jx 0l))
+          (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+            (do
+              (set! l_e2 jexc)
+              (set! jexc 0l)
+              (set! l_error (jr_str "Failed to get data from workflowinterface to set error string"))
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_put_4__hSOSU (WorkFlowRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (WorkFlowRequestHelper__uget_commonStrings this)) this (jr_str "delete()") l_e2))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret l_error)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkFlowRequestHelper__m_insert_0 (Fn [Long] Long) "WorkFlowRequestHelper__m_insert_0")
+(defn WorkFlowRequestHelper__m_insert_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "New User Successfully added to the Users Table"))
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_putF_3__hSOS (WorkFlowRequestHelper__uget_logUtil this) l_success this (jr_str "add()")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to add User"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (WorkFlowRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (WorkFlowRequestHelper__uget_commonStrings this)) this (jr_str "add()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkFlowRequestHelper__m_update_0 (Fn [Long] Long) "WorkFlowRequestHelper__m_update_0")
+(defn WorkFlowRequestHelper__m_update_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Updated WorkFlow Successfully"))
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_putF_3__hSOS (WorkFlowRequestHelper__uget_logUtil this) l_success this (jr_str "update()")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to update WorkFlow"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (WorkFlowRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (WorkFlowRequestHelper__uget_commonStrings this)) this (jr_str "update()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

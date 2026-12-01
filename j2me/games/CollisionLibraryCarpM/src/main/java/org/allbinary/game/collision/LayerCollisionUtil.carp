@@ -1,0 +1,130 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.collision
+; jclass LayerCollisionUtil extends Object
+; jfield LayerCollisionUtil collisionProcessor
+(def LayerCollisionUtil__sinit 0l)
+(def LayerCollisionUtil__sv_instance 0l)
+(register LayerCollisionUtil__sget_instance (Fn [] Long) "LayerCollisionUtil__sget_instance")
+(defn LayerCollisionUtil__sget_instance []
+  (do
+    (ignore (LayerCollisionUtil__clinit))
+    LayerCollisionUtil__sv_instance))
+(register LayerCollisionUtil__sset_instance (Fn [Long] Long) "LayerCollisionUtil__sset_instance")
+(defn LayerCollisionUtil__sset_instance [v]
+  (do
+    (ignore (LayerCollisionUtil__clinit))
+    (set! LayerCollisionUtil__sv_instance v)
+    v))
+(register LayerCollisionUtil__clinit (Fn [] Long) "LayerCollisionUtil__clinit")
+(defn LayerCollisionUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= LayerCollisionUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! LayerCollisionUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! LayerCollisionUtil__sv_instance (LayerCollisionUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LayerCollisionUtil__initFields (Fn [Long] Long) "LayerCollisionUtil__initFields")
+(defn LayerCollisionUtil__initFields [this]
+  0l)
+(register LayerCollisionUtil__s_getInstance_0 (Fn [] Long) "LayerCollisionUtil__s_getInstance_0")
+(defn LayerCollisionUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (LayerCollisionUtil__clinit))
+    (set! jret (LayerCollisionUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LayerCollisionUtil__init_0 (Fn [Long] Long) "LayerCollisionUtil__init_0")
+(defn LayerCollisionUtil__init_0 [this]
+  (let-do [l_features 0l l_gameFeatureFactory 0l jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LayerCollisionUtil__initFields this))
+        (set! l_features (Features__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_gameFeatureFactory (GameFeatureFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (and (jt (jm_isAnyThreed_0 (OpenGLFeatureUtil__s_getInstance_0))) (jt (jnot (jm_isFeature_1__hU l_features (jgetf_COLLISIONS_FORCED_TWO_DIMENSIONAL l_gameFeatureFactory)))))))
+        (do
+          (ignore (LayerCollisionUtil__uset_collisionProcessor this (CollisionThreedProcessor__new_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (ignore (LayerCollisionUtil__uset_collisionProcessor this (Collision2DProcessor__new_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LayerCollisionUtil__new_0 (Fn [] Long) "LayerCollisionUtil__new_0")
+(defn LayerCollisionUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (LayerCollisionUtil__clinit))
+    (set! this (jnew jcid_LayerCollisionUtil jsize_LayerCollisionUtil))
+    (ignore (LayerCollisionUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register LayerCollisionUtil__m_isCollision_2__pOO (Fn [Long Long Long] Long) "LayerCollisionUtil__m_isCollision_2__pOO")
+(defn LayerCollisionUtil__m_isCollision_2__pOO [this p_myLayer p_myLayer2]
+  (let-do [l_myLayer 0l l_myLayer2 0l jret 0l jx 0l]
+    (set! l_myLayer p_myLayer)
+    (set! l_myLayer2 p_myLayer2)
+    (set! jret (jm_isCollision_2__hOO (LayerCollisionUtil__uget_collisionProcessor this) l_myLayer l_myLayer2))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

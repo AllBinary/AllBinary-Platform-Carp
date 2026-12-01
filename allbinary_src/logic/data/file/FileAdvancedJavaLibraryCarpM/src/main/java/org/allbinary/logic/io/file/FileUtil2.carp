@@ -1,0 +1,152 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2022 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io.file
+; jclass FileUtil2 extends Object
+; jfield FileUtil2 logUtil commonStrings streamUtil
+(def FileUtil2__sinit 0l)
+(def FileUtil2__sv_instance 0l)
+(register FileUtil2__sget_instance (Fn [] Long) "FileUtil2__sget_instance")
+(defn FileUtil2__sget_instance []
+  (do
+    (ignore (FileUtil2__clinit))
+    FileUtil2__sv_instance))
+(register FileUtil2__sset_instance (Fn [Long] Long) "FileUtil2__sset_instance")
+(defn FileUtil2__sset_instance [v]
+  (do
+    (ignore (FileUtil2__clinit))
+    (set! FileUtil2__sv_instance v)
+    v))
+(register FileUtil2__clinit (Fn [] Long) "FileUtil2__clinit")
+(defn FileUtil2__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FileUtil2__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FileUtil2__sinit 1l)
+        (ignore (Object__clinit))
+        (set! FileUtil2__sv_instance (FileUtil2__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil2__initFields (Fn [Long] Long) "FileUtil2__initFields")
+(defn FileUtil2__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (FileUtil2__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil2__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil2__uset_streamUtil this (StreamUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil2__s_getInstance_0 (Fn [] Long) "FileUtil2__s_getInstance_0")
+(defn FileUtil2__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (FileUtil2__clinit))
+    (set! jret (FileUtil2__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil2__init_0 (Fn [Long] Long) "FileUtil2__init_0")
+(defn FileUtil2__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil2__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil2__new_0 (Fn [] Long) "FileUtil2__new_0")
+(defn FileUtil2__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FileUtil2__clinit))
+    (set! this (jnew jcid_FileUtil2 jsize_FileUtil2))
+    (ignore (FileUtil2__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register FileUtil2__m_loadFileAsList_3__pOIA (Fn [Long Long Long Long] Long) "FileUtil2__m_loadFileAsList_3__pOIA")
+(defn FileUtil2__m_loadFileAsList_3__pOIA [this p_file p_max p_byteArray1]
+  (let-do [l_file 0l l_max 0l l_byteArray1 0l l_inputStream 0l l_e 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_max p_max)
+    (set! l_byteArray1 p_byteArray1)
+    (set! l_inputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (FileUtil2__uget_logUtil this) (jgetf_EXCEPTION (FileUtil2__uget_commonStrings this)) this (jgetf_ADD (FileUtil2__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_loadFileAsList_3__hOIA (SimpleFileUtil__s_getInstance_0) l_inputStream l_max l_byteArray1))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

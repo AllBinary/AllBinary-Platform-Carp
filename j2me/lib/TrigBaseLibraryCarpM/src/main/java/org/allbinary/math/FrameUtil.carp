@@ -1,0 +1,142 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.math
+; jclass FrameUtil extends Object
+(def FrameUtil__sinit 0l)
+(def FrameUtil__sv_instance 0l)
+(register FrameUtil__sget_instance (Fn [] Long) "FrameUtil__sget_instance")
+(defn FrameUtil__sget_instance []
+  (do
+    (ignore (FrameUtil__clinit))
+    FrameUtil__sv_instance))
+(register FrameUtil__sset_instance (Fn [Long] Long) "FrameUtil__sset_instance")
+(defn FrameUtil__sset_instance [v]
+  (do
+    (ignore (FrameUtil__clinit))
+    (set! FrameUtil__sv_instance v)
+    v))
+(register FrameUtil__clinit (Fn [] Long) "FrameUtil__clinit")
+(defn FrameUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FrameUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FrameUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! FrameUtil__sv_instance (FrameUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FrameUtil__initFields (Fn [Long] Long) "FrameUtil__initFields")
+(defn FrameUtil__initFields [this]
+  0l)
+(register FrameUtil__s_getInstance_0 (Fn [] Long) "FrameUtil__s_getInstance_0")
+(defn FrameUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (FrameUtil__clinit))
+    (set! jret (FrameUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FrameUtil__init_0 (Fn [Long] Long) "FrameUtil__init_0")
+(defn FrameUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FrameUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FrameUtil__new_0 (Fn [] Long) "FrameUtil__new_0")
+(defn FrameUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FrameUtil__clinit))
+    (set! this (jnew jcid_FrameUtil jsize_FrameUtil))
+    (ignore (FrameUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register FrameUtil__m_getFrameForAngle_2__pII (Fn [Long Long Long] Long) "FrameUtil__m_getFrameForAngle_2__pII")
+(defn FrameUtil__m_getFrameForAngle_2__pII [this p_angle p_angleIncrement]
+  (let-do [l_angle 0l l_angleIncrement 0l jret 0l jx 0l]
+    (set! l_angle p_angle)
+    (set! l_angleIncrement p_angleIncrement)
+    (set! jret (jidiv (jm_adjustAngleToFrameAngle_1__hI this l_angle) l_angleIncrement))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FrameUtil__m_getFrameAngle_2__pII (Fn [Long Long Long] Long) "FrameUtil__m_getFrameAngle_2__pII")
+(defn FrameUtil__m_getFrameAngle_2__pII [this p_frame p_angleIncrement]
+  (let-do [l_frame 0l l_angleIncrement 0l l_frameAngle 0l jret 0l jx 0l]
+    (set! l_frame p_frame)
+    (set! l_angleIncrement p_angleIncrement)
+    (set! l_frameAngle (ji (Long.- (ji (Long.* l_angleIncrement l_frame)) 90l)))
+    (set! jret (jm_adjustAngleToFrameAngle_1__hI this l_frameAngle))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FrameUtil__m_adjustAngleToFrameAngle_1__pI (Fn [Long Long] Long) "FrameUtil__m_adjustAngleToFrameAngle_1__pI")
+(defn FrameUtil__m_adjustAngleToFrameAngle_1__pI [this p_currentAngle]
+  (let-do [l_currentAngle 0l l_angleFactory 0l jret 0l jx 0l]
+    (set! l_currentAngle p_currentAngle)
+    (set! l_angleFactory (AngleFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (when (jt (jb (Long.> l_currentAngle 359l)))
+          (do
+            (set! l_currentAngle (ji (Long.- l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory))))
+            (while (jt (jb (Long.> l_currentAngle 359l)))
+              (set! l_currentAngle (ji (Long.- l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory)))))))
+        (when (jt (jb (Long.< l_currentAngle 0l)))
+          (do
+            (set! l_currentAngle (ji (Long.+ l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory))))
+            (while (jt (jb (Long.< l_currentAngle 0l)))
+              (set! l_currentAngle (ji (Long.+ l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory)))))))
+        (set! jret l_currentAngle)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,170 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.os.linux
+; jclass LinuxOperatingSystemFactory extends Object
+; jfield LinuxOperatingSystemFactory logUtil
+(def LinuxOperatingSystemFactory__sinit 0l)
+(def LinuxOperatingSystemFactory__sv_instance 0l)
+(register LinuxOperatingSystemFactory__sget_instance (Fn [] Long) "LinuxOperatingSystemFactory__sget_instance")
+(defn LinuxOperatingSystemFactory__sget_instance []
+  (do
+    (ignore (LinuxOperatingSystemFactory__clinit))
+    LinuxOperatingSystemFactory__sv_instance))
+(register LinuxOperatingSystemFactory__sset_instance (Fn [Long] Long) "LinuxOperatingSystemFactory__sset_instance")
+(defn LinuxOperatingSystemFactory__sset_instance [v]
+  (do
+    (ignore (LinuxOperatingSystemFactory__clinit))
+    (set! LinuxOperatingSystemFactory__sv_instance v)
+    v))
+(register LinuxOperatingSystemFactory__clinit (Fn [] Long) "LinuxOperatingSystemFactory__clinit")
+(defn LinuxOperatingSystemFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= LinuxOperatingSystemFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! LinuxOperatingSystemFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! LinuxOperatingSystemFactory__sv_instance (LinuxOperatingSystemFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LinuxOperatingSystemFactory__initFields (Fn [Long] Long) "LinuxOperatingSystemFactory__initFields")
+(defn LinuxOperatingSystemFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (LinuxOperatingSystemFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LinuxOperatingSystemFactory__s_getInstance_0 (Fn [] Long) "LinuxOperatingSystemFactory__s_getInstance_0")
+(defn LinuxOperatingSystemFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (LinuxOperatingSystemFactory__clinit))
+    (set! jret (LinuxOperatingSystemFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LinuxOperatingSystemFactory__init_0 (Fn [Long] Long) "LinuxOperatingSystemFactory__init_0")
+(defn LinuxOperatingSystemFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LinuxOperatingSystemFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LinuxOperatingSystemFactory__new_0 (Fn [] Long) "LinuxOperatingSystemFactory__new_0")
+(defn LinuxOperatingSystemFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (LinuxOperatingSystemFactory__clinit))
+    (set! this (jnew jcid_LinuxOperatingSystemFactory jsize_LinuxOperatingSystemFactory))
+    (ignore (LinuxOperatingSystemFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 (Fn [Long] Long) "LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0")
+(defn LinuxOperatingSystemFactory__m_getOperatingSystemInstance_0 [this]
+  (let-do [l_operatingSystems 0l l_osName 0l l_operatingSystemInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_operatingSystems (OperatingSystems__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_osName (jm_getName_0 (SystemProperties__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_operatingSystemInterface 0l)
+            (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_LINUX l_operatingSystems)) 0l)))
+              (do
+                (set! l_operatingSystemInterface (LinuxOS__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l)))
+              (if (jt (jm_isUnknownSpecificOSAllowed_0 l_operatingSystems))
+                (do
+                  (set! l_operatingSystemInterface (LinuxOS__new_0))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))
+                (do
+                  (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Specific Linux OS Not Supported: ") l_osName))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_operatingSystemInterface)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FACTORYERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (set! l_commonStrings (CommonStrings__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (LinuxOperatingSystemFactory__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_GET_INSTANCE l_commonStrings) l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (NoOperatingSystem__sget_NO_OPERATING_SYSTEM))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

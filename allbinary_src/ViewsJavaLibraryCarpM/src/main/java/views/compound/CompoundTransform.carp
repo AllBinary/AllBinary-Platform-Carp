@@ -1,0 +1,120 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.compound
+; jclass CompoundTransform extends AbTransformer
+; jfield CompoundTransform logUtil abeClientInformation
+(def CompoundTransform__sinit 0l)
+(register CompoundTransform__clinit (Fn [] Long) "CompoundTransform__clinit")
+(defn CompoundTransform__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CompoundTransform__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CompoundTransform__sinit 1l)
+        (ignore (AbTransformer__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CompoundTransform__initFields (Fn [Long] Long) "CompoundTransform__initFields")
+(defn CompoundTransform__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (CompoundTransform__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CompoundTransform__uset_abeClientInformation this (ServiceClientInformationInterfaceFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CompoundTransform__init_1 (Fn [Long Long] Long) "CompoundTransform__init_1")
+(defn CompoundTransform__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l l_objectConfig 0l l_templateInputStream 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (AbTransformer__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CompoundTransform__initFields this))
+        (ignore (jm_setURIResolver_1__hO this (StoreUriResolver__new_2 (jm_getTransformInfoInterface_0 this) (jm_getURIResolver_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_objectConfig (CompoundContextTransformInfoObjectConfig__new_3 (CompoundTransform__uget_abeClientInformation this) (jm_getTransformInfoInterface_0 this) (jm_toXmlDoc_0 (jm_getObjectConfigInterface_0 (jm_getTransformInfoInterface_0 this)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+        (do
+          (ignore (jm_putF_3__hSOS (CompoundTransform__uget_logUtil this) (jr_concat (jr_str &(jr_cstr [10l 79l 98l 106l 101l 99l 116l 67l 111l 110l 102l 105l 103l 58l 32l 10l])) (jm_toString_0 l_objectConfig)) this (jgetf_CONSTRUCTOR (CompoundTransform__uget_commonStrings this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_templateInputStream (jm_createInputStream_0 l_objectConfig))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setInputStream_1__hO this l_templateInputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CompoundTransform__new_1 (Fn [Long] Long) "CompoundTransform__new_1")
+(defn CompoundTransform__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CompoundTransform__clinit))
+    (set! this (jnew jcid_CompoundTransform jsize_CompoundTransform))
+    (ignore (CompoundTransform__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+

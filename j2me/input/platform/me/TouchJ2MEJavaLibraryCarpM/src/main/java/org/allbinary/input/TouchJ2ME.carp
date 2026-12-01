@@ -1,0 +1,221 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input
+; jclass TouchJ2ME extends Object
+; jfield TouchJ2ME logUtil DEVICE_ID motionRecognizer
+(def TouchJ2ME__sinit 0l)
+(register TouchJ2ME__clinit (Fn [] Long) "TouchJ2ME__clinit")
+(defn TouchJ2ME__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TouchJ2ME__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TouchJ2ME__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TouchJ2ME__initFields (Fn [Long] Long) "TouchJ2ME__initFields")
+(defn TouchJ2ME__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (TouchJ2ME__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TouchJ2ME__uset_DEVICE_ID this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TouchJ2ME__uset_motionRecognizer this (AllMotionRecognizer__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TouchJ2ME__init_0 (Fn [Long] Long) "TouchJ2ME__init_0")
+(defn TouchJ2ME__init_0 [this]
+  (let-do [l_motionGesturesHandler 0l jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TouchJ2ME__initFields this))
+        (set! l_motionGesturesHandler (jm_getMotionGesturesHandler_0 (jm_getMotionGestureRecognizer_0 (TouchJ2ME__uget_motionRecognizer this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addListenerInterface_1__hO l_motionGesturesHandler (GameMotionGestureListener__new_1 (MotionGestureReceiveInterfaceFactory__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TouchJ2ME__new_0 (Fn [] Long) "TouchJ2ME__new_0")
+(defn TouchJ2ME__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TouchJ2ME__clinit))
+    (set! this (jnew jcid_TouchJ2ME jsize_TouchJ2ME))
+    (ignore (TouchJ2ME__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TouchJ2ME__m_pointerDragged_2__pII (Fn [Long Long Long] Long) "TouchJ2ME__m_pointerDragged_2__pII")
+(defn TouchJ2ME__m_pointerDragged_2__pII [this p_x p_y]
+  (let-do [l_x 0l l_y 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_processDraggedMotionEvent_4__hIIII (TouchJ2ME__uget_motionRecognizer this) l_x l_y (TouchJ2ME__uget_DEVICE_ID this) 0l))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (set! l_commonStrings (CommonStrings__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_4__hSOSU (TouchJ2ME__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "pointerDragged") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TouchJ2ME__m_pointerPressed_2__pII (Fn [Long Long Long] Long) "TouchJ2ME__m_pointerPressed_2__pII")
+(defn TouchJ2ME__m_pointerPressed_2__pII [this p_x p_y]
+  (let-do [l_x 0l l_y 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_processStartMotionEvent_4__hIIII (TouchJ2ME__uget_motionRecognizer this) l_x l_y (TouchJ2ME__uget_DEVICE_ID this) 0l))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (set! l_commonStrings (CommonStrings__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_4__hSOSU (TouchJ2ME__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "pointerPressed") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TouchJ2ME__m_pointerReleased_2__pII (Fn [Long Long Long] Long) "TouchJ2ME__m_pointerReleased_2__pII")
+(defn TouchJ2ME__m_pointerReleased_2__pII [this p_x p_y]
+  (let-do [l_x 0l l_y 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_processEndMotionEvent_4__hIIII (TouchJ2ME__uget_motionRecognizer this) l_x l_y (TouchJ2ME__uget_DEVICE_ID this) 0l))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (set! l_commonStrings (CommonStrings__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_4__hSOSU (TouchJ2ME__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "pointerReleased") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,935 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.automation.actions.script.condition
+; jclass BasicProfileActionScriptCondition extends ProfileActionScriptItem implements ProfileActionScriptConditionInterface
+; jfield BasicProfileActionScriptCondition logUtil profileActionProcessorInterfaceVector profileActionConditionInterfaceVector
+(def BasicProfileActionScriptCondition__sinit 0l)
+(register BasicProfileActionScriptCondition__clinit (Fn [] Long) "BasicProfileActionScriptCondition__clinit")
+(defn BasicProfileActionScriptCondition__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicProfileActionScriptCondition__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicProfileActionScriptCondition__sinit 1l)
+        (ignore (ProfileActionScriptItem__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__initFields (Fn [Long] Long) "BasicProfileActionScriptCondition__initFields")
+(defn BasicProfileActionScriptCondition__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicProfileActionScriptCondition__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__init_2 (Fn [Long Long Long] Long) "BasicProfileActionScriptCondition__init_2")
+(defn BasicProfileActionScriptCondition__init_2 [this p_label p_node]
+  (let-do [l_label 0l l_node 0l l_nodeList 0l l_index 0l jfirst_N72305 false l_actionItemNode 0l jret 0l jx 0l]
+    (set! l_label p_label)
+    (set! l_node p_node)
+    (ignore (ProfileActionScriptItem__init_2 this l_label l_node))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicProfileActionScriptCondition__initFields this))
+        (ignore (jm_init_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_nodeList (jm_getChildNodes_0 l_node))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N72305 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N72305)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N72305 false)
+            (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_actionItemNode (jm_item_1__hI l_nodeList l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= (jm_getNodeType_0 l_actionItemNode) (Node__sget_ELEMENT_NODE))))
+                (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_actionItemNode) (GenericProfileActionScriptConditionData__sget_NAME)) 0l)))
+                  (do
+                    (ignore (jm_addCondition_1__hU this (ProfileActionScriptConditionFactory__s_getInstance_1__hO l_actionItemNode)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))
+                  (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_actionItemNode) (GenericProfileActionScriptInputData__sget_NAME)) 0l)))
+                    (do
+                      (ignore (jm_addProcessor_1__hU this (ProfileActionScriptInputFactory__s_getInstance_1__hO l_actionItemNode)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))
+                    (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_actionItemNode) (GenericProfileActionScriptOutputData__sget_NAME)) 0l)))
+                      (do
+                        (ignore (jm_addProcessor_1__hU this (ProfileActionScriptOutputFactory__s_getInstance_1__hO l_actionItemNode)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__new_2 (Fn [Long Long] Long) "BasicProfileActionScriptCondition__new_2")
+(defn BasicProfileActionScriptCondition__new_2 [p_label p_node]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicProfileActionScriptCondition__clinit))
+    (set! this (jnew jcid_BasicProfileActionScriptCondition jsize_BasicProfileActionScriptCondition))
+    (ignore (BasicProfileActionScriptCondition__init_2 this p_label p_node))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO")
+(defn BasicProfileActionScriptCondition__m_addProcessorNodes_1__pO [this p_node]
+  (let-do [l_node 0l l_nodeList 0l l_index 0l jfirst_N72930 false l_processorActionItemNode 0l jret 0l jx 0l]
+    (set! l_node p_node)
+    (set! l_nodeList (jm_getChildNodes_0 l_node))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N72930 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N72930)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N72930 false)
+            (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_processorActionItemNode (jm_item_1__hI l_nodeList l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_processorActionItemNode) (GenericProfileActionScriptInputData__sget_NAME)) 0l)))
+                (do
+                  (ignore (jm_addProcessor_1__hU this (ProfileActionScriptInputFactory__s_getInstance_1__hO l_processorActionItemNode)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))
+                (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_processorActionItemNode) (GenericProfileActionScriptOutputData__sget_NAME)) 0l)))
+                  (do
+                    (ignore (jm_addProcessor_1__hU this (ProfileActionScriptOutputFactory__s_getInstance_1__hO l_processorActionItemNode)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__init_1 (Fn [Long Long] Long) "BasicProfileActionScriptCondition__init_1")
+(defn BasicProfileActionScriptCondition__init_1 [this p_label]
+  (let-do [l_label 0l jret 0l jx 0l]
+    (set! l_label p_label)
+    (ignore (ProfileActionScriptItem__init_1 this l_label))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicProfileActionScriptCondition__initFields this))
+        (ignore (jm_init_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__new_1 (Fn [Long] Long) "BasicProfileActionScriptCondition__new_1")
+(defn BasicProfileActionScriptCondition__new_1 [p_label]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicProfileActionScriptCondition__clinit))
+    (set! this (jnew jcid_BasicProfileActionScriptCondition jsize_BasicProfileActionScriptCondition))
+    (ignore (BasicProfileActionScriptCondition__init_1 this p_label))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_init_0 (Fn [Long] Long) "BasicProfileActionScriptCondition__m_init_0")
+(defn BasicProfileActionScriptCondition__m_init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_setProfileActionProcessorInterfaceVector_1__hO this (BasicArrayListD__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setProfileActionConditionInterfaceVector_1__hO this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO (jm_getJPopupMenu_0 this) (jm_getConditionJPopupMenu_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO (jm_getJPopupMenu_0 this) (jm_getInputJPopupMenu_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO (jm_getJPopupMenu_0 this) (jm_getOutputJPopupMenu_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_getConditionJPopupMenu_0 (Fn [Long] Long) "BasicProfileActionScriptCondition__m_getConditionJPopupMenu_0")
+(defn BasicProfileActionScriptCondition__m_getConditionJPopupMenu_0 [this]
+  (let-do [l_jMenu 0l l_jMenuItemColorAt 0l l_jMenuItemAlways 0l l_jMenuItemTimeInterval 0l jret 0l jx 0l]
+    (set! l_jMenu (JMenu__new_1 (BasicProfileActionScriptCondition__uget_NEW_CONDITION this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_jMenuItemColorAt (JMenuItem__new_1 (BasicProfileActionScriptCondition__uget_NEW_COLOR_AT this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_jMenuItemAlways (JMenuItem__new_1 (BasicProfileActionScriptCondition__uget_NEW_ALWAYS this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_jMenuItemTimeInterval (JMenuItem__new_1 (BasicProfileActionScriptCondition__uget_NEW_TIME_INTERVAL this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addActionListener_1__hO l_jMenuItemColorAt this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addActionListener_1__hO l_jMenuItemAlways this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addActionListener_1__hO l_jMenuItemTimeInterval this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO l_jMenu l_jMenuItemColorAt))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO l_jMenu l_jMenuItemAlways))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO l_jMenu l_jMenuItemTimeInterval))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_jMenu)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_getInputJPopupMenu_0 (Fn [Long] Long) "BasicProfileActionScriptCondition__m_getInputJPopupMenu_0")
+(defn BasicProfileActionScriptCondition__m_getInputJPopupMenu_0 [this]
+  (let-do [l_jMenu 0l l_jMenuItemKey 0l l_jMenuItemMouse 0l l_jMenuItemJoystick 0l jret 0l jx 0l]
+    (set! l_jMenu (JMenu__new_1 (BasicProfileActionScriptCondition__uget_NEW_INPUT this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_jMenuItemKey (JMenuItem__new_1 (BasicProfileActionScriptCondition__uget_NEW_KEY_INPUT this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_jMenuItemMouse (JMenuItem__new_1 (BasicProfileActionScriptCondition__uget_NEW_MOUSE_INPUT this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_jMenuItemJoystick (JMenuItem__new_1 (BasicProfileActionScriptCondition__uget_NEW_JOYSTICK_INPUT this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addActionListener_1__hO l_jMenuItemKey this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addActionListener_1__hO l_jMenuItemMouse this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addActionListener_1__hO l_jMenuItemJoystick this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO l_jMenu l_jMenuItemKey))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO l_jMenu l_jMenuItemMouse))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO l_jMenu l_jMenuItemJoystick))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_jMenu)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_getOutputJPopupMenu_0 (Fn [Long] Long) "BasicProfileActionScriptCondition__m_getOutputJPopupMenu_0")
+(defn BasicProfileActionScriptCondition__m_getOutputJPopupMenu_0 [this]
+  (let-do [l_jMenu 0l l_jMenuItemImage 0l jret 0l jx 0l]
+    (set! l_jMenu (JMenu__new_1 (BasicProfileActionScriptCondition__uget_NEW_OUTPUT this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_jMenuItemImage (JMenuItem__new_1 (BasicProfileActionScriptCondition__uget_NEW_IMAGE_OUTPUT this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addActionListener_1__hO l_jMenuItemImage this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO l_jMenu l_jMenuItemImage))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_jMenu)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_addProcessor_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_addProcessor_1__pO")
+(defn BasicProfileActionScriptCondition__m_addProcessor_1__pO [this p_profileActionProcessorInterface]
+  (let-do [l_profileActionProcessorInterface 0l jret 0l jx 0l]
+    (set! l_profileActionProcessorInterface p_profileActionProcessorInterface)
+    (ignore (jm_putF_3__hSOS (BasicProfileActionScriptCondition__uget_logUtil this) (jgetf_START (BasicProfileActionScriptCondition__uget_commonStrings this)) this (jr_str "addInput")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO (jm_getProfileActionProcessorInterfaceVector_0 this) l_profileActionProcessorInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO this l_profileActionProcessorInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_removeProcessor_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_removeProcessor_1__pO")
+(defn BasicProfileActionScriptCondition__m_removeProcessor_1__pO [this p_profileActionProcessorInterface]
+  (let-do [l_profileActionProcessorInterface 0l jret 0l jx 0l]
+    (set! l_profileActionProcessorInterface p_profileActionProcessorInterface)
+    (ignore (jm_putF_3__hSOS (BasicProfileActionScriptCondition__uget_logUtil this) (jgetf_START (BasicProfileActionScriptCondition__uget_commonStrings this)) this (jr_str "removeInput")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_remove_1__hO (jm_getProfileActionProcessorInterfaceVector_0 this) l_profileActionProcessorInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_remove_1__hO this l_profileActionProcessorInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_removeCondition_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_removeCondition_1__pO")
+(defn BasicProfileActionScriptCondition__m_removeCondition_1__pO [this p_profileActionScriptNodeInterface]
+  (let-do [l_profileActionScriptNodeInterface 0l jret 0l jx 0l]
+    (set! l_profileActionScriptNodeInterface p_profileActionScriptNodeInterface)
+    (ignore (jm_putF_3__hSOS (BasicProfileActionScriptCondition__uget_logUtil this) (jgetf_START (BasicProfileActionScriptCondition__uget_commonStrings this)) this (jr_str "removeCondition")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_remove_1__hO (jm_getProfileActionConditionInterfaceVector_0 this) l_profileActionScriptNodeInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_remove_1__hO this l_profileActionScriptNodeInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_addCondition_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_addCondition_1__pO")
+(defn BasicProfileActionScriptCondition__m_addCondition_1__pO [this p_profileActionScriptNodeInterface]
+  (let-do [l_profileActionScriptNodeInterface 0l jret 0l jx 0l]
+    (set! l_profileActionScriptNodeInterface p_profileActionScriptNodeInterface)
+    (ignore (jm_putF_3__hSOS (BasicProfileActionScriptCondition__uget_logUtil this) (jgetf_START (BasicProfileActionScriptCondition__uget_commonStrings this)) this (jr_str "addCondition")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO (jm_getProfileActionConditionInterfaceVector_0 this) l_profileActionScriptNodeInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO this l_profileActionScriptNodeInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_toXmlNode_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_toXmlNode_1__pO")
+(defn BasicProfileActionScriptCondition__m_toXmlNode_1__pO [this p_document]
+  (let-do [l_document 0l l_node 0l l_profileActionConditionInterfaceVector 0l l_size 0l l_index 0l jfirst_N75417 false l_profileActionConditionInterface 0l l_profileActionProcessorInterfaceVector 0l l_size2 0l jfirst_N75698 false l_profileActionProcessorInterface 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! l_node (jm_createElement_1__hS l_document (GenericProfileActionScriptConditionData__sget_NAME)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_profileActionConditionInterfaceVector (jm_getProfileActionConditionInterfaceVector_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_profileActionConditionInterfaceVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N75417 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N75417)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N75417 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_profileActionConditionInterface (jm_get_1__hI l_profileActionConditionInterfaceVector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO l_profileActionConditionInterface l_document)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_profileActionProcessorInterfaceVector (jm_getProfileActionProcessorInterfaceVector_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size2 (jm_size_0 l_profileActionProcessorInterfaceVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N75698 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N75698)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N75698 false)
+            (when (not (jt (jb (Long.< l_index l_size2))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_profileActionProcessorInterface (jm_get_1__hI l_profileActionProcessorInterfaceVector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO l_profileActionProcessorInterface l_document)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_node)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_getProfileActionConditionInterfaceVector_0 (Fn [Long] Long) "BasicProfileActionScriptCondition__m_getProfileActionConditionInterfaceVector_0")
+(defn BasicProfileActionScriptCondition__m_getProfileActionConditionInterfaceVector_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicProfileActionScriptCondition__uget_profileActionConditionInterfaceVector this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_setProfileActionConditionInterfaceVector_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_setProfileActionConditionInterfaceVector_1__pO")
+(defn BasicProfileActionScriptCondition__m_setProfileActionConditionInterfaceVector_1__pO [this p_profileActionConditionInterfaceVector]
+  (let-do [l_profileActionConditionInterfaceVector 0l]
+    (set! l_profileActionConditionInterfaceVector p_profileActionConditionInterfaceVector)
+    (ignore (BasicProfileActionScriptCondition__uset_profileActionConditionInterfaceVector this l_profileActionConditionInterfaceVector))
+    0l))
+(register BasicProfileActionScriptCondition__m_actionPerformed_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_actionPerformed_1__pO")
+(defn BasicProfileActionScriptCondition__m_actionPerformed_1__pO [this p_actionEvent]
+  (let-do [l_actionEvent 0l l_profileActionScriptNodeInterface 0l l_e 0l jret 0l jx 0l]
+    (set! l_actionEvent p_actionEvent)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (ProfileActionScriptItem__m_actionPerformed_1__hO this l_actionEvent))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (jb (Long.= (jm_compareTo_1__hU (jm_getActionCommand_0 l_actionEvent) (BasicProfileActionScriptCondition__uget_DELETE this)) 0l)))
+            (when (jt (jb (jisa (jclass (jm_getParent_0 this)) jcid_ProfileActionScriptNodeInterface)))
+              (do
+                (set! l_profileActionScriptNodeInterface (jm_getParent_0 this))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_removeCondition_1__hO l_profileActionScriptNodeInterface this))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_updateJTree_0 (jm_getJTreeInterface_0 (JTreeInterfaceFactory__s_getInstance_0))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (if (jt (jb (Long.= (jm_compareTo_1__hU (jm_getActionCommand_0 l_actionEvent) (BasicProfileActionScriptCondition__uget_NEW_COLOR_AT this)) 0l)))
+              (do
+                (ignore (jm_addCondition_1__hO this (ColorAtActionScriptCondition__new_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_updateTree_0 this))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (if (jt (jb (Long.= (jm_compareTo_1__hU (jm_getActionCommand_0 l_actionEvent) (BasicProfileActionScriptCondition__uget_NEW_ALWAYS this)) 0l)))
+                (do
+                  (ignore (jm_addCondition_1__hO this (AlwaysActionScriptCondition__new_0)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_updateTree_0 this))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))
+                (if (jt (jb (Long.= (jm_compareTo_1__hU (jm_getActionCommand_0 l_actionEvent) (BasicProfileActionScriptCondition__uget_NEW_TIME_INTERVAL this)) 0l)))
+                  (do
+                    (ignore (jm_addCondition_1__hO this (TimeIntervalActionScriptCondition__new_0)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_updateTree_0 this))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))
+                  (if (jt (jb (Long.= (jm_compareTo_1__hU (jm_getActionCommand_0 l_actionEvent) (BasicProfileActionScriptCondition__uget_NEW_KEY_INPUT this)) 0l)))
+                    (do
+                      (ignore (jm_addProcessor_1__hO this (KeyboardActionScriptInput__new_0)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_updateTree_0 this))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))
+                    (if (jt (jb (Long.= (jm_compareTo_1__hU (jm_getActionCommand_0 l_actionEvent) (BasicProfileActionScriptCondition__uget_NEW_MOUSE_INPUT this)) 0l)))
+                      (do
+                        (ignore (jm_addProcessor_1__hO this (MouseActionScriptInput__new_0)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_updateTree_0 this))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))
+                      (when (jt (jb (Long.= (jm_compareTo_1__hU (jm_getActionCommand_0 l_actionEvent) (BasicProfileActionScriptCondition__uget_NEW_IMAGE_OUTPUT this)) 0l)))
+                        (do
+                          (ignore (jm_addProcessor_1__hO this (ImageActionScriptOutput__new_0)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_updateTree_0 this))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l)))))))))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (BasicProfileActionScriptCondition__uget_logUtil this) (jr_str "Error") this (jr_str "actionPerformed") l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_getProfileActionProcessorInterfaceVector_0 (Fn [Long] Long) "BasicProfileActionScriptCondition__m_getProfileActionProcessorInterfaceVector_0")
+(defn BasicProfileActionScriptCondition__m_getProfileActionProcessorInterfaceVector_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicProfileActionScriptCondition__uget_profileActionProcessorInterfaceVector this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_setProfileActionProcessorInterfaceVector_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_setProfileActionProcessorInterfaceVector_1__pO")
+(defn BasicProfileActionScriptCondition__m_setProfileActionProcessorInterfaceVector_1__pO [this p_profileActionProcessorInterfaceVector]
+  (let-do [l_profileActionProcessorInterfaceVector 0l]
+    (set! l_profileActionProcessorInterfaceVector p_profileActionProcessorInterfaceVector)
+    (ignore (BasicProfileActionScriptCondition__uset_profileActionProcessorInterfaceVector this l_profileActionProcessorInterfaceVector))
+    0l))
+(register BasicProfileActionScriptCondition__m_updateTree_0 (Fn [Long] Long) "BasicProfileActionScriptCondition__m_updateTree_0")
+(defn BasicProfileActionScriptCondition__m_updateTree_0 [this]
+  (let-do [l_treePath 0l jret 0l jx 0l]
+    (ignore (jm_updateJTree_0 (jm_getJTreeInterface_0 (JTreeInterfaceFactory__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_treePath (TreePath__new_1 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_expandPath_1__hO (jm_getActionScriptJTree_0 (jm_getJTreeInterface_0 (JTreeInterfaceFactory__s_getInstance_0))) l_treePath))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_shouldProcess_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_shouldProcess_1__pO")
+(defn BasicProfileActionScriptCondition__m_shouldProcess_1__pO [this p_frame]
+  (let-do [l_frame 0l l_profileActionConditionInterfaceVector 0l l_size 0l l_index 0l jfirst_N77408 false l_profileActionScriptConditionInterface 0l jret 0l jx 0l]
+    (set! l_frame p_frame)
+    (set! l_profileActionConditionInterfaceVector (jm_getProfileActionConditionInterfaceVector_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_profileActionConditionInterfaceVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N77408 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N77408)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N77408 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_profileActionScriptConditionInterface (jm_get_1__hI l_profileActionConditionInterfaceVector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jnot (jm_shouldProcess_1__hO l_profileActionScriptConditionInterface l_frame)))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicProfileActionScriptCondition__m_process_1__pO (Fn [Long Long] Long) "BasicProfileActionScriptCondition__m_process_1__pO")
+(defn BasicProfileActionScriptCondition__m_process_1__pO [this p_frame]
+  (let-do [l_frame 0l l_profileActionProcessorInterfaceVector 0l l_size 0l l_index 0l jfirst_N77883 false l_profileActionScriptProcessorInterface 0l jret 0l jx 0l]
+    (set! l_frame p_frame)
+    (ignore (jm_putF_3__hSOS (BasicProfileActionScriptCondition__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jr_str "Start - Processing ")) (jm_size_0 (jm_getProfileActionProcessorInterfaceVector_0 this))) (jr_str " inputs"))) this (jgetf_PROCESS (BasicProfileActionScriptCondition__uget_commonStrings this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_profileActionProcessorInterfaceVector (jm_getProfileActionProcessorInterfaceVector_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_profileActionProcessorInterfaceVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N77883 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N77883)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N77883 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_profileActionScriptProcessorInterface (jm_get_1__hI l_profileActionProcessorInterfaceVector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_process_1__hO l_profileActionScriptProcessorInterface l_frame))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

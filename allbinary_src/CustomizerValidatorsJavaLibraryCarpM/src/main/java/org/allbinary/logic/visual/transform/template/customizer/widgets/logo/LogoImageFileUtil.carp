@@ -1,0 +1,125 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.visual.transform.template.customizer.widgets.logo
+; jclass LogoImageFileUtil extends Object
+; jfield LogoImageFileUtil directory fileName imageFileAbPath
+(def LogoImageFileUtil__sinit 0l)
+(register LogoImageFileUtil__clinit (Fn [] Long) "LogoImageFileUtil__clinit")
+(defn LogoImageFileUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= LogoImageFileUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! LogoImageFileUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LogoImageFileUtil__initFields (Fn [Long] Long) "LogoImageFileUtil__initFields")
+(defn LogoImageFileUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (LogoImageFileUtil__uset_directory this (Directory__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LogoImageFileUtil__init_2 (Fn [Long Long Long] Long) "LogoImageFileUtil__init_2")
+(defn LogoImageFileUtil__init_2 [this p_imageAbPath p_imageFile]
+  (let-do [l_imageAbPath 0l l_imageFile 0l jret 0l jx 0l]
+    (set! l_imageAbPath p_imageAbPath)
+    (set! l_imageFile p_imageFile)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LogoImageFileUtil__initFields this))
+        (ignore (LogoImageFileUtil__uset_fileName this l_imageFile))
+        (ignore (LogoImageFileUtil__uset_imageFileAbPath this l_imageAbPath))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LogoImageFileUtil__new_2 (Fn [Long Long] Long) "LogoImageFileUtil__new_2")
+(defn LogoImageFileUtil__new_2 [p_imageAbPath p_imageFile]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (LogoImageFileUtil__clinit))
+    (set! this (jnew jcid_LogoImageFileUtil jsize_LogoImageFileUtil))
+    (ignore (LogoImageFileUtil__init_2 this p_imageAbPath p_imageFile))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register LogoImageFileUtil__m_saveFiles_1__pO (Fn [Long Long] Long) "LogoImageFileUtil__m_saveFiles_1__pO")
+(defn LogoImageFileUtil__m_saveFiles_1__pO [this p_fileItem]
+  (let-do [l_fileItem 0l l_originalImageFile 0l jret 0l jx 0l]
+    (set! l_fileItem p_fileItem)
+    (when (jt (jb (Long.= (LogoImageFileUtil__uget_fileName this) 0l)))
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_str "Image File Name Was Null"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jnot (jm_create_1__hO (LogoImageFileUtil__uget_directory this) (LogoImageFileUtil__uget_imageFileAbPath this))))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "Unable to save file to non creatable directory"))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_originalImageFile (AbFile__s_createAbFile_1__hS (jr_concat (jm_toString_0 (LogoImageFileUtil__uget_imageFileAbPath this)) (LogoImageFileUtil__uget_fileName this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_createNewFile_0 l_originalImageFile))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_write_2__hOO (FileUtil__s_getInstance_0) (ByteArrayInputStream__new_1 (jm_get_0 l_fileItem)) l_originalImageFile))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

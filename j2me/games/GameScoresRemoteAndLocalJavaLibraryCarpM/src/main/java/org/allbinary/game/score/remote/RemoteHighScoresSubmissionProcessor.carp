@@ -1,0 +1,189 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.score.remote
+; jclass RemoteHighScoresSubmissionProcessor extends Object implements RemoteHighScoresSubmissionProcessorInterface
+; jfield RemoteHighScoresSubmissionProcessor logUtil commonStrings noCrypt
+(def RemoteHighScoresSubmissionProcessor__sinit 0l)
+(register RemoteHighScoresSubmissionProcessor__clinit (Fn [] Long) "RemoteHighScoresSubmissionProcessor__clinit")
+(defn RemoteHighScoresSubmissionProcessor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= RemoteHighScoresSubmissionProcessor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! RemoteHighScoresSubmissionProcessor__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RemoteHighScoresSubmissionProcessor__initFields (Fn [Long] Long) "RemoteHighScoresSubmissionProcessor__initFields")
+(defn RemoteHighScoresSubmissionProcessor__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (RemoteHighScoresSubmissionProcessor__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RemoteHighScoresSubmissionProcessor__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RemoteHighScoresSubmissionProcessor__uset_noCrypt this (NoCrypt__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RemoteHighScoresSubmissionProcessor__init_0 (Fn [Long] Long) "RemoteHighScoresSubmissionProcessor__init_0")
+(defn RemoteHighScoresSubmissionProcessor__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RemoteHighScoresSubmissionProcessor__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RemoteHighScoresSubmissionProcessor__new_0 (Fn [] Long) "RemoteHighScoresSubmissionProcessor__new_0")
+(defn RemoteHighScoresSubmissionProcessor__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (RemoteHighScoresSubmissionProcessor__clinit))
+    (set! this (jnew jcid_RemoteHighScoresSubmissionProcessor jsize_RemoteHighScoresSubmissionProcessor))
+    (ignore (RemoteHighScoresSubmissionProcessor__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register RemoteHighScoresSubmissionProcessor__m_process_3__pOOO (Fn [Long Long Long Long] Long) "RemoteHighScoresSubmissionProcessor__m_process_3__pOOO")
+(defn RemoteHighScoresSubmissionProcessor__m_process_3__pOOO [this p_remoteHighScores p_abeClientInformation p_highScore]
+  (let-do [l_remoteHighScores 0l l_abeClientInformation 0l l_highScore 0l l_gameInfoData 0l l_hashtable 0l l_displayInfoSingleton 0l l_resultHashtable 0l l_e 0l jret 0l jx 0l]
+    (set! l_remoteHighScores p_remoteHighScores)
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_highScore p_highScore)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (RemoteHighScoresSubmissionProcessor__uget_logUtil this) (jr_str "Begin Remote HighScores Submission") this (jgetf_PROCESS (RemoteHighScoresSubmissionProcessor__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_gameInfoData (GameInfoData__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_hashtable (jm_toHashtable_0 l_abeClientInformation))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_putAll_2__hUO (HashtableUtil__s_getInstance_0) (jm_toHashtable_0 (jm_getGameInfo_0 l_highScore)) l_hashtable))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashtable (jgetf_CUSTOMER_USER_NAME (RemoteHighScoresData__s_getInstance_0)) (jr_str "None")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashtable (jgetf_DISPLAY_NAME (RemoteHighScoresData__s_getInstance_0)) (jm_getName_0 l_highScore)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashtable (jgetf_SOFTWARE_INFORMATION l_gameInfoData) (jm_toString_0 (jm_getSoftwareInformation_0 l_remoteHighScores))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashtable (jgetf_ASCENDING l_remoteHighScores) (jm_toString_0 (jm_getAscending_0 l_remoteHighScores))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_displayInfoSingleton (DisplayInfoSingleton__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hUS l_hashtable (jgetf_ORIENTATION l_displayInfoSingleton) (jm_toStringb_1__hZ (BooleanFactory__s_getInstance_0) (jm_isPortrait_0 l_displayInfoSingleton))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashtable (jgetf_GAME_CONFIGURATION (RemoteHighScoresData__s_getInstance_0)) (jm_toString_0 (GameConfigurationCentral__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashtable (jgetf_SCORE (RemoteHighScoresData__s_getInstance_0)) (jr_strOfLong (jm_getScore_0 l_highScore))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (XmlRpcAbeClient__sget_isOnline))
+            (do
+              (set! l_resultHashtable (jm_get_2__hOO (XmlRpcRemoteHighScoresClient__new_3 l_abeClientInformation (jr_str "highscoresubmissionservicessl.php") (jr_str "HighScoreSubmissionService.process")) l_hashtable (RemoteHighScoresSubmissionProcessor__uget_noCrypt this)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_update_1__hO l_remoteHighScores l_resultHashtable))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (RemoteHighScoresSubmissionProcessor__uget_logUtil this) (jgetf_EXCEPTION (RemoteHighScoresSubmissionProcessor__uget_commonStrings this)) this (jgetf_PROCESS (RemoteHighScoresSubmissionProcessor__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

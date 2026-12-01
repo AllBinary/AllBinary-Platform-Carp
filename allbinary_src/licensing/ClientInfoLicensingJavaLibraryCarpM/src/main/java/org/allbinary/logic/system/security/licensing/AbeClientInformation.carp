@@ -1,0 +1,161 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security.licensing
+; jclass AbeClientInformation extends ClientInformation
+; jfield AbeClientInformation logUtil
+(def AbeClientInformation__sinit 0l)
+(register AbeClientInformation__clinit (Fn [] Long) "AbeClientInformation__clinit")
+(defn AbeClientInformation__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbeClientInformation__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbeClientInformation__sinit 1l)
+        (ignore (ClientInformation__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClientInformation__initFields (Fn [Long] Long) "AbeClientInformation__initFields")
+(defn AbeClientInformation__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbeClientInformation__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClientInformation__init_4 (Fn [Long Long Long Long Long] Long) "AbeClientInformation__init_4")
+(defn AbeClientInformation__init_4 [this p_name p_version p_specialName p_shortName]
+  (let-do [l_name 0l l_version 0l l_specialName 0l l_shortName 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! l_version p_version)
+    (set! l_specialName p_specialName)
+    (set! l_shortName p_shortName)
+    (ignore (ClientInformation__init_4 this l_name l_version l_specialName l_shortName))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeClientInformation__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClientInformation__new_4 (Fn [Long Long Long Long] Long) "AbeClientInformation__new_4")
+(defn AbeClientInformation__new_4 [p_name p_version p_specialName p_shortName]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbeClientInformation__clinit))
+    (set! this (jnew jcid_AbeClientInformation jsize_AbeClientInformation))
+    (ignore (AbeClientInformation__init_4 this p_name p_version p_specialName p_shortName))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbeClientInformation__m_init_0 (Fn [Long] Long) "AbeClientInformation__m_init_0")
+(defn AbeClientInformation__m_init_0 [this]
+  (let-do [l_licenseInitInfo 0l l_stringValidationUtil 0l l_NONE 0l l_commonStrings 0l l_e 0l l_logUtil 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_setOperatingSystemInterface_1__hU this (jm_getOperatingSystemInstance_0 (OperatingSystemFactory__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_licenseInitInfo (jm_read_0 (LicenseInitInfoUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setLicenseId_1__hS this (jm_getLicenseId_0 l_licenseInitInfo)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setLicenseServers_1__hU this (jm_getServerList_0 l_licenseInitInfo)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_stringValidationUtil (StringValidationUtil__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_isEmpty_1__hU l_stringValidationUtil (jm_getLicenseId_0 this)))
+            (do
+              (set! l_NONE (jr_str "No License Id"))
+              (ignore (jm_setLicenseId_1__hS this l_NONE))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_commonStrings (CommonStrings__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hU (jm_append_1__hS (StringMaker__new_0) (jr_str "Special Name: ")) (jm_getSpecialName_0 this))) this (jgetf_CONSTRUCTOR l_commonStrings)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (set! l_logUtil (LogUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_commonStrings (CommonStrings__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_4__hSOSU l_logUtil (jgetf_EXCEPTION l_commonStrings) this (jgetf_CONSTRUCTOR l_commonStrings) l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

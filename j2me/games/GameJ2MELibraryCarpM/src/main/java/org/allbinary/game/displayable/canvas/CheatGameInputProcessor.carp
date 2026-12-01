@@ -1,0 +1,225 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.displayable.canvas
+; jclass CheatGameInputProcessor extends PlayerGameInput
+; jfield CheatGameInputProcessor PROCESS_GAME gameCanvas gameKeyFactory
+(def CheatGameInputProcessor__sinit 0l)
+(def CheatGameInputProcessor__sv_inputProcessor 0l)
+(register CheatGameInputProcessor__sget_inputProcessor (Fn [] Long) "CheatGameInputProcessor__sget_inputProcessor")
+(defn CheatGameInputProcessor__sget_inputProcessor []
+  (do
+    (ignore (CheatGameInputProcessor__clinit))
+    CheatGameInputProcessor__sv_inputProcessor))
+(register CheatGameInputProcessor__sset_inputProcessor (Fn [Long] Long) "CheatGameInputProcessor__sset_inputProcessor")
+(defn CheatGameInputProcessor__sset_inputProcessor [v]
+  (do
+    (ignore (CheatGameInputProcessor__clinit))
+    (set! CheatGameInputProcessor__sv_inputProcessor v)
+    v))
+(register CheatGameInputProcessor__clinit (Fn [] Long) "CheatGameInputProcessor__clinit")
+(defn CheatGameInputProcessor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CheatGameInputProcessor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CheatGameInputProcessor__sinit 1l)
+        (ignore (PlayerGameInput__clinit))
+        (set! CheatGameInputProcessor__sv_inputProcessor (SpecialGameInputFactory__sget_NO_SPECIAL_GAME_INPUT))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CheatGameInputProcessor__initFields (Fn [Long] Long) "CheatGameInputProcessor__initFields")
+(defn CheatGameInputProcessor__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (CheatGameInputProcessor__uset_PROCESS_GAME this (jr_str "processGame")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CheatGameInputProcessor__uset_gameKeyFactory this (GameKeyFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CheatGameInputProcessor__init_1 (Fn [Long Long] Long) "CheatGameInputProcessor__init_1")
+(defn CheatGameInputProcessor__init_1 [this p_gameCanvas]
+  (let-do [l_gameCanvas 0l jret 0l jx 0l]
+    (set! l_gameCanvas p_gameCanvas)
+    (ignore (PlayerGameInput__init_3 this (BasicArrayListD__new_0) (BasicArrayListD__new_0) -1l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CheatGameInputProcessor__initFields this))
+        (ignore (CheatGameInputProcessor__uset_gameCanvas this l_gameCanvas))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CheatGameInputProcessor__new_1 (Fn [Long] Long) "CheatGameInputProcessor__new_1")
+(defn CheatGameInputProcessor__new_1 [p_gameCanvas]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CheatGameInputProcessor__clinit))
+    (set! this (jnew jcid_CheatGameInputProcessor jsize_CheatGameInputProcessor))
+    (ignore (CheatGameInputProcessor__init_1 this p_gameCanvas))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register CheatGameInputProcessor__m_update_0 (Fn [Long] Long) "CheatGameInputProcessor__m_update_0")
+(defn CheatGameInputProcessor__m_update_0 [this]
+  (let-do [l_gameLayerManager 0l l_list 0l l_size 0l l_index 0l jfirst_N83136 false l_anyType 0l l_key 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_gameLayerManager (jm_getLayerManager_0 (CheatGameInputProcessor__uget_gameCanvas this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_list (jm_getGameKeyEventList_0 this))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size (jm_size_0 l_list))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N83136 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N83136)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N83136 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_anyType (jr_aget (jgetf_objectArray l_list) l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_key (GameKeyEventUtil__s_getKey_1__hO l_anyType))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (if (jt (jb (Long.= l_key (jm_getId_0 (jgetf_LEVEL_DOWN (CheatGameInputProcessor__uget_gameKeyFactory this))))))
+                    (do
+                      (ignore (jm_strafeLeft_0 (CheatGameInputProcessor__sget_inputProcessor)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (set! jx 2l)))
+                    (when (jt (jb (Long.= l_key (jm_getId_0 (jgetf_LEVEL_UP (CheatGameInputProcessor__uget_gameKeyFactory this))))))
+                      (do
+                        (ignore (jm_strafeRight_0 (CheatGameInputProcessor__sget_inputProcessor)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (set! jx 2l))))))
+                (when (Long.= jx 0l)
+                  (if (jt (jb (Long.= l_key (jm_getId_0 (jgetf_LEFT (CheatGameInputProcessor__uget_gameKeyFactory this))))))
+                    (do
+                      (ignore (jm_left_0 (CheatGameInputProcessor__sget_inputProcessor)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (set! jx 2l)))
+                    (if (jt (jb (Long.= l_key (jm_getId_0 (jgetf_RIGHT (CheatGameInputProcessor__uget_gameKeyFactory this))))))
+                      (do
+                        (ignore (jm_right_0 (CheatGameInputProcessor__sget_inputProcessor)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (set! jx 2l)))
+                      (if (jt (jb (Long.= l_key (jm_getId_0 (jgetf_UP (CheatGameInputProcessor__uget_gameKeyFactory this))))))
+                        (do
+                          (ignore (jm_up_0 (CheatGameInputProcessor__sget_inputProcessor)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (set! jx 2l)))
+                        (if (jt (jb (Long.= l_key (jm_getId_0 (jgetf_DOWN (CheatGameInputProcessor__uget_gameKeyFactory this))))))
+                          (do
+                            (ignore (jm_down_0 (CheatGameInputProcessor__sget_inputProcessor)))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))
+                            (when (Long.= jx 0l)
+                              (set! jx 2l)))
+                          (if (jt (jb (Long.= l_key (jm_getId_0 (jgetf_KEY_NUM1 (CheatGameInputProcessor__uget_gameKeyFactory this))))))
+                            (do
+                              (ignore (jm_special1_2__hOU (CheatGameInputProcessor__sget_inputProcessor) l_gameLayerManager (GameKeyEvent__sget_NONE)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))
+                              (when (Long.= jx 0l)
+                                (set! jx 2l)))
+                            (when (jt (jb (Long.= l_key (jm_getId_0 (jgetf_KEY_NUM3 (CheatGameInputProcessor__uget_gameKeyFactory this))))))
+                              (do
+                                (ignore (jm_special2_2__hOU (CheatGameInputProcessor__sget_inputProcessor) l_gameLayerManager (GameKeyEvent__sget_NONE)))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))
+                                (when (Long.= jx 0l)
+                                  (set! jx 2l))))))))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_clear_0 l_list))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (CheatGameInputProcessor__uget_logUtil this) (jgetf_EXCEPTION (CheatGameInputProcessor__uget_commonStrings this)) this (jgetf_UPDATE (CheatGameInputProcessor__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

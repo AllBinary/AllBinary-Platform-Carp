@@ -1,0 +1,234 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai
+; jclass MultiKeyPressesAI extends KeyPressesAI
+; jfield MultiKeyPressesAI toggleTimeHelper gameTickTimeDelayHelper
+(def MultiKeyPressesAI__sinit 0l)
+(register MultiKeyPressesAI__clinit (Fn [] Long) "MultiKeyPressesAI__clinit")
+(defn MultiKeyPressesAI__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MultiKeyPressesAI__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MultiKeyPressesAI__sinit 1l)
+        (ignore (KeyPressesAI__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MultiKeyPressesAI__initFields (Fn [Long] Long) "MultiKeyPressesAI__initFields")
+(defn MultiKeyPressesAI__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (MultiKeyPressesAI__uset_toggleTimeHelper this (TimeDelayHelper__new_1 600l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MultiKeyPressesAI__uset_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MultiKeyPressesAI__init_3 (Fn [Long Long Long Long] Long) "MultiKeyPressesAI__init_3")
+(defn MultiKeyPressesAI__init_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
+  (let-do [l_hashtable 0l l_ownerLayerInterface 0l l_gameInput 0l jret 0l jx 0l]
+    (set! l_hashtable p_hashtable)
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (ignore (KeyPressesAI__init_3 this l_hashtable l_ownerLayerInterface l_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MultiKeyPressesAI__initFields this))
+        (ignore (jm_update_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MultiKeyPressesAI__new_3 (Fn [Long Long Long] Long) "MultiKeyPressesAI__new_3")
+(defn MultiKeyPressesAI__new_3 [p_hashtable p_ownerLayerInterface p_gameInput]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MultiKeyPressesAI__clinit))
+    (set! this (jnew jcid_MultiKeyPressesAI jsize_MultiKeyPressesAI))
+    (ignore (MultiKeyPressesAI__init_3 this p_hashtable p_ownerLayerInterface p_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MultiKeyPressesAI__m_processAI_1__pO (Fn [Long Long] Long) "MultiKeyPressesAI__m_processAI_1__pO")
+(defn MultiKeyPressesAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l]
+    (set! l_allBinaryLayerManager p_allBinaryLayerManager)
+    0l))
+(register MultiKeyPressesAI__m_update_0 (Fn [Long] Long) "MultiKeyPressesAI__m_update_0")
+(defn MultiKeyPressesAI__m_update_0 [this]
+  (let-do [l_gameInput 0l l_keys 0l l_size 0l l_index 0l jfirst_N71785 false l_key 0l jfirst_N71564 false jret 0l jx 0l]
+    (set! l_gameInput (jm_getGameInput_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_keys (MultiKeyPressesAI__uget_keys this))
+        (set! l_size (jr_alen l_keys))
+        (if (jt (jm_isOn_0 this))
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N71785 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N71785)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N71785 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_key (jm_intValue_0 (jr_aget l_keys l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (not (Long.= l_key -1l))))
+                    (do
+                      (ignore (jm_add_1__hU l_gameInput (jm_getInstanceForKey_2__hOI (MultiKeyPressesAI__uget_gameKeyEventFactory this) this l_key)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N71564 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N71564)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N71564 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_key (jm_intValue_0 (jr_aget l_keys l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (not (Long.= l_key -1l))))
+                    (do
+                      (ignore (jm_addForRemoval_1__hU l_gameInput (jm_getInstanceForKey_2__hOI (MultiKeyPressesAI__uget_gameKeyEventFactory this) this l_key)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MultiKeyPressesAI__m_toggle_0 (Fn [Long] Long) "MultiKeyPressesAI__m_toggle_0")
+(defn MultiKeyPressesAI__m_toggle_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jm_isTime_1__hL (MultiKeyPressesAI__uget_toggleTimeHelper this) (jgetf_startTime (MultiKeyPressesAI__uget_gameTickTimeDelayHelper this))))
+      (do
+        (ignore (KeyPressesAI__m_toggle_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_0 this))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MultiKeyPressesAI__m_disable_0 (Fn [Long] Long) "MultiKeyPressesAI__m_disable_0")
+(defn MultiKeyPressesAI__m_disable_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jm_isTime_1__hL (MultiKeyPressesAI__uget_toggleTimeHelper this) (jgetf_startTime (MultiKeyPressesAI__uget_gameTickTimeDelayHelper this))))
+      (do
+        (ignore (KeyPressesAI__m_disable_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_0 this))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MultiKeyPressesAI__m_enable_0 (Fn [Long] Long) "MultiKeyPressesAI__m_enable_0")
+(defn MultiKeyPressesAI__m_enable_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jm_isTime_1__hL (MultiKeyPressesAI__uget_toggleTimeHelper this) (jgetf_startTime (MultiKeyPressesAI__uget_gameTickTimeDelayHelper this))))
+      (do
+        (ignore (KeyPressesAI__m_enable_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_0 this))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

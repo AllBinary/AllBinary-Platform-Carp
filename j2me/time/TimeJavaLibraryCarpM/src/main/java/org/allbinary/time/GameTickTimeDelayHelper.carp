@@ -1,0 +1,112 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2022 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.time
+; jclass GameTickTimeDelayHelper extends Object
+; jfield GameTickTimeDelayHelper timeDelta startTime lastStartTime
+(def GameTickTimeDelayHelper__sinit 0l)
+(register GameTickTimeDelayHelper__clinit (Fn [] Long) "GameTickTimeDelayHelper__clinit")
+(defn GameTickTimeDelayHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GameTickTimeDelayHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GameTickTimeDelayHelper__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameTickTimeDelayHelper__initFields (Fn [Long] Long) "GameTickTimeDelayHelper__initFields")
+(defn GameTickTimeDelayHelper__initFields [this]
+  0l)
+(register GameTickTimeDelayHelper__init_1 (Fn [Long Long] Long) "GameTickTimeDelayHelper__init_1")
+(defn GameTickTimeDelayHelper__init_1 [this p_startTime]
+  (let-do [l_startTime 0l jret 0l jx 0l]
+    (set! l_startTime p_startTime)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameTickTimeDelayHelper__initFields this))
+        (ignore (GameTickTimeDelayHelper__uset_startTime this l_startTime))
+        (ignore (GameTickTimeDelayHelper__uset_lastStartTime this 0l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameTickTimeDelayHelper__new_1 (Fn [Long] Long) "GameTickTimeDelayHelper__new_1")
+(defn GameTickTimeDelayHelper__new_1 [p_startTime]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GameTickTimeDelayHelper__clinit))
+    (set! this (jnew jcid_GameTickTimeDelayHelper jsize_GameTickTimeDelayHelper))
+    (ignore (GameTickTimeDelayHelper__init_1 this p_startTime))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GameTickTimeDelayHelper__m_setStartTime_0 (Fn [Long] Long) "GameTickTimeDelayHelper__m_setStartTime_0")
+(defn GameTickTimeDelayHelper__m_setStartTime_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (GameTickTimeDelayHelper__uset_startTime this (System__s_currentTimeMillis_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (GameTickTimeDelayHelper__uget_startTime this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameTickTimeDelayHelper__m_loop_0 (Fn [Long] Long) "GameTickTimeDelayHelper__m_loop_0")
+(defn GameTickTimeDelayHelper__m_loop_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jb (Long.= (GameTickTimeDelayHelper__uget_lastStartTime this) (Long__sget_MIN_VALUE))))
+      (ignore (GameTickTimeDelayHelper__uset_timeDelta this 0l))
+      (do
+        (ignore (GameTickTimeDelayHelper__uset_timeDelta this (jlsub (System__s_currentTimeMillis_0) (GameTickTimeDelayHelper__uget_lastStartTime this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameTickTimeDelayHelper__m_getTimeFromStart_0 (Fn [Long] Long) "GameTickTimeDelayHelper__m_getTimeFromStart_0")
+(defn GameTickTimeDelayHelper__m_getTimeFromStart_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jlsub (GameTickTimeDelayHelper__uget_startTime this) (GameTickTimeDelayHelper__uget_lastStartTime this)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

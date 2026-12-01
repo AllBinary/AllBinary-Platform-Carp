@@ -1,0 +1,242 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage taghelpers.transform.info
+; jclass TransformInfoRequestHelper extends ModifyTable
+; jfield TransformInfoRequestHelper logUtil transformInfoInterface
+(def TransformInfoRequestHelper__sinit 0l)
+(register TransformInfoRequestHelper__clinit (Fn [] Long) "TransformInfoRequestHelper__clinit")
+(defn TransformInfoRequestHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TransformInfoRequestHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TransformInfoRequestHelper__sinit 1l)
+        (ignore (ModifyTable__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoRequestHelper__initFields (Fn [Long] Long) "TransformInfoRequestHelper__initFields")
+(defn TransformInfoRequestHelper__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (TransformInfoRequestHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoRequestHelper__init_2 (Fn [Long Long Long] Long) "TransformInfoRequestHelper__init_2")
+(defn TransformInfoRequestHelper__init_2 [this p_propertiesHashMap p_pageContext]
+  (let-do [l_propertiesHashMap 0l l_pageContext 0l jret 0l jx 0l]
+    (set! l_propertiesHashMap p_propertiesHashMap)
+    (set! l_pageContext p_pageContext)
+    (ignore (ModifyTable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TransformInfoRequestHelper__initFields this))
+        (ignore (TransformInfoRequestHelper__uset_transformInfoInterface this (TransformInfoHttpStoreNoManipulation__new_2 l_propertiesHashMap l_pageContext)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoRequestHelper__new_2 (Fn [Long Long] Long) "TransformInfoRequestHelper__new_2")
+(defn TransformInfoRequestHelper__new_2 [p_propertiesHashMap p_pageContext]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TransformInfoRequestHelper__clinit))
+    (set! this (jnew jcid_TransformInfoRequestHelper jsize_TransformInfoRequestHelper))
+    (ignore (TransformInfoRequestHelper__init_2 this p_propertiesHashMap p_pageContext))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoRequestHelper__m_update_0 (Fn [Long] Long) "TransformInfoRequestHelper__m_update_0")
+(defn TransformInfoRequestHelper__m_update_0 [this]
+  (let-do [l_success 0l l_hashMapData 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Updated Successfully"))
+        (set! l_hashMapData (jm_toHashMap_0 (TransformInfoRequestHelper__uget_transformInfoInterface this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_1__hO (TransformInfoEntityBuilder__s_getInstance_0) l_hashMapData))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (TransformInfoRequestHelper__uget_logUtil this) l_success this (jr_str "update()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to update storefronts table"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (TransformInfoRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (TransformInfoRequestHelper__uget_commonStrings this)) this (jr_str "update()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoRequestHelper__m_insert_0 (Fn [Long] Long) "TransformInfoRequestHelper__m_insert_0")
+(defn TransformInfoRequestHelper__m_insert_0 [this]
+  (let-do [l_success 0l l_values 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Added TransformInfo Successfully"))
+        (set! l_values (jm_toVector_0 (TransformInfoRequestHelper__uget_transformInfoInterface this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_insert_1__hO (TransformInfoEntityBuilder__s_getInstance_0) l_values))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (TransformInfoRequestHelper__uget_logUtil this) l_success this (jr_str "insert()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to add storefronts table"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (TransformInfoRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (TransformInfoRequestHelper__uget_commonStrings this)) this (jr_str "insert()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoRequestHelper__m_delete_0 (Fn [Long] Long) "TransformInfoRequestHelper__m_delete_0")
+(defn TransformInfoRequestHelper__m_delete_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Delete Successfully"))
+        (ignore (jm_delete_1__hO (TransformInfoEntityBuilder__s_getInstance_0) (jm_getKey_0 (TransformInfoRequestHelper__uget_transformInfoInterface this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (TransformInfoRequestHelper__uget_logUtil this) l_success this (jr_str "delete()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to delete storefronts table"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (TransformInfoRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (TransformInfoRequestHelper__uget_commonStrings this)) this (jr_str "delete()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

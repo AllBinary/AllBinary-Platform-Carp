@@ -1,0 +1,118 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.motion.gesture.observer
+; jclass MotionEventFactory extends Object implements AllBinaryEventObjectFactoryInterface
+; jfield MotionEventFactory source id
+(def MotionEventFactory__sinit 0l)
+(def MotionEventFactory__sv_index 0l)
+(register MotionEventFactory__sget_index (Fn [] Long) "MotionEventFactory__sget_index")
+(defn MotionEventFactory__sget_index []
+  (do
+    (ignore (MotionEventFactory__clinit))
+    MotionEventFactory__sv_index))
+(register MotionEventFactory__sset_index (Fn [Long] Long) "MotionEventFactory__sset_index")
+(defn MotionEventFactory__sset_index [v]
+  (do
+    (ignore (MotionEventFactory__clinit))
+    (set! MotionEventFactory__sv_index v)
+    v))
+(register MotionEventFactory__clinit (Fn [] Long) "MotionEventFactory__clinit")
+(defn MotionEventFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MotionEventFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MotionEventFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! MotionEventFactory__sv_index 0l)
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MotionEventFactory__initFields (Fn [Long] Long) "MotionEventFactory__initFields")
+(defn MotionEventFactory__initFields [this]
+  0l)
+(register MotionEventFactory__init_2 (Fn [Long Long Long] Long) "MotionEventFactory__init_2")
+(defn MotionEventFactory__init_2 [this p_source p_id]
+  (let-do [l_source 0l l_id 0l jret 0l jx 0l]
+    (set! l_source p_source)
+    (set! l_id p_id)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MotionEventFactory__initFields this))
+        (ignore (MotionEventFactory__uset_source this l_source))
+        (ignore (MotionEventFactory__uset_id this l_id))
+        (ignore (MotionEventFactory__sset_index (jm_getId_0 (jgetf_LAST_MOTION (TouchMotionGestureFactory__s_getInstance_0)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MotionEventFactory__new_2 (Fn [Long Long] Long) "MotionEventFactory__new_2")
+(defn MotionEventFactory__new_2 [p_source p_id]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MotionEventFactory__clinit))
+    (set! this (jnew jcid_MotionEventFactory jsize_MotionEventFactory))
+    (ignore (MotionEventFactory__init_2 this p_source p_id))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MotionEventFactory__m_getInstance_0 (Fn [Long] Long) "MotionEventFactory__m_getInstance_0")
+(defn MotionEventFactory__m_getInstance_0 [this]
+  (let-do [l_inputFactory 0l l_input 0l jret 0l jx 0l]
+    (set! l_inputFactory (InputFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_input (jm_getInstanceById_1__hI l_inputFactory (ji (Long.- (MotionEventFactory__sset_index (ji (Long.+ (MotionEventFactory__sget_index) 1l))) 1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= l_input (jgetf_NO_INPUT l_inputFactory))))
+        (do
+          (set! jret (MotionGestureEvent__new_3 (MotionEventFactory__uget_source this) (MotionEventFactory__uget_id this) (jgetf_NO_MOTION (TouchMotionGestureFactory__s_getInstance_0))))
+          (set! jx 1l))
+        (do
+          (set! jret (MotionGestureEvent__new_3 (MotionEventFactory__uget_source this) (MotionEventFactory__uget_id this) l_input))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

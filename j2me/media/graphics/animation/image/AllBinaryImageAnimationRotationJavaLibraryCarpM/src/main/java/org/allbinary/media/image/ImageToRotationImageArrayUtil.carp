@@ -1,0 +1,145 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.image
+; jclass ImageToRotationImageArrayUtil extends Object
+(def ImageToRotationImageArrayUtil__sinit 0l)
+(def ImageToRotationImageArrayUtil__sv_instance 0l)
+(register ImageToRotationImageArrayUtil__sget_instance (Fn [] Long) "ImageToRotationImageArrayUtil__sget_instance")
+(defn ImageToRotationImageArrayUtil__sget_instance []
+  (do
+    (ignore (ImageToRotationImageArrayUtil__clinit))
+    ImageToRotationImageArrayUtil__sv_instance))
+(register ImageToRotationImageArrayUtil__sset_instance (Fn [Long] Long) "ImageToRotationImageArrayUtil__sset_instance")
+(defn ImageToRotationImageArrayUtil__sset_instance [v]
+  (do
+    (ignore (ImageToRotationImageArrayUtil__clinit))
+    (set! ImageToRotationImageArrayUtil__sv_instance v)
+    v))
+(register ImageToRotationImageArrayUtil__clinit (Fn [] Long) "ImageToRotationImageArrayUtil__clinit")
+(defn ImageToRotationImageArrayUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImageToRotationImageArrayUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImageToRotationImageArrayUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! ImageToRotationImageArrayUtil__sv_instance (ImageToRotationImageArrayUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageToRotationImageArrayUtil__initFields (Fn [Long] Long) "ImageToRotationImageArrayUtil__initFields")
+(defn ImageToRotationImageArrayUtil__initFields [this]
+  0l)
+(register ImageToRotationImageArrayUtil__s_getInstance_0 (Fn [] Long) "ImageToRotationImageArrayUtil__s_getInstance_0")
+(defn ImageToRotationImageArrayUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (ImageToRotationImageArrayUtil__clinit))
+    (set! jret (ImageToRotationImageArrayUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageToRotationImageArrayUtil__init_0 (Fn [Long] Long) "ImageToRotationImageArrayUtil__init_0")
+(defn ImageToRotationImageArrayUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageToRotationImageArrayUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageToRotationImageArrayUtil__new_0 (Fn [] Long) "ImageToRotationImageArrayUtil__new_0")
+(defn ImageToRotationImageArrayUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImageToRotationImageArrayUtil__clinit))
+    (set! this (jnew jcid_ImageToRotationImageArrayUtil jsize_ImageToRotationImageArrayUtil))
+    (ignore (ImageToRotationImageArrayUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageToRotationImageArrayUtil__m_generate_3__pOII (Fn [Long Long Long Long] Long) "ImageToRotationImageArrayUtil__m_generate_3__pOII")
+(defn ImageToRotationImageArrayUtil__m_generate_3__pOII [this p_image p_angleIncrement p_totalAngle]
+  (let-do [l_image 0l l_angleIncrement 0l l_totalAngle 0l l_imageRotationUtil 0l l_totalFrames 0l l_imageArray 0l l_index 0l jfirst_N70815 false jret 0l jx 0l]
+    (set! l_image p_image)
+    (set! l_angleIncrement p_angleIncrement)
+    (set! l_totalAngle p_totalAngle)
+    (set! l_imageRotationUtil (ImageRotationUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_totalFrames (jidiv l_totalAngle l_angleIncrement))
+        (set! l_imageArray (jr_newArray l_totalFrames))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset l_imageArray 0l l_image))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 1l)
+        (set! jfirst_N70815 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N70815)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N70815 false)
+            (when (not (jt (jb (Long.< l_index l_totalFrames))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_imageArray l_index (jm_createRotatedImage_2__hOI l_imageRotationUtil l_image (ji (Long.* l_index l_angleIncrement)))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_imageArray)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

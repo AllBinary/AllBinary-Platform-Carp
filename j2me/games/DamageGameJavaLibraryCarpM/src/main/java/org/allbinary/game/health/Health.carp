@@ -1,0 +1,387 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.health
+; jclass Health extends Object implements HealthInterface
+; jfield Health health maxHealth healthListenerInterface
+(def Health__sinit 0l)
+(def Health__sv_NULL_HEALTH 0l)
+(register Health__sget_NULL_HEALTH (Fn [] Long) "Health__sget_NULL_HEALTH")
+(defn Health__sget_NULL_HEALTH []
+  (do
+    (ignore (Health__clinit))
+    Health__sv_NULL_HEALTH))
+(register Health__sset_NULL_HEALTH (Fn [Long] Long) "Health__sset_NULL_HEALTH")
+(defn Health__sset_NULL_HEALTH [v]
+  (do
+    (ignore (Health__clinit))
+    (set! Health__sv_NULL_HEALTH v)
+    v))
+(def Health__sv_NAME 0l)
+(register Health__sget_NAME (Fn [] Long) "Health__sget_NAME")
+(defn Health__sget_NAME []
+  (do
+    (ignore (Health__clinit))
+    Health__sv_NAME))
+(register Health__sset_NAME (Fn [Long] Long) "Health__sset_NAME")
+(defn Health__sset_NAME [v]
+  (do
+    (ignore (Health__clinit))
+    (set! Health__sv_NAME v)
+    v))
+(def Health__sv_HEALTH_LABEL 0l)
+(register Health__sget_HEALTH_LABEL (Fn [] Long) "Health__sget_HEALTH_LABEL")
+(defn Health__sget_HEALTH_LABEL []
+  (do
+    (ignore (Health__clinit))
+    Health__sv_HEALTH_LABEL))
+(register Health__sset_HEALTH_LABEL (Fn [Long] Long) "Health__sset_HEALTH_LABEL")
+(defn Health__sset_HEALTH_LABEL [v]
+  (do
+    (ignore (Health__clinit))
+    (set! Health__sv_HEALTH_LABEL v)
+    v))
+(def Health__sv_MAX_HEALTH_LABEL 0l)
+(register Health__sget_MAX_HEALTH_LABEL (Fn [] Long) "Health__sget_MAX_HEALTH_LABEL")
+(defn Health__sget_MAX_HEALTH_LABEL []
+  (do
+    (ignore (Health__clinit))
+    Health__sv_MAX_HEALTH_LABEL))
+(register Health__sset_MAX_HEALTH_LABEL (Fn [Long] Long) "Health__sset_MAX_HEALTH_LABEL")
+(defn Health__sset_MAX_HEALTH_LABEL [v]
+  (do
+    (ignore (Health__clinit))
+    (set! Health__sv_MAX_HEALTH_LABEL v)
+    v))
+(register Health__clinit (Fn [] Long) "Health__clinit")
+(defn Health__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= Health__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! Health__sinit 1l)
+        (ignore (Object__clinit))
+        (set! Health__sv_NULL_HEALTH (Health__new_1 0l))
+        (set! Health__sv_NAME (jr_str "Health Resource"))
+        (set! Health__sv_HEALTH_LABEL (jr_str "Health: "))
+        (set! Health__sv_MAX_HEALTH_LABEL (jr_str " Max: "))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__initFields (Fn [Long] Long) "Health__initFields")
+(defn Health__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Health__uset_healthListenerInterface this (NullHealthListener__sget_NULL_HEALTH_LISTENER)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__init_1 (Fn [Long Long] Long) "Health__init_1")
+(defn Health__init_1 [this p_maxHealth]
+  (let-do [l_maxHealth 0l jret 0l jx 0l]
+    (set! l_maxHealth p_maxHealth)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Health__initFields this))
+        (ignore (jm_setMaxHealth_1__hI this l_maxHealth))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setHealth_1__hI this l_maxHealth))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__new_1 (Fn [Long] Long) "Health__new_1")
+(defn Health__new_1 [p_maxHealth]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (Health__clinit))
+    (set! this (jnew jcid_Health jsize_Health))
+    (ignore (Health__init_1 this p_maxHealth))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register Health__m_heal_1__pI (Fn [Long Long] Long) "Health__m_heal_1__pI")
+(defn Health__m_heal_1__pI [this p_ahealth]
+  (let-do [l_ahealth 0l l_newHealth 0l jret 0l jx 0l]
+    (set! l_ahealth p_ahealth)
+    (set! l_newHealth (ji (Long.+ (jm_getHealth_0 this) l_ahealth)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> l_newHealth (jm_getMaxHealth_0 this))))
+        (do
+          (ignore (jm_setHealth_1__hI this (jm_getMaxHealth_0 this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (ignore (jm_setHealth_1__hI this l_newHealth))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__m_healMax_0 (Fn [Long] Long) "Health__m_healMax_0")
+(defn Health__m_healMax_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_setHealth_1__hI this (jm_getMaxHealth_0 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__m_isDamaged_0 (Fn [Long] Long) "Health__m_isDamaged_0")
+(defn Health__m_isDamaged_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jb (not (Long.= (jm_getHealth_0 this) (jm_getMaxHealth_0 this)))))
+      (do
+        (set! jret 1l)
+        (set! jx 1l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__m_damage_1__pI (Fn [Long Long] Long) "Health__m_damage_1__pI")
+(defn Health__m_damage_1__pI [this p_ahealth]
+  (let-do [l_ahealth 0l l_stringBuffer 0l l_health 0l jret 0l jx 0l]
+    (set! l_ahealth p_ahealth)
+    (when (jt (jb (Long.< l_ahealth 0l)))
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str "******* Trying to heal when damaging. Damage: ")))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer l_ahealth))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_SPACE (CommonSeps__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (ForcedLogUtil__s_log_2__hSO (jm_toString_0 l_stringBuffer) this))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_health (ji (Long.- (jm_getHealth_0 this) l_ahealth)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setHealth_1__hI this l_health))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__m_isAlive_0 (Fn [Long] Long) "Health__m_isAlive_0")
+(defn Health__m_isAlive_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jb (not (Long.> (jm_getHealth_0 this) 0l))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l))
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__m_getMaxHealth_0 (Fn [Long] Long) "Health__m_getMaxHealth_0")
+(defn Health__m_getMaxHealth_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (Health__uget_maxHealth this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__m_setMaxHealth_1__pI (Fn [Long Long] Long) "Health__m_setMaxHealth_1__pI")
+(defn Health__m_setMaxHealth_1__pI [this p_maxHealth]
+  (let-do [l_maxHealth 0l]
+    (set! l_maxHealth p_maxHealth)
+    (ignore (Health__uset_maxHealth this l_maxHealth))
+    0l))
+(register Health__m_setHealth_1__pI (Fn [Long Long] Long) "Health__m_setHealth_1__pI")
+(defn Health__m_setHealth_1__pI [this p_health]
+  (let-do [l_health 0l jret 0l jx 0l]
+    (set! l_health p_health)
+    (if (jt (jb (Long.> l_health (jm_getMaxHealth_0 this))))
+      (do
+        (ignore (Health__uset_health this (jm_getMaxHealth_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l))))
+      (if (jt (jb (Long.< l_health 0l)))
+        (ignore (Health__uset_health this 0l))
+        (ignore (Health__uset_health this l_health))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= (Health__uget_healthListenerInterface this) 0l))))
+        (do
+          (ignore (jm_onHealthChange_0 (Health__uget_healthListenerInterface this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__m_getHealth_0 (Fn [Long] Long) "Health__m_getHealth_0")
+(defn Health__m_getHealth_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (Health__uget_health this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Health__m_addListener_1__pO (Fn [Long Long] Long) "Health__m_addListener_1__pO")
+(defn Health__m_addListener_1__pO [this p_healthGraphic]
+  (let-do [l_healthGraphic 0l]
+    (set! l_healthGraphic p_healthGraphic)
+    (ignore (Health__uset_healthListenerInterface this l_healthGraphic))
+    0l))
+(register Health__m_toString_0 (Fn [Long] Long) "Health__m_toString_0")
+(defn Health__m_toString_0 [this]
+  (let-do [l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (Health__sget_HEALTH_LABEL)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer (Health__uget_health this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (Health__sget_MAX_HEALTH_LABEL)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer (Health__uget_maxHealth this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

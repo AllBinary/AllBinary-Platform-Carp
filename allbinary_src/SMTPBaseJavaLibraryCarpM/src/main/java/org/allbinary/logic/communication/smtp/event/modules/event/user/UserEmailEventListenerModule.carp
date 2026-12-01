@@ -1,0 +1,143 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.communication.smtp.event.modules.event.user
+; jclass UserEmailEventListenerModule extends Object implements UserEmailEventListenerInterface
+; jfield UserEmailEventListenerModule logUtil userInterface
+(def UserEmailEventListenerModule__sinit 0l)
+(register UserEmailEventListenerModule__clinit (Fn [] Long) "UserEmailEventListenerModule__clinit")
+(defn UserEmailEventListenerModule__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= UserEmailEventListenerModule__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! UserEmailEventListenerModule__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserEmailEventListenerModule__initFields (Fn [Long] Long) "UserEmailEventListenerModule__initFields")
+(defn UserEmailEventListenerModule__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (UserEmailEventListenerModule__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserEmailEventListenerModule__init_1 (Fn [Long Long] Long) "UserEmailEventListenerModule__init_1")
+(defn UserEmailEventListenerModule__init_1 [this p_userInterface]
+  (let-do [l_userInterface 0l jret 0l jx 0l]
+    (set! l_userInterface p_userInterface)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UserEmailEventListenerModule__initFields this))
+        (ignore (UserEmailEventListenerModule__uset_userInterface this l_userInterface))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserEmailEventListenerModule__new_1 (Fn [Long] Long) "UserEmailEventListenerModule__new_1")
+(defn UserEmailEventListenerModule__new_1 [p_userInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (UserEmailEventListenerModule__clinit))
+    (set! this (jnew jcid_UserEmailEventListenerModule jsize_UserEmailEventListenerModule))
+    (ignore (UserEmailEventListenerModule__init_1 this p_userInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register UserEmailEventListenerModule__m_onEmailSendFailure_1__pO (Fn [Long Long] Long) "UserEmailEventListenerModule__m_onEmailSendFailure_1__pO")
+(defn UserEmailEventListenerModule__m_onEmailSendFailure_1__pO [this p_emailEvent]
+  (let-do [l_emailEvent 0l l_to 0l l_email 0l jret 0l jx 0l]
+    (set! l_emailEvent p_emailEvent)
+    (set! l_to (jm_getSecondaryEmail_0 (UserEmailEventListenerModule__uget_userInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_email (BasicEmail__new_2 (jm_getEmailInfo_0 l_emailEvent) l_to))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_offer_1__hO (EmailQueueFactory__s_getInstance_0) (jm_getEmail_0 l_email)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserEmailEventListenerModule__m_onEmailSendRequest_1__pO (Fn [Long Long] Long) "UserEmailEventListenerModule__m_onEmailSendRequest_1__pO")
+(defn UserEmailEventListenerModule__m_onEmailSendRequest_1__pO [this p_emailEvent]
+  (let-do [l_emailEvent 0l l_to 0l l_email 0l jret 0l jx 0l]
+    (set! l_emailEvent p_emailEvent)
+    (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+      (do
+        (ignore (jm_putF_3__hSOS (UserEmailEventListenerModule__uget_logUtil this) (jr_concat (jr_str "Add Email To Que For Sending: ") (jm_toString_0 l_emailEvent)) this (jr_str "onEmailSendRequest")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_to (jm_getMainEmail_0 (UserEmailEventListenerModule__uget_userInterface this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_email (BasicEmail__new_2 (jm_getEmailInfo_0 l_emailEvent) l_to))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_offer_1__hO (EmailQueueFactory__s_getInstance_0) (jm_getEmail_0 l_email)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

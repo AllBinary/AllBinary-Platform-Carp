@@ -1,0 +1,152 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.displayable.canvas
+; jclass GameCanvasRunnable extends GameRunnable
+; jfield GameCanvasRunnable logUtil gameTickDisplayInfoSingleton allBinaryGameCanvas gameTickTimeDelayHelper
+(def GameCanvasRunnable__sinit 0l)
+(register GameCanvasRunnable__clinit (Fn [] Long) "GameCanvasRunnable__clinit")
+(defn GameCanvasRunnable__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GameCanvasRunnable__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GameCanvasRunnable__sinit 1l)
+        (ignore (GameRunnable__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameCanvasRunnable__initFields (Fn [Long] Long) "GameCanvasRunnable__initFields")
+(defn GameCanvasRunnable__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (GameCanvasRunnable__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameCanvasRunnable__uset_gameTickDisplayInfoSingleton this (GameTickDisplayInfoSingleton__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameCanvasRunnable__uset_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameCanvasRunnable__init_1 (Fn [Long Long] Long) "GameCanvasRunnable__init_1")
+(defn GameCanvasRunnable__init_1 [this p_allBinaryGameCanvas]
+  (let-do [l_allBinaryGameCanvas 0l jret 0l jx 0l]
+    (set! l_allBinaryGameCanvas p_allBinaryGameCanvas)
+    (ignore (GameRunnable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameCanvasRunnable__initFields this))
+        (ignore (GameCanvasRunnable__uset_allBinaryGameCanvas this l_allBinaryGameCanvas))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameCanvasRunnable__new_1 (Fn [Long] Long) "GameCanvasRunnable__new_1")
+(defn GameCanvasRunnable__new_1 [p_allBinaryGameCanvas]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GameCanvasRunnable__clinit))
+    (set! this (jnew jcid_GameCanvasRunnable jsize_GameCanvasRunnable))
+    (ignore (GameCanvasRunnable__init_1 this p_allBinaryGameCanvas))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GameCanvasRunnable__m_run_0 (Fn [Long] Long) "GameCanvasRunnable__m_run_0")
+(defn GameCanvasRunnable__m_run_0 [this]
+  (let-do [l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_setStartTime_1__hL (jm_getLoopTimeHelperP_0 (GameCanvasRunnable__uget_allBinaryGameCanvas this)) (jm_setStartTime_0 (GameCanvasRunnable__uget_gameTickTimeDelayHelper this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_0 (GameCanvasRunnable__uget_gameTickDisplayInfoSingleton this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_processGame_0 (GameCanvasRunnable__uget_allBinaryGameCanvas this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (set! l_commonStrings (CommonStrings__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_4__hSOSU (GameCanvasRunnable__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_RUN l_commonStrings) l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameCanvasRunnable__m_processLoopSleep_0 (Fn [Long] Long) "GameCanvasRunnable__m_processLoopSleep_0")
+(defn GameCanvasRunnable__m_processLoopSleep_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_processLoopSleep_0 (GameCanvasRunnable__uget_allBinaryGameCanvas this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

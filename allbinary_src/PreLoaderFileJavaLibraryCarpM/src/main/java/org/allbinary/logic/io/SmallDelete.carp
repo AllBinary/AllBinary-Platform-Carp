@@ -1,0 +1,248 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io
+; jclass SmallDelete extends Object
+; jfield SmallDelete logUtil commonStrings fileName string
+(def SmallDelete__sinit 0l)
+(register SmallDelete__clinit (Fn [] Long) "SmallDelete__clinit")
+(defn SmallDelete__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SmallDelete__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SmallDelete__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallDelete__initFields (Fn [Long] Long) "SmallDelete__initFields")
+(defn SmallDelete__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (SmallDelete__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallDelete__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallDelete__init_1 (Fn [Long Long] Long) "SmallDelete__init_1")
+(defn SmallDelete__init_1 [this p_fileName]
+  (let-do [l_fileName 0l jret 0l jx 0l]
+    (set! l_fileName p_fileName)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallDelete__initFields this))
+        (ignore (SmallDelete__uset_fileName this l_fileName))
+        (ignore (SmallDelete__uset_string this (jm_readAsString_1__hS (AbFileSystem__s_getInstance_0) l_fileName)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallDelete__new_1 (Fn [Long] Long) "SmallDelete__new_1")
+(defn SmallDelete__new_1 [p_fileName]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SmallDelete__clinit))
+    (set! this (jnew jcid_SmallDelete jsize_SmallDelete))
+    (ignore (SmallDelete__init_1 this p_fileName))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register SmallDelete__m_deleteAtStart_2__pSS (Fn [Long Long Long] Long) "SmallDelete__m_deleteAtStart_2__pSS")
+(defn SmallDelete__m_deleteAtStart_2__pSS [this p_start p_end]
+  (let-do [l_start 0l l_end 0l l_beginIndex 0l l_endIndex 0l l_text 0l l_idFile 0l l_idOutData 0l l_e 0l jret 0l jx 0l]
+    (set! l_start p_start)
+    (set! l_end p_end)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_beginIndex 0l)
+        (set! l_endIndex 0l)
+        (set! l_beginIndex (jm_indexOf_1__hS (SmallDelete__uget_string this) l_start))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_endIndex (jm_indexOf_1__hS (SmallDelete__uget_string this) l_end))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (Long.> l_endIndex l_beginIndex))) (jt (jb (not (Long.< l_beginIndex 0l))))))) (jt (jb (not (Long.< l_endIndex 0l))))))) (jt (jb (Long.< l_beginIndex 10l)))))) (jt (jb (Long.< l_endIndex 525l))))))
+            (do
+              (set! l_text (jm_substring_2__hII (SmallDelete__uget_string this) l_endIndex (jm_length_0 (SmallDelete__uget_string this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_idFile (FileOutputStream__new_1 (SmallDelete__uget_fileName this)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_idOutData (DataOutputStream__new_1 l_idFile))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_writeBytes_1__hS l_idOutData l_text))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 1l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_IDLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (SmallDelete__uget_logUtil this) (jgetf_EXCEPTION (SmallDelete__uget_commonStrings this)) this (jr_str "deleteAtStart") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallDelete__m_deleteBetween_3__pSSS (Fn [Long Long Long Long] Long) "SmallDelete__m_deleteBetween_3__pSSS")
+(defn SmallDelete__m_deleteBetween_3__pSSS [this p_start p_end p_newText]
+  (let-do [l_start 0l l_end 0l l_newText 0l l_beginIndex 0l l_endIndex 0l l_newStart 0l l_text 0l l_idFile 0l l_idOutData 0l l_e 0l jret 0l jx 0l]
+    (set! l_start p_start)
+    (set! l_end p_end)
+    (set! l_newText p_newText)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_beginIndex 0l)
+        (set! l_endIndex 0l)
+        (set! l_beginIndex (jm_indexOf_1__hS (SmallDelete__uget_string this) l_start))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_endIndex (jm_indexOf_1__hS (SmallDelete__uget_string this) l_end))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (Long.> l_endIndex l_beginIndex))) (jt (jb (not (Long.< l_beginIndex 0l))))))) (jt (jb (not (Long.< l_endIndex 0l))))))) (jt (jb (Long.< l_beginIndex 50l)))))) (jt (jb (Long.< l_endIndex 425l))))))
+            (do
+              (set! l_newStart (jm_substring_2__hII (SmallDelete__uget_string this) 0l l_beginIndex))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_text (jm_substring_2__hII (SmallDelete__uget_string this) (ji (Long.+ l_endIndex (jm_length_0 l_end))) (jm_length_0 (SmallDelete__uget_string this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_idFile (FileOutputStream__new_1 (SmallDelete__uget_fileName this)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_idOutData (DataOutputStream__new_1 l_idFile))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_writeBytes_1__hS l_idOutData (jr_concat (jr_concat l_newStart l_newText) l_text)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 1l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_IDLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (SmallDelete__uget_logUtil this) (jgetf_EXCEPTION (SmallDelete__uget_commonStrings this)) this (jr_str "deleteAtStart") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

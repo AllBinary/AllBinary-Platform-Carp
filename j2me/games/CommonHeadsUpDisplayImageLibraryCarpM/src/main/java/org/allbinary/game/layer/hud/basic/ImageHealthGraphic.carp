@@ -1,0 +1,154 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.layer.hud.basic
+; jclass ImageHealthGraphic extends HealthGraphic
+; jfield ImageHealthGraphic image
+(def ImageHealthGraphic__sinit 0l)
+(register ImageHealthGraphic__clinit (Fn [] Long) "ImageHealthGraphic__clinit")
+(defn ImageHealthGraphic__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImageHealthGraphic__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImageHealthGraphic__sinit 1l)
+        (ignore (HealthGraphic__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageHealthGraphic__initFields (Fn [Long] Long) "ImageHealthGraphic__initFields")
+(defn ImageHealthGraphic__initFields [this]
+  0l)
+(register ImageHealthGraphic__init_4 (Fn [Long Long Long Long Long] Long) "ImageHealthGraphic__init_4")
+(defn ImageHealthGraphic__init_4 [this p_animationInterface p_healthInterface p_location p_direction]
+  (let-do [l_animationInterface 0l l_healthInterface 0l l_location 0l l_direction 0l l_imageCacheFactory 0l l_numOfHealth 0l jfirst_N71179 false jfirst_N71337 false l_index 0l jfirst_N71345 false jret 0l jx 0l]
+    (set! l_animationInterface p_animationInterface)
+    (set! l_healthInterface p_healthInterface)
+    (set! l_location p_location)
+    (set! l_direction p_direction)
+    (ignore (HealthGraphic__init_4 this l_animationInterface l_healthInterface l_location l_direction))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageHealthGraphic__initFields this))
+        (ignore (ImageHealthGraphic__uset_image this (jr_newArray (jm_getMaxHealth_0 (ImageHealthGraphic__uget_healthInterface this)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_imageCacheFactory (ImageCacheFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_numOfHealth 0l)
+        (set! jfirst_N71179 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71179)
+              (set! l_numOfHealth (ji (Long.+ l_numOfHealth 1l))))
+            (set! jfirst_N71179 false)
+            (when (not (jt (jb (not (Long.> l_numOfHealth (ImageHealthGraphic__uget_max this))))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset (ImageHealthGraphic__uget_image this) l_numOfHealth (jm_get_3__hOII l_imageCacheFactory this (ji (Long.+ l_numOfHealth (ji (Long.* 1l 10l)))) 10l)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_numOfHealth 0l)
+        (set! jfirst_N71337 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71337)
+              (set! l_numOfHealth (ji (Long.+ l_numOfHealth 1l))))
+            (set! jfirst_N71337 false)
+            (when (not (jt (jb (not (Long.> l_numOfHealth (ImageHealthGraphic__uget_max this))))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_index 0l)
+                (set! jfirst_N71345 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (when (not jfirst_N71345)
+                      (set! l_index (ji (Long.+ l_index 1l))))
+                    (set! jfirst_N71345 false)
+                    (when (not (jt (jb (Long.< l_index l_numOfHealth))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_paint_3__hUII (ImageHealthGraphic__uget_animationInterface this) (jm_getGraphics_0 (jr_aget (ImageHealthGraphic__uget_image this) l_numOfHealth)) (ji (Long.* l_numOfHealth 10l)) 0l))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageHealthGraphic__new_4 (Fn [Long Long Long Long] Long) "ImageHealthGraphic__new_4")
+(defn ImageHealthGraphic__new_4 [p_animationInterface p_healthInterface p_location p_direction]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImageHealthGraphic__clinit))
+    (set! this (jnew jcid_ImageHealthGraphic jsize_ImageHealthGraphic))
+    (ignore (ImageHealthGraphic__init_4 this p_animationInterface p_healthInterface p_location p_direction))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageHealthGraphic__m_paint_1__pO (Fn [Long Long] Long) "ImageHealthGraphic__m_paint_1__pO")
+(defn ImageHealthGraphic__m_paint_1__pO [this p_graphics]
+  (let-do [l_graphics 0l jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (ignore (jm_drawImage_4__hOUUI l_graphics (jr_aget (ImageHealthGraphic__uget_image this) (ImageHealthGraphic__uget_max this)) (ImageHealthGraphic__uget_x this) (ImageHealthGraphic__uget_y this) (Anchor__sget_TOP_LEFT)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,174 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security.crypt.jcehelper
+; jclass KeySpecFactory extends Object
+; jfield KeySpecFactory DES DESEDE BLOWFISH
+(def KeySpecFactory__sinit 0l)
+(def KeySpecFactory__sv_instance 0l)
+(register KeySpecFactory__sget_instance (Fn [] Long) "KeySpecFactory__sget_instance")
+(defn KeySpecFactory__sget_instance []
+  (do
+    (ignore (KeySpecFactory__clinit))
+    KeySpecFactory__sv_instance))
+(register KeySpecFactory__sset_instance (Fn [Long] Long) "KeySpecFactory__sset_instance")
+(defn KeySpecFactory__sset_instance [v]
+  (do
+    (ignore (KeySpecFactory__clinit))
+    (set! KeySpecFactory__sv_instance v)
+    v))
+(register KeySpecFactory__clinit (Fn [] Long) "KeySpecFactory__clinit")
+(defn KeySpecFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= KeySpecFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! KeySpecFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! KeySpecFactory__sv_instance (KeySpecFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register KeySpecFactory__initFields (Fn [Long] Long) "KeySpecFactory__initFields")
+(defn KeySpecFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (KeySpecFactory__uset_DES this (jr_str "DES")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (KeySpecFactory__uset_DESEDE this (jr_str "DESede")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (KeySpecFactory__uset_BLOWFISH this (jr_str "Blowfish")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register KeySpecFactory__s_getInstance_0 (Fn [] Long) "KeySpecFactory__s_getInstance_0")
+(defn KeySpecFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (KeySpecFactory__clinit))
+    (set! jret (KeySpecFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register KeySpecFactory__init_0 (Fn [Long] Long) "KeySpecFactory__init_0")
+(defn KeySpecFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (KeySpecFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register KeySpecFactory__new_0 (Fn [] Long) "KeySpecFactory__new_0")
+(defn KeySpecFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (KeySpecFactory__clinit))
+    (set! this (jnew jcid_KeySpecFactory jsize_KeySpecFactory))
+    (ignore (KeySpecFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register KeySpecFactory__m_getInstance_2__pSA (Fn [Long Long Long] Long) "KeySpecFactory__m_getInstance_2__pSA")
+(defn KeySpecFactory__m_getInstance_2__pSA [this p_algorithm p_keyData]
+  (let-do [l_algorithm 0l l_keyData 0l l_tsUtil 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_algorithm p_algorithm)
+    (set! l_keyData p_keyData)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_tsUtil (TsUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (jb (Long.= (jm_compareTo_2__hSS l_tsUtil l_algorithm (KeySpecFactory__uget_DES this)) 0l)))
+            (do
+              (set! jret (DESKeySpec__new_1 l_keyData))
+              (set! jx 1l))
+            (if (jt (jb (Long.= (jm_compareTo_2__hSS l_tsUtil l_algorithm (KeySpecFactory__uget_DESEDE this)) 0l)))
+              (do
+                (set! jret (DESedeKeySpec__new_1 l_keyData))
+                (set! jx 1l))
+              (do
+                (ignore (jthrow (RuntimeException__new_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_commonStrings (CommonStrings__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION l_commonStrings) this (jgetf_GET_INSTANCE l_commonStrings) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow (RuntimeException__new_0)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

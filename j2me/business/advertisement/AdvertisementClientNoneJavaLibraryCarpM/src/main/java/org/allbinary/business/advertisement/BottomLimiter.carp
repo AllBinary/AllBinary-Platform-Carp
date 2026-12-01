@@ -1,0 +1,148 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.advertisement
+; jclass BottomLimiter extends Object
+; jfield BottomLimiter bottom deltaY lower higher
+(def BottomLimiter__sinit 0l)
+(def BottomLimiter__sv_instance 0l)
+(register BottomLimiter__sget_instance (Fn [] Long) "BottomLimiter__sget_instance")
+(defn BottomLimiter__sget_instance []
+  (do
+    (ignore (BottomLimiter__clinit))
+    BottomLimiter__sv_instance))
+(register BottomLimiter__sset_instance (Fn [Long] Long) "BottomLimiter__sset_instance")
+(defn BottomLimiter__sset_instance [v]
+  (do
+    (ignore (BottomLimiter__clinit))
+    (set! BottomLimiter__sv_instance v)
+    v))
+(register BottomLimiter__clinit (Fn [] Long) "BottomLimiter__clinit")
+(defn BottomLimiter__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BottomLimiter__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BottomLimiter__sinit 1l)
+        (ignore (Object__clinit))
+        (set! BottomLimiter__sv_instance (BottomLimiter__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BottomLimiter__initFields (Fn [Long] Long) "BottomLimiter__initFields")
+(defn BottomLimiter__initFields [this]
+  0l)
+(register BottomLimiter__s_getInstance_0 (Fn [] Long) "BottomLimiter__s_getInstance_0")
+(defn BottomLimiter__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (BottomLimiter__clinit))
+    (set! jret (BottomLimiter__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BottomLimiter__init_0 (Fn [Long] Long) "BottomLimiter__init_0")
+(defn BottomLimiter__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BottomLimiter__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BottomLimiter__new_0 (Fn [] Long) "BottomLimiter__new_0")
+(defn BottomLimiter__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BottomLimiter__clinit))
+    (set! this (jnew jcid_BottomLimiter jsize_BottomLimiter))
+    (ignore (BottomLimiter__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BottomLimiter__m_init_2__pII (Fn [Long Long Long] Long) "BottomLimiter__m_init_2__pII")
+(defn BottomLimiter__m_init_2__pII [this p_lower p_higher]
+  (let-do [l_lower 0l l_higher 0l]
+    (set! l_lower p_lower)
+    (set! l_higher p_higher)
+    (ignore (BottomLimiter__uset_lower this l_lower))
+    (ignore (BottomLimiter__uset_higher this l_higher))
+    0l))
+(register BottomLimiter__m_update_0 (Fn [Long] Long) "BottomLimiter__m_update_0")
+(defn BottomLimiter__m_update_0 [this]
+  (let-do [l_displayInfo 0l l_gameAdState 0l jret 0l jx 0l]
+    (set! l_displayInfo (DisplayInfoSingleton__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_gameAdState (jm_getCurrentInstance_0 (GameAdStateFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (if (jt (jm_isShowingAt_0 l_gameAdState))
+          (ignore (BottomLimiter__uset_deltaY this (BottomLimiter__uget_higher this)))
+          (ignore (BottomLimiter__uset_deltaY this (BottomLimiter__uget_lower this))))
+        (ignore (BottomLimiter__uset_bottom this (ji (Long.- (jm_getLastHeight_0 l_displayInfo) (BottomLimiter__uget_deltaY this)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BottomLimiter__m_getDeltaY_0 (Fn [Long] Long) "BottomLimiter__m_getDeltaY_0")
+(defn BottomLimiter__m_getDeltaY_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BottomLimiter__uget_deltaY this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BottomLimiter__m_getBottom_0 (Fn [Long] Long) "BottomLimiter__m_getBottom_0")
+(defn BottomLimiter__m_getBottom_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BottomLimiter__uget_bottom this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,145 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.thread
+; jclass ThreadUtil extends Object
+; jfield ThreadUtil logUtil JOIN
+(def ThreadUtil__sinit 0l)
+(def ThreadUtil__sv_instance 0l)
+(register ThreadUtil__sget_instance (Fn [] Long) "ThreadUtil__sget_instance")
+(defn ThreadUtil__sget_instance []
+  (do
+    (ignore (ThreadUtil__clinit))
+    ThreadUtil__sv_instance))
+(register ThreadUtil__sset_instance (Fn [Long] Long) "ThreadUtil__sset_instance")
+(defn ThreadUtil__sset_instance [v]
+  (do
+    (ignore (ThreadUtil__clinit))
+    (set! ThreadUtil__sv_instance v)
+    v))
+(register ThreadUtil__clinit (Fn [] Long) "ThreadUtil__clinit")
+(defn ThreadUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ThreadUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ThreadUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! ThreadUtil__sv_instance (ThreadUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ThreadUtil__initFields (Fn [Long] Long) "ThreadUtil__initFields")
+(defn ThreadUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ThreadUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ThreadUtil__uset_JOIN this (jr_str "join")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ThreadUtil__init_0 (Fn [Long] Long) "ThreadUtil__init_0")
+(defn ThreadUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (ThreadUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register ThreadUtil__new_0 (Fn [] Long) "ThreadUtil__new_0")
+(defn ThreadUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ThreadUtil__clinit))
+    (set! this (jnew jcid_ThreadUtil jsize_ThreadUtil))
+    (ignore (ThreadUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ThreadUtil__s_getInstance_0 (Fn [] Long) "ThreadUtil__s_getInstance_0")
+(defn ThreadUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (ThreadUtil__clinit))
+    (set! jret (ThreadUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ThreadUtil__m_isRunning_1__pO (Fn [Long Long] Long) "ThreadUtil__m_isRunning_1__pO")
+(defn ThreadUtil__m_isRunning_1__pO [this p_thread]
+  (let-do [l_thread 0l jret 0l jx 0l]
+    (set! l_thread p_thread)
+    (if (jt (jb (and (jt (jb (not (Long.= l_thread 0l)))) (jt (jm_isAlive_0 l_thread)))))
+      (do
+        (set! jret 1l)
+        (set! jx 1l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ThreadUtil__m_join_1__pO (Fn [Long Long] Long) "ThreadUtil__m_join_1__pO")
+(defn ThreadUtil__m_join_1__pO [this p_thread]
+  (let-do [l_thread 0l jret 0l jx 0l]
+    (set! l_thread p_thread)
+    (when (jt (jm_isRunning_1__hO (ThreadUtil__s_getInstance_0) l_thread))
+      (do
+        (ignore (jm_putF_3__hSOS (ThreadUtil__uget_logUtil this) (jr_str "Waiting for Thread To Join/End") this (ThreadUtil__uget_JOIN this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_join_0 l_thread))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

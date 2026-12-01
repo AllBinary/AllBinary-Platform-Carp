@@ -1,0 +1,431 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.math
+; jclass SmallIntegerSingletonFactory extends Object
+; jfield SmallIntegerSingletonFactory NEGATIVE_MAX POSITIVE_MAX INTEGER_ARRAY STRING_ARRAY MIN lastMin lastNegativeMin
+(def SmallIntegerSingletonFactory__sinit 0l)
+(def SmallIntegerSingletonFactory__sv_instance 0l)
+(register SmallIntegerSingletonFactory__sget_instance (Fn [] Long) "SmallIntegerSingletonFactory__sget_instance")
+(defn SmallIntegerSingletonFactory__sget_instance []
+  (do
+    (ignore (SmallIntegerSingletonFactory__clinit))
+    SmallIntegerSingletonFactory__sv_instance))
+(register SmallIntegerSingletonFactory__sset_instance (Fn [Long] Long) "SmallIntegerSingletonFactory__sset_instance")
+(defn SmallIntegerSingletonFactory__sset_instance [v]
+  (do
+    (ignore (SmallIntegerSingletonFactory__clinit))
+    (set! SmallIntegerSingletonFactory__sv_instance v)
+    v))
+(register SmallIntegerSingletonFactory__clinit (Fn [] Long) "SmallIntegerSingletonFactory__clinit")
+(defn SmallIntegerSingletonFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SmallIntegerSingletonFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SmallIntegerSingletonFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! SmallIntegerSingletonFactory__sv_instance (SmallIntegerSingletonFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__initFields (Fn [Long] Long) "SmallIntegerSingletonFactory__initFields")
+(defn SmallIntegerSingletonFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (SmallIntegerSingletonFactory__uset_NEGATIVE_MAX this 500l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallIntegerSingletonFactory__uset_POSITIVE_MAX this 721l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallIntegerSingletonFactory__uset_INTEGER_ARRAY this (jr_newArray (ji (Long.+ (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this) (SmallIntegerSingletonFactory__uget_POSITIVE_MAX this))))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallIntegerSingletonFactory__uset_STRING_ARRAY this (jr_newArray (ji (Long.+ (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this) (SmallIntegerSingletonFactory__uget_POSITIVE_MAX this))))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallIntegerSingletonFactory__uset_MIN this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallIntegerSingletonFactory__uset_lastMin this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallIntegerSingletonFactory__uset_lastNegativeMin this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__s_getInstance_0 (Fn [] Long) "SmallIntegerSingletonFactory__s_getInstance_0")
+(defn SmallIntegerSingletonFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (SmallIntegerSingletonFactory__clinit))
+    (set! jret (SmallIntegerSingletonFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__m_getMin_0 (Fn [Long] Long) "SmallIntegerSingletonFactory__m_getMin_0")
+(defn SmallIntegerSingletonFactory__m_getMin_0 [this]
+  (let-do [l_minAllowed 0l l_logUtil 0l jret 0l jx 0l]
+    (set! l_minAllowed (jm_getMinAllowed_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.> (SmallIntegerSingletonFactory__uget_MIN this) l_minAllowed))))
+        (if (jt (J2MEUtil__s_isJ2ME_0))
+          ()
+          (if (jt (AndroidUtil__s_isAndroid_0))
+            (do
+              (set! l_logUtil (LogUtil__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_putF_3__hSOS l_logUtil (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jr_str "Android InputFactory was initialized before GameMidlet: ")) (SmallIntegerSingletonFactory__uget_MIN this))) this (jr_str "getMin")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_initWithRange_2__hII this 657l 6l))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))
+            (do
+              (set! l_logUtil (LogUtil__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_putF_3__hSOS l_logUtil (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jr_str "InputFactory was initialized before GameMidlet or KeyFactoryInitializer - Currently this is occurs on JS build by TouchMotionGestureFactory constructor: ")) (SmallIntegerSingletonFactory__uget_MIN this))) this (jr_str "getMin")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_initWithRange_2__hII this 720l 6l))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.> (SmallIntegerSingletonFactory__uget_MIN this) l_minAllowed))))
+        (do
+          (set! l_logUtil (LogUtil__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_4__hSOSO l_logUtil (jr_str "This means you loaded the InputFactory before determining the platform input size requirements.") this (jr_str "getMin") (Exception__new_0)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (SmallIntegerSingletonFactory__uget_MIN this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__m_getMinAllowed_0 (Fn [Long] Long) "SmallIntegerSingletonFactory__m_getMinAllowed_0")
+(defn SmallIntegerSingletonFactory__m_getMinAllowed_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (J2MEUtil__s_isJ2ME_0))
+      (do
+        (set! jret 0l)
+        (set! jx 1l))
+      (if (jt (AndroidUtil__s_isAndroid_0))
+        (do
+          (set! jret 257l)
+          (set! jx 1l))
+        (do
+          (set! jret 23l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__m_initWithRange_2__pII (Fn [Long Long Long] Long) "SmallIntegerSingletonFactory__m_initWithRange_2__pII")
+(defn SmallIntegerSingletonFactory__m_initWithRange_2__pII [this p_value p_negativeValue]
+  (let-do [l_value 0l l_negativeValue 0l l_index 0l jfirst_N68466 false jfirst_N68627 false jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! l_negativeValue p_negativeValue)
+    (set! l_index (ji (Long.- l_value 1l)))
+    (set! jfirst_N68466 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N68466)
+          (set! l_index (ji (Long.- l_index 1l))))
+        (set! jfirst_N68466 false)
+        (when (not (jt (jb (not (Long.< l_index (SmallIntegerSingletonFactory__uget_lastMin this))))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this) (ji (Long.+ l_index (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this))) (Integer__new_1 l_index)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- l_negativeValue 1l)))
+        (set! jfirst_N68627 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68627)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N68627 false)
+            (when (not (jt (jb (not (Long.< l_index (SmallIntegerSingletonFactory__uget_lastNegativeMin this))))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this) l_index (Integer__new_1 (ji (Long.- 0l l_index)))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (when (jt (jb (Long.< (SmallIntegerSingletonFactory__uget_lastMin this) l_value)))
+          (do
+            (ignore (SmallIntegerSingletonFactory__uset_lastMin this l_value))
+            (ignore (SmallIntegerSingletonFactory__uset_MIN this l_value))))
+        (when (jt (jb (Long.< (SmallIntegerSingletonFactory__uget_lastNegativeMin this) l_negativeValue)))
+          (ignore (SmallIntegerSingletonFactory__uset_lastNegativeMin this l_negativeValue)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__m_init_0 (Fn [Long] Long) "SmallIntegerSingletonFactory__m_init_0")
+(defn SmallIntegerSingletonFactory__m_init_0 [this]
+  (let-do [l_index 0l jfirst_N69052 false jfirst_N69216 false jret 0l jx 0l]
+    (when (jt (jb (or (jt (jb (Long.< (SmallIntegerSingletonFactory__uget_lastMin this) (SmallIntegerSingletonFactory__uget_POSITIVE_MAX this)))) (jt (jb (Long.< (SmallIntegerSingletonFactory__uget_lastNegativeMin this) (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this)))))))
+      (do
+        (set! l_index (ji (Long.- (SmallIntegerSingletonFactory__uget_POSITIVE_MAX this) 1l)))
+        (set! jfirst_N69052 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69052)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N69052 false)
+            (when (not (jt (jb (not (Long.< l_index (SmallIntegerSingletonFactory__uget_lastMin this))))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this) (ji (Long.+ l_index (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this))) (Integer__new_1 l_index)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index (ji (Long.- (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this) 1l)))
+            (set! jfirst_N69216 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N69216)
+                  (set! l_index (ji (Long.- l_index 1l))))
+                (set! jfirst_N69216 false)
+                (when (not (jt (jb (not (Long.< l_index (SmallIntegerSingletonFactory__uget_lastNegativeMin this))))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jr_aset (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this) l_index (Integer__new_1 (ji (Long.- 0l l_index)))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (SmallIntegerSingletonFactory__uset_lastMin this (SmallIntegerSingletonFactory__uget_POSITIVE_MAX this)))
+            (ignore (SmallIntegerSingletonFactory__uset_MIN this (SmallIntegerSingletonFactory__uget_lastMin this)))
+            (ignore (SmallIntegerSingletonFactory__uset_lastNegativeMin this (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__init_0 (Fn [Long] Long) "SmallIntegerSingletonFactory__init_0")
+(defn SmallIntegerSingletonFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallIntegerSingletonFactory__initFields this))
+        (ignore (jm_initWithRange_2__hII this 23l 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__new_0 (Fn [] Long) "SmallIntegerSingletonFactory__new_0")
+(defn SmallIntegerSingletonFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SmallIntegerSingletonFactory__clinit))
+    (set! this (jnew jcid_SmallIntegerSingletonFactory jsize_SmallIntegerSingletonFactory))
+    (ignore (SmallIntegerSingletonFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__m_getAt_1__pI (Fn [Long Long] Long) "SmallIntegerSingletonFactory__m_getAt_1__pI")
+(defn SmallIntegerSingletonFactory__m_getAt_1__pI [this p_index]
+  (let-do [l_index 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (set! jret (jr_aget (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this) (ji (Long.+ l_index (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this)))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI (Fn [Long Long] Long) "SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI")
+(defn SmallIntegerSingletonFactory__m_getAtNoThrow_1__pI [this p_index]
+  (let-do [l_index 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (when (jt (jb (Long.> (ji (Long.+ l_index (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this))) (ji (Long.- (jr_alen (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this)) 1l)))))
+      (do
+        (set! jret (jr_aget (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this) (ji (Long.+ -1l (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this)))))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jr_aget (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this) (ji (Long.+ l_index (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this)))))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__m_createInstance_1__pI (Fn [Long Long] Long) "SmallIntegerSingletonFactory__m_createInstance_1__pI")
+(defn SmallIntegerSingletonFactory__m_createInstance_1__pI [this p_index]
+  (let-do [l_index 0l l_integer 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (set! l_integer (jm_getAt_1__hI this l_index))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_integer 0l)))
+        (do
+          (set! l_integer (Integer__new_1 l_index))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_integer)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallIntegerSingletonFactory__m_getString_1__pI (Fn [Long Long] Long) "SmallIntegerSingletonFactory__m_getString_1__pI")
+(defn SmallIntegerSingletonFactory__m_getString_1__pI [this p_index]
+  (let-do [l_index 0l l_i 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (set! l_i (ji (Long.+ l_index (SmallIntegerSingletonFactory__uget_NEGATIVE_MAX this))))
+    (when (jt (jb (Long.= (jr_aget (SmallIntegerSingletonFactory__uget_STRING_ARRAY this) l_i) 0l)))
+      (do
+        (ignore (jr_aset (SmallIntegerSingletonFactory__uget_STRING_ARRAY this) l_i (jm_toString_0 (jr_aget (SmallIntegerSingletonFactory__uget_INTEGER_ARRAY this) l_i))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jr_aget (SmallIntegerSingletonFactory__uget_STRING_ARRAY this) l_i))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

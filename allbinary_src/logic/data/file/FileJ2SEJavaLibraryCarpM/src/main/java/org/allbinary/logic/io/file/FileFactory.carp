@@ -1,0 +1,133 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io.file
+; jclass FileFactory extends Object
+(def FileFactory__sinit 0l)
+(def FileFactory__sv_instance 0l)
+(register FileFactory__sget_instance (Fn [] Long) "FileFactory__sget_instance")
+(defn FileFactory__sget_instance []
+  (do
+    (ignore (FileFactory__clinit))
+    FileFactory__sv_instance))
+(register FileFactory__sset_instance (Fn [Long] Long) "FileFactory__sset_instance")
+(defn FileFactory__sset_instance [v]
+  (do
+    (ignore (FileFactory__clinit))
+    (set! FileFactory__sv_instance v)
+    v))
+(register FileFactory__clinit (Fn [] Long) "FileFactory__clinit")
+(defn FileFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FileFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FileFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! FileFactory__sv_instance (FileFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileFactory__initFields (Fn [Long] Long) "FileFactory__initFields")
+(defn FileFactory__initFields [this]
+  0l)
+(register FileFactory__init_0 (Fn [Long] Long) "FileFactory__init_0")
+(defn FileFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (FileFactory__initFields this))
+        (set! jx 1l)))
+    jret))
+(register FileFactory__new_0 (Fn [] Long) "FileFactory__new_0")
+(defn FileFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FileFactory__clinit))
+    (set! this (jnew jcid_FileFactory jsize_FileFactory))
+    (ignore (FileFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register FileFactory__s_getInstance_0 (Fn [] Long) "FileFactory__s_getInstance_0")
+(defn FileFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (FileFactory__clinit))
+    (set! jret (FileFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileFactory__m_getInstance_1__pS (Fn [Long Long] Long) "FileFactory__m_getInstance_1__pS")
+(defn FileFactory__m_getInstance_1__pS [this p_filePath]
+  (let-do [l_filePath 0l jret 0l jx 0l]
+    (set! l_filePath p_filePath)
+    (set! jret (AbFile__s_createAbFileFromRawPath_1__hS l_filePath))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileFactory__m_getInstance_2__pOS (Fn [Long Long Long] Long) "FileFactory__m_getInstance_2__pOS")
+(defn FileFactory__m_getInstance_2__pOS [this p_file p_childFilePath]
+  (let-do [l_file 0l l_childFilePath 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_childFilePath p_childFilePath)
+    (set! jret (AbFile__s_createAbFileWithChild_2__hOS l_file l_childFilePath))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileFactory__m_isFile_1__pS (Fn [Long Long] Long) "FileFactory__m_isFile_1__pS")
+(defn FileFactory__m_isFile_1__pS [this p_path]
+  (let-do [l_path 0l l_file 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_file (AbFile__s_createAbFile_1__hS l_path))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jm_exists_0 l_file))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

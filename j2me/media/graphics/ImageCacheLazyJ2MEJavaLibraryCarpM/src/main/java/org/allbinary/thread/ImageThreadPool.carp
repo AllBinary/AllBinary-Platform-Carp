@@ -1,0 +1,127 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.thread
+; jclass ImageThreadPool extends ThreadPool
+; jfield ImageThreadPool logUtil
+(def ImageThreadPool__sinit 0l)
+(def ImageThreadPool__sv_instance 0l)
+(register ImageThreadPool__sget_instance (Fn [] Long) "ImageThreadPool__sget_instance")
+(defn ImageThreadPool__sget_instance []
+  (do
+    (ignore (ImageThreadPool__clinit))
+    ImageThreadPool__sv_instance))
+(register ImageThreadPool__sset_instance (Fn [Long] Long) "ImageThreadPool__sset_instance")
+(defn ImageThreadPool__sset_instance [v]
+  (do
+    (ignore (ImageThreadPool__clinit))
+    (set! ImageThreadPool__sv_instance v)
+    v))
+(register ImageThreadPool__clinit (Fn [] Long) "ImageThreadPool__clinit")
+(defn ImageThreadPool__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImageThreadPool__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImageThreadPool__sinit 1l)
+        (ignore (ThreadPool__clinit))
+        (set! ImageThreadPool__sv_instance (ImageThreadPool__new_3 (jr_str "ImageLoader") 1l (ThreadPool__sget_NORMAL_PRIORITY)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageThreadPool__initFields (Fn [Long] Long) "ImageThreadPool__initFields")
+(defn ImageThreadPool__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ImageThreadPool__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageThreadPool__s_getInstance_0 (Fn [] Long) "ImageThreadPool__s_getInstance_0")
+(defn ImageThreadPool__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (ImageThreadPool__clinit))
+    (set! jret (ImageThreadPool__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageThreadPool__init_3 (Fn [Long Long Long Long] Long) "ImageThreadPool__init_3")
+(defn ImageThreadPool__init_3 [this p_poolName p_numThreads p_priority]
+  (let-do [l_poolName 0l l_numThreads 0l l_priority 0l jret 0l jx 0l]
+    (set! l_poolName p_poolName)
+    (set! l_numThreads p_numThreads)
+    (set! l_priority p_priority)
+    (ignore (ThreadPool__init_3 this l_poolName l_numThreads l_priority))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageThreadPool__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageThreadPool__new_3 (Fn [Long Long Long] Long) "ImageThreadPool__new_3")
+(defn ImageThreadPool__new_3 [p_poolName p_numThreads p_priority]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImageThreadPool__clinit))
+    (set! this (jnew jcid_ImageThreadPool jsize_ImageThreadPool))
+    (ignore (ImageThreadPool__init_3 this p_poolName p_numThreads p_priority))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageThreadPool__m_runTask_1__pO (Fn [Long Long] Long) "ImageThreadPool__m_runTask_1__pO")
+(defn ImageThreadPool__m_runTask_1__pO [this p_task]
+  (let-do [l_task 0l jret 0l jx 0l]
+    (set! l_task p_task)
+    (ignore (ThreadPool__m_runTask_1__hO this l_task))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageThreadPool__m_startTask_1__pO (Fn [Long Long] Long) "ImageThreadPool__m_startTask_1__pO")
+(defn ImageThreadPool__m_startTask_1__pO [this p_task]
+  (let-do [l_task 0l]
+    (set! l_task p_task)
+    0l))
+(register ImageThreadPool__m_completedTask_1__pO (Fn [Long Long] Long) "ImageThreadPool__m_completedTask_1__pO")
+(defn ImageThreadPool__m_completedTask_1__pO [this p_task]
+  (let-do [l_task 0l]
+    (set! l_task p_task)
+    0l))
+

@@ -1,0 +1,207 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security.licensing
+; jclass PrintLicenseInitInfo extends Object
+(def PrintLicenseInitInfo__sinit 0l)
+(def PrintLicenseInitInfo__sv_PATH 0l)
+(register PrintLicenseInitInfo__sget_PATH (Fn [] Long) "PrintLicenseInitInfo__sget_PATH")
+(defn PrintLicenseInitInfo__sget_PATH []
+  (do
+    (ignore (PrintLicenseInitInfo__clinit))
+    PrintLicenseInitInfo__sv_PATH))
+(register PrintLicenseInitInfo__sset_PATH (Fn [Long] Long) "PrintLicenseInitInfo__sset_PATH")
+(defn PrintLicenseInitInfo__sset_PATH [v]
+  (do
+    (ignore (PrintLicenseInitInfo__clinit))
+    (set! PrintLicenseInitInfo__sv_PATH v)
+    v))
+(register PrintLicenseInitInfo__clinit (Fn [] Long) "PrintLicenseInitInfo__clinit")
+(defn PrintLicenseInitInfo__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PrintLicenseInitInfo__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PrintLicenseInitInfo__sinit 1l)
+        (ignore (Object__clinit))
+        (set! PrintLicenseInitInfo__sv_PATH (jr_str "G:\\mnt\\bc\\mydev\\work\\allbinary_src\\licensing\\data\\"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PrintLicenseInitInfo__initFields (Fn [Long] Long) "PrintLicenseInitInfo__initFields")
+(defn PrintLicenseInitInfo__initFields [this]
+  0l)
+(register PrintLicenseInitInfo__init_1 (Fn [Long Long] Long) "PrintLicenseInitInfo__init_1")
+(defn PrintLicenseInitInfo__init_1 [this p_options]
+  (let-do [l_options 0l jret 0l jx 0l]
+    (set! l_options p_options)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PrintLicenseInitInfo__initFields this))
+        (ignore (jm_setFilePath_1__hS (LicenseInitInfoUtil__s_getInstance_0) (jr_concat (PrintLicenseInitInfo__sget_PATH) (jgetf_INIT_PATH (PATH_GLOBALS__s_getInstance_0)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PrintLicenseInitInfo__new_1 (Fn [Long] Long) "PrintLicenseInitInfo__new_1")
+(defn PrintLicenseInitInfo__new_1 [p_options]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PrintLicenseInitInfo__clinit))
+    (set! this (jnew jcid_PrintLicenseInitInfo jsize_PrintLicenseInitInfo))
+    (ignore (PrintLicenseInitInfo__init_1 this p_options))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PrintLicenseInitInfo__m_getLicenseInitInfo_0 (Fn [Long] Long) "PrintLicenseInitInfo__m_getLicenseInitInfo_0")
+(defn PrintLicenseInitInfo__m_getLicenseInitInfo_0 [this]
+  (let-do [l_licenseInitInfoUtil 0l jret 0l jx 0l]
+    (set! l_licenseInitInfoUtil (LicenseInitInfoUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jm_isFile_1__hS (FileFactory__s_getInstance_0) (jm_getFilePath_0 l_licenseInitInfoUtil)))
+        (do
+          (set! jret (jm_read_0 l_licenseInitInfoUtil))
+          (set! jx 1l))
+        (do
+          (ignore (jr_println (jr_concat (jr_str "No Licence File at: ") (jm_getFilePath_0 l_licenseInitInfoUtil))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (LicenseInitInfo__new_0))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PrintLicenseInitInfo__m_printInitInfo_0 (Fn [Long] Long) "PrintLicenseInitInfo__m_printInitInfo_0")
+(defn PrintLicenseInitInfo__m_printInitInfo_0 [this]
+  (let-do [l_licenseInitInfo 0l l_list 0l l_size 0l l_index 0l jfirst_N68497 false l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_licenseInitInfo (jm_getLicenseInitInfo_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_println (jr_concat (jr_str "License ID: ") (jm_getLicenseId_0 l_licenseInitInfo))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_list (jm_getServerList_0 l_licenseInitInfo))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size (jm_size_0 l_list))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N68497 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N68497)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N68497 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jr_println (jr_concat (jr_str "Lic Serv: ") (jr_strOf (jm_get_1__hI l_list l_index)))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jr_print (jr_concat (jr_str "Error: ") (jr_strOf l_e))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_printStackTrace_0 l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PrintLicenseInitInfo__s_main_1__pA (Fn [Long] Long) "PrintLicenseInitInfo__s_main_1__pA")
+(defn PrintLicenseInitInfo__s_main_1__pA [p_args]
+  (let-do [l_args 0l l_initInfo 0l jret 0l jx 0l]
+    (ignore (PrintLicenseInitInfo__clinit))
+    (set! l_args p_args)
+    (set! l_initInfo (PrintLicenseInitInfo__new_1 l_args))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_printInitInfo_0 l_initInfo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

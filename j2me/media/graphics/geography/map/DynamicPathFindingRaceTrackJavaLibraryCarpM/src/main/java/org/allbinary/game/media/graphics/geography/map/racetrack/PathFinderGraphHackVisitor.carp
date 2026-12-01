@@ -1,0 +1,466 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.media.graphics.geography.map.racetrack
+; jclass PathFinderGraphHackVisitor extends BasePathFinderGraphVisitor
+; jfield PathFinderGraphHackVisitor logUtil
+(def PathFinderGraphHackVisitor__sinit 0l)
+(register PathFinderGraphHackVisitor__clinit (Fn [] Long) "PathFinderGraphHackVisitor__clinit")
+(defn PathFinderGraphHackVisitor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PathFinderGraphHackVisitor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PathFinderGraphHackVisitor__sinit 1l)
+        (ignore (BasePathFinderGraphVisitor__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__initFields (Fn [Long] Long) "PathFinderGraphHackVisitor__initFields")
+(defn PathFinderGraphHackVisitor__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PathFinderGraphHackVisitor__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__init_4 (Fn [Long Long Long Long Long] Long) "PathFinderGraphHackVisitor__init_4")
+(defn PathFinderGraphHackVisitor__init_4 [this p_geographicMapInterface p_edgeMinimum p_minPathWeight p_maxPathWeight]
+  (let-do [l_geographicMapInterface 0l l_edgeMinimum 0l l_minPathWeight 0l l_maxPathWeight 0l jret 0l jx 0l]
+    (set! l_geographicMapInterface p_geographicMapInterface)
+    (set! l_edgeMinimum p_edgeMinimum)
+    (set! l_minPathWeight p_minPathWeight)
+    (set! l_maxPathWeight p_maxPathWeight)
+    (ignore (BasePathFinderGraphVisitor__init_4 this l_geographicMapInterface l_edgeMinimum l_minPathWeight l_maxPathWeight))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PathFinderGraphHackVisitor__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__new_4 (Fn [Long Long Long Long] Long) "PathFinderGraphHackVisitor__new_4")
+(defn PathFinderGraphHackVisitor__new_4 [p_geographicMapInterface p_edgeMinimum p_minPathWeight p_maxPathWeight]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PathFinderGraphHackVisitor__clinit))
+    (set! this (jnew jcid_PathFinderGraphHackVisitor jsize_PathFinderGraphHackVisitor))
+    (ignore (PathFinderGraphHackVisitor__init_4 this p_geographicMapInterface p_edgeMinimum p_minPathWeight p_maxPathWeight))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__m_visit_3__pOOO (Fn [Long Long Long Long] Long) "PathFinderGraphHackVisitor__m_visit_3__pOOO")
+(defn PathFinderGraphHackVisitor__m_visit_3__pOOO [this p_graph p_startPathFindingNodeList p_endPathFindingNodeList]
+  (let-do [l_graph 0l l_startPathFindingNodeList 0l l_endPathFindingNodeList 0l jret 0l jx 0l]
+    (set! l_graph p_graph)
+    (set! l_startPathFindingNodeList p_startPathFindingNodeList)
+    (set! l_endPathFindingNodeList p_endPathFindingNodeList)
+    (ignore (jm_fixStart_2__hOO this l_graph l_startPathFindingNodeList))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_fixEnd_2__hOO this l_graph l_endPathFindingNodeList))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_fixOverPassEdges_1__hO this l_graph))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__m_fixStart_2__pOO (Fn [Long Long Long] Long) "PathFinderGraphHackVisitor__m_fixStart_2__pOO")
+(defn PathFinderGraphHackVisitor__m_fixStart_2__pOO [this p_graph p_startPathFindingNodeList]
+  (let-do [l_graph 0l l_startPathFindingNodeList 0l l_geographicMapCellPositionFactory 0l l_tiledLayer 0l l_index 0l jfirst_N71733 false l_startPathFindingNode 0l l_geographicMapCellPosition 0l l_column 0l l_row 0l l_nextRow 0l l_geographicMapCellPositionNeighbor 0l jret 0l jx 0l]
+    (set! l_graph p_graph)
+    (set! l_startPathFindingNodeList p_startPathFindingNodeList)
+    (set! l_geographicMapCellPositionFactory (jm_getGeographicMapCellPositionFactory_0 (PathFinderGraphHackVisitor__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_tiledLayer (jm_getAllBinaryTiledLayer_0 (PathFinderGraphHackVisitor__uget_geographicMapInterface this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- (jm_size_0 l_startPathFindingNodeList) 1l)))
+        (set! jfirst_N71733 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71733)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N71733 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_startPathFindingNode (jm_get_1__hI l_startPathFindingNodeList l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_geographicMapCellPosition (jgetf_geographicMapCellPosition l_startPathFindingNode))
+                (set! l_column (jm_getColumn_0 l_geographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_row (jm_getRow_0 l_geographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_nextRow (ji (Long.+ l_row 1l)))
+                (when (jt (jm_isOnTileLayer_2__hII l_tiledLayer l_column l_nextRow))
+                  (do
+                    (set! l_geographicMapCellPositionNeighbor (jm_getAt_2__hII l_geographicMapCellPositionFactory l_column l_nextRow))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_removeEdge_2__hOO l_graph l_geographicMapCellPosition l_geographicMapCellPositionNeighbor))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__m_fixEnd_2__pOO (Fn [Long Long Long] Long) "PathFinderGraphHackVisitor__m_fixEnd_2__pOO")
+(defn PathFinderGraphHackVisitor__m_fixEnd_2__pOO [this p_graph p_endPathFindingNodeList]
+  (let-do [l_graph 0l l_endPathFindingNodeList 0l l_geographicMapCellPositionFactory 0l l_tiledLayer 0l l_index 0l jfirst_N72390 false l_endPathFindingNode 0l l_geographicMapCellPosition 0l l_column 0l l_row 0l l_nextRow 0l l_geographicMapCellPositionNeighbor 0l jret 0l jx 0l]
+    (set! l_graph p_graph)
+    (set! l_endPathFindingNodeList p_endPathFindingNodeList)
+    (set! l_geographicMapCellPositionFactory (jm_getGeographicMapCellPositionFactory_0 (PathFinderGraphHackVisitor__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_tiledLayer (jm_getAllBinaryTiledLayer_0 (PathFinderGraphHackVisitor__uget_geographicMapInterface this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- (jm_size_0 l_endPathFindingNodeList) 1l)))
+        (set! jfirst_N72390 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N72390)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N72390 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_endPathFindingNode (jm_get_1__hI l_endPathFindingNodeList l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_geographicMapCellPosition (jgetf_geographicMapCellPosition l_endPathFindingNode))
+                (ignore (jm_addVertex_1__hO l_graph l_geographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_column (jm_getColumn_0 l_geographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_row (jm_getRow_0 l_geographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_nextRow (ji (Long.+ l_row 1l)))
+                (when (jt (jm_isOnTileLayer_2__hII l_tiledLayer l_column l_nextRow))
+                  (do
+                    (set! l_geographicMapCellPositionNeighbor (jm_getAt_2__hII l_geographicMapCellPositionFactory l_column l_nextRow))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_addEdge_2__hOO l_graph l_geographicMapCellPosition l_geographicMapCellPositionNeighbor))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO (Fn [Long Long] Long) "PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO")
+(defn PathFinderGraphHackVisitor__m_fixOverPassEdges_1__pO [this p_graph]
+  (let-do [l_graph 0l l_geographicMapCellPositionFactory 0l l_raceTrackGeographicMap 0l l_CellPositionArray 0l l_index 0l jfirst_N73138 false l_overPassGeographicMapCellPosition 0l l_underPassGeographicMapCellPosition 0l l_rightUnderPassGeographicMapCellPosition 0l l_leftUnderPassGeographicMapCellPosition 0l jret 0l jx 0l]
+    (set! l_graph p_graph)
+    (set! l_geographicMapCellPositionFactory (jm_getGeographicMapCellPositionFactory_0 (PathFinderGraphHackVisitor__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_raceTrackGeographicMap (PathFinderGraphHackVisitor__uget_geographicMapInterface this))
+        (set! l_CellPositionArray (jm_getOverPassGeographicMapCellPositionArray_0 (jm_getRaceTrackData_0 l_raceTrackGeographicMap)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- (jr_alen l_CellPositionArray) 1l)))
+        (set! jfirst_N73138 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N73138)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N73138 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_overPassGeographicMapCellPosition (jr_aget l_CellPositionArray l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS (PathFinderGraphHackVisitor__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_str "Fixing Over Pass: ") (jr_strOfLong (jm_getColumn_0 l_overPassGeographicMapCellPosition))) (jr_str ", ")) (jr_strOfLong (jm_getRow_0 l_overPassGeographicMapCellPosition))) this (jr_str "fixOverPassEdges")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_underPassGeographicMapCellPosition (jm_getAt_2__hII l_geographicMapCellPositionFactory (jm_getColumn_0 l_overPassGeographicMapCellPosition) (jm_getRow_0 l_overPassGeographicMapCellPosition)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_rightUnderPassGeographicMapCellPosition (jm_getAt_2__hII l_geographicMapCellPositionFactory (ji (Long.+ (jm_getColumn_0 l_overPassGeographicMapCellPosition) 1l)) (jm_getRow_0 l_overPassGeographicMapCellPosition)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_leftUnderPassGeographicMapCellPosition (jm_getAt_2__hII l_geographicMapCellPositionFactory (ji (Long.- (jm_getColumn_0 l_overPassGeographicMapCellPosition) 1l)) (jm_getRow_0 l_overPassGeographicMapCellPosition)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_removeEdge_2__hOO l_graph l_underPassGeographicMapCellPosition l_rightUnderPassGeographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_removeEdge_2__hOO l_graph l_underPassGeographicMapCellPosition l_leftUnderPassGeographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_addVertex_1__hO l_graph l_overPassGeographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_addEdge_2__hOO l_graph l_overPassGeographicMapCellPosition l_rightUnderPassGeographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_addEdge_2__hOO l_graph l_overPassGeographicMapCellPosition l_leftUnderPassGeographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__m_fixPath_3__pOOO (Fn [Long Long Long Long] Long) "PathFinderGraphHackVisitor__m_fixPath_3__pOOO")
+(defn PathFinderGraphHackVisitor__m_fixPath_3__pOOO [this p_startPathFindingNodeList p_endPathFindingNodeList p_pathList]
+  (let-do [l_startPathFindingNodeList 0l l_endPathFindingNodeList 0l l_pathList 0l l_index 0l jfirst_N73882 false l_endPathFindingNode 0l l_startPathFindingNode 0l jret 0l jx 0l]
+    (set! l_startPathFindingNodeList p_startPathFindingNodeList)
+    (set! l_endPathFindingNodeList p_endPathFindingNodeList)
+    (set! l_pathList p_pathList)
+    (set! l_index (ji (Long.- (jm_size_0 l_startPathFindingNodeList) 1l)))
+    (set! jfirst_N73882 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N73882)
+          (set! l_index (ji (Long.- l_index 1l))))
+        (set! jfirst_N73882 false)
+        (when (not (jt (jb (not (Long.< l_index 0l)))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_endPathFindingNode (jm_get_1__hI l_endPathFindingNodeList l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_startPathFindingNode (jm_get_1__hI l_startPathFindingNodeList l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_isSameCellPosition_2__hUU (BasicGeographicMapUtil__s_getInstance_0) (jgetf_geographicMapCellPosition l_startPathFindingNode) (jgetf_geographicMapCellPosition l_endPathFindingNode)))
+            (when (jt (jm_remove_1__hU l_pathList (jgetf_geographicMapCellPosition l_endPathFindingNode)))
+              (do
+                (ignore (jm_remove_1__hU l_pathList (jgetf_geographicMapCellPosition l_startPathFindingNode)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_addAt_2__hIU l_pathList 0l (jgetf_geographicMapCellPosition l_startPathFindingNode)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_removeOverPassEdges_1__hO this l_pathList))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO (Fn [Long Long] Long) "PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO")
+(defn PathFinderGraphHackVisitor__m_removeOverPassEdges_1__pO [this p_pathList]
+  (let-do [l_pathList 0l l_geographicMapCellPositionFactory 0l l_raceTrackGeographicMap 0l l_CellPositionArray 0l l_index 0l jfirst_N74583 false l_overPassGeographicMapCellPosition 0l l_underPassGeographicMapCellPosition 0l l_indexOf 0l jret 0l jx 0l]
+    (set! l_pathList p_pathList)
+    (set! l_geographicMapCellPositionFactory (jm_getGeographicMapCellPositionFactory_0 (PathFinderGraphHackVisitor__uget_geographicMapInterface this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_raceTrackGeographicMap (PathFinderGraphHackVisitor__uget_geographicMapInterface this))
+        (set! l_CellPositionArray (jm_getOverPassGeographicMapCellPositionArray_0 (jm_getRaceTrackData_0 l_raceTrackGeographicMap)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- (jr_alen l_CellPositionArray) 1l)))
+        (set! jfirst_N74583 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N74583)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N74583 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_overPassGeographicMapCellPosition (jr_aget l_CellPositionArray l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_underPassGeographicMapCellPosition (jm_getAt_2__hII l_geographicMapCellPositionFactory (jm_getColumn_0 l_overPassGeographicMapCellPosition) (jm_getRow_0 l_overPassGeographicMapCellPosition)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_indexOf (jm_indexOf_1__hO l_pathList l_overPassGeographicMapCellPosition))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Long.= l_indexOf -1l))))
+                (do
+                  (ignore (jm_set_2__hIO l_pathList l_indexOf l_underPassGeographicMapCellPosition))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PathFinderGraphHackVisitor__m_isValid_1__pO (Fn [Long Long] Long) "PathFinderGraphHackVisitor__m_isValid_1__pO")
+(defn PathFinderGraphHackVisitor__m_isValid_1__pO [this p_graphPath]
+  (let-do [l_graphPath 0l jret 0l jx 0l]
+    (set! l_graphPath p_graphPath)
+    (if (jt (jb (and (jt (jb (and (jt (jb (Long.> (jm_size_0 (jm_getEdgeList_0 l_graphPath)) (PathFinderGraphHackVisitor__uget_edgeMinimum this)))) (jt (jb (Long.< (jm_getWeight_0 l_graphPath) (PathFinderGraphHackVisitor__uget_maxPathWeight this))))))) (jt (jb (Long.> (jm_getWeight_0 l_graphPath) (PathFinderGraphHackVisitor__uget_minPathWeight this)))))))
+      (do
+        (set! jret 1l)
+        (set! jx 1l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

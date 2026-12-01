@@ -1,0 +1,827 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.admin.inventory.listings
+; jclass ProductListing extends Object implements ProductListingInterface
+; jfield ProductListing logUtil directory basicItemData storeFronts staticPages inventory searchRequest INVENTORY
+(def ProductListing__sinit 0l)
+(register ProductListing__clinit (Fn [] Long) "ProductListing__clinit")
+(defn ProductListing__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ProductListing__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ProductListing__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__initFields (Fn [Long] Long) "ProductListing__initFields")
+(defn ProductListing__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ProductListing__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ProductListing__uset_directory this (Directory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ProductListing__uset_basicItemData this (BasicItemData__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ProductListing__uset_INVENTORY this (jr_str ".InventoryView")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__init_1 (Fn [Long Long] Long) "ProductListing__init_1")
+(defn ProductListing__init_1 [this p_searchRequest]
+  (let-do [l_searchRequest 0l jret 0l jx 0l]
+    (set! l_searchRequest p_searchRequest)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ProductListing__initFields this))
+        (ignore (ProductListing__uset_searchRequest this l_searchRequest))
+        (ignore (ProductListing__uset_storeFronts this (StoreFrontsEntity__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ProductListing__uset_staticPages this (StaticPagesEntity__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ProductListing__uset_inventory this (InventoryEntity__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__new_1 (Fn [Long] Long) "ProductListing__new_1")
+(defn ProductListing__new_1 [p_searchRequest]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ProductListing__clinit))
+    (set! this (jnew jcid_ProductListing jsize_ProductListing))
+    (ignore (ProductListing__init_1 this p_searchRequest))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__m_getHashSet_1__pO (Fn [Long Long] Long) "ProductListing__m_getHashSet_1__pO")
+(defn ProductListing__m_getHashSet_1__pO [this p_storeFront]
+  (let-do [l_storeFront 0l l_inventoryColumnUtil 0l l_keywords 0l l_subStoreVector 0l l_size 0l l_index 0l jfirst_N79390 false l_subStore 0l l_substoreKeywords 0l l_uniqueTokens 0l l_keywordHashSet 0l jret 0l jx 0l]
+    (set! l_storeFront p_storeFront)
+    (set! l_inventoryColumnUtil (InventoryColumnUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_keywords (jm_getColumnWhereLike_3__hOSS l_inventoryColumnUtil (ProductListing__uget_inventory this) (jm_getCategoryPath_0 l_storeFront) (jgetf_KEYWORDS (ProductListing__uget_basicItemData this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_subStoreVector (jm_getSubStores_0 l_storeFront))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_subStoreVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N79390 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N79390)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N79390 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_subStore (jm_get_1__hI l_subStoreVector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_substoreKeywords (jm_getColumnWhereLike_3__hOSU l_inventoryColumnUtil (ProductListing__uget_inventory this) (jr_concat (jgetf_SEPARATOR (AbPathData__s_getInstance_0)) l_subStore) (jgetf_CATEGORY (ProductListing__uget_basicItemData this))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_addAllList_1__hO l_keywords l_substoreKeywords))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_uniqueTokens (UniqueTokens__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_keywordHashSet (jm_getWhithoutDashesAndSkipNumberOnlyTokens_1__hO l_uniqueTokens l_keywords))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_keywordHashSet)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__m_savePage_2__pSS (Fn [Long Long Long] Long) "ProductListing__m_savePage_2__pSS")
+(defn ProductListing__m_savePage_2__pSS [this p_file p_data]
+  (let-do [l_file 0l l_data 0l l_newFile 0l l_idOutData 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_data p_data)
+    (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_STATICPAGEGENERATIONLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+      (do
+        (ignore (jm_putF_3__hSOS (ProductListing__uget_logUtil this) (jr_concat (jr_str "Creating File: ") l_file) this (jr_str "generateAll()")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_newFile (AbFile__s_createAbFile_1__hS l_file))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_exists_0 l_newFile))
+        (do
+          (ignore (jm_delete_0 l_newFile))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_createNewFile_0 l_newFile))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jm_exists_0 l_newFile))
+        (do
+          (set! l_idOutData (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_newFile))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_writeBytes_1__hS l_idOutData l_data))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_flush_0 l_idOutData))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_idOutData))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_STATICPAGEGENERATIONLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_putF_3__hSOS (ProductListing__uget_logUtil this) (jr_concat (jr_str "Wrote Total Bytes: ") (jr_strOfLong (jm_length_0 l_newFile))) this (jr_str "generateAll()")))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Could Not Create: ") l_file))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__m_create_4__pSOOO (Fn [Long Long Long Long Long] Long) "ProductListing__m_create_4__pSOOO")
+(defn ProductListing__m_create_4__pSOOO [this p_keywordData p_keywordFilenameHashMap p_vector p_staticPath]
+  (let-do [l_keywordData 0l l_keywordFilenameHashMap 0l l_vector 0l l_staticPath 0l l_stringBuffer 0l l_hashMap 0l l_pageName 0l l_searchParams 0l l_abeClientInformation 0l l_inventorySearchUtil 0l l_productListingPages 0l l_index 0l jfirst_N81118 false l_indexStr 0l l_file 0l jret 0l jx 0l]
+    (set! l_keywordData p_keywordData)
+    (set! l_keywordFilenameHashMap p_keywordFilenameHashMap)
+    (set! l_vector p_vector)
+    (set! l_staticPath p_staticPath)
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_hashMap (SpecialCharacterUtil__s_getHashMap_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_SPACE (CommonSeps__s_getInstance_0)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_pageName (jm_all_1__hS (Replace__new_1 l_hashMap) l_keywordData))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_searchParams (jm_getParams_0 (ProductListing__uget_searchRequest this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_2__hSS l_searchParams (jgetf_KEYWORDS (ProductListing__uget_basicItemData this)) l_keywordData))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setStartPage_1__hS l_searchParams (jgetf_ZERO (CommonPhoneStrings__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setParams_1__hO (ProductListing__uget_searchRequest this) l_searchParams))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setFileBaseName_1__hS (ProductListing__uget_searchRequest this) l_pageName))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_abeClientInformation (ServiceClientInformationInterfaceFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inventorySearchUtil (InventorySearchUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_productListingPages (jm_search_3__hOOO l_inventorySearchUtil l_abeClientInformation (ProductListing__uget_searchRequest this) l_vector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N81118 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N81118)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N81118 false)
+            (when (not (jt (jb (Long.< l_index (jr_alen l_productListingPages)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= (jr_aget l_productListingPages l_index) 0l)))
+                (set! jx 2l)))
+            (when (Long.= jx 0l)
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_STATICPAGEGENERATIONLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (ProductListing__uget_logUtil this) (jr_concat (jr_str "Saving Listing: ") (jr_strOfLong l_index)) this (jr_str "generateAll()")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_indexStr (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.> l_index 0l)))
+                (do
+                  (set! l_indexStr (jm_toString_0 (Integer__new_1 l_index)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_2__hSS l_keywordFilenameHashMap l_keywordData (jr_concat l_pageName l_indexStr)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_staticPath)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer l_pageName))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer l_indexStr))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jgetf_EXTENSION_SEP (AbPathData__s_getInstance_0))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jgetf_DEFAULT (InputOutputTypeData__s_getInstance_0))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_file (jm_toString_0 l_stringBuffer))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jnot (jm_create_1__hO (ProductListing__uget_directory this) l_staticPath)))
+                (do
+                  (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Could Not Create Directory: ") (jr_strOf l_staticPath)))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_savePage_2__hSS this l_file (jr_aget l_productListingPages l_index)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__m_addStaticPageInfoToDatabase_2__pOO (Fn [Long Long Long] Long) "ProductListing__m_addStaticPageInfoToDatabase_2__pOO")
+(defn ProductListing__m_addStaticPageInfoToDatabase_2__pOO [this p_storeFront p_keywordFilenameHashMap]
+  (let-do [l_storeFront 0l l_keywordFilenameHashMap 0l l_keywordHashSet 0l l_keywordArray 0l l_size 0l l_index 0l jfirst_N82201 false l_insertVector 0l l_keywordData 0l l_fileName 0l jret 0l jx 0l]
+    (set! l_storeFront p_storeFront)
+    (set! l_keywordFilenameHashMap p_keywordFilenameHashMap)
+    (set! l_keywordHashSet (jm_keySet_0 l_keywordFilenameHashMap))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_keywordArray (jm_toArray_0 l_keywordHashSet))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_keywordArray))
+        (set! l_index 0l)
+        (set! jfirst_N82201 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N82201)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N82201 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_insertVector (BasicArrayListD__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_keywordData (jr_aget l_keywordArray l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_fileName (jm_get_1__hS l_keywordFilenameHashMap l_keywordData))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hS l_insertVector (jm_getName_0 l_storeFront)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hS l_insertVector l_keywordData))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hS l_insertVector l_fileName))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_insert_1__hO (ProductListing__uget_staticPages this) l_insertVector))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__m_generateAll_0 (Fn [Long] Long) "ProductListing__m_generateAll_0")
+(defn ProductListing__m_generateAll_0 [this]
+  (let-do [l_storeFront 0l l_stringBuffer 0l l_staticPath 0l l_keywordHashSet 0l l_keywordArray 0l l_size 0l l_keywordFilenameHashMap 0l l_inventorySearchUtil 0l l_vector 0l l_index 0l jfirst_N83626 false l_keywordData 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_storeFront (jm_getStoreFront_0 (ProductListing__uget_searchRequest this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (URLGLOBALS__s_getWebappPath_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 l_storeFront)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_SEPARATOR (AbPathData__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jm_getStaticPath_0 l_storeFront)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_staticPath (AbPath__new_2 (jm_toString_0 l_stringBuffer) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_STATICPAGEGENERATIONLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (ProductListing__uget_logUtil this) (jr_concat (jr_str "Store Static Pages Path: ") (jr_strOf l_staticPath)) this (jr_str "generateAll()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_keywordHashSet (jm_getHashSet_1__hO this l_storeFront))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_keywordArray (jm_toArray_0 l_keywordHashSet))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size (jr_alen l_keywordArray))
+            (set! l_keywordFilenameHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= l_size 0l)))
+            (do
+              (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "Products For ")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 l_storeFront)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str " Store Not Found")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret (jm_toString_0 l_stringBuffer))
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_inventorySearchUtil (InventorySearchUtil__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_vector (jm_getBasicItemIdColumn_1__hO l_inventorySearchUtil (ProductListing__uget_searchRequest this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N83626 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N83626)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N83626 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_keywordData (jr_aget l_keywordArray l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (Long.> (jm_length_0 l_keywordData) 1l)))
+                    (do
+                      (ignore (jm_create_4__hSOOO this l_keywordData l_keywordFilenameHashMap l_vector l_staticPath))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_addStaticPageInfoToDatabase_2__hOO this l_storeFront l_keywordFilenameHashMap))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str "Static Files Generated Successfully For ")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 l_storeFront)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str " it used packages ")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jm_getPackageLocation_0 l_storeFront)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (ProductListing__uget_INVENTORY this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_toString_0 l_stringBuffer))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jthrow l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ProductListing__m_generateAll_1__pS (Fn [Long Long] Long) "ProductListing__m_generateAll_1__pS")
+(defn ProductListing__m_generateAll_1__pS [this p_storeName]
+  (let-do [l_storeName 0l l_stringBuffer 0l l_storeFrontVector 0l l_size 0l l_index 0l jfirst_N84425 false l_e 0l jret 0l jx 0l]
+    (set! l_storeName p_storeName)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= l_storeName 0l))))
+            (if (jt (jb (not (Long.= (jm_compareTo_1__hS l_storeName (GLOBALS2__sget_GENERATEALLSTORES)) 0l))))
+              (do
+                (ignore (jm_setStoreFront_1__hU (ProductListing__uget_searchRequest this) (jm_getStoreFrontInterface_1__hS (ProductListing__uget_storeFronts this) l_storeName)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_generateAll_0 this))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str "<br />")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (do
+                (set! l_storeFrontVector (jm_getStoreFrontNames_0 (ProductListing__uget_storeFronts this)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_size (jm_size_0 l_storeFrontVector))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_index 0l)
+                    (set! jfirst_N84425 true)
+                    (while (Long.= jx 0l)
+                      (do
+                        (when (not jfirst_N84425)
+                          (set! l_index (ji (Long.+ l_index 1l))))
+                        (set! jfirst_N84425 false)
+                        (when (not (jt (jb (Long.< l_index l_size))))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (set! l_storeName (jm_get_1__hI l_storeFrontVector l_index))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_setStoreFront_1__hU (ProductListing__uget_searchRequest this) (jm_getStoreFrontInterface_1__hS (ProductListing__uget_storeFronts this) l_storeName)))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_generateAll_0 this))))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_append_1__hS l_stringBuffer (jr_str "<br />")))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))))
+                    (when (Long.= jx 2l) (set! jx 0l))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (do
+              (set! jret (jr_str "Generation Failed No Store Specified<br/>"))
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str "All Static Pages Generated<br/>")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_toString_0 l_stringBuffer))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jthrow l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

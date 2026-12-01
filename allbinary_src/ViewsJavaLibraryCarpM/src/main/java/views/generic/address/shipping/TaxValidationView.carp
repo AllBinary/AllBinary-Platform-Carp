@@ -1,0 +1,171 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.generic.address.shipping
+; jclass TaxValidationView extends ShippingAddressView implements ValidationComponentInterface
+(def TaxValidationView__sinit 0l)
+(register TaxValidationView__clinit (Fn [] Long) "TaxValidationView__clinit")
+(defn TaxValidationView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TaxValidationView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TaxValidationView__sinit 1l)
+        (ignore (ShippingAddressView__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TaxValidationView__initFields (Fn [Long] Long) "TaxValidationView__initFields")
+(defn TaxValidationView__initFields [this]
+  0l)
+(register TaxValidationView__init_1 (Fn [Long Long] Long) "TaxValidationView__init_1")
+(defn TaxValidationView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (ShippingAddressView__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TaxValidationView__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TaxValidationView__new_1 (Fn [Long] Long) "TaxValidationView__new_1")
+(defn TaxValidationView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TaxValidationView__clinit))
+    (set! this (jnew jcid_TaxValidationView jsize_TaxValidationView))
+    (ignore (TaxValidationView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TaxValidationView__m_isValid_0 (Fn [Long] Long) "TaxValidationView__m_isValid_0")
+(defn TaxValidationView__m_isValid_0 [this]
+  (let-do [l_billingAddressesEntity 0l l_streetAddressList 0l l_size 0l l_index 0l jfirst_N72579 false l_aStreetAddress 0l jret 0l jx 0l]
+    (set! l_billingAddressesEntity (ShippingAddressesEntity__new_1 (jm_getUserName_0 (jm_getWeblisketSession_0 this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_streetAddressList (jm_get_0 l_billingAddressesEntity))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_streetAddressList 0l)))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_streetAddressList))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N72579 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N72579)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N72579 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_aStreetAddress (jm_get_1__hI l_streetAddressList l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getName_0 l_aStreetAddress) (ShippingAddressData__sget_TAX)) 0l)))
+                (do
+                  (ignore (TaxValidationView__uset_streetAddress this l_aStreetAddress))
+                  (set! jret 1l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TaxValidationView__m_validationInfo_0 (Fn [Long] Long) "TaxValidationView__m_validationInfo_0")
+(defn TaxValidationView__m_validationInfo_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TaxValidationView__m_toValidationInfoDoc_0 (Fn [Long] Long) "TaxValidationView__m_toValidationInfoDoc_0")
+(defn TaxValidationView__m_toValidationInfoDoc_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TaxValidationView__m_toValidationInfoNode_1__pO (Fn [Long Long] Long) "TaxValidationView__m_toValidationInfoNode_1__pO")
+(defn TaxValidationView__m_toValidationInfoNode_1__pO [this p_document]
+  (let-do [l_document 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TaxValidationView__m_getTransformInfoInterface_0 (Fn [Long] Long) "TaxValidationView__m_getTransformInfoInterface_0")
+(defn TaxValidationView__m_getTransformInfoInterface_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (ShippingAddressView__m_getTransformInfoInterface_0 this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

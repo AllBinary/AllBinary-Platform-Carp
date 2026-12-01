@@ -1,0 +1,200 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.communication.http
+; jclass AcceptableResponseGenerator extends Object
+; jfield AcceptableResponseGenerator logUtil
+(def AcceptableResponseGenerator__sinit 0l)
+(def AcceptableResponseGenerator__sv_instance 0l)
+(register AcceptableResponseGenerator__sget_instance (Fn [] Long) "AcceptableResponseGenerator__sget_instance")
+(defn AcceptableResponseGenerator__sget_instance []
+  (do
+    (ignore (AcceptableResponseGenerator__clinit))
+    AcceptableResponseGenerator__sv_instance))
+(register AcceptableResponseGenerator__sset_instance (Fn [Long] Long) "AcceptableResponseGenerator__sset_instance")
+(defn AcceptableResponseGenerator__sset_instance [v]
+  (do
+    (ignore (AcceptableResponseGenerator__clinit))
+    (set! AcceptableResponseGenerator__sv_instance v)
+    v))
+(register AcceptableResponseGenerator__clinit (Fn [] Long) "AcceptableResponseGenerator__clinit")
+(defn AcceptableResponseGenerator__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AcceptableResponseGenerator__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AcceptableResponseGenerator__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AcceptableResponseGenerator__sv_instance (AcceptableResponseGenerator__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AcceptableResponseGenerator__initFields (Fn [Long] Long) "AcceptableResponseGenerator__initFields")
+(defn AcceptableResponseGenerator__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AcceptableResponseGenerator__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AcceptableResponseGenerator__s_getInstance_0 (Fn [] Long) "AcceptableResponseGenerator__s_getInstance_0")
+(defn AcceptableResponseGenerator__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (AcceptableResponseGenerator__clinit))
+    (set! jret (AcceptableResponseGenerator__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AcceptableResponseGenerator__init_0 (Fn [Long] Long) "AcceptableResponseGenerator__init_0")
+(defn AcceptableResponseGenerator__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AcceptableResponseGenerator__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AcceptableResponseGenerator__new_0 (Fn [] Long) "AcceptableResponseGenerator__new_0")
+(defn AcceptableResponseGenerator__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AcceptableResponseGenerator__clinit))
+    (set! this (jnew jcid_AcceptableResponseGenerator jsize_AcceptableResponseGenerator))
+    (ignore (AcceptableResponseGenerator__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AcceptableResponseGenerator__m_get_1__pO (Fn [Long Long] Long) "AcceptableResponseGenerator__m_get_1__pO")
+(defn AcceptableResponseGenerator__m_get_1__pO [this p_httpServletRequest]
+  (let-do [l_httpServletRequest 0l l_commonStrings 0l l_acceptableResponseUtil 0l l_acceptable 0l l_result 0l l_size 0l l_index 0l jfirst_N68742 false l_e 0l jret 0l jx 0l]
+    (set! l_httpServletRequest p_httpServletRequest)
+    (set! l_commonStrings (CommonStrings__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_acceptableResponseUtil (AcceptableResponseUtil__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_acceptable (jm_getHeader_1__hS l_httpServletRequest (jr_str "accept")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_result (jm_getTagName_1__hI l_acceptableResponseUtil 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_HTTP (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (AcceptableResponseGenerator__uget_logUtil this) (jr_concat (jr_str "Request Type: ") l_acceptable) this (jgetf_GET l_commonStrings)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Long.= l_acceptable 0l))))
+                (do
+                  (set! l_size (jm_size_0 l_acceptableResponseUtil))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_index 0l)
+                      (set! jfirst_N68742 true)
+                      (while (Long.= jx 0l)
+                        (do
+                          (when (not jfirst_N68742)
+                            (set! l_index (ji (Long.+ l_index 1l))))
+                          (set! jfirst_N68742 false)
+                          (when (not (jt (jb (Long.< l_index l_size))))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (when (jt (jb (Long.= (jm_compareTo_1__hU l_acceptable (jm_get_1__hI l_acceptableResponseUtil l_index)) 0l)))
+                              (do
+                                (set! l_result (jm_getTagName_1__hI l_acceptableResponseUtil l_index))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l)))))))
+                      (when (Long.= jx 2l) (set! jx 0l))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 0l)
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_HTTP (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (AcceptableResponseGenerator__uget_logUtil this) (jr_concat (jr_str "Response Type: ") l_result) this (jgetf_GET l_commonStrings)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret l_result)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_HTTPERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (AcceptableResponseGenerator__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_GET l_commonStrings) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

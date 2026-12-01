@@ -1,0 +1,579 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.audio.music
+; jclass MusicManager extends Object
+; jfield MusicManager commonStrings commonSeps basicArrayListUtil gameTickTimeDelayHelper playerStateUtil timeDelayHelper playerListener PLAY SONG NEXT_SONG STOPPING ENDING WAITING_FOR_MEDIA_TO_END ALREADY_PLAYING ALREADY_ENDED songList currentSongSound nextSongSound reset noDuration stopped
+(def MusicManager__sinit 0l)
+(register MusicManager__clinit (Fn [] Long) "MusicManager__clinit")
+(defn MusicManager__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MusicManager__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MusicManager__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__initFields (Fn [Long] Long) "MusicManager__initFields")
+(defn MusicManager__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (MusicManager__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_commonSeps this (CommonSeps__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_basicArrayListUtil this (BasicArrayListUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_playerStateUtil this (PlayerStateUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_timeDelayHelper this (TimeDelayHelper__new_1 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_playerListener this (MusicManagerPlayerListener__new_2 this this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_PLAY this (jr_str "Play ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_SONG this (jr_str " for: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_NEXT_SONG this (jr_concat (jgetf_NEXT (CommonLabels__s_getInstance_0)) (jr_str " Song: "))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_STOPPING this (jr_str "Stopping Current Song: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_ENDING this (jr_str "Ending Current Song: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_WAITING_FOR_MEDIA_TO_END this (jr_str "Waiting for media to end")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_ALREADY_PLAYING this (jr_str "Already Playing: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_ALREADY_ENDED this (jr_str "Last Song already ended: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_currentSongSound this (NoSound__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_nextSongSound this (NoSound__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_stopped this 1l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__init_2 (Fn [Long Long Long] Long) "MusicManager__init_2")
+(defn MusicManager__init_2 [this p_musicServiceClass p_songList]
+  (let-do [l_musicServiceClass 0l l_songList 0l jret 0l jx 0l]
+    (set! l_musicServiceClass p_musicServiceClass)
+    (set! l_songList p_songList)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__initFields this))
+        (ignore (MusicManager__uset_songList this l_songList))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__new_2 (Fn [Long Long] Long) "MusicManager__new_2")
+(defn MusicManager__new_2 [p_musicServiceClass p_songList]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MusicManager__clinit))
+    (set! this (jnew jcid_MusicManager jsize_MusicManager))
+    (ignore (MusicManager__init_2 this p_musicServiceClass p_songList))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__m_startNewSong_0 (Fn [Long] Long) "MusicManager__m_startNewSong_0")
+(defn MusicManager__m_startNewSong_0 [this]
+  (let-do [l_randomSongSound 0l jret 0l jx 0l]
+    (when (jt (jb (Long.= (MusicManager__uget_nextSongSound this) (NoSound__s_getInstance_0))))
+      (do
+        (set! l_randomSongSound (jm_getRandom_1__hO (MusicManager__uget_basicArrayListUtil this) (MusicManager__uget_songList this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_nextSong_3__hOII this l_randomSongSound 0l 0l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_process_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__m_nextSong_3__pOII (Fn [Long Long Long Long] Long) "MusicManager__m_nextSong_3__pOII")
+(defn MusicManager__m_nextSong_3__pOII [this p_nextSongSound p_leftVolume p_rightVolume]
+  (let-do [l_nextSongSound 0l l_leftVolume 0l l_rightVolume 0l jret 0l jx 0l]
+    (set! l_nextSongSound p_nextSongSound)
+    (set! l_leftVolume p_leftVolume)
+    (set! l_rightVolume p_rightVolume)
+    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (MusicManager__uget_NEXT_SONG this)) (jm_getResource_0 l_nextSongSound))) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_nextSongSound this l_nextSongSound))
+        (ignore (jm_reset_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__uset_stopped this 0l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__m_reset_0 (Fn [Long] Long) "MusicManager__m_reset_0")
+(defn MusicManager__m_reset_0 [this]
+  (do
+    (ignore (MusicManager__uset_reset this 1l))
+    0l))
+(register MusicManager__m_process_0 (Fn [Long] Long) "MusicManager__m_process_0")
+(defn MusicManager__m_process_0 [this]
+  (let-do [l_endingCurrentSongSound 0l l_nextSongSound 0l l_startingCurrentSongSound 0l l_duration 0l l_NO_DURATION_FOR 0l l_e 0l l_resource 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (MusicManager__uget_stopped this))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (jm_size_0 (MusicManager__uget_songList this)) 0l)))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (or (jt (jb (and (jt (jm_isTime_1__hL (MusicManager__uget_timeDelayHelper this) (jgetf_startTime (MusicManager__uget_gameTickTimeDelayHelper this)))) (jt (jnot (MusicManager__uget_noDuration this)))))) (jt (MusicManager__uget_reset this)))))
+            (do
+              (ignore (MusicManager__uset_reset this 0l))
+              (ignore (MusicManager__uset_noDuration this 0l))
+              (set! l_endingCurrentSongSound (MusicManager__uget_currentSongSound this))
+              (set! l_nextSongSound (MusicManager__uget_nextSongSound this))
+              (ignore (MusicManager__uset_nextSongSound this (NoSound__s_getInstance_0)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (if (jt (jb (Long.= l_nextSongSound (NoSound__s_getInstance_0))))
+                  (do
+                    (ignore (MusicManager__uset_currentSongSound this (jm_getRandom_1__hO (BasicArrayListUtil__s_getInstance_0) (MusicManager__uget_songList this))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))
+                  (ignore (MusicManager__uset_currentSongSound this l_nextSongSound))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_startingCurrentSongSound (MusicManager__uget_currentSongSound this))
+                  (set! l_duration (jm_getDuration_0 (MusicManager__uget_currentSongSound this)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jsetf_delay (MusicManager__uget_timeDelayHelper this) (ji l_duration)))
+                  (when (jt (jb (not (Long.> l_duration 0l))))
+                    (do
+                      (set! l_NO_DURATION_FOR (jr_str "No Duration for: "))
+                      (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) l_NO_DURATION_FOR) (jm_getResource_0 (MusicManager__uget_currentSongSound this)))) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_addPlayerListener_1__hO (jm_getPlayerP_0 (MusicManager__uget_currentSongSound this)) (MusicManager__uget_playerListener this)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (ignore (MusicManager__uset_noDuration this 1l)))))))
+              (when (Long.= jx 0l)
+                (if (jt (jb (not (Long.= l_endingCurrentSongSound (NoSound__s_getInstance_0)))))
+                  (if (jt (jb (and (jt (jb (Long.= l_endingCurrentSongSound l_startingCurrentSongSound))) (jt (jb (Long.= (jm_getState_0 (jm_getPlayerP_0 l_endingCurrentSongSound)) (Player__sget_STARTED)))))))
+                    (do
+                      (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (MusicManager__uget_ALREADY_PLAYING this)) (jm_getResource_0 l_endingCurrentSongSound))) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (MusicManager__uget_STOPPING this)) (jm_getResource_0 l_endingCurrentSongSound)) (MusicManager__uget_SONG this)) l_duration)) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_stop_0 (jm_getPlayerP_0 l_endingCurrentSongSound)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_waitForStateChange_2__hOO this l_endingCurrentSongSound l_startingCurrentSongSound))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))
+                    (if (jt (jb (Long.= (jm_getState_0 (jm_getPlayerP_0 l_endingCurrentSongSound)) (Player__sget_STARTED))))
+                      (do
+                        (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (MusicManager__uget_STOPPING this)) (jm_getResource_0 l_endingCurrentSongSound)) (MusicManager__uget_SONG this)) l_duration)) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_stop_0 (jm_getPlayerP_0 l_endingCurrentSongSound)))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_waitForStateChange_2__hOO this l_endingCurrentSongSound l_startingCurrentSongSound))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))
+                      (do
+                        (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (MusicManager__uget_ALREADY_ENDED this)) (MusicManager__uget_PLAY this)) (jm_getResource_0 l_startingCurrentSongSound))) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (when (jt (AvianUtil__s_isAvian_0))
+                            (do
+                              (ignore (jm_stop_0 (jm_getPlayerP_0 l_endingCurrentSongSound)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))
+                              (when (Long.= jx 0l)
+                                (do
+                                  (ignore (jm_stop_0 (jm_getPlayerP_0 l_startingCurrentSongSound)))
+                                  (when (not (Long.= jexc 0l))
+                                    (set! jx 2l)))))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_start_0 (jm_getPlayerP_0 l_startingCurrentSongSound)))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))))
+                  (do
+                    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (MusicManager__uget_PLAY this)) (jm_getResource_0 (MusicManager__uget_currentSongSound this))) (MusicManager__uget_SONG this)) l_duration)) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_start_0 (jm_getPlayerP_0 (MusicManager__uget_currentSongSound this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_resource (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (jt (jb (not (Long.= (MusicManager__uget_currentSongSound this) (NoSound__s_getInstance_0)))))
+              (do
+                (set! l_resource (jm_getResource_0 (MusicManager__uget_currentSongSound this)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_concat (jgetf_EXCEPTION_LABEL (MusicManager__uget_commonStrings this)) l_resource) this (jgetf_PROCESS (MusicManager__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__m_waitForStateChange_2__pOO (Fn [Long Long Long] Long) "MusicManager__m_waitForStateChange_2__pOO")
+(defn MusicManager__m_waitForStateChange_2__pOO [this p_endingCurrentSongSound p_startingCurrentSongSound]
+  (let-do [l_endingCurrentSongSound 0l l_startingCurrentSongSound 0l jret 0l jx 0l]
+    (set! l_endingCurrentSongSound p_endingCurrentSongSound)
+    (set! l_startingCurrentSongSound p_startingCurrentSongSound)
+    (while (and (Long.= jx 0l) (jt (jb (Long.= (jm_getState_0 (jm_getPlayerP_0 l_endingCurrentSongSound)) (Player__sget_STARTED)))))
+      (do
+        (ignore (PreLogUtil__s_put_3__hSOS (MusicManager__uget_WAITING_FOR_MEDIA_TO_END this) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (Thread__s_sleep_1__hI 100l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jm_convert_1__hI (MusicManager__uget_playerStateUtil this) (jm_getState_0 (jm_getPlayerP_0 l_endingCurrentSongSound)))) (jgetf_SPACE (MusicManager__uget_commonSeps this))) (MusicManager__uget_PLAY this)) (jm_getResource_0 l_startingCurrentSongSound))) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_start_0 (jm_getPlayerP_0 l_startingCurrentSongSound)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__m_stop_0 (Fn [Long] Long) "MusicManager__m_stop_0")
+(defn MusicManager__m_stop_0 [this]
+  (let-do [l_currentSongSound 0l l_e 0l l_resource 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_currentSongSound (MusicManager__uget_currentSongSound this))
+        (when (jt (jb (not (Long.= l_currentSongSound (NoSound__s_getInstance_0)))))
+          (do
+            (ignore (MusicManager__uset_stopped this 1l))
+            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (MusicManager__uget_ENDING this)) (jm_getResource_0 l_currentSongSound))) this (jgetf_PROCESS (MusicManager__uget_commonStrings this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_stop_0 (jm_getPlayerP_0 l_currentSongSound)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setStartTime_1__hI (MusicManager__uget_timeDelayHelper this) 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_END (MusicManager__uget_commonStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_currentSongSound))) this (jgetf_END (MusicManager__uget_commonStrings this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (set! l_resource (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_currentSongSound (NoSound__s_getInstance_0)))))
+            (do
+              (set! l_resource (jm_getResource_0 l_currentSongSound))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_concat (jgetf_EXCEPTION_LABEL (MusicManager__uget_commonStrings this)) l_resource) this (jgetf_END (MusicManager__uget_commonStrings this)) l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass MusicManagerPlayerListener extends Object implements PlayerListener
+; jfield MusicManagerPlayerListener jouter musicManager
+; jouter MusicManagerPlayerListener MusicManager
+(def MusicManagerPlayerListener__sinit 0l)
+(register MusicManagerPlayerListener__clinit (Fn [] Long) "MusicManagerPlayerListener__clinit")
+(defn MusicManagerPlayerListener__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MusicManagerPlayerListener__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MusicManagerPlayerListener__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManagerPlayerListener__initFields (Fn [Long] Long) "MusicManagerPlayerListener__initFields")
+(defn MusicManagerPlayerListener__initFields [this]
+  0l)
+(register MusicManager__init_1 (Fn [Long Long] Long) "MusicManager__init_1")
+(defn MusicManager__init_1 [this p_musicManager]
+  (let-do [l_musicManager 0l jret 0l jx 0l]
+    (set! l_musicManager p_musicManager)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MusicManager__initFields this))
+        (ignore (MusicManager__uset_musicManager this l_musicManager))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__new_1 (Fn [Long] Long) "MusicManager__new_1")
+(defn MusicManager__new_1 [p_musicManager]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MusicManager__clinit))
+    (set! this (jnew jcid_MusicManager jsize_MusicManager))
+    (ignore (MusicManager__init_1 this p_musicManager))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MusicManager__m_playerUpdate_3__pOSO (Fn [Long Long Long Long] Long) "MusicManager__m_playerUpdate_3__pOSO")
+(defn MusicManager__m_playerUpdate_3__pOSO [this p_player p_event p_eventData]
+  (let-do [l_player 0l l_event 0l l_eventData 0l jret 0l jx 0l]
+    (set! l_player p_player)
+    (set! l_event p_event)
+    (set! l_eventData p_eventData)
+    (ignore (PreLogUtil__s_put_3__hSOS l_event this (jgetf_PROCESS (jgetf_commonStrings (MusicManager__uget_musicManager this)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (or (jt (jb (or (jt (jb (Long.= l_event (PlayerListener__sget_END_OF_MEDIA)))) (jt (jb (Long.= l_event (PlayerListener__sget_STOPPED))))))) (jt (jb (Long.= l_event (PlayerListener__sget_CLOSED)))))))
+        (do
+          (ignore (jm_reset_0 (MusicManager__uget_musicManager this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

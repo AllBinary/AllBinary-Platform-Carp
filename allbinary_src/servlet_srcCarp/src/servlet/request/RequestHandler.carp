@@ -1,0 +1,217 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage servlet.request
+; jclass RequestHandler extends HttpServlet
+; jfield RequestHandler logUtil
+(def RequestHandler__sinit 0l)
+(register RequestHandler__clinit (Fn [] Long) "RequestHandler__clinit")
+(defn RequestHandler__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= RequestHandler__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! RequestHandler__sinit 1l)
+        (ignore (HttpServlet__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RequestHandler__initFields (Fn [Long] Long) "RequestHandler__initFields")
+(defn RequestHandler__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (RequestHandler__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RequestHandler__init_0 (Fn [Long] Long) "RequestHandler__init_0")
+(defn RequestHandler__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HttpServlet__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (RequestHandler__initFields this))
+        (set! jx 1l)))
+    jret))
+(register RequestHandler__new_0 (Fn [] Long) "RequestHandler__new_0")
+(defn RequestHandler__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (RequestHandler__clinit))
+    (set! this (jnew jcid_RequestHandler jsize_RequestHandler))
+    (ignore (RequestHandler__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register RequestHandler__m_init_1__pO (Fn [Long Long] Long) "RequestHandler__m_init_1__pO")
+(defn RequestHandler__m_init_1__pO [this p_config]
+  (let-do [l_config 0l jret 0l jx 0l]
+    (set! l_config p_config)
+    (ignore (HttpServlet__m_init_1__hO this l_config))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RequestHandler__m_destroy_0 (Fn [Long] Long) "RequestHandler__m_destroy_0")
+(defn RequestHandler__m_destroy_0 [this]
+  0l)
+(register RequestHandler__m_processRequest_2__pOO (Fn [Long Long Long] Long) "RequestHandler__m_processRequest_2__pOO")
+(defn RequestHandler__m_processRequest_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l l_out 0l l_workflowInterface 0l l_e 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_setContentType_1__hS l_response (jr_str "text/html")))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_out (jm_getWriter_0 l_response))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_workflowInterface (RequestWorkFlowFactory__s_getInstance_4__hOOUU l_request l_response (jm_getServletConfig_0 this) (jm_getServletContext_0 this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_workflowInterface 0l))))
+            (do
+              (ignore (jm_print_1__hU l_out (jm_process_0 l_workflowInterface)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_flush_0 l_out))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_0 l_out))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (if (and (not (Long.= jexc 0l)) (jr_catch jcid_LicensingException))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SERVLETERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (RequestHandler__uget_logUtil this) (jr_str "Servlet LicensingException") this (jr_str "processRequest()") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_sendRedirect_1__hU l_response (jgetf_LICENSEERRORPAGE (jgetf_URLGLOBALS (jgetf_globals (RequestHandler__uget_abcs this))))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))))
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SERVLETERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (RequestHandler__uget_logUtil this) (jr_str "Servlet Exception") this (jr_str "processRequest()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_sendRedirect_1__hU l_response (jgetf_ERRORPAGE (jgetf_URLGLOBALS (jgetf_globals (RequestHandler__uget_abcs this))))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RequestHandler__m_doGet_2__pOO (Fn [Long Long Long] Long) "RequestHandler__m_doGet_2__pOO")
+(defn RequestHandler__m_doGet_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RequestHandler__m_doPost_2__pOO (Fn [Long Long Long] Long) "RequestHandler__m_doPost_2__pOO")
+(defn RequestHandler__m_doPost_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RequestHandler__m_getServletInfo_0 (Fn [Long] Long) "RequestHandler__m_getServletInfo_0")
+(defn RequestHandler__m_getServletInfo_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_str "WorkFlow Request Handler"))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

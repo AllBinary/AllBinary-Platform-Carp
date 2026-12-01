@@ -1,0 +1,123 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io
+; jclass BufferedIOUtil extends Object
+(def BufferedIOUtil__sinit 0l)
+(register BufferedIOUtil__clinit (Fn [] Long) "BufferedIOUtil__clinit")
+(defn BufferedIOUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BufferedIOUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BufferedIOUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BufferedIOUtil__initFields (Fn [Long] Long) "BufferedIOUtil__initFields")
+(defn BufferedIOUtil__initFields [this]
+  0l)
+(register BufferedIOUtil__init_0 (Fn [Long] Long) "BufferedIOUtil__init_0")
+(defn BufferedIOUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (BufferedIOUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register BufferedIOUtil__new_0 (Fn [] Long) "BufferedIOUtil__new_0")
+(defn BufferedIOUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BufferedIOUtil__clinit))
+    (set! this (jnew jcid_BufferedIOUtil jsize_BufferedIOUtil))
+    (ignore (BufferedIOUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BufferedIOUtil__s_copy_2__pOO (Fn [Long Long] Long) "BufferedIOUtil__s_copy_2__pOO")
+(defn BufferedIOUtil__s_copy_2__pOO [p_backupFile p_backupFileBak]
+  (let-do [l_backupFile 0l l_backupFileBak 0l l_line 0l l_tmpOut 0l l_tmpIn 0l jret 0l jx 0l]
+    (ignore (BufferedIOUtil__clinit))
+    (set! l_backupFile p_backupFile)
+    (set! l_backupFileBak p_backupFileBak)
+    (set! l_line (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_tmpOut (BufferedWriter__new_1 (FileWriter__new_1 (AbFileNativeUtil__s_get_1__hO l_backupFileBak))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_tmpIn (BufferedReader__new_1 (FileReader__new_1 (AbFileNativeUtil__s_get_1__hO l_backupFile))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (and (Long.= jx 0l) (jt (jm_ready_0 l_tmpIn)))
+          (do
+            (set! l_line (jm_readLine_0 l_tmpIn))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_write_3__hSII l_tmpOut l_line 0l (jm_length_0 l_line)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_newLine_0 l_tmpOut))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_flush_0 l_tmpOut))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

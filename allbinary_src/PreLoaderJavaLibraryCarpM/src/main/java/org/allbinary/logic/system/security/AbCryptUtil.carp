@@ -1,0 +1,157 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2011 AllBinary 
+; * 
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; * 
+; * Created By: Travis Berthelot 
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security
+; jclass AbCryptUtil extends Object
+; jfield AbCryptUtil streamUtil
+(def AbCryptUtil__sinit 0l)
+(def AbCryptUtil__sv_instance 0l)
+(register AbCryptUtil__sget_instance (Fn [] Long) "AbCryptUtil__sget_instance")
+(defn AbCryptUtil__sget_instance []
+  (do
+    (ignore (AbCryptUtil__clinit))
+    AbCryptUtil__sv_instance))
+(register AbCryptUtil__sset_instance (Fn [Long] Long) "AbCryptUtil__sset_instance")
+(defn AbCryptUtil__sset_instance [v]
+  (do
+    (ignore (AbCryptUtil__clinit))
+    (set! AbCryptUtil__sv_instance v)
+    v))
+(register AbCryptUtil__clinit (Fn [] Long) "AbCryptUtil__clinit")
+(defn AbCryptUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbCryptUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbCryptUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AbCryptUtil__sv_instance (AbCryptUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCryptUtil__initFields (Fn [Long] Long) "AbCryptUtil__initFields")
+(defn AbCryptUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbCryptUtil__uset_streamUtil this (StreamUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCryptUtil__s_getInstance_0 (Fn [] Long) "AbCryptUtil__s_getInstance_0")
+(defn AbCryptUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (AbCryptUtil__clinit))
+    (set! jret (AbCryptUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCryptUtil__init_0 (Fn [Long] Long) "AbCryptUtil__init_0")
+(defn AbCryptUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbCryptUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCryptUtil__new_0 (Fn [] Long) "AbCryptUtil__new_0")
+(defn AbCryptUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbCryptUtil__clinit))
+    (set! this (jnew jcid_AbCryptUtil jsize_AbCryptUtil))
+    (ignore (AbCryptUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbCryptUtil__m_decrypt_2__pOS (Fn [Long Long Long] Long) "AbCryptUtil__m_decrypt_2__pOS")
+(defn AbCryptUtil__m_decrypt_2__pOS [this p_inputStream p_key]
+  (let-do [l_inputStream 0l l_key 0l l_outputStream 0l l_abCrypt 0l jsave_N68465 0l jret 0l jx 0l]
+    (set! l_inputStream p_inputStream)
+    (set! l_key p_key)
+    (set! l_outputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_outputStream (jm_get_3__hOOA (AbCryptUtil__uget_streamUtil this) l_inputStream (ByteArrayOutputStream__new_0) (jr_newArray 16384l)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_abCrypt (AbCrypt__new_1 (jgetf_DESEDE (KeySpecFactory__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_init_1__hS l_abCrypt l_key))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_decrypt_1__hU l_abCrypt (jm_toByteArray_0 l_outputStream)))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N68465 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO (AbCryptUtil__uget_streamUtil this) l_outputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_1__hO (AbCryptUtil__uget_streamUtil this) l_inputStream))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N68465)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

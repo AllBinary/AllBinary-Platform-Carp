@@ -1,0 +1,202 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2025 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.thread
+; jclass PooledThread extends Thread
+; jfield PooledThread logUtil commonStrings threadObjectUtil threadPool INTERRUPT_EXCEPTION
+(def PooledThread__sinit 0l)
+(register PooledThread__clinit (Fn [] Long) "PooledThread__clinit")
+(defn PooledThread__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PooledThread__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PooledThread__sinit 1l)
+        (ignore (Thread__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PooledThread__initFields (Fn [Long] Long) "PooledThread__initFields")
+(defn PooledThread__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PooledThread__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PooledThread__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PooledThread__uset_threadObjectUtil this (ThreadObjectUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PooledThread__uset_INTERRUPT_EXCEPTION this (jr_str "Exit InterruptedException")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PooledThread__init_1 (Fn [Long Long] Long) "PooledThread__init_1")
+(defn PooledThread__init_1 [this p_threadPool]
+  (let-do [l_threadPool 0l jret 0l jx 0l]
+    (set! l_threadPool p_threadPool)
+    (ignore (Thread__init_1 this (jm_createName_0 l_threadPool)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PooledThread__initFields this))
+        (ignore (jm_putF_3__hSOS (PooledThread__uget_logUtil this) (jgetf_CONSTRUCTOR (PooledThread__uget_commonStrings this)) this (jgetf_CONSTRUCTOR (PooledThread__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PooledThread__uset_threadPool this l_threadPool))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PooledThread__new_1 (Fn [Long] Long) "PooledThread__new_1")
+(defn PooledThread__new_1 [p_threadPool]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PooledThread__clinit))
+    (set! this (jnew jcid_PooledThread jsize_PooledThread))
+    (ignore (PooledThread__init_1 this p_threadPool))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PooledThread__m_run_0 (Fn [Long] Long) "PooledThread__m_run_0")
+(defn PooledThread__m_run_0 [this]
+  (let-do [l_task2 0l l_ex 0l l_logUtil 0l l_e 0l jret 0l jx 0l]
+    (ignore (jm_threadStarted_0 (PooledThread__uget_threadPool this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (and (Long.= jx 0l) (jt 1l))
+          (do
+            (set! l_task2 (jgetf_NULL_PRIORITY_RUNNABLE (PooledThread__uget_threadObjectUtil this)))
+            (while (Long.= jx 0l)
+              (do
+                (set! l_task2 (jm_getTask_0 (PooledThread__uget_threadPool this)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jsetf_runningTask (PooledThread__uget_threadPool this) 1l))
+                    (ignore (jm_startTask_1__hO (PooledThread__uget_threadPool this) l_task2))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (set! jx 2l))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (and (not (Long.= jexc 0l)) (jr_catch jcid_InterruptedException))
+              (do
+                (set! l_ex jexc)
+                (set! jexc 0l)
+                (set! l_logUtil (LogUtil__s_getInstance_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_putF_3__hSOS l_logUtil (PooledThread__uget_INTERRUPT_EXCEPTION this) this (jgetf_RUN (PooledThread__uget_commonStrings this))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= l_task2 (jgetf_NULL_PRIORITY_RUNNABLE (PooledThread__uget_threadObjectUtil this)))))
+                (set! jx 2l)))
+            (when (Long.= jx 0l)
+              (do
+                (while (Long.= jx 0l)
+                  (do
+                    (ignore (jm_run_0 l_task2))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_completedTask_1__hO (PooledThread__uget_threadPool this) l_task2))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jsetf_runningTask (PooledThread__uget_threadPool this) 0l))
+                        (set! jx 2l)))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                  (do
+                    (set! l_e jexc)
+                    (set! jexc 0l)
+                    (set! l_logUtil (LogUtil__s_getInstance_0))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_put_4__hSOSU l_logUtil (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_EXCEPTION_LABEL (PooledThread__uget_commonStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_task2))) this (jgetf_RUN (PooledThread__uget_commonStrings this)) l_e))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))
+            (when (Long.= jx 0l)
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_threadStopped_0 (PooledThread__uget_threadPool this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

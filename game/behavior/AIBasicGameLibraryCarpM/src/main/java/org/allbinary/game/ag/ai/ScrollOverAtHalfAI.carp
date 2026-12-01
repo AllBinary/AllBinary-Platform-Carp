@@ -1,0 +1,148 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai
+; jclass ScrollOverAtHalfAI extends BasicAI
+(def ScrollOverAtHalfAI__sinit 0l)
+(register ScrollOverAtHalfAI__clinit (Fn [] Long) "ScrollOverAtHalfAI__clinit")
+(defn ScrollOverAtHalfAI__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ScrollOverAtHalfAI__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ScrollOverAtHalfAI__sinit 1l)
+        (ignore (BasicAI__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollOverAtHalfAI__initFields (Fn [Long] Long) "ScrollOverAtHalfAI__initFields")
+(defn ScrollOverAtHalfAI__initFields [this]
+  0l)
+(register ScrollOverAtHalfAI__init_2 (Fn [Long Long Long] Long) "ScrollOverAtHalfAI__init_2")
+(defn ScrollOverAtHalfAI__init_2 [this p_ownerLayerInterface p_gameInput]
+  (let-do [l_ownerLayerInterface 0l l_gameInput 0l jret 0l jx 0l]
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (ignore (BasicAI__init_2 this l_ownerLayerInterface l_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ScrollOverAtHalfAI__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScrollOverAtHalfAI__new_2 (Fn [Long Long] Long) "ScrollOverAtHalfAI__new_2")
+(defn ScrollOverAtHalfAI__new_2 [p_ownerLayerInterface p_gameInput]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ScrollOverAtHalfAI__clinit))
+    (set! this (jnew jcid_ScrollOverAtHalfAI jsize_ScrollOverAtHalfAI))
+    (ignore (ScrollOverAtHalfAI__init_2 this p_ownerLayerInterface p_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ScrollOverAtHalfAI__m_processAI_1__pO (Fn [Long Long] Long) "ScrollOverAtHalfAI__m_processAI_1__pO")
+(defn ScrollOverAtHalfAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l l_ownerLayerInterface 0l l_x 0l l_y 0l l_halfWidth 0l l_halfHeight 0l l_displayInfo 0l jret 0l jx 0l]
+    (set! l_allBinaryLayerManager p_allBinaryLayerManager)
+    (set! l_ownerLayerInterface (jm_getOwnerLayerInterface_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_x (jm_getXP_0 l_ownerLayerInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_y (jm_getYP_0 l_ownerLayerInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_halfWidth (jm_getHalfWidth_0 l_ownerLayerInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_halfHeight (jm_getHalfHeight_0 l_ownerLayerInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_displayInfo (DisplayInfoSingleton__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> l_x (ji (Long.- (jm_getLastWidth_0 l_displayInfo) l_halfWidth)))))
+        (do
+          (ignore (jm_setPosition_3__hIII l_ownerLayerInterface (ji (Long.+ l_halfWidth 1l)) l_y (jm_getZP_0 l_ownerLayerInterface)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> l_y (ji (Long.- (jm_getLastHeight_0 l_displayInfo) l_halfHeight)))))
+        (do
+          (ignore (jm_setPosition_3__hIII l_ownerLayerInterface l_x (ji (Long.+ l_halfHeight 1l)) (jm_getZP_0 l_ownerLayerInterface)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_x (ji (Long.- 0l l_halfWidth)))))
+        (do
+          (ignore (jm_setPosition_3__hIII l_ownerLayerInterface (ji (Long.- (jm_getLastWidth_0 l_displayInfo) l_halfWidth)) l_y (jm_getZP_0 l_ownerLayerInterface)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_y (ji (Long.- 0l l_halfHeight)))))
+        (do
+          (ignore (jm_setPosition_3__hIII l_ownerLayerInterface l_x (ji (Long.- (jm_getLastHeight_0 l_displayInfo) l_halfHeight)) (jm_getZP_0 l_ownerLayerInterface)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,174 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.os.android
+; jclass AndroidOperatingSystemFactory extends Object
+; jfield AndroidOperatingSystemFactory logUtil tsUtil
+(def AndroidOperatingSystemFactory__sinit 0l)
+(def AndroidOperatingSystemFactory__sv_instance 0l)
+(register AndroidOperatingSystemFactory__sget_instance (Fn [] Long) "AndroidOperatingSystemFactory__sget_instance")
+(defn AndroidOperatingSystemFactory__sget_instance []
+  (do
+    (ignore (AndroidOperatingSystemFactory__clinit))
+    AndroidOperatingSystemFactory__sv_instance))
+(register AndroidOperatingSystemFactory__sset_instance (Fn [Long] Long) "AndroidOperatingSystemFactory__sset_instance")
+(defn AndroidOperatingSystemFactory__sset_instance [v]
+  (do
+    (ignore (AndroidOperatingSystemFactory__clinit))
+    (set! AndroidOperatingSystemFactory__sv_instance v)
+    v))
+(register AndroidOperatingSystemFactory__clinit (Fn [] Long) "AndroidOperatingSystemFactory__clinit")
+(defn AndroidOperatingSystemFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AndroidOperatingSystemFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AndroidOperatingSystemFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AndroidOperatingSystemFactory__sv_instance (AndroidOperatingSystemFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AndroidOperatingSystemFactory__initFields (Fn [Long] Long) "AndroidOperatingSystemFactory__initFields")
+(defn AndroidOperatingSystemFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AndroidOperatingSystemFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AndroidOperatingSystemFactory__uset_tsUtil this (TsUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AndroidOperatingSystemFactory__s_getInstance_0 (Fn [] Long) "AndroidOperatingSystemFactory__s_getInstance_0")
+(defn AndroidOperatingSystemFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (AndroidOperatingSystemFactory__clinit))
+    (set! jret (AndroidOperatingSystemFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AndroidOperatingSystemFactory__init_0 (Fn [Long] Long) "AndroidOperatingSystemFactory__init_0")
+(defn AndroidOperatingSystemFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AndroidOperatingSystemFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AndroidOperatingSystemFactory__new_0 (Fn [] Long) "AndroidOperatingSystemFactory__new_0")
+(defn AndroidOperatingSystemFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AndroidOperatingSystemFactory__clinit))
+    (set! this (jnew jcid_AndroidOperatingSystemFactory jsize_AndroidOperatingSystemFactory))
+    (ignore (AndroidOperatingSystemFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0 (Fn [Long] Long) "AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0")
+(defn AndroidOperatingSystemFactory__m_getOperatingSystemInstance_0 [this]
+  (let-do [l_GenericOperatingSystem 0l l_systemProperties 0l l_osName 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_GenericOperatingSystem 0l)
+        (set! l_systemProperties (SystemProperties__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_osName (jm_getName_0 l_systemProperties))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (Long.= (jm_compareTo_2__hSS (AndroidOperatingSystemFactory__uget_tsUtil this) l_osName (jgetf_ANDROID (OperatingSystems__s_getInstance_0))) 0l)))
+            (do
+              (set! l_GenericOperatingSystem (AndroidOS__new_0))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (if (jt (jm_isUnknownSpecificOSAllowed_0 (OperatingSystems__s_getInstance_0)))
+              (do
+                (set! l_GenericOperatingSystem (AndroidOS__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l)))
+              (do
+                (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Specific Android OS Not Supported: ") l_osName))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_GenericOperatingSystem)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_commonStrings (CommonStrings__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_4__hSOSU (AndroidOperatingSystemFactory__uget_logUtil this) (jr_str "Failed to get OperatingSystem returning NoOperatingSystem") this (jgetf_GET_INSTANCE l_commonStrings) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (NoOperatingSystem__sget_NO_OPERATING_SYSTEM))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

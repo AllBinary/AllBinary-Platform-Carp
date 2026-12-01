@@ -1,0 +1,1677 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2006 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.layer.unit
+; jclass UnitWaypointBehavior2 extends UnitWaypointBehavior
+; jfield UnitWaypointBehavior2 logUtil unitWaypointStrings basicColorFactory layerDistanceUtil pathFindingThreadPool progressTimeDelayHelper wanderPathsList waypointPathRunnable sensorRange closeRange nextUnvisitedPathGeographicMapCellPosition afterNextUnvisitedPathGeographicMapCellPosition waitingOnTargetPath waitingOnWaypointPath targetWithoutCachedPathLayerInterface buildingSteeringVisitor
+(def UnitWaypointBehavior2__sinit 0l)
+(def UnitWaypointBehavior2__sv_runningWaypointPathList 0l)
+(register UnitWaypointBehavior2__sget_runningWaypointPathList (Fn [] Long) "UnitWaypointBehavior2__sget_runningWaypointPathList")
+(defn UnitWaypointBehavior2__sget_runningWaypointPathList []
+  (do
+    (ignore (UnitWaypointBehavior2__clinit))
+    UnitWaypointBehavior2__sv_runningWaypointPathList))
+(register UnitWaypointBehavior2__sset_runningWaypointPathList (Fn [Long] Long) "UnitWaypointBehavior2__sset_runningWaypointPathList")
+(defn UnitWaypointBehavior2__sset_runningWaypointPathList [v]
+  (do
+    (ignore (UnitWaypointBehavior2__clinit))
+    (set! UnitWaypointBehavior2__sv_runningWaypointPathList v)
+    v))
+(def UnitWaypointBehavior2__sv_TARGET_DISTANCE 0l)
+(register UnitWaypointBehavior2__sget_TARGET_DISTANCE (Fn [] Long) "UnitWaypointBehavior2__sget_TARGET_DISTANCE")
+(defn UnitWaypointBehavior2__sget_TARGET_DISTANCE []
+  (do
+    (ignore (UnitWaypointBehavior2__clinit))
+    UnitWaypointBehavior2__sv_TARGET_DISTANCE))
+(register UnitWaypointBehavior2__sset_TARGET_DISTANCE (Fn [Long] Long) "UnitWaypointBehavior2__sset_TARGET_DISTANCE")
+(defn UnitWaypointBehavior2__sset_TARGET_DISTANCE [v]
+  (do
+    (ignore (UnitWaypointBehavior2__clinit))
+    (set! UnitWaypointBehavior2__sv_TARGET_DISTANCE v)
+    v))
+(def UnitWaypointBehavior2__sv_TARGET_LAYER 0l)
+(register UnitWaypointBehavior2__sget_TARGET_LAYER (Fn [] Long) "UnitWaypointBehavior2__sget_TARGET_LAYER")
+(defn UnitWaypointBehavior2__sget_TARGET_LAYER []
+  (do
+    (ignore (UnitWaypointBehavior2__clinit))
+    UnitWaypointBehavior2__sv_TARGET_LAYER))
+(register UnitWaypointBehavior2__sset_TARGET_LAYER (Fn [Long] Long) "UnitWaypointBehavior2__sset_TARGET_LAYER")
+(defn UnitWaypointBehavior2__sset_TARGET_LAYER [v]
+  (do
+    (ignore (UnitWaypointBehavior2__clinit))
+    (set! UnitWaypointBehavior2__sv_TARGET_LAYER v)
+    v))
+(register UnitWaypointBehavior2__clinit (Fn [] Long) "UnitWaypointBehavior2__clinit")
+(defn UnitWaypointBehavior2__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= UnitWaypointBehavior2__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! UnitWaypointBehavior2__sinit 1l)
+        (ignore (UnitWaypointBehavior__clinit))
+        (set! UnitWaypointBehavior2__sv_runningWaypointPathList (BasicArrayListD__new_0))
+        (set! UnitWaypointBehavior2__sv_TARGET_DISTANCE (jr_str "Target Distance"))
+        (set! UnitWaypointBehavior2__sv_TARGET_LAYER (jr_str "Target Layer"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__initFields (Fn [Long] Long) "UnitWaypointBehavior2__initFields")
+(defn UnitWaypointBehavior2__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (UnitWaypointBehavior2__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_unitWaypointStrings this (UnitWaypointStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_basicColorFactory this (BasicColorFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_layerDistanceUtil this (LayerDistanceUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_pathFindingThreadPool this (PathFindingThreadPool__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_sensorRange this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_closeRange this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_nextUnvisitedPathGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_afterNextUnvisitedPathGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_targetWithoutCachedPathLayerInterface this (CollidableDestroyableDamageableLayer__s_getNullInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_buildingSteeringVisitor this (BuildingSteeringVisitor__new_1 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__init_2 (Fn [Long Long Long] Long) "UnitWaypointBehavior2__init_2")
+(defn UnitWaypointBehavior2__init_2 [this p_ownerAdvancedRTSGameLayer p_fakeWaypoint]
+  (let-do [l_ownerAdvancedRTSGameLayer 0l l_fakeWaypoint 0l l_features 0l jret 0l jx 0l]
+    (set! l_ownerAdvancedRTSGameLayer p_ownerAdvancedRTSGameLayer)
+    (set! l_fakeWaypoint p_fakeWaypoint)
+    (ignore (UnitWaypointBehavior__init_2 this l_ownerAdvancedRTSGameLayer l_fakeWaypoint))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__initFields this))
+        (ignore (UnitWaypointBehavior2__uset_progressTimeDelayHelper this (TimeDelayHelper__new_1 5000l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_wanderPathsList this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_features (Features__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_waypointPathRunnable this (if (jt (J2MEUtil__s_isHTML_0)) (MultipassWaypointPathRunnable__new_0) (WaypointPathRunnable__new_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__new_2 (Fn [Long Long] Long) "UnitWaypointBehavior2__new_2")
+(defn UnitWaypointBehavior2__new_2 [p_ownerAdvancedRTSGameLayer p_fakeWaypoint]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (UnitWaypointBehavior2__clinit))
+    (set! this (jnew jcid_UnitWaypointBehavior2 jsize_UnitWaypointBehavior2))
+    (ignore (UnitWaypointBehavior2__init_2 this p_ownerAdvancedRTSGameLayer p_fakeWaypoint))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_initRange_1__pI (Fn [Long Long] Long) "UnitWaypointBehavior2__m_initRange_1__pI")
+(defn UnitWaypointBehavior2__m_initRange_1__pI [this p_weaponRange]
+  (let-do [l_weaponRange 0l jret 0l jx 0l]
+    (set! l_weaponRange p_weaponRange)
+    (ignore (UnitWaypointBehavior__m_initRange_1__hI this l_weaponRange))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_closeRange this l_weaponRange))
+        (ignore (UnitWaypointBehavior2__uset_sensorRange this (ji (Long.* l_weaponRange 4l))))
+        (ignore (jm_initRange_3__hUII (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) (UnitWaypointBehavior2__uget_closeRange this) (UnitWaypointBehavior2__uget_sensorRange this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_getNextUnvisitedPathGeographicMapCellPosition_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_getNextUnvisitedPathGeographicMapCellPosition_0")
+(defn UnitWaypointBehavior2__m_getNextUnvisitedPathGeographicMapCellPosition_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_isRunning_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_isRunning_0")
+(defn UnitWaypointBehavior2__m_isRunning_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jm_isRunning_0 (UnitWaypointBehavior2__uget_waypointPathRunnable this)))
+      (do
+        (set! jret 1l)
+        (set! jx 1l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_processTick_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior2__m_processTick_1__pO")
+(defn UnitWaypointBehavior2__m_processTick_1__pO [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l jret 0l jx 0l]
+    (set! l_allBinaryLayerManager p_allBinaryLayerManager)
+    (when (jt (jm_isRunning_0 (UnitWaypointBehavior2__uget_waypointPathRunnable this)))
+      (if (jt (jb (not (Long.= (UnitWaypointBehavior2__uget_waypointPathsListP this) (UnitWaypointBehavior2__sget_runningWaypointPathList)))))
+        (do
+          (ignore (jm_setRunning_1__hZ (UnitWaypointBehavior2__uget_waypointPathRunnable this) 0l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (if (jt (UnitWaypointBehavior2__uget_waitingOnTargetPath this))
+              (do
+                (ignore (jm_setTargetPath_0 this))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))
+              (if (jt (UnitWaypointBehavior2__uget_waitingOnWaypointPath this))
+                (do
+                  (ignore (jm_setWaypointPath_1__hO this (jm_getTargetLayer_0 (UnitWaypointBehavior2__uget_waypointPathRunnable this))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))
+                (do
+                  (ignore (jthrow (Exception__new_1 (jr_str "Should not happen"))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_processTargetList_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jnot (jm_isRunning_0 (UnitWaypointBehavior2__uget_waypointPathRunnable this))))
+        (do
+          (ignore (jm_processWaypoint_0 this))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (if (jt (jnot (jm_isRunning_0 (UnitWaypointBehavior2__uget_waypointPathRunnable this))))
+        (do
+          (ignore (jm_processTargeting_0 this))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (if (jt (jnot (jm_isRunning_0 (UnitWaypointBehavior2__uget_waypointPathRunnable this))))
+        (do
+          (ignore (jm_teleportIfNoProgress_0 this))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_onEnemyMovement_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior2__m_onEnemyMovement_1__pO")
+(defn UnitWaypointBehavior2__m_onEnemyMovement_1__pO [this p_layerInterface]
+  (let-do [l_layerInterface 0l l_anotherTargetDistance 0l jret 0l jx 0l]
+    (set! l_layerInterface p_layerInterface)
+    (set! l_anotherTargetDistance (jm_getDistance_2__hUO (UnitWaypointBehavior2__uget_layerDistanceUtil this) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) l_layerInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= l_layerInterface (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this))))
+        (do
+          (ignore (jm_setCurrentTargetDistance_1__hI this l_anotherTargetDistance))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (ignore (jm_processPossibleTarget_2__hOI this l_layerInterface l_anotherTargetDistance))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_processPossibleTarget_2__pOI (Fn [Long Long Long] Long) "UnitWaypointBehavior2__m_processPossibleTarget_2__pOI")
+(defn UnitWaypointBehavior2__m_processPossibleTarget_2__pOI [this p_layerInterface p_anotherTargetDistance]
+  (let-do [l_layerInterface 0l l_anotherTargetDistance 0l l_isShorterThanCurrentTargetDistance 0l l_isCurrentTargetDestroyed 0l jret 0l jx 0l]
+    (set! l_layerInterface p_layerInterface)
+    (set! l_anotherTargetDistance p_anotherTargetDistance)
+    (set! l_isShorterThanCurrentTargetDistance (jb (Long.> (jm_getCurrentTargetDistance_0 this) l_anotherTargetDistance)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_isCurrentTargetDestroyed (jb (and (jt (jb (not (Long.= (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) (CollidableDestroyableDamageableLayer__s_getNullInstance_0))))) (jt (jm_isDestroyed_0 (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this))))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_processPossibleTarget_6__hUOOIZZ (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this l_layerInterface l_anotherTargetDistance l_isShorterThanCurrentTargetDistance l_isCurrentTargetDestroyed))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (and (jt (jb (and (jt (jm_isWaypointListEmptyOrOnlyTargets_0 this)) (jt (jm_isInSensorRange_2__hOI this l_layerInterface l_anotherTargetDistance))))) (jt (jb (or (jt l_isShorterThanCurrentTargetDistance) (jt l_isCurrentTargetDestroyed)))))))
+        (do
+          (ignore (jm_processSetTarget_4__hUOOI (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this l_layerInterface l_anotherTargetDistance))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_setTarget_2__hOI this l_layerInterface l_anotherTargetDistance))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (jt (jb (and (jt (jm_isCloseRange_2__hOI this l_layerInterface l_anotherTargetDistance)) (jt (jb (or (jt l_isShorterThanCurrentTargetDistance) (jt l_isCurrentTargetDestroyed)))))))
+          (do
+            (ignore (jm_processPossibleTargetCloser_4__hUOOI (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this l_layerInterface l_anotherTargetDistance))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_setTarget_2__hOI this l_layerInterface l_anotherTargetDistance))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_teleportIfNoProgress_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_teleportIfNoProgress_0")
+(defn UnitWaypointBehavior2__m_teleportIfNoProgress_0 [this]
+  (let-do [l_geographicMapCellPosition 0l jret 0l jx 0l]
+    (when (jt (jb (or (jt (jm_isTrackingWaypoint_0 this)) (jt (jm_isDestroyed_0 (jm_getParentLayer_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))))))
+      (do
+        (when (jt (jb (and (jt (jm_isTimeTNT_0 (UnitWaypointBehavior2__uget_progressTimeDelayHelper this))) (jt (jb (not (Long.= (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition this) (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))))))
+          (do
+            (ignore (jm_teleportTo_1__hO (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_isTimeTNT_0 (jm_getCompleteTimeDelayHelper_0 this)))
+            (do
+              (set! l_geographicMapCellPosition (jm_get_1__hI (jm_getTracked_0 (UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP this)) (ji (Long.- (jm_getSize_0 (UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP this)) 1l))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_teleportTo_1__hO (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) l_geographicMapCellPosition))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_setTarget_2__pOI (Fn [Long Long Long] Long) "UnitWaypointBehavior2__m_setTarget_2__pOI")
+(defn UnitWaypointBehavior2__m_setTarget_2__pOI [this p_layerInterface p_anotherTargetDistance]
+  (let-do [l_layerInterface 0l l_anotherTargetDistance 0l l_geographicMapCellPosition 0l l_pathFindingLayerInterface 0l l_waypoint 0l l_list 0l jret 0l jx 0l]
+    (set! l_layerInterface p_layerInterface)
+    (set! l_anotherTargetDistance p_anotherTargetDistance)
+    (ignore (jm_setTarget_4__hUOOI (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this l_layerInterface l_anotherTargetDistance))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_TARGET (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_GREEN (BasicColorFactory__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setLoad_1__hI (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setCurrentTargetDistance_1__hI this l_anotherTargetDistance))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setCurrentTargetLayerInterface_1__hO this l_layerInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setTrackingWaypoint_1__hZ this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_clear_0 (UnitWaypointBehavior2__uget_targetList this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (and (jt (jnot (jm_isCloseRange_2__hOI this l_layerInterface l_anotherTargetDistance))) (jt (jm_canInsertWaypoint_2__hIU this 0l (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this))))))
+        (do
+          (set! l_geographicMapCellPosition (jm_getCurrentGeographicMapCellPosition_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_pathFindingLayerInterface (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this))
+              (set! l_waypoint (jm_getWaypoint_0 (jm_getWaypointBehavior_0 l_pathFindingLayerInterface)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_list (jm_getPathsListFromCacheOnly_1__hO l_waypoint l_geographicMapCellPosition))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_setWaypointPathsList_1__hO this l_list))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (if (jt (jb (Long.= (UnitWaypointBehavior2__uget_waypointPathsListP this) 0l)))
+              (ignore (UnitWaypointBehavior2__uset_targetWithoutCachedPathLayerInterface this (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)))
+              (when (jt (jb (not (Long.= (jm_size_0 (UnitWaypointBehavior2__uget_waypointPathsListP this)) 0l))))
+                (do
+                  (ignore (jm_setTargetPath_0 this))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_setTargetPath_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_setTargetPath_0")
+(defn UnitWaypointBehavior2__m_setTargetPath_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jb (not (Long.= (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) (CollidableDestroyableDamageableLayer__s_getNullInstance_0)))))
+      (do
+        (when (jt (jm_isDestroyed_0 (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)))
+          (do
+            (ignore (jm_setTargetPath_1__hU (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_KILL (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_ORANGE (UnitWaypointBehavior2__uget_basicColorFactory this))))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_clearTarget_0 this))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) (jm_getTargetLayer_0 (UnitWaypointBehavior2__uget_waypointPathRunnable this)))))
+            (do
+              (ignore (jm_setTargetPathIgnoreNewPath_2__hUO (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_insertWaypoint_2__hIU this 0l (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_setRandomGeographicMapCellHistory_1__hU this (UnitWaypointBehavior2__uget_waypointPathsListP this)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_setGeographicMapCellHistoryPath_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior2__m_setGeographicMapCellHistoryPath_1__pO")
+(defn UnitWaypointBehavior2__m_setGeographicMapCellHistoryPath_1__pO [this p_geographicMapCellPositionBasicArrayList]
+  (let-do [l_geographicMapCellPositionBasicArrayList 0l jret 0l jx 0l]
+    (set! l_geographicMapCellPositionBasicArrayList p_geographicMapCellPositionBasicArrayList)
+    (ignore (jm_setCurrentPathGeographicMapCellPosition_1__hU this (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_nextUnvisitedPathGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+        (ignore (UnitWaypointBehavior__m_setGeographicMapCellHistoryPath_1__hO this l_geographicMapCellPositionBasicArrayList))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_processWaypoint_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_processWaypoint_0")
+(defn UnitWaypointBehavior2__m_processWaypoint_0 [this]
+  (let-do [l_size 0l l_targetLayer 0l l_geographicMapCellPosition 0l l_oldWaypointLayer 0l l_list 0l jret 0l jx 0l]
+    (set! l_size (jm_size_0 (UnitWaypointBehavior2__uget_targetList this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> l_size 0l)))
+        (do
+          (set! l_targetLayer (jm_get_1__hI (UnitWaypointBehavior2__uget_targetList this) 0l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_processWaypoint_4__hUOOI (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this l_targetLayer l_size))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (if (jt (jm_isDestroyed_0 l_targetLayer))
+              (do
+                (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_WAYPOINT_DESTROYED_SHORT (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_YELLOW (UnitWaypointBehavior2__uget_basicColorFactory this))))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_removeWaypoint_2__hOS this l_targetLayer (jgetf_WAYPOINT_DESTROYED (UnitWaypointBehavior2__uget_unitWaypointStrings this))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))))
+              (do
+                (set! l_geographicMapCellPosition (jm_getCurrentGeographicMapCellPosition_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (if (jt (jm_isTrackingWaypoint_0 this))
+                    (do
+                      (ignore (jm_processWaypointTracked_2__hUO (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))
+                      (when (Long.= jx 0l)
+                        (when (jt (jm_visitIfAtMidPoint_1__hO this l_geographicMapCellPosition))
+                          (do
+                            (ignore (jm_processWaypointTrackedVisit_2__hUO (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) l_geographicMapCellPosition))
+                            (when (not (Long.= jexc 0l))
+                              (do
+                                (set! jret 0l)
+                                (set! jx 1l))))))
+                      (when (Long.= jx 0l)
+                        (when (jt (jb (and (jt (jm_isAllVisited2_0 (UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP this))) (jt (jb (not (Long.= (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) (CollidableDestroyableDamageableLayer__s_getNullInstance_0))))))))
+                          (do
+                            (set! l_oldWaypointLayer (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this))
+                            (ignore (jm_visit_1__hU (jm_getWaypoint_0 (jm_getWaypointBehavior_0 l_oldWaypointLayer)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+                            (when (not (Long.= jexc 0l))
+                              (do
+                                (set! jret 0l)
+                                (set! jx 1l)))
+                            (when (Long.= jx 0l)
+                              (do
+                                (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_ALL_VISITED_SHORT (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_GREEN (UnitWaypointBehavior2__uget_basicColorFactory this))))
+                                (when (not (Long.= jexc 0l))
+                                  (do
+                                    (set! jret 0l)
+                                    (set! jx 1l)))))
+                            (when (Long.= jx 0l)
+                              (do
+                                (ignore (jm_removeWaypoint_2__hOS this (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) (jgetf_ALL_VISITED (UnitWaypointBehavior2__uget_unitWaypointStrings this))))
+                                (when (not (Long.= jexc 0l))
+                                  (do
+                                    (set! jret 0l)
+                                    (set! jx 1l)))))))))
+                    (when (jt (jb (or (jt (jb (Long.= (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) 0l))) (jt (UnitWaypointBehavior2__uget_waypointOverridesAttacking this)))))
+                      (do
+                        (set! l_list (jm_getPathsListFromCacheOnly_1__hO (jm_getWaypoint_0 (jm_getWaypointBehavior_0 l_targetLayer)) l_geographicMapCellPosition))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_setWaypointPathsList_1__hO this l_list))
+                            (when (not (Long.= jexc 0l))
+                              (do
+                                (set! jret 0l)
+                                (set! jx 1l)))))
+                        (when (Long.= jx 0l)
+                          (when (jt (jb (Long.= (UnitWaypointBehavior2__uget_waypointPathsListP this) 0l)))
+                            (do
+                              (ignore (UnitWaypointBehavior2__uset_waitingOnWaypointPath this 1l))
+                              (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_THINKING (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_GREEN (UnitWaypointBehavior2__uget_basicColorFactory this))))
+                              (when (not (Long.= jexc 0l))
+                                (do
+                                  (set! jret 0l)
+                                  (set! jx 1l)))
+                              (when (Long.= jx 0l)
+                                (do
+                                  (ignore (jm_runWaypointPathTask_1__hO this l_targetLayer))
+                                  (when (not (Long.= jexc 0l))
+                                    (do
+                                      (set! jret 0l)
+                                      (set! jx 1l)))))
+                              (when (Long.= jx 0l)
+                                (do
+                                  (set! jret 0l)
+                                  (set! jx 1l))))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_setWaypointPath_1__hO this l_targetLayer))
+                            (when (not (Long.= jexc 0l))
+                              (do
+                                (set! jret 0l)
+                                (set! jx 1l)))))))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_wander_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_wander_0")
+(defn UnitWaypointBehavior2__m_wander_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jm_isAllVisited2_0 (UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP this)))
+      (do
+        (ignore (jm_wander_1__hU (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_WANDERING (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_RED (UnitWaypointBehavior2__uget_basicColorFactory this))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_clear_0 (UnitWaypointBehavior2__uget_wanderPathsList this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hU (UnitWaypointBehavior2__uget_wanderPathsList this) (jm_getSurroundingGeographicMapCellPositionList_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setRandomGeographicMapCellHistory_1__hO this (UnitWaypointBehavior2__uget_wanderPathsList this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_visitIfAtMidPoint_1__hU this (jm_getCurrentPathGeographicMapCellPosition_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_updateCurrentPathGeographicMapCellPosition_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_trackTo_1__hS (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) (jgetf_NEXT_PATH_NODE (UnitWaypointBehavior2__uget_unitWaypointStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO")
+(defn UnitWaypointBehavior2__m_visitIfAtMidPoint_1__pO [this p_geographicMapCellPosition]
+  (let-do [l_geographicMapCellPosition 0l l_unitLayer 0l l_point 0l l_afterNextPoint 0l l_beyondMidPoint 0l jret 0l jx 0l]
+    (set! l_geographicMapCellPosition p_geographicMapCellPosition)
+    (set! l_unitLayer (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this))
+    (when (jt (jb (and (jt (jb (not (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jb (Long.= (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition this) l_geographicMapCellPosition))))))
+      (do
+        (set! l_point (jm_getMidPoint_0 l_geographicMapCellPosition))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_afterNextPoint (jm_getMidPoint_0 (UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_beyondMidPoint 1l)
+            (if (jt (jb (Long.= (jm_getColumn_0 l_geographicMapCellPosition) (jm_getColumn_0 (UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition this)))))
+              ()
+              (if (jt (jb (Long.< (jm_getX_0 l_point) (jm_getX_0 l_afterNextPoint))))
+                (when (jt (jb (Long.< (ji (Long.+ (jm_getXP_0 l_unitLayer) (jm_getHalfWidth_0 l_unitLayer))) (jm_getX_0 l_point))))
+                  (set! l_beyondMidPoint 0l))
+                (when (jt (jb (Long.> (ji (Long.+ (jm_getXP_0 l_unitLayer) (jm_getHalfWidth_0 l_unitLayer))) (jm_getX_0 l_point))))
+                  (set! l_beyondMidPoint 0l))))
+            (if (jt (jb (Long.= (jm_getRow_0 l_geographicMapCellPosition) (jm_getRow_0 (UnitWaypointBehavior2__uget_afterNextUnvisitedPathGeographicMapCellPosition this)))))
+              ()
+              (if (jt (jb (Long.< (jm_getY_0 l_point) (jm_getY_0 l_afterNextPoint))))
+                (when (jt (jb (Long.< (ji (Long.+ (jm_getYP_0 l_unitLayer) (jm_getHalfHeight_0 l_unitLayer))) (jm_getY_0 l_point))))
+                  (set! l_beyondMidPoint 0l))
+                (when (jt (jb (Long.> (ji (Long.+ (jm_getYP_0 l_unitLayer) (jm_getHalfHeight_0 l_unitLayer))) (jm_getY_0 l_point))))
+                  (set! l_beyondMidPoint 0l))))
+            (when (jt l_beyondMidPoint)
+              (do
+                (set! jret (jm_visit_1__hO (UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP this) l_geographicMapCellPosition))
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_processTargetList_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_processTargetList_0")
+(defn UnitWaypointBehavior2__m_processTargetList_0 [this]
+  (let-do [l_index 0l jfirst_N88514 false l_layerInterface 0l jret 0l jx 0l]
+    (ignore (UnitWaypointBehavior2__uset_targetWithoutCachedPathLayerInterface this (CollidableDestroyableDamageableLayer__s_getNullInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- (jm_size_0 (jm_getPossibleTargetList_0 this)) 1l)))
+        (set! jfirst_N88514 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N88514)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N88514 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_layerInterface (jm_get_1__hI (jm_getPossibleTargetList_0 this) l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (if (jt (jm_isDestroyed_0 l_layerInterface))
+                (do
+                  (ignore (jm_remove_1__hO (jm_getPossibleTargetList_0 this) l_layerInterface))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))
+                (do
+                  (ignore (jm_onEnemyMovement_1__hO this l_layerInterface))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= (UnitWaypointBehavior2__uget_targetWithoutCachedPathLayerInterface this) (CollidableDestroyableDamageableLayer__s_getNullInstance_0)))))
+        (do
+          (ignore (UnitWaypointBehavior2__uset_waitingOnTargetPath this 1l))
+          (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_THINKING_ABOUT_TARGET (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_GREEN (UnitWaypointBehavior2__uget_basicColorFactory this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_runWaypointPathTask_1__hO this (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_clear_0 (jm_getPossibleTargetList_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_processTargeting_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_processTargeting_0")
+(defn UnitWaypointBehavior2__m_processTargeting_0 [this]
+  (let-do [l_dx 0l l_dy 0l l_point 0l jret 0l jx 0l]
+    (if (jt (jb (and (jt (jb (not (Long.= (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) (CollidableDestroyableDamageableLayer__s_getNullInstance_0))))) (jt (jb (or (jt (jm_isInSensorRange_2__hUI this (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) (jm_getCurrentTargetDistance_0 this))) (jt (jm_isTrackingWaypoint_0 this))))))))
+      (do
+        (when (jt (jm_isDestroyed_0 (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)))
+          (do
+            (ignore (jm_targetDestroyed_1__hU (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_KILL (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_ORANGE (UnitWaypointBehavior2__uget_basicColorFactory this))))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_clearTarget_0 this))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_dx 0l)
+            (set! l_dy 0l)
+            (if (jt (jm_isTrackingWaypoint_0 this))
+              (do
+                (ignore (jm_updateCurrentPathGeographicMapCellPosition_0 this))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_point (jm_getMidPoint_0 (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition this)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_dx (ji (Long.- (ji (Long.+ (jm_getXP_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jm_getHalfWidth_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))) (jm_getX_0 l_point))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_dy (ji (Long.- (ji (Long.+ (jm_getYP_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jm_getHalfHeight_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))) (jm_getY_0 l_point))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_processTargeting_3__hUII (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) l_dx l_dy))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))))
+              (do
+                (ignore (jm_processTargetingNonWayPoint_3__hUII (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) l_dx l_dy))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_dx (ji (Long.- (ji (Long.+ (jm_getXP_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jm_getHalfWidth_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))) (ji (Long.+ (jm_getXP_0 (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)) (jm_getHalfWidth_0 (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)))))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_dy (ji (Long.- (ji (Long.+ (jm_getYP_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jm_getHalfHeight_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))) (ji (Long.+ (jm_getYP_0 (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)) (jm_getHalfHeight_0 (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this)))))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_trackToDXY_2__hII (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) l_dx l_dy))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))))
+      (if (jt (jm_isDestroyed_0 (jm_getParentLayer_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this))))
+        (do
+          (ignore (jm_wander_0 this))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (when (jt (jgetf_showMoreCaptionStates (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+            (do
+              (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_STOP (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_YELLOW (UnitWaypointBehavior2__uget_basicColorFactory this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_allStop_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0")
+(defn UnitWaypointBehavior2__m_updateCurrentPathGeographicMapCellPosition_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_setLastPathGeographicMapCellPosition_1__hU this (jm_getCurrentPathGeographicMapCellPosition_0 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setCurrentPathGeographicMapCellPosition_1__hO this (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_nextUnvisitedPathGeographicMapCellPosition this (jm_getFirstUnvisited_0 (UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UnitWaypointBehavior2__uset_afterNextUnvisitedPathGeographicMapCellPosition this (jm_getAfterIfNotLast_1__hO (UnitWaypointBehavior2__uget_currentGeographicMapCellHistoryP this) (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= (jm_getCurrentPathGeographicMapCellPosition_0 this) (UnitWaypointBehavior2__uget_nextUnvisitedPathGeographicMapCellPosition this)))))
+        (do
+          (ignore (jm_setStartTimeTNT_0 (UnitWaypointBehavior2__uget_progressTimeDelayHelper this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_setWaypointPath_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior2__m_setWaypointPath_1__pO")
+(defn UnitWaypointBehavior2__m_setWaypointPath_1__pO [this p_waypointLayer]
+  (let-do [l_waypointLayer 0l l_MAX 0l jret 0l jx 0l]
+    (set! l_waypointLayer p_waypointLayer)
+    (if (jt (jb (not (Long.= (jm_size_0 (UnitWaypointBehavior2__uget_waypointPathsListP this)) 0l))))
+      (do
+        (ignore (jm_setCurrentTargetLayerInterface_1__hO this l_waypointLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_MAX (Integer__sget_MAX_VALUE))
+            (ignore (jm_setCurrentTargetDistance_1__hI this l_MAX))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setRandomGeographicMapCellHistory_1__hU this (UnitWaypointBehavior2__uget_waypointPathsListP this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))))
+      (do
+        (ignore (jm_visit_1__hU (jm_getWaypoint_0 (jm_getWaypointBehavior_0 l_waypointLayer)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_2__hSU (jm_getCaptionAnimationHelper_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (jgetf_ALREADY_THERE_SHORT (UnitWaypointBehavior2__uget_unitWaypointStrings this)) (jgetf_YELLOW (UnitWaypointBehavior2__uget_basicColorFactory this))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_removeWaypoint_2__hOS this l_waypointLayer (jgetf_ALREADY_THERE (UnitWaypointBehavior2__uget_unitWaypointStrings this))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_runWaypointPathTask_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior2__m_runWaypointPathTask_1__pO")
+(defn UnitWaypointBehavior2__m_runWaypointPathTask_1__pO [this p_waypointLayer]
+  (let-do [l_waypointLayer 0l jret 0l jx 0l]
+    (set! l_waypointLayer p_waypointLayer)
+    (ignore (jm_setWaypointPathsList_1__hO this (UnitWaypointBehavior2__sget_runningWaypointPathList)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isRunning_0 (UnitWaypointBehavior2__uget_waypointPathRunnable this)))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "Should never be running here"))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setRunning_1__hZ (UnitWaypointBehavior2__uget_waypointPathRunnable this) 1l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setUnitLayer_1__hU (UnitWaypointBehavior2__uget_waypointPathRunnable this) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setTargetLayer_1__hO (UnitWaypointBehavior2__uget_waypointPathRunnable this) l_waypointLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_runTask_1__hO (UnitWaypointBehavior2__uget_pathFindingThreadPool this) (UnitWaypointBehavior2__uget_waypointPathRunnable this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_removeWaypoint_2__pOS (Fn [Long Long Long] Long) "UnitWaypointBehavior2__m_removeWaypoint_2__pOS")
+(defn UnitWaypointBehavior2__m_removeWaypoint_2__pOS [this p_waypointLayer p_reason]
+  (let-do [l_waypointLayer 0l l_reason 0l jret 0l jx 0l]
+    (set! l_waypointLayer p_waypointLayer)
+    (set! l_reason p_reason)
+    (ignore (jm_removeWaypoint_4__hUOOS (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this l_waypointLayer l_reason))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_remove_1__hO (UnitWaypointBehavior2__uget_targetList this) l_waypointLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_removeWaypointList_3__hUOU (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) this (UnitWaypointBehavior2__uget_targetList this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) l_waypointLayer)))
+        (do
+          (ignore (jm_removeWaypointClear_1__hU (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_clearTarget_0 this))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_clearTarget_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_clearTarget_0")
+(defn UnitWaypointBehavior2__m_clearTarget_0 [this]
+  (let-do [l_MAX 0l jret 0l jx 0l]
+    (ignore (jm_clearTarget_1__hU (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setCurrentTargetLayerInterface_1__hU this (CollidableDestroyableDamageableLayer__s_getNullInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setTrackingWaypoint_1__hZ this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_MAX (Integer__sget_MAX_VALUE))
+        (ignore (jm_setCurrentTargetDistance_1__hI this l_MAX))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_fireEvent_1__hU (TrackingEventHandler__s_getInstance_0) (jm_getTrackingEvent_0 (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0")
+(defn UnitWaypointBehavior2__m_isWaypointListEmptyOrOnlyTargets_0 [this]
+  (let-do [l_list 0l l_index 0l jfirst_N91934 false l_layerInterface 0l jret 0l jx 0l]
+    (set! l_list (UnitWaypointBehavior2__uget_targetList this))
+    (when (jt (jb (Long.= (jm_size_0 l_list) 0l)))
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- (jm_size_0 l_list) 1l)))
+        (set! jfirst_N91934 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N91934)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N91934 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_layerInterface (jm_get_1__hI l_list l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jm_isWaypointListEmptyOrOnlyTargets_0 l_layerInterface))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_isCloseRange_2__pOI (Fn [Long Long Long] Long) "UnitWaypointBehavior2__m_isCloseRange_2__pOI")
+(defn UnitWaypointBehavior2__m_isCloseRange_2__pOI [this p_layerInterface p_targetDistance]
+  (let-do [l_layerInterface 0l l_targetDistance 0l jret 0l jx 0l]
+    (set! l_layerInterface p_layerInterface)
+    (set! l_targetDistance p_targetDistance)
+    (set! jret (jb (Long.< l_targetDistance (ji (Long.+ (UnitWaypointBehavior2__uget_closeRange this) (jm_getHalfHeight_0 l_layerInterface))))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_isInSensorRange_2__pOI (Fn [Long Long Long] Long) "UnitWaypointBehavior2__m_isInSensorRange_2__pOI")
+(defn UnitWaypointBehavior2__m_isInSensorRange_2__pOI [this p_layerInterface p_targetDistance]
+  (let-do [l_layerInterface 0l l_targetDistance 0l jret 0l jx 0l]
+    (set! l_layerInterface p_layerInterface)
+    (set! l_targetDistance p_targetDistance)
+    (set! jret (jb (Long.< l_targetDistance (ji (Long.+ (UnitWaypointBehavior2__uget_sensorRange this) (jm_getHalfHeight_0 l_layerInterface))))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_getCurrentTargetingStateString_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_getCurrentTargetingStateString_0")
+(defn UnitWaypointBehavior2__m_getCurrentTargetingStateString_0 [this]
+  (let-do [l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this) (CollidableDestroyableDamageableLayer__s_getNullInstance_0)))))
+        (do
+          (ignore (jm_append_1__hS l_stringBuffer (UnitWaypointBehavior2__sget_TARGET_LAYER)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jgetf_SPACE (UnitWaypointBehavior2__uget_commonSeps this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 (UnitWaypointBehavior2__uget_currentTargetLayerInterfaceP this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str " with ")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (UnitWaypointBehavior2__sget_TARGET_DISTANCE)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jgetf_SPACE (UnitWaypointBehavior2__uget_commonSeps this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_appendint_1__hI l_stringBuffer (jm_getCurrentTargetDistance_0 this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_addWaypointFromUser_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior2__m_addWaypointFromUser_1__pO")
+(defn UnitWaypointBehavior2__m_addWaypointFromUser_1__pO [this p_advancedRTSGameLayer]
+  (let-do [l_advancedRTSGameLayer 0l jret 0l jx 0l]
+    (set! l_advancedRTSGameLayer p_advancedRTSGameLayer)
+    (when (jt (jm_isDestroyed_0 l_advancedRTSGameLayer))
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Trying to add a dead: ") (jr_strOf l_advancedRTSGameLayer)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addWaypointFromUser_2__hUO (jgetf_waypoint2LogHelperP (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) l_advancedRTSGameLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_clear_0 (UnitWaypointBehavior2__uget_targetList this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO (UnitWaypointBehavior2__uget_targetList this) l_advancedRTSGameLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_clearTarget_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_addBuildingChase_2__pOO (Fn [Long Long Long] Long) "UnitWaypointBehavior2__m_addBuildingChase_2__pOO")
+(defn UnitWaypointBehavior2__m_addBuildingChase_2__pOO [this p_allbinaryLayer p_cellPosition]
+  (let-do [l_allbinaryLayer 0l l_cellPosition 0l jret 0l jx 0l]
+    (set! l_allbinaryLayer p_allbinaryLayer)
+    (set! l_cellPosition p_cellPosition)
+    (when (jt (jnot (jm_contains_1__hO (jm_getList_0 (UnitWaypointBehavior2__uget_buildingSteeringVisitor this)) l_allbinaryLayer)))
+      (do
+        (ignore (jm_add_1__hO (jm_getList_0 (UnitWaypointBehavior2__uget_buildingSteeringVisitor this)) l_allbinaryLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hO (jm_getPositionList_0 (UnitWaypointBehavior2__uget_buildingSteeringVisitor this)) l_cellPosition))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (jt (jnot (jm_contains_1__hO (jm_getSteeringVisitorList_0 this) (UnitWaypointBehavior2__uget_buildingSteeringVisitor this))))
+        (do
+          (ignore (jm_add_1__hO (jm_getSteeringVisitorList_0 this) (UnitWaypointBehavior2__uget_buildingSteeringVisitor this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_buildingChase_2__pOO (Fn [Long Long Long] Long) "UnitWaypointBehavior2__m_buildingChase_2__pOO")
+(defn UnitWaypointBehavior2__m_buildingChase_2__pOO [this p_allbinaryLayer p_cellPosition]
+  (let-do [l_allbinaryLayer 0l l_cellPosition 0l jret 0l jx 0l]
+    (set! l_allbinaryLayer p_allbinaryLayer)
+    (set! l_cellPosition p_cellPosition)
+    (set! jret (jm_buildingChase_2__hOO (UnitWaypointBehavior2__uget_associatedAdvancedRTSGameLayer this) l_allbinaryLayer l_cellPosition))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass BuildingSteeringVisitor extends UnitWaypointBehavior
+; jfield BuildingSteeringVisitor jouter positionList
+; jouter BuildingSteeringVisitor UnitWaypointBehavior2
+(def BuildingSteeringVisitor__sinit 0l)
+(register BuildingSteeringVisitor__clinit (Fn [] Long) "BuildingSteeringVisitor__clinit")
+(defn BuildingSteeringVisitor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BuildingSteeringVisitor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BuildingSteeringVisitor__sinit 1l)
+        (ignore (UnitWaypointBehavior__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingSteeringVisitor__initFields (Fn [Long] Long) "BuildingSteeringVisitor__initFields")
+(defn BuildingSteeringVisitor__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BuildingSteeringVisitor__uset_positionList this (BasicArrayListD__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingSteeringVisitor__init_1 (Fn [Long Long] Long) "BuildingSteeringVisitor__init_1")
+(defn BuildingSteeringVisitor__init_1 [this p_jouter]
+  (let-do [jret 0l jx 0l]
+    (ignore (BuildingSteeringVisitor__uset_jouter this p_jouter))
+    (ignore (UnitWaypointBehavior__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (BuildingSteeringVisitor__initFields this))
+        (set! jx 1l)))
+    jret))
+(register BuildingSteeringVisitor__new_1 (Fn [Long] Long) "BuildingSteeringVisitor__new_1")
+(defn BuildingSteeringVisitor__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BuildingSteeringVisitor__clinit))
+    (set! this (jnew jcid_BuildingSteeringVisitor jsize_BuildingSteeringVisitor))
+    (ignore (BuildingSteeringVisitor__init_1 this p_jouter))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_visit_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior2__m_visit_1__pO")
+(defn UnitWaypointBehavior2__m_visit_1__pO [this p_anyType]
+  (let-do [l_anyType 0l l_logUtil 0l l_allbinaryLayer 0l l_cellPosition 0l l_clear 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (set! l_logUtil (LogUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (when (jt (jb (Long.> (jm_size_0 (jm_getList_0 this)) 0l)))
+              (do
+                (set! l_allbinaryLayer (jm_get_1__hI (jm_getList_0 this) 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_cellPosition (jm_get_1__hI (jm_getPositionList_0 this) 0l))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_clear (jm_buildingChase_2__hOO this l_allbinaryLayer l_cellPosition))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt l_clear)
+                    (do
+                      (ignore (jm_clear_0 (jm_getList_0 this)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_clear_0 (UnitWaypointBehavior2__uget_positionList this)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (set! jret (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+                          (set! jx 1l))))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! jret (jgetf_FALSE (BooleanFactory__s_getInstance_0)))
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_commonStrings (CommonStrings__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_4__hSOSU l_logUtil (jgetf_EXCEPTION l_commonStrings) this (jr_str "visit") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UnitWaypointBehavior2__m_getPositionList_0 (Fn [Long] Long) "UnitWaypointBehavior2__m_getPositionList_0")
+(defn UnitWaypointBehavior2__m_getPositionList_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (UnitWaypointBehavior2__uget_positionList this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

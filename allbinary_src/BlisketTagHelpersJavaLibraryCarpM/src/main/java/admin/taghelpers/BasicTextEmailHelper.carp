@@ -1,0 +1,128 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage admin.taghelpers
+; jclass BasicTextEmailHelper extends TagHelper
+; jfield BasicTextEmailHelper abeClientInformation hashMap pageContext
+(def BasicTextEmailHelper__sinit 0l)
+(register BasicTextEmailHelper__clinit (Fn [] Long) "BasicTextEmailHelper__clinit")
+(defn BasicTextEmailHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicTextEmailHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicTextEmailHelper__sinit 1l)
+        (ignore (TagHelper__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailHelper__initFields (Fn [Long] Long) "BasicTextEmailHelper__initFields")
+(defn BasicTextEmailHelper__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicTextEmailHelper__uset_abeClientInformation this (ServiceClientInformationInterfaceFactory__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailHelper__init_2 (Fn [Long Long Long] Long) "BasicTextEmailHelper__init_2")
+(defn BasicTextEmailHelper__init_2 [this p_hashMap p_pageContext]
+  (let-do [l_hashMap 0l l_pageContext 0l jret 0l jx 0l]
+    (set! l_hashMap p_hashMap)
+    (set! l_pageContext p_pageContext)
+    (ignore (TagHelper__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicTextEmailHelper__initFields this))
+        (ignore (BasicTextEmailHelper__uset_pageContext this l_pageContext))
+        (ignore (BasicTextEmailHelper__uset_hashMap this l_hashMap))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailHelper__new_2 (Fn [Long Long] Long) "BasicTextEmailHelper__new_2")
+(defn BasicTextEmailHelper__new_2 [p_hashMap p_pageContext]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicTextEmailHelper__clinit))
+    (set! this (jnew jcid_BasicTextEmailHelper jsize_BasicTextEmailHelper))
+    (ignore (BasicTextEmailHelper__init_2 this p_hashMap p_pageContext))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailHelper__m_send_0 (Fn [Long] Long) "BasicTextEmailHelper__m_send_0")
+(defn BasicTextEmailHelper__m_send_0 [this]
+  (let-do [l_adminEmailSubject 0l l_adminEmailTextBody 0l l_adminBasicEmailInfo 0l l_adminEmailInfo 0l l_adminUserEmailEventHandler 0l jret 0l jx 0l]
+    (set! l_adminEmailSubject (jm_get_1__hS (BasicTextEmailHelper__uget_hashMap this) (jr_str "Subject")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_adminEmailTextBody (jm_get_1__hS (BasicTextEmailHelper__uget_hashMap this) (jr_str "Body")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_adminBasicEmailInfo (AdminEmailInfo__new_2 l_adminEmailSubject l_adminEmailTextBody))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_adminEmailInfo (EmailInfo__new_1 l_adminBasicEmailInfo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_adminUserEmailEventHandler (jm_getInstance_2__hOU (AdminUserEmailEventHandlerSingletons__s_getInstance_0) (BasicTextEmailHelper__uget_abeClientInformation this) (UserEmailEventNameData__sget_INSTALLER)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_receiveEmailInfo_2__hUO l_adminUserEmailEventHandler (UserEmailEventNameData__sget_INSTALLER) l_adminEmailInfo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

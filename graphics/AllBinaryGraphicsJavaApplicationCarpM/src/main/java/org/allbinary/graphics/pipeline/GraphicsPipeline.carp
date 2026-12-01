@@ -1,0 +1,129 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.graphics.pipeline
+; jclass GraphicsPipeline extends BasicGraphicsPipeline
+(def GraphicsPipeline__sinit 0l)
+(register GraphicsPipeline__clinit (Fn [] Long) "GraphicsPipeline__clinit")
+(defn GraphicsPipeline__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GraphicsPipeline__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GraphicsPipeline__sinit 1l)
+        (ignore (BasicGraphicsPipeline__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GraphicsPipeline__initFields (Fn [Long] Long) "GraphicsPipeline__initFields")
+(defn GraphicsPipeline__initFields [this]
+  0l)
+(register GraphicsPipeline__init_1 (Fn [Long Long] Long) "GraphicsPipeline__init_1")
+(defn GraphicsPipeline__init_1 [this p_points]
+  (let-do [l_points 0l jret 0l jx 0l]
+    (set! l_points p_points)
+    (ignore (BasicGraphicsPipeline__init_1 this l_points))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GraphicsPipeline__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GraphicsPipeline__new_1 (Fn [Long] Long) "GraphicsPipeline__new_1")
+(defn GraphicsPipeline__new_1 [p_points]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GraphicsPipeline__clinit))
+    (set! this (jnew jcid_GraphicsPipeline jsize_GraphicsPipeline))
+    (ignore (GraphicsPipeline__init_1 this p_points))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GraphicsPipeline__m_rotateTheta_1__pD (Fn [Long Long] Long) "GraphicsPipeline__m_rotateTheta_1__pD")
+(defn GraphicsPipeline__m_rotateTheta_1__pD [this p_aTheta]
+  (let-do [l_aTheta 0l l_newVector 0l l_size 0l l_index 0l jfirst_N67010 false l_secondPoint 0l l_secondX 0l l_secondY 0l l_point 0l jret 0l jx 0l]
+    (set! l_aTheta p_aTheta)
+    (set! l_newVector (BasicArrayListD__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 (GraphicsPipeline__uget_pointBasicArrayList this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N67010 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N67010)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N67010 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_secondPoint (jm_get_1__hI (GraphicsPipeline__uget_pointBasicArrayList this) l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_secondX (jd (Double.- (jf (jd (Double.* (jf (jl2d (jm_getX_0 l_secondPoint))) (jf (Math__s_cos_1 l_aTheta))))) (jf (jd (Double.* (jf (jl2d (jm_getY_0 l_secondPoint))) (jf (Math__s_sin_1 l_aTheta))))))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_secondY (jd (Double.+ (jf (jd (Double.* (jf (jl2d (jm_getX_0 l_secondPoint))) (jf (Math__s_sin_1 l_aTheta))))) (jf (jd (Double.* (jf (jl2d (jm_getY_0 l_secondPoint))) (jf (Math__s_cos_1 l_aTheta))))))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_point (jm_createXY_2__hII (PointFactory__s_getInstance_0) (jr_d2i l_secondX) (jr_d2i l_secondY)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hO l_newVector l_point))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GraphicsPipeline__uset_pointBasicArrayList this l_newVector))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,318 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.automation.actions.script.condition
+; jclass AlwaysActionScriptCondition extends BasicProfileActionScriptCondition implements AlwaysActionScriptConditionInterface
+; jfield AlwaysActionScriptCondition logUtil alwaysActionScriptConditionJPanel isOn
+(def AlwaysActionScriptCondition__sinit 0l)
+(def AlwaysActionScriptCondition__sv_NAME 0l)
+(register AlwaysActionScriptCondition__sget_NAME (Fn [] Long) "AlwaysActionScriptCondition__sget_NAME")
+(defn AlwaysActionScriptCondition__sget_NAME []
+  (do
+    (ignore (AlwaysActionScriptCondition__clinit))
+    AlwaysActionScriptCondition__sv_NAME))
+(register AlwaysActionScriptCondition__sset_NAME (Fn [Long] Long) "AlwaysActionScriptCondition__sset_NAME")
+(defn AlwaysActionScriptCondition__sset_NAME [v]
+  (do
+    (ignore (AlwaysActionScriptCondition__clinit))
+    (set! AlwaysActionScriptCondition__sv_NAME v)
+    v))
+(register AlwaysActionScriptCondition__clinit (Fn [] Long) "AlwaysActionScriptCondition__clinit")
+(defn AlwaysActionScriptCondition__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AlwaysActionScriptCondition__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AlwaysActionScriptCondition__sinit 1l)
+        (ignore (BasicProfileActionScriptCondition__clinit))
+        (set! AlwaysActionScriptCondition__sv_NAME (jr_str "Always On/Off"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__initFields (Fn [Long] Long) "AlwaysActionScriptCondition__initFields")
+(defn AlwaysActionScriptCondition__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AlwaysActionScriptCondition__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__init_1 (Fn [Long Long] Long) "AlwaysActionScriptCondition__init_1")
+(defn AlwaysActionScriptCondition__init_1 [this p_node]
+  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N70228 false l_childNode 0l l_booleanString 0l jret 0l jx 0l]
+    (set! l_node p_node)
+    (ignore (BasicProfileActionScriptCondition__init_2 this (AlwaysActionScriptCondition__sget_NAME) l_node))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AlwaysActionScriptCondition__initFields this))
+        (set! l_actionNode (DomSearchHelper__s_getNode_2__hSU (AlwaysActionScriptConditionData__sget_NAME) (jm_getChildNodes_0 l_node)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= l_actionNode 0l))))
+        (do
+          (set! l_nodeList (jm_getChildNodes_0 l_actionNode))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N70228 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N70228)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N70228 false)
+                  (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_childNode (jm_item_1__hI l_nodeList l_index))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (AlwaysActionScriptConditionData__sget_IS_ON)) 0l)))
+                      (do
+                        (set! l_booleanString (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_setIsOn_1__hZ this (jm_booleanValue_0 (Boolean__new_1 l_booleanString))))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))
+                      (do
+                        (ignore (jthrow (Exception__new_1 (jr_str "Action Script Condition Unknown Node"))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "Action Script Condition Node Null"))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_init_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__new_1 (Fn [Long] Long) "AlwaysActionScriptCondition__new_1")
+(defn AlwaysActionScriptCondition__new_1 [p_node]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AlwaysActionScriptCondition__clinit))
+    (set! this (jnew jcid_AlwaysActionScriptCondition jsize_AlwaysActionScriptCondition))
+    (ignore (AlwaysActionScriptCondition__init_1 this p_node))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__init_0 (Fn [Long] Long) "AlwaysActionScriptCondition__init_0")
+(defn AlwaysActionScriptCondition__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicProfileActionScriptCondition__init_1 this (AlwaysActionScriptCondition__sget_NAME)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AlwaysActionScriptCondition__initFields this))
+        (ignore (jm_init_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__new_0 (Fn [] Long) "AlwaysActionScriptCondition__new_0")
+(defn AlwaysActionScriptCondition__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AlwaysActionScriptCondition__clinit))
+    (set! this (jnew jcid_AlwaysActionScriptCondition jsize_AlwaysActionScriptCondition))
+    (ignore (AlwaysActionScriptCondition__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__m_init_0 (Fn [Long] Long) "AlwaysActionScriptCondition__m_init_0")
+(defn AlwaysActionScriptCondition__m_init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AlwaysActionScriptCondition__uset_alwaysActionScriptConditionJPanel this (AlwaysActionScriptConditionJPanel__new_1 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__m_isIsOn_0 (Fn [Long] Long) "AlwaysActionScriptCondition__m_isIsOn_0")
+(defn AlwaysActionScriptCondition__m_isIsOn_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AlwaysActionScriptCondition__uget_isOn this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__m_setIsOn_1__pZ (Fn [Long Long] Long) "AlwaysActionScriptCondition__m_setIsOn_1__pZ")
+(defn AlwaysActionScriptCondition__m_setIsOn_1__pZ [this p_isOn]
+  (let-do [l_isOn 0l]
+    (set! l_isOn p_isOn)
+    (ignore (AlwaysActionScriptCondition__uset_isOn this l_isOn))
+    0l))
+(register AlwaysActionScriptCondition__m_showDialog_0 (Fn [Long] Long) "AlwaysActionScriptCondition__m_showDialog_0")
+(defn AlwaysActionScriptCondition__m_showDialog_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_setVisible_1__hZ (jm_getAlwaysActionJDialog_0 (AlwaysActionScriptCondition__uget_alwaysActionScriptConditionJPanel this)) 1l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__m_toHashMap_0 (Fn [Long] Long) "AlwaysActionScriptCondition__m_toHashMap_0")
+(defn AlwaysActionScriptCondition__m_toHashMap_0 [this]
+  (let-do [l_hashMap 0l jret 0l jx 0l]
+    (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (AlwaysActionScriptConditionData__sget_IS_ON) (jr_strOfBool (jm_isIsOn_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (AlwaysActionScriptCondition__uget_logUtil this) (jr_concat (jr_str "HashMap: ") (jm_toString_0 l_hashMap)) this (jr_str "toHashMap()")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_hashMap)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__m_toXmlNode_1__pO (Fn [Long Long] Long) "AlwaysActionScriptCondition__m_toXmlNode_1__pO")
+(defn AlwaysActionScriptCondition__m_toXmlNode_1__pO [this p_document]
+  (let-do [l_document 0l l_node 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! l_node (BasicProfileActionScriptCondition__m_toXmlNode_1__hO this l_document))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendChild_1__hU l_node (ModDomHelper__s_createNodeWithValueNodes_3__hOSO l_document (AlwaysActionScriptConditionData__sget_NAME) (jm_toHashMap_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_node)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__m_shouldProcess_1__pO (Fn [Long Long] Long) "AlwaysActionScriptCondition__m_shouldProcess_1__pO")
+(defn AlwaysActionScriptCondition__m_shouldProcess_1__pO [this p_frame]
+  (let-do [l_frame 0l jret 0l jx 0l]
+    (set! l_frame p_frame)
+    (when (jt (jm_isIsOn_0 this))
+      (do
+        (set! jret (BasicProfileActionScriptCondition__m_shouldProcess_1__hO this l_frame))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AlwaysActionScriptCondition__m_log_0 (Fn [Long] Long) "AlwaysActionScriptCondition__m_log_0")
+(defn AlwaysActionScriptCondition__m_log_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_putF_3__hSOS (AlwaysActionScriptCondition__uget_logUtil this) (jr_concat (jr_str "Is On: ") (jr_strOfBool (jm_isIsOn_0 this))) this (jr_str "log")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

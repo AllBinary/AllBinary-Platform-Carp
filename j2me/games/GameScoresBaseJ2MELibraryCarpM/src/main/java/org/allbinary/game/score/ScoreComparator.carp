@@ -1,0 +1,254 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.score
+; jclass ScoreComparator extends Object implements RecordComparator
+; jfield ScoreComparator logUtil isHighestBest
+(def ScoreComparator__sinit 0l)
+(register ScoreComparator__clinit (Fn [] Long) "ScoreComparator__clinit")
+(defn ScoreComparator__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ScoreComparator__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ScoreComparator__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScoreComparator__initFields (Fn [Long] Long) "ScoreComparator__initFields")
+(defn ScoreComparator__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ScoreComparator__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScoreComparator__init_1 (Fn [Long Long] Long) "ScoreComparator__init_1")
+(defn ScoreComparator__init_1 [this p_isHighestBest]
+  (let-do [l_isHighestBest 0l jret 0l jx 0l]
+    (set! l_isHighestBest p_isHighestBest)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ScoreComparator__initFields this))
+        (ignore (ScoreComparator__uset_isHighestBest this l_isHighestBest))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScoreComparator__new_1 (Fn [Long] Long) "ScoreComparator__new_1")
+(defn ScoreComparator__new_1 [p_isHighestBest]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ScoreComparator__clinit))
+    (set! this (jnew jcid_ScoreComparator jsize_ScoreComparator))
+    (ignore (ScoreComparator__init_1 this p_isHighestBest))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ScoreComparator__m_getBestScore_0 (Fn [Long] Long) "ScoreComparator__m_getBestScore_0")
+(defn ScoreComparator__m_getBestScore_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (if (jt (ScoreComparator__uget_isHighestBest this)) (Long__sget_MAX_VALUE) 0l))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScoreComparator__m_compare_2__pAA (Fn [Long Long Long] Long) "ScoreComparator__m_compare_2__pAA")
+(defn ScoreComparator__m_compare_2__pAA [this p_recordOne p_recordTwo]
+  (let-do [l_recordOne 0l l_recordTwo 0l l_byteArrayInputStreamOne 0l l_inputStreamOne 0l l_byteArrayInputStreamTwo 0l l_inputStreamTwo 0l l_scoreOne 0l l_scoreTwo 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_recordOne p_recordOne)
+    (set! l_recordTwo p_recordTwo)
+    (set! l_byteArrayInputStreamOne (ByteArrayInputStream__new_1 l_recordOne))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inputStreamOne (DataInputStream__new_1 l_byteArrayInputStreamOne))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_byteArrayInputStreamTwo (ByteArrayInputStream__new_1 l_recordTwo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inputStreamTwo (DataInputStream__new_1 l_byteArrayInputStreamTwo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_scoreOne 0l)
+        (set! l_scoreTwo 0l)
+        (while (Long.= jx 0l)
+          (do
+            (ignore (jm_readUTF_0 l_inputStreamOne))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_readUTF_0 l_inputStreamTwo))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_scoreOne (jm_readLong_0 l_inputStreamOne))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_scoreTwo (jm_readLong_0 l_inputStreamTwo))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (if (and (not (Long.= jexc 0l)) (jr_catch jcid_EOFException))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (set! l_commonStrings (CommonStrings__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_4__hSOSU (ScoreComparator__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "compare") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (if (and (not (Long.= jexc 0l)) (jr_catch jcid_IOException))
+            (do
+              (set! l_e jexc)
+              (set! jexc 0l)
+              (set! l_commonStrings (CommonStrings__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (ScoreComparator__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "compare") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))
+            (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+              (do
+                (set! l_e jexc)
+                (set! jexc 0l)
+                (set! l_commonStrings (CommonStrings__s_getInstance_0))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_put_4__hSOSU (ScoreComparator__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "compare") l_e))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (if (jt (ScoreComparator__uget_isHighestBest this))
+        (do
+          (set! jret (jm_getHighTooLow_2__hLL this l_scoreOne l_scoreTwo))
+          (set! jx 1l))
+        (do
+          (set! jret (jm_getLowTooHigh_2__hLL this l_scoreOne l_scoreTwo))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScoreComparator__m_getHighTooLow_2__pLL (Fn [Long Long Long] Long) "ScoreComparator__m_getHighTooLow_2__pLL")
+(defn ScoreComparator__m_getHighTooLow_2__pLL [this p_scoreOne p_scoreTwo]
+  (let-do [l_scoreOne 0l l_scoreTwo 0l jret 0l jx 0l]
+    (set! l_scoreOne p_scoreOne)
+    (set! l_scoreTwo p_scoreTwo)
+    (if (jt (jb (Long.> l_scoreOne l_scoreTwo)))
+      (do
+        (set! jret (RecordComparator__sget_PRECEDES))
+        (set! jx 1l))
+      (if (jt (jb (Long.< l_scoreOne l_scoreTwo)))
+        (do
+          (set! jret (RecordComparator__sget_FOLLOWS))
+          (set! jx 1l))
+        (do
+          (set! jret (RecordComparator__sget_EQUIVALENT))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ScoreComparator__m_getLowTooHigh_2__pLL (Fn [Long Long Long] Long) "ScoreComparator__m_getLowTooHigh_2__pLL")
+(defn ScoreComparator__m_getLowTooHigh_2__pLL [this p_scoreOne p_scoreTwo]
+  (let-do [l_scoreOne 0l l_scoreTwo 0l jret 0l jx 0l]
+    (set! l_scoreOne p_scoreOne)
+    (set! l_scoreTwo p_scoreTwo)
+    (if (jt (jb (Long.< l_scoreOne l_scoreTwo)))
+      (do
+        (set! jret (RecordComparator__sget_PRECEDES))
+        (set! jx 1l))
+      (if (jt (jb (Long.> l_scoreOne l_scoreTwo)))
+        (do
+          (set! jret (RecordComparator__sget_FOLLOWS))
+          (set! jx 1l))
+        (do
+          (set! jret (RecordComparator__sget_EQUIVALENT))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,367 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.visual.media
+; jclass MediaUtil extends Object
+; jfield MediaUtil logUtil
+(def MediaUtil__sinit 0l)
+(def MediaUtil__sv_instance 0l)
+(register MediaUtil__sget_instance (Fn [] Long) "MediaUtil__sget_instance")
+(defn MediaUtil__sget_instance []
+  (do
+    (ignore (MediaUtil__clinit))
+    MediaUtil__sv_instance))
+(register MediaUtil__sset_instance (Fn [Long] Long) "MediaUtil__sset_instance")
+(defn MediaUtil__sset_instance [v]
+  (do
+    (ignore (MediaUtil__clinit))
+    (set! MediaUtil__sv_instance v)
+    v))
+(register MediaUtil__clinit (Fn [] Long) "MediaUtil__clinit")
+(defn MediaUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MediaUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MediaUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! MediaUtil__sv_instance (MediaUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MediaUtil__initFields (Fn [Long] Long) "MediaUtil__initFields")
+(defn MediaUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (MediaUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MediaUtil__s_getInstance_0 (Fn [] Long) "MediaUtil__s_getInstance_0")
+(defn MediaUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (MediaUtil__clinit))
+    (set! jret (MediaUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MediaUtil__init_0 (Fn [Long] Long) "MediaUtil__init_0")
+(defn MediaUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MediaUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MediaUtil__new_0 (Fn [] Long) "MediaUtil__new_0")
+(defn MediaUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MediaUtil__clinit))
+    (set! this (jnew jcid_MediaUtil jsize_MediaUtil))
+    (ignore (MediaUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MediaUtil__m_saveImageFile_6__pOSSOII (Fn [Long Long Long Long Long Long Long] Long) "MediaUtil__m_saveImageFile_6__pOSSOII")
+(defn MediaUtil__m_saveImageFile_6__pOSSOII [this p_originalImageFile p_newImageFileName p_category p_mediaData p_newWidth p_newHeight]
+  (let-do [l_originalImageFile 0l l_newImageFileName 0l l_category 0l l_mediaData 0l l_newWidth 0l l_newHeight 0l l_bufferedImage 0l l_hashMap 0l l_imageFile 0l l_imageUtil 0l l_newBufferedImage 0l l_isWritten 0l l_commonLabels 0l l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_originalImageFile p_originalImageFile)
+    (set! l_newImageFileName p_newImageFileName)
+    (set! l_category p_category)
+    (set! l_mediaData p_mediaData)
+    (set! l_newWidth p_newWidth)
+    (set! l_newHeight p_newHeight)
+    (when (jt (jb (or (jt (jb (Long.= l_originalImageFile 0l))) (jt (jnot (jm_isFile_0 l_originalImageFile))))))
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_str "Original Image File Does Not Exist."))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_bufferedImage (ImageIOUtil__s_read_1__hO l_originalImageFile))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_bufferedImage 0l)))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "Unable to find ImageReader for this file."))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+        (do
+          (set! l_hashMap (jm_getImageBufferPropertyHashMap_1__hO this l_bufferedImage))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_putF_3__hSOS (MediaUtil__uget_logUtil this) (jr_concat (jr_str "Image Properties: ") (jm_toString_0 l_hashMap)) this (jr_str "saveImageFile()")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_imageFile (AbFile__s_createAbFile_1__hS (jr_concat l_category l_newImageFileName)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_createNewFile_0 l_imageFile))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_imageUtil (ImageUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_newBufferedImage (jm_createBufferedImageForSave_3__hOII l_imageUtil l_bufferedImage l_newWidth l_newHeight))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_isWritten (ImageIOUtil__s_write_3__hOSO l_newBufferedImage (jm_getName_0 l_mediaData) l_imageFile))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jnot l_isWritten))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "Unable to write."))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+        (do
+          (set! l_commonLabels (CommonLabels__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_stringBuffer (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str "Get Path: ")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_originalImageFile)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 78l 101l 119l 73l 109l 97l 103l 101l 70l 105l 108l 101l 78l 97l 109l 101l 58l 32l]))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer l_newImageFileName))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 67l 97l 116l 101l 103l 111l 114l 121l 58l 32l]))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer l_category))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 83l 97l 118l 101l 32l 70l 105l 108l 101l 32l 84l 121l 112l 101l 58l 32l]))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 l_mediaData)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 78l 101l 119l]))) (jgetf_WIDTH_LABEL l_commonLabels)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_appendint_1__hI l_stringBuffer l_newWidth))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 78l 101l 119l]))) (jgetf_HEIGHT_LABEL l_commonLabels)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_appendint_1__hI l_stringBuffer l_newHeight))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 70l 105l 108l 101l 32l 76l 101l 110l 103l 116l 104l 58l 32l]))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_appendlong_1__hI l_stringBuffer (jm_length_0 l_originalImageFile)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 78l 101l 119l 32l 70l 105l 108l 101l 32l 76l 101l 110l 103l 116l 104l 58l 32l]))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_appendlong_1__hI l_stringBuffer (jm_length_0 l_imageFile)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_putF_3__hSOS (MediaUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "saveImageFile()")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MediaUtil__s_getImageBufferPropertyHashMap_1__pO (Fn [Long] Long) "MediaUtil__s_getImageBufferPropertyHashMap_1__pO")
+(defn MediaUtil__s_getImageBufferPropertyHashMap_1__pO [p_bufferedImage]
+  (let-do [l_bufferedImage 0l l_hashMap 0l l_propertyStringArray 0l l_index 0l jfirst_N73765 false l_propertyObject 0l jret 0l jx 0l]
+    (ignore (MediaUtil__clinit))
+    (set! l_bufferedImage p_bufferedImage)
+    (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_propertyStringArray (jm_getPropertyNames_0 l_bufferedImage))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= l_propertyStringArray 0l))))
+        (do
+          (set! l_index 0l)
+          (set! jfirst_N73765 true)
+          (while (Long.= jx 0l)
+            (do
+              (when (not jfirst_N73765)
+                (set! l_index (ji (Long.+ l_index 1l))))
+              (set! jfirst_N73765 false)
+              (when (not (jt (jb (Long.< l_index (jr_alen l_propertyStringArray)))))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_propertyObject (jm_getProperty_1__hS l_bufferedImage (jr_aget l_propertyStringArray l_index)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_2__hSS l_hashMap (jr_aget l_propertyStringArray l_index) (jm_toString_0 l_propertyObject)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))))
+          (when (Long.= jx 2l) (set! jx 0l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_hashMap)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

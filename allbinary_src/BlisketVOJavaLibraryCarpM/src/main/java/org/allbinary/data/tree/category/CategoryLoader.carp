@@ -1,0 +1,515 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.data.tree.category
+; jclass CategoryLoader extends CategoryModifierTree implements CategoryLoaderInterface
+; jfield CategoryLoader logUtil
+(def CategoryLoader__sinit 0l)
+(register CategoryLoader__clinit (Fn [] Long) "CategoryLoader__clinit")
+(defn CategoryLoader__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CategoryLoader__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CategoryLoader__sinit 1l)
+        (ignore (CategoryModifierTree__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__initFields (Fn [Long] Long) "CategoryLoader__initFields")
+(defn CategoryLoader__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (CategoryLoader__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__init_1 (Fn [Long Long] Long) "CategoryLoader__init_1")
+(defn CategoryLoader__init_1 [this p_categoryFactoryInterface]
+  (let-do [l_categoryFactoryInterface 0l jret 0l jx 0l]
+    (set! l_categoryFactoryInterface p_categoryFactoryInterface)
+    (ignore (CategoryModifierTree__init_1 this l_categoryFactoryInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CategoryLoader__initFields this))
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_CATEGORY (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_putF_3__hSOS (CategoryLoader__uget_logUtil this) (jgetf_START (CategoryLoader__uget_commonStrings this)) this (jr_str "CategoryLoader(CategoryFactoryInterface categoryFactoryInterface)")))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__new_1 (Fn [Long] Long) "CategoryLoader__new_1")
+(defn CategoryLoader__new_1 [p_categoryFactoryInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CategoryLoader__clinit))
+    (set! this (jnew jcid_CategoryLoader jsize_CategoryLoader))
+    (ignore (CategoryLoader__init_1 this p_categoryFactoryInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__m_getDoc_1__pO (Fn [Long Long] Long) "CategoryLoader__m_getDoc_1__pO")
+(defn CategoryLoader__m_getDoc_1__pO [this p_categoryInterface]
+  (let-do [l_categoryInterface 0l l_rootAbFile 0l l_fileAbPath 0l l_cryptFileReader 0l l_document 0l l_e 0l l_e2 0l jret 0l jx 0l]
+    (set! l_categoryInterface p_categoryInterface)
+    (while (Long.= jx 0l)
+      (do
+        (if (jt (jb (not (Long.= (jm_getPath_1__hU (jm_getProperties_0 l_categoryInterface) (jm_getHierarchy_0 l_categoryInterface)) 0l))))
+          (do
+            (when (jt (jb (Long.= (jm_getLevel_0 (jm_getHierarchy_0 l_categoryInterface)) 1l)))
+              (do
+                (set! l_rootAbFile (AbFile__s_createAbFileFromAbPath_1__hU (jm_getRootFilePath_0 l_categoryInterface)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (when (jt (jnot (jm_isDirectory_0 l_rootAbFile)))
+                    (do
+                      (ignore (jm_mkdirs_0 l_rootAbFile))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (when (jt (jnot (jm_isDirectory_0 l_rootAbFile)))
+                          (do
+                            (ignore (jthrow (Exception__new_1 (jr_str "Could Not Create Directory"))))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_save_1__hO this l_categoryInterface))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_fileAbPath (jm_getFilePath_0 l_categoryInterface))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_cryptFileReader (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (CategoryData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (CategoryData__s_getInstance_0))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_document (DomDocumentHelper__s_create_1__hU (jm_get_1__hO l_cryptFileReader l_fileAbPath)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret l_document)
+                (set! jx 1l))))
+          (do
+            (ignore (jthrow (Exception__new_1 (jr_str "Null Category"))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (while (Long.= jx 0l)
+                (do
+                  (ignore (jm_log_0 l_categoryInterface))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (set! jx 2l))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                (do
+                  (set! l_e2 jexc)
+                  (set! jexc 0l)
+                  (ignore (jm_put_4__hSOSU (CategoryLoader__uget_logUtil this) (jr_str "Could Not Log Category") this (jr_str "getDoc") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (CategoryLoader__uget_logUtil this) (jgetf_FAILURE (CategoryLoader__uget_commonStrings this)) this (jr_str "getDoc") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__m_get_1__pO (Fn [Long Long] Long) "CategoryLoader__m_get_1__pO")
+(defn CategoryLoader__m_get_1__pO [this p_categoryInterface]
+  (let-do [l_categoryInterface 0l l_document 0l l_categoryNode 0l l_e 0l jret 0l jx 0l]
+    (set! l_categoryInterface p_categoryInterface)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_document (jm_getDoc_1__hO this l_categoryInterface))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_categoryNode (DomSearchHelper__s_getNode_2__hSU (jgetf_NAME (CategoryData__s_getInstance_0)) (jm_getChildNodes_0 l_document)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_addProperties_2__hOU this l_categoryInterface (jm_getChildNodes_0 l_categoryNode)))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (CategoryLoader__uget_logUtil this) (jgetf_FAILURE (CategoryLoader__uget_commonStrings this)) this (jgetf_GET (CategoryLoader__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__m_get_1__pO (Fn [Long Long] Long) "CategoryLoader__m_get_1__pO")
+(defn CategoryLoader__m_get_1__pO [this p_document]
+  (let-do [l_document 0l l_categoryNode 0l l_loadedCategoryInterface 0l l_e 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_categoryNode (DomSearchHelper__s_getNode_2__hSU (jgetf_NAME (CategoryData__s_getInstance_0)) (jm_getChildNodes_0 l_document)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_loadedCategoryInterface (jm_getRootInstanceFromNode_1__hO (CategoryLoader__uget_categoryFactoryInterface this) l_categoryNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_addProperties_2__hOU this l_loadedCategoryInterface (jm_getChildNodes_0 l_categoryNode)))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (CategoryLoader__uget_logUtil this) (jgetf_FAILURE (CategoryLoader__uget_commonStrings this)) this (jgetf_GET (CategoryLoader__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__m_getAll_1__pO (Fn [Long Long] Long) "CategoryLoader__m_getAll_1__pO")
+(defn CategoryLoader__m_getAll_1__pO [this p_categoryInterface]
+  (let-do [l_categoryInterface 0l l_document 0l l_e 0l jret 0l jx 0l]
+    (set! l_categoryInterface p_categoryInterface)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_document (jm_getDoc_1__hO this l_categoryInterface))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_getAll_1__hO this l_document))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (CategoryLoader__uget_logUtil this) (jgetf_FAILURE (CategoryLoader__uget_commonStrings this)) this (jgetf_GET (CategoryLoader__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__m_getAll_1__pO (Fn [Long Long] Long) "CategoryLoader__m_getAll_1__pO")
+(defn CategoryLoader__m_getAll_1__pO [this p_document]
+  (let-do [l_document 0l l_categoryNode 0l l_loadedCategoryInterface 0l l_e 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_categoryNode (DomSearchHelper__s_getNode_2__hSU (jgetf_NAME (CategoryData__s_getInstance_0)) (jm_getChildNodes_0 l_document)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_loadedCategoryInterface (jm_getRootInstanceFromNode_1__hO (CategoryLoader__uget_categoryFactoryInterface this) l_categoryNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_addProperties_2__hOU this l_loadedCategoryInterface (jm_getChildNodes_0 l_categoryNode)))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (CategoryLoader__uget_logUtil this) (jgetf_FAILURE (CategoryLoader__uget_commonStrings this)) this (jgetf_GET (CategoryLoader__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__m_getAll_2__pOO (Fn [Long Long Long] Long) "CategoryLoader__m_getAll_2__pOO")
+(defn CategoryLoader__m_getAll_2__pOO [this p_parentCategoryInterface p_categoryNodeList]
+  (let-do [l_parentCategoryInterface 0l l_categoryNodeList 0l l_index 0l jfirst_N74337 false l_categoryNode 0l l_categoryInterface 0l l_e 0l jret 0l jx 0l]
+    (set! l_parentCategoryInterface p_parentCategoryInterface)
+    (set! l_categoryNodeList p_categoryNodeList)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jb (not (Long.= l_categoryNodeList 0l))))
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N74337 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N74337)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N74337 false)
+                (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_categoryNodeList)))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_categoryNode (jm_item_1__hI l_categoryNodeList l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (and (jt (jb (not (Long.= l_categoryNode 0l)))) (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_categoryNode) (jgetf_NAME (CategoryData__s_getInstance_0))) 0l))))))
+                    (do
+                      (set! l_categoryInterface (jm_getInstance_3__hUOO (CategoryLoader__uget_categoryFactoryInterface this) (jm_getRoot_0 (jm_getHierarchy_0 l_parentCategoryInterface)) l_parentCategoryInterface l_categoryNode))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_addChild_1__hO l_parentCategoryInterface l_categoryInterface))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_parentCategoryInterface)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (CategoryLoader__uget_logUtil this) (jgetf_FAILURE (CategoryLoader__uget_commonStrings this)) this (jgetf_GET (CategoryLoader__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CategoryLoader__m_addProperties_2__pOO (Fn [Long Long Long] Long) "CategoryLoader__m_addProperties_2__pOO")
+(defn CategoryLoader__m_addProperties_2__pOO [this p_loadedCategoryInterface p_categoryNodeList]
+  (let-do [l_loadedCategoryInterface 0l l_categoryNodeList 0l l_index 0l jfirst_N74993 false l_categoryNode 0l l_categoryPropertiesInterface 0l l_e 0l jret 0l jx 0l]
+    (set! l_loadedCategoryInterface p_loadedCategoryInterface)
+    (set! l_categoryNodeList p_categoryNodeList)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jb (not (Long.= l_categoryNodeList 0l))))
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N74993 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N74993)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N74993 false)
+                (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_categoryNodeList)))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_categoryNode (jm_item_1__hI l_categoryNodeList l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (and (jt (jb (not (Long.= l_categoryNode 0l)))) (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_categoryNode) (jgetf_NAME (CategoryData__s_getInstance_0))) 0l))))))
+                    (do
+                      (set! l_categoryPropertiesInterface (CategoryProperties__new_1 l_categoryNode))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_addChildProperty_1__hO l_loadedCategoryInterface l_categoryPropertiesInterface))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_loadedCategoryInterface)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (CategoryLoader__uget_logUtil this) (jgetf_FAILURE (CategoryLoader__uget_commonStrings this)) this (jgetf_GET (CategoryLoader__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

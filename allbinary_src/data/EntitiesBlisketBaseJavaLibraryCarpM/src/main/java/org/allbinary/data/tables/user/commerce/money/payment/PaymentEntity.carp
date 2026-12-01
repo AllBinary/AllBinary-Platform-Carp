@@ -1,0 +1,591 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2011 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.data.tables.user.commerce.money.payment
+; jclass PaymentEntity extends AbSqlBean implements PaymentEntityInterface
+; jfield PaymentEntity logUtil tableName
+(def PaymentEntity__sinit 0l)
+(register PaymentEntity__clinit (Fn [] Long) "PaymentEntity__clinit")
+(defn PaymentEntity__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PaymentEntity__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PaymentEntity__sinit 1l)
+        (ignore (AbSqlBean__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__initFields (Fn [Long] Long) "PaymentEntity__initFields")
+(defn PaymentEntity__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PaymentEntity__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PaymentEntity__uset_tableName this (jr_str "payment")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__init_0 (Fn [Long] Long) "PaymentEntity__init_0")
+(defn PaymentEntity__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbSqlBean__init_1 this (UserDbInitInfo__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PaymentEntity__initFields this))
+        (ignore (jm_setTableName_1__hS this (PaymentEntity__uget_tableName this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__new_0 (Fn [] Long) "PaymentEntity__new_0")
+(defn PaymentEntity__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PaymentEntity__clinit))
+    (set! this (jnew jcid_PaymentEntity jsize_PaymentEntity))
+    (ignore (PaymentEntity__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_getLastId_1__pS (Fn [Long Long] Long) "PaymentEntity__m_getLastId_1__pS")
+(defn PaymentEntity__m_getLastId_1__pS [this p_userName]
+  (let-do [l_userName 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (set! jret (AbSqlBean__m_getLargestIntegerInColumnWhere_3__hSSS this (PaymentData__sget_ID) (UserData__sget_USERNAME) l_userName))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_setDefault_2__pSO (Fn [Long Long Long] Long) "PaymentEntity__m_setDefault_2__pSO")
+(defn PaymentEntity__m_setDefault_2__pSO [this p_userName p_index]
+  (let-do [l_userName 0l l_index 0l l_updateKeyAndValue 0l l_whereKeyAndValue 0l l_paymentInterface 0l l_e 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (set! l_index p_index)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_updateKeyAndValue (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_whereKeyAndValue (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_whereKeyAndValue (UserData__sget_USERNAME) l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_paymentInterface (jm_getDefault_1__hS this l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_paymentInterface 0l))))
+            (do
+              (ignore (jm_put_2__hSS l_updateKeyAndValue (jgetf_DEFAULT (EntryData__s_getInstance_0)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_2__hSS l_whereKeyAndValue (PaymentData__sget_ID) (jm_getId_0 l_paymentInterface)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (AbSqlBean__m_updateWhere_2__hOO this l_whereKeyAndValue l_updateKeyAndValue))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_updateKeyAndValue (jgetf_DEFAULT (EntryData__s_getInstance_0)) (jgetf_DEFAULT (EntryData__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_whereKeyAndValue (PaymentData__sget_ID) (jm_toString_0 l_index)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (AbSqlBean__m_updateWhere_2__hOO this l_whereKeyAndValue l_updateKeyAndValue))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (PaymentEntity__uget_logUtil this) (jgetf_SUCCESS (PaymentEntity__uget_commonStrings this)) this (jr_str "setDefault")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (PaymentEntity__uget_logUtil this) (jgetf_FAILURE (PaymentEntity__uget_commonStrings this)) this (jr_str "setDefault") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_get_1__pS (Fn [Long Long] Long) "PaymentEntity__m_get_1__pS")
+(defn PaymentEntity__m_get_1__pS [this p_userName]
+  (let-do [l_userName 0l l_paymentVector 0l l_keyAndValue 0l l_paymentList 0l l_size 0l l_index 0l jfirst_N76910 false l_paymentHashMap 0l l_payment 0l l_e 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_paymentVector (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_keyAndValue (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_keyAndValue (UserData__sget_USERNAME) l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_paymentList (AbSqlBean__m_getRows_1__hO this l_keyAndValue))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size (jm_size_0 l_paymentList))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N76910 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N76910)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N76910 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_paymentHashMap (jm_get_1__hI l_paymentList l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_payment (Payment__new_1 l_paymentHashMap))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (not (Long.= l_payment 0l))))
+                    (do
+                      (ignore (jm_add_1__hO l_paymentVector l_payment))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_paymentVector)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (PaymentEntity__uget_logUtil this) (jgetf_FAILURE (PaymentEntity__uget_commonStrings this)) this (jgetf_GET (PaymentEntity__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_getDefault_1__pS (Fn [Long Long] Long) "PaymentEntity__m_getDefault_1__pS")
+(defn PaymentEntity__m_getDefault_1__pS [this p_userName]
+  (let-do [l_userName 0l l_paymentHashMap 0l l_updateKeyAndValue 0l l_payment 0l l_e 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_paymentHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_updateKeyAndValue (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_updateKeyAndValue (jgetf_DEFAULT (EntryData__s_getInstance_0)) (jgetf_DEFAULT (EntryData__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_updateKeyAndValue (UserData__sget_USERNAME) l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_paymentHashMap (AbSqlBean__m_getRow_1__hO this l_updateKeyAndValue))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= l_paymentHashMap 0l))))
+            (do
+              (set! l_payment (Payment__new_1 l_paymentHashMap))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+                  (do
+                    (ignore (jm_putF_3__hSOS (PaymentEntity__uget_logUtil this) (jgetf_SUCCESS (PaymentEntity__uget_commonStrings this)) this (jr_str "getDefault")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret l_payment)
+                  (set! jx 1l))))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (PaymentEntity__uget_logUtil this) (jgetf_FAILURE (PaymentEntity__uget_commonStrings this)) this (jr_str "getDefault") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_remove_2__pSO (Fn [Long Long Long] Long) "PaymentEntity__m_remove_2__pSO")
+(defn PaymentEntity__m_remove_2__pSO [this p_userName p_index]
+  (let-do [l_userName 0l l_index 0l l_whereHashMap 0l l_e 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (set! l_index p_index)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_whereHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_whereHashMap (UserData__sget_USERNAME) l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSO l_whereHashMap (PaymentData__sget_ID) (jm_toString_0 l_index)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (AbSqlBean__m_deleteWhere_1__hO this l_whereHashMap))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (PaymentEntity__uget_logUtil this) (jgetf_SUCCESS (PaymentEntity__uget_commonStrings this)) this (jr_str "remove")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (PaymentEntity__uget_logUtil this) (jgetf_FAILURE (PaymentEntity__uget_commonStrings this)) this (jr_str "remove") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_add_2__pSO (Fn [Long Long Long] Long) "PaymentEntity__m_add_2__pSO")
+(defn PaymentEntity__m_add_2__pSO [this p_userName p_paymentInterface]
+  (let-do [l_userName 0l l_paymentInterface 0l l_vector 0l l_random 0l l_calendar 0l l_time 0l l_e 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (set! l_paymentInterface p_paymentInterface)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_vector (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_vector (jm_getNext_0 (PaymentIdGenerator__new_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_vector l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_vector (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_vector (jm_getName_0 l_paymentInterface)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_vector (jm_getType_0 l_paymentInterface)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hU l_vector (jm_getExpiration_0 l_paymentInterface)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_random (jm_nextInt_1__hI (Random__new_0) (SuperCrypt__sget_KEYMAX)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hU l_vector (jm_encrypt_1__hS (SuperCrypt__new_1 l_random) (jm_getNumber_0 l_paymentInterface))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_vector (jm_toString_0 (Integer__new_1 l_random))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_calendar (Calendar__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_time (jr_newString1 (jm_toString_0 (Long__new_1 (jm_getTimeInMillis_0 l_calendar)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_vector l_time))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (AbSqlBean__m_insert_1__hO this l_vector))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (PaymentEntity__uget_logUtil this) (jgetf_SUCCESS (PaymentEntity__uget_commonStrings this)) this (jr_str "add")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (PaymentEntity__uget_logUtil this) (jgetf_FAILURE (PaymentEntity__uget_commonStrings this)) this (jr_str "add") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_createTableStatement_0 (Fn [Long] Long) "PaymentEntity__m_createTableStatement_0")
+(defn PaymentEntity__m_createTableStatement_0 [this]
+  (let-do [l_entryData 0l l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_entryData (EntryData__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringBuffer (jgetf_CREATE_TABLE (PaymentEntity__uget_sqlStrings this))) (PaymentEntity__uget_tableName this)) (jgetf_START (PaymentEntity__uget_sqlStrings this))) (PaymentData__sget_ID)) (jgetf_MAX_BIG_INT_UNSIGNED_AUTO_INCREMENT_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (UserData__sget_USERNAME)) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (jgetf_DEFAULT l_entryData)) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (PaymentData__sget_NAME)) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (PaymentData__sget_TYPE)) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (PaymentData__sget_EXPIRATION)) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (PaymentData__sget_NUMBER)) (jgetf_MAX_CHAR_COLUMN_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (jgetf_ENCRYPTION l_entryData)) (jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (jgetf_TIMECREATED l_entryData)) (jgetf_MAX_BIG_INT_UNSIGNED_NOT_NULL (PaymentEntity__uget_sqlTypeStrings this))) (jgetf_PRIMARY_KEY (PaymentEntity__uget_sqlStrings this))) (PaymentData__sget_ID)) (jgetf_END (PaymentEntity__uget_sqlStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_createTable_0 (Fn [Long] Long) "PaymentEntity__m_createTable_0")
+(defn PaymentEntity__m_createTable_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbSqlBean__m_createTable_1__hO this (jm_createTableStatement_0 this)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_drop_0 (Fn [Long] Long) "PaymentEntity__m_drop_0")
+(defn PaymentEntity__m_drop_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbSqlBean__m_dropTable_0 this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_insert_1__pO (Fn [Long Long] Long) "PaymentEntity__m_insert_1__pO")
+(defn PaymentEntity__m_insert_1__pO [this p_values]
+  (let-do [l_values 0l jret 0l jx 0l]
+    (set! l_values p_values)
+    (ignore (AbSqlBean__m_insert_1__hO this l_values))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentEntity__m_dropTable_0 (Fn [Long] Long) "PaymentEntity__m_dropTable_0")
+(defn PaymentEntity__m_dropTable_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbSqlBean__m_dropTable_0 this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

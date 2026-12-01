@@ -1,0 +1,138 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security.licensing.registration
+; jclass LicenseRegistrationUtil extends Object
+(def LicenseRegistrationUtil__sinit 0l)
+(register LicenseRegistrationUtil__clinit (Fn [] Long) "LicenseRegistrationUtil__clinit")
+(defn LicenseRegistrationUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= LicenseRegistrationUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! LicenseRegistrationUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LicenseRegistrationUtil__initFields (Fn [Long] Long) "LicenseRegistrationUtil__initFields")
+(defn LicenseRegistrationUtil__initFields [this]
+  0l)
+(register LicenseRegistrationUtil__init_0 (Fn [Long] Long) "LicenseRegistrationUtil__init_0")
+(defn LicenseRegistrationUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LicenseRegistrationUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LicenseRegistrationUtil__new_0 (Fn [] Long) "LicenseRegistrationUtil__new_0")
+(defn LicenseRegistrationUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (LicenseRegistrationUtil__clinit))
+    (set! this (jnew jcid_LicenseRegistrationUtil jsize_LicenseRegistrationUtil))
+    (ignore (LicenseRegistrationUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register LicenseRegistrationUtil__s_process_2__pOS (Fn [Long Long] Long) "LicenseRegistrationUtil__s_process_2__pOS")
+(defn LicenseRegistrationUtil__s_process_2__pOS [p_abeClientInformation p_registrationId]
+  (let-do [l_abeClientInformation 0l l_registrationId 0l l_commonStrings 0l l_registrationConfiguration 0l l_hashtable 0l l_e 0l jret 0l jx 0l]
+    (ignore (LicenseRegistrationUtil__clinit))
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_registrationId p_registrationId)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_commonStrings (CommonStrings__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (PreLogUtil__s_put_3__hSSS (jr_concat (jgetf_START_LABEL (CommonLabels__s_getInstance_0)) (jr_str "License Registration")) (jr_str "LicenseRegistrationUtil") (jgetf_PROCESS l_commonStrings)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_registrationConfiguration (RegistrationConfiguration__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setRegistrationCode_1__hS l_registrationConfiguration l_registrationId))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_write_0 l_registrationConfiguration))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_hashtable (jm_toHashtable_0 l_abeClientInformation))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashtable (jgetf_NAME (RegistrationConfiguration__s_getInstance_0)) l_registrationId))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_hashtable (jr_str "message") (jm_get_0 (SpecialMessageUtil__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_get_1__hO (XmlRpcRemoteLicenseRegistrationClient__new_1 l_abeClientInformation) l_hashtable))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (PreLogUtil__s_putOE_4__hSSSU (jr_str "License Registration Exception") (jr_str "LicenseRegistrationUtil") (jr_str "License Registration") l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

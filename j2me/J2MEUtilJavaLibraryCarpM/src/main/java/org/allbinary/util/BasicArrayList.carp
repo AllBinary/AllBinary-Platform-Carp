@@ -1,0 +1,943 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.util
+; jclass BasicArrayList extends Object
+; jfield BasicArrayList arrayUtil objectArray currentIndex
+(def BasicArrayList__sinit 0l)
+(def BasicArrayList__sv_SIZE 0l)
+(register BasicArrayList__sget_SIZE (Fn [] Long) "BasicArrayList__sget_SIZE")
+(defn BasicArrayList__sget_SIZE []
+  (do
+    (ignore (BasicArrayList__clinit))
+    BasicArrayList__sv_SIZE))
+(register BasicArrayList__sset_SIZE (Fn [Long] Long) "BasicArrayList__sset_SIZE")
+(defn BasicArrayList__sset_SIZE [v]
+  (do
+    (ignore (BasicArrayList__clinit))
+    (set! BasicArrayList__sv_SIZE v)
+    v))
+(register BasicArrayList__clinit (Fn [] Long) "BasicArrayList__clinit")
+(defn BasicArrayList__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicArrayList__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicArrayList__sinit 1l)
+        (ignore (Object__clinit))
+        (set! BasicArrayList__sv_SIZE (jr_str ", Size: "))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__initFields (Fn [Long] Long) "BasicArrayList__initFields")
+(defn BasicArrayList__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicArrayList__uset_arrayUtil this (ArrayUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicArrayList__uset_currentIndex this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__init_1 (Fn [Long Long] Long) "BasicArrayList__init_1")
+(defn BasicArrayList__init_1 [this p_objectArray]
+  (let-do [l_objectArray 0l jret 0l jx 0l]
+    (set! l_objectArray p_objectArray)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicArrayList__initFields this))
+        (ignore (BasicArrayList__uset_objectArray this l_objectArray))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__new_1 (Fn [Long] Long) "BasicArrayList__new_1")
+(defn BasicArrayList__new_1 [p_objectArray]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicArrayList__clinit))
+    (set! this (jnew jcid_BasicArrayList jsize_BasicArrayList))
+    (ignore (BasicArrayList__init_1 this p_objectArray))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_addAt_2__pIO (Fn [Long Long Long] Long) "BasicArrayList__m_addAt_2__pIO")
+(defn BasicArrayList__m_addAt_2__pIO [this p_index p_element]
+  (let-do [l_index 0l l_element 0l l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (set! l_element p_element)
+    (when (jt (jb (or (jt (jb (Long.> l_index (BasicArrayList__uget_currentIndex this)))) (jt (jb (Long.< l_index 0l))))))
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_INDEX_LABEL (CommonLabels__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer l_index))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (BasicArrayList__sget_SIZE)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer (BasicArrayList__uget_currentIndex this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow (IndexOutOfBoundsException__new_1 (jm_toString_0 l_stringBuffer))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_ensureCapacity_1__hI this (ji (Long.+ (BasicArrayList__uget_currentIndex this) 1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_arraycopy (BasicArrayList__uget_objectArray this) l_index (BasicArrayList__uget_objectArray this) (ji (Long.+ l_index 1l)) (ji (Long.- (BasicArrayList__uget_currentIndex this) l_index))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (BasicArrayList__uget_objectArray this) l_index l_element))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicArrayList__uset_currentIndex this (ji (Long.+ (BasicArrayList__uget_currentIndex this) 1l))))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_add_1__pO (Fn [Long Long] Long) "BasicArrayList__m_add_1__pO")
+(defn BasicArrayList__m_add_1__pO [this p_anyType]
+  (let-do [l_anyType 0l jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (ignore (jm_ensureCapacity_1__hI this (ji (Long.+ (BasicArrayList__uget_currentIndex this) 1l))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (BasicArrayList__uget_objectArray this) (ji (Long.- (BasicArrayList__uset_currentIndex this (ji (Long.+ (BasicArrayList__uget_currentIndex this) 1l))) 1l)) l_anyType))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_removeAt_1__pI (Fn [Long Long] Long) "BasicArrayList__m_removeAt_1__pI")
+(defn BasicArrayList__m_removeAt_1__pI [this p_index]
+  (let-do [l_index 0l l_stringBuffer 0l l_oldValue 0l l_numMoved 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (when (jt (jb (not (Long.< l_index (BasicArrayList__uget_currentIndex this)))))
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_INDEX_LABEL (CommonLabels__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer l_index))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (BasicArrayList__sget_SIZE)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer (BasicArrayList__uget_currentIndex this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow (IndexOutOfBoundsException__new_1 (jm_toString_0 l_stringBuffer))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_oldValue (jr_aget (BasicArrayList__uget_objectArray this) l_index))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_numMoved (ji (Long.- (ji (Long.- (BasicArrayList__uget_currentIndex this) l_index)) 1l)))
+        (when (jt (jb (Long.> l_numMoved 0l)))
+          (do
+            (ignore (jr_arraycopy (BasicArrayList__uget_objectArray this) (ji (Long.+ l_index 1l)) (BasicArrayList__uget_objectArray this) l_index l_numMoved))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (BasicArrayList__uget_objectArray this) (BasicArrayList__uset_currentIndex this (ji (Long.- (BasicArrayList__uget_currentIndex this) 1l))) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_oldValue)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_remove_1__pO (Fn [Long Long] Long) "BasicArrayList__m_remove_1__pO")
+(defn BasicArrayList__m_remove_1__pO [this p_anyType]
+  (let-do [l_anyType 0l l_index 0l jfirst_N69308 false l_numMoved 0l jfirst_N68906 false jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (if (jt (jb (Long.= l_anyType 0l)))
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N69308 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69308)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69308 false)
+            (when (not (jt (jb (Long.< l_index (BasicArrayList__uget_currentIndex this)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= (jr_aget (BasicArrayList__uget_objectArray this) l_index) 0l)))
+                (do
+                  (set! l_numMoved (ji (Long.- (ji (Long.- (BasicArrayList__uget_currentIndex this) l_index)) 1l)))
+                  (when (jt (jb (Long.> l_numMoved 0l)))
+                    (do
+                      (ignore (jr_arraycopy (BasicArrayList__uget_objectArray this) (ji (Long.+ l_index 1l)) (BasicArrayList__uget_objectArray this) l_index l_numMoved))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jr_aset (BasicArrayList__uget_objectArray this) (BasicArrayList__uset_currentIndex this (ji (Long.- (BasicArrayList__uget_currentIndex this) 1l))) 0l))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! jret 1l)
+                      (set! jx 1l))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))))
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N68906 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68906)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N68906 false)
+            (when (not (jt (jb (Long.< l_index (BasicArrayList__uget_currentIndex this)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (or (jt (jb (Long.= l_anyType (jr_aget (BasicArrayList__uget_objectArray this) l_index)))) (jt (jm_equals_1__hO l_anyType (jr_aget (BasicArrayList__uget_objectArray this) l_index))))))
+                (do
+                  (set! l_numMoved (ji (Long.- (ji (Long.- (BasicArrayList__uget_currentIndex this) l_index)) 1l)))
+                  (when (jt (jb (Long.> l_numMoved 0l)))
+                    (do
+                      (ignore (jr_arraycopy (BasicArrayList__uget_objectArray this) (ji (Long.+ l_index 1l)) (BasicArrayList__uget_objectArray this) l_index l_numMoved))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jr_aset (BasicArrayList__uget_objectArray this) (BasicArrayList__uset_currentIndex this (ji (Long.- (BasicArrayList__uget_currentIndex this) 1l))) 0l))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! jret 1l)
+                      (set! jx 1l))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_removeAll2_1__pO (Fn [Long Long] Long) "BasicArrayList__m_removeAll2_1__pO")
+(defn BasicArrayList__m_removeAll2_1__pO [this p_list]
+  (let-do [l_list 0l l_result 0l l_size 0l l_index 0l jfirst_N69795 false jret 0l jx 0l]
+    (set! l_list p_list)
+    (set! l_result 1l)
+    (set! l_size (jm_size_0 l_list))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N69795 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69795)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69795 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (if (jt (jm_remove_1__hO this (jm_get_1__hI l_list l_index)))
+                ()
+                (set! l_result 0l)))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_result)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_addAll2_1__pO (Fn [Long Long] Long) "BasicArrayList__m_addAll2_1__pO")
+(defn BasicArrayList__m_addAll2_1__pO [this p_list]
+  (let-do [l_list 0l l_listSize 0l l_index 0l jfirst_N70110 false jret 0l jx 0l]
+    (set! l_list p_list)
+    (ignore (jm_ensureCapacity_1__hU this (ji (Long.+ (BasicArrayList__uget_currentIndex this) (jgetf_currentIndex l_list)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_listSize (jgetf_currentIndex l_list))
+        (set! l_index 0l)
+        (set! jfirst_N70110 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N70110)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N70110 false)
+            (when (not (jt (jb (Long.< l_index l_listSize))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset (BasicArrayList__uget_objectArray this) (ji (Long.- (BasicArrayList__uset_currentIndex this (ji (Long.+ (BasicArrayList__uget_currentIndex this) 1l))) 1l)) (jr_aget (jgetf_objectArray l_list) l_index)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_addAllList_1__pO (Fn [Long Long] Long) "BasicArrayList__m_addAllList_1__pO")
+(defn BasicArrayList__m_addAllList_1__pO [this p_list]
+  (let-do [l_list 0l l_newObjectArray 0l jret 0l jx 0l]
+    (set! l_list p_list)
+    (set! l_newObjectArray (jm_toArray_0 l_list))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_addAll_1__hA this l_newObjectArray))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_addAll_1__pA (Fn [Long Long] Long) "BasicArrayList__m_addAll_1__pA")
+(defn BasicArrayList__m_addAll_1__pA [this p_newObjectArray]
+  (let-do [l_newObjectArray 0l l_numSize 0l jret 0l jx 0l]
+    (set! l_newObjectArray p_newObjectArray)
+    (set! l_numSize (jr_alen l_newObjectArray))
+    (ignore (jm_ensureCapacity_1__hI this (ji (Long.+ (BasicArrayList__uget_currentIndex this) l_numSize))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_arraycopy l_newObjectArray 0l (BasicArrayList__uget_objectArray this) (BasicArrayList__uget_currentIndex this) l_numSize))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicArrayList__uset_currentIndex this (ji (Long.+ (BasicArrayList__uget_currentIndex this) l_numSize))))
+        (set! jret (jb (not (Long.= l_numSize 0l))))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_ensureCapacity_1__pI (Fn [Long Long] Long) "BasicArrayList__m_ensureCapacity_1__pI")
+(defn BasicArrayList__m_ensureCapacity_1__pI [this p_minSize]
+  (let-do [l_minSize 0l l_oldCapacity 0l l_newCapacity 0l jret 0l jx 0l]
+    (set! l_minSize p_minSize)
+    (set! l_oldCapacity (jr_alen (BasicArrayList__uget_objectArray this)))
+    (when (jt (jb (Long.> l_minSize l_oldCapacity)))
+      (do
+        (set! l_newCapacity (ji (Long.+ (jishr (ji (Long.* l_oldCapacity 3l)) 1l) 1l)))
+        (when (jt (jb (Long.< l_newCapacity l_minSize)))
+          (set! l_newCapacity l_minSize))
+        (ignore (BasicArrayList__uset_objectArray this (jm_copyOf_2__hAI (BasicArrayList__uget_arrayUtil this) (BasicArrayList__uget_objectArray this) l_newCapacity)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_trimToSize_0 (Fn [Long] Long) "BasicArrayList__m_trimToSize_0")
+(defn BasicArrayList__m_trimToSize_0 [this]
+  (let-do [l_oldCapacity 0l jret 0l jx 0l]
+    (set! l_oldCapacity (jr_alen (BasicArrayList__uget_objectArray this)))
+    (when (jt (jb (Long.< (BasicArrayList__uget_currentIndex this) l_oldCapacity)))
+      (do
+        (ignore (BasicArrayList__uset_objectArray this (jm_copyOf_2__hAI (BasicArrayList__uget_arrayUtil this) (BasicArrayList__uget_objectArray this) (BasicArrayList__uget_currentIndex this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_indexOf_1__pO (Fn [Long Long] Long) "BasicArrayList__m_indexOf_1__pO")
+(defn BasicArrayList__m_indexOf_1__pO [this p_anyType]
+  (let-do [l_anyType 0l l_i 0l jfirst_N71421 false jfirst_N71272 false jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (if (jt (jb (Long.= l_anyType 0l)))
+      (do
+        (set! l_i 0l)
+        (set! jfirst_N71421 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71421)
+              (set! l_i (ji (Long.+ l_i 1l))))
+            (set! jfirst_N71421 false)
+            (when (not (jt (jb (Long.< l_i (BasicArrayList__uget_currentIndex this)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= (jr_aget (BasicArrayList__uget_objectArray this) l_i) 0l)))
+                (do
+                  (set! jret l_i)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))))
+      (do
+        (set! l_i 0l)
+        (set! jfirst_N71272 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71272)
+              (set! l_i (ji (Long.+ l_i 1l))))
+            (set! jfirst_N71272 false)
+            (when (not (jt (jb (Long.< l_i (BasicArrayList__uget_currentIndex this)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jm_equals_1__hO l_anyType (jr_aget (BasicArrayList__uget_objectArray this) l_i)))
+                (do
+                  (set! jret l_i)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret -1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_lastIndexOf_1__pO (Fn [Long Long] Long) "BasicArrayList__m_lastIndexOf_1__pO")
+(defn BasicArrayList__m_lastIndexOf_1__pO [this p_anyType]
+  (let-do [l_anyType 0l l_i 0l jfirst_N71814 false jfirst_N71656 false jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (if (jt (jb (Long.= l_anyType 0l)))
+      (do
+        (set! l_i (ji (Long.- (BasicArrayList__uget_currentIndex this) 1l)))
+        (set! jfirst_N71814 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71814)
+              (set! l_i (ji (Long.- l_i 1l))))
+            (set! jfirst_N71814 false)
+            (when (not (jt (jb (not (Long.< l_i 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= (jr_aget (BasicArrayList__uget_objectArray this) l_i) 0l)))
+                (do
+                  (set! jret l_i)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))))
+      (do
+        (set! l_i (ji (Long.- (BasicArrayList__uget_currentIndex this) 1l)))
+        (set! jfirst_N71656 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71656)
+              (set! l_i (ji (Long.- l_i 1l))))
+            (set! jfirst_N71656 false)
+            (when (not (jt (jb (not (Long.< l_i 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jm_equals_1__hO l_anyType (jr_aget (BasicArrayList__uget_objectArray this) l_i)))
+                (do
+                  (set! jret l_i)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret -1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_get_1__pI (Fn [Long Long] Long) "BasicArrayList__m_get_1__pI")
+(defn BasicArrayList__m_get_1__pI [this p_index]
+  (let-do [l_index 0l l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (when (jt (jb (not (Long.< l_index (BasicArrayList__uget_currentIndex this)))))
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_INDEX_LABEL (CommonLabels__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer l_index))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (BasicArrayList__sget_SIZE)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer (BasicArrayList__uget_currentIndex this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow (IndexOutOfBoundsException__new_1 (jm_toString_0 l_stringBuffer))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jr_aget (BasicArrayList__uget_objectArray this) l_index))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_set_2__pIO (Fn [Long Long Long] Long) "BasicArrayList__m_set_2__pIO")
+(defn BasicArrayList__m_set_2__pIO [this p_index p_element]
+  (let-do [l_index 0l l_element 0l l_stringBuffer 0l l_oldValue 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (set! l_element p_element)
+    (when (jt (jb (not (Long.< l_index (BasicArrayList__uget_currentIndex this)))))
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_INDEX_LABEL (CommonLabels__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer l_index))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (BasicArrayList__sget_SIZE)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendint_1__hI l_stringBuffer (BasicArrayList__uget_currentIndex this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow (IndexOutOfBoundsException__new_1 (jm_toString_0 l_stringBuffer))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_oldValue (jr_aget (BasicArrayList__uget_objectArray this) l_index))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (BasicArrayList__uget_objectArray this) l_index l_element))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_oldValue)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_clear_0 (Fn [Long] Long) "BasicArrayList__m_clear_0")
+(defn BasicArrayList__m_clear_0 [this]
+  (let-do [l_i 0l jfirst_N72856 false jret 0l jx 0l]
+    (set! l_i 0l)
+    (set! jfirst_N72856 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N72856)
+          (set! l_i (ji (Long.+ l_i 1l))))
+        (set! jfirst_N72856 false)
+        (when (not (jt (jb (Long.< l_i (BasicArrayList__uget_currentIndex this)))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset (BasicArrayList__uget_objectArray this) l_i 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicArrayList__uset_currentIndex this 0l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_size_0 (Fn [Long] Long) "BasicArrayList__m_size_0")
+(defn BasicArrayList__m_size_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicArrayList__uget_currentIndex this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_isEmpty_0 (Fn [Long] Long) "BasicArrayList__m_isEmpty_0")
+(defn BasicArrayList__m_isEmpty_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jb (Long.= (BasicArrayList__uget_currentIndex this) 0l)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_contains_1__pO (Fn [Long Long] Long) "BasicArrayList__m_contains_1__pO")
+(defn BasicArrayList__m_contains_1__pO [this p_anyType]
+  (let-do [l_anyType 0l jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (set! jret (jb (not (Long.< (jm_indexOf_1__hO this l_anyType) 0l))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_toArray_0 (Fn [Long] Long) "BasicArrayList__m_toArray_0")
+(defn BasicArrayList__m_toArray_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jm_copyOf_2__hAI (BasicArrayList__uget_arrayUtil this) (BasicArrayList__uget_objectArray this) (BasicArrayList__uget_currentIndex this)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_toArrayType_1__pA (Fn [Long Long] Long) "BasicArrayList__m_toArrayType_1__pA")
+(defn BasicArrayList__m_toArrayType_1__pA [this p_objectArray]
+  (let-do [l_objectArray 0l jret 0l jx 0l]
+    (set! l_objectArray p_objectArray)
+    (when (jt (jb (Long.< (jr_alen l_objectArray) (BasicArrayList__uget_currentIndex this))))
+      (do
+        (set! jret (jm_copyOfType_3__hAIU (BasicArrayList__uget_arrayUtil this) (BasicArrayList__uget_objectArray this) (BasicArrayList__uget_currentIndex this) (jr_classNameOf l_objectArray)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_arraycopy (BasicArrayList__uget_objectArray this) 0l l_objectArray 0l (BasicArrayList__uget_currentIndex this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> (jr_alen l_objectArray) (BasicArrayList__uget_currentIndex this))))
+        (do
+          (ignore (jr_aset l_objectArray (BasicArrayList__uget_currentIndex this) 0l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_objectArray)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_clone_0 (Fn [Long] Long) "BasicArrayList__m_clone_0")
+(defn BasicArrayList__m_clone_0 [this]
+  (let-do [l_size 0l l_list 0l l_anyType 0l l_index 0l jfirst_N73795 false jret 0l jx 0l]
+    (set! l_size (jm_size_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_list (BasicArrayListS__new_1 l_size))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_anyType 0l)
+        (set! l_index 0l)
+        (set! jfirst_N73795 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N73795)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N73795 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_anyType (jr_aget (BasicArrayList__uget_objectArray this) l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hO l_list l_anyType))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_list)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayList__m_toString_0 (Fn [Long] Long) "BasicArrayList__m_toString_0")
+(defn BasicArrayList__m_toString_0 [this]
+  (let-do [l_COMMA_SEP 0l l_stringBuffer 0l l_index 0l jfirst_N74097 false jret 0l jx 0l]
+    (set! l_COMMA_SEP (jgetf_COMMA_SEP (CommonSeps__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N74097 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N74097)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N74097 false)
+            (when (not (jt (jb (Long.< l_index (BasicArrayList__uget_currentIndex this)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 (jr_aget (BasicArrayList__uget_objectArray this) l_index))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer l_COMMA_SEP))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,525 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.os.env
+; jclass RuntimeEnvironmentVariables extends Object
+; jfield RuntimeEnvironmentVariables logUtil commonStrings
+(def RuntimeEnvironmentVariables__sinit 0l)
+(register RuntimeEnvironmentVariables__clinit (Fn [] Long) "RuntimeEnvironmentVariables__clinit")
+(defn RuntimeEnvironmentVariables__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= RuntimeEnvironmentVariables__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! RuntimeEnvironmentVariables__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__initFields (Fn [Long] Long) "RuntimeEnvironmentVariables__initFields")
+(defn RuntimeEnvironmentVariables__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (RuntimeEnvironmentVariables__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RuntimeEnvironmentVariables__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__init_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__init_0")
+(defn RuntimeEnvironmentVariables__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RuntimeEnvironmentVariables__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__new_0 (Fn [] Long) "RuntimeEnvironmentVariables__new_0")
+(defn RuntimeEnvironmentVariables__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (RuntimeEnvironmentVariables__clinit))
+    (set! this (jnew jcid_RuntimeEnvironmentVariables jsize_RuntimeEnvironmentVariables))
+    (ignore (RuntimeEnvironmentVariables__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_getTest1_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__m_getTest1_0")
+(defn RuntimeEnvironmentVariables__m_getTest1_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (System__s_getProperty_1__hS (jr_str "java.java.home")))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_getVariable_1__pS (Fn [Long Long] Long) "RuntimeEnvironmentVariables__m_getVariable_1__pS")
+(defn RuntimeEnvironmentVariables__m_getVariable_1__pS [this p_var]
+  (let-do [l_var 0l l_environmentVariables 0l jret 0l jx 0l]
+    (set! l_var p_var)
+    (set! l_environmentVariables (jm_get_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getProperty_1__hS l_environmentVariables l_var))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_get_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__m_get_0")
+(defn RuntimeEnvironmentVariables__m_get_0 [this]
+  (let-do [l_process 0l l_environmentVariables 0l l_operatingSystemInterface 0l l_osName 0l l_linuxCommand 0l l_windowsCommand 0l l_solarisCommand 0l l_operatingSystems 0l l_processInputStreamReader 0l l_bufferedReader 0l l_keyValuePair 0l l_index 0l l_key 0l l_value 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_process 0l)
+        (set! l_environmentVariables (Properties__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_operatingSystemInterface (jm_getOperatingSystemInstance_0 (OperatingSystemFactory__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_osName (jm_getName_0 l_operatingSystemInterface))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_linuxCommand (jr_str "env"))
+            (set! l_windowsCommand (jr_str "cmd.exe /c set"))
+            (set! l_solarisCommand l_linuxCommand)
+            (set! l_operatingSystems (OperatingSystems__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_LINUX l_operatingSystems)) 0l)))
+            (do
+              (set! l_process (jm_exec_1__hS (Runtime__s_getRuntime_0) l_linuxCommand))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (if (jt (jb (not (Long.< (jm_indexOf_1__hS l_osName (jgetf_WINDOWS l_operatingSystems)) 0l))))
+              (do
+                (set! l_process (jm_exec_1__hS (Runtime__s_getRuntime_0) l_windowsCommand))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l)))
+              (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_SOLARIS l_operatingSystems)) 0l)))
+                (do
+                  (set! l_process (jm_exec_1__hS (Runtime__s_getRuntime_0) l_solarisCommand))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))
+                (do
+                  (ignore (jthrow (Exception__new_0)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_processInputStreamReader (InputStreamReader__new_1 (jm_getInputStream_0 l_process)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_bufferedReader (BufferedReader__new_1 l_processInputStreamReader))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_keyValuePair 0l)
+            (while (and (Long.= jx 0l) (jt (jb (not (Long.= (do (set! l_keyValuePair (jm_readLine_0 l_bufferedReader)) l_keyValuePair) 0l)))))
+              (do
+                (set! l_index (String__m_indexOfChar_1 l_keyValuePair 61l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_key (jm_substring_2__hII l_keyValuePair 0l l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_value (jm_substring_1__hI l_keyValuePair (ji (Long.+ l_index 1l))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_put_2__hSS l_environmentVariables l_key l_value))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_environmentVariables)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "get()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_getTempDir_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__m_getTempDir_0")
+(defn RuntimeEnvironmentVariables__m_getTempDir_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "java.io.tmpdir")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "getTempDir()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_getLibraryPath_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__m_getLibraryPath_0")
+(defn RuntimeEnvironmentVariables__m_getLibraryPath_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "java.library.path")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "getLibraryPath()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_getClassPath_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__m_getClassPath_0")
+(defn RuntimeEnvironmentVariables__m_getClassPath_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "java.class.path")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "getClassPath()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS (Fn [Long Long] Long) "RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS")
+(defn RuntimeEnvironmentVariables__m_updateLibraryPath_1__pS [this p_libPath]
+  (let-do [l_libPath 0l l_existingPath 0l l_e 0l jret 0l jx 0l]
+    (set! l_libPath p_libPath)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_existingPath (jm_getLibraryPath_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (System__s_setProperty_2__hSS (jr_str "java.library.path") (jr_concat (jr_concat l_libPath (jr_str ":")) l_existingPath)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "updateLibraryPath()") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_getUserHome_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__m_getUserHome_0")
+(defn RuntimeEnvironmentVariables__m_getUserHome_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "user.home")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "getUserHome()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_getUserDir_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__m_getUserDir_0")
+(defn RuntimeEnvironmentVariables__m_getUserDir_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "user.dir")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "getUserDir()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_set_0 (Fn [Long] Long) "RuntimeEnvironmentVariables__m_set_0")
+(defn RuntimeEnvironmentVariables__m_set_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (set! jx 2l))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "get()") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register RuntimeEnvironmentVariables__m_setVariable_2__pSS (Fn [Long Long Long] Long) "RuntimeEnvironmentVariables__m_setVariable_2__pSS")
+(defn RuntimeEnvironmentVariables__m_setVariable_2__pSS [this p_var p_val]
+  (let-do [l_var 0l l_val 0l l_process 0l l_operatingSystemInterface 0l l_operatingSystems 0l l_osName 0l l_windowsCommand 0l l_e 0l jret 0l jx 0l]
+    (set! l_var p_var)
+    (set! l_val p_val)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_process 0l)
+        (set! l_operatingSystemInterface (jm_getOperatingSystemInstance_0 (OperatingSystemFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_operatingSystems (OperatingSystems__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_osName (jm_getName_0 l_operatingSystemInterface))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_windowsCommand (jr_concat (jr_concat (jr_concat (jr_str "cmd.exe /c set") l_var) (jr_str "=")) l_val))
+            (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_LINUX l_operatingSystems)) 0l)))
+              (do
+                (ignore (jthrow (Exception__new_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l)))
+              (if (jt (jb (not (Long.< (jm_indexOf_1__hS l_osName (jgetf_WINDOWS l_operatingSystems)) 0l))))
+                (do
+                  (set! l_process (jm_exec_1__hS (Runtime__s_getRuntime_0) l_windowsCommand))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))
+                (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_SOLARIS l_operatingSystems)) 0l)))
+                  (do
+                    (ignore (jthrow (Exception__new_0)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))
+                  (do
+                    (ignore (jthrow (Exception__new_0)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_OSERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (RuntimeEnvironmentVariables__uget_logUtil this) (jgetf_EXCEPTION (RuntimeEnvironmentVariables__uget_commonStrings this)) this (jr_str "setVariable()") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

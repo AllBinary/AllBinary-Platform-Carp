@@ -1,0 +1,229 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io
+; jclass LineReader extends Object
+; jfield LineReader logUtil commonStrings fileName string index idFile idData
+(def LineReader__sinit 0l)
+(register LineReader__clinit (Fn [] Long) "LineReader__clinit")
+(defn LineReader__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= LineReader__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! LineReader__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LineReader__initFields (Fn [Long] Long) "LineReader__initFields")
+(defn LineReader__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (LineReader__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LineReader__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LineReader__uset_index this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LineReader__init_1 (Fn [Long Long] Long) "LineReader__init_1")
+(defn LineReader__init_1 [this p_fileName]
+  (let-do [l_fileName 0l l_bytes 0l l_e 0l jret 0l jx 0l]
+    (set! l_fileName p_fileName)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LineReader__initFields this))
+        (while (Long.= jx 0l)
+          (do
+            (set! l_bytes (jr_newArray 100000l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (LineReader__uset_fileName this l_fileName))
+                (ignore (LineReader__uset_idFile this (AbFileInputStream__new_1 l_fileName)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_read_1__hA (LineReader__uget_idFile this) l_bytes))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (LineReader__uset_string this (jr_newString1 l_bytes)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (jm_put_4__hSOSU (LineReader__uget_logUtil this) (jr_concat (jr_str "File: ") l_fileName) this (jr_str "LineReader") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LineReader__new_1 (Fn [Long] Long) "LineReader__new_1")
+(defn LineReader__new_1 [p_fileName]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (LineReader__clinit))
+    (set! this (jnew jcid_LineReader jsize_LineReader))
+    (ignore (LineReader__init_1 this p_fileName))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register LineReader__m_hasNext_0 (Fn [Long] Long) "LineReader__m_hasNext_0")
+(defn LineReader__m_hasNext_0 [this]
+  (let-do [l_nextIndex 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_nextIndex (jm_indexOf_2__hSI (LineReader__uget_string this) (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)) (LineReader__uget_index this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= l_nextIndex -1l)))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_put_4__hSOSU (LineReader__uget_logUtil this) (jgetf_EXCEPTION (LineReader__uget_commonStrings this)) this (jr_str "hasNext") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LineReader__m_next_0 (Fn [Long] Long) "LineReader__m_next_0")
+(defn LineReader__m_next_0 [this]
+  (let-do [l_nextIndex 0l l_temp 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_nextIndex (jm_indexOf_2__hSI (LineReader__uget_string this) (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)) (LineReader__uget_index this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= l_nextIndex -1l)))
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_str "next() should have been called first"))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_temp (jm_substring_2__hII (LineReader__uget_string this) (LineReader__uget_index this) l_nextIndex))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (LineReader__uset_index this (ji (Long.+ l_nextIndex 1l))))
+            (set! jret l_temp)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_put_4__hSOSU (LineReader__uget_logUtil this) (jgetf_EXCEPTION (LineReader__uget_commonStrings this)) this (jr_str "next") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,212 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.math
+; jclass MathUtil extends Object
+; jfield MathUtil ACCURACY
+(def MathUtil__sinit 0l)
+(def MathUtil__sv_instance 0l)
+(register MathUtil__sget_instance (Fn [] Long) "MathUtil__sget_instance")
+(defn MathUtil__sget_instance []
+  (do
+    (ignore (MathUtil__clinit))
+    MathUtil__sv_instance))
+(register MathUtil__sset_instance (Fn [Long] Long) "MathUtil__sset_instance")
+(defn MathUtil__sset_instance [v]
+  (do
+    (ignore (MathUtil__clinit))
+    (set! MathUtil__sv_instance v)
+    v))
+(register MathUtil__clinit (Fn [] Long) "MathUtil__clinit")
+(defn MathUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MathUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MathUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! MathUtil__sv_instance (MathUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__initFields (Fn [Long] Long) "MathUtil__initFields")
+(defn MathUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (MathUtil__uset_ACCURACY this 100l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__init_0 (Fn [Long] Long) "MathUtil__init_0")
+(defn MathUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (MathUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register MathUtil__new_0 (Fn [] Long) "MathUtil__new_0")
+(defn MathUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MathUtil__clinit))
+    (set! this (jnew jcid_MathUtil jsize_MathUtil))
+    (ignore (MathUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__s_getInstance_0 (Fn [] Long) "MathUtil__s_getInstance_0")
+(defn MathUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (MathUtil__clinit))
+    (set! jret (MathUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__m_getTotalDigits_1__pI (Fn [Long Long] Long) "MathUtil__m_getTotalDigits_1__pI")
+(defn MathUtil__m_getTotalDigits_1__pI [this p_digits]
+  (let-do [l_digits 0l l_total 0l jret 0l jx 0l]
+    (set! l_digits p_digits)
+    (set! l_total 0l)
+    (while (jt (jb (Long.> l_digits 0l)))
+      (do
+        (set! l_digits (jidiv l_digits 10l))
+        (set! l_total (ji (Long.+ l_total 1l)))))
+    (set! jret l_total)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__m_sqrt_1__pI (Fn [Long Long] Long) "MathUtil__m_sqrt_1__pI")
+(defn MathUtil__m_sqrt_1__pI [this p_value]
+  (let-do [l_value 0l l_accumulated 0l l_result 0l jfirst_N66096 false jret 0l jx 0l]
+    (set! l_value p_value)
+    (when (jt (jb (not (Long.> l_value 1l))))
+      (do
+        (set! jret l_value)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_accumulated (jishr l_value 1l))
+        (set! l_result (jishr (ji (Long.+ l_accumulated (jidiv l_value l_accumulated))) 1l))
+        (set! jfirst_N66096 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (and (not jfirst_N66096) (not (jt (jb (Long.> l_accumulated l_result)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! jfirst_N66096 false)
+                (set! l_accumulated l_result)
+                (set! l_result (jishr (ji (Long.+ l_accumulated (jidiv l_value l_accumulated))) 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (set! jret l_accumulated)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__m_sqrtd_1__pI (Fn [Long Long] Long) "MathUtil__m_sqrtd_1__pI")
+(defn MathUtil__m_sqrtd_1__pI [this p_x]
+  (let-do [l_x 0l l_result 0l l_index 0l jfirst_N66452 false jret 0l jx 0l]
+    (set! l_x p_x)
+    (when (jt (jb (Long.= l_x 0l)))
+      (do
+        (set! jret (jd 0.0))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_x 0l)))
+        (do
+          (set! jret (jd (Double.- 0.0 (jf (jd 1.0)))))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_result (jl2d l_x))
+        (set! l_index 0l)
+        (set! jfirst_N66452 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N66452)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N66452 false)
+            (when (not (jt (jb (Long.< l_index (MathUtil__uget_ACCURACY this)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (set! l_result (jd (Double./ (jf (jd (Double.+ (jf l_result) (jf (jd (Double./ (jf (jl2d l_x)) (jf l_result))))))) (jf (jd 2.0))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (set! jret l_result)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__m_abs_1__pI (Fn [Long Long] Long) "MathUtil__m_abs_1__pI")
+(defn MathUtil__m_abs_1__pI [this p_value]
+  (let-do [l_value 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! jret (if (jt (jb (Long.< l_value 0l))) (ji (Long.- 0l l_value)) l_value))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__m_abslong_1__pL (Fn [Long Long] Long) "MathUtil__m_abslong_1__pL")
+(defn MathUtil__m_abslong_1__pL [this p_value]
+  (let-do [l_value 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! jret (if (jt (jb (Long.< l_value 0l))) (jlneg l_value) l_value))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__m_min_2__pII (Fn [Long Long Long] Long) "MathUtil__m_min_2__pII")
+(defn MathUtil__m_min_2__pII [this p_value p_value2]
+  (let-do [l_value 0l l_value2 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! l_value2 p_value2)
+    (set! jret (if (jt (jb (not (Long.> l_value l_value2)))) l_value l_value2))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MathUtil__m_max_2__pII (Fn [Long Long Long] Long) "MathUtil__m_max_2__pII")
+(defn MathUtil__m_max_2__pII [this p_value p_value2]
+  (let-do [l_value 0l l_value2 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! l_value2 p_value2)
+    (set! jret (if (jt (jb (not (Long.< l_value l_value2)))) l_value l_value2))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

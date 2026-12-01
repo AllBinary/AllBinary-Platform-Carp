@@ -1,0 +1,209 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2006 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.layer.waypoint
+; jclass WorkWaypoint extends Waypoint
+(def WorkWaypoint__sinit 0l)
+(def WorkWaypoint__sv_ID 0l)
+(register WorkWaypoint__sget_ID (Fn [] Long) "WorkWaypoint__sget_ID")
+(defn WorkWaypoint__sget_ID []
+  (do
+    (ignore (WorkWaypoint__clinit))
+    WorkWaypoint__sv_ID))
+(register WorkWaypoint__sset_ID (Fn [Long] Long) "WorkWaypoint__sset_ID")
+(defn WorkWaypoint__sset_ID [v]
+  (do
+    (ignore (WorkWaypoint__clinit))
+    (set! WorkWaypoint__sv_ID v)
+    v))
+(register WorkWaypoint__clinit (Fn [] Long) "WorkWaypoint__clinit")
+(defn WorkWaypoint__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= WorkWaypoint__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! WorkWaypoint__sinit 1l)
+        (ignore (Waypoint__clinit))
+        (set! WorkWaypoint__sv_ID (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 25l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkWaypoint__initFields (Fn [Long] Long) "WorkWaypoint__initFields")
+(defn WorkWaypoint__initFields [this]
+  0l)
+(register WorkWaypoint__init_1 (Fn [Long Long] Long) "WorkWaypoint__init_1")
+(defn WorkWaypoint__init_1 [this p_ownerLayer]
+  (let-do [l_ownerLayer 0l jret 0l jx 0l]
+    (set! l_ownerLayer p_ownerLayer)
+    (ignore (Waypoint__init_2 this l_ownerLayer (WorkSound__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (WorkWaypoint__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkWaypoint__new_1 (Fn [Long] Long) "WorkWaypoint__new_1")
+(defn WorkWaypoint__new_1 [p_ownerLayer]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (WorkWaypoint__clinit))
+    (set! this (jnew jcid_WorkWaypoint jsize_WorkWaypoint))
+    (ignore (WorkWaypoint__init_1 this p_ownerLayer))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register WorkWaypoint__m_visit_1__pO (Fn [Long Long] Long) "WorkWaypoint__m_visit_1__pO")
+(defn WorkWaypoint__m_visit_1__pO [this p_unitLayer]
+  (let-do [l_unitLayer 0l l_size 0l l_occupyList 0l l_outOfResources 0l l_geologicalGeographicMapCellPosition 0l l_geologicalResource 0l l_index 0l jfirst_N79331 false l_maxResourceLoad 0l l_waypointInfoHudPaintable 0l l_unitWaypointBehavior 0l l_rtsLayer 0l jret 0l jx 0l]
+    (set! l_unitLayer p_unitLayer)
+    (when (jt (jb (not (Long.= (jr_aget (jm_getGroupInterface_0 l_unitLayer) 0l) (jr_aget (jm_getGroupInterface_0 (WorkWaypoint__uget_ownerLayer this)) 0l)))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 (jm_getConnectedWaypointList_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> l_size 0l)))
+        (do
+          (set! l_occupyList (jm_getOccupyingGeographicMapCellPositionList_0 (jm_getGeographicMapCellPositionArea_0 (WorkWaypoint__uget_ownerLayer this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_outOfResources 1l)
+              (set! l_geologicalGeographicMapCellPosition 0l)
+              (set! l_geologicalResource 0l)
+              (set! l_index (jm_size_0 l_occupyList))
+              (set! jfirst_N79331 true)
+              (while (Long.= jx 0l)
+                (do
+                  (set! jfirst_N79331 false)
+                  (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_geologicalGeographicMapCellPosition (jm_get_1__hI l_occupyList l_index))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_geologicalResource (jm_getGeologicalResource_0 l_geologicalGeographicMapCellPosition))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (not (Long.< (jm_getTotal_0 l_geologicalResource) 1l))))
+                      (do
+                        (set! l_outOfResources 0l)
+                        (set! l_maxResourceLoad (jm_getMaxResourceLoad_0 l_unitLayer))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_removeAt_1 l_geologicalResource l_maxResourceLoad))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_setLoad_1__hI l_unitLayer l_maxResourceLoad))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_waypointInfoHudPaintable (jm_getHudPaintable_0 (WorkWaypoint__uget_ownerLayer this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jb (Long.= (WorkWaypoint__uget_ownerLayer this) (jm_getRtsLayer_0 l_waypointInfoHudPaintable))))
+              (do
+                (ignore (jm_updateSelectionInfo_0 l_waypointInfoHudPaintable))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (when (Long.= jx 0l)
+            (when (jt (jnot l_outOfResources))
+              (do
+                (set! l_unitWaypointBehavior (jm_getWaypointBehavior_0 l_unitLayer))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_rtsLayer 0l)
+                    (while (and (Long.= jx 0l) (jt (jb (Long.> (jm_size_0 (jm_getConnectedWaypointList_0 this)) 0l))))
+                      (do
+                        (set! l_rtsLayer (jm_get_1__hI (jm_getConnectedWaypointList_0 this) 0l))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (if (jt (jm_isDestroyed_0 l_rtsLayer))
+                            (do
+                              (ignore (jm_remove_1__hO (jm_getConnectedWaypointList_0 this) l_rtsLayer))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l)))
+                            (do
+                              (ignore (jm_insertWaypoint_2__hIO l_unitWaypointBehavior 0l l_rtsLayer))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))
+                              (when (Long.= jx 0l)
+                                (set! jx 2l)))))))
+                    (when (Long.= jx 2l) (set! jx 0l))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkWaypoint__m_getType_0 (Fn [Long] Long) "WorkWaypoint__m_getType_0")
+(defn WorkWaypoint__m_getType_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 2l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

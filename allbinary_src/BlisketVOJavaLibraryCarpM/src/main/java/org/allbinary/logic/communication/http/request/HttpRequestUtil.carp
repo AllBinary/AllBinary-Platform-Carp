@@ -1,0 +1,137 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.communication.http.request
+; jclass HttpRequestUtil extends Object
+(def HttpRequestUtil__sinit 0l)
+(def HttpRequestUtil__sv_instance 0l)
+(register HttpRequestUtil__sget_instance (Fn [] Long) "HttpRequestUtil__sget_instance")
+(defn HttpRequestUtil__sget_instance []
+  (do
+    (ignore (HttpRequestUtil__clinit))
+    HttpRequestUtil__sv_instance))
+(register HttpRequestUtil__sset_instance (Fn [Long] Long) "HttpRequestUtil__sset_instance")
+(defn HttpRequestUtil__sset_instance [v]
+  (do
+    (ignore (HttpRequestUtil__clinit))
+    (set! HttpRequestUtil__sv_instance v)
+    v))
+(register HttpRequestUtil__clinit (Fn [] Long) "HttpRequestUtil__clinit")
+(defn HttpRequestUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= HttpRequestUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! HttpRequestUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! HttpRequestUtil__sv_instance (HttpRequestUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HttpRequestUtil__initFields (Fn [Long] Long) "HttpRequestUtil__initFields")
+(defn HttpRequestUtil__initFields [this]
+  0l)
+(register HttpRequestUtil__s_getInstance_0 (Fn [] Long) "HttpRequestUtil__s_getInstance_0")
+(defn HttpRequestUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (HttpRequestUtil__clinit))
+    (set! jret (HttpRequestUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HttpRequestUtil__init_0 (Fn [Long] Long) "HttpRequestUtil__init_0")
+(defn HttpRequestUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HttpRequestUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HttpRequestUtil__new_0 (Fn [] Long) "HttpRequestUtil__new_0")
+(defn HttpRequestUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (HttpRequestUtil__clinit))
+    (set! this (jnew jcid_HttpRequestUtil jsize_HttpRequestUtil))
+    (ignore (HttpRequestUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register HttpRequestUtil__m_getLastSeparatorIndex_1__pS (Fn [Long Long] Long) "HttpRequestUtil__m_getLastSeparatorIndex_1__pS")
+(defn HttpRequestUtil__m_getLastSeparatorIndex_1__pS [this p_requestPath]
+  (let-do [l_requestPath 0l l_beginIndex 0l jret 0l jx 0l]
+    (set! l_requestPath p_requestPath)
+    (set! l_beginIndex (jm_lastIndexOf_1__hS l_requestPath (jgetf_SEPARATOR (AbPathData__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_beginIndex 0l)))
+        (do
+          (set! l_beginIndex (jm_lastIndexOf_1__hS l_requestPath (jr_str "\\")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_beginIndex)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HttpRequestUtil__m_generateFileName_1__pS (Fn [Long Long] Long) "HttpRequestUtil__m_generateFileName_1__pS")
+(defn HttpRequestUtil__m_generateFileName_1__pS [this p_requestPath]
+  (let-do [l_requestPath 0l l_beginIndex 0l jret 0l jx 0l]
+    (set! l_requestPath p_requestPath)
+    (set! l_beginIndex (jm_getLastSeparatorIndex_1__hS this l_requestPath))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.< l_beginIndex 0l)))
+        (do
+          (set! jret l_requestPath)
+          (set! jx 1l))
+        (do
+          (set! jret (jm_substring_1__hI l_requestPath (ji (Long.+ l_beginIndex 1l))))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,208 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.context.modules.storefront.statistics.inventory
+; jclass StoreFrontInventoryStatistics extends Object implements StoreFrontInventoryStatisticsInterface
+; jfield StoreFrontInventoryStatistics totalNumberOfItems totalInventorySaleValueMoney
+(def StoreFrontInventoryStatistics__sinit 0l)
+(register StoreFrontInventoryStatistics__clinit (Fn [] Long) "StoreFrontInventoryStatistics__clinit")
+(defn StoreFrontInventoryStatistics__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= StoreFrontInventoryStatistics__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! StoreFrontInventoryStatistics__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontInventoryStatistics__initFields (Fn [Long] Long) "StoreFrontInventoryStatistics__initFields")
+(defn StoreFrontInventoryStatistics__initFields [this]
+  0l)
+(register StoreFrontInventoryStatistics__init_1 (Fn [Long Long] Long) "StoreFrontInventoryStatistics__init_1")
+(defn StoreFrontInventoryStatistics__init_1 [this p_storeFrontInterface]
+  (let-do [l_storeFrontInterface 0l l_inventoryEntityInterface 0l l_itemVector 0l l_size 0l l_index 0l jfirst_N69906 false l_itemInterface 0l l_numberInStock 0l l_itemPriceMoney 0l jret 0l jx 0l]
+    (set! l_storeFrontInterface p_storeFrontInterface)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontInventoryStatistics__initFields this))
+        (ignore (StoreFrontInventoryStatistics__uset_totalInventorySaleValueMoney this (Money__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inventoryEntityInterface (jm_getInventoryEntityInstance_0 (InventoryEntityFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_itemVector (jm_getItems_1__hO l_inventoryEntityInterface l_storeFrontInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_itemVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N69906 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69906)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69906 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_itemInterface (jm_get_1__hI l_itemVector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_numberInStock (jm_intValue_0 (Integer__s_valueOf_1__hU (jm_getNumber_0 l_itemInterface))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (StoreFrontInventoryStatistics__uset_totalNumberOfItems this (jladd (StoreFrontInventoryStatistics__uget_totalNumberOfItems this) l_numberInStock)))
+                (set! l_itemPriceMoney (jm_getPrice_0 l_itemInterface))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_multiply_1__hI l_itemPriceMoney l_numberInStock))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hS (StoreFrontInventoryStatistics__uget_totalInventorySaleValueMoney this) (jm_toString_0 l_itemPriceMoney)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontInventoryStatistics__new_1 (Fn [Long] Long) "StoreFrontInventoryStatistics__new_1")
+(defn StoreFrontInventoryStatistics__new_1 [p_storeFrontInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (StoreFrontInventoryStatistics__clinit))
+    (set! this (jnew jcid_StoreFrontInventoryStatistics jsize_StoreFrontInventoryStatistics))
+    (ignore (StoreFrontInventoryStatistics__init_1 this p_storeFrontInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontInventoryStatistics__m_getNumber_0 (Fn [Long] Long) "StoreFrontInventoryStatistics__m_getNumber_0")
+(defn StoreFrontInventoryStatistics__m_getNumber_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (Long__new_1 (StoreFrontInventoryStatistics__uget_totalNumberOfItems this)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontInventoryStatistics__m_getTotal_0 (Fn [Long] Long) "StoreFrontInventoryStatistics__m_getTotal_0")
+(defn StoreFrontInventoryStatistics__m_getTotal_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (StoreFrontInventoryStatistics__uget_totalInventorySaleValueMoney this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontInventoryStatistics__m_toHashMap_0 (Fn [Long] Long) "StoreFrontInventoryStatistics__m_toHashMap_0")
+(defn StoreFrontInventoryStatistics__m_toHashMap_0 [this]
+  (let-do [l_hashMap 0l jret 0l jx 0l]
+    (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_NUMBEROFITEMS (StoreFrontInventoryStatisticsData__s_getInstance_0)) (jm_toString_0 (jm_getNumber_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_TOTALVALUE (StoreFrontInventoryStatisticsData__s_getInstance_0)) (jm_toString_0 (jm_getTotal_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_hashMap)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontInventoryStatistics__m_toVector_0 (Fn [Long] Long) "StoreFrontInventoryStatistics__m_toVector_0")
+(defn StoreFrontInventoryStatistics__m_toVector_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontInventoryStatistics__m_getKey_0 (Fn [Long] Long) "StoreFrontInventoryStatistics__m_getKey_0")
+(defn StoreFrontInventoryStatistics__m_getKey_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

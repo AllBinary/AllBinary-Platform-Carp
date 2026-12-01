@@ -1,0 +1,333 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.visual.transform.info.objectConfig.generator
+; jclass StoreFileGenerator extends TransformInfoObjectConfigGenerator
+; jfield StoreFileGenerator logUtil commonStrings output fileAbPath file
+(def StoreFileGenerator__sinit 0l)
+(register StoreFileGenerator__clinit (Fn [] Long) "StoreFileGenerator__clinit")
+(defn StoreFileGenerator__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= StoreFileGenerator__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! StoreFileGenerator__sinit 1l)
+        (ignore (TransformInfoObjectConfigGenerator__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFileGenerator__initFields (Fn [Long] Long) "StoreFileGenerator__initFields")
+(defn StoreFileGenerator__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (StoreFileGenerator__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFileGenerator__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFileGenerator__init_1 (Fn [Long Long] Long) "StoreFileGenerator__init_1")
+(defn StoreFileGenerator__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l l_httpTransformInfoInterface 0l l_weblisketSession 0l l_stringBuffer 0l l_abPath 0l l_fileName 0l l_stringValidationUtil 0l l_transformInfoHttpStoreInterface 0l l_outputMappingHashMap 0l l_replace 0l l_tempOutput 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (TransformInfoObjectConfigGenerator__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFileGenerator__initFields this))
+        (set! l_httpTransformInfoInterface l_transformInfoInterface)
+        (set! l_weblisketSession (WeblisketSession__new_2 (jm_getPropertiesHashMap_0 l_httpTransformInfoInterface) (jm_getPageContext_0 l_httpTransformInfoInterface)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (URLGLOBALS__s_getWebappPath_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getStoreName_0 l_weblisketSession)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jgetf_SEPARATOR (AbPathData__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_abPath (AbPath__new_2 (jm_toString_0 l_stringBuffer) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_fileName (jm_get_1__hU (jm_getPropertiesHashMap_0 l_httpTransformInfoInterface) (jgetf_FILE (InputOutputTypeData__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringValidationUtil (StringValidationUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isEmpty_1__hS l_stringValidationUtil l_fileName))
+        (do
+          (set! l_transformInfoHttpStoreInterface l_transformInfoInterface)
+          (set! l_fileName (jm_substring_1__hI (jm_getName_0 l_transformInfoInterface) (ji (Long.+ (jm_length_0 (jm_getStoreName_0 l_transformInfoHttpStoreInterface)) 1l))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_outputMappingHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_2__hSS l_outputMappingHashMap (jgetf_PREVIEW (TransformInfosData__s_getInstance_0)) (jr_str "Preview")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_2__hSS l_outputMappingHashMap (jgetf_SMALL_PREVIEW (TransformInfosData__s_getInstance_0)) (jr_str "SmallPreview")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_2__hSS l_outputMappingHashMap (jgetf_SPACE (CommonSeps__s_getInstance_0)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_replace (Replace__new_1 l_outputMappingHashMap))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_fileName (jm_all_1__hS l_replace l_fileName))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isEmpty_1__hS l_stringValidationUtil l_fileName))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "TransformInfoObjectConfigGenerator FileName Not Specified"))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_tempOutput (jm_get_1__hS (jm_getPropertiesHashMap_0 l_httpTransformInfoInterface) (jgetf_NAME (InputOutputTypeData__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isEmpty_1__hS l_stringValidationUtil l_tempOutput))
+        (do
+          (set! l_tempOutput (jgetf_DEFAULT (InputOutputTypeData__s_getInstance_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFileGenerator__uset_output this l_tempOutput))
+        (when (jt (jm_isEmpty_1__hS l_stringValidationUtil (StoreFileGenerator__uget_output this)))
+          (do
+            (ignore (jthrow (Exception__new_1 (jr_str "TransformInfoObjectConfigGenerator Output=extension Not Specified"))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer l_fileName))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jgetf_EXTENSION_SEP (AbPathData__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (StoreFileGenerator__uget_output this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_abPath (AbPath__new_2 (jm_toString_0 l_abPath) (jm_toString_0 l_stringBuffer)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFileGenerator__uset_fileAbPath this l_abPath))
+        (ignore (StoreFileGenerator__uset_file this (AbFile__s_createAbFileFromAbPath_1__hO (StoreFileGenerator__uget_fileAbPath this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+        (do
+          (ignore (jm_putF_3__hSOS (StoreFileGenerator__uget_logUtil this) (jr_concat (jr_str "File: ") (jm_toString_0 (StoreFileGenerator__uget_fileAbPath this))) this (jgetf_CONSTRUCTOR (StoreFileGenerator__uget_commonStrings this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFileGenerator__new_1 (Fn [Long] Long) "StoreFileGenerator__new_1")
+(defn StoreFileGenerator__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (StoreFileGenerator__clinit))
+    (set! this (jnew jcid_StoreFileGenerator jsize_StoreFileGenerator))
+    (ignore (StoreFileGenerator__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register StoreFileGenerator__m_process_1__pS (Fn [Long Long] Long) "StoreFileGenerator__m_process_1__pS")
+(defn StoreFileGenerator__m_process_1__pS [this p_input]
+  (let-do [l_input 0l l_inputStream 0l jret 0l jx 0l]
+    (set! l_input p_input)
+    (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+      (do
+        (ignore (jm_putF_3__hSOS (StoreFileGenerator__uget_logUtil this) (jr_str "Processing") this (jgetf_PROCESS (StoreFileGenerator__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jnot (jm_exists_0 (StoreFileGenerator__uget_file this))))
+        (do
+          (ignore (jm_createNewFile_0 (StoreFileGenerator__uget_file this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (if (jt (jm_exists_0 (StoreFileGenerator__uget_file this)))
+        (do
+          (set! l_inputStream (ByteArrayInputStream__new_1 (jm_getBytes_0 l_input)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_write_2__hOO (FileUtil__s_getInstance_0) l_inputStream (StoreFileGenerator__uget_file this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Could Not Create: ") (jm_toString_0 (StoreFileGenerator__uget_fileAbPath this))))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+        (do
+          (ignore (jm_putF_3__hSOS (StoreFileGenerator__uget_logUtil this) (jr_str "Processed") this (jgetf_PROCESS (StoreFileGenerator__uget_commonStrings this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

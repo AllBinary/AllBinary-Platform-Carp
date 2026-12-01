@@ -1,0 +1,1843 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io.file
+; jclass FileUtil extends Object
+; jfield FileUtil logUtil directory logConfigTypeFactory commonStrings streamUtil WRITE_LABEL DATA_LABEL WRITE_METHOD
+(def FileUtil__sinit 0l)
+(def FileUtil__sv_instance 0l)
+(register FileUtil__sget_instance (Fn [] Long) "FileUtil__sget_instance")
+(defn FileUtil__sget_instance []
+  (do
+    (ignore (FileUtil__clinit))
+    FileUtil__sv_instance))
+(register FileUtil__sset_instance (Fn [Long] Long) "FileUtil__sset_instance")
+(defn FileUtil__sset_instance [v]
+  (do
+    (ignore (FileUtil__clinit))
+    (set! FileUtil__sv_instance v)
+    v))
+(register FileUtil__clinit (Fn [] Long) "FileUtil__clinit")
+(defn FileUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FileUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FileUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! FileUtil__sv_instance (FileUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__initFields (Fn [Long] Long) "FileUtil__initFields")
+(defn FileUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (FileUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__uset_directory this (Directory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__uset_logConfigTypeFactory this (LogConfigTypeFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__uset_streamUtil this (StreamUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__uset_WRITE_LABEL this (jr_str "Write file: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__uset_DATA_LABEL this (jr_str " data: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__uset_WRITE_METHOD this (jr_str "write")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__s_getInstance_0 (Fn [] Long) "FileUtil__s_getInstance_0")
+(defn FileUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (FileUtil__clinit))
+    (set! jret (FileUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__init_0 (Fn [Long] Long) "FileUtil__init_0")
+(defn FileUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__new_0 (Fn [] Long) "FileUtil__new_0")
+(defn FileUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FileUtil__clinit))
+    (set! this (jnew jcid_FileUtil jsize_FileUtil))
+    (ignore (FileUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_write_2__pOO (Fn [Long Long Long] Long) "FileUtil__m_write_2__pOO")
+(defn FileUtil__m_write_2__pOO [this p_inputStream p_file]
+  (let-do [l_inputStream 0l l_file 0l l_dataOutputStream 0l jret 0l jx 0l]
+    (set! l_inputStream p_inputStream)
+    (set! l_file p_file)
+    (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_file))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_write_2__hOO this l_inputStream l_dataOutputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_write_2__pOO (Fn [Long Long Long] Long) "FileUtil__m_write_2__pOO")
+(defn FileUtil__m_write_2__pOO [this p_inputStream p_dataOutputStream]
+  (let-do [l_inputStream 0l l_dataOutputStream 0l jsave_N73292 0l jret 0l jx 0l]
+    (set! l_inputStream p_inputStream)
+    (set! l_dataOutputStream p_dataOutputStream)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_dataOutputStream (jm_get_3__hOOA (StreamUtil__s_getInstance_0) l_inputStream l_dataOutputStream (jr_newArray 16384l)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_flush_0 l_dataOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (set! jsave_N73292 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_dataOutputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73292)))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_write_3__pOOA (Fn [Long Long Long Long] Long) "FileUtil__m_write_3__pOOA")
+(defn FileUtil__m_write_3__pOOA [this p_inputStream p_dataOutputStream p_buffer]
+  (let-do [l_inputStream 0l l_dataOutputStream 0l l_buffer 0l jsave_N73533 0l jret 0l jx 0l]
+    (set! l_inputStream p_inputStream)
+    (set! l_dataOutputStream p_dataOutputStream)
+    (set! l_buffer p_buffer)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_dataOutputStream (jm_get_3__hOOA (StreamUtil__s_getInstance_0) l_inputStream l_dataOutputStream l_buffer))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_flush_0 l_dataOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (set! jsave_N73533 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_dataOutputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73533)))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copy_2__pOO (Fn [Long Long Long] Long) "FileUtil__m_copy_2__pOO")
+(defn FileUtil__m_copy_2__pOO [this p_dataInputStream p_dataOutputStream]
+  (let-do [l_dataInputStream 0l l_dataOutputStream 0l jsave_N73781 0l jret 0l jx 0l]
+    (set! l_dataInputStream p_dataInputStream)
+    (set! l_dataOutputStream p_dataOutputStream)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_dataOutputStream (jm_get_3__hOOA (StreamUtil__s_getInstance_0) l_dataInputStream l_dataOutputStream (jr_newArray 16384l)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_flush_0 l_dataOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (set! jsave_N73781 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_dataOutputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_dataInputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73781)))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_fixPath_4__pOOOS (Fn [Long Long Long Long Long] Long) "FileUtil__m_fixPath_4__pOOOS")
+(defn FileUtil__m_fixPath_4__pOOOS [this p_file p_path p_realPath p_cloud]
+  (let-do [l_file 0l l_path 0l l_realPath 0l l_cloud 0l l_beginIndex 0l l_endIndex 0l l_fixedPathString 0l l_fixedPath 0l l_string 0l l_outPath 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_path p_path)
+    (set! l_realPath p_realPath)
+    (set! l_cloud p_cloud)
+    (set! l_beginIndex (ji (Long.+ (jm_indexOf_1__hS (jm_getPath_0 l_file) l_cloud) (jm_length_0 l_cloud))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_endIndex (jm_indexOf_1__hS (jm_getPath_0 l_file) (jm_getName_0 l_file)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_fixedPathString (jr_concat (jm_toFileSystemString_0 l_realPath) (jm_substring_2__hII (jm_getPath_0 l_file) l_beginIndex l_endIndex)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_fixedPath (AbPath__new_2 l_fixedPathString (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_create_1__hO (FileUtil__uget_directory this) l_fixedPath))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_string (jm_toFileSystemString_0 l_fixedPath))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+        (do
+          (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) l_string this (jr_str "fixPath")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_outPath (AbPath__new_2 l_string (jm_getName_0 l_file)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_outPath)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyToCloud_4__pOOOS (Fn [Long Long Long Long Long] Long) "FileUtil__m_copyToCloud_4__pOOOS")
+(defn FileUtil__m_copyToCloud_4__pOOOS [this p_file p_path p_realPath p_cloud]
+  (let-do [l_file 0l l_path 0l l_realPath 0l l_cloud 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_path p_path)
+    (set! l_realPath p_realPath)
+    (set! l_cloud p_cloud)
+    (ignore (jm_copyToCloud_6__hOOOSZZ this l_file l_path l_realPath l_cloud 0l 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyToCloud_6__pOOOSZZ (Fn [Long Long Long Long Long Long Long] Long) "FileUtil__m_copyToCloud_6__pOOOSZZ")
+(defn FileUtil__m_copyToCloud_6__pOOOSZZ [this p_file p_path p_realPath p_cloud p_overwriteNewer p_overwriteAll]
+  (let-do [l_file 0l l_path 0l l_realPath 0l l_cloud 0l l_overwriteNewer 0l l_overwriteAll 0l l_outPath 0l l_outFile 0l l_stringBuffer 0l l_dataOutputStream 0l l_fileInputStream 0l l_e 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_path p_path)
+    (set! l_realPath p_realPath)
+    (set! l_cloud p_cloud)
+    (set! l_overwriteNewer p_overwriteNewer)
+    (set! l_overwriteAll p_overwriteAll)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_outPath (jm_fixPath_4__hOOOS this l_file l_path l_realPath l_cloud))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_outFile (AbFile__s_createAbFileFromAbPath_1__hO l_outPath))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jnot (jm_copyPrepare_4__hOOZZ this l_file l_outFile l_overwriteNewer l_overwriteAll)))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+              (do
+                (set! l_stringBuffer (StringMaker__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str "Out File: ")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_outFile)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str " In File: ")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_file)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str " to cloud.")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyToCloud")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_outFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileInputStream (AbFileLocalInputStream__new_1 l_file))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_copy_2__hOO this l_fileInputStream l_dataOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILEERROR (FileUtil__uget_logConfigTypeFactory this))))
+            (do
+              (set! l_stringBuffer (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "Error Copying File File: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_file)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str " to cloud.")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyToCloud") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyToCloud_2__pOO (Fn [Long Long Long] Long) "FileUtil__m_copyToCloud_2__pOO")
+(defn FileUtil__m_copyToCloud_2__pOO [this p_file p_outFile]
+  (let-do [l_file 0l l_outFile 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_outFile p_outFile)
+    (ignore (jm_copyToCloud_4__hOOZZ this l_file l_outFile 0l 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyToCloud_4__pOOZZ (Fn [Long Long Long Long Long] Long) "FileUtil__m_copyToCloud_4__pOOZZ")
+(defn FileUtil__m_copyToCloud_4__pOOZZ [this p_file p_outFile p_overwriteNewer p_overwriteAll]
+  (let-do [l_file 0l l_outFile 0l l_overwriteNewer 0l l_overwriteAll 0l l_stringBuffer 0l l_dataOutputStream 0l l_fileInputStream 0l l_e 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_outFile p_outFile)
+    (set! l_overwriteNewer p_overwriteNewer)
+    (set! l_overwriteAll p_overwriteAll)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (jnot (jm_copyPrepare_4__hOOZZ this l_file l_outFile l_overwriteNewer l_overwriteAll)))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+              (do
+                (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str "Out File: ")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_outFile)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str " In File: ")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_file)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str " to cloud.")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyToCloud")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_outFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileInputStream (AbFileLocalInputStream__new_1 l_file))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_copy_2__hOO this l_fileInputStream l_dataOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILEERROR (FileUtil__uget_logConfigTypeFactory this))))
+            (do
+              (set! l_stringBuffer (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "Error Copying File File: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_file)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str " to cloud.")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyToCloud") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyPrepare_4__pOOZZ (Fn [Long Long Long Long Long] Long) "FileUtil__m_copyPrepare_4__pOOZZ")
+(defn FileUtil__m_copyPrepare_4__pOOZZ [this p_fromFile p_toFile p_overwriteNewer p_overwriteAll]
+  (let-do [l_fromFile 0l l_toFile 0l l_overwriteNewer 0l l_overwriteAll 0l l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_fromFile p_fromFile)
+    (set! l_toFile p_toFile)
+    (set! l_overwriteNewer p_overwriteNewer)
+    (set! l_overwriteAll p_overwriteAll)
+    (if (jt (jm_exists_0 l_toFile))
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (if (jt l_overwriteAll)
+            (do
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                (do
+                  (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_append_1__hS l_stringBuffer (jr_str "Overwriting File: ")))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_toFile)))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyFile")))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_delete_0 l_toFile))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_createNewFile_0 l_toFile))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))
+            (if (jt (jb (and (jt (jb (Long.< (jm_lastModified_0 l_toFile) (jm_lastModified_0 l_fromFile)))) (jt l_overwriteNewer))))
+              (do
+                (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                  (do
+                    (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jr_str "Newer by: ")))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_appendlong_1__hL l_stringBuffer (jlsub (jm_lastModified_0 l_fromFile) (jm_lastModified_0 l_toFile))))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jr_str "ms ")))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jr_str "Copying File: ")))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_toFile)))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyFile")))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_delete_0 l_toFile))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_createNewFile_0 l_toFile))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))))
+              (do
+                (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                  (do
+                    (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jr_str "File Already Exists")))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (if (jt l_overwriteNewer)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jr_str " And Is Not Older")))
+                          (when (not (Long.= jexc 0l))
+                            (do
+                              (set! jret 0l)
+                              (set! jx 1l))))
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jr_str " And Not A In Overwrite Mode")))
+                          (when (not (Long.= jexc 0l))
+                            (do
+                              (set! jret 0l)
+                              (set! jx 1l))))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jgetf_COLON_SEP (CommonLabels__s_getInstance_0))))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_toFile)))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyFile")))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))))
+      (do
+        (ignore (jm_createNewFile_0 l_toFile))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyFile_2__pOO (Fn [Long Long Long] Long) "FileUtil__m_copyFile_2__pOO")
+(defn FileUtil__m_copyFile_2__pOO [this p_fromFile p_toFile]
+  (let-do [l_fromFile 0l l_toFile 0l jret 0l jx 0l]
+    (set! l_fromFile p_fromFile)
+    (set! l_toFile p_toFile)
+    (ignore (jm_copyFile_4__hOOZZ this l_fromFile l_toFile 0l 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyFile_4__pOOZZ (Fn [Long Long Long Long Long] Long) "FileUtil__m_copyFile_4__pOOZZ")
+(defn FileUtil__m_copyFile_4__pOOZZ [this p_fromFile p_toFile p_overwriteNewer p_overwriteAll]
+  (let-do [l_fromFile 0l l_toFile 0l l_overwriteNewer 0l l_overwriteAll 0l l_stringBuffer 0l l_dataOutputStream 0l l_fileInputStream 0l l_e 0l jret 0l jx 0l]
+    (set! l_fromFile p_fromFile)
+    (set! l_toFile p_toFile)
+    (set! l_overwriteNewer p_overwriteNewer)
+    (set! l_overwriteAll p_overwriteAll)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str "Copying ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendlong_1__hI l_stringBuffer (jm_length_0 l_fromFile)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str " bytes from File: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_fromFile)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_toFile)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyFile")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_copyPrepare_4__hOOZZ this l_fromFile l_toFile l_overwriteNewer l_overwriteAll)))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_toFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileInputStream (AbFileInputStream__s_createFromAbFile_1__hO l_fromFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_copy_2__hOO this l_fileInputStream l_dataOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILEERROR (FileUtil__uget_logConfigTypeFactory this))))
+            (do
+              (set! l_stringBuffer (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "Error Copying File fromFile: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_fromFile)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_toFile)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyFile") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__s_getNewDirectory_1__pO (Fn [Long] Long) "FileUtil__s_getNewDirectory_1__pO")
+(defn FileUtil__s_getNewDirectory_1__pO [p_fromFile]
+  (let-do [l_fromFile 0l l_newDirectory 0l l_separatorChar 0l l_lastIndex 0l jret 0l jx 0l]
+    (ignore (FileUtil__clinit))
+    (set! l_fromFile p_fromFile)
+    (set! l_newDirectory (jm_getPath_0 l_fromFile))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_separatorChar (jgetf_PATH_START (FilePathData__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isType_1__hS (AbIOSystem__s_getInstance_0) (jr_str "com.vobject.appengine.java.io")))
+        (do
+          (set! l_separatorChar (jgetf_SEPARATOR (AbPathData__s_getInstance_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_lastIndex (jm_lastIndexOf_1__hS l_newDirectory l_separatorChar))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.< l_lastIndex (jm_length_0 l_newDirectory)))))
+        (do
+          (set! l_newDirectory (jm_substring_2__hII l_newDirectory 0l (ji (Long.- (jm_length_0 l_newDirectory) 1l))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_lastIndex (jm_lastIndexOf_1__hS l_newDirectory l_separatorChar))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_substring_2__hII l_newDirectory l_lastIndex (jm_length_0 l_newDirectory)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyDirectoryPortion_6__pOOZZII (Fn [Long Long Long Long Long Long Long] Long) "FileUtil__m_copyDirectoryPortion_6__pOOZZII")
+(defn FileUtil__m_copyDirectoryPortion_6__pOOZZII [this p_fromDirectoryAbPath p_toDirectoryAbPath p_overwriteNewer p_overwriteAll p_current p_total]
+  (let-do [l_fromDirectoryAbPath 0l l_toDirectoryAbPath 0l l_overwriteNewer 0l l_overwriteAll 0l l_current 0l l_total 0l l_file 0l l_fileList 0l l_size 0l l_stringBuffer 0l l_portion 0l l_start 0l l_end 0l l_nextFile 0l l_index 0l jfirst_N80906 false l_path 0l l_beginIndex 0l l_newPath 0l l_toFile 0l jret 0l jx 0l]
+    (set! l_fromDirectoryAbPath p_fromDirectoryAbPath)
+    (set! l_toDirectoryAbPath p_toDirectoryAbPath)
+    (set! l_overwriteNewer p_overwriteNewer)
+    (set! l_overwriteAll p_overwriteAll)
+    (set! l_current p_current)
+    (set! l_total p_total)
+    (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_fromDirectoryAbPath))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jnot (jm_isDirectory_0 l_file)))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Not a directory: ") (jm_getPath_0 l_file)))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_fileList (jm_search_2__hOZ (FileUtil__uget_directory this) l_file 1l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_fileList))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str "Searched: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_file)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " Total: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer l_size))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_portion (ji (Long.+ (jidiv l_size l_total) 1l)))
+        (set! l_start (ji (Long.* l_portion l_current)))
+        (set! l_end (ji (Long.+ l_start l_portion)))
+        (when (jt (jb (Long.> l_end l_size)))
+          (set! l_end l_size))
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " Section: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer l_start))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " - ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer l_end))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+        (do
+          (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copySomeFilesToDirectory()")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_nextFile 0l)
+        (set! l_index l_start)
+        (set! jfirst_N80906 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N80906)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N80906 false)
+            (when (not (jt (jb (Long.< l_index l_end))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_nextFile (jm_get_1__hI l_fileList l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (if (jt (jm_isDirectory_0 l_nextFile))
+                ()
+                (do
+                  (set! l_path (jm_getPath_0 (AbPath__new_2 (jm_getPath_0 l_nextFile) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_beginIndex (jm_length_0 (jm_getPath_0 l_fromDirectoryAbPath)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (Long.< (jm_indexOf_1__hS l_path (URLGLOBALS__s_getWebappPath_0)) 0l)))
+                      (do
+                        (set! l_beginIndex (ji (Long.- l_beginIndex (jm_length_0 (jm_getPath_0 (AbPath__new_2 (URLGLOBALS__s_getWebappPath_0) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_newPath (jr_concat (jm_toFileSystemString_0 l_toDirectoryAbPath) (jm_substring_1__hI l_path l_beginIndex)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_toFile (AbFile__s_createAbFileFromAbPath_1__hO (AbPath__new_2 l_newPath (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_copyFile_4__hOOZZ this l_nextFile l_toFile l_overwriteNewer l_overwriteAll))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copyDirectory_2__pOO (Fn [Long Long Long] Long) "FileUtil__m_copyDirectory_2__pOO")
+(defn FileUtil__m_copyDirectory_2__pOO [this p_fromFile p_to]
+  (let-do [l_fromFile 0l l_to 0l l_stringBuffer 0l l_newDirectory 0l l_newDirectoryAbPath 0l l_fileArray 0l l_size 0l l_file 0l l_index 0l jfirst_N82824 false l_e 0l jret 0l jx 0l]
+    (set! l_fromFile p_fromFile)
+    (set! l_to p_to)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str "Copying Directory from: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_fromFile)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_to)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyDirectory")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_newDirectory (FileUtil__s_getNewDirectory_1__hO l_fromFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_newDirectoryAbPath (AbPath__new_2 (jr_concat (jr_concat (jm_getPath_0 l_to) (jgetf_SEPARATOR (AbPathData__s_getInstance_0))) l_newDirectory) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_create_1__hO (FileUtil__uget_directory this) l_newDirectoryAbPath)))
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Failed to create directory: ") (jr_strOf l_newDirectoryAbPath)))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileArray (FileWrapperUtil__s_wrapFiles_1__hU (jm_listFiles_0 l_fromFile)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size (jr_alen l_fileArray))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+              (do
+                (set! l_stringBuffer (StringMaker__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str "Copying ")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_appendint_1__hI l_stringBuffer l_size))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str " files from: ")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_fromFile)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_to)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyDirectory")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_file 0l)
+            (set! l_index 0l)
+            (set! jfirst_N82824 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N82824)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N82824 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_file (jr_aget l_fileArray l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (if (jt (jm_isFile_0 l_file))
+                    (do
+                      (ignore (jm_copyFile_2__hOU this l_file (AbFile__s_createAbFilePathAndName_2__hSS (jm_toString_0 l_newDirectoryAbPath) (jm_getName_0 l_file))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))
+                    (if (jt (jm_isDirectory_0 l_file))
+                      (do
+                        (ignore (jm_copyDirectory_2__hOU this l_file (AbFile__s_createAbFileFromAbPath_1__hO l_newDirectoryAbPath)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))
+                      (do
+                        (ignore (jthrow (Exception__new_1 (jr_str "File Copy Error"))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILEERROR (FileUtil__uget_logConfigTypeFactory this))))
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str "Error Copying Directory fromFile: ")))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_fromFile)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_to)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_4__hSOSU (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) (jr_str "copyDirectory") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_copy_2__pOO (Fn [Long Long Long] Long) "FileUtil__m_copy_2__pOO")
+(defn FileUtil__m_copy_2__pOO [this p_fromAbPath p_to]
+  (let-do [l_fromAbPath 0l l_to 0l l_COPY 0l l_stringBuffer 0l l_fromLocationFile 0l l_toLocationFile 0l l_file 0l l_fileArray 0l l_index 0l jfirst_N84714 false l_aFile 0l l_e 0l jret 0l jx 0l]
+    (set! l_fromAbPath p_fromAbPath)
+    (set! l_to p_to)
+    (set! l_COPY (jr_str "copy"))
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str "Copying AbPaths from: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_fromAbPath)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_to)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) l_COPY))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= l_fromAbPath 0l)))
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_str "Cannot Copy From A Null Location"))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= l_to 0l)))
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_str "Cannot Copy To A Null Location"))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fromLocationFile (AbFile__s_createAbFileFromAbPath_1__hO l_fromAbPath))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_toLocationFile (AbFile__s_createAbFileFromAbPath_1__hO l_to))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isFile_0 l_fromLocationFile))
+            (if (jt (jm_isDirectory_0 l_toLocationFile))
+              (do
+                (set! l_file (AbFile__s_createAbFileWithChild_2__hOS l_toLocationFile (jm_getName_0 l_fromLocationFile)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_copyFile_2__hOO this l_fromLocationFile l_file))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                    (do
+                      (set! l_stringBuffer (StringMaker__new_0))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jr_str "Copied file=")))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 l_fromLocationFile)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jr_str " from: ")))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_fromLocationFile)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_toLocationFile)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) l_COPY))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))))))
+              (do
+                (ignore (jm_copyFile_2__hOO this l_fromLocationFile l_toLocationFile))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                    (do
+                      (set! l_stringBuffer (StringMaker__new_0))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jr_str "Copied file with new name ")))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jr_str " from: ")))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_fromLocationFile)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_toLocationFile)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) l_COPY))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))))))
+            (when (jt (jb (and (jt (jm_isDirectory_0 l_fromLocationFile)) (jt (jm_isDirectory_0 l_toLocationFile)))))
+              (if (jt (jb (Long.= (jm_charAt_1__hI (jm_toFileSystemString_0 l_fromAbPath) (ji (Long.- (jm_length_0 (jm_toFileSystemString_0 l_fromAbPath)) 1l))) (File__sget_separatorChar))))
+                (do
+                  (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                    (do
+                      (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jr_str "Copying subdirectories") (FileUtil__s_getInstance_0) l_COPY))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_fileArray (FileWrapperUtil__s_wrapFiles_1__hU (jm_listFiles_0 l_fromLocationFile)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_index 0l)
+                      (set! jfirst_N84714 true)
+                      (while (Long.= jx 0l)
+                        (do
+                          (when (not jfirst_N84714)
+                            (set! l_index (ji (Long.+ l_index 1l))))
+                          (set! jfirst_N84714 false)
+                          (when (not (jt (jb (Long.< l_index (jr_alen l_fileArray)))))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_file (jr_aget l_fileArray l_index))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (if (jt (jm_isFile_0 l_file))
+                              (do
+                                (set! l_aFile (AbFile__s_createAbFileWithChild_2__hOS l_toLocationFile (jm_getName_0 l_file)))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (ignore (jm_copyFile_2__hOO this l_file l_aFile))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l)))))
+                              (if (jt (jm_isDirectory_0 l_file))
+                                (do
+                                  (ignore (jm_copyDirectory_2__hOO this l_file l_toLocationFile))
+                                  (when (not (Long.= jexc 0l))
+                                    (set! jx 2l)))
+                                (do
+                                  (ignore (jthrow (Exception__new_1 (jr_str "File Copy Error"))))
+                                  (when (not (Long.= jexc 0l))
+                                    (set! jx 2l))))))))
+                      (when (Long.= jx 2l) (set! jx 0l))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                      (do
+                        (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jr_str "Copied subdirectories") (FileUtil__s_getInstance_0) l_COPY))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (do
+                  (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                    (do
+                      (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jr_str "Copyinhg directory") (FileUtil__s_getInstance_0) l_COPY))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_copyDirectory_2__hOO this l_fromLocationFile l_toLocationFile))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILE (FileUtil__uget_logConfigTypeFactory this))))
+                      (do
+                        (ignore (jm_putF_3__hSOS (FileUtil__uget_logUtil this) (jr_str "Copied directory") (FileUtil__s_getInstance_0) l_COPY))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FILEERROR (FileUtil__uget_logConfigTypeFactory this))))
+            (do
+              (set! l_stringBuffer (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "Error Copying fromAbPath: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_fromAbPath)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str " to: ")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_to)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (FileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) (FileUtil__s_getInstance_0) l_COPY l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_shouldSkip_2__pOA (Fn [Long Long Long] Long) "FileUtil__m_shouldSkip_2__pOA")
+(defn FileUtil__m_shouldSkip_2__pOA [this p_file p_skipFiles]
+  (let-do [l_file 0l l_skipFiles 0l l_size 0l l_skipFile 0l l_index 0l jfirst_N86563 false jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_skipFiles p_skipFiles)
+    (set! l_size (jr_alen l_skipFiles))
+    (set! l_skipFile 0l)
+    (set! l_index 0l)
+    (set! jfirst_N86563 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N86563)
+          (set! l_index (ji (Long.+ l_index 1l))))
+        (set! jfirst_N86563 false)
+        (when (not (jt (jb (Long.< l_index l_size))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_skipFile (jr_aget l_skipFiles l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getPath_0 l_file) l_skipFile) 0l)))
+            (do
+              (set! jret 1l)
+              (set! jx 1l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_write_2__pSS (Fn [Long Long Long] Long) "FileUtil__m_write_2__pSS")
+(defn FileUtil__m_write_2__pSS [this p_filePath p_string]
+  (let-do [l_filePath 0l l_string 0l l_dataOutputStream 0l l_fileInputStreamFactory 0l l_fileOutputStream 0l jsave_N86975 0l jret 0l jx 0l]
+    (set! l_filePath p_filePath)
+    (set! l_string p_string)
+    (set! l_dataOutputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (FileUtil__uget_WRITE_LABEL this)) l_filePath) (FileUtil__uget_DATA_LABEL this)) l_string)) this (FileUtil__uget_WRITE_METHOD this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileInputStreamFactory (FileStreamFactory__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileOutputStream (jm_getFileOutputStreamInstance_2__hSS l_fileInputStreamFactory (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) l_filePath))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_dataOutputStream (AbDataOutputStream__new_1 l_fileOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_write_3__hUII l_dataOutputStream (jm_getBytes_0 l_string) 0l (jm_length_0 l_string)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_flush_0 l_dataOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (set! jsave_N86975 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_dataOutputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N86975)))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileUtil__m_loadFileAsList_3__pOIA (Fn [Long Long Long Long] Long) "FileUtil__m_loadFileAsList_3__pOIA")
+(defn FileUtil__m_loadFileAsList_3__pOIA [this p_file p_max p_byteArray1]
+  (let-do [l_file 0l l_max 0l l_byteArray1 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_max p_max)
+    (set! l_byteArray1 p_byteArray1)
+    (set! jret (jm_loadFileAsList_3__hOIA (FileUtil2__s_getInstance_0) l_file l_max l_byteArray1))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

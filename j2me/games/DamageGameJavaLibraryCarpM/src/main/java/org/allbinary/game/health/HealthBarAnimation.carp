@@ -1,0 +1,173 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.health
+; jclass HealthBarAnimation extends Animation
+; jfield HealthBarAnimation basicColorFactory x2 thickness location allbinaryLayer
+(def HealthBarAnimation__sinit 0l)
+(register HealthBarAnimation__clinit (Fn [] Long) "HealthBarAnimation__clinit")
+(defn HealthBarAnimation__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= HealthBarAnimation__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! HealthBarAnimation__sinit 1l)
+        (ignore (Animation__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthBarAnimation__initFields (Fn [Long] Long) "HealthBarAnimation__initFields")
+(defn HealthBarAnimation__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HealthBarAnimation__uset_basicColorFactory this (BasicColorFactory__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthBarAnimation__init_2 (Fn [Long Long Long] Long) "HealthBarAnimation__init_2")
+(defn HealthBarAnimation__init_2 [this p_layerInterface p_location]
+  (let-do [l_layerInterface 0l l_location 0l l_basicHudFactory 0l jret 0l jx 0l]
+    (set! l_layerInterface p_layerInterface)
+    (set! l_location p_location)
+    (ignore (Animation__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthBarAnimation__initFields this))
+        (ignore (HealthBarAnimation__uset_allbinaryLayer this l_layerInterface))
+        (ignore (HealthBarAnimation__uset_location this l_location))
+        (set! l_basicHudFactory (BasicHudFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (and (jt (jb (not (Long.= (HealthBarAnimation__uget_location this) (jgetf_TOPLEFT l_basicHudFactory))))) (jt (jb (not (Long.= (HealthBarAnimation__uget_location this) (jgetf_BOTTOMLEFT l_basicHudFactory))))))))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "Location Not Valid"))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (if (jt (jb (Long.> (jm_getWidth_0 l_layerInterface) 40l)))
+          (ignore (HealthBarAnimation__uset_thickness this 3l))
+          (if (jt (jb (Long.> (jm_getWidth_0 l_layerInterface) 20l)))
+            (ignore (HealthBarAnimation__uset_thickness this 2l))
+            (ignore (HealthBarAnimation__uset_thickness this 1l))))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthBarAnimation__new_2 (Fn [Long Long] Long) "HealthBarAnimation__new_2")
+(defn HealthBarAnimation__new_2 [p_layerInterface p_location]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (HealthBarAnimation__clinit))
+    (set! this (jnew jcid_HealthBarAnimation jsize_HealthBarAnimation))
+    (ignore (HealthBarAnimation__init_2 this p_layerInterface p_location))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register HealthBarAnimation__m_onHealthChange_1__pI (Fn [Long Long] Long) "HealthBarAnimation__m_onHealthChange_1__pI")
+(defn HealthBarAnimation__m_onHealthChange_1__pI [this p_newX2]
+  (let-do [l_newX2 0l l_quarter 0l jret 0l jx 0l]
+    (set! l_newX2 p_newX2)
+    (ignore (HealthBarAnimation__uset_x2 this l_newX2))
+    (set! l_quarter (jishr (jm_getWidth_0 (HealthBarAnimation__uget_allbinaryLayer this)) 2l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> (HealthBarAnimation__uget_x2 this) (ji (Long.* l_quarter 3l)))))
+        (do
+          (ignore (HealthBarAnimation__uset_basicColor this (jgetf_GREEN (HealthBarAnimation__uget_basicColorFactory this))))
+          (ignore (HealthBarAnimation__uset_colorP this (jm_intValue_0 (HealthBarAnimation__uget_basicColor this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (if (jt (jb (Long.> (HealthBarAnimation__uget_x2 this) (ji (Long.* l_quarter 2l)))))
+          (do
+            (ignore (HealthBarAnimation__uset_basicColor this (jgetf_YELLOW (HealthBarAnimation__uget_basicColorFactory this))))
+            (ignore (HealthBarAnimation__uset_colorP this (jm_intValue_0 (HealthBarAnimation__uget_basicColor this))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))
+          (if (jt (jb (Long.> (HealthBarAnimation__uget_x2 this) l_quarter)))
+            (do
+              (ignore (HealthBarAnimation__uset_basicColor this (jgetf_ORANGE (HealthBarAnimation__uget_basicColorFactory this))))
+              (ignore (HealthBarAnimation__uset_colorP this (jm_intValue_0 (HealthBarAnimation__uget_basicColor this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))
+            (do
+              (ignore (HealthBarAnimation__uset_basicColor this (jgetf_RED (HealthBarAnimation__uget_basicColorFactory this))))
+              (ignore (HealthBarAnimation__uset_colorP this (jm_intValue_0 (HealthBarAnimation__uget_basicColor this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthBarAnimation__m_getY_0 (Fn [Long] Long) "HealthBarAnimation__m_getY_0")
+(defn HealthBarAnimation__m_getY_0 [this]
+  (let-do [l_basicHudFactory 0l jret 0l jx 0l]
+    (set! l_basicHudFactory (BasicHudFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= (HealthBarAnimation__uget_location this) (jgetf_TOPLEFT l_basicHudFactory))))
+        (do
+          (set! jret (ji (Long.- (jm_getY_0 (jm_getViewPosition_0 (HealthBarAnimation__uget_allbinaryLayer this))) 4l)))
+          (set! jx 1l))
+        (when (jt (jb (Long.= (HealthBarAnimation__uget_location this) (jgetf_BOTTOMLEFT l_basicHudFactory))))
+          (do
+            (set! jret (ji (Long.+ (jm_getY2_0 (jm_getViewPosition_0 (HealthBarAnimation__uget_allbinaryLayer this))) 4l)))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret -1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

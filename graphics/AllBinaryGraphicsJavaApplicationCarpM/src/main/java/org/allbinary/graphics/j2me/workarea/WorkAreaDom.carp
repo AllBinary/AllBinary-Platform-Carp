@@ -1,0 +1,189 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.graphics.j2me.workarea
+; jclass WorkAreaDom extends Object
+; jfield WorkAreaDom name canvasNodeList
+(def WorkAreaDom__sinit 0l)
+(def WorkAreaDom__sv_WORKAREA 0l)
+(register WorkAreaDom__sget_WORKAREA (Fn [] Long) "WorkAreaDom__sget_WORKAREA")
+(defn WorkAreaDom__sget_WORKAREA []
+  (do
+    (ignore (WorkAreaDom__clinit))
+    WorkAreaDom__sv_WORKAREA))
+(register WorkAreaDom__sset_WORKAREA (Fn [Long] Long) "WorkAreaDom__sset_WORKAREA")
+(defn WorkAreaDom__sset_WORKAREA [v]
+  (do
+    (ignore (WorkAreaDom__clinit))
+    (set! WorkAreaDom__sv_WORKAREA v)
+    v))
+(def WorkAreaDom__sv_NAME 0l)
+(register WorkAreaDom__sget_NAME (Fn [] Long) "WorkAreaDom__sget_NAME")
+(defn WorkAreaDom__sget_NAME []
+  (do
+    (ignore (WorkAreaDom__clinit))
+    WorkAreaDom__sv_NAME))
+(register WorkAreaDom__sset_NAME (Fn [Long] Long) "WorkAreaDom__sset_NAME")
+(defn WorkAreaDom__sset_NAME [v]
+  (do
+    (ignore (WorkAreaDom__clinit))
+    (set! WorkAreaDom__sv_NAME v)
+    v))
+(def WorkAreaDom__sv_FRAMES 0l)
+(register WorkAreaDom__sget_FRAMES (Fn [] Long) "WorkAreaDom__sget_FRAMES")
+(defn WorkAreaDom__sget_FRAMES []
+  (do
+    (ignore (WorkAreaDom__clinit))
+    WorkAreaDom__sv_FRAMES))
+(register WorkAreaDom__sset_FRAMES (Fn [Long] Long) "WorkAreaDom__sset_FRAMES")
+(defn WorkAreaDom__sset_FRAMES [v]
+  (do
+    (ignore (WorkAreaDom__clinit))
+    (set! WorkAreaDom__sv_FRAMES v)
+    v))
+(register WorkAreaDom__clinit (Fn [] Long) "WorkAreaDom__clinit")
+(defn WorkAreaDom__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= WorkAreaDom__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! WorkAreaDom__sinit 1l)
+        (ignore (Object__clinit))
+        (set! WorkAreaDom__sv_WORKAREA (jr_str "workArea"))
+        (set! WorkAreaDom__sv_NAME (jr_str "name"))
+        (set! WorkAreaDom__sv_FRAMES (jr_str "frames"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkAreaDom__initFields (Fn [Long] Long) "WorkAreaDom__initFields")
+(defn WorkAreaDom__initFields [this]
+  0l)
+(register WorkAreaDom__init_1 (Fn [Long Long] Long) "WorkAreaDom__init_1")
+(defn WorkAreaDom__init_1 [this p_document]
+  (let-do [l_document 0l l_workAreaNodeList 0l l_numberOfworkAreas 0l l_numberOfNodes 0l l_nameNode 0l l_nameTextNode 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (WorkAreaDom__initFields this))
+        (set! l_workAreaNodeList (jm_getElementsByTagName_1__hS l_document (WorkAreaDom__uget_WORKAREA this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= l_workAreaNodeList 0l))))
+        (do
+          (set! l_numberOfworkAreas (jm_getLength_0 l_workAreaNodeList))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (if (jt (jb (Long.= l_numberOfworkAreas 1l)))
+              (do
+                (set! l_numberOfNodes (jm_getLength_0 l_workAreaNodeList))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_nameNode (jm_searchNodeList_2__hSU (DomHelper__s_getInstance_0) (WorkAreaDom__uget_NAME this) (jm_getChildNodes_0 (jm_item_1__hI l_workAreaNodeList 0l))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_nameTextNode (jm_getFirstChild_0 l_nameNode))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (WorkAreaDom__uset_name this (jm_getNodeValue_0 l_nameTextNode)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))))
+              (do
+                (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Wrong Number of WorkAreas: ") (jr_strOfLong l_numberOfworkAreas)))))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (WorkAreaDom__uset_canvasNodeList this (jm_getChildrenWithoutTextNodes_2__hSU (DomHelper__s_getInstance_0) (WorkAreaDom__sget_FRAMES) (jm_getChildNodes_0 (jm_item_1__hI l_workAreaNodeList 0l)))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "workArea Node Not Found"))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkAreaDom__new_1 (Fn [Long] Long) "WorkAreaDom__new_1")
+(defn WorkAreaDom__new_1 [p_document]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (WorkAreaDom__clinit))
+    (set! this (jnew jcid_WorkAreaDom jsize_WorkAreaDom))
+    (ignore (WorkAreaDom__init_1 this p_document))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register WorkAreaDom__m_getName_0 (Fn [Long] Long) "WorkAreaDom__m_getName_0")
+(defn WorkAreaDom__m_getName_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (WorkAreaDom__uget_name this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WorkAreaDom__m_getCanvasNodes_0 (Fn [Long] Long) "WorkAreaDom__m_getCanvasNodes_0")
+(defn WorkAreaDom__m_getCanvasNodes_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (WorkAreaDom__uget_canvasNodeList this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,125 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.input
+; jclass GameInputProcessorComposite extends PlayerGameInput
+; jfield GameInputProcessorComposite name gameInputProcessorInterface NAME_LABEL
+(def GameInputProcessorComposite__sinit 0l)
+(register GameInputProcessorComposite__clinit (Fn [] Long) "GameInputProcessorComposite__clinit")
+(defn GameInputProcessorComposite__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GameInputProcessorComposite__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GameInputProcessorComposite__sinit 1l)
+        (ignore (PlayerGameInput__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInputProcessorComposite__initFields (Fn [Long] Long) "GameInputProcessorComposite__initFields")
+(defn GameInputProcessorComposite__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (GameInputProcessorComposite__uset_NAME_LABEL this (jr_str " GameInputProcessorInterface: ")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInputProcessorComposite__init_2 (Fn [Long Long Long] Long) "GameInputProcessorComposite__init_2")
+(defn GameInputProcessorComposite__init_2 [this p_name p_gameInputProcessorInterface]
+  (let-do [l_name 0l l_gameInputProcessorInterface 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! l_gameInputProcessorInterface p_gameInputProcessorInterface)
+    (ignore (PlayerGameInput__init_3 this (BasicArrayListD__new_0) (BasicArrayListD__new_0) -1l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameInputProcessorComposite__initFields this))
+        (ignore (GameInputProcessorComposite__uset_name this l_name))
+        (ignore (GameInputProcessorComposite__uset_gameInputProcessorInterface this l_gameInputProcessorInterface))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInputProcessorComposite__new_2 (Fn [Long Long] Long) "GameInputProcessorComposite__new_2")
+(defn GameInputProcessorComposite__new_2 [p_name p_gameInputProcessorInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GameInputProcessorComposite__clinit))
+    (set! this (jnew jcid_GameInputProcessorComposite jsize_GameInputProcessorComposite))
+    (ignore (GameInputProcessorComposite__init_2 this p_name p_gameInputProcessorInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GameInputProcessorComposite__m_update_0 (Fn [Long] Long) "GameInputProcessorComposite__m_update_0")
+(defn GameInputProcessorComposite__m_update_0 [this]
+  (let-do [l_list 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_list (jm_getGameKeyEventList_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_onInput_1__hO (GameInputProcessorComposite__uget_gameInputProcessorInterface this) l_list))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (GameInputProcessorComposite__uget_logUtil this) (jgetf_EXCEPTION (GameInputProcessorComposite__uget_commonStrings this)) this (jgetf_UPDATE (GameInputProcessorComposite__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInputProcessorComposite__m_toString_0 (Fn [Long] Long) "GameInputProcessorComposite__m_toString_0")
+(defn GameInputProcessorComposite__m_toString_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (PlayerGameInput__m_toString_0 this)) (GameInputProcessorComposite__uget_NAME_LABEL this)) (GameInputProcessorComposite__uget_name this))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

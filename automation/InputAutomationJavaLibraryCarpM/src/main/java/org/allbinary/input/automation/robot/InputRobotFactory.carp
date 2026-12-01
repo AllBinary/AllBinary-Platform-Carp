@@ -1,0 +1,457 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.automation.robot
+; jclass InputRobotFactory extends Object
+; jfield InputRobotFactory logUtil commonStrings hashtable helpSetListenerInterface
+(def InputRobotFactory__sinit 0l)
+(def InputRobotFactory__sv_inputRobotFactory 0l)
+(register InputRobotFactory__sget_inputRobotFactory (Fn [] Long) "InputRobotFactory__sget_inputRobotFactory")
+(defn InputRobotFactory__sget_inputRobotFactory []
+  (do
+    (ignore (InputRobotFactory__clinit))
+    InputRobotFactory__sv_inputRobotFactory))
+(register InputRobotFactory__sset_inputRobotFactory (Fn [Long] Long) "InputRobotFactory__sset_inputRobotFactory")
+(defn InputRobotFactory__sset_inputRobotFactory [v]
+  (do
+    (ignore (InputRobotFactory__clinit))
+    (set! InputRobotFactory__sv_inputRobotFactory v)
+    v))
+(register InputRobotFactory__clinit (Fn [] Long) "InputRobotFactory__clinit")
+(defn InputRobotFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= InputRobotFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! InputRobotFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! InputRobotFactory__sv_inputRobotFactory (InputRobotFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__initFields (Fn [Long] Long) "InputRobotFactory__initFields")
+(defn InputRobotFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (InputRobotFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InputRobotFactory__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InputRobotFactory__uset_hashtable this (jm_createHashtable_0 (StdUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__s_getInstance_0 (Fn [] Long) "InputRobotFactory__s_getInstance_0")
+(defn InputRobotFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (InputRobotFactory__clinit))
+    (set! jret (InputRobotFactory__sget_inputRobotFactory))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__init_0 (Fn [Long] Long) "InputRobotFactory__init_0")
+(defn InputRobotFactory__init_0 [this]
+  (let-do [l_graphenv 0l l_screens 0l l_inputRobotInterface 0l l_i 0l jfirst_N70404 false l_e 0l jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InputRobotFactory__initFields this))
+        (while (Long.= jx 0l)
+          (do
+            (set! l_graphenv (GraphicsEnvironment__s_getLocalGraphicsEnvironment_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_screens (jm_getScreenDevices_0 l_graphenv))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_inputRobotInterface 0l)
+                (set! l_i 0l)
+                (set! jfirst_N70404 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (when (not jfirst_N70404)
+                      (set! l_i (ji (Long.+ l_i 1l))))
+                    (set! jfirst_N70404 false)
+                    (when (not (jt (jb (Long.< l_i (jr_alen l_screens)))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_inputRobotInterface (InputRobot__new_1 (jr_aget l_screens l_i)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_concat (jr_str "Adding Robot: ") (jm_getName_0 l_inputRobotInterface)) this (jr_str "getRobots")))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_put_2__hSO (jm_get_0 this) (jm_getName_0 l_inputRobotInterface) l_inputRobotInterface))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_concat (jr_str "Number Of Robots: ") (jr_strOfLong (jm_size_0 (InputRobotFactory__uget_hashtable this)))) this (jr_str "getRobots")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jgetf_EXCEPTION (InputRobotFactory__uget_commonStrings this)) this (jgetf_CONSTRUCTOR (InputRobotFactory__uget_commonStrings this))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__new_0 (Fn [] Long) "InputRobotFactory__new_0")
+(defn InputRobotFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (InputRobotFactory__clinit))
+    (set! this (jnew jcid_InputRobotFactory jsize_InputRobotFactory))
+    (ignore (InputRobotFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__m_addListener_1__pO (Fn [Long Long] Long) "InputRobotFactory__m_addListener_1__pO")
+(defn InputRobotFactory__m_addListener_1__pO [this p_helpSetListenerInterface]
+  (let-do [l_helpSetListenerInterface 0l]
+    (set! l_helpSetListenerInterface p_helpSetListenerInterface)
+    (ignore (InputRobotFactory__uset_helpSetListenerInterface this l_helpSetListenerInterface))
+    0l))
+(register InputRobotFactory__m_add_1__pO (Fn [Long Long] Long) "InputRobotFactory__m_add_1__pO")
+(defn InputRobotFactory__m_add_1__pO [this p_inputRobotInterface]
+  (let-do [l_inputRobotInterface 0l l_helpSet 0l l_helpSetEvent 0l jret 0l jx 0l]
+    (set! l_inputRobotInterface p_inputRobotInterface)
+    (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_concat (jr_str "Adding InputRobotInterface: ") (jm_getName_0 l_inputRobotInterface)) this (jr_str "add")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSO (jm_get_0 this) (jm_getName_0 l_inputRobotInterface) l_inputRobotInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_helpSet (jm_getHelpSet_0 l_inputRobotInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= (InputRobotFactory__uget_helpSetListenerInterface this) 0l))))
+        (if (jt (jb (not (Long.= l_helpSet 0l))))
+          (when (jt (jnot (JavaHelpSetNotifier__s_isNotified_1__hO l_helpSet)))
+            (do
+              (set! l_helpSetEvent (HelpSetEvent__new_3 this l_helpSet (HelpSetEvent__sget_HELPSET_ADDED)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_helpSetAdded_1__hO (InputRobotFactory__uget_helpSetListenerInterface this) l_helpSetEvent))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (do
+            (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_concat (jr_str "Null HelpSet For: ") (jm_getName_0 l_inputRobotInterface)) this (jr_str "add")))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (do
+          (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_str "No HelpSet Listener") this (jr_str "add")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__m_loadLibraries_0 (Fn [Long] Long) "InputRobotFactory__m_loadLibraries_0")
+(defn InputRobotFactory__m_loadLibraries_0 [this]
+  (let-do [l_set 0l l_nameArray 0l l_size 0l l_index 0l jfirst_N71653 false l_inputRobotInterface 0l jret 0l jx 0l]
+    (set! l_set (jm_keySet_0 (jm_get_0 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_str "Loading Libraries") this (jr_str "loadLibraries")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_nameArray (jm_toArray_0 l_set))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_nameArray))
+        (set! l_index 0l)
+        (set! jfirst_N71653 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71653)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N71653 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_inputRobotInterface (jm_get_1__hO (InputRobotFactory__s_getInstance_0) (jr_aget l_nameArray l_index)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (InputRobotFactory__s_loadLibrary_1__hO l_inputRobotInterface))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__s_loadLibraries_1__pO (Fn [Long] Long) "InputRobotFactory__s_loadLibraries_1__pO")
+(defn InputRobotFactory__s_loadLibraries_1__pO [p_collection]
+  (let-do [l_collection 0l l_logUtil 0l l_iterator 0l jret 0l jx 0l]
+    (ignore (InputRobotFactory__clinit))
+    (set! l_collection p_collection)
+    (set! l_logUtil (LogUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSSS l_logUtil (jr_str "Loading Libraries") (jr_str "InputRobotFactory") (jr_str "loadLibraries")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_iterator (jm_iterator_0 l_collection))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (and (Long.= jx 0l) (jt (jm_hasNext_0 l_iterator)))
+          (do
+            (ignore (InputRobotFactory__s_loadLibrary_1__hO (jm_next_0 l_iterator)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__s_loadLibrary_1__pO (Fn [Long] Long) "InputRobotFactory__s_loadLibrary_1__pO")
+(defn InputRobotFactory__s_loadLibrary_1__pO [p_inputRobotInterface]
+  (let-do [l_inputRobotInterface 0l l_logUtil 0l l_securedNativeLibraryInterface 0l jret 0l jx 0l]
+    (ignore (InputRobotFactory__clinit))
+    (set! l_inputRobotInterface p_inputRobotInterface)
+    (set! l_logUtil (LogUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (InterfaceUtil__s_isImplemented_2__hUO (jr_str "SecuredNativeLibraryInterface") l_inputRobotInterface))
+        (do
+          (ignore (jm_putF_3__hSSS l_logUtil (jr_concat (jr_str "Loading Library: ") (jm_getName_0 l_inputRobotInterface)) (jr_str "InputRobotFactory") (jr_str "loadLibraries")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_securedNativeLibraryInterface l_inputRobotInterface)
+              (ignore (jm_load_0 l_securedNativeLibraryInterface))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__m_unloadLibraries_0 (Fn [Long] Long) "InputRobotFactory__m_unloadLibraries_0")
+(defn InputRobotFactory__m_unloadLibraries_0 [this]
+  (let-do [l_set 0l l_inputRobotInterface 0l l_inputRobotArray 0l l_size 0l l_index 0l jfirst_N72668 false l_securedNativeLibraryInterface 0l jret 0l jx 0l]
+    (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_str "Unloading Libraries") this (jr_str "unloadLibraries")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_set (jm_keySet_0 (jm_get_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inputRobotInterface 0l)
+        (set! l_inputRobotArray (jm_toArray_0 l_set))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_inputRobotArray))
+        (set! l_index 0l)
+        (set! jfirst_N72668 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N72668)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N72668 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_inputRobotInterface (jm_get_1__hO this (jr_aget l_inputRobotArray l_index)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (InterfaceUtil__s_isImplemented_2__hUO (jr_str "SecuredNativeLibraryInterface") l_inputRobotInterface))
+                (do
+                  (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_concat (jr_str "Unloading Library: ") (jm_getName_0 l_inputRobotInterface)) this (jr_str "unloadLibraries")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_securedNativeLibraryInterface l_inputRobotInterface)
+                      (ignore (jm_unload_0 l_securedNativeLibraryInterface))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__m_get_0 (Fn [Long] Long) "InputRobotFactory__m_get_0")
+(defn InputRobotFactory__m_get_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (InputRobotFactory__uget_hashtable this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputRobotFactory__m_get_1__pS (Fn [Long Long] Long) "InputRobotFactory__m_get_1__pS")
+(defn InputRobotFactory__m_get_1__pS [this p_name]
+  (let-do [l_name 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_concat (jr_str "Getting Robot: ") l_name) this (jr_str "getRobots")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_get_1__hS (InputRobotFactory__uget_hashtable this) l_name))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

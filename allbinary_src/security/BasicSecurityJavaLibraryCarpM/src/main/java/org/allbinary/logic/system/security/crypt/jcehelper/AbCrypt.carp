@@ -1,0 +1,238 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security.crypt.jcehelper
+; jclass AbCrypt extends Object implements CryptInterface
+; jfield AbCrypt tsUtil secretComposite algorithm
+(def AbCrypt__sinit 0l)
+(register AbCrypt__clinit (Fn [] Long) "AbCrypt__clinit")
+(defn AbCrypt__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbCrypt__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbCrypt__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCrypt__initFields (Fn [Long] Long) "AbCrypt__initFields")
+(defn AbCrypt__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbCrypt__uset_tsUtil this (TsUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbCrypt__uset_secretComposite this (BaseSecretComposite__sget_NULL_SECRET_COMPOSITE)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCrypt__init_1 (Fn [Long Long] Long) "AbCrypt__init_1")
+(defn AbCrypt__init_1 [this p_algorithm]
+  (let-do [l_algorithm 0l jret 0l jx 0l]
+    (set! l_algorithm p_algorithm)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbCrypt__initFields this))
+        (ignore (AbCrypt__uset_algorithm this l_algorithm))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCrypt__new_1 (Fn [Long] Long) "AbCrypt__new_1")
+(defn AbCrypt__new_1 [p_algorithm]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbCrypt__clinit))
+    (set! this (jnew jcid_AbCrypt jsize_AbCrypt))
+    (ignore (AbCrypt__init_1 this p_algorithm))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbCrypt__m_init_1__pS (Fn [Long Long] Long) "AbCrypt__m_init_1__pS")
+(defn AbCrypt__m_init_1__pS [this p_keyAsString]
+  (let-do [l_keyAsString 0l l_commonStrings 0l l_e 0l l_key 0l l_keySpec 0l l_keyFactory 0l l_secretKey 0l l_cipher 0l jret 0l jx 0l]
+    (set! l_keyAsString p_keyAsString)
+    (set! l_commonStrings (CommonStrings__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (while (Long.= jx 0l)
+              (do
+                (ignore (Security__s_addProvider_1__hO (BouncyCastleProvider__new_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (set! jx 2l))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+              (do
+                (set! l_e jexc)
+                (set! jexc 0l)
+                (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION l_commonStrings) this (jgetf_INIT l_commonStrings) l_e))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_key (jm_getByteArray_1__hS (AbCrypt__uget_tsUtil this) l_keyAsString))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_keySpec (jm_getInstance_2__hSA (KeySpecFactory__s_getInstance_0) (AbCrypt__uget_algorithm this) l_key))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_keyFactory (SecretKeyFactory__s_getInstance_1__hS (AbCrypt__uget_algorithm this)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_secretKey (jm_generateSecret_1__hO l_keyFactory l_keySpec))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_cipher (Cipher__s_getInstance_1__hS (AbCrypt__uget_algorithm this)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (AbCrypt__uset_secretComposite this (SecretComposite__new_3 l_secretKey l_cipher l_key)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_str "init Failed") this (jgetf_INIT l_commonStrings) l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCrypt__m_encrypt_1__pA (Fn [Long Long] Long) "AbCrypt__m_encrypt_1__pA")
+(defn AbCrypt__m_encrypt_1__pA [this p_array]
+  (let-do [l_array 0l l_e 0l jret 0l jx 0l]
+    (set! l_array p_array)
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (jm_encrypt_1__hA (AbCrypt__uget_secretComposite this) l_array))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_str "Encrypt Failed") this (jr_str "encrypt") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_BYTE_ARRAY (NullUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbCrypt__m_decrypt_1__pA (Fn [Long Long] Long) "AbCrypt__m_decrypt_1__pA")
+(defn AbCrypt__m_decrypt_1__pA [this p_array]
+  (let-do [l_array 0l l_e 0l jret 0l jx 0l]
+    (set! l_array p_array)
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (jm_decrypt_1__hA (AbCrypt__uget_secretComposite this) l_array))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_str "decrypt Failed") this (jr_str "decrypt") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_BYTE_ARRAY (NullUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,194 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage admin.tags
+; jclass BasicTextEmailTag extends CustomTagSupport
+; jfield BasicTextEmailTag logUtil subject body
+(def BasicTextEmailTag__sinit 0l)
+(register BasicTextEmailTag__clinit (Fn [] Long) "BasicTextEmailTag__clinit")
+(defn BasicTextEmailTag__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicTextEmailTag__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicTextEmailTag__sinit 1l)
+        (ignore (CustomTagSupport__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailTag__initFields (Fn [Long] Long) "BasicTextEmailTag__initFields")
+(defn BasicTextEmailTag__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicTextEmailTag__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailTag__init_0 (Fn [Long] Long) "BasicTextEmailTag__init_0")
+(defn BasicTextEmailTag__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (CustomTagSupport__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicTextEmailTag__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailTag__new_0 (Fn [] Long) "BasicTextEmailTag__new_0")
+(defn BasicTextEmailTag__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicTextEmailTag__clinit))
+    (set! this (jnew jcid_BasicTextEmailTag jsize_BasicTextEmailTag))
+    (ignore (BasicTextEmailTag__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailTag__m_setSubject_1__pS (Fn [Long Long] Long) "BasicTextEmailTag__m_setSubject_1__pS")
+(defn BasicTextEmailTag__m_setSubject_1__pS [this p_value]
+  (let-do [l_value 0l]
+    (set! l_value p_value)
+    (ignore (BasicTextEmailTag__uset_subject this l_value))
+    0l))
+(register BasicTextEmailTag__m_setBody_1__pS (Fn [Long Long] Long) "BasicTextEmailTag__m_setBody_1__pS")
+(defn BasicTextEmailTag__m_setBody_1__pS [this p_value]
+  (let-do [l_value 0l]
+    (set! l_value p_value)
+    (ignore (BasicTextEmailTag__uset_body this l_value))
+    0l))
+(register BasicTextEmailTag__m_send_0 (Fn [Long] Long) "BasicTextEmailTag__m_send_0")
+(defn BasicTextEmailTag__m_send_0 [this]
+  (let-do [l_propertiesHashMap 0l l_anyType 0l l_method 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_propertiesHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_propertiesHashMap (jr_str "Subject") (BasicTextEmailTag__uget_subject this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS l_propertiesHashMap (jr_str "Body") (BasicTextEmailTag__uget_body this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_anyType (jm_getInstance_2__hOU (BasicTextEmailHelperFactory__new_0) l_propertiesHashMap (BasicTextEmailTag__uget_pageContext this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_method (jm_getMethod_2__hSN (jr_classNameOf l_anyType) (jr_str "send") 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_invoke_2__hON l_method l_anyType 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jr_str "Email Sent"))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to Send Email."))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (BasicTextEmailTag__uget_logUtil this) (jgetf_EXCEPTION (BasicTextEmailTag__uget_commonStrings this)) this (jr_str "send()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTextEmailTag__m_doStartTag_0 (Fn [Long] Long) "BasicTextEmailTag__m_doStartTag_0")
+(defn BasicTextEmailTag__m_doStartTag_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_print_1 (jm_getOut_0 (BasicTextEmailTag__uget_pageContext this)) (jr_strOf (jm_send_0 this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (BasicTextEmailTag__uget_SKIP_BODY this))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (AbResponseHandler__s_sendJspTagRedirect_2__hUU (BasicTextEmailTag__uget_pageContext this) l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (BasicTextEmailTag__uget_SKIP_BODY this))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

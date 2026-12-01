@@ -1,0 +1,265 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.graphics.opengles
+; jclass OpenGLLogUtil extends Object
+; jfield OpenGLLogUtil MAX_TEXTURE LOG_ERROR IMAGE
+(def OpenGLLogUtil__sinit 0l)
+(def OpenGLLogUtil__sv_instance 0l)
+(register OpenGLLogUtil__sget_instance (Fn [] Long) "OpenGLLogUtil__sget_instance")
+(defn OpenGLLogUtil__sget_instance []
+  (do
+    (ignore (OpenGLLogUtil__clinit))
+    OpenGLLogUtil__sv_instance))
+(register OpenGLLogUtil__sset_instance (Fn [Long] Long) "OpenGLLogUtil__sset_instance")
+(defn OpenGLLogUtil__sset_instance [v]
+  (do
+    (ignore (OpenGLLogUtil__clinit))
+    (set! OpenGLLogUtil__sv_instance v)
+    v))
+(register OpenGLLogUtil__clinit (Fn [] Long) "OpenGLLogUtil__clinit")
+(defn OpenGLLogUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= OpenGLLogUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! OpenGLLogUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! OpenGLLogUtil__sv_instance (OpenGLLogUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OpenGLLogUtil__initFields (Fn [Long] Long) "OpenGLLogUtil__initFields")
+(defn OpenGLLogUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (OpenGLLogUtil__uset_MAX_TEXTURE this (jr_str " Max Texture Size: ")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OpenGLLogUtil__uset_LOG_ERROR this (jr_str "logError")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OpenGLLogUtil__uset_IMAGE this (jr_str " Image: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OpenGLLogUtil__init_0 (Fn [Long] Long) "OpenGLLogUtil__init_0")
+(defn OpenGLLogUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (OpenGLLogUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register OpenGLLogUtil__new_0 (Fn [] Long) "OpenGLLogUtil__new_0")
+(defn OpenGLLogUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (OpenGLLogUtil__clinit))
+    (set! this (jnew jcid_OpenGLLogUtil jsize_OpenGLLogUtil))
+    (ignore (OpenGLLogUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register OpenGLLogUtil__s_getInstance_0 (Fn [] Long) "OpenGLLogUtil__s_getInstance_0")
+(defn OpenGLLogUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (OpenGLLogUtil__clinit))
+    (set! jret (OpenGLLogUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OpenGLLogUtil__m_logError_1__pO (Fn [Long Long] Long) "OpenGLLogUtil__m_logError_1__pO")
+(defn OpenGLLogUtil__m_logError_1__pO [this p_gl]
+  (let-do [l_gl 0l l_error 0l l_stringBuffer 0l l_maxTextureSize 0l jret 0l jx 0l]
+    (set! l_gl p_gl)
+    (set! l_error (jm_glGetError_0 l_gl))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= l_error (GL10__sget_GL_NO_ERROR)))))
+        (do
+          (set! l_stringBuffer (StringMaker__new_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jgetf_GL_ERROR_LABEL (OpenGLStrings__s_getInstance_0))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_appendint_1__hI l_stringBuffer l_error))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jb (Long.= l_error 1281l)))
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (OpenGLLogUtil__uget_MAX_TEXTURE this)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_maxTextureSize (jr_newArray 1l))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_glGetIntegerv_3__hIAI l_gl (GL10__sget_GL_MAX_TEXTURE_SIZE) l_maxTextureSize 0l))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_appendint_1__hI l_stringBuffer (jr_aget l_maxTextureSize 0l)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))))))
+          (when (Long.= jx 0l)
+            (if (jt (jb (Long.= l_error 1280l)))
+              (do
+                (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 l_stringBuffer) this (jgetf_SET (OpenGLStrings__s_getInstance_0))))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))
+              (do
+                (ignore (ForcedLogUtil__s_log_2__hSO (jm_toString_0 l_stringBuffer) this))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OpenGLLogUtil__m_logError_2__pOO (Fn [Long Long Long] Long) "OpenGLLogUtil__m_logError_2__pOO")
+(defn OpenGLLogUtil__m_logError_2__pOO [this p_gl p_image]
+  (let-do [l_gl 0l l_image 0l l_error 0l l_stringBuffer 0l l_maxTextureSize 0l jret 0l jx 0l]
+    (set! l_gl p_gl)
+    (set! l_image p_image)
+    (set! l_error (jm_glGetError_0 l_gl))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= l_error (GL10__sget_GL_NO_ERROR)))))
+        (do
+          (set! l_stringBuffer (StringMaker__new_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jgetf_GL_ERROR_LABEL (OpenGLStrings__s_getInstance_0))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_appendint_1__hI l_stringBuffer l_error))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jb (Long.= l_error 1281l)))
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (OpenGLLogUtil__uget_MAX_TEXTURE this)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_maxTextureSize (jr_newArray 1l))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_glGetIntegerv_3__hIAI l_gl (GL10__sget_GL_MAX_TEXTURE_SIZE) l_maxTextureSize 0l))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_appendint_1__hI l_stringBuffer (jr_aget l_maxTextureSize 0l)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (OpenGLLogUtil__uget_IMAGE this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_image)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 l_stringBuffer) this (OpenGLLogUtil__uget_LOG_ERROR this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

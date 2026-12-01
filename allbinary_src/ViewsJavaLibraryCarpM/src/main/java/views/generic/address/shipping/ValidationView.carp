@@ -1,0 +1,175 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.generic.address.shipping
+; jclass ValidationView extends ShippingAddressesView implements ValidationComponentInterface
+(def ValidationView__sinit 0l)
+(register ValidationView__clinit (Fn [] Long) "ValidationView__clinit")
+(defn ValidationView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ValidationView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ValidationView__sinit 1l)
+        (ignore (ShippingAddressesView__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ValidationView__initFields (Fn [Long] Long) "ValidationView__initFields")
+(defn ValidationView__initFields [this]
+  0l)
+(register ValidationView__init_1 (Fn [Long Long] Long) "ValidationView__init_1")
+(defn ValidationView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (ShippingAddressesView__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ValidationView__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ValidationView__new_1 (Fn [Long] Long) "ValidationView__new_1")
+(defn ValidationView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ValidationView__clinit))
+    (set! this (jnew jcid_ValidationView jsize_ValidationView))
+    (ignore (ValidationView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ValidationView__m_isValid_0 (Fn [Long] Long) "ValidationView__m_isValid_0")
+(defn ValidationView__m_isValid_0 [this]
+  (let-do [l_billingAddressesEntity 0l l_size 0l l_index 0l jfirst_N72273 false l_streetAddress 0l jret 0l jx 0l]
+    (set! l_billingAddressesEntity (ShippingAddressesEntity__new_1 (jm_getUserName_0 (jm_getWeblisketSession_0 this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ValidationView__uset_streetAddressList this (jm_get_0 l_billingAddressesEntity)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= (ValidationView__uget_streetAddressList this) 0l)))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 (ValidationView__uget_streetAddressList this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N72273 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N72273)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N72273 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_streetAddress (jm_get_1__hI (ValidationView__uget_streetAddressList this) l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= (jm_isValid_0 l_streetAddress) 0l)))
+                (do
+                  (ignore (jm_remove_1__hO (ValidationView__uget_streetAddressList this) l_streetAddress))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< (jm_size_0 (ValidationView__uget_streetAddressList this)) 1l)))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ValidationView__m_validationInfo_0 (Fn [Long] Long) "ValidationView__m_validationInfo_0")
+(defn ValidationView__m_validationInfo_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_str "No Shipping Addresses to display.<br />"))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ValidationView__m_toValidationInfoDoc_0 (Fn [Long] Long) "ValidationView__m_toValidationInfoDoc_0")
+(defn ValidationView__m_toValidationInfoDoc_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ValidationView__m_toValidationInfoNode_1__pO (Fn [Long Long] Long) "ValidationView__m_toValidationInfoNode_1__pO")
+(defn ValidationView__m_toValidationInfoNode_1__pO [this p_document]
+  (let-do [l_document 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ValidationView__m_getTransformInfoInterface_0 (Fn [Long] Long) "ValidationView__m_getTransformInfoInterface_0")
+(defn ValidationView__m_getTransformInfoInterface_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (ShippingAddressesView__m_getTransformInfoInterface_0 this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

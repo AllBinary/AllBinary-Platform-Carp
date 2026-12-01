@@ -1,0 +1,613 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.audio
+; jclass PCClipWavPlayer extends BasicPlayer implements LineListener
+; jfield PCClipWavPlayer logUtil audioInputStream clip
+(def PCClipWavPlayer__sinit 0l)
+(register PCClipWavPlayer__clinit (Fn [] Long) "PCClipWavPlayer__clinit")
+(defn PCClipWavPlayer__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PCClipWavPlayer__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PCClipWavPlayer__sinit 1l)
+        (ignore (BasicPlayer__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__initFields (Fn [Long] Long) "PCClipWavPlayer__initFields")
+(defn PCClipWavPlayer__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PCClipWavPlayer__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__init_1 (Fn [Long Long] Long) "PCClipWavPlayer__init_1")
+(defn PCClipWavPlayer__init_1 [this p_inputStream]
+  (let-do [l_inputStream 0l l_audioInputStream 0l l_clip 0l l_e 0l jret 0l jx 0l]
+    (set! l_inputStream p_inputStream)
+    (ignore (BasicPlayer__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PCClipWavPlayer__initFields this))
+        (set! l_audioInputStream (AudioInputStream__new_3 (ByteArrayInputStream__new_1 (jgetf_NULL_BYTE_ARRAY (NullUtil__s_getInstance_0))) (NullAudioFormat__sget_NULL_AUDIO_FORMAT) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_clip (NullClip__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_audioInputStream (AudioSystem__s_getAudioInputStream_1__hO l_inputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_clip (jm_create_1__hO this l_audioInputStream))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= l_clip 0l)))
+                (do
+                  (ignore (jm_put_4__hSOSO (PCClipWavPlayer__uget_logUtil this) (jr_str "Clip was null") this (jgetf_CONSTRUCTOR (PCClipWavPlayer__uget_commonStrings this)) (Exception__new_0)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jthrow (RuntimeException__new_0)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (jm_put_4__hSOSU (PCClipWavPlayer__uget_logUtil this) (jgetf_EXCEPTION (PCClipWavPlayer__uget_commonStrings this)) this (jgetf_CONSTRUCTOR (PCClipWavPlayer__uget_commonStrings this)) l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PCClipWavPlayer__uset_audioInputStream this l_audioInputStream))
+        (ignore (PCClipWavPlayer__uset_clip this l_clip))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__new_1 (Fn [Long] Long) "PCClipWavPlayer__new_1")
+(defn PCClipWavPlayer__new_1 [p_inputStream]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PCClipWavPlayer__clinit))
+    (set! this (jnew jcid_PCClipWavPlayer jsize_PCClipWavPlayer))
+    (ignore (PCClipWavPlayer__init_1 this p_inputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_close_0 (Fn [Long] Long) "PCClipWavPlayer__m_close_0")
+(defn PCClipWavPlayer__m_close_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_runTask_1__hO (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_1__new_1 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_close2_0 (Fn [Long] Long) "PCClipWavPlayer__m_close2_0")
+(defn PCClipWavPlayer__m_close2_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_drain_0 (PCClipWavPlayer__uget_clip this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_flush_0 (PCClipWavPlayer__uget_clip this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_close_0 (PCClipWavPlayer__uget_clip this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_getContentType_0 (Fn [Long] Long) "PCClipWavPlayer__m_getContentType_0")
+(defn PCClipWavPlayer__m_getContentType_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_start_0 (Fn [Long] Long) "PCClipWavPlayer__m_start_0")
+(defn PCClipWavPlayer__m_start_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_runTask_1__hO (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_2__new_1 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_start2_0 (Fn [Long] Long) "PCClipWavPlayer__m_start2_0")
+(defn PCClipWavPlayer__m_start2_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_setFramePosition_1__hI (PCClipWavPlayer__uget_clip this) 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_loop_1__hI (PCClipWavPlayer__uget_clip this) (jm_getLoopCount_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_start_0 (PCClipWavPlayer__uget_clip this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicPlayer__m_start_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_create_1__pO (Fn [Long Long] Long) "PCClipWavPlayer__m_create_1__pO")
+(defn PCClipWavPlayer__m_create_1__pO [this p_audioInputStream]
+  (let-do [l_audioInputStream 0l l_clip 0l jret 0l jx 0l]
+    (set! l_audioInputStream p_audioInputStream)
+    (set! l_clip (AudioSystem__s_getClip_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addLineListener_1__hO l_clip this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_open_1__hO l_clip l_audioInputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_clip)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_stop_0 (Fn [Long] Long) "PCClipWavPlayer__m_stop_0")
+(defn PCClipWavPlayer__m_stop_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_runTask_1__hO (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_3__new_1 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_stop2_0 (Fn [Long] Long) "PCClipWavPlayer__m_stop2_0")
+(defn PCClipWavPlayer__m_stop2_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_stop_0 (PCClipWavPlayer__uget_clip this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicPlayer__m_stop_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_getControl_1__pS (Fn [Long Long] Long) "PCClipWavPlayer__m_getControl_1__pS")
+(defn PCClipWavPlayer__m_getControl_1__pS [this p_controlType]
+  (let-do [l_controlType 0l jret 0l jx 0l]
+    (set! l_controlType p_controlType)
+    (set! jret (NullControl__new_0))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_getControls_0 (Fn [Long] Long) "PCClipWavPlayer__m_getControls_0")
+(defn PCClipWavPlayer__m_getControls_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_newArray 0l))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_setVolume_2__pII (Fn [Long Long Long] Long) "PCClipWavPlayer__m_setVolume_2__pII")
+(defn PCClipWavPlayer__m_setVolume_2__pII [this p_leftVolume p_rightVolume]
+  (let-do [l_leftVolume 0l l_rightVolume 0l jret 0l jx 0l]
+    (set! l_leftVolume p_leftVolume)
+    (set! l_rightVolume p_rightVolume)
+    (ignore (jm_setVolumeF_1__hD this (jd2f (jd (Double./ (jf (jd2f (jl2d l_leftVolume))) (jf (jd 100.0)))))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_getVolume_0 (Fn [Long] Long) "PCClipWavPlayer__m_getVolume_0")
+(defn PCClipWavPlayer__m_getVolume_0 [this]
+  (let-do [l_masterGainFloatControl 0l jret 0l jx 0l]
+    (set! l_masterGainFloatControl (jm_getControl_1__hU (PCClipWavPlayer__uget_clip this) (jgetf_MASTER_GAIN (FloatControl__sget_Type))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jd2f (Math__s_pow_2 (jd 10.0) (jl2d (jd2f (jd (Double./ (jf (jm_getValue_0 l_masterGainFloatControl)) (jf (jd 20.0)))))))))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_setVolumeF_1__pD (Fn [Long Long] Long) "PCClipWavPlayer__m_setVolumeF_1__pD")
+(defn PCClipWavPlayer__m_setVolumeF_1__pD [this p_volume]
+  (let-do [l_volume 0l l_masterGainFloatControl 0l jret 0l jx 0l]
+    (set! l_volume p_volume)
+    (when (jt (jb (or (jt (jb (Double.< (jf l_volume) (jf (jd 0.0))))) (jt (jb (Double.> (jf l_volume) (jf (jd 1.0))))))))
+      (do
+        (ignore (jthrow (IllegalArgumentException__new_1 (jr_concat (jr_str "Volume: ") (jr_strOfFloat l_volume)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_masterGainFloatControl (jm_getControl_1__hU (PCClipWavPlayer__uget_clip this) (jgetf_MASTER_GAIN (FloatControl__sget_Type))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setValue_1__hD l_masterGainFloatControl (jd2f (jd (Double.* (jf (jd 20.0)) (jf (jd2f (Math__s_log10_1 l_volume))))))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_getDuration_0 (Fn [Long] Long) "PCClipWavPlayer__m_getDuration_0")
+(defn PCClipWavPlayer__m_getDuration_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jldiv (jm_getMicrosecondLength_0 (PCClipWavPlayer__uget_clip this)) 1000l))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer__m_update_1__pO (Fn [Long Long] Long) "PCClipWavPlayer__m_update_1__pO")
+(defn PCClipWavPlayer__m_update_1__pO [this p_event]
+  (let-do [l_event 0l l_size 0l l_index 0l jfirst_N85687 false l_listener 0l jret 0l jx 0l]
+    (set! l_event p_event)
+    (when (jt (jm_equals_1__hU (jm_getType_0 l_event) (jgetf_STOP (LineEvent__sget_Type))))
+      (do
+        (set! l_size (jm_size_0 (PCClipWavPlayer__uget_listenersList this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N85687 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N85687)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N85687 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_listener (jm_get_1__hI (PCClipWavPlayer__uget_listenersList this) l_size))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_playerUpdate_3__hOSN l_listener this (PlayerListener__sget_END_OF_MEDIA) 0l))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass PCClipWavPlayer_1 extends ARunnable
+; jfield PCClipWavPlayer_1 jouter
+; jouter PCClipWavPlayer_1 PCClipWavPlayer
+(register PCClipWavPlayer_1__clinit (Fn [] Long) "PCClipWavPlayer_1__clinit")
+(defn PCClipWavPlayer_1__clinit []
+  0l)
+(register PCClipWavPlayer_1__initFields (Fn [Long] Long) "PCClipWavPlayer_1__initFields")
+(defn PCClipWavPlayer_1__initFields [this]
+  0l)
+(register PCClipWavPlayer_1__new_1 (Fn [Long] Long) "PCClipWavPlayer_1__new_1")
+(defn PCClipWavPlayer_1__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (set! this (jnew jcid_PCClipWavPlayer_1 jsize_PCClipWavPlayer_1))
+    (ignore (PCClipWavPlayer_1__uset_jouter this p_jouter))
+    (ignore (ARunnable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PCClipWavPlayer_1__initFields this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer_1__m_run_0 (Fn [Long] Long) "PCClipWavPlayer_1__m_run_0")
+(defn PCClipWavPlayer_1__m_run_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (PCClipWavPlayer_1__u_close2_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (PCClipWavPlayer_1__uget_commonStrings this)) this (jgetf_PROCESS (PCClipWavPlayer_1__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass PCClipWavPlayer_2 extends ARunnable
+; jfield PCClipWavPlayer_2 jouter
+; jouter PCClipWavPlayer_2 PCClipWavPlayer
+(register PCClipWavPlayer_2__clinit (Fn [] Long) "PCClipWavPlayer_2__clinit")
+(defn PCClipWavPlayer_2__clinit []
+  0l)
+(register PCClipWavPlayer_2__initFields (Fn [Long] Long) "PCClipWavPlayer_2__initFields")
+(defn PCClipWavPlayer_2__initFields [this]
+  0l)
+(register PCClipWavPlayer_2__new_1 (Fn [Long] Long) "PCClipWavPlayer_2__new_1")
+(defn PCClipWavPlayer_2__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (set! this (jnew jcid_PCClipWavPlayer_2 jsize_PCClipWavPlayer_2))
+    (ignore (PCClipWavPlayer_2__uset_jouter this p_jouter))
+    (ignore (ARunnable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PCClipWavPlayer_2__initFields this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer_2__m_run_0 (Fn [Long] Long) "PCClipWavPlayer_2__m_run_0")
+(defn PCClipWavPlayer_2__m_run_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (PCClipWavPlayer_2__u_start2_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (PCClipWavPlayer_2__uget_commonStrings this)) this (jgetf_PROCESS (PCClipWavPlayer_2__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass PCClipWavPlayer_3 extends ARunnable
+; jfield PCClipWavPlayer_3 jouter
+; jouter PCClipWavPlayer_3 PCClipWavPlayer
+(register PCClipWavPlayer_3__clinit (Fn [] Long) "PCClipWavPlayer_3__clinit")
+(defn PCClipWavPlayer_3__clinit []
+  0l)
+(register PCClipWavPlayer_3__initFields (Fn [Long] Long) "PCClipWavPlayer_3__initFields")
+(defn PCClipWavPlayer_3__initFields [this]
+  0l)
+(register PCClipWavPlayer_3__new_1 (Fn [Long] Long) "PCClipWavPlayer_3__new_1")
+(defn PCClipWavPlayer_3__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (set! this (jnew jcid_PCClipWavPlayer_3 jsize_PCClipWavPlayer_3))
+    (ignore (PCClipWavPlayer_3__uset_jouter this p_jouter))
+    (ignore (ARunnable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PCClipWavPlayer_3__initFields this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PCClipWavPlayer_3__m_run_0 (Fn [Long] Long) "PCClipWavPlayer_3__m_run_0")
+(defn PCClipWavPlayer_3__m_run_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (PCClipWavPlayer_3__u_stop2_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (PCClipWavPlayer_3__uget_commonStrings this)) this (jgetf_PROCESS (PCClipWavPlayer_3__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

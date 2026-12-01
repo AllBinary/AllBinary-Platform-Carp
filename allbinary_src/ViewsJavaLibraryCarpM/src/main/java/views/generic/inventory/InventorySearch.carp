@@ -1,0 +1,293 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.generic.inventory
+; jclass InventorySearch extends Object implements InventoryViewSearchInterface
+; jfield InventorySearch logUtil commonStrings basicItemData searchRequest
+(def InventorySearch__sinit 0l)
+(register InventorySearch__clinit (Fn [] Long) "InventorySearch__clinit")
+(defn InventorySearch__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= InventorySearch__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! InventorySearch__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventorySearch__initFields (Fn [Long] Long) "InventorySearch__initFields")
+(defn InventorySearch__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (InventorySearch__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InventorySearch__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InventorySearch__uset_basicItemData this (BasicItemData__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventorySearch__init_1 (Fn [Long Long] Long) "InventorySearch__init_1")
+(defn InventorySearch__init_1 [this p_searchRequest]
+  (let-do [l_searchRequest 0l jret 0l jx 0l]
+    (set! l_searchRequest p_searchRequest)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InventorySearch__initFields this))
+        (ignore (InventorySearch__uset_searchRequest this l_searchRequest))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventorySearch__new_1 (Fn [Long] Long) "InventorySearch__new_1")
+(defn InventorySearch__new_1 [p_searchRequest]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (InventorySearch__clinit))
+    (set! this (jnew jcid_InventorySearch jsize_InventorySearch))
+    (ignore (InventorySearch__init_1 this p_searchRequest))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register InventorySearch__m_searchSingleStaticPage_0 (Fn [Long] Long) "InventorySearch__m_searchSingleStaticPage_0")
+(defn InventorySearch__m_searchSingleStaticPage_0 [this]
+  (let-do [l_storeFront 0l l_searchParams 0l l_columnValueHashMap 0l l_file 0l l_stringBuffer 0l l_filePath 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_storeFront (jm_getStoreFront_0 (InventorySearch__uget_searchRequest this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_searchParams (jm_getParams_0 (InventorySearch__uget_searchRequest this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_columnValueHashMap (jm_get_0 l_searchParams))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_file (jm_getFile_2__hSS (StaticPagesEntity__new_0) (jm_getName_0 l_storeFront) (jm_all_1__hO (Replace__new_2 (jr_str "-") (jgetf_SPACE (CommonSeps__s_getInstance_0))) (jm_get_1__hS l_columnValueHashMap (jgetf_KEYWORDS (InventorySearch__uget_basicItemData this))))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_file))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))
+            (do
+              (set! l_stringBuffer (StringMaker__new_0))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_getCurrentHostName_0 l_storeFront)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_getCurrentHostNamePath_0 l_storeFront)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_getStaticPath_0 l_storeFront)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer l_file))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_getEndPage_0 (jm_getParams_0 (InventorySearch__uget_searchRequest this)))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_EXTENSION_SEP (AbPathData__s_getInstance_0))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_DEFAULT (InputOutputTypeData__s_getInstance_0))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_filePath (jm_all_1__hS (Replace__new_2 (jgetf_SPACE (CommonSeps__s_getInstance_0)) (jr_str "%20")) (jm_toString_0 l_stringBuffer)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret l_filePath)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRODUCTSEARCHLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (InventorySearch__uget_logUtil this) (jgetf_FAILURE (InventorySearch__uget_commonStrings this)) this (jr_str "searchSingleStaticPage") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_str "Failed retrieve Single Product Page Static"))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventorySearch__m_searchSingleDynamicPage_0 (Fn [Long] Long) "InventorySearch__m_searchSingleDynamicPage_0")
+(defn InventorySearch__m_searchSingleDynamicPage_0 [this]
+  (let-do [l_str 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_str (jm_search_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jr_aget l_str (jm_intValue_0 (jm_getStartPageInt_0 (jm_getParams_0 (InventorySearch__uget_searchRequest this))))))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRODUCTSEARCHLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (InventorySearch__uget_logUtil this) (jgetf_FAILURE (InventorySearch__uget_commonStrings this)) this (jr_str "searchSingleDynamicPage") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_str "Failed retrieve Single Product Page Dynamically"))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventorySearch__m_search_0 (Fn [Long] Long) "InventorySearch__m_search_0")
+(defn InventorySearch__m_search_0 [this]
+  (let-do [l_abeClientInformation 0l l_inventorySearchUtil 0l l_vector 0l jret 0l jx 0l]
+    (set! l_abeClientInformation (ServiceClientInformationInterfaceFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inventorySearchUtil (InventorySearchUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_vector (jm_getBasicItemIdColumn_1__hO l_inventorySearchUtil (InventorySearch__uget_searchRequest this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_search_3__hOOO l_inventorySearchUtil l_abeClientInformation (InventorySearch__uget_searchRequest this) l_vector))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventorySearch__m_getProduct_1__pS (Fn [Long Long] Long) "InventorySearch__m_getProduct_1__pS")
+(defn InventorySearch__m_getProduct_1__pS [this p_product]
+  (let-do [l_product 0l l_abeClientInformation 0l jret 0l jx 0l]
+    (set! l_product p_product)
+    (set! l_abeClientInformation (ServiceClientInformationInterfaceFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getProduct_3__hOOS (InventorySearchProductUtil__s_getInstance_0) l_abeClientInformation (InventorySearch__uget_searchRequest this) l_product))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,228 @@
+; Generated Code Do Not Modify
+; jpackage org.apache.commons.fileupload
+; jclass FileItemUtil extends Object
+; jfield FileItemUtil logUtil DEFAULT_CHARSET
+(def FileItemUtil__sinit 0l)
+(def FileItemUtil__sv_instance 0l)
+(register FileItemUtil__sget_instance (Fn [] Long) "FileItemUtil__sget_instance")
+(defn FileItemUtil__sget_instance []
+  (do
+    (ignore (FileItemUtil__clinit))
+    FileItemUtil__sv_instance))
+(register FileItemUtil__sset_instance (Fn [Long] Long) "FileItemUtil__sset_instance")
+(defn FileItemUtil__sset_instance [v]
+  (do
+    (ignore (FileItemUtil__clinit))
+    (set! FileItemUtil__sv_instance v)
+    v))
+(register FileItemUtil__clinit (Fn [] Long) "FileItemUtil__clinit")
+(defn FileItemUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FileItemUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FileItemUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! FileItemUtil__sv_instance (FileItemUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileItemUtil__initFields (Fn [Long] Long) "FileItemUtil__initFields")
+(defn FileItemUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (FileItemUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileItemUtil__uset_DEFAULT_CHARSET this (jr_str "ISO-8859-1")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileItemUtil__init_0 (Fn [Long] Long) "FileItemUtil__init_0")
+(defn FileItemUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (FileItemUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register FileItemUtil__new_0 (Fn [] Long) "FileItemUtil__new_0")
+(defn FileItemUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FileItemUtil__clinit))
+    (set! this (jnew jcid_FileItemUtil jsize_FileItemUtil))
+    (ignore (FileItemUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register FileItemUtil__s_getInstance_0 (Fn [] Long) "FileItemUtil__s_getInstance_0")
+(defn FileItemUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (FileItemUtil__clinit))
+    (set! jret (FileItemUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileItemUtil__m_getString_1__pA (Fn [Long Long] Long) "FileItemUtil__m_getString_1__pA")
+(defn FileItemUtil__m_getString_1__pA [this p_byteArray]
+  (let-do [l_byteArray 0l jret 0l jx 0l]
+    (set! l_byteArray p_byteArray)
+    (set! jret (jr_newString1 l_byteArray))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileItemUtil__m_getString_1__pO (Fn [Long Long] Long) "FileItemUtil__m_getString_1__pO")
+(defn FileItemUtil__m_getString_1__pO [this p_fileItem]
+  (let-do [l_fileItem 0l jret 0l jx 0l]
+    (set! l_fileItem p_fileItem)
+    (set! jret (jr_newString1 (jm_getBytes_1__hO this l_fileItem)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileItemUtil__m_getBytes_1__pO (Fn [Long Long] Long) "FileItemUtil__m_getBytes_1__pO")
+(defn FileItemUtil__m_getBytes_1__pO [this p_fileItem]
+  (let-do [l_fileItem 0l l_streamUtil 0l l_inputStream 0l l_outputStream 0l l_stringBuffer 0l jsave_N70239 0l jret 0l jx 0l]
+    (set! l_fileItem p_fileItem)
+    (set! l_streamUtil (StreamUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inputStream 0l)
+        (set! l_outputStream 0l)
+        (while (Long.= jx 0l)
+          (do
+            (set! l_inputStream (jm_openStream_0 l_fileItem))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_outputStream (ByteArrayOutputStream__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (if (jt (jm_isFormField_0 l_fileItem))
+                (do
+                  (ignore (jm_putF_3__hSOS (FileItemUtil__uget_logUtil this) (jr_concat (jr_str "FileItemStream FieldName: ") (jr_strOf (jm_getFieldName_0 l_fileItem))) this (jr_str "write()")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))
+                (do
+                  (set! l_stringBuffer (StringMaker__new_0))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_append_1__hS l_stringBuffer (jr_str "Uploaded File FieldName: ")))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_append_1__hU l_stringBuffer (jm_getFieldName_0 l_fileItem)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_append_1__hS l_stringBuffer (jr_str " name = ")))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 l_fileItem)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_putF_3__hSOS (FileItemUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "write()")))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_outputStream (jm_get_3__hOOA l_streamUtil l_inputStream l_outputStream (jr_newArray 16384l)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret (jm_toByteArray_0 l_outputStream))
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N70239 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO l_streamUtil l_outputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_1__hO l_streamUtil l_inputStream))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N70239)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileItemUtil__m_write_2__pOO (Fn [Long Long Long] Long) "FileItemUtil__m_write_2__pOO")
+(defn FileItemUtil__m_write_2__pOO [this p_fileItem p_file]
+  (let-do [l_fileItem 0l l_file 0l jret 0l jx 0l]
+    (set! l_fileItem p_fileItem)
+    (set! l_file p_file)
+    (ignore (jm_write_1__hU l_fileItem (AbFileNativeUtil__s_get_1__hO l_file)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

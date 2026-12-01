@@ -1,0 +1,582 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.visual.transform
+; jclass BasicTransformer extends AbTransformer
+; jfield BasicTransformer logUtil streamUtil abeClientInformation
+(def BasicTransformer__sinit 0l)
+(register BasicTransformer__clinit (Fn [] Long) "BasicTransformer__clinit")
+(defn BasicTransformer__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicTransformer__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicTransformer__sinit 1l)
+        (ignore (AbTransformer__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTransformer__initFields (Fn [Long] Long) "BasicTransformer__initFields")
+(defn BasicTransformer__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicTransformer__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicTransformer__uset_streamUtil this (StreamUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTransformer__init_2 (Fn [Long Long Long] Long) "BasicTransformer__init_2")
+(defn BasicTransformer__init_2 [this p_abeClientInformation p_transformInfoInterface]
+  (let-do [l_abeClientInformation 0l l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (AbTransformer__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicTransformer__initFields this))
+        (ignore (BasicTransformer__uset_abeClientInformation this l_abeClientInformation))
+        (ignore (jm_setTemplateAsInputStream_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTransformer__new_2 (Fn [Long Long] Long) "BasicTransformer__new_2")
+(defn BasicTransformer__new_2 [p_abeClientInformation p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicTransformer__clinit))
+    (set! this (jnew jcid_BasicTransformer jsize_BasicTransformer))
+    (ignore (BasicTransformer__init_2 this p_abeClientInformation p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO (Fn [Long Long] Long) "BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO")
+(defn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO [this p_file]
+  (let-do [l_file 0l l_outputStream 0l l_inputStream 0l l_abCrypt 0l l_decrypted 0l l_e 0l l_stringBuffer 0l jsave_N73428 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_outputStream 0l)
+    (set! l_inputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_outputStream (ByteArrayOutputStream__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_outputStream (jm_get_3__hOOA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_abCrypt (AbCrypt__new_2 (KeySpecFactory__sget_DESEDE) (jm_getKey_2__hOS (AbKeys__s_getInstance_0) (BasicTransformer__uget_abeClientInformation this) (jm_getAbsolutePath_0 l_file))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_decrypted (jm_decrypt_1__hU l_abCrypt (jm_toByteArray_0 l_outputStream)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jr_concat (jr_str &(jr_cstr [68l 101l 99l 114l 121l 112l 116l 101l 100l 32l 84l 101l 109l 112l 108l 97l 116l 101l 58l 32l 10l])) (jr_strOf (jr_newString1 l_decrypted))) this (jr_str "setEncryptedTemplateFileAsInputStream(file)")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setInputStream_1__hO this (ByteArrayInputStream__new_1 l_decrypted)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setURIResolver_1__hO this (BasicUriResolver__new_1 (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORYERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str "Failed to get Encrypted File: ")))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_file)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [32l 10l 78l 97l 109l 101l 58l]))))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 l_file)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_4__hSOSU (BasicTransformer__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "setEncryptedTemplateFileAsInputStream()") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N73428 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_outputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_inputStream))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N73428)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTransformer__m_setEncryptedTemplateAsInputStream_0 (Fn [Long] Long) "BasicTransformer__m_setEncryptedTemplateAsInputStream_0")
+(defn BasicTransformer__m_setEncryptedTemplateAsInputStream_0 [this]
+  (let-do [l_outputStream 0l l_inputStream 0l l_abCrypt 0l l_decrypted 0l l_e 0l jsave_N74571 0l jret 0l jx 0l]
+    (set! l_outputStream 0l)
+    (set! l_inputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_outputStream (ByteArrayOutputStream__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_inputStream (ByteArrayInputStream__new_1 (jm_getBytes_0 (jm_getTemplate_0 (jm_getTransformInfoInterface_0 this)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_outputStream (jm_get_3__hOOA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_abCrypt (AbCrypt__new_2 (KeySpecFactory__sget_DESEDE) (jm_getKey_2__hOS (AbKeys__s_getInstance_0) (BasicTransformer__uget_abeClientInformation this) (jm_getName_0 (jm_getTransformInfoInterface_0 this)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_decrypted (jm_decrypt_1__hU l_abCrypt (jm_toByteArray_0 l_outputStream)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jr_concat (jr_str &(jr_cstr [68l 101l 99l 114l 121l 112l 116l 101l 100l 32l 84l 101l 109l 112l 108l 97l 116l 101l 58l 32l 10l])) (jm_toString_0 l_decrypted)) this (jr_str "setEncryptedTemplateAsInputStream()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setInputStream_1__hO this (ByteArrayInputStream__new_1 l_decrypted)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setURIResolver_1__hO this (BasicUriResolver__new_1 (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORYERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (BasicTransformer__uget_logUtil this) (jr_concat (jr_str "Failed to set with template: ") (jr_strOf (jm_getTemplateFilePath_0 (jm_getTransformInfoInterface_0 this)))) this (jr_str "setEncryptedTemplateFileAsInputStream()") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N74571 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_outputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_inputStream))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N74571)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicTransformer__m_setTemplateAsInputStream_0 (Fn [Long] Long) "BasicTransformer__m_setTemplateAsInputStream_0")
+(defn BasicTransformer__m_setTemplateAsInputStream_0 [this]
+  (let-do [l_inputStream 0l l_outputStream 0l l_transformInfoTemplateData 0l l_pathUtil 0l l_extension 0l l_filePath 0l l_stringBuffer 0l l_encFile 0l l_file 0l l_e 0l jsave_N75535 0l jret 0l jx 0l]
+    (set! l_inputStream 0l)
+    (set! l_outputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jm_log_0 (jm_getTransformInfoInterface_0 this)) this (jr_str "setTemplateAsInputStream()")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_transformInfoTemplateData (TransformInfoTemplateData__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_pathUtil (PathUtil__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= (jm_getTemplateFilePath_0 (jm_getTransformInfoInterface_0 this)) 0l))))
+            (do
+              (set! l_extension (jm_getExtensionWithAbPath_1__hU l_pathUtil (jm_getTemplateFilePath_0 (jm_getTransformInfoInterface_0 this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_filePath (jm_getWithoutExtensionWithAbPath_1__hU l_pathUtil (jm_getTemplateFilePath_0 (jm_getTransformInfoInterface_0 this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+                  (do
+                    (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jm_log_0 (jm_getTransformInfoInterface_0 this)) this (jr_str "setTemplateAsInputStream()")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (when (Long.= jx 0l)
+                (if (jt (jb (Long.= (jm_compareTo_1__hS l_extension (jgetf_UNCRYPTED_EXTENSION l_transformInfoTemplateData)) 0l)))
+                  (do
+                    (set! l_stringBuffer (StringMaker__new_0))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer l_filePath))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jgetf_EXTENSION_SEP (AbPathData__s_getInstance_0))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jgetf_ENCRYPTED_EXTENSION l_transformInfoTemplateData)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_encFile (AbFile__s_createAbFile_1__hS (jm_toString_0 l_stringBuffer)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+                        (do
+                          (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jm_log_0 (jm_getTransformInfoInterface_0 this)) this (jr_str "setTemplateAsInputStream()")))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))
+                    (when (Long.= jx 0l)
+                      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+                        (do
+                          (set! l_stringBuffer (StringMaker__new_0))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer (jr_str "Encrypted Template File isFile=")))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_appendboolean_1__hZ l_stringBuffer (jm_isFile_0 l_encFile)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 69l 110l 99l 84l 101l 109l 112l 108l 97l 116l 101l 70l 105l 108l 101l 80l 97l 116l 104l 58l 32l]))))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_encFile)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "setTemplateAsInputStream()")))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l)))))))
+                    (when (Long.= jx 0l)
+                      (if (jt (jm_isFile_0 l_encFile))
+                        (do
+                          (ignore (jm_setEncryptedTemplateFileAsInputStream_1__hO this l_encFile))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! jret 0l)
+                              (set! jx 1l))))
+                        (do
+                          (set! l_file (AbFile__s_createAbFileFromAbPath_1__hU (jm_getTemplateFilePath_0 (jm_getTransformInfoInterface_0 this))))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+                              (do
+                                (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jm_log_0 (jm_getTransformInfoInterface_0 this)) this (jr_str "setTemplateAsInputStream()")))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l)))))
+                          (when (Long.= jx 0l)
+                            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+                              (do
+                                (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jr_concat (jr_str "Template File isFile=") (jr_strOfBool (jm_isFile_0 l_file))) this (jr_str "setTemplateAsInputStream()")))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l)))))
+                          (when (Long.= jx 0l)
+                            (when (jt (jm_isFile_0 l_file))
+                              (do
+                                (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (set! l_outputStream (ByteArrayOutputStream__new_0))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (set! l_outputStream (jm_get_3__hOOA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l)))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))))
+                                (when (Long.= jx 0l)
+                                  (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
+                                    (do
+                                      (ignore (jm_putF_3__hSOS (BasicTransformer__uget_logUtil this) (jr_concat (jr_str "Template: ") (jm_toString_0 l_outputStream)) this (jr_str "getTemplateAsInputStream()")))
+                                      (when (not (Long.= jexc 0l))
+                                        (set! jx 2l)))))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (ignore (jm_setInputStream_1__hO this (ByteArrayInputStream__new_1 (jm_toByteArray_0 l_outputStream))))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (ignore (jm_setURIResolver_1__hO this (BasicUriResolver__new_1 (jgetf_UNCRYPTED_EXTENSION l_transformInfoTemplateData))))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (set! jret 0l)
+                                    (set! jx 1l))))))))))
+                  (if (jt (jb (Long.= (jm_compareTo_1__hS l_extension (jgetf_ENCRYPTED_EXTENSION l_transformInfoTemplateData)) 0l)))
+                    (do
+                      (set! l_stringBuffer (StringMaker__new_0))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer l_filePath))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jgetf_EXTENSION_SEP (AbPathData__s_getInstance_0))))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (ignore (jm_append_1__hS l_stringBuffer (jgetf_ENCRYPTED_EXTENSION l_transformInfoTemplateData)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (do
+                          (set! l_file (AbFile__s_createAbFile_1__hS (jm_toString_0 l_stringBuffer)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))))
+                      (when (Long.= jx 0l)
+                        (when (jt (jm_isFile_0 l_file))
+                          (do
+                            (ignore (jm_setEncryptedTemplateFileAsInputStream_1__hO this l_file))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))))
+                    (do
+                      (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "View Template File Type Is Not Recognized: ") (jr_strOf (jm_getTemplateFilePath_0 (jm_getTransformInfoInterface_0 this)))))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (do
+              (ignore (jm_setEncryptedTemplateAsInputStream_0 this))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORYERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (BasicTransformer__uget_logUtil this) (jr_str "Failed to get Template Data") this (jr_str "setTemplateAsInputStream()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N75535 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_outputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_inputStream))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N75535)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_str "Error setTemplateAsInputStream()"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

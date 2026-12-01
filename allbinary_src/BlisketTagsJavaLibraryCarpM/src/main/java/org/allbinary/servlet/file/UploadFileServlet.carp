@@ -1,0 +1,352 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.servlet.file
+; jclass UploadFileServlet extends HttpServlet
+; jfield UploadFileServlet logUtil commonStrings requestHashMap fileName
+(def UploadFileServlet__sinit 0l)
+(register UploadFileServlet__clinit (Fn [] Long) "UploadFileServlet__clinit")
+(defn UploadFileServlet__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= UploadFileServlet__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! UploadFileServlet__sinit 1l)
+        (ignore (HttpServlet__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UploadFileServlet__initFields (Fn [Long] Long) "UploadFileServlet__initFields")
+(defn UploadFileServlet__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (UploadFileServlet__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UploadFileServlet__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UploadFileServlet__init_0 (Fn [Long] Long) "UploadFileServlet__init_0")
+(defn UploadFileServlet__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HttpServlet__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (UploadFileServlet__initFields this))
+        (set! jx 1l)))
+    jret))
+(register UploadFileServlet__new_0 (Fn [] Long) "UploadFileServlet__new_0")
+(defn UploadFileServlet__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (UploadFileServlet__clinit))
+    (set! this (jnew jcid_UploadFileServlet jsize_UploadFileServlet))
+    (ignore (UploadFileServlet__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register UploadFileServlet__m_processRequest_2__pOO (Fn [Long Long Long] Long) "UploadFileServlet__m_processRequest_2__pOO")
+(defn UploadFileServlet__m_processRequest_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l l_isError 0l l_inputStream 0l l_filePath 0l l_hashMap 0l l_authenticationHelper 0l l_e 0l jsave_N73397 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (set! l_isError 0l)
+    (set! l_inputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_init_1__hO (BlisketServletUtil__s_getInstance_0) l_request))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (UploadFileServlet__uset_requestHashMap this (jm_toHashMap_0 (MultipartRequestParams__new_1 l_request))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_filePath (jm_get_1__hS (UploadFileServlet__uget_requestHashMap this) (jgetf_UPLOAD_TO_FILE_PATH (FileUploadData__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= l_filePath 0l)))
+            (do
+              (set! l_isError 1l)
+              (ignore (jm_sendError_1__hU l_response (HttpServletResponse__sget_SC_NOT_FOUND)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_authenticationHelper (jm_getInstance_2__hOO (AuthenticationHelperFactory__new_0) l_hashMap l_request))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isAuthenticated_0 l_authenticationHelper))
+            (if (jt (jm_isAuthorized_2__hOS (AuthenticationHelperUtil__s_getInstance_0) l_authenticationHelper l_filePath))
+              (do
+                (ignore (jm_saveFile_1__hS this l_filePath))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setContentType_1__hS l_response (jr_str "text/plain")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_write_1__hU (jm_getOutputStream_0 l_response) (jm_getBytes_0 (jr_str "OK!"))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (do
+                (set! l_isError 1l)
+                (ignore (jm_sendError_2__hUS l_response (HttpServletResponse__sget_SC_UNAUTHORIZED) (jr_str "You are not Authorized")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (do
+              (set! l_isError 1l)
+              (ignore (jm_sendError_2__hUS l_response (HttpServletResponse__sget_SC_UNAUTHORIZED) (jr_str "Please Login")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UploadFileServlet__uget_logUtil this) (jgetf_EXCEPTION (UploadFileServlet__uget_commonStrings this)) this (jr_str "processRequest()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_isError 1l)
+              (ignore (jm_sendError_1__hU l_response (HttpServletResponse__sget_SC_NOT_FOUND)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N73397 jexc)
+        (set! jexc 0l)
+        (when (jt (jnot l_isError))
+          (do
+            (ignore (jm_close_1__hU (StreamUtil__s_getInstance_0) (jm_getOutputStream_0 l_response)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (when (jt (jnot (jm_close_1__hO (StreamUtil__s_getInstance_0) l_inputStream)))
+              ())
+            (when (Long.= jexc 0l)
+              (set! jexc jsave_N73397))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UploadFileServlet__m_saveFile_1__pS (Fn [Long Long] Long) "UploadFileServlet__m_saveFile_1__pS")
+(defn UploadFileServlet__m_saveFile_1__pS [this p_filePath]
+  (let-do [l_filePath 0l l_fileOutputStream 0l l_fileItem 0l l_file 0l l_stringBuffer 0l l_byteArray 0l jsave_N74590 0l jret 0l jx 0l]
+    (set! l_filePath p_filePath)
+    (set! l_fileOutputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_fileItem (jm_get_1__hS (UploadFileServlet__uget_requestHashMap this) (jgetf_FILE_DATA (FileUploadData__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jb (and (jt (jb (not (Long.= l_fileItem 0l)))) (jt (jb (Long.> (jm_getSize_0 l_fileItem) 1l))))))
+            (do
+              (ignore (UploadFileServlet__uset_fileName this (jm_generateFileName_1__hS (HttpRequestUtil__s_getInstance_0) (jm_getName_0 l_fileItem))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (when (jt (jb (or (jt (jm_endsWith_1__hS l_filePath (jr_str "/"))) (jt (jm_endsWith_1__hS l_filePath (jr_str "\\"))))))
+                    (set! l_filePath (jr_concat l_filePath (UploadFileServlet__uget_fileName this))))
+                  (set! l_file (AbFile__s_createAbFile_1__hS (jr_concat (URLGLOBALS__s_getWebappPath_0) l_filePath)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_HTTPREQUEST (LogConfigTypeFactory__s_getInstance_0))))
+                  (do
+                    (set! l_stringBuffer (StringMaker__new_0))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jr_str "Uploaded File: ")))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (UploadFileServlet__uget_fileName this)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jr_str " New File: ")))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_file)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_putF_3__hSOS (UploadFileServlet__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "saveFile()")))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (HttpFileUploadUtil__s_log_1__hO l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_byteArray (jm_get_0 l_fileItem))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (when (jt (jm_isFile_0 l_file))
+                  (do
+                    (ignore (jm_delete_0 l_file))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_createNewFile_0 l_file))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_fileOutputStream (AbFileOutputStream__s_createFromAbFile_1__hO l_file))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_write_1__hA l_fileOutputStream l_byteArray))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (set! jsave_N74590 jexc)
+    (set! jexc 0l)
+    (when (jt (jb (not (Long.= l_fileOutputStream 0l))))
+      (do
+        (ignore (jm_close_0 l_fileOutputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N74590)))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UploadFileServlet__m_doGet_2__pOO (Fn [Long Long Long] Long) "UploadFileServlet__m_doGet_2__pOO")
+(defn UploadFileServlet__m_doGet_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UploadFileServlet__m_doPost_2__pOO (Fn [Long Long Long] Long) "UploadFileServlet__m_doPost_2__pOO")
+(defn UploadFileServlet__m_doPost_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UploadFileServlet__m_getServletInfo_0 (Fn [Long] Long) "UploadFileServlet__m_getServletInfo_0")
+(defn UploadFileServlet__m_getServletInfo_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_str "Upload Cloud Files"))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,612 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2011 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.init.db
+; jclass DbInitInfo extends DbConnectionInfo
+; jfield DbInitInfo commonStrings directory httpData GET_URL PACKAGE initFileName hasRead
+(def DbInitInfo__sinit 0l)
+(register DbInitInfo__clinit (Fn [] Long) "DbInitInfo__clinit")
+(defn DbInitInfo__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= DbInitInfo__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! DbInitInfo__sinit 1l)
+        (ignore (DbConnectionInfo__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__initFields (Fn [Long] Long) "DbInitInfo__initFields")
+(defn DbInitInfo__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (DbInitInfo__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DbInitInfo__uset_directory this (Directory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DbInitInfo__uset_httpData this (HttpData__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DbInitInfo__uset_GET_URL this (jr_str "getUrl")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DbInitInfo__uset_PACKAGE this (jgetf_DBINITPATH (FREEBLISKET_PATH_GLOBALS__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DbInitInfo__uset_hasRead this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__init_2 (Fn [Long Long Long] Long) "DbInitInfo__init_2")
+(defn DbInitInfo__init_2 [this p_initFileName p_read]
+  (let-do [l_initFileName 0l l_read 0l jret 0l jx 0l]
+    (set! l_initFileName p_initFileName)
+    (set! l_read p_read)
+    (ignore (DbConnectionInfo__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DbInitInfo__initFields this))
+        (ignore (DbInitInfo__uset_initFileName this l_initFileName))
+        (if (jt l_read)
+          (do
+            (ignore (jm_updateIfNeeded_0 this))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))
+          (do
+            (ignore (jm_setHasRead_1__hZ this 1l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__new_2 (Fn [Long Long] Long) "DbInitInfo__new_2")
+(defn DbInitInfo__new_2 [p_initFileName p_read]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (DbInitInfo__clinit))
+    (set! this (jnew jcid_DbInitInfo jsize_DbInitInfo))
+    (ignore (DbInitInfo__init_2 this p_initFileName p_read))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_getUrl_0 (Fn [Long] Long) "DbInitInfo__m_getUrl_0")
+(defn DbInitInfo__m_getUrl_0 [this]
+  (let-do [l_url 0l jret 0l jx 0l]
+    (set! l_url (DbConnectionInfo__m_getUrl_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRELOADER (LogConfigTypeFactory__s_getInstance_0))))
+        (do
+          (ignore (PreLogUtil__s_put_3__hSOS (jr_concat (jgetf_URL_LABEL (DbInitInfo__uget_httpData this)) l_url) this (DbInitInfo__uget_GET_URL this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_url)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_write_0 (Fn [Long] Long) "DbInitInfo__m_write_0")
+(defn DbInitInfo__m_write_0 [this]
+  (let-do [l_PATH 0l l_FILEABPATH 0l l_newFile 0l l_dataOutputStream 0l l_cryptedJdbcDriver 0l l_cryptedName 0l l_cryptedUserName 0l l_cryptedPassword 0l l_cryptedSchema 0l l_cryptedServer 0l l_cryptedPort 0l jsave_N73701 0l l_e 0l jret 0l jx 0l]
+    (set! l_PATH (AbPath__new_2 (jr_concat (URLGLOBALS__s_getWebappPath_0) (DbInitInfo__uget_PACKAGE this)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_create_1__hO (DbInitInfo__uget_directory this) l_PATH))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_FILEABPATH (AbPath__new_2 (jr_concat (URLGLOBALS__s_getWebappPath_0) (DbInitInfo__uget_PACKAGE this)) (DbInitInfo__uget_initFileName this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_newFile (AbFile__s_createAbFileFromAbPath_1__hO l_FILEABPATH))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_createNewFile_0 l_newFile))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_newFile))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (while (Long.= jx 0l)
+                  (do
+                    (set! l_cryptedJdbcDriver (jm_getBytes_0 (jm_encrypt_1__hU (WeakCrypt__new_1 1l) (jm_getJdbcDriver_0 this))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_cryptedName (jm_getBytes_0 (jm_encrypt_1__hS (WeakCrypt__new_1 2l) (jm_getName_0 this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_cryptedUserName (jm_getBytes_0 (jm_encrypt_1__hO (WeakCrypt__new_1 3l) (jm_getUserName_0 this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_cryptedPassword (jm_getBytes_0 (jm_encrypt_1__hO (WeakCrypt__new_1 4l) (jm_getPassword_0 this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_cryptedSchema (jm_getBytes_0 (jm_encrypt_1__hO (WeakCrypt__new_1 5l) (jm_getSchema_0 this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_cryptedServer (jm_getBytes_0 (jm_encrypt_1__hO (WeakCrypt__new_1 6l) (jm_getServer_0 this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_cryptedPort (jm_getBytes_0 (jm_encrypt_1__hO (WeakCrypt__new_1 7l) (jm_getPort_0 this))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedJdbcDriver)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedName)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedUserName)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedPassword)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedSchema)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedServer)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedPort)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (DbInitInfo__uset_hasRead this 0l))
+                        (set! jx 2l)))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (set! jsave_N73701 jexc)
+                (set! jexc 0l)
+                (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_dataOutputStream))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (when (Long.= jexc 0l)
+                    (set! jexc jsave_N73701)))))
+            (when (Long.= jx 0l)
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRELOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_concat (jr_str "Failed Write: ") (jm_toString_0 l_FILEABPATH)) this (jr_str "write") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_load_0 (Fn [Long] Long) "DbInitInfo__m_load_0")
+(defn DbInitInfo__m_load_0 [this]
+  (let-do [l_FILEABPATH 0l l_file 0l l_iFile 0l l_iData 0l l_decryptedJdbcDriver 0l l_decryptedName 0l l_decryptedUserName 0l l_decryptedPassword 0l l_decryptedSchema 0l l_decryptedServer 0l l_decryptedPort 0l l_stringUtil 0l jsave_N75381 0l l_e 0l jret 0l jx 0l]
+    (set! l_FILEABPATH (AbPath__new_2 (jr_concat (URLGLOBALS__s_getWebappPath_0) (DbInitInfo__uget_PACKAGE this)) (DbInitInfo__uget_initFileName this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_FILEABPATH))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (if (jt (jm_isFile_0 l_file))
+                (do
+                  (set! l_iFile (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_iData (AbDataInputStream__new_1 l_iFile))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (while (Long.= jx 0l)
+                        (do
+                          (set! l_decryptedJdbcDriver (jr_newString1 (DatabaseEncoder__s_decode_1__hS (jm_readUTF_0 l_iData))))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_decryptedName (jr_newString1 (DatabaseEncoder__s_decode_1__hS (jm_readUTF_0 l_iData))))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_decryptedUserName (jr_newString1 (DatabaseEncoder__s_decode_1__hS (jm_readUTF_0 l_iData))))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_decryptedPassword (jr_newString1 (DatabaseEncoder__s_decode_1__hS (jm_readUTF_0 l_iData))))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_decryptedSchema (jr_newString1 (DatabaseEncoder__s_decode_1__hS (jm_readUTF_0 l_iData))))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_decryptedServer (jr_newString1 (DatabaseEncoder__s_decode_1__hS (jm_readUTF_0 l_iData))))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_decryptedPort (jr_newString1 (DatabaseEncoder__s_decode_1__hS (jm_readUTF_0 l_iData))))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_setJdbcDriver_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 1l) l_decryptedJdbcDriver)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_setName_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 2l) l_decryptedName)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_setUserName_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 3l) l_decryptedUserName)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_setPassword_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 4l) l_decryptedPassword)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_setSchema_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 5l) l_decryptedSchema)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_setServer_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 6l) l_decryptedServer)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_setPort_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 7l) l_decryptedPort)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_stringUtil (StringUtil__s_getInstance_0))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (set! jx 2l))))
+                      (when (Long.= jx 2l) (set! jx 0l))
+                      (set! jsave_N75381 jexc)
+                      (set! jexc 0l)
+                      (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_iData))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (when (Long.= jexc 0l)
+                          (set! jexc jsave_N75381)))))
+                  (when (Long.= jx 0l)
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (do
+                  (ignore (DbInitInfo__uset_hasRead this 0l))
+                  (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRELOADER (LogConfigTypeFactory__s_getInstance_0))))
+                    (do
+                      (ignore (PreLogUtil__s_put_3__hSOS (jr_concat (jr_str "Not a File - Failed Loading: ") (jm_toString_0 l_FILEABPATH)) this (jgetf_LOAD (DbInitInfo__uget_commonStrings this))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRELOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_concat (jr_str "Failed Loading: ") (jm_toString_0 l_FILEABPATH)) this (jgetf_LOAD (DbInitInfo__uget_commonStrings this)) l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_setHasRead_1__pZ (Fn [Long Long] Long) "DbInitInfo__m_setHasRead_1__pZ")
+(defn DbInitInfo__m_setHasRead_1__pZ [this p_value]
+  (let-do [l_value 0l]
+    (set! l_value p_value)
+    (ignore (DbInitInfo__uset_hasRead this l_value))
+    0l))
+(register DbInitInfo__m_updateIfNeeded_0 (Fn [Long] Long) "DbInitInfo__m_updateIfNeeded_0")
+(defn DbInitInfo__m_updateIfNeeded_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jnot (DbInitInfo__uget_hasRead this)))
+          (do
+            (ignore (DbInitInfo__uset_hasRead this 1l))
+            (ignore (jm_load_0 this))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRELOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (DbInitInfo__uget_commonStrings this)) this (jr_str "updateIfNeeded") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_getName_0 (Fn [Long] Long) "DbInitInfo__m_getName_0")
+(defn DbInitInfo__m_getName_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_updateIfNeeded_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRELOADER (LogConfigTypeFactory__s_getInstance_0))))
+        (do
+          (ignore (PreLogUtil__s_put_3__hSOS (jr_concat (jr_str "Name: ") (DbConnectionInfo__m_getName_0 this)) this (jr_str "getName")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (DbConnectionInfo__m_getName_0 this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_getUserName_0 (Fn [Long] Long) "DbInitInfo__m_getUserName_0")
+(defn DbInitInfo__m_getUserName_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_updateIfNeeded_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRELOADER (LogConfigTypeFactory__s_getInstance_0))))
+        (do
+          (ignore (PreLogUtil__s_put_3__hSOS (jr_concat (jr_str "Name: ") (jr_strOf (DbConnectionInfo__m_getUserName_0 this))) this (jr_str "getUserName")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (DbConnectionInfo__m_getUserName_0 this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_getPassword_0 (Fn [Long] Long) "DbInitInfo__m_getPassword_0")
+(defn DbInitInfo__m_getPassword_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_updateIfNeeded_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (DbConnectionInfo__m_getPassword_0 this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_getSchema_0 (Fn [Long] Long) "DbInitInfo__m_getSchema_0")
+(defn DbInitInfo__m_getSchema_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_updateIfNeeded_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (DbConnectionInfo__m_getSchema_0 this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_getServer_0 (Fn [Long] Long) "DbInitInfo__m_getServer_0")
+(defn DbInitInfo__m_getServer_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_updateIfNeeded_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (DbConnectionInfo__m_getServer_0 this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DbInitInfo__m_getPort_0 (Fn [Long] Long) "DbInitInfo__m_getPort_0")
+(defn DbInitInfo__m_getPort_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_updateIfNeeded_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (DbConnectionInfo__m_getPort_0 this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

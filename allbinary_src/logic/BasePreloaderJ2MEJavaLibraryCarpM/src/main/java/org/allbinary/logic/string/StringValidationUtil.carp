@@ -1,0 +1,293 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.string
+; jclass StringValidationUtil extends Object
+; jfield StringValidationUtil stringUtil tsUtil
+(def StringValidationUtil__sinit 0l)
+(def StringValidationUtil__sv_instance 0l)
+(register StringValidationUtil__sget_instance (Fn [] Long) "StringValidationUtil__sget_instance")
+(defn StringValidationUtil__sget_instance []
+  (do
+    (ignore (StringValidationUtil__clinit))
+    StringValidationUtil__sv_instance))
+(register StringValidationUtil__sset_instance (Fn [Long] Long) "StringValidationUtil__sset_instance")
+(defn StringValidationUtil__sset_instance [v]
+  (do
+    (ignore (StringValidationUtil__clinit))
+    (set! StringValidationUtil__sv_instance v)
+    v))
+(register StringValidationUtil__clinit (Fn [] Long) "StringValidationUtil__clinit")
+(defn StringValidationUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= StringValidationUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! StringValidationUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! StringValidationUtil__sv_instance (StringValidationUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__initFields (Fn [Long] Long) "StringValidationUtil__initFields")
+(defn StringValidationUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (StringValidationUtil__uset_stringUtil this (StringUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StringValidationUtil__uset_tsUtil this (TsUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__s_getInstance_0 (Fn [] Long) "StringValidationUtil__s_getInstance_0")
+(defn StringValidationUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (StringValidationUtil__clinit))
+    (set! jret (StringValidationUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__init_0 (Fn [Long] Long) "StringValidationUtil__init_0")
+(defn StringValidationUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StringValidationUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__new_0 (Fn [] Long) "StringValidationUtil__new_0")
+(defn StringValidationUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (StringValidationUtil__clinit))
+    (set! this (jnew jcid_StringValidationUtil jsize_StringValidationUtil))
+    (ignore (StringValidationUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__m_containsSpaces_1__pS (Fn [Long Long] Long) "StringValidationUtil__m_containsSpaces_1__pS")
+(defn StringValidationUtil__m_containsSpaces_1__pS [this p_value]
+  (let-do [l_value 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (when (jt (jb (not (Long.< (String__m_indexOfChar_1 l_value 32l) 0l))))
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__m_isNumber_1__pS (Fn [Long Long] Long) "StringValidationUtil__m_isNumber_1__pS")
+(defn StringValidationUtil__m_isNumber_1__pS [this p_value]
+  (let-do [l_value 0l l_numberOfDecimalPoints 0l l_index 0l jfirst_N66526 false l_digit 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! l_numberOfDecimalPoints 0l)
+    (set! l_index 0l)
+    (set! jfirst_N66526 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N66526)
+          (set! l_index (ji (Long.+ l_index 1l))))
+        (set! jfirst_N66526 false)
+        (when (not (jt (jb (Long.< l_index (jm_length_0 l_value)))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_digit (jm_charAt_1__hI l_value l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (and (jt (jnot (jm_isNumberFromChar_1__hC this l_digit))) (jt (jb (not (Long.= l_digit 46l)))))))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= l_digit 46l)))
+            (do
+              (set! l_numberOfDecimalPoints (ji (Long.+ l_numberOfDecimalPoints 1l)))
+              (when (jt (jb (Long.> l_numberOfDecimalPoints 1l)))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__m_isNumberFromChar_1__pC (Fn [Long Long] Long) "StringValidationUtil__m_isNumberFromChar_1__pC")
+(defn StringValidationUtil__m_isNumberFromChar_1__pC [this p_digit]
+  (let-do [l_digit 0l jret 0l jx 0l]
+    (set! l_digit p_digit)
+    (when (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (not (Long.= l_digit 48l)))) (jt (jb (not (Long.= l_digit 49l))))))) (jt (jb (not (Long.= l_digit 50l))))))) (jt (jb (not (Long.= l_digit 51l))))))) (jt (jb (not (Long.= l_digit 52l))))))) (jt (jb (not (Long.= l_digit 53l))))))) (jt (jb (not (Long.= l_digit 54l))))))) (jt (jb (not (Long.= l_digit 55l))))))) (jt (jb (not (Long.= l_digit 56l))))))) (jt (jb (not (Long.= l_digit 57l)))))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__m_isValidRequired_3__pSII (Fn [Long Long Long Long] Long) "StringValidationUtil__m_isValidRequired_3__pSII")
+(defn StringValidationUtil__m_isValidRequired_3__pSII [this p_value p_min p_max]
+  (let-do [l_value 0l l_min 0l l_max 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! l_min p_min)
+    (set! l_max p_max)
+    (when (jt (jb (or (jt (jb (Long.< (jm_length_0 l_value) l_min))) (jt (jb (Long.> (jm_length_0 l_value) l_max))))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__m_isValidRequiredNumber_3__pSII (Fn [Long Long Long Long] Long) "StringValidationUtil__m_isValidRequiredNumber_3__pSII")
+(defn StringValidationUtil__m_isValidRequiredNumber_3__pSII [this p_value p_min p_max]
+  (let-do [l_value 0l l_min 0l l_max 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! l_min p_min)
+    (set! l_max p_max)
+    (when (jt (jb (or (jt (jb (or (jt (jm_isEmpty_1__hS this l_value)) (jt (jb (Long.< (jm_length_0 l_value) l_min)))))) (jt (jb (Long.> (jm_length_0 l_value) l_max))))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jnot (jm_isNumber_1__hS this l_value)))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__m_isValidNotRequired_3__pSII (Fn [Long Long Long Long] Long) "StringValidationUtil__m_isValidNotRequired_3__pSII")
+(defn StringValidationUtil__m_isValidNotRequired_3__pSII [this p_value p_min p_max]
+  (let-do [l_value 0l l_min 0l l_max 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! l_min p_min)
+    (set! l_max p_max)
+    (when (jt (jb (Long.> (jm_length_0 l_value) 0l)))
+      (when (jt (jb (or (jt (jb (Long.< (jm_length_0 l_value) l_min))) (jt (jb (Long.> (jm_length_0 l_value) l_max))))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__m_isValidNotRequiredNumber_3__pSII (Fn [Long Long Long Long] Long) "StringValidationUtil__m_isValidNotRequiredNumber_3__pSII")
+(defn StringValidationUtil__m_isValidNotRequiredNumber_3__pSII [this p_value p_min p_max]
+  (let-do [l_value 0l l_min 0l l_max 0l jret 0l jx 0l]
+    (set! l_value p_value)
+    (set! l_min p_min)
+    (set! l_max p_max)
+    (when (jt (jb (Long.> (jm_length_0 l_value) 0l)))
+      (do
+        (when (jt (jb (or (jt (jb (or (jt (jb (Long.= (jm_compareTo_2__hSS (StringValidationUtil__uget_tsUtil this) l_value (jgetf_NULL_STRING (StringValidationUtil__uget_stringUtil this))) 0l))) (jt (jb (Long.< (jm_length_0 l_value) l_min)))))) (jt (jb (Long.> (jm_length_0 l_value) l_max))))))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_isNumber_1__hS this l_value)))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StringValidationUtil__m_isEmpty_1__pS (Fn [Long Long] Long) "StringValidationUtil__m_isEmpty_1__pS")
+(defn StringValidationUtil__m_isEmpty_1__pS [this p_string]
+  (let-do [l_string 0l jret 0l jx 0l]
+    (set! l_string p_string)
+    (if (jt (jb (and (jt (jb (not (Long.= (jm_compareTo_2__hSS (StringValidationUtil__uget_tsUtil this) l_string (jgetf_NULL_STRING (StringValidationUtil__uget_stringUtil this))) 0l)))) (jt (jb (not (Long.= (jm_compareTo_2__hSS (StringValidationUtil__uget_tsUtil this) l_string (jgetf_EMPTY_STRING (StringValidationUtil__uget_stringUtil this))) 0l)))))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l))
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

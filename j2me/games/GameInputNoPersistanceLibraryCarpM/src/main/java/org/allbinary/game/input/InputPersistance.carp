@@ -1,0 +1,243 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.input
+; jclass InputPersistance extends BasicPersitance
+; jfield InputPersistance hashtableUtil
+(def InputPersistance__sinit 0l)
+(register InputPersistance__clinit (Fn [] Long) "InputPersistance__clinit")
+(defn InputPersistance__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= InputPersistance__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! InputPersistance__sinit 1l)
+        (ignore (BasicPersitance__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputPersistance__initFields (Fn [Long] Long) "InputPersistance__initFields")
+(defn InputPersistance__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (InputPersistance__uset_hashtableUtil this (HashtableUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputPersistance__init_1 (Fn [Long Long] Long) "InputPersistance__init_1")
+(defn InputPersistance__init_1 [this p_name]
+  (let-do [l_name 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (ignore (BasicPersitance__init_1 this l_name))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InputPersistance__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputPersistance__new_1 (Fn [Long] Long) "InputPersistance__new_1")
+(defn InputPersistance__new_1 [p_name]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (InputPersistance__clinit))
+    (set! this (jnew jcid_InputPersistance jsize_InputPersistance))
+    (ignore (InputPersistance__init_1 this p_name))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register InputPersistance__m_loadAll_1__pO (Fn [Long Long] Long) "InputPersistance__m_loadAll_1__pO")
+(defn InputPersistance__m_loadAll_1__pO [this p_abeClientInformation]
+  (let-do [l_abeClientInformation 0l l_recordStore 0l l_recordEnum 0l l_hashtable 0l l_stringBuffer 0l l_smallIntegerSingletonFactory 0l l_id 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_recordStore (RecordStore__s_openRecordStore_2__hUZ (jm_getRecordId_1__hO this l_abeClientInformation) 1l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_recordEnum (jm_enumerateRecords_3__hUUZ l_recordStore (NullRecordFilter__sget_NULL_RECORD_FILTER) (NullRecordComparator__sget_NULL_RECORD_COMPARATOR) 1l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_hashtable 0l)
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_smallIntegerSingletonFactory (SmallIntegerSingletonFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_id 0l)
+        (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)))
+          (do
+            (set! l_id (jm_nextRecordId_0 l_recordEnum))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS (InputPersistance__uget_logUtil this) (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS l_stringBuffer (jgetf_LOADING_ID (InputPersistance__uget_persistanceStrings this))) l_id)) this (jgetf_LOAD_ALL (InputPersistance__uget_persistanceStrings this))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_hashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hO (InputPersistance__uget_valueList this) l_hashtable))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hU (InputPersistance__uget_idList this) (jm_getAt_1__hI l_smallIntegerSingletonFactory l_id)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_closeRecordStore_0 l_recordStore))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InputPersistance__m_save_2__pOO (Fn [Long Long Long] Long) "InputPersistance__m_save_2__pOO")
+(defn InputPersistance__m_save_2__pOO [this p_abeClientInformation p_hashtable]
+  (let-do [l_abeClientInformation 0l l_hashtable 0l l_recordStore 0l l_gameActionInput 0l l_list 0l l_input 0l l_inputObjectArray 0l l_size 0l l_index 0l jfirst_N71295 false l_index2 0l jfirst_N71420 false jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_hashtable p_hashtable)
+    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_NOT_SAVING (InputPersistance__uget_persistanceStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_hashtable))) this (jgetf_SAVE (InputPersistance__uget_commonStrings this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_recordStore (RecordStore__s_openRecordStore_2__hUZ (jm_getRecordId_1__hO this l_abeClientInformation) 1l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_gameActionInput 0l)
+        (set! l_list 0l)
+        (set! l_input 0l)
+        (set! l_inputObjectArray (jm_getKeysAsArray_1__hO (InputPersistance__uget_hashtableUtil this) l_hashtable))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_inputObjectArray))
+        (set! l_index 0l)
+        (set! jfirst_N71295 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71295)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N71295 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_gameActionInput (jr_aget l_inputObjectArray l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_list (jm_get_1__hO l_hashtable (jr_aget l_inputObjectArray l_index)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_index2 0l)
+                (set! jfirst_N71420 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (when (not jfirst_N71420)
+                      (set! l_index2 (ji (Long.+ l_index2 1l))))
+                    (set! jfirst_N71420 false)
+                    (when (not (jt (jb (Long.< l_index2 (jm_size_0 l_list)))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_input (jm_get_1__hI l_list l_index2))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_closeRecordStore_0 l_recordStore))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,106 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.physics.movement
+; jclass OscillateVelocityMovement extends BasicConstantVelocityMovement
+; jfield OscillateVelocityMovement oscillateMin oscillateMax oscillate oscillatePositive
+(def OscillateVelocityMovement__sinit 0l)
+(register OscillateVelocityMovement__clinit (Fn [] Long) "OscillateVelocityMovement__clinit")
+(defn OscillateVelocityMovement__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= OscillateVelocityMovement__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! OscillateVelocityMovement__sinit 1l)
+        (ignore (BasicConstantVelocityMovement__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OscillateVelocityMovement__initFields (Fn [Long] Long) "OscillateVelocityMovement__initFields")
+(defn OscillateVelocityMovement__initFields [this]
+  0l)
+(register OscillateVelocityMovement__init_3 (Fn [Long Long Long Long] Long) "OscillateVelocityMovement__init_3")
+(defn OscillateVelocityMovement__init_3 [this p_speedBasicDecimal p_oscillateMin p_oscillateMax]
+  (let-do [l_speedBasicDecimal 0l l_oscillateMin 0l l_oscillateMax 0l jret 0l jx 0l]
+    (set! l_speedBasicDecimal p_speedBasicDecimal)
+    (set! l_oscillateMin p_oscillateMin)
+    (set! l_oscillateMax p_oscillateMax)
+    (ignore (BasicConstantVelocityMovement__init_2 this l_speedBasicDecimal (VelocityProperties__new_2 (ji (jm_getUnscaled_0 l_speedBasicDecimal)) (ji (jm_getUnscaled_0 l_speedBasicDecimal)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OscillateVelocityMovement__initFields this))
+        (ignore (OscillateVelocityMovement__uset_oscillateMin this l_oscillateMin))
+        (ignore (OscillateVelocityMovement__uset_oscillateMax this l_oscillateMax))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OscillateVelocityMovement__new_3 (Fn [Long Long Long] Long) "OscillateVelocityMovement__new_3")
+(defn OscillateVelocityMovement__new_3 [p_speedBasicDecimal p_oscillateMin p_oscillateMax]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (OscillateVelocityMovement__clinit))
+    (set! this (jnew jcid_OscillateVelocityMovement jsize_OscillateVelocityMovement))
+    (ignore (OscillateVelocityMovement__init_3 this p_speedBasicDecimal p_oscillateMin p_oscillateMax))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register OscillateVelocityMovement__m_process_1__pO (Fn [Long Long] Long) "OscillateVelocityMovement__m_process_1__pO")
+(defn OscillateVelocityMovement__m_process_1__pO [this p_layer]
+  (let-do [l_layer 0l jret 0l jx 0l]
+    (set! l_layer p_layer)
+    (ignore (BasicConstantVelocityMovement__m_process_1__hO this l_layer))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (if (jt (jb (Long.< (OscillateVelocityMovement__uget_oscillate this) (OscillateVelocityMovement__uget_oscillateMin this))))
+          (ignore (OscillateVelocityMovement__uset_oscillatePositive this 1l))
+          (when (jt (jb (Long.> (OscillateVelocityMovement__uget_oscillate this) (OscillateVelocityMovement__uget_oscillateMax this))))
+            (ignore (OscillateVelocityMovement__uset_oscillatePositive this 0l))))
+        (if (jt (OscillateVelocityMovement__uget_oscillatePositive this))
+          (do
+            (ignore (OscillateVelocityMovement__uset_oscillate this (ji (Long.+ (OscillateVelocityMovement__uget_oscillate this) 1l))))
+            (ignore (jm_addint_1__hI (jm_getVelocityXBasicDecimalP_0 (jm_getVelocityProperties_0 this)) 2000l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))
+          (do
+            (ignore (OscillateVelocityMovement__uset_oscillate this (ji (Long.- (OscillateVelocityMovement__uget_oscillate this) 1l))))
+            (ignore (jm_subtractint_1__hI (jm_getVelocityXBasicDecimalP_0 (jm_getVelocityProperties_0 this)) 2000l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

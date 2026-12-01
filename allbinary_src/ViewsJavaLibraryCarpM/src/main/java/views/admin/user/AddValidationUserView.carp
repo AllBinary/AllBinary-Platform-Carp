@@ -1,0 +1,239 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.admin.user
+; jclass AddValidationUserView extends HttpContextView implements ValidationComponentInterface
+; jfield AddValidationUserView logUtil user
+(def AddValidationUserView__sinit 0l)
+(register AddValidationUserView__clinit (Fn [] Long) "AddValidationUserView__clinit")
+(defn AddValidationUserView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AddValidationUserView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AddValidationUserView__sinit 1l)
+        (ignore (HttpContextView__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__initFields (Fn [Long] Long) "AddValidationUserView__initFields")
+(defn AddValidationUserView__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AddValidationUserView__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__init_1 (Fn [Long Long] Long) "AddValidationUserView__init_1")
+(defn AddValidationUserView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (HttpContextView__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AddValidationUserView__initFields this))
+        (ignore (AddValidationUserView__uset_user this (NewUserFactory__s_getInstance_1__hO l_transformInfoInterface)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__new_1 (Fn [Long] Long) "AddValidationUserView__new_1")
+(defn AddValidationUserView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AddValidationUserView__clinit))
+    (set! this (jnew jcid_AddValidationUserView jsize_AddValidationUserView))
+    (ignore (AddValidationUserView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__m_isValid_0 (Fn [Long] Long) "AddValidationUserView__m_isValid_0")
+(defn AddValidationUserView__m_isValid_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jb (not (Long.= (jm_getUser_1__hS (UserEntityFactory__s_getInstance_0) (jm_getUserName_0 (AddValidationUserView__uget_user this))) 0l))))
+          (do
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_putF_3__hSOS (AddValidationUserView__uget_logUtil this) (jr_str "User already in existance.") this (jgetf_IS_VALID (AddValidationUserView__uget_commonStrings this))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (jm_isValid_0 (AddValidationUserView__uget_user this)) 0l)))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (AddValidationUserView__uget_logUtil this) (jr_str "Failed to validate") this (jgetf_IS_VALID (AddValidationUserView__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__m_validationInfo_0 (Fn [Long] Long) "AddValidationUserView__m_validationInfo_0")
+(defn AddValidationUserView__m_validationInfo_0 [this]
+  (let-do [l_stringBuffer 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= (jm_getUser_1__hS (UserEntityFactory__s_getInstance_0) (jm_getUserName_0 (AddValidationUserView__uget_user this))) 0l))))
+            (do
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (AddValidationUserView__uget_logUtil this) (jr_str "User already exists") this (jr_str "validationInfo()")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jr_str "The User Name you selected is already in use.<br/>  Please select another User Name.<br />")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= (jm_isValid_0 (AddValidationUserView__uget_user this)) 0l)))
+            (do
+              (ignore (jm_append_1__hU l_stringBuffer (jm_validationInfo_0 (AddValidationUserView__uget_user this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_toString_0 l_stringBuffer))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (AddValidationUserView__uget_logUtil this) (jr_str "Failed to generate validation error info") this (jr_str "validationInfo()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jr_str "Error Getting Validation Info"))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__m_toValidationInfoDoc_0 (Fn [Long] Long) "AddValidationUserView__m_toValidationInfoDoc_0")
+(defn AddValidationUserView__m_toValidationInfoDoc_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__m_toValidationInfoNode_1__pO (Fn [Long Long] Long) "AddValidationUserView__m_toValidationInfoNode_1__pO")
+(defn AddValidationUserView__m_toValidationInfoNode_1__pO [this p_document]
+  (let-do [l_document 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__m_view_0 (Fn [Long] Long) "AddValidationUserView__m_view_0")
+(defn AddValidationUserView__m_view_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jm_view_1__hO (ValidationOnlyTempUtil__s_getInstance_0) this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AddValidationUserView__m_getTransformInfoInterface_0 (Fn [Long] Long) "AddValidationUserView__m_getTransformInfoInterface_0")
+(defn AddValidationUserView__m_getTransformInfoInterface_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (HttpContextView__m_getTransformInfoInterface_0 this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

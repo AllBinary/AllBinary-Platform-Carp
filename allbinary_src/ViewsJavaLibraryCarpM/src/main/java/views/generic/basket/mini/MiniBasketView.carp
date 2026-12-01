@@ -1,0 +1,244 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.generic.basket.mini
+; jclass MiniBasketView extends HttpStoreComponentView implements DomNodeInterface
+; jfield MiniBasketView logUtil
+(def MiniBasketView__sinit 0l)
+(register MiniBasketView__clinit (Fn [] Long) "MiniBasketView__clinit")
+(defn MiniBasketView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MiniBasketView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MiniBasketView__sinit 1l)
+        (ignore (HttpStoreComponentView__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MiniBasketView__initFields (Fn [Long] Long) "MiniBasketView__initFields")
+(defn MiniBasketView__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (MiniBasketView__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MiniBasketView__init_1 (Fn [Long Long] Long) "MiniBasketView__init_1")
+(defn MiniBasketView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (HttpStoreComponentView__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MiniBasketView__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MiniBasketView__new_1 (Fn [Long] Long) "MiniBasketView__new_1")
+(defn MiniBasketView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MiniBasketView__clinit))
+    (set! this (jnew jcid_MiniBasketView jsize_MiniBasketView))
+    (ignore (MiniBasketView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MiniBasketView__m_toXmlNode_1__pO (Fn [Long Long] Long) "MiniBasketView__m_toXmlNode_1__pO")
+(defn MiniBasketView__m_toXmlNode_1__pO [this p_document]
+  (let-do [l_document 0l l_basketInterface 0l l_basketNode 0l l_totalNumberNode 0l l_totalNumberTextNode 0l l_totalWeightNode 0l l_totalWeightTextNode 0l l_subTotalNode 0l l_subTotalTextNode 0l l_e 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_basketInterface (jm_getBasket_0 (jm_getOrder_0 (jm_getWeblisketSession_0 this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_basketNode (jm_createElement_1__hS l_document (BasketData__sget_BASKET)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_totalNumberNode (jm_createElement_1__hS l_document (SearchData__sget_TOTAL_NUMBER_ITEMS)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_totalNumberTextNode (jm_createTextNode_1__hS l_document (jm_toString_0 (jm_getNumberOfItems_0 l_basketInterface))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hO l_totalNumberNode l_totalNumberTextNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_totalWeightNode (jm_createElement_1__hS l_document (BasketData__sget_TOTALWEIGHT)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_totalWeightTextNode (jm_createTextNode_1__hS l_document (jm_toString_0 (jm_getTotalWeight_0 l_basketInterface))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hO l_totalWeightNode l_totalWeightTextNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_subTotalNode (jm_createElement_1__hS l_document (BasketData__sget_SUBTOTAL)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_subTotalTextNode (jm_createTextNode_1__hS l_document (jm_toString_0 (jm_getSubTotal_0 l_basketInterface))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hO l_subTotalNode l_subTotalTextNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hO l_basketNode l_totalNumberNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hO l_basketNode l_totalWeightNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hO l_basketNode l_subTotalNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_basketNode)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_XSLLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (MiniBasketView__uget_logUtil this) (jgetf_FAILURE (MiniBasketView__uget_commonStrings this)) this (jr_str "toXmlNode") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MiniBasketView__m_addDomNodeInterfaces_0 (Fn [Long] Long) "MiniBasketView__m_addDomNodeInterfaces_0")
+(defn MiniBasketView__m_addDomNodeInterfaces_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_addDomNodeInterface_1__hO this this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MiniBasketView__m_view_0 (Fn [Long] Long) "MiniBasketView__m_view_0")
+(defn MiniBasketView__m_view_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_addDomNodeInterfaces_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (HttpStoreComponentView__m_view_0 this))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (MiniBasketView__uget_logUtil this) (jgetf_EXCEPTION (MiniBasketView__uget_commonStrings this)) this (jr_str "view()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

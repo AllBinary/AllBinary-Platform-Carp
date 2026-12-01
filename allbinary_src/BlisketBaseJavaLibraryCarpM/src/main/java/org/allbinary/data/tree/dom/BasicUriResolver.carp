@@ -1,0 +1,274 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.data.tree.dom
+; jclass BasicUriResolver extends Object implements URIResolver
+; jfield BasicUriResolver logUtil uriResolverStrings extension
+(def BasicUriResolver__sinit 0l)
+(register BasicUriResolver__clinit (Fn [] Long) "BasicUriResolver__clinit")
+(defn BasicUriResolver__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicUriResolver__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicUriResolver__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicUriResolver__initFields (Fn [Long] Long) "BasicUriResolver__initFields")
+(defn BasicUriResolver__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicUriResolver__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicUriResolver__uset_uriResolverStrings this (URIResolverStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicUriResolver__init_1 (Fn [Long Long] Long) "BasicUriResolver__init_1")
+(defn BasicUriResolver__init_1 [this p_extension]
+  (let-do [l_extension 0l jret 0l jx 0l]
+    (set! l_extension p_extension)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicUriResolver__initFields this))
+        (ignore (BasicUriResolver__uset_extension this l_extension))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicUriResolver__new_1 (Fn [Long] Long) "BasicUriResolver__new_1")
+(defn BasicUriResolver__new_1 [p_extension]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicUriResolver__clinit))
+    (set! this (jnew jcid_BasicUriResolver jsize_BasicUriResolver))
+    (ignore (BasicUriResolver__init_1 this p_extension))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicUriResolver__m_getExtension_0 (Fn [Long] Long) "BasicUriResolver__m_getExtension_0")
+(defn BasicUriResolver__m_getExtension_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicUriResolver__uget_extension this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicUriResolver__m_resolve_2__pSS (Fn [Long Long Long] Long) "BasicUriResolver__m_resolve_2__pSS")
+(defn BasicUriResolver__m_resolve_2__pSS [this p_href p_base]
+  (let-do [l_href 0l l_base 0l l_stringBuffer 0l l_abPath 0l l_e 0l jret 0l jx 0l]
+    (set! l_href p_href)
+    (set! l_base p_base)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (URLGLOBALS__s_getMainPath_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_XSLPATH (FREEBLISKET_PATH_GLOBALS__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer l_href))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_abPath (AbFilePath__new_1 (jm_toString_0 l_stringBuffer)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_XMLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_ATTEMPT (BasicUriResolver__uget_uriResolverStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer l_href))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_BASE (BasicUriResolver__uget_uriResolverStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer l_base))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_NEW_PATH (BasicUriResolver__uget_uriResolverStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jm_toString_0 l_abPath)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_NOTE (BasicUriResolver__uget_uriResolverStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_XSLPATH (FREEBLISKET_PATH_GLOBALS__s_getInstance_0))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_URL_GLOBAL (BasicUriResolver__uget_uriResolverStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (jgetf_REQUIRED_EXTENSION (BasicUriResolver__uget_uriResolverStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_append_1__hS l_stringBuffer (BasicUriResolver__uget_extension this)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_putF_3__hSOS (BasicUriResolver__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jgetf_RESOLVE (BasicUriResolver__uget_uriResolverStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (StreamSource__new_1 (jm_getInputStream_1__hO (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0))) l_abPath)))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (if (and (not (Long.= jexc 0l)) (jr_catch jcid_TransformerException))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jthrow l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (jthrow (TransformerException__new_1 l_e)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicUriResolver__m_toString_0 (Fn [Long] Long) "BasicUriResolver__m_toString_0")
+(defn BasicUriResolver__m_toString_0 [this]
+  (let-do [l_stringBuffer 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (URLGLOBALS__s_getMainPath_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_XSLPATH (FREEBLISKET_PATH_GLOBALS__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_IMPORT_URL (BasicUriResolver__uget_uriResolverStrings this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_toString_0 l_stringBuffer))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! jret (jr_str "BasicUriResolver - Does not work without webapp path should be changed"))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

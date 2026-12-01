@@ -1,0 +1,214 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.layer.hud.basic.life
+; jclass LivesHudWidget extends BasicHud implements PaintableInterface
+; jfield LivesHudWidget lifeInterface xArray animationInterface
+(def LivesHudWidget__sinit 0l)
+(register LivesHudWidget__clinit (Fn [] Long) "LivesHudWidget__clinit")
+(defn LivesHudWidget__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= LivesHudWidget__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! LivesHudWidget__sinit 1l)
+        (ignore (BasicHud__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LivesHudWidget__initFields (Fn [Long] Long) "LivesHudWidget__initFields")
+(defn LivesHudWidget__initFields [this]
+  0l)
+(register LivesHudWidget__init_4 (Fn [Long Long Long Long Long] Long) "LivesHudWidget__init_4")
+(defn LivesHudWidget__init_4 [this p_animationInterface p_lifeInterface p_location p_direction]
+  (let-do [l_animationInterface 0l l_lifeInterface 0l l_location 0l l_direction 0l l_size 0l jret 0l jx 0l]
+    (set! l_animationInterface p_animationInterface)
+    (set! l_lifeInterface p_lifeInterface)
+    (set! l_location p_location)
+    (set! l_direction p_direction)
+    (ignore (BasicHud__init_4 this l_location l_direction 2l (jgetf_WHITE (BasicColorFactory__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LivesHudWidget__initFields this))
+        (ignore (LivesHudWidget__uset_lifeInterface this l_lifeInterface))
+        (set! l_size (jm_getMaxlives_0 (jm_getLifeInterface_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LivesHudWidget__uset_xArray this (jr_newArray l_size)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LivesHudWidget__uset_animationInterface this l_animationInterface))
+        (ignore (LivesHudWidget__uset_updateMaxWidth this (ji (Long.* (jm_getMaxlives_0 (LivesHudWidget__uget_lifeInterface this)) 16l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LivesHudWidget__uset_updateMaxHeight this 16l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LivesHudWidget__new_4 (Fn [Long Long Long Long] Long) "LivesHudWidget__new_4")
+(defn LivesHudWidget__new_4 [p_animationInterface p_lifeInterface p_location p_direction]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (LivesHudWidget__clinit))
+    (set! this (jnew jcid_LivesHudWidget jsize_LivesHudWidget))
+    (ignore (LivesHudWidget__init_4 this p_animationInterface p_lifeInterface p_location p_direction))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register LivesHudWidget__m_updateMeasurement_1__pO (Fn [Long Long] Long) "LivesHudWidget__m_updateMeasurement_1__pO")
+(defn LivesHudWidget__m_updateMeasurement_1__pO [this p_graphics]
+  (let-do [l_graphics 0l l_maxLives 0l l_index 0l jfirst_N69809 false jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (ignore (BasicHud__m_updateMeasurement_1__hO this l_graphics))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_maxLives (jm_getMaxlives_0 (jm_getLifeInterface_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N69809 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69809)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69809 false)
+            (when (not (jt (jb (Long.< l_index l_maxLives))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset (LivesHudWidget__uget_xArray this) l_index (ji (Long.+ (jm_getX_0 this) (ji (Long.* l_index 16l))))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LivesHudWidget__m_onDisplayChangeEvent_1__pO (Fn [Long Long] Long) "LivesHudWidget__m_onDisplayChangeEvent_1__pO")
+(defn LivesHudWidget__m_onDisplayChangeEvent_1__pO [this p_displayChangeEvent]
+  (let-do [l_displayChangeEvent 0l jret 0l jx 0l]
+    (set! l_displayChangeEvent p_displayChangeEvent)
+    (ignore (BasicHud__m_onDisplayChangeEvent_1__hO this l_displayChangeEvent))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LivesHudWidget__uset_myFontProcessor this (LivesHudWidget__uget_updateMyFontProcessor this)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LivesHudWidget__m_setX_1__pI (Fn [Long Long] Long) "LivesHudWidget__m_setX_1__pI")
+(defn LivesHudWidget__m_setX_1__pI [this p_x]
+  (let-do [l_x 0l jret 0l jx 0l]
+    (set! l_x p_x)
+    (ignore (BasicHud__m_setX_1__hI this l_x))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LivesHudWidget__uset_myFontProcessor this (LivesHudWidget__uget_updateMyFontProcessor this)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LivesHudWidget__m_paint_1__pO (Fn [Long Long] Long) "LivesHudWidget__m_paint_1__pO")
+(defn LivesHudWidget__m_paint_1__pO [this p_graphics]
+  (let-do [l_graphics 0l l_index 0l jfirst_N70275 false jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (ignore (jm_process_1__hO (LivesHudWidget__uget_myFontProcessor this) l_graphics))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (jm_get_0 (jm_getLifeInterface_0 this)))
+        (set! jfirst_N70275 true)
+        (while (Long.= jx 0l)
+          (do
+            (set! jfirst_N70275 false)
+            (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_paintXY_3__hOII (LivesHudWidget__uget_animationInterface this) l_graphics (jr_aget (LivesHudWidget__uget_xArray this) l_index) (jm_getY_0 this)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LivesHudWidget__m_paintThreed_1__pO (Fn [Long Long] Long) "LivesHudWidget__m_paintThreed_1__pO")
+(defn LivesHudWidget__m_paintThreed_1__pO [this p_graphics]
+  (let-do [l_graphics 0l]
+    (set! l_graphics p_graphics)
+    0l))
+(register LivesHudWidget__m_getLifeInterface_0 (Fn [Long] Long) "LivesHudWidget__m_getLifeInterface_0")
+(defn LivesHudWidget__m_getLifeInterface_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (LivesHudWidget__uget_lifeInterface this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

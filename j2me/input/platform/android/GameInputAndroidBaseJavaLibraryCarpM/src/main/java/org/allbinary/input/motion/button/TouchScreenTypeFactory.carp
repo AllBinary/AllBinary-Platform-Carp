@@ -1,0 +1,184 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.motion.button
+; jclass TouchScreenTypeFactory extends Object
+(def TouchScreenTypeFactory__sinit 0l)
+(def TouchScreenTypeFactory__sv_instance 0l)
+(register TouchScreenTypeFactory__sget_instance (Fn [] Long) "TouchScreenTypeFactory__sget_instance")
+(defn TouchScreenTypeFactory__sget_instance []
+  (do
+    (ignore (TouchScreenTypeFactory__clinit))
+    TouchScreenTypeFactory__sv_instance))
+(register TouchScreenTypeFactory__sset_instance (Fn [Long] Long) "TouchScreenTypeFactory__sset_instance")
+(defn TouchScreenTypeFactory__sset_instance [v]
+  (do
+    (ignore (TouchScreenTypeFactory__clinit))
+    (set! TouchScreenTypeFactory__sv_instance v)
+    v))
+(register TouchScreenTypeFactory__clinit (Fn [] Long) "TouchScreenTypeFactory__clinit")
+(defn TouchScreenTypeFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TouchScreenTypeFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TouchScreenTypeFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! TouchScreenTypeFactory__sv_instance (TouchScreenTypeFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TouchScreenTypeFactory__initFields (Fn [Long] Long) "TouchScreenTypeFactory__initFields")
+(defn TouchScreenTypeFactory__initFields [this]
+  0l)
+(register TouchScreenTypeFactory__init_0 (Fn [Long] Long) "TouchScreenTypeFactory__init_0")
+(defn TouchScreenTypeFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (TouchScreenTypeFactory__initFields this))
+        (set! jx 1l)))
+    jret))
+(register TouchScreenTypeFactory__new_0 (Fn [] Long) "TouchScreenTypeFactory__new_0")
+(defn TouchScreenTypeFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TouchScreenTypeFactory__clinit))
+    (set! this (jnew jcid_TouchScreenTypeFactory jsize_TouchScreenTypeFactory))
+    (ignore (TouchScreenTypeFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TouchScreenTypeFactory__s_getInstance_0 (Fn [] Long) "TouchScreenTypeFactory__s_getInstance_0")
+(defn TouchScreenTypeFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (TouchScreenTypeFactory__clinit))
+    (set! jret (TouchScreenTypeFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TouchScreenTypeFactory__m_update_1__pO (Fn [Long Long] Long) "TouchScreenTypeFactory__m_update_1__pO")
+(defn TouchScreenTypeFactory__m_update_1__pO [this p_activity]
+  (let-do [l_activity 0l l_commonStrings 0l l_touchScreenFactory 0l l_touchScreenTypesFactory 0l l_configuration 0l l_touchScreen 0l jret 0l jx 0l]
+    (set! l_activity p_activity)
+    (set! l_commonStrings (CommonStrings__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_touchScreenFactory (TouchScreenFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_touchScreenTypesFactory (TouchScreenTypesFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_configuration (jm_getConfiguration_0 (jm_getResources_0 l_activity)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_touchScreen (jgetf_touchscreen l_configuration))
+        (if (jt (jb (Long.= l_touchScreen (Configuration__sget_TOUCHSCREEN_FINGER))))
+          (do
+            (ignore (jm_setTouchScreenType_1__hU l_touchScreenFactory (jgetf_FINGER l_touchScreenTypesFactory)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (when (jt (jnot (jm_isTouch_0 l_touchScreenFactory)))
+                (do
+                  (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it") this (jgetf_PROCESS l_commonStrings)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_setTouch_1__hZ l_touchScreenFactory 1l))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))))))
+          (if (jt (jb (Long.= l_touchScreen (Configuration__sget_TOUCHSCREEN_STYLUS))))
+            (do
+              (ignore (jm_setTouchScreenType_1__hU l_touchScreenFactory (jgetf_STYLUS l_touchScreenTypesFactory)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (when (jt (jnot (jm_isTouch_0 l_touchScreenFactory)))
+                  (do
+                    (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Not Really Exception: This indicates that a touch screen does exist but is not API8 so we will try it") this (jgetf_PROCESS l_commonStrings)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_setTouch_1__hZ l_touchScreenFactory 1l))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))))))
+            (if (jt (jb (Long.= l_touchScreen (Configuration__sget_TOUCHSCREEN_NOTOUCH))))
+              (do
+                (ignore (jm_setTouchScreenType_1__hU l_touchScreenFactory (jgetf_NOTOUCH l_touchScreenTypesFactory)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))
+              (when (jt (jb (Long.= l_touchScreen (Configuration__sget_TOUCHSCREEN_UNDEFINED))))
+                (do
+                  (ignore (jm_setTouchScreenType_1__hU l_touchScreenFactory (jgetf_UNDEFINED l_touchScreenTypesFactory)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

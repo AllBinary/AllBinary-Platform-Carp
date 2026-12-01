@@ -1,0 +1,213 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai.tactical
+; jclass HorizontalManeuverAI extends BasicAI
+; jfield HorizontalManeuverAI currentRelativeAngle currentSpeed
+(def HorizontalManeuverAI__sinit 0l)
+(register HorizontalManeuverAI__clinit (Fn [] Long) "HorizontalManeuverAI__clinit")
+(defn HorizontalManeuverAI__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= HorizontalManeuverAI__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! HorizontalManeuverAI__sinit 1l)
+        (ignore (BasicAI__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HorizontalManeuverAI__initFields (Fn [Long] Long) "HorizontalManeuverAI__initFields")
+(defn HorizontalManeuverAI__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HorizontalManeuverAI__uset_currentRelativeAngle this 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HorizontalManeuverAI__init_2 (Fn [Long Long Long] Long) "HorizontalManeuverAI__init_2")
+(defn HorizontalManeuverAI__init_2 [this p_ownerLayerInterface p_gameInput]
+  (let-do [l_ownerLayerInterface 0l l_gameInput 0l jret 0l jx 0l]
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (ignore (BasicAI__init_2 this l_ownerLayerInterface l_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HorizontalManeuverAI__initFields this))
+        (ignore (HorizontalManeuverAI__uset_currentSpeed this 5l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HorizontalManeuverAI__new_2 (Fn [Long Long] Long) "HorizontalManeuverAI__new_2")
+(defn HorizontalManeuverAI__new_2 [p_ownerLayerInterface p_gameInput]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (HorizontalManeuverAI__clinit))
+    (set! this (jnew jcid_HorizontalManeuverAI jsize_HorizontalManeuverAI))
+    (ignore (HorizontalManeuverAI__init_2 this p_ownerLayerInterface p_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register HorizontalManeuverAI__m_processAI_1__pO (Fn [Long Long] Long) "HorizontalManeuverAI__m_processAI_1__pO")
+(defn HorizontalManeuverAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l l_ownerLayerInterface 0l l_x 0l jret 0l jx 0l]
+    (set! l_allBinaryLayerManager p_allBinaryLayerManager)
+    (set! l_ownerLayerInterface (jm_getOwnerLayerInterface_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_x (jm_getXP_0 l_ownerLayerInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.> (ji (Long.- (jm_getXP_0 l_ownerLayerInterface) (HorizontalManeuverAI__uget_currentSpeed this))) 0l))))
+        (do
+          (ignore (jm_reverse_0 this))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_drop_0 this))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> (ji (Long.+ (jm_getX2_0 l_ownerLayerInterface) (HorizontalManeuverAI__uget_currentSpeed this))) (jm_getLastWidth_0 (DisplayInfoSingleton__s_getInstance_0)))))
+        (do
+          (ignore (jm_reverse_0 this))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_accelerate_0 this))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_drop_0 this))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (if (jt (jb (Long.= (HorizontalManeuverAI__uget_currentRelativeAngle this) 0l)))
+          (set! l_x (ji (Long.+ l_x (HorizontalManeuverAI__uget_currentSpeed this))))
+          (when (jt (jb (Long.= (HorizontalManeuverAI__uget_currentRelativeAngle this) 180l)))
+            (set! l_x (ji (Long.- l_x (HorizontalManeuverAI__uget_currentSpeed this))))))
+        (ignore (jm_setPosition_3__hIII l_ownerLayerInterface l_x (jm_getYP_0 l_ownerLayerInterface) (jm_getZP_0 l_ownerLayerInterface)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= (HorizontalManeuverAI__uget_currentRelativeAngle this) 0l)))
+        (do
+          (ignore (BasicAI__m_processKeyAI_1__hI this (Canvas__sget_KEY_NUM0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (jt (jb (Long.= (HorizontalManeuverAI__uget_currentRelativeAngle this) 180l)))
+          (do
+            (ignore (BasicAI__m_processKeyAI_1__hI this (Canvas__sget_KEY_POUND)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HorizontalManeuverAI__m_reverse_0 (Fn [Long] Long) "HorizontalManeuverAI__m_reverse_0")
+(defn HorizontalManeuverAI__m_reverse_0 [this]
+  (do
+    (if (jt (jb (Long.= (HorizontalManeuverAI__uget_currentRelativeAngle this) 180l)))
+      (ignore (HorizontalManeuverAI__uset_currentRelativeAngle this 0l))
+      (when (jt (jb (Long.= (HorizontalManeuverAI__uget_currentRelativeAngle this) 0l)))
+        (ignore (HorizontalManeuverAI__uset_currentRelativeAngle this 180l))))
+    0l))
+(register HorizontalManeuverAI__m_accelerate_0 (Fn [Long] Long) "HorizontalManeuverAI__m_accelerate_0")
+(defn HorizontalManeuverAI__m_accelerate_0 [this]
+  (do
+    (when (jt (jb (Long.< (HorizontalManeuverAI__uget_currentSpeed this) 20l)))
+      (ignore (HorizontalManeuverAI__uset_currentSpeed this (ji (Long.+ (HorizontalManeuverAI__uget_currentSpeed this) 1l)))))
+    0l))
+(register HorizontalManeuverAI__m_drop_0 (Fn [Long] Long) "HorizontalManeuverAI__m_drop_0")
+(defn HorizontalManeuverAI__m_drop_0 [this]
+  (let-do [l_ownerLayerInterface 0l l_y 0l jret 0l jx 0l]
+    (set! l_ownerLayerInterface (jm_getOwnerLayerInterface_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_y (jm_getYP_0 l_ownerLayerInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> (ji (Long.+ (jm_getY2_0 l_ownerLayerInterface) (jm_getHeight_0 l_ownerLayerInterface))) (jm_getLastHeight_0 (DisplayInfoSingleton__s_getInstance_0)))))
+        (set! l_y 0l)
+        (do
+          (set! l_y (ji (Long.+ l_y (ji (Long.+ (jm_getHeight_0 l_ownerLayerInterface) 1l)))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setPosition_3__hIII l_ownerLayerInterface (jm_getXP_0 l_ownerLayerInterface) l_y (jm_getZP_0 l_ownerLayerInterface)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

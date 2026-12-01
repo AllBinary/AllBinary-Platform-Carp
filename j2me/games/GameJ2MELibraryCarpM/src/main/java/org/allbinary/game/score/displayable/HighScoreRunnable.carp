@@ -1,0 +1,161 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.score.displayable
+; jclass HighScoreRunnable extends ARunnable
+; jfield HighScoreRunnable highScoresCanvas
+(def HighScoreRunnable__sinit 0l)
+(register HighScoreRunnable__clinit (Fn [] Long) "HighScoreRunnable__clinit")
+(defn HighScoreRunnable__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= HighScoreRunnable__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! HighScoreRunnable__sinit 1l)
+        (ignore (ARunnable__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HighScoreRunnable__initFields (Fn [Long] Long) "HighScoreRunnable__initFields")
+(defn HighScoreRunnable__initFields [this]
+  0l)
+(register HighScoreRunnable__init_1 (Fn [Long Long] Long) "HighScoreRunnable__init_1")
+(defn HighScoreRunnable__init_1 [this p_highScoresCanvas]
+  (let-do [l_highScoresCanvas 0l jret 0l jx 0l]
+    (set! l_highScoresCanvas p_highScoresCanvas)
+    (ignore (ARunnable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HighScoreRunnable__initFields this))
+        (ignore (HighScoreRunnable__uset_highScoresCanvas this l_highScoresCanvas))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HighScoreRunnable__new_1 (Fn [Long] Long) "HighScoreRunnable__new_1")
+(defn HighScoreRunnable__new_1 [p_highScoresCanvas]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (HighScoreRunnable__clinit))
+    (set! this (jnew jcid_HighScoreRunnable jsize_HighScoreRunnable))
+    (ignore (HighScoreRunnable__init_1 this p_highScoresCanvas))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register HighScoreRunnable__m_run_0 (Fn [Long] Long) "HighScoreRunnable__m_run_0")
+(defn HighScoreRunnable__m_run_0 [this]
+  (let-do [l_commonStrings 0l l_logUtil 0l l_highScoresCanvas 0l l_isHTML 0l l_stringMaker 0l l_systemWrapper 0l l_currentTimeMillis 0l l_e 0l jret 0l jx 0l]
+    (set! l_commonStrings (CommonStrings__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_logUtil (LogUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_highScoresCanvas (HighScoreRunnable__uget_highScoresCanvas this))
+        (while (Long.= jx 0l)
+          (do
+            (set! l_isHTML (J2MEUtil__s_isHTML_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (when (jt (jnot l_isHTML))
+                  (do
+                    (while (jt (jnot (jgetf_hasPainted l_highScoresCanvas)))
+                      ())
+                    (ignore (jsetf_hasPainted l_highScoresCanvas 0l))))
+                (set! l_stringMaker (StringMaker__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_systemWrapper (ABSystemWrapper__s_getInstance_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_currentTimeMillis (jm_currentTimeMillis_0 l_systemWrapper))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS l_logUtil (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS l_stringMaker (jr_str "HighScoresCanvas - Request repaint to be sure: ")) l_currentTimeMillis)) this (jgetf_RUN l_commonStrings)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_onChangeRepaint_1__hO (jgetf_repaintBehavior l_highScoresCanvas) l_highScoresCanvas))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (when (jt (jnot l_isHTML))
+                  (while (jt (jnot (jgetf_hasPainted l_highScoresCanvas)))
+                    ()))
+                (ignore (jm_delete_2__hII l_stringMaker 0l (jm_length_0 l_stringMaker)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS l_logUtil (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS l_stringMaker (jr_str "HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ")) l_currentTimeMillis)) this (jgetf_RUN l_commonStrings)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_executeUpdate_0 l_highScoresCanvas))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (jm_put_4__hSOSU l_logUtil (jgetf_EXCEPTION l_commonStrings) this (jgetf_RUN l_commonStrings) l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

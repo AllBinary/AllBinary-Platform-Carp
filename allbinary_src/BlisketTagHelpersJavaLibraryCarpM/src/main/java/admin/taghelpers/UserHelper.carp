@@ -1,0 +1,519 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage admin.taghelpers
+; jclass UserHelper extends Table
+; jfield UserHelper logUtil hashMap pageContext request path portion
+(def UserHelper__sinit 0l)
+(register UserHelper__clinit (Fn [] Long) "UserHelper__clinit")
+(defn UserHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= UserHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! UserHelper__sinit 1l)
+        (ignore (Table__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__initFields (Fn [Long] Long) "UserHelper__initFields")
+(defn UserHelper__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (UserHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__init_2 (Fn [Long Long Long] Long) "UserHelper__init_2")
+(defn UserHelper__init_2 [this p_hashMap p_pageContext]
+  (let-do [l_hashMap 0l l_pageContext 0l jret 0l jx 0l]
+    (set! l_hashMap p_hashMap)
+    (set! l_pageContext p_pageContext)
+    (ignore (Table__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UserHelper__initFields this))
+        (ignore (UserHelper__uset_hashMap this l_hashMap))
+        (ignore (UserHelper__uset_pageContext this l_pageContext))
+        (ignore (UserHelper__uset_request this (jm_getRequest_0 l_pageContext)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UserHelper__uset_path this (jr_concat (URLGLOBALS__s_getMainPath_0) (jgetf_XSLPATH (FREEBLISKET_PATH_GLOBALS__s_getInstance_0)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UserHelper__uset_portion this (Portion__new_1 l_hashMap)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__new_2 (Fn [Long Long] Long) "UserHelper__new_2")
+(defn UserHelper__new_2 [p_hashMap p_pageContext]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (UserHelper__clinit))
+    (set! this (jnew jcid_UserHelper jsize_UserHelper))
+    (ignore (UserHelper__init_2 this p_hashMap p_pageContext))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__m_delete_0 (Fn [Long] Long) "UserHelper__m_delete_0")
+(defn UserHelper__m_delete_0 [this]
+  (let-do [l_requestHashMap 0l l_userName 0l l_stringBuffer 0l l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_requestHashMap (jm_toHashMap_0 (RequestParams__new_1 (UserHelper__uget_request this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_userName (UserName__new_1 l_requestHashMap))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_deleteWhere_2__hSS (UserEntityFactory__s_getInstance_0) (UserData__sget_USERNAME) (jm_get_0 l_userName)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str "Successfully Removed the user with ")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (UserData__sget_USERNAME)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str "=")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jm_get_0 l_userName)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str " from to the user table")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jm_toString_0 l_stringBuffer))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (UserHelper__uget_logUtil this) l_success this (jr_str "delete()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_concat (jr_concat (jr_str "Failed to remove user with ") (UserData__sget_USERNAME)) (jr_str " from User table")))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UserHelper__uget_logUtil this) (jgetf_EXCEPTION (UserHelper__uget_commonStrings this)) this (jr_str "delete()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__m_insert_0 (Fn [Long] Long) "UserHelper__m_insert_0")
+(defn UserHelper__m_insert_0 [this]
+  (let-do [l_userInterface 0l l_enable 0l l_values 0l l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_userInterface (NewUserFactory__s_getInstance_2__hOO (UserHelper__uget_request this) (UserHelper__uget_hashMap this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_enable (jm_get_1__hS (UserHelper__uget_hashMap this) (jgetf_ENABLE (EntryData__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_enable)))
+            (do
+              (ignore (jm_setEnable_1__hS l_userInterface l_enable))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_values (jm_toVector_0 l_userInterface))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_insert_1__hO (UserEntityFactory__s_getInstance_0) l_values))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jr_str "New User Successfully added to the Users Table"))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_putF_3__hSOS (UserHelper__uget_logUtil this) l_success this (jr_str "add()")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to add User"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UserHelper__uget_logUtil this) (jgetf_EXCEPTION (UserHelper__uget_commonStrings this)) this (jr_str "add()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__m_update_0 (Fn [Long] Long) "UserHelper__m_update_0")
+(defn UserHelper__m_update_0 [this]
+  (let-do [l_user 0l l_values 0l l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_user (NewUserFactory__s_getInstance_2__hOO (UserHelper__uget_request this) (UserHelper__uget_hashMap this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_values (jm_toHashMap_0 l_user))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_2__hSO (UserEntityFactory__s_getInstance_0) (jm_getUserName_0 l_user) l_values))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jr_str "New User Successfully added to the Users Table"))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_putF_3__hSOS (UserHelper__uget_logUtil this) l_success this (jr_str "update()")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to add User"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UserHelper__uget_logUtil this) (jgetf_EXCEPTION (UserHelper__uget_commonStrings this)) this (jr_str "update()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__m_drop_0 (Fn [Long] Long) "UserHelper__m_drop_0")
+(defn UserHelper__m_drop_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jm_dropTable_0 (UserEntityFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPER (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (UserHelper__uget_logUtil this) l_success this (jgetf_DROP (UserHelper__uget_commonStrings this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to drop user table"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UserHelper__uget_logUtil this) (jgetf_EXCEPTION (UserHelper__uget_commonStrings this)) this (jgetf_DROP (UserHelper__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__m_create_0 (Fn [Long] Long) "UserHelper__m_create_0")
+(defn UserHelper__m_create_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jm_createTable_0 (UserEntityFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPER (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (UserHelper__uget_logUtil this) l_success this (jr_str "create()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to create user table"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UserHelper__uget_logUtil this) (jgetf_EXCEPTION (UserHelper__uget_commonStrings this)) this (jr_str "create()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__m_restore_0 (Fn [Long] Long) "UserHelper__m_restore_0")
+(defn UserHelper__m_restore_0 [this]
+  (let-do [l_success 0l l_result 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Restore Successful"))
+        (set! l_result (jm_restoreTable_2__hUO (AbSqlTableUtil__s_getInstance_0) (UserEntityFactory__s_getInstance_0) (UserHelper__uget_portion this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (UserHelper__uget_logUtil this) l_success this (jr_str "restore()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_result)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to restore backup"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UserHelper__uget_logUtil this) (jgetf_EXCEPTION (UserHelper__uget_commonStrings this)) this (jr_str "restore()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register UserHelper__m_backup_0 (Fn [Long] Long) "UserHelper__m_backup_0")
+(defn UserHelper__m_backup_0 [this]
+  (let-do [l_success 0l l_result 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Restore Successful"))
+        (set! l_result (jm_backupTable_1__hU (AbSqlTableUtil__s_getInstance_0) (UserEntityFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPER (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (UserHelper__uget_logUtil this) l_success this (jr_str "backup()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_result)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to make backup"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (UserHelper__uget_logUtil this) (jgetf_EXCEPTION (UserHelper__uget_commonStrings this)) this (jr_str "backup()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

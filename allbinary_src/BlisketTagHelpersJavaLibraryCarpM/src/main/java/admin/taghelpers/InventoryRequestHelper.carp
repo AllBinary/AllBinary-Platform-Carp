@@ -1,0 +1,324 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage admin.taghelpers
+; jclass InventoryRequestHelper extends ModifyTable
+; jfield InventoryRequestHelper logUtil basicItemData itemInterface
+(def InventoryRequestHelper__sinit 0l)
+(register InventoryRequestHelper__clinit (Fn [] Long) "InventoryRequestHelper__clinit")
+(defn InventoryRequestHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= InventoryRequestHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! InventoryRequestHelper__sinit 1l)
+        (ignore (ModifyTable__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventoryRequestHelper__initFields (Fn [Long] Long) "InventoryRequestHelper__initFields")
+(defn InventoryRequestHelper__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (InventoryRequestHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InventoryRequestHelper__uset_basicItemData this (BasicItemData__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventoryRequestHelper__init_2 (Fn [Long Long Long] Long) "InventoryRequestHelper__init_2")
+(defn InventoryRequestHelper__init_2 [this p_propertiesHashMap p_pageContext]
+  (let-do [l_propertiesHashMap 0l l_pageContext 0l l_inventoryTag 0l l_itemView 0l jret 0l jx 0l]
+    (set! l_propertiesHashMap p_propertiesHashMap)
+    (set! l_pageContext p_pageContext)
+    (ignore (ModifyTable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InventoryRequestHelper__initFields this))
+        (set! l_inventoryTag (jm_get_1__hS l_propertiesHashMap (AbTagData__sget_PARENT)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_itemView (jm_getInventoryItemView_1__hO (InventoryItemViewParentTagHelper__s_getInstance_0) l_inventoryTag))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InventoryRequestHelper__uset_itemInterface this (jm_getItemInterface_0 l_itemView)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventoryRequestHelper__new_2 (Fn [Long Long] Long) "InventoryRequestHelper__new_2")
+(defn InventoryRequestHelper__new_2 [p_propertiesHashMap p_pageContext]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (InventoryRequestHelper__clinit))
+    (set! this (jnew jcid_InventoryRequestHelper jsize_InventoryRequestHelper))
+    (ignore (InventoryRequestHelper__init_2 this p_propertiesHashMap p_pageContext))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register InventoryRequestHelper__m_insert_0 (Fn [Long] Long) "InventoryRequestHelper__m_insert_0")
+(defn InventoryRequestHelper__m_insert_0 [this]
+  (let-do [l_dataMappingInterface 0l l_values 0l l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_dataMappingInterface (jm_getItemInterface_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_values (jm_toVector_0 l_dataMappingInterface))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_insert_1__hO (jm_getInventoryEntityInstance_0 (InventoryEntityFactory__s_getInstance_0)) l_values))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jr_str "Successfully Added Product"))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_putF_3__hSOS (InventoryRequestHelper__uget_logUtil this) l_success this (jr_str "insert()")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to add item to Inventory"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (InventoryRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (InventoryRequestHelper__uget_commonStrings this)) this (jr_str "insert()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventoryRequestHelper__m_delete_0 (Fn [Long] Long) "InventoryRequestHelper__m_delete_0")
+(defn InventoryRequestHelper__m_delete_0 [this]
+  (let-do [l_dataMappingInterface 0l l_id 0l l_stringBuffer 0l l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_dataMappingInterface (jm_getItemInterface_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_id (jm_getKey_0 l_dataMappingInterface))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_deleteWhere_2__hSS (jm_getInventoryEntityInstance_0 (InventoryEntityFactory__s_getInstance_0)) (jgetf_ID (InventoryRequestHelper__uget_basicItemData this)) l_id))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str "Successfully Removed the item with ")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jgetf_ID (InventoryRequestHelper__uget_basicItemData this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str "=")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer l_id))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_append_1__hS l_stringBuffer (jr_str " from to the Inventory table")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jm_toString_0 l_stringBuffer))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (InventoryRequestHelper__uget_logUtil this) l_success this (jgetf_DO_START_TAG (InventoryRequestHelper__uget_tagStrings this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to remove item with from Inventory"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (InventoryRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (InventoryRequestHelper__uget_commonStrings this)) this (jgetf_DO_START_TAG (InventoryRequestHelper__uget_tagStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventoryRequestHelper__m_update_0 (Fn [Long] Long) "InventoryRequestHelper__m_update_0")
+(defn InventoryRequestHelper__m_update_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_delete_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_insert_0 this))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jr_str "Item Successfully Updated"))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_putF_3__hSOS (InventoryRequestHelper__uget_logUtil this) l_success this (jr_str "update()")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed To Update Item"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (InventoryRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (InventoryRequestHelper__uget_commonStrings this)) this (jr_str "update()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InventoryRequestHelper__m_getItemInterface_0 (Fn [Long] Long) "InventoryRequestHelper__m_getItemInterface_0")
+(defn InventoryRequestHelper__m_getItemInterface_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (InventoryRequestHelper__uget_itemInterface this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

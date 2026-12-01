@@ -1,0 +1,194 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.content
+; jclass NotificationUtil extends Object
+; jfield NotificationUtil logUtil notificationManager notificationBuilder
+(def NotificationUtil__sinit 0l)
+(def NotificationUtil__sv_SINGLETON 0l)
+(register NotificationUtil__sget_SINGLETON (Fn [] Long) "NotificationUtil__sget_SINGLETON")
+(defn NotificationUtil__sget_SINGLETON []
+  (do
+    (ignore (NotificationUtil__clinit))
+    NotificationUtil__sv_SINGLETON))
+(register NotificationUtil__sset_SINGLETON (Fn [Long] Long) "NotificationUtil__sset_SINGLETON")
+(defn NotificationUtil__sset_SINGLETON [v]
+  (do
+    (ignore (NotificationUtil__clinit))
+    (set! NotificationUtil__sv_SINGLETON v)
+    v))
+(register NotificationUtil__clinit (Fn [] Long) "NotificationUtil__clinit")
+(defn NotificationUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= NotificationUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! NotificationUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! NotificationUtil__sv_SINGLETON (NotificationUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register NotificationUtil__initFields (Fn [Long] Long) "NotificationUtil__initFields")
+(defn NotificationUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (NotificationUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (NotificationUtil__uset_notificationManager this (jm_getSystemService_1__hU (jm_getContext_0 (ResourceUtil__s_getInstance_0)) (Context__sget_NOTIFICATION_SERVICE))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register NotificationUtil__s_getInstance_0 (Fn [] Long) "NotificationUtil__s_getInstance_0")
+(defn NotificationUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (NotificationUtil__clinit))
+    (set! jret (NotificationUtil__sget_SINGLETON))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register NotificationUtil__init_0 (Fn [Long] Long) "NotificationUtil__init_0")
+(defn NotificationUtil__init_0 [this]
+  (let-do [l_SDK_VERSION 0l jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (NotificationUtil__initFields this))
+        (set! l_SDK_VERSION (jm_getVersion_0 (AndroidInfoFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.> l_SDK_VERSION 22l)))
+        (do
+          (ignore (NotificationUtil__uset_notificationBuilder this (NotificationBuilderAPI23__new_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (ignore (NotificationUtil__uset_notificationBuilder this (NotificationBuilder__sget_NULL_NOTIFICATION_BUILDER)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register NotificationUtil__new_0 (Fn [] Long) "NotificationUtil__new_0")
+(defn NotificationUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (NotificationUtil__clinit))
+    (set! this (jnew jcid_NotificationUtil jsize_NotificationUtil))
+    (ignore (NotificationUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register NotificationUtil__m_notify_3__pOSS (Fn [Long Long Long Long] Long) "NotificationUtil__m_notify_3__pOSS")
+(defn NotificationUtil__m_notify_3__pOSS [this p_command p_resource p_message]
+  (let-do [l_command 0l l_resource 0l l_message 0l l_context 0l l_intent 0l l_integer 0l l_FLAG_IMMUTABLE 0l l_SDK_VERSION 0l l_pendingIntent 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_command p_command)
+    (set! l_resource p_resource)
+    (set! l_message p_message)
+    (set! l_context (jm_getContext_0 (ResourceUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_intent (jm_getIntent_1__hO (CommandUriAction__s_getInstance_0) l_command))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_integer (jm_getResourceId_1__hS (ResourceUtil__s_getInstance_0) l_resource))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_FLAG_IMMUTABLE (jishl 1l 26l))
+        (set! l_SDK_VERSION (jm_getVersion_0 (AndroidInfoFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_pendingIntent (PendingIntent__s_getActivity_4__hOIOI l_context 0l l_intent (if (jt (jb (Long.> l_SDK_VERSION 22l))) l_FLAG_IMMUTABLE 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= (NotificationUtil__uget_notificationBuilder this) 0l)))
+        (do
+          (set! l_commonStrings (CommonStrings__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_putF_3__hSOS (NotificationUtil__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_NOT_IMPLEMENTED l_commonStrings)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_build_5__hOOSOO (NotificationUtil__uget_notificationBuilder this) l_context l_command l_message l_integer l_pendingIntent))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

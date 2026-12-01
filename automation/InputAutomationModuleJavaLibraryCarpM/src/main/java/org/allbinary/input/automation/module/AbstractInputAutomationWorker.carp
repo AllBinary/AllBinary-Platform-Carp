@@ -1,0 +1,339 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.automation.module
+; jclass AbstractInputAutomationWorker extends Object implements RunnableInterface
+; jfield AbstractInputAutomationWorker logUtil commonStrings index running inputAutomationActionInterface captureWorkerInterface imageComparisonWorker motionRectanglesWorker captureThread
+(def AbstractInputAutomationWorker__sinit 0l)
+(register AbstractInputAutomationWorker__clinit (Fn [] Long) "AbstractInputAutomationWorker__clinit")
+(defn AbstractInputAutomationWorker__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbstractInputAutomationWorker__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbstractInputAutomationWorker__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__initFields (Fn [Long] Long) "AbstractInputAutomationWorker__initFields")
+(defn AbstractInputAutomationWorker__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbstractInputAutomationWorker__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbstractInputAutomationWorker__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__init_1 (Fn [Long Long] Long) "AbstractInputAutomationWorker__init_1")
+(defn AbstractInputAutomationWorker__init_1 [this p_inputAutomationActionInterface]
+  (let-do [l_inputAutomationActionInterface 0l jret 0l jx 0l]
+    (set! l_inputAutomationActionInterface p_inputAutomationActionInterface)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbstractInputAutomationWorker__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__new_1 (Fn [Long] Long) "AbstractInputAutomationWorker__new_1")
+(defn AbstractInputAutomationWorker__new_1 [p_inputAutomationActionInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbstractInputAutomationWorker__clinit))
+    (set! this (jnew jcid_AbstractInputAutomationWorker jsize_AbstractInputAutomationWorker))
+    (ignore (AbstractInputAutomationWorker__init_1 this p_inputAutomationActionInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_setThread_1__pO (Fn [Long Long] Long) "AbstractInputAutomationWorker__m_setThread_1__pO")
+(defn AbstractInputAutomationWorker__m_setThread_1__pO [this p_thread]
+  (let-do [l_thread 0l]
+    (set! l_thread p_thread)
+    0l))
+(register AbstractInputAutomationWorker__m_isRunning_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_isRunning_0")
+(defn AbstractInputAutomationWorker__m_isRunning_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbstractInputAutomationWorker__uget_running this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_setRunning_1__pZ (Fn [Long Long] Long) "AbstractInputAutomationWorker__m_setRunning_1__pZ")
+(defn AbstractInputAutomationWorker__m_setRunning_1__pZ [this p_running]
+  (let-do [l_running 0l]
+    (set! l_running p_running)
+    (ignore (AbstractInputAutomationWorker__uset_running this l_running))
+    0l))
+(register AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0")
+(defn AbstractInputAutomationWorker__m_isAnyDataWorkerRunning_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jb (and (jt (jb (not (Long.= (AbstractInputAutomationWorker__uget_captureThread this) 0l)))) (jt (jb (or (jt (jb (or (jt (jb (or (jt (jm_isAlive_0 (AbstractInputAutomationWorker__uget_captureThread this))) (jt (jm_isRunning_0 (jm_getCaptureWorker_0 this)))))) (jt (jm_isRunning_0 (jm_getMotionRectanglesWorker_0 this)))))) (jt (jm_isRunning_0 (jm_getImageComparisonWorker_0 this)))))))))
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_startDataWorkers_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_startDataWorkers_0")
+(defn AbstractInputAutomationWorker__m_startDataWorkers_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jnot (AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0 this)))
+      (do
+        (ignore (AbstractInputAutomationWorker__uset_captureThread this (Thread__new_1 (jm_getCaptureWorker_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_putF_3__hSOS (AbstractInputAutomationWorker__uget_logUtil this) (jr_concat (jr_str "Starting CaptureWorkers - Need more images - Thread State: ") (jm_toString_0 (jm_getState_0 (AbstractInputAutomationWorker__uget_captureThread this)))) this (jr_str "startCaptureWorkers")))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_start_0 (AbstractInputAutomationWorker__uget_captureThread this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_waitForDataWorkers_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_waitForDataWorkers_0")
+(defn AbstractInputAutomationWorker__m_waitForDataWorkers_0 [this]
+  (let-do [jret 0l jx 0l]
+    (while (and (Long.= jx 0l) (jt (AbstractInputAutomationWorker__u_isAnyDataWorkerRunning_0 this)))
+      (do
+        (ignore (jm_putF_3__hSOS (AbstractInputAutomationWorker__uget_logUtil this) (jr_str "Waiting") this (jgetf_RUN (AbstractInputAutomationWorker__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (Thread__s_sleep_1__hI 250l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_stopDataWorkers_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_stopDataWorkers_0")
+(defn AbstractInputAutomationWorker__m_stopDataWorkers_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_setRunning_1__hZ (jm_getCaptureWorker_0 this) 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_process_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_process_0")
+(defn AbstractInputAutomationWorker__m_process_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jthrow (RuntimeException__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_run_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_run_0")
+(defn AbstractInputAutomationWorker__m_run_0 [this]
+  (let-do [l_timeHelper 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (AbstractInputAutomationWorker__uget_logUtil this) (jgetf_START (AbstractInputAutomationWorker__uget_commonStrings this)) this (jgetf_RUN (AbstractInputAutomationWorker__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setRunning_1__hZ this 1l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_timeHelper (TimeDelayHelper__new_1 1000l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (while (and (Long.= jx 0l) (jt (jm_isRunning_0 this)))
+              (do
+                (ignore (jm_setStartTimeTNT_0 l_timeHelper))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_process_0 this))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (AbstractInputAutomationWorker__uset_index this (jladd (AbstractInputAutomationWorker__uget_index this) 1l)))
+                    (ignore (jm_putF_3__hSOS (AbstractInputAutomationWorker__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jgetf_ELAPSED (CommonLabels__s_getInstance_0)) (jr_strOfLong (jm_getElapsedTNT_0 l_timeHelper))) (jr_str " Index: ")) (jr_strOfLong (AbstractInputAutomationWorker__uget_index this))) this (jgetf_RUN (AbstractInputAutomationWorker__uget_commonStrings this))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_stopDataWorkers_0 this))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_waitForDataWorkers_0 this))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_putF_3__hSOS (AbstractInputAutomationWorker__uget_logUtil this) (jgetf_END (AbstractInputAutomationWorker__uget_commonStrings this)) this (jgetf_RUN (AbstractInputAutomationWorker__uget_commonStrings this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (AbstractInputAutomationWorker__uget_logUtil this) (jgetf_EXCEPTION (AbstractInputAutomationWorker__uget_commonStrings this)) this (jgetf_RUN (AbstractInputAutomationWorker__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_getInputAutomationActionInterface_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_getInputAutomationActionInterface_0")
+(defn AbstractInputAutomationWorker__m_getInputAutomationActionInterface_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbstractInputAutomationWorker__uget_inputAutomationActionInterface this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO (Fn [Long Long] Long) "AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO")
+(defn AbstractInputAutomationWorker__m_setInputAutomationActionInterface_1__pO [this p_inputAutomationActionInterface]
+  (let-do [l_inputAutomationActionInterface 0l]
+    (set! l_inputAutomationActionInterface p_inputAutomationActionInterface)
+    (ignore (AbstractInputAutomationWorker__uset_inputAutomationActionInterface this l_inputAutomationActionInterface))
+    0l))
+(register AbstractInputAutomationWorker__m_getCaptureWorker_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_getCaptureWorker_0")
+(defn AbstractInputAutomationWorker__m_getCaptureWorker_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbstractInputAutomationWorker__uget_captureWorkerInterface this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_setCaptureWorker_1__pO (Fn [Long Long] Long) "AbstractInputAutomationWorker__m_setCaptureWorker_1__pO")
+(defn AbstractInputAutomationWorker__m_setCaptureWorker_1__pO [this p_captureWorkerInterface]
+  (let-do [l_captureWorkerInterface 0l]
+    (set! l_captureWorkerInterface p_captureWorkerInterface)
+    (ignore (AbstractInputAutomationWorker__uset_captureWorkerInterface this l_captureWorkerInterface))
+    0l))
+(register AbstractInputAutomationWorker__m_getImageComparisonWorker_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_getImageComparisonWorker_0")
+(defn AbstractInputAutomationWorker__m_getImageComparisonWorker_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbstractInputAutomationWorker__uget_imageComparisonWorker this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO (Fn [Long Long] Long) "AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO")
+(defn AbstractInputAutomationWorker__m_setImageComparisonWorker_1__pO [this p_imageComparisonWorker]
+  (let-do [l_imageComparisonWorker 0l]
+    (set! l_imageComparisonWorker p_imageComparisonWorker)
+    (ignore (AbstractInputAutomationWorker__uset_imageComparisonWorker this l_imageComparisonWorker))
+    0l))
+(register AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0 (Fn [Long] Long) "AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0")
+(defn AbstractInputAutomationWorker__m_getMotionRectanglesWorker_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AbstractInputAutomationWorker__uget_motionRectanglesWorker this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO (Fn [Long Long] Long) "AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO")
+(defn AbstractInputAutomationWorker__m_setMotionRectanglesWorker_1__pO [this p_motionRectanglesWorker]
+  (let-do [l_motionRectanglesWorker 0l]
+    (set! l_motionRectanglesWorker p_motionRectanglesWorker)
+    (ignore (AbstractInputAutomationWorker__uset_motionRectanglesWorker this l_motionRectanglesWorker))
+    0l))
+

@@ -1,0 +1,234 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.bundle.logic.system.loader
+; jclass CryptService extends Object
+; jfield CryptService logUtil commonStrings abCryptUtil
+(def CryptService__sinit 0l)
+(register CryptService__clinit (Fn [] Long) "CryptService__clinit")
+(defn CryptService__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CryptService__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CryptService__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CryptService__initFields (Fn [Long] Long) "CryptService__initFields")
+(defn CryptService__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (CryptService__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CryptService__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CryptService__uset_abCryptUtil this (AbCryptUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CryptService__init_0 (Fn [Long] Long) "CryptService__init_0")
+(defn CryptService__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CryptService__initFields this))
+        (ignore (jm_init_2__hUS (Globals__s_getInstance_0) (jm_getClassLoader_0 (jr_classNameOf this)) (jr_str "./")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (CryptService__uget_logUtil this) (jr_concat (jr_str "Set Globals: ") (URLGLOBALS__s_getWebappPath_0)) this (jgetf_CONSTRUCTOR (CryptService__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CryptService__new_0 (Fn [] Long) "CryptService__new_0")
+(defn CryptService__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CryptService__clinit))
+    (set! this (jnew jcid_CryptService jsize_CryptService))
+    (ignore (CryptService__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register CryptService__m_getDecryptedInputStream_3__pOSO (Fn [Long Long Long Long] Long) "CryptService__m_getDecryptedInputStream_3__pOSO")
+(defn CryptService__m_getDecryptedInputStream_3__pOSO [this p_abeClientInformation p_name p_inputStream]
+  (let-do [l_abeClientInformation 0l l_name 0l l_inputStream 0l l_key 0l l_decrypted 0l l_e 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_name p_name)
+    (set! l_inputStream p_inputStream)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_key (jm_getKey_2__hOS (AbKeys__s_getInstance_0) l_abeClientInformation l_name))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_decrypted (jm_decrypt_2__hOS (CryptService__uget_abCryptUtil this) l_inputStream l_key))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (ByteArrayInputStream__new_1 l_decrypted))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (if (and (not (Long.= jexc 0l)) (jr_catch jcid_LicensingException))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_showLicenseDialog_2__hOU this l_abeClientInformation l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (ignore (jm_showLicenseDialog_2__hOU this l_abeClientInformation l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CryptService__m_showLicenseDialog_2__pOO (Fn [Long Long Long] Long) "CryptService__m_showLicenseDialog_2__pOO")
+(defn CryptService__m_showLicenseDialog_2__pOO [this p_abeClientInformation p_e]
+  (let-do [l_abeClientInformation 0l l_e 0l l_basicTextJDialog 0l l_abeLicenseInterface 0l l_e2 0l l_e3 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_e p_e)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_put_4__hSOSO (CryptService__uget_logUtil this) (jgetf_EXCEPTION (CryptService__uget_commonStrings this)) this (jgetf_INIT (CryptService__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_basicTextJDialog (BasicTextJDialog__new_1 (jm_getMessage_0 l_e)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (while (Long.= jx 0l)
+              (do
+                (set! l_abeLicenseInterface (jm_getLicenseInstance_1__hO (AbeLicenseInterfaceFactory__s_getInstance_0) l_abeClientInformation))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (not (Long.= l_abeLicenseInterface (AbeNoLicense__s_getInstance_0)))))
+                    (when (jt (jm_isValid_0 l_abeLicenseInterface))
+                      (do
+                        (ignore (jm_setText_1__hS l_basicTextJDialog (jr_str "Subscription Invalid")))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 0l)
+                  (set! jx 2l))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (and (not (Long.= jexc 0l)) (jr_catch jcid_LicensingException))
+              (do
+                (set! l_e2 jexc)
+                (set! jexc 0l)
+                (ignore (jm_put_4__hSOSU (CryptService__uget_logUtil this) (jgetf_EXCEPTION (CryptService__uget_commonStrings this)) this (jgetf_INIT (CryptService__uget_commonStrings this)) l_e2))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (set! jx 2l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_addCloseListener_1__hO l_basicTextJDialog (ExitCloseListener__new_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setVisible_1__hZ l_basicTextJDialog 1l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e3 jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (CryptService__uget_logUtil this) (jgetf_EXCEPTION (CryptService__uget_commonStrings this)) this (jgetf_INIT (CryptService__uget_commonStrings this)) l_e3))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

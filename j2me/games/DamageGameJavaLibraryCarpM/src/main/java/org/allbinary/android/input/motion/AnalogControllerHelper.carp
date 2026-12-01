@@ -1,0 +1,178 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.android.input.motion
+; jclass AnalogControllerHelper extends Object
+; jfield AnalogControllerHelper reduceTimeFactor SCALE_VALUE rightTimeElapsedHelper leftTimeElapsedHelper downTimeElapsedHelper upTimeElapsedHelper
+(def AnalogControllerHelper__sinit 0l)
+(register AnalogControllerHelper__clinit (Fn [] Long) "AnalogControllerHelper__clinit")
+(defn AnalogControllerHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AnalogControllerHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AnalogControllerHelper__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AnalogControllerHelper__initFields (Fn [Long] Long) "AnalogControllerHelper__initFields")
+(defn AnalogControllerHelper__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AnalogControllerHelper__uset_SCALE_VALUE this (jgetf_SCALE_VALUE (AnalogControllerConfigurationFactory__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AnalogControllerHelper__uset_rightTimeElapsedHelper this (TimeDelayHelper__new_1 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AnalogControllerHelper__uset_leftTimeElapsedHelper this (TimeDelayHelper__new_1 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AnalogControllerHelper__uset_downTimeElapsedHelper this (TimeDelayHelper__new_1 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AnalogControllerHelper__uset_upTimeElapsedHelper this (TimeDelayHelper__new_1 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AnalogControllerHelper__init_1 (Fn [Long Long] Long) "AnalogControllerHelper__init_1")
+(defn AnalogControllerHelper__init_1 [this p_reduceTimeFactor]
+  (let-do [l_reduceTimeFactor 0l jret 0l jx 0l]
+    (set! l_reduceTimeFactor p_reduceTimeFactor)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AnalogControllerHelper__initFields this))
+        (ignore (AnalogControllerHelper__uset_reduceTimeFactor this l_reduceTimeFactor))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AnalogControllerHelper__new_1 (Fn [Long] Long) "AnalogControllerHelper__new_1")
+(defn AnalogControllerHelper__new_1 [p_reduceTimeFactor]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AnalogControllerHelper__clinit))
+    (set! this (jnew jcid_AnalogControllerHelper jsize_AnalogControllerHelper))
+    (ignore (AnalogControllerHelper__init_1 this p_reduceTimeFactor))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AnalogControllerHelper__m_right_2__pOI (Fn [Long Long Long] Long) "AnalogControllerHelper__m_right_2__pOI")
+(defn AnalogControllerHelper__m_right_2__pOI [this p_collidableDestroyableDamageableLayer p_xAnalogValue]
+  (let-do [l_collidableDestroyableDamageableLayer 0l l_xAnalogValue 0l jret 0l jx 0l]
+    (set! l_collidableDestroyableDamageableLayer p_collidableDestroyableDamageableLayer)
+    (set! l_xAnalogValue p_xAnalogValue)
+    (ignore (jsetf_delay (AnalogControllerHelper__uget_rightTimeElapsedHelper this) (jishr (ji (Long.- (AnalogControllerHelper__uget_SCALE_VALUE this) l_xAnalogValue)) (AnalogControllerHelper__uget_reduceTimeFactor this))))
+    (when (jt (jm_isTimeTNT_0 (AnalogControllerHelper__uget_rightTimeElapsedHelper this)))
+      (do
+        (ignore (jm_right_0 l_collidableDestroyableDamageableLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AnalogControllerHelper__m_left_2__pOI (Fn [Long Long Long] Long) "AnalogControllerHelper__m_left_2__pOI")
+(defn AnalogControllerHelper__m_left_2__pOI [this p_collidableDestroyableDamageableLayer p_xAnalogValue]
+  (let-do [l_collidableDestroyableDamageableLayer 0l l_xAnalogValue 0l jret 0l jx 0l]
+    (set! l_collidableDestroyableDamageableLayer p_collidableDestroyableDamageableLayer)
+    (set! l_xAnalogValue p_xAnalogValue)
+    (ignore (jsetf_delay (AnalogControllerHelper__uget_leftTimeElapsedHelper this) (jishr (ji (Long.+ (AnalogControllerHelper__uget_SCALE_VALUE this) l_xAnalogValue)) (AnalogControllerHelper__uget_reduceTimeFactor this))))
+    (when (jt (jm_isTimeTNT_0 (AnalogControllerHelper__uget_leftTimeElapsedHelper this)))
+      (do
+        (ignore (jm_left_0 l_collidableDestroyableDamageableLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AnalogControllerHelper__m_up_2__pOI (Fn [Long Long Long] Long) "AnalogControllerHelper__m_up_2__pOI")
+(defn AnalogControllerHelper__m_up_2__pOI [this p_collidableDestroyableDamageableLayer p_xAnalogValue]
+  (let-do [l_collidableDestroyableDamageableLayer 0l l_xAnalogValue 0l jret 0l jx 0l]
+    (set! l_collidableDestroyableDamageableLayer p_collidableDestroyableDamageableLayer)
+    (set! l_xAnalogValue p_xAnalogValue)
+    (ignore (jsetf_delay (AnalogControllerHelper__uget_upTimeElapsedHelper this) (jishr (ji (Long.- (AnalogControllerHelper__uget_SCALE_VALUE this) l_xAnalogValue)) (AnalogControllerHelper__uget_reduceTimeFactor this))))
+    (when (jt (jm_isTimeTNT_0 (AnalogControllerHelper__uget_upTimeElapsedHelper this)))
+      (do
+        (ignore (jm_up_0 l_collidableDestroyableDamageableLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AnalogControllerHelper__m_down_2__pOI (Fn [Long Long Long] Long) "AnalogControllerHelper__m_down_2__pOI")
+(defn AnalogControllerHelper__m_down_2__pOI [this p_collidableDestroyableDamageableLayer p_xAnalogValue]
+  (let-do [l_collidableDestroyableDamageableLayer 0l l_xAnalogValue 0l jret 0l jx 0l]
+    (set! l_collidableDestroyableDamageableLayer p_collidableDestroyableDamageableLayer)
+    (set! l_xAnalogValue p_xAnalogValue)
+    (ignore (jsetf_delay (AnalogControllerHelper__uget_downTimeElapsedHelper this) (jishr (ji (Long.+ (AnalogControllerHelper__uget_SCALE_VALUE this) l_xAnalogValue)) (AnalogControllerHelper__uget_reduceTimeFactor this))))
+    (when (jt (jm_isTimeTNT_0 (AnalogControllerHelper__uget_downTimeElapsedHelper this)))
+      (do
+        (ignore (jm_down_0 l_collidableDestroyableDamageableLayer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

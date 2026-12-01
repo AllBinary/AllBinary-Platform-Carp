@@ -1,0 +1,117 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai.scroller
+; jclass TimedFireAI extends BasicAI
+; jfield TimedFireAI maxFireDelayTimeHelper delay
+(def TimedFireAI__sinit 0l)
+(def TimedFireAI__sv_TIME 0l)
+(register TimedFireAI__sget_TIME (Fn [] Long) "TimedFireAI__sget_TIME")
+(defn TimedFireAI__sget_TIME []
+  (do
+    (ignore (TimedFireAI__clinit))
+    TimedFireAI__sv_TIME))
+(register TimedFireAI__sset_TIME (Fn [Long] Long) "TimedFireAI__sset_TIME")
+(defn TimedFireAI__sset_TIME [v]
+  (do
+    (ignore (TimedFireAI__clinit))
+    (set! TimedFireAI__sv_TIME v)
+    v))
+(register TimedFireAI__clinit (Fn [] Long) "TimedFireAI__clinit")
+(defn TimedFireAI__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TimedFireAI__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TimedFireAI__sinit 1l)
+        (ignore (BasicAI__clinit))
+        (set! TimedFireAI__sv_TIME (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 1l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimedFireAI__initFields (Fn [Long] Long) "TimedFireAI__initFields")
+(defn TimedFireAI__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (TimedFireAI__uset_maxFireDelayTimeHelper this (TimeDelayHelper__new_1 0l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimedFireAI__init_3 (Fn [Long Long Long Long] Long) "TimedFireAI__init_3")
+(defn TimedFireAI__init_3 [this p_delay p_ownerLayerInterface p_gameInput]
+  (let-do [l_delay 0l l_ownerLayerInterface 0l l_gameInput 0l jret 0l jx 0l]
+    (set! l_delay p_delay)
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (ignore (BasicAI__init_2 this l_ownerLayerInterface l_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TimedFireAI__initFields this))
+        (ignore (TimedFireAI__uset_delay this l_delay))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimedFireAI__new_3 (Fn [Long Long Long] Long) "TimedFireAI__new_3")
+(defn TimedFireAI__new_3 [p_delay p_ownerLayerInterface p_gameInput]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TimedFireAI__clinit))
+    (set! this (jnew jcid_TimedFireAI jsize_TimedFireAI))
+    (ignore (TimedFireAI__init_3 this p_delay p_ownerLayerInterface p_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TimedFireAI__m_processAI_1__pO (Fn [Long Long] Long) "TimedFireAI__m_processAI_1__pO")
+(defn TimedFireAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l l_timeFiredInterface 0l jret 0l jx 0l]
+    (set! l_allBinaryLayerManager p_allBinaryLayerManager)
+    (set! l_timeFiredInterface (jm_getOwnerLayerInterface_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (and (jt (jm_isTime_1__hL (TimedFireAI__uget_maxFireDelayTimeHelper this) (jgetf_startTime (GameTickTimeDelayHelperFactory__s_getInstance_0)))) (jt (jb (Long.< (jladd (jm_getLastFireTime_0 l_timeFiredInterface) (jgetf_delay (TimedFireAI__uget_maxFireDelayTimeHelper this))) (jm_getStartTime_0 (TimedFireAI__uget_maxFireDelayTimeHelper this))))))))
+        (do
+          (ignore (BasicAI__m_processKeyAI_1__hI this (Canvas__sget_KEY_NUM1)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (ignore (jsetf_delay (TimedFireAI__uget_maxFireDelayTimeHelper this) (TimedFireAI__uget_delay this)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

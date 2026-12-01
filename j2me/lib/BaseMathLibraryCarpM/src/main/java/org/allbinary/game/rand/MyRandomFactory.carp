@@ -1,0 +1,529 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.rand
+; jclass MyRandomFactory extends Object
+; jfield MyRandomFactory mathUtil rand
+(def MyRandomFactory__sinit 0l)
+(def MyRandomFactory__sv_instance 0l)
+(register MyRandomFactory__sget_instance (Fn [] Long) "MyRandomFactory__sget_instance")
+(defn MyRandomFactory__sget_instance []
+  (do
+    (ignore (MyRandomFactory__clinit))
+    MyRandomFactory__sv_instance))
+(register MyRandomFactory__sset_instance (Fn [Long] Long) "MyRandomFactory__sset_instance")
+(defn MyRandomFactory__sset_instance [v]
+  (do
+    (ignore (MyRandomFactory__clinit))
+    (set! MyRandomFactory__sv_instance v)
+    v))
+(register MyRandomFactory__clinit (Fn [] Long) "MyRandomFactory__clinit")
+(defn MyRandomFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MyRandomFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MyRandomFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! MyRandomFactory__sv_instance (MyRandomFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__initFields (Fn [Long] Long) "MyRandomFactory__initFields")
+(defn MyRandomFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (MyRandomFactory__uset_mathUtil this (MathUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__s_getInstance_0 (Fn [] Long) "MyRandomFactory__s_getInstance_0")
+(defn MyRandomFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (MyRandomFactory__clinit))
+    (set! jret (MyRandomFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__init_0 (Fn [Long] Long) "MyRandomFactory__init_0")
+(defn MyRandomFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MyRandomFactory__initFields this))
+        (ignore (MyRandomFactory__uset_rand this (Random__new_1 (System__s_currentTimeMillis_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__new_0 (Fn [] Long) "MyRandomFactory__new_0")
+(defn MyRandomFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MyRandomFactory__clinit))
+    (set! this (jnew jcid_MyRandomFactory jsize_MyRandomFactory))
+    (ignore (MyRandomFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__m_setSeed_1__pL (Fn [Long Long] Long) "MyRandomFactory__m_setSeed_1__pL")
+(defn MyRandomFactory__m_setSeed_1__pL [this p_seed]
+  (let-do [l_seed 0l jret 0l jx 0l]
+    (set! l_seed p_seed)
+    (ignore (MyRandomFactory__uset_rand this (Random__new_1 l_seed)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__m_getNextInt_1__pI (Fn [Long Long] Long) "MyRandomFactory__m_getNextInt_1__pI")
+(defn MyRandomFactory__m_getNextInt_1__pI [this p_range]
+  (let-do [l_range 0l l_div 0l jret 0l jx 0l]
+    (set! l_range p_range)
+    (set! l_div (ji (Long.+ (jidiv (Integer__sget_MAX_VALUE) l_range) 1l)))
+    (set! jret (jidiv (jm_nextInt_0 (MyRandomFactory__uget_rand this)) l_div))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__m_getAbsoluteNextInt_1__pI (Fn [Long Long] Long) "MyRandomFactory__m_getAbsoluteNextInt_1__pI")
+(defn MyRandomFactory__m_getAbsoluteNextInt_1__pI [this p_range]
+  (let-do [l_range 0l jret 0l jx 0l]
+    (set! l_range p_range)
+    (set! jret (jm_abs_1__hI (MyRandomFactory__uget_mathUtil this) (jm_getNextInt_1__hI this l_range)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__m_getAbsoluteNextIntAllowZero_1__pI (Fn [Long Long] Long) "MyRandomFactory__m_getAbsoluteNextIntAllowZero_1__pI")
+(defn MyRandomFactory__m_getAbsoluteNextIntAllowZero_1__pI [this p_range]
+  (let-do [l_range 0l jret 0l jx 0l]
+    (set! l_range p_range)
+    (if (jt (jb (Long.= l_range 0l)))
+      (do
+        (set! jret 0l)
+        (set! jx 1l))
+      (do
+        (set! jret (jm_abs_1__hI (MyRandomFactory__uget_mathUtil this) (jm_getNextInt_1__hI this l_range)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__m_shuffle_1__pA (Fn [Long Long] Long) "MyRandomFactory__m_shuffle_1__pA")
+(defn MyRandomFactory__m_shuffle_1__pA [this p_intArray]
+  (let-do [l_intArray 0l jret 0l jx 0l]
+    (set! l_intArray p_intArray)
+    (ignore (jm_shuffleTotal_2__hAI this l_intArray (ji (Long.* (jr_alen l_intArray) 7l))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__m_shuffleTotal_2__pAI (Fn [Long Long Long] Long) "MyRandomFactory__m_shuffleTotal_2__pAI")
+(defn MyRandomFactory__m_shuffleTotal_2__pAI [this p_intArray p_shuffleTotal]
+  (let-do [l_intArray 0l l_shuffleTotal 0l l_size 0l l_randomIndex 0l l_randomIndex2 0l l_value 0l l_index 0l jfirst_N68038 false jret 0l jx 0l]
+    (set! l_intArray p_intArray)
+    (set! l_shuffleTotal p_shuffleTotal)
+    (set! l_size (jr_alen l_intArray))
+    (set! l_randomIndex 0l)
+    (set! l_randomIndex2 0l)
+    (set! l_value 0l)
+    (set! l_index 0l)
+    (set! jfirst_N68038 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N68038)
+          (set! l_index (ji (Long.+ l_index 1l))))
+        (set! jfirst_N68038 false)
+        (when (not (jt (jb (Long.< l_index l_shuffleTotal))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_randomIndex (jm_getAbsoluteNextIntAllowZero_1__hI this l_size))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_randomIndex2 (jm_getAbsoluteNextIntAllowZero_1__hI this l_size))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_value (jr_aget l_intArray l_randomIndex))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_intArray l_randomIndex (jr_aget l_intArray l_randomIndex2)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_intArray l_randomIndex2 l_value))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__m_shuffle2_2__pAA (Fn [Long Long Long] Long) "MyRandomFactory__m_shuffle2_2__pAA")
+(defn MyRandomFactory__m_shuffle2_2__pAA [this p_intArray p_intArray2]
+  (let-do [l_intArray 0l l_intArray2 0l jret 0l jx 0l]
+    (set! l_intArray p_intArray)
+    (set! l_intArray2 p_intArray2)
+    (ignore (jm_shuffle2Total_3__hAAI this l_intArray l_intArray2 (ji (Long.* (jr_alen l_intArray) 7l))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__m_shuffle2Total_3__pAAI (Fn [Long Long Long Long] Long) "MyRandomFactory__m_shuffle2Total_3__pAAI")
+(defn MyRandomFactory__m_shuffle2Total_3__pAAI [this p_intArray p_intArray2 p_shuffleTotal]
+  (let-do [l_intArray 0l l_intArray2 0l l_shuffleTotal 0l l_size 0l l_randomIndex 0l l_randomIndex2 0l l_value 0l l_value2 0l l_index 0l jfirst_N68683 false jret 0l jx 0l]
+    (set! l_intArray p_intArray)
+    (set! l_intArray2 p_intArray2)
+    (set! l_shuffleTotal p_shuffleTotal)
+    (set! l_size (jr_alen l_intArray))
+    (set! l_randomIndex 0l)
+    (set! l_randomIndex2 0l)
+    (set! l_value 0l)
+    (set! l_value2 0l)
+    (set! l_index 0l)
+    (set! jfirst_N68683 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N68683)
+          (set! l_index (ji (Long.+ l_index 1l))))
+        (set! jfirst_N68683 false)
+        (when (not (jt (jb (Long.< l_index l_shuffleTotal))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_randomIndex (jm_getAbsoluteNextIntAllowZero_1__hI this l_size))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_randomIndex2 (jm_getAbsoluteNextIntAllowZero_1__hI this l_size))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_value (jr_aget l_intArray l_randomIndex))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_value2 (jr_aget l_intArray2 l_randomIndex))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_intArray l_randomIndex (jr_aget l_intArray l_randomIndex2)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_intArray l_randomIndex2 l_value))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_intArray2 l_randomIndex (jr_aget l_intArray2 l_randomIndex2)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_intArray2 l_randomIndex2 l_value2))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MyRandomFactory__s_main_1__pA (Fn [Long] Long) "MyRandomFactory__s_main_1__pA")
+(defn MyRandomFactory__s_main_1__pA [p_args]
+  (let-do [l_args 0l l_randomFactory 0l l_stringBuilder 0l l_commonSeps 0l l_size2 0l l_index 0l jfirst_N69370 false l_intArray 0l l_intArray2 0l l_size 0l jfirst_N69761 false jfirst_N69948 false jfirst_N70182 false l_found 0l jfirst_N70400 false l_index2 0l jfirst_N70429 false jret 0l jx 0l]
+    (ignore (MyRandomFactory__clinit))
+    (set! l_args p_args)
+    (set! l_randomFactory (MyRandomFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringBuilder (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_commonSeps (CommonSeps__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size2 100l)
+        (set! l_index 0l)
+        (set! jfirst_N69370 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69370)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69370 false)
+            (when (not (jt (jb (Long.< l_index l_size2))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS (jm_appendint_1__hI l_stringBuilder (jm_getAbsoluteNextInt_1__hI l_randomFactory 3l)) (jgetf_COMMA l_commonSeps)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_println (jm_toString_0 l_stringBuilder)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_delete_2__hII l_stringBuilder 0l (jm_length_0 l_stringBuilder)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_intArray (jr_newArray 52l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_intArray2 (jr_newArray 52l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_intArray))
+        (set! l_index 0l)
+        (set! jfirst_N69761 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69761)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69761 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_intArray l_index l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_intArray2 l_index l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_shuffle2_2__hAA l_randomFactory l_intArray l_intArray2))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N69948 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69948)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69948 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS (jm_appendint_1__hI l_stringBuilder (jr_aget l_intArray l_index)) (jgetf_COMMA l_commonSeps)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_println (jm_toString_0 l_stringBuilder)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_delete_2__hII l_stringBuilder 0l (jm_length_0 l_stringBuilder)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N70182 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N70182)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N70182 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS (jm_appendint_1__hI l_stringBuilder (jr_aget l_intArray2 l_index)) (jgetf_COMMA l_commonSeps)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_println (jm_toString_0 l_stringBuilder)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_found 0l)
+        (set! l_index 0l)
+        (set! jfirst_N70400 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N70400)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N70400 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_found 0l)
+                (set! l_index2 0l)
+                (set! jfirst_N70429 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (when (not jfirst_N70429)
+                      (set! l_index2 (ji (Long.+ l_index2 1l))))
+                    (set! jfirst_N70429 false)
+                    (when (not (jt (jb (Long.< l_index2 l_size))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (when (jt (jb (Long.= (jr_aget l_intArray l_index2) l_index)))
+                        (set! l_found 1l)))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jnot l_found))
+                (do
+                  (ignore (jthrow (RuntimeException__new_0)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,248 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.installer
+; jclass DeleteCloud extends Object
+; jfield DeleteCloud logUtil
+(def DeleteCloud__sinit 0l)
+(register DeleteCloud__clinit (Fn [] Long) "DeleteCloud__clinit")
+(defn DeleteCloud__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= DeleteCloud__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! DeleteCloud__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DeleteCloud__initFields (Fn [Long] Long) "DeleteCloud__initFields")
+(defn DeleteCloud__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (DeleteCloud__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DeleteCloud__init_0 (Fn [Long] Long) "DeleteCloud__init_0")
+(defn DeleteCloud__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DeleteCloud__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DeleteCloud__new_0 (Fn [] Long) "DeleteCloud__new_0")
+(defn DeleteCloud__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (DeleteCloud__clinit))
+    (set! this (jnew jcid_DeleteCloud jsize_DeleteCloud))
+    (ignore (DeleteCloud__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register DeleteCloud__m_delete_3__pSII (Fn [Long Long Long Long] Long) "DeleteCloud__m_delete_3__pSII")
+(defn DeleteCloud__m_delete_3__pSII [this p_prePath p_current p_total]
+  (let-do [l_prePath 0l l_current 0l l_total 0l l_stringBuffer 0l l_path 0l l_file 0l l_fileBasicArrayList 0l l_size 0l l_portion 0l l_start 0l l_end 0l l_nextFile 0l l_index 0l jfirst_N70285 false l_e 0l jret 0l jx 0l]
+    (set! l_prePath p_prePath)
+    (set! l_current p_current)
+    (set! l_total p_total)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jm_isType_1__hS (AbIOSystem__s_getInstance_0) (jr_str "com.vobject.appengine.java.io")))
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (URLGLOBALS__s_getWebappPath_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer l_prePath))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_path (AbPath__new_2 (jm_toString_0 l_stringBuffer) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_path))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_fileBasicArrayList (jm_search_2__hOZ (Directory__s_getInstance_0) l_file 1l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_size (jm_size_0 l_fileBasicArrayList))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str "Searched: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jm_toFileSystemString_0 l_path)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str " BasicArrayList: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendint_1__hI l_stringBuffer l_size))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_portion (ji (Long.+ (jidiv l_size l_total) 1l)))
+                (set! l_start (ji (Long.* l_portion l_current)))
+                (set! l_end (ji (Long.+ l_start l_portion)))
+                (when (jt (jb (Long.> l_end l_size)))
+                  (set! l_end l_size))
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str " Section: ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendint_1__hI l_stringBuffer l_start))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer (jr_str " - ")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendint_1__hI l_stringBuffer l_end))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS (DeleteCloud__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "initialize()")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_nextFile 0l)
+                (set! l_index l_start)
+                (set! jfirst_N70285 true)
+                (while (Long.= jx 0l)
+                  (do
+                    (when (not jfirst_N70285)
+                      (set! l_index (ji (Long.+ l_index 1l))))
+                    (set! jfirst_N70285 false)
+                    (when (not (jt (jb (Long.< l_index l_end))))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_nextFile (jm_get_1__hI l_fileBasicArrayList l_index))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (while (Long.= jx 0l)
+                          (do
+                            (when (jt (jb (Long.< (jm_indexOf_1__hS (jm_getPath_0 l_nextFile) (jgetf_FILE (FileUploadData__s_getInstance_0))) 0l)))
+                              (do
+                                (ignore (jm_delete_0 l_nextFile))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))))
+                            (when (Long.= jx 0l)
+                              (set! jx 2l))))
+                        (when (Long.= jx 2l) (set! jx 0l))
+                        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                          (do
+                            (set! l_e jexc)
+                            (set! jexc 0l)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_putF_3__hSOS (DeleteCloud__uget_logUtil this) (jr_str "Deleted Files From Cloud") this (jr_str "initialize()")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_put_4__hSOSU (DeleteCloud__uget_logUtil this) (jr_str "Unable to copy installer files into cloud") this (jr_str "initialize()") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

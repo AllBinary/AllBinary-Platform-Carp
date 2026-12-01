@@ -1,0 +1,125 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; *
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; *
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; *
+; * Created By: Travis Berthelot
+; * 
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.motion.button
+; jclass MultitouchReleaseHelper extends ReleaseHelper
+(def MultitouchReleaseHelper__sinit 0l)
+(register MultitouchReleaseHelper__clinit (Fn [] Long) "MultitouchReleaseHelper__clinit")
+(defn MultitouchReleaseHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MultitouchReleaseHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MultitouchReleaseHelper__sinit 1l)
+        (ignore (ReleaseHelper__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MultitouchReleaseHelper__initFields (Fn [Long] Long) "MultitouchReleaseHelper__initFields")
+(defn MultitouchReleaseHelper__initFields [this]
+  0l)
+(register MultitouchReleaseHelper__init_1 (Fn [Long Long] Long) "MultitouchReleaseHelper__init_1")
+(defn MultitouchReleaseHelper__init_1 [this p_touchButtonRecognizer]
+  (let-do [l_touchButtonRecognizer 0l jret 0l jx 0l]
+    (set! l_touchButtonRecognizer p_touchButtonRecognizer)
+    (ignore (ReleaseHelper__init_1 this l_touchButtonRecognizer))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MultitouchReleaseHelper__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MultitouchReleaseHelper__new_1 (Fn [Long] Long) "MultitouchReleaseHelper__new_1")
+(defn MultitouchReleaseHelper__new_1 [p_touchButtonRecognizer]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MultitouchReleaseHelper__clinit))
+    (set! this (jnew jcid_MultitouchReleaseHelper jsize_MultitouchReleaseHelper))
+    (ignore (MultitouchReleaseHelper__init_1 this p_touchButtonRecognizer))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MultitouchReleaseHelper__m_release_2__pOI (Fn [Long Long Long] Long) "MultitouchReleaseHelper__m_release_2__pOI")
+(defn MultitouchReleaseHelper__m_release_2__pOI [this p_touchButtonInput p_deviceId]
+  (let-do [l_touchButtonInput 0l l_deviceId 0l l_cancelTouchButtonInput 0l l_nextTouchButtonInput 0l l_gameKeyEvent 0l l_index 0l jfirst_N67291 false jret 0l jx 0l]
+    (set! l_touchButtonInput p_touchButtonInput)
+    (set! l_deviceId p_deviceId)
+    (set! l_cancelTouchButtonInput (jm_getCancel_1__hO (CancelTouchButtonInputFactory__s_getInstance_0) l_touchButtonInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_nextTouchButtonInput 0l)
+        (set! l_gameKeyEvent 0l)
+        (set! l_index (ji (Long.- (jm_size_0 (jgetf_currentlyPressedTouchButtonSingleton (MultitouchReleaseHelper__uget_touchButtonRecognizer this))) 1l)))
+        (set! jfirst_N67291 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N67291)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N67291 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_nextTouchButtonInput (jm_get_1__hI (jgetf_currentlyPressedTouchButtonSingleton (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= l_cancelTouchButtonInput l_nextTouchButtonInput)))
+                (do
+                  (set! l_gameKeyEvent (jm_getGameKeyEvent_0 l_nextTouchButtonInput))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_fireEvent_1__hO (jgetf_upGameKeyEventHandler (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_gameKeyEvent))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_fireEvent_1__hO (jm_getInstanceForDevice_1__hI (jgetf_upGameKeyEventHandler (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_deviceId) l_gameKeyEvent))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_removeAt_1__hI (jgetf_currentlyPressedTouchButtonSingleton (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_index))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

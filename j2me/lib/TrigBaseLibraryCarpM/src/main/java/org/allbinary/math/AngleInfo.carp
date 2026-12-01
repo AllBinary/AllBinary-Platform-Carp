@@ -1,0 +1,202 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.math
+; jclass AngleInfo extends Object
+; jfield AngleInfo angleIncrementInfo angle frameUtil
+(def AngleInfo__sinit 0l)
+(def AngleInfo__sv_ANGLE 0l)
+(register AngleInfo__sget_ANGLE (Fn [] Long) "AngleInfo__sget_ANGLE")
+(defn AngleInfo__sget_ANGLE []
+  (do
+    (ignore (AngleInfo__clinit))
+    AngleInfo__sv_ANGLE))
+(register AngleInfo__sset_ANGLE (Fn [Long] Long) "AngleInfo__sset_ANGLE")
+(defn AngleInfo__sset_ANGLE [v]
+  (do
+    (ignore (AngleInfo__clinit))
+    (set! AngleInfo__sv_ANGLE v)
+    v))
+(register AngleInfo__clinit (Fn [] Long) "AngleInfo__clinit")
+(defn AngleInfo__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AngleInfo__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AngleInfo__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AngleInfo__sv_ANGLE (jr_str "Angle: "))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AngleInfo__initFields (Fn [Long] Long) "AngleInfo__initFields")
+(defn AngleInfo__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AngleInfo__uset_angle this 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AngleInfo__uset_frameUtil this (FrameUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AngleInfo__s_getInstance_1__pI (Fn [Long] Long) "AngleInfo__s_getInstance_1__pI")
+(defn AngleInfo__s_getInstance_1__pI [p_angleIncrement]
+  (let-do [l_angleIncrement 0l jret 0l jx 0l]
+    (ignore (AngleInfo__clinit))
+    (set! l_angleIncrement p_angleIncrement)
+    (set! jret (AngleInfo__new_1 (jm_getAt_1__hI (AngleIncrementInfoFactory__s_getInstance_0) l_angleIncrement)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AngleInfo__init_1 (Fn [Long Long] Long) "AngleInfo__init_1")
+(defn AngleInfo__init_1 [this p_angleIncrementInfo]
+  (let-do [l_angleIncrementInfo 0l jret 0l jx 0l]
+    (set! l_angleIncrementInfo p_angleIncrementInfo)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AngleInfo__initFields this))
+        (ignore (AngleInfo__uset_angleIncrementInfo this l_angleIncrementInfo))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AngleInfo__new_1 (Fn [Long] Long) "AngleInfo__new_1")
+(defn AngleInfo__new_1 [p_angleIncrementInfo]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AngleInfo__clinit))
+    (set! this (jnew jcid_AngleInfo jsize_AngleInfo))
+    (ignore (AngleInfo__init_1 this p_angleIncrementInfo))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AngleInfo__m_adjustAngle_1__pI (Fn [Long Long] Long) "AngleInfo__m_adjustAngle_1__pI")
+(defn AngleInfo__m_adjustAngle_1__pI [this p_frame]
+  (let-do [l_frame 0l l_newAngle 0l jret 0l jx 0l]
+    (set! l_frame p_frame)
+    (set! l_newAngle (ji (Long.- (ji (Long.* (jm_getAngleIncrement_0 (AngleInfo__uget_angleIncrementInfo this)) l_frame)) 90l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setAngle_1__hI this (jr_i16 (jm_adjustAngleToFrameAngle_1__hI (AngleInfo__uget_frameUtil this) l_newAngle))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AngleInfo__m_getAngle_0 (Fn [Long] Long) "AngleInfo__m_getAngle_0")
+(defn AngleInfo__m_getAngle_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AngleInfo__uget_angle this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AngleInfo__m_setAngle_1__pI (Fn [Long Long] Long) "AngleInfo__m_setAngle_1__pI")
+(defn AngleInfo__m_setAngle_1__pI [this p_angle]
+  (let-do [l_angle 0l]
+    (set! l_angle p_angle)
+    (ignore (AngleInfo__uset_angle this l_angle))
+    0l))
+(register AngleInfo__m_getAngleIncrementInfo_0 (Fn [Long] Long) "AngleInfo__m_getAngleIncrementInfo_0")
+(defn AngleInfo__m_getAngleIncrementInfo_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (AngleInfo__uget_angleIncrementInfo this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AngleInfo__m_toString_0 (Fn [Long] Long) "AngleInfo__m_toString_0")
+(defn AngleInfo__m_toString_0 [this]
+  (let-do [l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (AngleInfo__sget_ANGLE)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendshort_1__hI l_stringBuffer (AngleInfo__uget_angle this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jgetf_SPACE (CommonSeps__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO (StringUtil__s_getInstance_0) (jm_getAngleIncrementInfo_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,190 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2006 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.layer
+; jclass TiledLayerUtil extends Object
+(def TiledLayerUtil__sinit 0l)
+(def TiledLayerUtil__sv_instance 0l)
+(register TiledLayerUtil__sget_instance (Fn [] Long) "TiledLayerUtil__sget_instance")
+(defn TiledLayerUtil__sget_instance []
+  (do
+    (ignore (TiledLayerUtil__clinit))
+    TiledLayerUtil__sv_instance))
+(register TiledLayerUtil__sset_instance (Fn [Long] Long) "TiledLayerUtil__sset_instance")
+(defn TiledLayerUtil__sset_instance [v]
+  (do
+    (ignore (TiledLayerUtil__clinit))
+    (set! TiledLayerUtil__sv_instance v)
+    v))
+(register TiledLayerUtil__clinit (Fn [] Long) "TiledLayerUtil__clinit")
+(defn TiledLayerUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TiledLayerUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TiledLayerUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! TiledLayerUtil__sv_instance (TiledLayerUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TiledLayerUtil__initFields (Fn [Long] Long) "TiledLayerUtil__initFields")
+(defn TiledLayerUtil__initFields [this]
+  0l)
+(register TiledLayerUtil__init_0 (Fn [Long] Long) "TiledLayerUtil__init_0")
+(defn TiledLayerUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (TiledLayerUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register TiledLayerUtil__new_0 (Fn [] Long) "TiledLayerUtil__new_0")
+(defn TiledLayerUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TiledLayerUtil__clinit))
+    (set! this (jnew jcid_TiledLayerUtil jsize_TiledLayerUtil))
+    (ignore (TiledLayerUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TiledLayerUtil__s_getInstance_0 (Fn [] Long) "TiledLayerUtil__s_getInstance_0")
+(defn TiledLayerUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (TiledLayerUtil__clinit))
+    (set! jret (TiledLayerUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII (Fn [Long Long Long Long Long] Long) "TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII")
+(defn TiledLayerUtil__m_keepOnBorderdMapX_4__pOIII [this p_terrainTiledLayer p_x p_width p_mapBorderBufferWidth]
+  (let-do [l_terrainTiledLayer 0l l_x 0l l_width 0l l_mapBorderBufferWidth 0l l_newX 0l l_maxRight 0l jret 0l jx 0l]
+    (set! l_terrainTiledLayer p_terrainTiledLayer)
+    (set! l_x p_x)
+    (set! l_width p_width)
+    (set! l_mapBorderBufferWidth p_mapBorderBufferWidth)
+    (set! l_newX l_x)
+    (set! l_maxRight (ji (Long.- (ji (Long.- (jm_getWidth_0 l_terrainTiledLayer) l_width)) l_mapBorderBufferWidth)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (when (jt (jb (Long.> (ji (Long.+ l_x l_width)) l_maxRight)))
+          (set! l_newX l_maxRight))
+        (when (jt (jb (Long.< l_x l_mapBorderBufferWidth)))
+          (set! l_newX l_mapBorderBufferWidth))
+        (set! jret l_newX)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII (Fn [Long Long Long Long Long] Long) "TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII")
+(defn TiledLayerUtil__m_keepOnBorderdMapY_4__pOIII [this p_terrainTiledLayer p_y p_height p_mapBorderBufferHeight]
+  (let-do [l_terrainTiledLayer 0l l_y 0l l_height 0l l_mapBorderBufferHeight 0l l_newY 0l l_maxBottom 0l jret 0l jx 0l]
+    (set! l_terrainTiledLayer p_terrainTiledLayer)
+    (set! l_y p_y)
+    (set! l_height p_height)
+    (set! l_mapBorderBufferHeight p_mapBorderBufferHeight)
+    (set! l_newY l_y)
+    (set! l_maxBottom (ji (Long.- (ji (Long.- (jm_getHeight_0 l_terrainTiledLayer) l_height)) l_mapBorderBufferHeight)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (when (jt (jb (Long.> (ji (Long.+ l_y l_height)) l_maxBottom)))
+          (set! l_newY l_maxBottom))
+        (when (jt (jb (Long.< l_y l_mapBorderBufferHeight)))
+          (set! l_newY l_mapBorderBufferHeight))
+        (set! jret l_newY)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TiledLayerUtil__m_keepOnMapX_3__pOII (Fn [Long Long Long Long] Long) "TiledLayerUtil__m_keepOnMapX_3__pOII")
+(defn TiledLayerUtil__m_keepOnMapX_3__pOII [this p_terrainTiledLayer p_x p_width]
+  (let-do [l_terrainTiledLayer 0l l_x 0l l_width 0l l_newX 0l l_maxRight 0l jret 0l jx 0l]
+    (set! l_terrainTiledLayer p_terrainTiledLayer)
+    (set! l_x p_x)
+    (set! l_width p_width)
+    (set! l_newX l_x)
+    (set! l_maxRight (ji (Long.- (jm_getWidth_0 l_terrainTiledLayer) l_width)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (when (jt (jb (not (Long.< l_x l_maxRight))))
+          (set! l_newX l_maxRight))
+        (when (jt (jb (Long.< l_x 0l)))
+          (set! l_newX 0l))
+        (set! jret l_newX)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TiledLayerUtil__m_keepOnMapY_3__pOII (Fn [Long Long Long Long] Long) "TiledLayerUtil__m_keepOnMapY_3__pOII")
+(defn TiledLayerUtil__m_keepOnMapY_3__pOII [this p_terrainTiledLayer p_y p_height]
+  (let-do [l_terrainTiledLayer 0l l_y 0l l_height 0l l_newY 0l l_maxBottom 0l jret 0l jx 0l]
+    (set! l_terrainTiledLayer p_terrainTiledLayer)
+    (set! l_y p_y)
+    (set! l_height p_height)
+    (set! l_newY l_y)
+    (set! l_maxBottom (ji (Long.- (jm_getHeight_0 l_terrainTiledLayer) l_height)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (when (jt (jb (not (Long.< l_y l_maxBottom))))
+          (set! l_newY l_maxBottom))
+        (when (jt (jb (Long.< l_y 0l)))
+          (set! l_newY 0l))
+        (set! jret l_newY)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

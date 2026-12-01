@@ -1,0 +1,532 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.time
+; jclass TimeTypeTest extends Object
+(def TimeTypeTest__sinit 0l)
+(register TimeTypeTest__clinit (Fn [] Long) "TimeTypeTest__clinit")
+(defn TimeTypeTest__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TimeTypeTest__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TimeTypeTest__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__initFields (Fn [Long] Long) "TimeTypeTest__initFields")
+(defn TimeTypeTest__initFields [this]
+  0l)
+(register TimeTypeTest__init_0 (Fn [Long] Long) "TimeTypeTest__init_0")
+(defn TimeTypeTest__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (TimeTypeTest__initFields this))
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__new_0 (Fn [] Long) "TimeTypeTest__new_0")
+(defn TimeTypeTest__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TimeTypeTest__clinit))
+    (set! this (jnew jcid_TimeTypeTest jsize_TimeTypeTest))
+    (ignore (TimeTypeTest__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__s_millisForHourLocal_1__pI (Fn [Long] Long) "TimeTypeTest__s_millisForHourLocal_1__pI")
+(defn TimeTypeTest__s_millisForHourLocal_1__pI [p_hour]
+  (let-do [l_hour 0l l_cal 0l jret 0l jx 0l]
+    (ignore (TimeTypeTest__clinit))
+    (set! l_hour p_hour)
+    (set! l_cal (Calendar__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_set_2__hII l_cal (Calendar__sget_HOUR_OF_DAY) l_hour))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_set_2__hII l_cal (Calendar__sget_MINUTE) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_set_2__hII l_cal (Calendar__sget_SECOND) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_set_2__hII l_cal (Calendar__sget_MILLISECOND) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getTimeInMillis_0 l_cal))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_isNight_returnsTrue_for_hours_less_than_6_0 (Fn [Long] Long) "TimeTypeTest__m_isNight_returnsTrue_for_hours_less_than_6_0")
+(defn TimeTypeTest__m_isNight_returnsTrue_for_hours_less_than_6_0 [this]
+  (let-do [jiterable_N67050 0l jiterator_N67050 0l l_h 0l l_util 0l jret 0l jx 0l]
+    (set! jiterable_N67050 (let-do [ja1 (jr_newArray 6l)]
+      (ignore (jr_aput ja1 0l 0l))
+      (ignore (jr_aput ja1 1l 1l))
+      (ignore (jr_aput ja1 2l 2l))
+      (ignore (jr_aput ja1 3l 3l))
+      (ignore (jr_aput ja1 4l 4l))
+      (ignore (jr_aput ja1 5l 5l))
+      ja1))
+    (set! jiterator_N67050 (jm_iterator_0 jiterable_N67050))
+    (while (and (Long.= jx 0l) (and (Long.= jexc 0l) (not (Long.= (jm_hasNext_0 jiterator_N67050) 0l))))
+      (do
+        (set! l_h (jm_next_0 jiterator_N67050))
+        (set! l_util (TestableTimeTypeUtil__new_1 l_h))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (Assertions__s_assertTrue_2__hZS (jm_isNight_0 l_util) (jr_concat (jr_str "Expected night for hour=") (jr_strOfLong l_h))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_isNight_returnsTrue_for_hours_greater_than_18_0 (Fn [Long] Long) "TimeTypeTest__m_isNight_returnsTrue_for_hours_greater_than_18_0")
+(defn TimeTypeTest__m_isNight_returnsTrue_for_hours_greater_than_18_0 [this]
+  (let-do [jiterable_N67272 0l jiterator_N67272 0l l_h 0l l_util 0l jret 0l jx 0l]
+    (set! jiterable_N67272 (let-do [ja1 (jr_newArray 5l)]
+      (ignore (jr_aput ja1 0l 19l))
+      (ignore (jr_aput ja1 1l 20l))
+      (ignore (jr_aput ja1 2l 21l))
+      (ignore (jr_aput ja1 3l 22l))
+      (ignore (jr_aput ja1 4l 23l))
+      ja1))
+    (set! jiterator_N67272 (jm_iterator_0 jiterable_N67272))
+    (while (and (Long.= jx 0l) (and (Long.= jexc 0l) (not (Long.= (jm_hasNext_0 jiterator_N67272) 0l))))
+      (do
+        (set! l_h (jm_next_0 jiterator_N67272))
+        (set! l_util (TestableTimeTypeUtil__new_1 l_h))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (Assertions__s_assertTrue_2__hZS (jm_isNight_0 l_util) (jr_concat (jr_str "Expected night for hour=") (jr_strOfLong l_h))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_isNight_returnsFalse_for_boundary_hours_6_and_18_0 (Fn [Long] Long) "TimeTypeTest__m_isNight_returnsFalse_for_boundary_hours_6_and_18_0")
+(defn TimeTypeTest__m_isNight_returnsFalse_for_boundary_hours_6_and_18_0 [this]
+  (let-do [jiterable_N67490 0l jiterator_N67490 0l l_h 0l l_util 0l jret 0l jx 0l]
+    (set! jiterable_N67490 (let-do [ja1 (jr_newArray 2l)]
+      (ignore (jr_aput ja1 0l 6l))
+      (ignore (jr_aput ja1 1l 18l))
+      ja1))
+    (set! jiterator_N67490 (jm_iterator_0 jiterable_N67490))
+    (while (and (Long.= jx 0l) (and (Long.= jexc 0l) (not (Long.= (jm_hasNext_0 jiterator_N67490) 0l))))
+      (do
+        (set! l_h (jm_next_0 jiterator_N67490))
+        (set! l_util (TestableTimeTypeUtil__new_1 l_h))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (Assertions__s_assertFalse_2__hZS (jm_isNight_0 l_util) (jr_concat (jr_str "Expected day for boundary hour=") (jr_strOfLong l_h))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_getNightOrDay_returns_expected_label_0 (Fn [Long] Long) "TimeTypeTest__m_getNightOrDay_returns_expected_label_0")
+(defn TimeTypeTest__m_getNightOrDay_returns_expected_label_0 [this]
+  (let-do [l_nightUtil 0l l_dayUtil 0l jret 0l jx 0l]
+    (set! l_nightUtil (TestableTimeTypeUtil__new_1 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Assertions__s_assertEquals_2__hSS (jgetf_NIGHT l_nightUtil) (jm_getNightOrDay_0 l_nightUtil)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_dayUtil (TestableTimeTypeUtil__new_1 12l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Assertions__s_assertEquals_2__hSS (jgetf_DAY l_dayUtil) (jm_getNightOrDay_0 l_dayUtil)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_getHourOfDay_long_converts_epoch_to_local_hour_0 (Fn [Long] Long) "TimeTypeTest__m_getHourOfDay_long_converts_epoch_to_local_hour_0")
+(defn TimeTypeTest__m_getHourOfDay_long_converts_epoch_to_local_hour_0 [this]
+  (let-do [l_util 0l jiterable_N67978 0l jiterator_N67978 0l l_h 0l l_millis 0l jret 0l jx 0l]
+    (set! l_util (TimeTypeUtil__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jiterable_N67978 (let-do [ja1 (jr_newArray 5l)]
+          (ignore (jr_aput ja1 0l 0l))
+          (ignore (jr_aput ja1 1l 6l))
+          (ignore (jr_aput ja1 2l 12l))
+          (ignore (jr_aput ja1 3l 18l))
+          (ignore (jr_aput ja1 4l 23l))
+          ja1))
+        (set! jiterator_N67978 (jm_iterator_0 jiterable_N67978))
+        (while (and (Long.= jx 0l) (and (Long.= jexc 0l) (not (Long.= (jm_hasNext_0 jiterator_N67978) 0l))))
+          (do
+            (set! l_h (jm_next_0 jiterator_N67978))
+            (set! l_millis (TimeTypeTest__s_millisForHourLocal_1__hI l_h))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (Assertions__s_assertEquals_3__hIUS l_h (jm_getHourOfDay_1__hL l_util l_millis) (jr_concat (jr_str "Hour mismatch for h=") (jr_strOfLong l_h))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_isNight_long_expected_ranges_0 (Fn [Long] Long) "TimeTypeTest__m_isNight_long_expected_ranges_0")
+(defn TimeTypeTest__m_isNight_long_expected_ranges_0 [this]
+  (let-do [l_util 0l jiterable_N68254 0l jiterator_N68254 0l l_h 0l l_millis 0l jiterable_N68470 0l jiterator_N68470 0l jret 0l jx 0l]
+    (set! l_util (TimeTypeUtil__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jiterable_N68254 (let-do [ja1 (jr_newArray 11l)]
+          (ignore (jr_aput ja1 0l 0l))
+          (ignore (jr_aput ja1 1l 1l))
+          (ignore (jr_aput ja1 2l 2l))
+          (ignore (jr_aput ja1 3l 3l))
+          (ignore (jr_aput ja1 4l 4l))
+          (ignore (jr_aput ja1 5l 5l))
+          (ignore (jr_aput ja1 6l 19l))
+          (ignore (jr_aput ja1 7l 20l))
+          (ignore (jr_aput ja1 8l 21l))
+          (ignore (jr_aput ja1 9l 22l))
+          (ignore (jr_aput ja1 10l 23l))
+          ja1))
+        (set! jiterator_N68254 (jm_iterator_0 jiterable_N68254))
+        (while (and (Long.= jx 0l) (and (Long.= jexc 0l) (not (Long.= (jm_hasNext_0 jiterator_N68254) 0l))))
+          (do
+            (set! l_h (jm_next_0 jiterator_N68254))
+            (set! l_millis (TimeTypeTest__s_millisForHourLocal_1__hI l_h))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (Assertions__s_assertTrue_2__hZS (jm_isNight_1__hL l_util l_millis) (jr_concat (jr_str "Expected night for hour=") (jr_strOfLong l_h))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jiterable_N68470 (let-do [ja2 (jr_newArray 4l)]
+          (ignore (jr_aput ja2 0l 6l))
+          (ignore (jr_aput ja2 1l 7l))
+          (ignore (jr_aput ja2 2l 12l))
+          (ignore (jr_aput ja2 3l 18l))
+          ja2))
+        (set! jiterator_N68470 (jm_iterator_0 jiterable_N68470))
+        (while (and (Long.= jx 0l) (and (Long.= jexc 0l) (not (Long.= (jm_hasNext_0 jiterator_N68470) 0l))))
+          (do
+            (set! l_h (jm_next_0 jiterator_N68470))
+            (set! l_millis (TimeTypeTest__s_millisForHourLocal_1__hI l_h))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (Assertions__s_assertFalse_2__hZS (jm_isNight_1__hL l_util l_millis) (jr_concat (jr_str "Expected day for hour=") (jr_strOfLong l_h))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_getNightOrDay_long_consistency_0 (Fn [Long] Long) "TimeTypeTest__m_getNightOrDay_long_consistency_0")
+(defn TimeTypeTest__m_getNightOrDay_long_consistency_0 [this]
+  (let-do [l_util 0l l_nightMillis 0l l_dayMillis 0l jret 0l jx 0l]
+    (set! l_util (TimeTypeUtil__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_nightMillis (TimeTypeTest__s_millisForHourLocal_1__hI 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_dayMillis (TimeTypeTest__s_millisForHourLocal_1__hI 12l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Assertions__s_assertEquals_2__hSS (jgetf_NIGHT l_util) (jm_getNightOrDay_1__hL l_util l_nightMillis)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Assertions__s_assertEquals_2__hSS (jgetf_DAY l_util) (jm_getNightOrDay_1__hL l_util l_dayMillis)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_boundaries_day_for_long_based_api_0 (Fn [Long] Long) "TimeTypeTest__m_boundaries_day_for_long_based_api_0")
+(defn TimeTypeTest__m_boundaries_day_for_long_based_api_0 [this]
+  (let-do [l_util 0l jiterable_N69042 0l jiterator_N69042 0l l_h 0l l_millis 0l jret 0l jx 0l]
+    (set! l_util (TimeTypeUtil__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jiterable_N69042 (let-do [ja1 (jr_newArray 2l)]
+          (ignore (jr_aput ja1 0l 6l))
+          (ignore (jr_aput ja1 1l 18l))
+          ja1))
+        (set! jiterator_N69042 (jm_iterator_0 jiterable_N69042))
+        (while (and (Long.= jx 0l) (and (Long.= jexc 0l) (not (Long.= (jm_hasNext_0 jiterator_N69042) 0l))))
+          (do
+            (set! l_h (jm_next_0 jiterator_N69042))
+            (set! l_millis (TimeTypeTest__s_millisForHourLocal_1__hI l_h))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (Assertions__s_assertFalse_1__hZ (jm_isNight_1__hL l_util l_millis)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (Assertions__s_assertEquals_2__hSS (jgetf_DAY l_util) (jm_getNightOrDay_1__hL l_util l_millis)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_constants_accessible_and_stable_0 (Fn [Long] Long) "TimeTypeTest__m_constants_accessible_and_stable_0")
+(defn TimeTypeTest__m_constants_accessible_and_stable_0 [this]
+  (let-do [l_util 0l jret 0l jx 0l]
+    (set! l_util (TimeTypeUtil__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Assertions__s_assertEquals_2__hSS (jr_str "Night") (jgetf_NIGHT l_util)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Assertions__s_assertEquals_2__hSS (jr_str "Day") (jgetf_DAY l_util)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_getInstance_returns_same_singleton_0 (Fn [Long] Long) "TimeTypeTest__m_getInstance_returns_same_singleton_0")
+(defn TimeTypeTest__m_getInstance_returns_same_singleton_0 [this]
+  (let-do [l_a 0l l_b 0l jret 0l jx 0l]
+    (set! l_a (TimeTypeUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_b (TimeTypeUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Assertions__s_assertSame_2__hOO l_a l_b))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass TestableTimeTypeUtil extends Object
+; jfield TestableTimeTypeUtil hour
+; jouter TestableTimeTypeUtil TimeTypeTest
+(def TestableTimeTypeUtil__sinit 0l)
+(register TestableTimeTypeUtil__clinit (Fn [] Long) "TestableTimeTypeUtil__clinit")
+(defn TestableTimeTypeUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TestableTimeTypeUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TestableTimeTypeUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TestableTimeTypeUtil__initFields (Fn [Long] Long) "TestableTimeTypeUtil__initFields")
+(defn TestableTimeTypeUtil__initFields [this]
+  0l)
+(register TimeTypeTest__init_1 (Fn [Long Long] Long) "TimeTypeTest__init_1")
+(defn TimeTypeTest__init_1 [this p_hour]
+  (let-do [l_hour 0l jret 0l jx 0l]
+    (set! l_hour p_hour)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TimeTypeTest__initFields this))
+        (ignore (TimeTypeTest__uset_hour this l_hour))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__new_1 (Fn [Long] Long) "TimeTypeTest__new_1")
+(defn TimeTypeTest__new_1 [p_hour]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TimeTypeTest__clinit))
+    (set! this (jnew jcid_TimeTypeTest jsize_TimeTypeTest))
+    (ignore (TimeTypeTest__init_1 this p_hour))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TimeTypeTest__m_getHourOfDay_0 (Fn [Long] Long) "TimeTypeTest__m_getHourOfDay_0")
+(defn TimeTypeTest__m_getHourOfDay_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (TimeTypeTest__uget_hour this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

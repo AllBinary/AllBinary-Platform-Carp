@@ -1,0 +1,190 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai.tactical
+; jclass BasicRandomAI extends BasicAI
+; jfield BasicRandomAI i_random inputProbability visitor keyArray myRandomFactory
+(def BasicRandomAI__sinit 0l)
+(register BasicRandomAI__clinit (Fn [] Long) "BasicRandomAI__clinit")
+(defn BasicRandomAI__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicRandomAI__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicRandomAI__sinit 1l)
+        (ignore (BasicAI__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicRandomAI__initFields (Fn [Long] Long) "BasicRandomAI__initFields")
+(defn BasicRandomAI__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicRandomAI__uset_i_random this 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicRandomAI__uset_keyArray this (let-do [ja1 (jr_newArray 7l)]
+          (ignore (jr_aput ja1 0l (Canvas__sget_UP)))
+          (ignore (jr_aput ja1 1l (Canvas__sget_DOWN)))
+          (ignore (jr_aput ja1 2l (Canvas__sget_LEFT)))
+          (ignore (jr_aput ja1 3l (Canvas__sget_RIGHT)))
+          (ignore (jr_aput ja1 4l (Canvas__sget_KEY_NUM1)))
+          (ignore (jr_aput ja1 5l (Canvas__sget_KEY_NUM7)))
+          (ignore (jr_aput ja1 6l (Canvas__sget_KEY_NUM9)))
+          ja1)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicRandomAI__uset_myRandomFactory this (MyRandomFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicRandomAI__init_4 (Fn [Long Long Long Long Long] Long) "BasicRandomAI__init_4")
+(defn BasicRandomAI__init_4 [this p_ownerLayerInterface p_gameInput p_inputProbability p_visitor]
+  (let-do [l_ownerLayerInterface 0l l_gameInput 0l l_inputProbability 0l l_visitor 0l jret 0l jx 0l]
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (set! l_inputProbability p_inputProbability)
+    (set! l_visitor p_visitor)
+    (ignore (BasicAI__init_2 this l_ownerLayerInterface l_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicRandomAI__initFields this))
+        (ignore (BasicRandomAI__uset_inputProbability this l_inputProbability))
+        (ignore (BasicRandomAI__uset_visitor this l_visitor))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicRandomAI__new_4 (Fn [Long Long Long Long] Long) "BasicRandomAI__new_4")
+(defn BasicRandomAI__new_4 [p_ownerLayerInterface p_gameInput p_inputProbability p_visitor]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicRandomAI__clinit))
+    (set! this (jnew jcid_BasicRandomAI jsize_BasicRandomAI))
+    (ignore (BasicRandomAI__init_4 this p_ownerLayerInterface p_gameInput p_inputProbability p_visitor))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicRandomAI__m_processAI_1__pO (Fn [Long Long] Long) "BasicRandomAI__m_processAI_1__pO")
+(defn BasicRandomAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l l_repeat 0l l_repeatLikelyhoodIntegerArray 0l l_likelyhoodIntegerArray 0l l_size 0l l_likelyhoodIntegerKeyArray 0l l_index 0l jfirst_N78216 false l_key 0l jret 0l jx 0l]
+    (set! l_allBinaryLayerManager p_allBinaryLayerManager)
+    (when (jt (jm_isTime_1__hL (jm_getTimeDelayHelper_0 (BasicRandomAI__uget_inputProbability this)) (jgetf_startTime (GameTickTimeDelayHelperFactory__s_getInstance_0))))
+      (do
+        (ignore (BasicRandomAI__uset_i_random this (jm_getAbsoluteNextInt_1__hI (BasicRandomAI__uget_myRandomFactory this) (jm_getMax_0 (BasicRandomAI__uget_inputProbability this)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_repeat 0l)
+            (set! l_repeatLikelyhoodIntegerArray (jm_getRepeatLikelyhoodIntegerArray_0 (BasicRandomAI__uget_inputProbability this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (when (jt (jb (and (jt (jb (not (Long.= (jm_getLastKey_0 this) -1l)))) (jt (jb (not (Long.< (jm_intValue_0 (jr_aget l_repeatLikelyhoodIntegerArray (jm_getLastKey_0 this))) (BasicRandomAI__uget_i_random this))))))))
+              (set! l_repeat 1l))
+            (when (jt (jnot l_repeat))
+              (do
+                (set! l_likelyhoodIntegerArray (jm_getLikelyhoodIntegerArray_0 (BasicRandomAI__uget_inputProbability this)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (BasicRandomAI__uset_i_random this (jm_getAbsoluteNextInt_1__hI (BasicRandomAI__uget_myRandomFactory this) (jm_getMax_0 (BasicRandomAI__uget_inputProbability this)))))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_size (jr_alen (BasicRandomAI__uget_keyArray this)))
+                    (set! l_likelyhoodIntegerKeyArray 0l)
+                    (set! l_index 0l)
+                    (set! jfirst_N78216 true)
+                    (while (Long.= jx 0l)
+                      (do
+                        (when (not jfirst_N78216)
+                          (set! l_index (ji (Long.+ l_index 1l))))
+                        (set! jfirst_N78216 false)
+                        (when (not (jt (jb (Long.< l_index l_size))))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (set! l_key (jr_aget (BasicRandomAI__uget_keyArray this) l_index))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (set! l_likelyhoodIntegerKeyArray (jr_aget l_likelyhoodIntegerArray l_key))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (when (jt (jb (and (jt (jb (not (Long.< (jr_alen l_likelyhoodIntegerArray) l_key)))) (jt (jb (not (Long.= (jr_aget l_likelyhoodIntegerKeyArray 0l) 0l)))))))
+                            (when (jt (jb (and (jt (jb (not (Long.< (BasicRandomAI__uget_i_random this) (jm_intValue_0 (jr_aget l_likelyhoodIntegerKeyArray 0l)))))) (jt (jb (Long.< (BasicRandomAI__uget_i_random this) (jm_intValue_0 (jr_aget l_likelyhoodIntegerKeyArray 1l))))))))
+                              (do
+                                (ignore (jm_setLastKey_1__hI this l_key))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))
+                                (when (Long.= jx 0l)
+                                  (set! jx 2l))))))))
+                    (when (Long.= jx 2l) (set! jx 0l))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_visit_1__hO (BasicRandomAI__uget_visitor this) this))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

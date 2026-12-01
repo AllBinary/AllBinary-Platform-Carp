@@ -1,0 +1,125 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.automation.module.generic
+; jclass GenericProfileCaptureWorkerFactory extends Object
+(def GenericProfileCaptureWorkerFactory__sinit 0l)
+(register GenericProfileCaptureWorkerFactory__clinit (Fn [] Long) "GenericProfileCaptureWorkerFactory__clinit")
+(defn GenericProfileCaptureWorkerFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GenericProfileCaptureWorkerFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GenericProfileCaptureWorkerFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GenericProfileCaptureWorkerFactory__initFields (Fn [Long] Long) "GenericProfileCaptureWorkerFactory__initFields")
+(defn GenericProfileCaptureWorkerFactory__initFields [this]
+  0l)
+(register GenericProfileCaptureWorkerFactory__init_0 (Fn [Long] Long) "GenericProfileCaptureWorkerFactory__init_0")
+(defn GenericProfileCaptureWorkerFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GenericProfileCaptureWorkerFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GenericProfileCaptureWorkerFactory__new_0 (Fn [] Long) "GenericProfileCaptureWorkerFactory__new_0")
+(defn GenericProfileCaptureWorkerFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GenericProfileCaptureWorkerFactory__clinit))
+    (set! this (jnew jcid_GenericProfileCaptureWorkerFactory jsize_GenericProfileCaptureWorkerFactory))
+    (ignore (GenericProfileCaptureWorkerFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GenericProfileCaptureWorkerFactory__s_getInstance_1__pO (Fn [Long] Long) "GenericProfileCaptureWorkerFactory__s_getInstance_1__pO")
+(defn GenericProfileCaptureWorkerFactory__s_getInstance_1__pO [p_genericProfile]
+  (let-do [l_genericProfile 0l l_vector 0l l_size 0l l_index 0l jfirst_N68048 false l_genericProfileDataWorkerType 0l jret 0l jx 0l]
+    (ignore (GenericProfileCaptureWorkerFactory__clinit))
+    (set! l_genericProfile p_genericProfile)
+    (set! l_vector (jm_getGenericProfileDataWorkerTypeVector_0 l_genericProfile))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_vector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N68048 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68048)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N68048 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_genericProfileDataWorkerType (jm_get_1__hI l_vector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (if (jt (jb (Long.= l_genericProfileDataWorkerType (GenericProfileDataWorkerType__sget_SCREEN_CAPTURE))))
+                (do
+                  (set! jret (ScreenCaptureImagesWorker__new_0))
+                  (set! jx 1l))
+                (when (jt (jb (Long.= l_genericProfileDataWorkerType (GenericProfileDataWorkerType__sget_SAVED_CAPTURE))))
+                  (do
+                    (set! jret (SavedCaptureImagesWorker__new_1 l_genericProfileDataWorkerType))
+                    (set! jx 1l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_str "No CaptureWorkerInterface specified in GenericProfile"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

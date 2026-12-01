@@ -1,0 +1,191 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2025 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.layer.building
+; jclass BuildingPropertiesFactory extends Object
+; jfield BuildingPropertiesFactory damageFloatersPaintableInterface
+(def BuildingPropertiesFactory__sinit 0l)
+(def BuildingPropertiesFactory__sv_instance 0l)
+(register BuildingPropertiesFactory__sget_instance (Fn [] Long) "BuildingPropertiesFactory__sget_instance")
+(defn BuildingPropertiesFactory__sget_instance []
+  (do
+    (ignore (BuildingPropertiesFactory__clinit))
+    BuildingPropertiesFactory__sv_instance))
+(register BuildingPropertiesFactory__sset_instance (Fn [Long] Long) "BuildingPropertiesFactory__sset_instance")
+(defn BuildingPropertiesFactory__sset_instance [v]
+  (do
+    (ignore (BuildingPropertiesFactory__clinit))
+    (set! BuildingPropertiesFactory__sv_instance v)
+    v))
+(register BuildingPropertiesFactory__clinit (Fn [] Long) "BuildingPropertiesFactory__clinit")
+(defn BuildingPropertiesFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BuildingPropertiesFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BuildingPropertiesFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! BuildingPropertiesFactory__sv_instance (BuildingPropertiesFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__initFields (Fn [Long] Long) "BuildingPropertiesFactory__initFields")
+(defn BuildingPropertiesFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BuildingPropertiesFactory__uset_damageFloatersPaintableInterface this (NullPaintable__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__init_0 (Fn [Long] Long) "BuildingPropertiesFactory__init_0")
+(defn BuildingPropertiesFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (BuildingPropertiesFactory__initFields this))
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__new_0 (Fn [] Long) "BuildingPropertiesFactory__new_0")
+(defn BuildingPropertiesFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BuildingPropertiesFactory__clinit))
+    (set! this (jnew jcid_BuildingPropertiesFactory jsize_BuildingPropertiesFactory))
+    (ignore (BuildingPropertiesFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__s_getInstance_0 (Fn [] Long) "BuildingPropertiesFactory__s_getInstance_0")
+(defn BuildingPropertiesFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (BuildingPropertiesFactory__clinit))
+    (set! jret (BuildingPropertiesFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO")
+(defn BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO [this p_buildingLayer]
+  (let-do [l_buildingLayer 0l jret 0l jx 0l]
+    (set! l_buildingLayer p_buildingLayer)
+    (set! jret (ji (Long.+ (jidiv 10000l (jm_getMaxLevel_0 l_buildingLayer)) (jirem 10000l (jm_getMaxLevel_0 l_buildingLayer)))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__m_getDamageFloaters_1__pO (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getDamageFloaters_1__pO")
+(defn BuildingPropertiesFactory__m_getDamageFloaters_1__pO [this p_buildingLayer]
+  (let-do [l_buildingLayer 0l l_damageFloaters 0l jret 0l jx 0l]
+    (set! l_buildingLayer p_buildingLayer)
+    (set! l_damageFloaters (DamageFloaters__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jm_isFeature_1__hU (Features__s_getInstance_0) (jgetf_DAMAGE_FLOATERS (GameFeatureFactory__s_getInstance_0))))
+        (do
+          (set! l_damageFloaters (PtsDamageFloaters__new_1 l_buildingLayer))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (ignore (BuildingPropertiesFactory__uset_damageFloatersPaintableInterface this l_damageFloaters))))
+        (do
+          (set! l_damageFloaters (DamageFloaters__new_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_damageFloaters)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__m_getHealthBar_1__pO (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getHealthBar_1__pO")
+(defn BuildingPropertiesFactory__m_getHealthBar_1__pO [this p_buildingLayer]
+  (let-do [l_buildingLayer 0l l_healthBar 0l jret 0l jx 0l]
+    (set! l_buildingLayer p_buildingLayer)
+    (set! l_healthBar (NullPaintable__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isFeature_1__hU (Features__s_getInstance_0) (jgetf_HEALTH_BARS (GameFeatureFactory__s_getInstance_0))))
+        (do
+          (set! l_healthBar (HealthBar__new_4 l_buildingLayer (jm_getHealthInterface_0 l_buildingLayer) (HealthBarTwodAnimation__new_2 l_buildingLayer (jgetf_BOTTOMLEFT (BasicHudFactory__s_getInstance_0))) -1l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_healthBar)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__m_getHashtable_0 (Fn [Long] Long) "BuildingPropertiesFactory__m_getHashtable_0")
+(defn BuildingPropertiesFactory__m_getHashtable_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BuildingPropertiesFactory__m_getTrackingEvent_1__pO (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getTrackingEvent_1__pO")
+(defn BuildingPropertiesFactory__m_getTrackingEvent_1__pO [this p_buildingLayer]
+  (let-do [l_buildingLayer 0l jret 0l jx 0l]
+    (set! l_buildingLayer p_buildingLayer)
+    (set! jret (TrackingEvent__new_1 l_buildingLayer))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,146 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.displayable.canvas
+; jclass EndGameProcessor extends Processor
+; jfield EndGameProcessor gameStateFactory gameCanvas WAIT
+(def EndGameProcessor__sinit 0l)
+(register EndGameProcessor__clinit (Fn [] Long) "EndGameProcessor__clinit")
+(defn EndGameProcessor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= EndGameProcessor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! EndGameProcessor__sinit 1l)
+        (ignore (Processor__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register EndGameProcessor__initFields (Fn [Long] Long) "EndGameProcessor__initFields")
+(defn EndGameProcessor__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (EndGameProcessor__uset_gameStateFactory this (GameStateFactory__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (EndGameProcessor__uset_WAIT this 5000l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register EndGameProcessor__init_1 (Fn [Long Long] Long) "EndGameProcessor__init_1")
+(defn EndGameProcessor__init_1 [this p_gameCanvas]
+  (let-do [l_gameCanvas 0l jret 0l jx 0l]
+    (set! l_gameCanvas p_gameCanvas)
+    (ignore (Processor__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (EndGameProcessor__initFields this))
+        (ignore (EndGameProcessor__uset_gameCanvas this l_gameCanvas))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register EndGameProcessor__new_1 (Fn [Long] Long) "EndGameProcessor__new_1")
+(defn EndGameProcessor__new_1 [p_gameCanvas]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (EndGameProcessor__clinit))
+    (set! this (jnew jcid_EndGameProcessor jsize_EndGameProcessor))
+    (ignore (EndGameProcessor__init_1 this p_gameCanvas))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register EndGameProcessor__m_process_0 (Fn [Long] Long) "EndGameProcessor__m_process_0")
+(defn EndGameProcessor__m_process_0 [this]
+  (let-do [l_highScoresBase 0l l_highScores 0l jret 0l jx 0l]
+    (when (jt (jm_isHighScoreSubmitted_0 (EndGameProcessor__uget_gameCanvas this)))
+      (when (jt (jm_isElapsedTNT_1__hL (jm_getGameStateTimeHelper_0 (EndGameProcessor__uget_gameCanvas this)) (EndGameProcessor__uget_WAIT this)))
+        (if (jt (jb (Long.= (jm_getGameState_0 (EndGameProcessor__uget_gameCanvas this)) (jgetf_SHOW_END_RESULT_GAME_STATE (EndGameProcessor__uget_gameStateFactory this)))))
+          (do
+            (set! l_highScoresBase (jgetf_highScoresHelper (EndGameProcessor__uget_gameCanvas this)))
+            (set! l_highScores (jm_getSelectedHighScores_0 l_highScoresBase))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Long.= l_highScores (NullHighScoresSingletonFactory__s_getInstance_0)))))
+                (do
+                  (ignore (jm_selectHighScores_0 l_highScoresBase))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_setHighScores_1__hO (jm_getRealHighScoresPaintable_0 (EndGameProcessor__uget_gameCanvas this)) l_highScores))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_setGameState_1__hU (EndGameProcessor__uget_gameCanvas this) (jgetf_SHOW_HIGH_SCORE_GAME_STATE (EndGameProcessor__uget_gameStateFactory this))))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_setHighScoresPaintable_1__hU (EndGameProcessor__uget_gameCanvas this) (jm_getRealHighScoresPaintable_0 (EndGameProcessor__uget_gameCanvas this))))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))))))
+          (when (jt (jb (Long.= (jm_getGameState_0 (EndGameProcessor__uget_gameCanvas this)) (jgetf_SHOW_HIGH_SCORE_GAME_STATE (EndGameProcessor__uget_gameStateFactory this)))))
+            (do
+              (ignore (jm_setGameState_1__hU (EndGameProcessor__uget_gameCanvas this) (jgetf_SHOW_END_RESULT_GAME_STATE (EndGameProcessor__uget_gameStateFactory this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_setHighScoresPaintable_1__hU (EndGameProcessor__uget_gameCanvas this) (NullPaintable__s_getInstance_0)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

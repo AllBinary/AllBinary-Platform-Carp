@@ -1,0 +1,139 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.motion.button
+; jclass CommonButtons extends Object
+; jfield CommonButtons STANDARD_BUTTON_SIZE NORMAL_BUTTON LARGE_BUTTON
+(def CommonButtons__sinit 0l)
+(def CommonButtons__sv_instance 0l)
+(register CommonButtons__sget_instance (Fn [] Long) "CommonButtons__sget_instance")
+(defn CommonButtons__sget_instance []
+  (do
+    (ignore (CommonButtons__clinit))
+    CommonButtons__sv_instance))
+(register CommonButtons__sset_instance (Fn [Long] Long) "CommonButtons__sset_instance")
+(defn CommonButtons__sset_instance [v]
+  (do
+    (ignore (CommonButtons__clinit))
+    (set! CommonButtons__sv_instance v)
+    v))
+(register CommonButtons__clinit (Fn [] Long) "CommonButtons__clinit")
+(defn CommonButtons__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CommonButtons__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CommonButtons__sinit 1l)
+        (ignore (Object__clinit))
+        (set! CommonButtons__sv_instance (CommonButtons__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CommonButtons__initFields (Fn [Long] Long) "CommonButtons__initFields")
+(defn CommonButtons__initFields [this]
+  0l)
+(register CommonButtons__s_getInstance_0 (Fn [] Long) "CommonButtons__s_getInstance_0")
+(defn CommonButtons__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (CommonButtons__clinit))
+    (set! jret (CommonButtons__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CommonButtons__init_0 (Fn [Long] Long) "CommonButtons__init_0")
+(defn CommonButtons__init_0 [this]
+  (let-do [l_displayInfo 0l l_commonButtonSize 0l l_totalColumns 0l l_totalRows 0l l_max 0l jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CommonButtons__initFields this))
+        (set! l_displayInfo (DisplayInfoSingleton__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_commonButtonSize 128l)
+        (while (and (Long.= jx 0l) (jt (jb (Long.> l_commonButtonSize 64l))))
+          (do
+            (set! l_totalColumns (jidiv (jm_getLastWidth_0 l_displayInfo) l_commonButtonSize))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_totalRows (jidiv (jm_getLastHeight_0 l_displayInfo) l_commonButtonSize))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_max l_totalColumns)
+                (when (jt (jb (Long.> l_totalRows l_max)))
+                  (set! l_max l_totalRows))
+                (when (jt (jb (Long.> l_max 9l)))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! l_commonButtonSize (jishr l_commonButtonSize 1l)))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CommonButtons__uset_STANDARD_BUTTON_SIZE this l_commonButtonSize))
+        (ignore (CommonButtons__uset_NORMAL_BUTTON this (Rectangle__new_3 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) (CommonButtons__uget_STANDARD_BUTTON_SIZE this) (CommonButtons__uget_STANDARD_BUTTON_SIZE this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CommonButtons__uset_LARGE_BUTTON this (Rectangle__new_3 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) (jishl (CommonButtons__uget_STANDARD_BUTTON_SIZE this) 1l) (jishl (CommonButtons__uget_STANDARD_BUTTON_SIZE this) 1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CommonButtons__new_0 (Fn [] Long) "CommonButtons__new_0")
+(defn CommonButtons__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CommonButtons__clinit))
+    (set! this (jnew jcid_CommonButtons jsize_CommonButtons))
+    (ignore (CommonButtons__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+

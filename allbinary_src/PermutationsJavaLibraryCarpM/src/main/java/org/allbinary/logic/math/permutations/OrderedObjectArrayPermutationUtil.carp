@@ -1,0 +1,356 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2011 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.math.permutations
+; jclass OrderedObjectArrayPermutationUtil extends Object
+; jfield OrderedObjectArrayPermutationUtil TOTAL_ITERATIONS_TABLE FINISHED
+(def OrderedObjectArrayPermutationUtil__sinit 0l)
+(def OrderedObjectArrayPermutationUtil__sv_instance 0l)
+(register OrderedObjectArrayPermutationUtil__sget_instance (Fn [] Long) "OrderedObjectArrayPermutationUtil__sget_instance")
+(defn OrderedObjectArrayPermutationUtil__sget_instance []
+  (do
+    (ignore (OrderedObjectArrayPermutationUtil__clinit))
+    OrderedObjectArrayPermutationUtil__sv_instance))
+(register OrderedObjectArrayPermutationUtil__sset_instance (Fn [Long] Long) "OrderedObjectArrayPermutationUtil__sset_instance")
+(defn OrderedObjectArrayPermutationUtil__sset_instance [v]
+  (do
+    (ignore (OrderedObjectArrayPermutationUtil__clinit))
+    (set! OrderedObjectArrayPermutationUtil__sv_instance v)
+    v))
+(register OrderedObjectArrayPermutationUtil__clinit (Fn [] Long) "OrderedObjectArrayPermutationUtil__clinit")
+(defn OrderedObjectArrayPermutationUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= OrderedObjectArrayPermutationUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! OrderedObjectArrayPermutationUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! OrderedObjectArrayPermutationUtil__sv_instance (OrderedObjectArrayPermutationUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__initFields (Fn [Long] Long) "OrderedObjectArrayPermutationUtil__initFields")
+(defn OrderedObjectArrayPermutationUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (OrderedObjectArrayPermutationUtil__uset_TOTAL_ITERATIONS_TABLE this (jr_str "Total Iterations: ")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OrderedObjectArrayPermutationUtil__uset_FINISHED this (jr_str &(jr_cstr [10l 70l 73l 78l 73l 83l 72l 69l 68l]))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__s_getInstance_0 (Fn [] Long) "OrderedObjectArrayPermutationUtil__s_getInstance_0")
+(defn OrderedObjectArrayPermutationUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (OrderedObjectArrayPermutationUtil__clinit))
+    (set! jret (OrderedObjectArrayPermutationUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__init_0 (Fn [Long] Long) "OrderedObjectArrayPermutationUtil__init_0")
+(defn OrderedObjectArrayPermutationUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OrderedObjectArrayPermutationUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__new_0 (Fn [] Long) "OrderedObjectArrayPermutationUtil__new_0")
+(defn OrderedObjectArrayPermutationUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (OrderedObjectArrayPermutationUtil__clinit))
+    (set! this (jnew jcid_OrderedObjectArrayPermutationUtil jsize_OrderedObjectArrayPermutationUtil))
+    (ignore (OrderedObjectArrayPermutationUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__m_getNext_1__pA (Fn [Long Long] Long) "OrderedObjectArrayPermutationUtil__m_getNext_1__pA")
+(defn OrderedObjectArrayPermutationUtil__m_getNext_1__pA [this p_data]
+  (let-do [l_data 0l l_length 0l l_i 0l l_tsUtil 0l l_j 0l jret 0l jx 0l]
+    (set! l_data p_data)
+    (set! l_length (jr_alen l_data))
+    (set! l_i (ji (Long.- l_length 1l)))
+    (set! l_tsUtil (TsUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (jt (jb (not (Long.< (jm_hashCode_1__hO l_tsUtil (jr_aget l_data (ji (Long.- l_i 1l)))) (jm_hashCode_1__hO l_tsUtil (jr_aget l_data l_i))))))
+          (set! l_i (ji (Long.- l_i 1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_j l_length)
+        (while (jt (jb (not (Long.> (jm_hashCode_1__hO l_tsUtil (jr_aget l_data (ji (Long.- l_j 1l)))) (jm_hashCode_1__hO l_tsUtil (jr_aget l_data (ji (Long.- l_i 1l))))))))
+          (set! l_j (ji (Long.- l_j 1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_swap_3__hAII this l_data (ji (Long.- l_i 1l)) (ji (Long.- l_j 1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_i (ji (Long.+ l_i 1l)))
+        (set! l_j l_length)
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_i l_j))))
+          (do
+            (ignore (jm_swap_3__hAII this l_data (ji (Long.- l_i 1l)) (ji (Long.- l_j 1l))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_i (ji (Long.+ l_i 1l)))
+                (set! l_j (ji (Long.- l_j 1l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__m_swap_3__pAII (Fn [Long Long Long Long] Long) "OrderedObjectArrayPermutationUtil__m_swap_3__pAII")
+(defn OrderedObjectArrayPermutationUtil__m_swap_3__pAII [this p_data p_a p_b]
+  (let-do [l_data 0l l_a 0l l_b 0l l_temp 0l jret 0l jx 0l]
+    (set! l_data p_data)
+    (set! l_a p_a)
+    (set! l_b p_b)
+    (set! l_temp (jr_aget l_data l_a))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset l_data l_a (jr_aget l_data l_b)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset l_data l_b l_temp))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__m_factorial_1__pI (Fn [Long Long] Long) "OrderedObjectArrayPermutationUtil__m_factorial_1__pI")
+(defn OrderedObjectArrayPermutationUtil__m_factorial_1__pI [this p_dataLength]
+  (let-do [l_dataLength 0l l_temp 0l l_i 0l jfirst_N68028 false jret 0l jx 0l]
+    (set! l_dataLength p_dataLength)
+    (set! l_temp 1l)
+    (when (jt (jb (Long.> l_dataLength 1l)))
+      (do
+        (set! l_i 1l)
+        (set! jfirst_N68028 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68028)
+              (set! l_i (ji (Long.+ l_i 1l))))
+            (set! jfirst_N68028 false)
+            (when (not (jt (jb (not (Long.> l_i l_dataLength)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (set! l_temp (jlmul l_temp l_i)))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (set! jret l_temp)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__m_generate_2__pAO (Fn [Long Long Long] Long) "OrderedObjectArrayPermutationUtil__m_generate_2__pAO")
+(defn OrderedObjectArrayPermutationUtil__m_generate_2__pAO [this p_data p_visitor]
+  (let-do [l_data 0l l_visitor 0l l_iterations 0l l_count 0l jfirst_N68318 false jret 0l jx 0l]
+    (set! l_data p_data)
+    (set! l_visitor p_visitor)
+    (set! l_iterations (jm_factorial_1__hI this (jr_alen l_data)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_print (OrderedObjectArrayPermutationUtil__uget_TOTAL_ITERATIONS_TABLE this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_println (jr_strOfLong l_iterations)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_count 0l)
+        (set! jfirst_N68318 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68318)
+              (set! l_count (jladd l_count 1l)))
+            (set! jfirst_N68318 false)
+            (when (not (jt (jb (Long.< l_count (jlsub l_iterations 1l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_getNext_1__hA this l_data))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_visit_1__hO l_visitor this))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_println (OrderedObjectArrayPermutationUtil__uget_FINISHED this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderedObjectArrayPermutationUtil__s_main_1__pA (Fn [Long] Long) "OrderedObjectArrayPermutationUtil__s_main_1__pA")
+(defn OrderedObjectArrayPermutationUtil__s_main_1__pA [p_args]
+  (let-do [l_args 0l l_TOTAL 0l l_data 0l l_i 0l jfirst_N68670 false l_permutationVisitor 0l l_ORIGINAL_DATA_LABEL 0l jret 0l jx 0l]
+    (ignore (OrderedObjectArrayPermutationUtil__clinit))
+    (set! l_args p_args)
+    (set! l_TOTAL 7l)
+    (set! l_data (jr_newArray l_TOTAL))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_i 0l)
+        (set! jfirst_N68670 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68670)
+              (set! l_i (ji (Long.+ l_i 1l))))
+            (set! jfirst_N68670 false)
+            (when (not (jt (jb (Long.< l_i l_TOTAL))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_data l_i (ComparableObject__new_0)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Arrays__s_sortObjects_1 l_data))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_permutationVisitor (ObjectPermutationVisitor__new_1 l_data))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_ORIGINAL_DATA_LABEL (jr_str "Original Data: "))
+        (ignore (jr_print l_ORIGINAL_DATA_LABEL))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_visit_1__hA l_permutationVisitor l_data))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_generate_2__hAO (OrderedObjectArrayPermutationUtil__s_getInstance_0) l_data l_permutationVisitor))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

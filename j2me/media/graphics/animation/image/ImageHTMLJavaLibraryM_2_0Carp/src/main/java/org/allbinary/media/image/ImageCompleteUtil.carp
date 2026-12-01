@@ -1,0 +1,183 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.image
+; jclass ImageCompleteUtil extends Object
+; jfield ImageCompleteUtil ISREADY COMPLETE
+(def ImageCompleteUtil__sinit 0l)
+(def ImageCompleteUtil__sv_instance 0l)
+(register ImageCompleteUtil__sget_instance (Fn [] Long) "ImageCompleteUtil__sget_instance")
+(defn ImageCompleteUtil__sget_instance []
+  (do
+    (ignore (ImageCompleteUtil__clinit))
+    ImageCompleteUtil__sv_instance))
+(register ImageCompleteUtil__sset_instance (Fn [Long] Long) "ImageCompleteUtil__sset_instance")
+(defn ImageCompleteUtil__sset_instance [v]
+  (do
+    (ignore (ImageCompleteUtil__clinit))
+    (set! ImageCompleteUtil__sv_instance v)
+    v))
+(register ImageCompleteUtil__clinit (Fn [] Long) "ImageCompleteUtil__clinit")
+(defn ImageCompleteUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImageCompleteUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImageCompleteUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! ImageCompleteUtil__sv_instance (ImageCompleteUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCompleteUtil__initFields (Fn [Long] Long) "ImageCompleteUtil__initFields")
+(defn ImageCompleteUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ImageCompleteUtil__uset_ISREADY this (jr_str "isReady")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCompleteUtil__uset_COMPLETE this (jr_str "Image loading complete for: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCompleteUtil__init_0 (Fn [Long] Long) "ImageCompleteUtil__init_0")
+(defn ImageCompleteUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (ImageCompleteUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register ImageCompleteUtil__new_0 (Fn [] Long) "ImageCompleteUtil__new_0")
+(defn ImageCompleteUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImageCompleteUtil__clinit))
+    (set! this (jnew jcid_ImageCompleteUtil jsize_ImageCompleteUtil))
+    (ignore (ImageCompleteUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageCompleteUtil__s_getInstance_0 (Fn [] Long) "ImageCompleteUtil__s_getInstance_0")
+(defn ImageCompleteUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (ImageCompleteUtil__clinit))
+    (set! jret (ImageCompleteUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCompleteUtil__m_waitForImage_2__pOS (Fn [Long Long Long] Long) "ImageCompleteUtil__m_waitForImage_2__pOS")
+(defn ImageCompleteUtil__m_waitForImage_2__pOS [this p_image p_name]
+  (let-do [l_image 0l l_name 0l]
+    (set! l_image p_image)
+    (set! l_name p_name)
+    0l))
+(register ImageCompleteUtil__m_isReady_3__pOSO (Fn [Long Long Long Long] Long) "ImageCompleteUtil__m_isReady_3__pOSO")
+(defn ImageCompleteUtil__m_isReady_3__pOSO [this p_image p_name p_timeDelayHelper]
+  (let-do [l_image 0l l_name 0l l_timeDelayHelper 0l l_playnImage 0l l_playnCoreImage 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_image p_image)
+    (set! l_name p_name)
+    (set! l_timeDelayHelper p_timeDelayHelper)
+    (set! l_playnImage l_image)
+    (set! l_playnCoreImage (jm_getImage_0 l_playnImage))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (or (jt (jnot (jm_isReady_0 l_playnCoreImage))) (jt (jb (not (Long.> (jladd (jm_width_0 l_playnCoreImage) (jm_height_0 l_playnCoreImage)) 0l)))))))
+        (do
+          (ignore (jm_handleTimeout_1__hS this l_name))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jnot (jm_isReady_0 l_image)))
+        (do
+          (ignore (jm_init_1__hU l_image (jm_getImage_0 l_image)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (jt (jnot (jm_isReady_0 l_image)))
+              (do
+                (ignore (PreLogUtil__s_put_3__hSOS (jr_concat (jr_str "Waiting for Not Ready Image: ") (jm_getName_0 l_image)) this (ImageCompleteUtil__uget_ISREADY this)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_commonStrings (CommonStrings__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PreLogUtil__s_put_3__hSOS (jr_concat (ImageCompleteUtil__uget_COMPLETE this) (jm_getName_0 l_image)) this (jgetf_SUCCESS l_commonStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCompleteUtil__m_handleTimeout_1__pS (Fn [Long Long] Long) "ImageCompleteUtil__m_handleTimeout_1__pS")
+(defn ImageCompleteUtil__m_handleTimeout_1__pS [this p_name]
+  (let-do [l_name 0l]
+    (set! l_name p_name)
+    0l))
+(register ImageCompleteUtil__m_waitForAll_0 (Fn [Long] Long) "ImageCompleteUtil__m_waitForAll_0")
+(defn ImageCompleteUtil__m_waitForAll_0 [this]
+  0l)
+

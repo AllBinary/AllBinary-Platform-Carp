@@ -1,0 +1,170 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.os.solaris
+; jclass SolarisOperatingSystemFactory extends Object
+; jfield SolarisOperatingSystemFactory logUtil
+(def SolarisOperatingSystemFactory__sinit 0l)
+(def SolarisOperatingSystemFactory__sv_instance 0l)
+(register SolarisOperatingSystemFactory__sget_instance (Fn [] Long) "SolarisOperatingSystemFactory__sget_instance")
+(defn SolarisOperatingSystemFactory__sget_instance []
+  (do
+    (ignore (SolarisOperatingSystemFactory__clinit))
+    SolarisOperatingSystemFactory__sv_instance))
+(register SolarisOperatingSystemFactory__sset_instance (Fn [Long] Long) "SolarisOperatingSystemFactory__sset_instance")
+(defn SolarisOperatingSystemFactory__sset_instance [v]
+  (do
+    (ignore (SolarisOperatingSystemFactory__clinit))
+    (set! SolarisOperatingSystemFactory__sv_instance v)
+    v))
+(register SolarisOperatingSystemFactory__clinit (Fn [] Long) "SolarisOperatingSystemFactory__clinit")
+(defn SolarisOperatingSystemFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SolarisOperatingSystemFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SolarisOperatingSystemFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! SolarisOperatingSystemFactory__sv_instance (SolarisOperatingSystemFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SolarisOperatingSystemFactory__initFields (Fn [Long] Long) "SolarisOperatingSystemFactory__initFields")
+(defn SolarisOperatingSystemFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (SolarisOperatingSystemFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SolarisOperatingSystemFactory__s_getInstance_0 (Fn [] Long) "SolarisOperatingSystemFactory__s_getInstance_0")
+(defn SolarisOperatingSystemFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (SolarisOperatingSystemFactory__clinit))
+    (set! jret (SolarisOperatingSystemFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SolarisOperatingSystemFactory__init_0 (Fn [Long] Long) "SolarisOperatingSystemFactory__init_0")
+(defn SolarisOperatingSystemFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SolarisOperatingSystemFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SolarisOperatingSystemFactory__new_0 (Fn [] Long) "SolarisOperatingSystemFactory__new_0")
+(defn SolarisOperatingSystemFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SolarisOperatingSystemFactory__clinit))
+    (set! this (jnew jcid_SolarisOperatingSystemFactory jsize_SolarisOperatingSystemFactory))
+    (ignore (SolarisOperatingSystemFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register SolarisOperatingSystemFactory__m_getOperatingSystemInstance_0 (Fn [Long] Long) "SolarisOperatingSystemFactory__m_getOperatingSystemInstance_0")
+(defn SolarisOperatingSystemFactory__m_getOperatingSystemInstance_0 [this]
+  (let-do [l_operatingSystems 0l l_osName 0l l_operatingSystemInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_operatingSystems (OperatingSystems__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_osName (jm_getName_0 (SystemProperties__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_operatingSystemInterface 0l)
+            (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_SOLARIS l_operatingSystems)) 0l)))
+              (do
+                (set! l_operatingSystemInterface (SolarisOS__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l)))
+              (if (jt (jm_isUnknownSpecificOSAllowed_0 l_operatingSystems))
+                (do
+                  (set! l_operatingSystemInterface (SolarisOS__new_0))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))
+                (do
+                  (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Specific Solaris OS Not Supported: ") l_osName))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_operatingSystemInterface)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FACTORYERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (set! l_commonStrings (CommonStrings__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (SolarisOperatingSystemFactory__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_GET_INSTANCE l_commonStrings) l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (NoOperatingSystem__sget_NO_OPERATING_SYSTEM))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

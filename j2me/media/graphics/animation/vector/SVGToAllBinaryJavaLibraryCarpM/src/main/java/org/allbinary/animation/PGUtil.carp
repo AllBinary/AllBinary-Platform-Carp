@@ -1,0 +1,168 @@
+; Generated Code Do Not Modify
+; jpackage org.allbinary.animation
+; jclass PGUtil extends Object
+(def PGUtil__sinit 0l)
+(def PGUtil__sv_instance 0l)
+(register PGUtil__sget_instance (Fn [] Long) "PGUtil__sget_instance")
+(defn PGUtil__sget_instance []
+  (do
+    (ignore (PGUtil__clinit))
+    PGUtil__sv_instance))
+(register PGUtil__sset_instance (Fn [Long] Long) "PGUtil__sset_instance")
+(defn PGUtil__sset_instance [v]
+  (do
+    (ignore (PGUtil__clinit))
+    (set! PGUtil__sv_instance v)
+    v))
+(register PGUtil__clinit (Fn [] Long) "PGUtil__clinit")
+(defn PGUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PGUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PGUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! PGUtil__sv_instance (PGUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PGUtil__initFields (Fn [Long] Long) "PGUtil__initFields")
+(defn PGUtil__initFields [this]
+  0l)
+(register PGUtil__init_0 (Fn [Long] Long) "PGUtil__init_0")
+(defn PGUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (PGUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register PGUtil__new_0 (Fn [] Long) "PGUtil__new_0")
+(defn PGUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PGUtil__clinit))
+    (set! this (jnew jcid_PGUtil jsize_PGUtil))
+    (ignore (PGUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PGUtil__s_getInstance_0 (Fn [] Long) "PGUtil__s_getInstance_0")
+(defn PGUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (PGUtil__clinit))
+    (set! jret (PGUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI (Fn [Long Long Long Long Long Long Long Long Long Long Long Long Long] Long) "PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI")
+(defn PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI [this p_x0 p_y0 p_x1 p_y1 p_x2 p_y2 p_x3 p_y3 p_outX p_outY p_count p_maxPoints]
+  (let-do [l_x0 0l l_y0 0l l_x1 0l l_y1 0l l_x2 0l l_y2 0l l_x3 0l l_y3 0l l_outX 0l l_outY 0l l_count 0l l_maxPoints 0l l_fixedPoint 0l l_steps 0l l_i 0l jfirst_N65848 false l_t 0l l_mt 0l l_mt3 0l l_mt2t3 0l l_mtt23 0l l_t3 0l l_x 0l l_y 0l jret 0l jx 0l]
+    (set! l_x0 p_x0)
+    (set! l_y0 p_y0)
+    (set! l_x1 p_x1)
+    (set! l_y1 p_y1)
+    (set! l_x2 p_x2)
+    (set! l_y2 p_y2)
+    (set! l_x3 p_x3)
+    (set! l_y3 p_y3)
+    (set! l_outX p_outX)
+    (set! l_outY p_outY)
+    (set! l_count p_count)
+    (set! l_maxPoints p_maxPoints)
+    (set! l_fixedPoint (FixedPoint__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_steps 10l)
+        (set! l_i 1l)
+        (set! jfirst_N65848 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N65848)
+              (set! l_i (ji (Long.+ l_i 1l))))
+            (set! jfirst_N65848 false)
+            (when (not (jt (jb (not (Long.> l_i l_steps)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_t (jm_div_2__hII l_fixedPoint (jm_toFixed_1__hD l_fixedPoint (jl2d l_i)) (jm_toFixed_1__hI l_fixedPoint l_steps)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_mt (ji (Long.- (jgetf_ONE l_fixedPoint) l_t)))
+                (set! l_mt3 (jm_mul_2__hII l_fixedPoint (jm_mul_2__hII l_fixedPoint l_mt l_mt) l_mt))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_mt2t3 (ji (Long.* 3l (jm_mul_2__hII l_fixedPoint (jm_mul_2__hII l_fixedPoint l_mt l_mt) l_t))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_mtt23 (ji (Long.* 3l (jm_mul_2__hII l_fixedPoint (jm_mul_2__hII l_fixedPoint l_mt l_t) l_t))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_t3 (jm_mul_2__hII l_fixedPoint (jm_mul_2__hII l_fixedPoint l_t l_t) l_t))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_x (ji (Long.+ (ji (Long.+ (ji (Long.+ (jm_mul_2__hII l_fixedPoint l_mt3 l_x0) (jm_mul_2__hII l_fixedPoint l_mt2t3 l_x1))) (jm_mul_2__hII l_fixedPoint l_mtt23 l_x2))) (jm_mul_2__hII l_fixedPoint l_t3 l_x3))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_y (ji (Long.+ (ji (Long.+ (ji (Long.+ (jm_mul_2__hII l_fixedPoint l_mt3 l_y0) (jm_mul_2__hII l_fixedPoint l_mt2t3 l_y1))) (jm_mul_2__hII l_fixedPoint l_mtt23 l_y2))) (jm_mul_2__hII l_fixedPoint l_t3 l_y3))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.< (jr_aget l_count 0l) l_maxPoints)))
+                (do
+                  (ignore (jr_aset l_outX (jr_aget l_count 0l) l_x))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jr_aset l_outY (jr_aget l_count 0l) l_y))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jr_aset l_count 0l (ji (Long.+ (jr_aget l_count 0l) 1l))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

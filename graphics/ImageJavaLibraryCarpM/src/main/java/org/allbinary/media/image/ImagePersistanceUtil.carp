@@ -1,0 +1,323 @@
+;
+; * 
+; * To change this license header, choose License Headers in Project Properties. 
+; * To change this template file, choose Tools | Templates 
+; * and open the template in the editor.  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.image
+; jclass ImagePersistanceUtil extends Object
+; jfield ImagePersistanceUtil logUtil commonStrings
+(def ImagePersistanceUtil__sinit 0l)
+(def ImagePersistanceUtil__sv_instance 0l)
+(register ImagePersistanceUtil__sget_instance (Fn [] Long) "ImagePersistanceUtil__sget_instance")
+(defn ImagePersistanceUtil__sget_instance []
+  (do
+    (ignore (ImagePersistanceUtil__clinit))
+    ImagePersistanceUtil__sv_instance))
+(register ImagePersistanceUtil__sset_instance (Fn [Long] Long) "ImagePersistanceUtil__sset_instance")
+(defn ImagePersistanceUtil__sset_instance [v]
+  (do
+    (ignore (ImagePersistanceUtil__clinit))
+    (set! ImagePersistanceUtil__sv_instance v)
+    v))
+(register ImagePersistanceUtil__clinit (Fn [] Long) "ImagePersistanceUtil__clinit")
+(defn ImagePersistanceUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImagePersistanceUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImagePersistanceUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! ImagePersistanceUtil__sv_instance (ImagePersistanceUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagePersistanceUtil__initFields (Fn [Long] Long) "ImagePersistanceUtil__initFields")
+(defn ImagePersistanceUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ImagePersistanceUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImagePersistanceUtil__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagePersistanceUtil__init_0 (Fn [Long] Long) "ImagePersistanceUtil__init_0")
+(defn ImagePersistanceUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (ImagePersistanceUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register ImagePersistanceUtil__new_0 (Fn [] Long) "ImagePersistanceUtil__new_0")
+(defn ImagePersistanceUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImagePersistanceUtil__clinit))
+    (set! this (jnew jcid_ImagePersistanceUtil jsize_ImagePersistanceUtil))
+    (ignore (ImagePersistanceUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImagePersistanceUtil__s_getInstance_0 (Fn [] Long) "ImagePersistanceUtil__s_getInstance_0")
+(defn ImagePersistanceUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (ImagePersistanceUtil__clinit))
+    (set! jret (ImagePersistanceUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagePersistanceUtil__m_saveWithBatik_2__pOO (Fn [Long Long Long] Long) "ImagePersistanceUtil__m_saveWithBatik_2__pOO")
+(defn ImagePersistanceUtil__m_saveWithBatik_2__pOO [this p_file p_bufferedImage]
+  (let-do [l_file 0l l_bufferedImage 0l l_batikPNGImageWriter 0l l_fileOutputStream 0l jsave_N69321 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_bufferedImage p_bufferedImage)
+    (set! l_batikPNGImageWriter (PNGImageWriter__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_fileOutputStream (AbFileOutputStream__s_createFromAbFile_1__hO l_file))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (ignore (jm_writeImage_2__hOO l_batikPNGImageWriter l_bufferedImage l_fileOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (set! jsave_N69321 jexc)
+        (set! jexc 0l)
+        (ignore (jm_flush_0 l_fileOutputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_fileOutputStream))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N69321)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (ImagePersistanceUtil__uget_logUtil this) (jr_concat (jr_str "Wrote Image: ") (jm_getAbsolutePath_0 l_file)) this (jgetf_SAVE (ImagePersistanceUtil__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagePersistanceUtil__m_saveWithImageIO_2__pSO (Fn [Long Long Long] Long) "ImagePersistanceUtil__m_saveWithImageIO_2__pSO")
+(defn ImagePersistanceUtil__m_saveWithImageIO_2__pSO [this p_filePath p_bufferedImage]
+  (let-do [l_filePath 0l l_bufferedImage 0l jret 0l jx 0l]
+    (set! l_filePath p_filePath)
+    (set! l_bufferedImage p_bufferedImage)
+    (ignore (jm_saveWithImageIO_2__hOO this (File__new_1 l_filePath) l_bufferedImage))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagePersistanceUtil__m_saveWithImageIO_2__pOO (Fn [Long Long Long] Long) "ImagePersistanceUtil__m_saveWithImageIO_2__pOO")
+(defn ImagePersistanceUtil__m_saveWithImageIO_2__pOO [this p_file p_bufferedImage]
+  (let-do [l_file 0l l_bufferedImage 0l l_writer 0l l_ios 0l l_iter 0l l_iwp 0l l_e 0l jsave_N69786 0l l_e2 0l jret 0l jx 0l]
+    (set! l_file p_file)
+    (set! l_bufferedImage p_bufferedImage)
+    (set! l_writer 0l)
+    (set! l_ios 0l)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_iter (ImageIO__s_getImageWritersByFormatName_1__hS (jr_str "jpeg")))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_hasNext_0 l_iter)))
+            (do
+              (ignore (jm_putF_3__hSOS (ImagePersistanceUtil__uget_logUtil this) (jr_str "Unable to save image to jpeg file type.") this (jgetf_SAVE (ImagePersistanceUtil__uget_commonStrings this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_writer (jm_next_0 l_iter))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_ios (ImageIO__s_createImageOutputStream_1__hO l_file))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setOutput_1__hO l_writer l_ios))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_iwp (jm_getDefaultWriteParam_0 l_writer))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setCompressionMode_1__hU l_iwp (ImageWriteParam__sget_MODE_EXPLICIT)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setCompressionQuality_1__hD l_iwp (jd 0.95)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_write_3__hNOO l_writer 0l (IIOImage__new_3 l_bufferedImage 0l 0l) l_iwp))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_putF_3__hSOS (ImagePersistanceUtil__uget_logUtil this) (jr_concat (jr_str "Wrote Image: ") (jm_getAbsolutePath_0 l_file)) this (jgetf_SAVE (ImagePersistanceUtil__uget_commonStrings this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_put_4__hSOSU (ImagePersistanceUtil__uget_logUtil this) (jgetf_EXCEPTION (ImagePersistanceUtil__uget_commonStrings this)) this (jgetf_SAVE (ImagePersistanceUtil__uget_commonStrings this)) l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N69786 jexc)
+        (set! jexc 0l)
+        (while (Long.= jx 0l)
+          (do
+            (when (jt (jb (not (Long.= l_ios 0l))))
+              (do
+                (ignore (jm_flush_0 l_ios))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (while (Long.= jx 0l)
+                      (do
+                        (when (jt (jb (not (Long.= l_ios 0l))))
+                          (do
+                            (ignore (jm_putF_3__hSOS (ImagePersistanceUtil__uget_logUtil this) (jm_toString_0 l_ios) l_ios (jgetf_CLOSE (ImagePersistanceUtil__uget_commonStrings this))))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))
+                            (when (Long.= jx 0l)
+                              (do
+                                (ignore (jm_close_0 l_ios))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))))))
+                        (when (Long.= jx 0l)
+                          (set! jx 2l))))
+                    (when (Long.= jx 2l) (set! jx 0l))
+                    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                      (do
+                        (set! l_e jexc)
+                        (set! jexc 0l)
+                        (ignore (jm_put_4__hSOSU (ImagePersistanceUtil__uget_logUtil this) (jgetf_EXCEPTION (ImagePersistanceUtil__uget_commonStrings this)) l_ios (jgetf_CLOSE (ImagePersistanceUtil__uget_commonStrings this)) l_e))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 0l)
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Long.= l_writer 0l))))
+                (do
+                  (ignore (jm_dispose_0 l_writer))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_IOException))
+          (do
+            (set! l_e2 jexc)
+            (set! jexc 0l)
+            (ignore (jm_put_4__hSOSU (ImagePersistanceUtil__uget_logUtil this) (jgetf_EXCEPTION (ImagePersistanceUtil__uget_commonStrings this)) this (jgetf_SAVE (ImagePersistanceUtil__uget_commonStrings this)) l_e2))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N69786)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

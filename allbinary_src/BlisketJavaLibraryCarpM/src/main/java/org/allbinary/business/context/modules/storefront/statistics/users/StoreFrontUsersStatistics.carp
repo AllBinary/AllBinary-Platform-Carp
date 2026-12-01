@@ -1,0 +1,283 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.context.modules.storefront.statistics.users
+; jclass StoreFrontUsersStatistics extends Object implements StoreFrontUsersStatisticsInterface
+; jfield StoreFrontUsersStatistics totalNumberOfUsers totalUsersByRoleHashMap
+(def StoreFrontUsersStatistics__sinit 0l)
+(register StoreFrontUsersStatistics__clinit (Fn [] Long) "StoreFrontUsersStatistics__clinit")
+(defn StoreFrontUsersStatistics__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= StoreFrontUsersStatistics__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! StoreFrontUsersStatistics__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontUsersStatistics__initFields (Fn [Long] Long) "StoreFrontUsersStatistics__initFields")
+(defn StoreFrontUsersStatistics__initFields [this]
+  0l)
+(register StoreFrontUsersStatistics__init_1 (Fn [Long Long] Long) "StoreFrontUsersStatistics__init_1")
+(defn StoreFrontUsersStatistics__init_1 [this p_storeFrontInterface]
+  (let-do [l_storeFrontInterface 0l l_userEntityInterface 0l l_userVector 0l l_size 0l l_index 0l jfirst_N70029 false l_userInterface 0l l_nextUserRole 0l l_currentNumberOfUsersForRole 0l jret 0l jx 0l]
+    (set! l_storeFrontInterface p_storeFrontInterface)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontUsersStatistics__initFields this))
+        (ignore (StoreFrontUsersStatistics__uset_totalUsersByRoleHashMap this (jm_createHashMap_0 (StdUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_userEntityInterface (UserEntityFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_userVector (jm_getCustomers_0 l_userEntityInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontUsersStatistics__uset_totalNumberOfUsers this (Long__new_1 (jm_size_0 l_userVector))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_userVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N70029 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N70029)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N70029 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_userInterface (jm_get_1__hI l_userVector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_nextUserRole (jm_getRole_0 l_userInterface))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_currentNumberOfUsersForRole (jm_getNewTotal_1__hO this l_nextUserRole))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_2__hOO (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_nextUserRole l_currentNumberOfUsersForRole))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontUsersStatistics__new_1 (Fn [Long] Long) "StoreFrontUsersStatistics__new_1")
+(defn StoreFrontUsersStatistics__new_1 [p_storeFrontInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (StoreFrontUsersStatistics__clinit))
+    (set! this (jnew jcid_StoreFrontUsersStatistics jsize_StoreFrontUsersStatistics))
+    (ignore (StoreFrontUsersStatistics__init_1 this p_storeFrontInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontUsersStatistics__m_getNewTotal_1__pO (Fn [Long Long] Long) "StoreFrontUsersStatistics__m_getNewTotal_1__pO")
+(defn StoreFrontUsersStatistics__m_getNewTotal_1__pO [this p_userRole]
+  (let-do [l_userRole 0l l_numberOfUsersForRoleLong 0l jret 0l jx 0l]
+    (set! l_userRole p_userRole)
+    (set! l_numberOfUsersForRoleLong (jm_get_1__hO (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_userRole))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_numberOfUsersForRoleLong 0l)))
+        (do
+          (set! l_numberOfUsersForRoleLong (Long__new_1 0l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (Long__new_1 (jladd (jm_longValue_0 l_numberOfUsersForRoleLong) 1l)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontUsersStatistics__m_getNumberOfUsers_0 (Fn [Long] Long) "StoreFrontUsersStatistics__m_getNumberOfUsers_0")
+(defn StoreFrontUsersStatistics__m_getNumberOfUsers_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (StoreFrontUsersStatistics__uget_totalNumberOfUsers this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS (Fn [Long Long] Long) "StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS")
+(defn StoreFrontUsersStatistics__m_getNumberOfUsersByRole_1__pS [this p_role]
+  (let-do [l_role 0l l_totalForRole 0l jret 0l jx 0l]
+    (set! l_role p_role)
+    (set! l_totalForRole (jm_get_1__hS (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_role))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_totalForRole)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontUsersStatistics__m_toHashMap_0 (Fn [Long] Long) "StoreFrontUsersStatistics__m_toHashMap_0")
+(defn StoreFrontUsersStatistics__m_toHashMap_0 [this]
+  (let-do [l_hashMap 0l l_setOfUserRoles 0l l_nextUserRole 0l l_userRoleArray 0l l_size 0l l_index 0l jfirst_N71049 false l_totalForRole 0l jret 0l jx 0l]
+    (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_NUMBEROFUSERS (StoreFrontUsersStatisticsData__s_getInstance_0)) (jm_toString_0 (jm_getNumberOfUsers_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_setOfUserRoles (jm_keySet_0 (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_nextUserRole 0l)
+        (set! l_userRoleArray (jm_toArray_0 l_setOfUserRoles))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_userRoleArray))
+        (set! l_index 0l)
+        (set! jfirst_N71049 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71049)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N71049 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_nextUserRole (jr_aget l_userRoleArray l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_totalForRole (jm_get_1__hO (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_nextUserRole))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_2__hSS l_hashMap (jm_toString_0 l_nextUserRole) (jm_toString_0 l_totalForRole)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_hashMap)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontUsersStatistics__m_toVector_0 (Fn [Long] Long) "StoreFrontUsersStatistics__m_toVector_0")
+(defn StoreFrontUsersStatistics__m_toVector_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontUsersStatistics__m_getKey_0 (Fn [Long] Long) "StoreFrontUsersStatistics__m_getKey_0")
+(defn StoreFrontUsersStatistics__m_getKey_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

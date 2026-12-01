@@ -1,0 +1,127 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.displayable.canvas
+; jclass BasicPaintablesCanvas extends GameCommandCanvas
+; jfield BasicPaintablesCanvas paintableArray colorFillPaintable
+(def BasicPaintablesCanvas__sinit 0l)
+(register BasicPaintablesCanvas__clinit (Fn [] Long) "BasicPaintablesCanvas__clinit")
+(defn BasicPaintablesCanvas__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicPaintablesCanvas__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicPaintablesCanvas__sinit 1l)
+        (ignore (GameCommandCanvas__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicPaintablesCanvas__initFields (Fn [Long] Long) "BasicPaintablesCanvas__initFields")
+(defn BasicPaintablesCanvas__initFields [this]
+  0l)
+(register BasicPaintablesCanvas__init_4 (Fn [Long Long Long Long Long] Long) "BasicPaintablesCanvas__init_4")
+(defn BasicPaintablesCanvas__init_4 [this p_cmdListener p_name p_allBinaryGameLayerManager p_paintableArray]
+  (let-do [l_cmdListener 0l l_name 0l l_allBinaryGameLayerManager 0l l_paintableArray 0l jret 0l jx 0l]
+    (set! l_cmdListener p_cmdListener)
+    (set! l_name p_name)
+    (set! l_allBinaryGameLayerManager p_allBinaryGameLayerManager)
+    (set! l_paintableArray p_paintableArray)
+    (ignore (GameCommandCanvas__init_4 this l_cmdListener l_name (jm_getBackgroundBasicColor_0 l_allBinaryGameLayerManager) (jm_getForegroundBasicColor_0 l_allBinaryGameLayerManager)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicPaintablesCanvas__initFields this))
+        (ignore (BasicPaintablesCanvas__uset_paintableArray this l_paintableArray))
+        (ignore (BasicPaintablesCanvas__uset_colorFillPaintable this (jm_getInstance_2__hUZ (ColorFillPaintableFactory__s_getInstance_0) (jm_getBackgroundBasicColor_0 l_allBinaryGameLayerManager) 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicPaintablesCanvas__new_4 (Fn [Long Long Long Long] Long) "BasicPaintablesCanvas__new_4")
+(defn BasicPaintablesCanvas__new_4 [p_cmdListener p_name p_allBinaryGameLayerManager p_paintableArray]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicPaintablesCanvas__clinit))
+    (set! this (jnew jcid_BasicPaintablesCanvas jsize_BasicPaintablesCanvas))
+    (ignore (BasicPaintablesCanvas__init_4 this p_cmdListener p_name p_allBinaryGameLayerManager p_paintableArray))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicPaintablesCanvas__m_paint_1__pO (Fn [Long Long] Long) "BasicPaintablesCanvas__m_paint_1__pO")
+(defn BasicPaintablesCanvas__m_paint_1__pO [this p_graphics]
+  (let-do [l_graphics 0l l_index 0l jfirst_N78999 false jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (ignore (jm_paint_1__hO (BasicPaintablesCanvas__uget_colorFillPaintable this) l_graphics))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setColor_1__hU l_graphics (BasicPaintablesCanvas__uget_foregroundColor this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- (jr_alen (BasicPaintablesCanvas__uget_paintableArray this)) 1l)))
+        (set! jfirst_N78999 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N78999)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N78999 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_paint_1__hO (jr_aget (BasicPaintablesCanvas__uget_paintableArray this) l_index) l_graphics))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameCommandCanvas__m_paint_1__hO this l_graphics))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

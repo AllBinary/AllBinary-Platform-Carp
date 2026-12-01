@@ -1,0 +1,278 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage admin.taghelpers
+; jclass DownloadItemsRequestHelper extends ModifyTable
+; jfield DownloadItemsRequestHelper logUtil downloadableItem
+(def DownloadItemsRequestHelper__sinit 0l)
+(register DownloadItemsRequestHelper__clinit (Fn [] Long) "DownloadItemsRequestHelper__clinit")
+(defn DownloadItemsRequestHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= DownloadItemsRequestHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! DownloadItemsRequestHelper__sinit 1l)
+        (ignore (ModifyTable__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadItemsRequestHelper__initFields (Fn [Long] Long) "DownloadItemsRequestHelper__initFields")
+(defn DownloadItemsRequestHelper__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (DownloadItemsRequestHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadItemsRequestHelper__init_2 (Fn [Long Long Long] Long) "DownloadItemsRequestHelper__init_2")
+(defn DownloadItemsRequestHelper__init_2 [this p_hashMap p_pageContext]
+  (let-do [l_hashMap 0l l_pageContext 0l l_inventoryTag 0l l_inventoryItemViewParentTagHelper 0l l_downloadableInventoryItemView 0l jret 0l jx 0l]
+    (set! l_hashMap p_hashMap)
+    (set! l_pageContext p_pageContext)
+    (ignore (ModifyTable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DownloadItemsRequestHelper__initFields this))
+        (set! l_inventoryTag (jm_get_1__hS l_hashMap (AbTagData__sget_PARENT)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inventoryItemViewParentTagHelper (InventoryItemViewParentTagHelper__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_downloadableInventoryItemView (jm_getDownloadableInventoryItemView_1__hO l_inventoryItemViewParentTagHelper l_inventoryTag))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DownloadItemsRequestHelper__uset_downloadableItem this (jm_getDownloadableItem_0 l_downloadableInventoryItemView)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadItemsRequestHelper__new_2 (Fn [Long Long] Long) "DownloadItemsRequestHelper__new_2")
+(defn DownloadItemsRequestHelper__new_2 [p_hashMap p_pageContext]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (DownloadItemsRequestHelper__clinit))
+    (set! this (jnew jcid_DownloadItemsRequestHelper jsize_DownloadItemsRequestHelper))
+    (ignore (DownloadItemsRequestHelper__init_2 this p_hashMap p_pageContext))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register DownloadItemsRequestHelper__m_insert_0 (Fn [Long] Long) "DownloadItemsRequestHelper__m_insert_0")
+(defn DownloadItemsRequestHelper__m_insert_0 [this]
+  (let-do [l_vector 0l l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_vector (jm_toVector_0 (DownloadItemsRequestHelper__uget_downloadableItem this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_insert_1__hO (jm_getDownloadItemsEntityInstance_0 (DownloadItemsEntityFactory__s_getInstance_0)) l_vector))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jr_concat (jr_concat (jr_str "Successfully inserted ") (jm_getId_0 (DownloadItemsRequestHelper__uget_downloadableItem this))) (jr_str " into downloaditems table")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (DownloadItemsRequestHelper__uget_logUtil this) l_success this (jr_str "insert()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_concat (jr_concat (jr_str "Failed to insert ") (jm_getId_0 (DownloadItemsRequestHelper__uget_downloadableItem this))) (jr_str " into downloaditems table")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_put_4__hSOSU (DownloadItemsRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (DownloadItemsRequestHelper__uget_commonStrings this)) this (jr_str "inserts()") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadItemsRequestHelper__m_delete_0 (Fn [Long] Long) "DownloadItemsRequestHelper__m_delete_0")
+(defn DownloadItemsRequestHelper__m_delete_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_delete_1__hS (jm_getDownloadItemsEntityInstance_0 (DownloadItemsEntityFactory__s_getInstance_0)) (jm_getId_0 (DownloadItemsRequestHelper__uget_downloadableItem this))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_success (jr_str "Successfully deleted"))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_putF_3__hSOS (DownloadItemsRequestHelper__uget_logUtil this) l_success this (jr_str "delete()")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to delete"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (DownloadItemsRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (DownloadItemsRequestHelper__uget_commonStrings this)) this (jr_str "delete()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadItemsRequestHelper__m_update_0 (Fn [Long] Long) "DownloadItemsRequestHelper__m_update_0")
+(defn DownloadItemsRequestHelper__m_update_0 [this]
+  (let-do [l_success 0l l_values 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Update Successful"))
+        (set! l_values (jm_toHashMap_0 (DownloadItemsRequestHelper__uget_downloadableItem this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_update_1__hO (jm_getDownloadItemsEntityInstance_0 (DownloadItemsEntityFactory__s_getInstance_0)) l_values))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (DownloadItemsRequestHelper__uget_logUtil this) (jr_concat (jr_concat (jm_getId_0 (DownloadItemsRequestHelper__uget_downloadableItem this)) (jgetf_SPACE (CommonSeps__s_getInstance_0))) l_success) this (jr_str "update()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_concat (jr_str "Failed to update: ") (jm_getId_0 (DownloadItemsRequestHelper__uget_downloadableItem this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_put_4__hSOSU (DownloadItemsRequestHelper__uget_logUtil this) (jgetf_EXCEPTION (DownloadItemsRequestHelper__uget_commonStrings this)) this (jr_str "update()") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

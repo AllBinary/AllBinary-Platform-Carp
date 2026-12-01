@@ -1,0 +1,266 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.image.search
+; jclass ImageComparisonSearch extends Object
+; jfield ImageComparisonSearch logUtil commonStrings isSameHeight isSameWidth pixelsThatMatch pixelsIgnored imageHeight imageWidth tolerance nonMatchingPixelVector bufferedImages matchingPercent
+(def ImageComparisonSearch__sinit 0l)
+(register ImageComparisonSearch__clinit (Fn [] Long) "ImageComparisonSearch__clinit")
+(defn ImageComparisonSearch__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImageComparisonSearch__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImageComparisonSearch__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__initFields (Fn [Long] Long) "ImageComparisonSearch__initFields")
+(defn ImageComparisonSearch__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ImageComparisonSearch__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageComparisonSearch__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageComparisonSearch__uset_matchingPercent this (jd2f (jl2d -1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__init_3 (Fn [Long Long Long Long] Long) "ImageComparisonSearch__init_3")
+(defn ImageComparisonSearch__init_3 [this p_bufferedImage p_bufferedImage2 p_tolerance]
+  (let-do [l_bufferedImage 0l l_bufferedImage2 0l l_tolerance 0l l_imageUtil 0l jret 0l jx 0l]
+    (set! l_bufferedImage p_bufferedImage)
+    (set! l_bufferedImage2 p_bufferedImage2)
+    (set! l_tolerance p_tolerance)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageComparisonSearch__initFields this))
+        (ignore (ImageComparisonSearch__uset_nonMatchingPixelVector this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setBufferedImages_1__hA this (jr_newArray 2l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (jm_getBufferedImages_0 this) 0l l_bufferedImage))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset (jm_getBufferedImages_0 this) 1l l_bufferedImage2))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageComparisonSearch__uset_imageHeight this (jm_getHeight_0 l_bufferedImage)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageComparisonSearch__uset_imageWidth this (jm_getWidth_0 l_bufferedImage)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= (jm_getHeight_0 l_bufferedImage) (jm_getHeight_0 l_bufferedImage2)))))
+        (do
+          (ignore (ImageComparisonSearch__uset_isSameHeight this 0l))
+          (when (jt (jb (Long.> (ImageComparisonSearch__uget_imageHeight this) (jm_getHeight_0 l_bufferedImage2))))
+            (do
+              (ignore (ImageComparisonSearch__uset_imageHeight this (jm_getHeight_0 l_bufferedImage2)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (ignore (ImageComparisonSearch__uset_isSameHeight this 1l))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= (jm_getWidth_0 l_bufferedImage) (jm_getWidth_0 l_bufferedImage2)))))
+        (do
+          (ignore (ImageComparisonSearch__uset_isSameWidth this 0l))
+          (when (jt (jb (Long.> (ImageComparisonSearch__uget_imageWidth this) (jm_getWidth_0 l_bufferedImage2))))
+            (do
+              (ignore (ImageComparisonSearch__uset_imageWidth this (jm_getWidth_0 l_bufferedImage2)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (ignore (ImageComparisonSearch__uset_isSameWidth this 1l))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (or (jt (jnot (ImageComparisonSearch__uget_isSameWidth this))) (jt (jnot (ImageComparisonSearch__uget_isSameHeight this))))))
+        (do
+          (set! l_imageUtil (ImageUtil__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_putF_3__hSOS (ImageComparisonSearch__uget_logUtil this) (jr_str "Images were not the same size? Most likely a resolution change.") this (jgetf_CONSTRUCTOR (ImageComparisonSearch__uget_commonStrings this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_putF_3__hSOS (ImageComparisonSearch__uget_logUtil this) (jr_concat (jr_str "1: ") (jm_toString_1__hO l_imageUtil l_bufferedImage)) this (jgetf_CONSTRUCTOR (ImageComparisonSearch__uget_commonStrings this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_putF_3__hSOS (ImageComparisonSearch__uget_logUtil this) (jr_concat (jr_str "2: ") (jm_toString_1__hO l_imageUtil l_bufferedImage2)) this (jgetf_CONSTRUCTOR (ImageComparisonSearch__uget_commonStrings this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__new_3 (Fn [Long Long Long] Long) "ImageComparisonSearch__new_3")
+(defn ImageComparisonSearch__new_3 [p_bufferedImage p_bufferedImage2 p_tolerance]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImageComparisonSearch__clinit))
+    (set! this (jnew jcid_ImageComparisonSearch jsize_ImageComparisonSearch))
+    (ignore (ImageComparisonSearch__init_3 this p_bufferedImage p_bufferedImage2 p_tolerance))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__m_getMatchingPercent_0 (Fn [Long] Long) "ImageComparisonSearch__m_getMatchingPercent_0")
+(defn ImageComparisonSearch__m_getMatchingPercent_0 [this]
+  (let-do [jret 0l jx 0l]
+    (when (jt (jb (Double.= (jf (ImageComparisonSearch__uget_matchingPercent this)) (jf (jd2f (jl2d -1l))))))
+      (ignore (ImageComparisonSearch__uset_matchingPercent this (jd2f (jd (Double./ (jf (jd2f (jl2d (ImageComparisonSearch__uget_pixelsThatMatch this)))) (jf (jd2f (jl2d (ji (Long.* (ImageComparisonSearch__uget_imageWidth this) (ImageComparisonSearch__uget_imageHeight this))))))))))))
+    (set! jret (ImageComparisonSearch__uget_matchingPercent this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__m_add_1__pO (Fn [Long Long] Long) "ImageComparisonSearch__m_add_1__pO")
+(defn ImageComparisonSearch__m_add_1__pO [this p_pixel]
+  (let-do [l_pixel 0l jret 0l jx 0l]
+    (set! l_pixel p_pixel)
+    (ignore (jm_add_1__hO (ImageComparisonSearch__uget_nonMatchingPixelVector this) l_pixel))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__m_getNonMatchingPixelVector_0 (Fn [Long] Long) "ImageComparisonSearch__m_getNonMatchingPixelVector_0")
+(defn ImageComparisonSearch__m_getNonMatchingPixelVector_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (ImageComparisonSearch__uget_nonMatchingPixelVector this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__m_toString_0 (Fn [Long] Long) "ImageComparisonSearch__m_toString_0")
+(defn ImageComparisonSearch__m_toString_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_str "ImageComparisonInfo: ") (jr_str " Number Of Matching Pixels: ")) (jr_strOfLong (ImageComparisonSearch__uget_pixelsThatMatch this))) (jr_str &(jr_cstr [10l 78l 117l 109l 98l 101l 114l 32l 79l 102l 32l 78l 111l 110l 45l 77l 97l 116l 99l 104l 105l 110l 103l 32l 80l 105l 120l 101l 108l 115l 58l 32l]))) (jr_strOfLong (jm_size_0 (jm_getNonMatchingPixelVector_0 this)))) (jr_str &(jr_cstr [10l 78l 117l 109l 98l 101l 114l 32l 79l 102l 32l 80l 105l 120l 101l 108l 115l 32l 73l 103l 110l 111l 114l 101l 100l 58l 32l]))) (jr_strOfLong (ImageComparisonSearch__uget_pixelsIgnored this))) (jr_str &(jr_cstr [10l 77l 97l 116l 99l 104l 105l 110l 103l 32l 80l 101l 114l 99l 101l 110l 116l 97l 103l 101l 58l 32l]))) (jr_strOfFloat (jm_getMatchingPercent_0 this))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__m_getBufferedImages_0 (Fn [Long] Long) "ImageComparisonSearch__m_getBufferedImages_0")
+(defn ImageComparisonSearch__m_getBufferedImages_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (ImageComparisonSearch__uget_bufferedImages this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__m_setBufferedImages_1__pA (Fn [Long Long] Long) "ImageComparisonSearch__m_setBufferedImages_1__pA")
+(defn ImageComparisonSearch__m_setBufferedImages_1__pA [this p_bufferedImages]
+  (let-do [l_bufferedImages 0l]
+    (set! l_bufferedImages p_bufferedImages)
+    (ignore (ImageComparisonSearch__uset_bufferedImages this l_bufferedImages))
+    0l))
+(register ImageComparisonSearch__m_getTolerance_0 (Fn [Long] Long) "ImageComparisonSearch__m_getTolerance_0")
+(defn ImageComparisonSearch__m_getTolerance_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (ImageComparisonSearch__uget_tolerance this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageComparisonSearch__m_setTolerance_1__pI (Fn [Long Long] Long) "ImageComparisonSearch__m_setTolerance_1__pI")
+(defn ImageComparisonSearch__m_setTolerance_1__pI [this p_tolerance]
+  (let-do [l_tolerance 0l]
+    (set! l_tolerance p_tolerance)
+    (ignore (ImageComparisonSearch__uset_tolerance this l_tolerance))
+    0l))
+

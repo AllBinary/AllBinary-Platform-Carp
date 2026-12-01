@@ -1,0 +1,136 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.automation.module.game
+; jclass GraphicsAnalysisUtil extends Object
+(def GraphicsAnalysisUtil__sinit 0l)
+(def GraphicsAnalysisUtil__sv_MAX 0l)
+(register GraphicsAnalysisUtil__sget_MAX (Fn [] Long) "GraphicsAnalysisUtil__sget_MAX")
+(defn GraphicsAnalysisUtil__sget_MAX []
+  (do
+    (ignore (GraphicsAnalysisUtil__clinit))
+    GraphicsAnalysisUtil__sv_MAX))
+(register GraphicsAnalysisUtil__sset_MAX (Fn [Long] Long) "GraphicsAnalysisUtil__sset_MAX")
+(defn GraphicsAnalysisUtil__sset_MAX [v]
+  (do
+    (ignore (GraphicsAnalysisUtil__clinit))
+    (set! GraphicsAnalysisUtil__sv_MAX v)
+    v))
+(register GraphicsAnalysisUtil__clinit (Fn [] Long) "GraphicsAnalysisUtil__clinit")
+(defn GraphicsAnalysisUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GraphicsAnalysisUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GraphicsAnalysisUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! GraphicsAnalysisUtil__sv_MAX 122l)
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GraphicsAnalysisUtil__initFields (Fn [Long] Long) "GraphicsAnalysisUtil__initFields")
+(defn GraphicsAnalysisUtil__initFields [this]
+  0l)
+(register GraphicsAnalysisUtil__init_0 (Fn [Long] Long) "GraphicsAnalysisUtil__init_0")
+(defn GraphicsAnalysisUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GraphicsAnalysisUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GraphicsAnalysisUtil__new_0 (Fn [] Long) "GraphicsAnalysisUtil__new_0")
+(defn GraphicsAnalysisUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GraphicsAnalysisUtil__clinit))
+    (set! this (jnew jcid_GraphicsAnalysisUtil jsize_GraphicsAnalysisUtil))
+    (ignore (GraphicsAnalysisUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GraphicsAnalysisUtil__s_getNominator_4__pOOOO (Fn [Long Long Long Long] Long) "GraphicsAnalysisUtil__s_getNominator_4__pOOOO")
+(defn GraphicsAnalysisUtil__s_getNominator_4__pOOOO [p_bufferedImage p_min_x p_max_x p_y]
+  (let-do [l_bufferedImage 0l l_min_x 0l l_max_x 0l l_y 0l l_index 0l jfirst_N67176 false l_colorInteger 0l l_automaticCacheInterface 0l l_colorCacheable 0l l_color 0l jret 0l jx 0l]
+    (ignore (GraphicsAnalysisUtil__clinit))
+    (set! l_bufferedImage p_bufferedImage)
+    (set! l_min_x p_min_x)
+    (set! l_max_x p_max_x)
+    (set! l_y p_y)
+    (set! l_index (jm_intValue_0 l_max_x))
+    (set! jfirst_N67176 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N67176)
+          (set! l_index (ji (Long.- l_index 1l))))
+        (set! jfirst_N67176 false)
+        (when (not (jt (jb (Long.> l_index (jm_intValue_0 l_min_x)))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_colorInteger (Integer__s_valueOf_1__hU (jm_getRGB_2__hII l_bufferedImage l_index (jm_intValue_0 l_y))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_automaticCacheInterface (ColorCacheFactory__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_colorCacheable (jm_get_1__hO l_automaticCacheInterface l_colorInteger))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_color (jm_getColor_0 l_colorCacheable))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (and (jt (jb (and (jt (jb (Long.< (jm_getRed_0 l_color) (GraphicsAnalysisUtil__sget_MAX)))) (jt (jb (Long.< (jm_getGreen_0 l_color) (GraphicsAnalysisUtil__sget_MAX))))))) (jt (jb (Long.< (jm_getBlue_0 l_color) (GraphicsAnalysisUtil__sget_MAX)))))))
+            ()
+            (do
+              (set! jret (jl2d (ji (Long.- l_index (jm_intValue_0 l_min_x)))))
+              (set! jx 1l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jd 0.0))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

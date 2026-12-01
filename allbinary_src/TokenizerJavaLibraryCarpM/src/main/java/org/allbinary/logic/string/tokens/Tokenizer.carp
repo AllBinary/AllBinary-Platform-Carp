@@ -1,0 +1,264 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.string.tokens
+; jclass Tokenizer extends Object
+; jfield Tokenizer sep endSep
+(def Tokenizer__sinit 0l)
+(register Tokenizer__clinit (Fn [] Long) "Tokenizer__clinit")
+(defn Tokenizer__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= Tokenizer__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! Tokenizer__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Tokenizer__initFields (Fn [Long] Long) "Tokenizer__initFields")
+(defn Tokenizer__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Tokenizer__uset_endSep this (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Tokenizer__init_1 (Fn [Long Long] Long) "Tokenizer__init_1")
+(defn Tokenizer__init_1 [this p_sep]
+  (let-do [l_sep 0l jret 0l jx 0l]
+    (set! l_sep p_sep)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Tokenizer__initFields this))
+        (when (jt (jb (Long.= (jm_compareTo_2__hSS (TsUtil__s_getInstance_0) l_sep (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))) 0l)))
+          (do
+            (ignore (jthrow (Exception__new_1 (jr_str "Sep provided is not valid"))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Tokenizer__uset_sep this l_sep))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Tokenizer__new_1 (Fn [Long] Long) "Tokenizer__new_1")
+(defn Tokenizer__new_1 [p_sep]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (Tokenizer__clinit))
+    (set! this (jnew jcid_Tokenizer jsize_Tokenizer))
+    (ignore (Tokenizer__init_1 this p_sep))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register Tokenizer__m_setSep_1__pS (Fn [Long Long] Long) "Tokenizer__m_setSep_1__pS")
+(defn Tokenizer__m_setSep_1__pS [this p_sep]
+  (let-do [l_sep 0l]
+    (set! l_sep p_sep)
+    (ignore (Tokenizer__uset_sep this l_sep))
+    0l))
+(register Tokenizer__m_setEndSep_1__pS (Fn [Long Long] Long) "Tokenizer__m_setEndSep_1__pS")
+(defn Tokenizer__m_setEndSep_1__pS [this p_endSep]
+  (let-do [l_endSep 0l]
+    (set! l_endSep p_endSep)
+    (ignore (Tokenizer__uset_endSep this l_endSep))
+    0l))
+(register Tokenizer__m_getInsideSep_1__pS (Fn [Long Long] Long) "Tokenizer__m_getInsideSep_1__pS")
+(defn Tokenizer__m_getInsideSep_1__pS [this p_string]
+  (let-do [l_string 0l l_tokenList 0l l_index 0l l_size 0l l_end 0l jret 0l jx 0l]
+    (set! l_string p_string)
+    (set! l_tokenList (BasicArrayListD__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! l_size (jm_length_0 l_string))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index l_size))))
+          (do
+            (set! l_index (jm_indexOf_2__hSI l_string (Tokenizer__uget_sep this) l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (if (jt (jb (not (Long.= l_index -1l))))
+                (do
+                  (set! l_end (jm_indexOf_2__hSI l_string (Tokenizer__uget_endSep this) (ji (Long.+ l_index (jm_length_0 (Tokenizer__uget_sep this))))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (if (jt (jb (not (Long.= l_end -1l))))
+                      (do
+                        (ignore (jm_add_1__hS l_tokenList (jm_substring_2__hII l_string (ji (Long.+ l_index (jm_length_0 (Tokenizer__uget_sep this)))) (ji (Long.- l_end (ji (Long.- (jm_length_0 (Tokenizer__uget_endSep this)) 1l)))))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (set! l_index (ji (Long.+ l_end (jm_length_0 (Tokenizer__uget_endSep this)))))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))
+                      ())))
+                (set! jx 2l)))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_tokenList)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Tokenizer__m_getTokensFromString_2__pSO (Fn [Long Long Long] Long) "Tokenizer__m_getTokensFromString_2__pSO")
+(defn Tokenizer__m_getTokensFromString_2__pSO [this p_string p_tokenVector]
+  (let-do [l_string 0l l_tokenVector 0l l_index 0l l_end 0l jret 0l jx 0l]
+    (set! l_string p_string)
+    (set! l_tokenVector p_tokenVector)
+    (set! l_index 0l)
+    (set! l_end 0l)
+    (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_length_0 l_string)))))
+      (do
+        (set! l_end (jm_indexOf_2__hSI l_string (Tokenizer__uget_sep this) l_index))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= l_end -1l))))
+            (do
+              (ignore (jm_add_1__hS l_tokenVector (jm_substring_2__hII l_string l_index l_end)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_index (ji (Long.+ l_end (jm_length_0 (Tokenizer__uget_sep this)))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (do
+              (ignore (jm_add_1__hS l_tokenVector (jm_substring_2__hII l_string l_index (jm_length_0 l_string))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (set! jx 2l)))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_tokenVector)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Tokenizer__m_getTokens_1__pO (Fn [Long Long] Long) "Tokenizer__m_getTokens_1__pO")
+(defn Tokenizer__m_getTokens_1__pO [this p_stringVector]
+  (let-do [l_stringVector 0l l_tokenHashtable 0l l_string 0l l_end 0l l_size 0l l_index 0l jfirst_N69647 false jret 0l jx 0l]
+    (set! l_stringVector p_stringVector)
+    (set! l_tokenHashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_string (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_end 0l)
+        (set! l_size (jm_size_0 l_stringVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N69647 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69647)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69647 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_string (jr_aget (jgetf_objectArray l_stringVector) l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_end (jm_indexOf_1__hS l_string (Tokenizer__uget_sep this)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Long.< l_end 0l))))
+                (do
+                  (ignore (jm_put_2__hSS l_tokenHashtable (jm_substring_2__hII l_string 0l l_end) (jm_substring_2__hII l_string (ji (Long.+ l_end 1l)) (jm_length_0 l_string))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_tokenHashtable)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

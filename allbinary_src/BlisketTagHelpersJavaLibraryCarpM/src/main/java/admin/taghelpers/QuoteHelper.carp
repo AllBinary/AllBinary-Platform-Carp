@@ -1,0 +1,639 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage admin.taghelpers
+; jclass QuoteHelper extends BasicTable
+; jfield QuoteHelper logUtil abeClientInformation weblisketSession storeFrontInterface portion
+(def QuoteHelper__sinit 0l)
+(register QuoteHelper__clinit (Fn [] Long) "QuoteHelper__clinit")
+(defn QuoteHelper__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= QuoteHelper__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! QuoteHelper__sinit 1l)
+        (ignore (BasicTable__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__initFields (Fn [Long] Long) "QuoteHelper__initFields")
+(defn QuoteHelper__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (QuoteHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (QuoteHelper__uset_abeClientInformation this (ServiceClientInformationInterfaceFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__init_2 (Fn [Long Long Long] Long) "QuoteHelper__init_2")
+(defn QuoteHelper__init_2 [this p_hashMap p_pageContext]
+  (let-do [l_hashMap 0l l_pageContext 0l l_storeName 0l jret 0l jx 0l]
+    (set! l_hashMap p_hashMap)
+    (set! l_pageContext p_pageContext)
+    (ignore (BasicTable__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (QuoteHelper__initFields this))
+        (set! l_storeName (jm_get_1__hS l_hashMap (jgetf_NAME (StoreFrontData__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= l_storeName 0l))))
+        (do
+          (ignore (QuoteHelper__uset_storeFrontInterface this (StoreFrontFactory__s_getInstance_1__hS l_storeName)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))
+        (do
+          (ignore (QuoteHelper__uset_storeFrontInterface this (StoreFront__new_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (QuoteHelper__uset_weblisketSession this (WeblisketSession__new_2 l_hashMap l_pageContext)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (QuoteHelper__uset_portion this (Portion__new_1 l_hashMap)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__new_2 (Fn [Long Long] Long) "QuoteHelper__new_2")
+(defn QuoteHelper__new_2 [p_hashMap p_pageContext]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (QuoteHelper__clinit))
+    (set! this (jnew jcid_QuoteHelper jsize_QuoteHelper))
+    (ignore (QuoteHelper__init_2 this p_hashMap p_pageContext))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__m_emailUser_1__pO (Fn [Long Long] Long) "QuoteHelper__m_emailUser_1__pO")
+(defn QuoteHelper__m_emailUser_1__pO [this p_quoteRequest]
+  (let-do [l_quoteRequest 0l l_user 0l l_userEmailSubject 0l l_stringBuffer 0l l_userEmailTextBody 0l l_basicEmailInfo 0l l_emailInfo 0l l_userEmailEventHandler 0l jret 0l jx 0l]
+    (set! l_quoteRequest p_quoteRequest)
+    (set! l_user (jm_getUser_1__hS (UserEntityFactory__s_getInstance_0) (jm_getUserName_0 l_quoteRequest)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_userEmailSubject (jr_str "Quote Request Receipt"))
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str "This is just a verification email. ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str "We usually respond to quote request within 24 hours.")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 10l 84l 104l 97l 110l 107l 32l 89l 111l 117l 32l 70l 111l 114l 32l 89l 111l 117l 114l 32l 66l 117l 115l 105l 110l 101l 115l 115l 46l]))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_userEmailTextBody (jm_toString_0 l_stringBuffer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_basicEmailInfo (StoreEmailInfo__new_3 (QuoteHelper__uget_storeFrontInterface this) l_userEmailSubject l_userEmailTextBody))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_emailInfo (EmailInfo__new_1 l_basicEmailInfo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_userEmailEventHandler (jm_getInstance_3__hOUO (UserEmailEventHandlerSingletons__s_getInstance_0) (QuoteHelper__uget_abeClientInformation this) (UserEmailEventNameData__sget_QUOTEREQUEST) l_user))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_receiveEmailInfo_2__hUO l_userEmailEventHandler (UserEmailEventNameData__sget_QUOTEREQUEST) l_emailInfo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__m_emailAdmins_1__pO (Fn [Long Long] Long) "QuoteHelper__m_emailAdmins_1__pO")
+(defn QuoteHelper__m_emailAdmins_1__pO [this p_quoteRequest]
+  (let-do [l_quoteRequest 0l l_adminEmailSubject 0l l_stringBuffer 0l l_adminEmailTextBody 0l l_basicEmailInfo 0l l_emailInfo 0l l_storeAdminUserEmailEventHandler 0l l_adminUserEmailEventHandler 0l jret 0l jx 0l]
+    (set! l_quoteRequest p_quoteRequest)
+    (set! l_adminEmailSubject (jr_str "Quote Request"))
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 85l 115l 101l 114l 78l 97l 109l 101l 58l 32l]))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getUserName_0 l_quoteRequest)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 80l 114l 111l 106l 101l 99l 116l 32l 73l 110l 102l 111l 58l 32l 10l]))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getProjectInfo_0 l_quoteRequest)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 85l 115l 101l 114l 32l 67l 111l 109l 109l 101l 110l 116l 115l 58l 32l 10l]))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getUserComments_0 l_quoteRequest)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 66l 117l 100l 103l 101l 116l 58l 32l 10l]))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getBudget_0 l_quoteRequest)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 84l 105l 109l 101l 32l 70l 114l 97l 109l 101l 58l 32l 10l]))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getTimeFrame_0 l_quoteRequest)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str &(jr_cstr [10l 67l 111l 109l 109l 101l 110l 116l 115l 58l 32l 10l]))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getComments_0 l_quoteRequest)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_adminEmailTextBody (jm_toString_0 l_stringBuffer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_basicEmailInfo (StoreEmailInfo__new_3 (QuoteHelper__uget_storeFrontInterface this) l_adminEmailSubject l_adminEmailTextBody))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_emailInfo (EmailInfo__new_1 l_basicEmailInfo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_storeAdminUserEmailEventHandler (jm_getInstance_2__hOU (AdminUserEmailEventHandlerSingletons__s_getInstance_0) (QuoteHelper__uget_abeClientInformation this) (UserEmailEventNameData__sget_QUOTEREQUEST)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_adminUserEmailEventHandler (jm_getInstance_3__hUOO (StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0) (UserEmailEventNameData__sget_QUOTEREQUEST) (QuoteHelper__uget_abeClientInformation this) (QuoteHelper__uget_storeFrontInterface this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_receiveEmailInfo_2__hUO l_storeAdminUserEmailEventHandler (UserEmailEventNameData__sget_QUOTEREQUEST) l_emailInfo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_receiveEmailInfo_2__hUO l_adminUserEmailEventHandler (UserEmailEventNameData__sget_QUOTEREQUEST) l_emailInfo))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__m_email_0 (Fn [Long] Long) "QuoteHelper__m_email_0")
+(defn QuoteHelper__m_email_0 [this]
+  (let-do [l_quoteRequestEntity 0l l_userName 0l l_vector 0l l_id 0l l_size 0l l_index 0l jfirst_N79497 false l_nextId 0l l_quoteRequest 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_quoteRequestEntity (jm_getQuoteRequestEntityInstance_0 (QuoteRequestEntityFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_userName (jm_getUserName_0 (QuoteHelper__uget_weblisketSession this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_vector (jm_getIds_1__hS l_quoteRequestEntity l_userName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_id 0l)
+            (set! l_size (jm_size_0 l_vector))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N79497 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N79497)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N79497 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_nextId (jm_intValue_0 (jm_get_1__hI l_vector l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (Long.< l_id l_nextId)))
+                    (set! l_id l_nextId)))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_quoteRequest (jm_get_2__hSI l_quoteRequestEntity l_userName l_id))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= l_quoteRequest 0l))))
+            (do
+              (ignore (jm_emailUser_1__hO this l_quoteRequest))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_emailAdmins_1__hO this l_quoteRequest))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret (jr_str "Thank You For Your Business.<p/>"))
+                  (set! jx 1l))))
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_str "No Quote Request"))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (QuoteHelper__uget_logUtil this) (jgetf_FAILURE (QuoteHelper__uget_commonStrings this)) this (jr_str "email") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jr_str "Thank You For Your Business.<p>"))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__m_drop_0 (Fn [Long] Long) "QuoteHelper__m_drop_0")
+(defn QuoteHelper__m_drop_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jm_dropTable_0 (jm_getQuoteRequestEntityInstance_0 (QuoteRequestEntityFactory__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (QuoteHelper__uget_logUtil this) l_success this (jgetf_DROP (QuoteHelper__uget_commonStrings this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to drop QuoteRequest table"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hUOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jgetf_DROP (QuoteHelper__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__m_create_0 (Fn [Long] Long) "QuoteHelper__m_create_0")
+(defn QuoteHelper__m_create_0 [this]
+  (let-do [l_success 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jm_createTable_0 (jm_getQuoteRequestEntityInstance_0 (QuoteRequestEntityFactory__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (QuoteHelper__uget_logUtil this) l_success this (jr_str "create()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_success)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to create new QuoteRequest table"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hUOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "create()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__m_restore_0 (Fn [Long] Long) "QuoteHelper__m_restore_0")
+(defn QuoteHelper__m_restore_0 [this]
+  (let-do [l_success 0l l_result 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Restore Successful"))
+        (set! l_result (jm_restoreTable_2__hUO (AbSqlTableUtil__s_getInstance_0) (jm_getQuoteRequestEntityInstance_0 (QuoteRequestEntityFactory__s_getInstance_0)) (QuoteHelper__uget_portion this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (QuoteHelper__uget_logUtil this) l_success this (jr_str "restore()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_result)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to restore backup"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hUOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "restore()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register QuoteHelper__m_backup_0 (Fn [Long] Long) "QuoteHelper__m_backup_0")
+(defn QuoteHelper__m_backup_0 [this]
+  (let-do [l_success 0l l_result 0l l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_success (jr_str "Restore Successful"))
+        (set! l_result (jm_backupTable_1__hU (AbSqlTableUtil__s_getInstance_0) (jm_getQuoteRequestEntityInstance_0 (QuoteRequestEntityFactory__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (QuoteHelper__uget_logUtil this) l_success this (jr_str "backup()")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_result)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to make backup"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hUOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "backup()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

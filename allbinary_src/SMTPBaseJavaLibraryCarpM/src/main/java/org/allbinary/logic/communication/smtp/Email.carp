@@ -1,0 +1,765 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.communication.smtp
+; jclass Email extends Object implements EmailInterface
+; jfield Email logUtil commonStrings msg properties bs isDebug
+(def Email__sinit 0l)
+(def Email__sv_DEBUG 0l)
+(register Email__sget_DEBUG (Fn [] Long) "Email__sget_DEBUG")
+(defn Email__sget_DEBUG []
+  (do
+    (ignore (Email__clinit))
+    Email__sv_DEBUG))
+(register Email__sset_DEBUG (Fn [Long] Long) "Email__sset_DEBUG")
+(defn Email__sset_DEBUG [v]
+  (do
+    (ignore (Email__clinit))
+    (set! Email__sv_DEBUG v)
+    v))
+(def Email__sv_SMTP_HOST 0l)
+(register Email__sget_SMTP_HOST (Fn [] Long) "Email__sget_SMTP_HOST")
+(defn Email__sget_SMTP_HOST []
+  (do
+    (ignore (Email__clinit))
+    Email__sv_SMTP_HOST))
+(register Email__sset_SMTP_HOST (Fn [Long] Long) "Email__sset_SMTP_HOST")
+(defn Email__sset_SMTP_HOST [v]
+  (do
+    (ignore (Email__clinit))
+    (set! Email__sv_SMTP_HOST v)
+    v))
+(def Email__sv_SMTP_PORT 0l)
+(register Email__sget_SMTP_PORT (Fn [] Long) "Email__sget_SMTP_PORT")
+(defn Email__sget_SMTP_PORT []
+  (do
+    (ignore (Email__clinit))
+    Email__sv_SMTP_PORT))
+(register Email__sset_SMTP_PORT (Fn [Long] Long) "Email__sset_SMTP_PORT")
+(defn Email__sset_SMTP_PORT [v]
+  (do
+    (ignore (Email__clinit))
+    (set! Email__sv_SMTP_PORT v)
+    v))
+(def Email__sv_SMTP_USER 0l)
+(register Email__sget_SMTP_USER (Fn [] Long) "Email__sget_SMTP_USER")
+(defn Email__sget_SMTP_USER []
+  (do
+    (ignore (Email__clinit))
+    Email__sv_SMTP_USER))
+(register Email__sset_SMTP_USER (Fn [Long] Long) "Email__sset_SMTP_USER")
+(defn Email__sset_SMTP_USER [v]
+  (do
+    (ignore (Email__clinit))
+    (set! Email__sv_SMTP_USER v)
+    v))
+(def Email__sv_SMTP_RETURN_ADDRESS 0l)
+(register Email__sget_SMTP_RETURN_ADDRESS (Fn [] Long) "Email__sget_SMTP_RETURN_ADDRESS")
+(defn Email__sget_SMTP_RETURN_ADDRESS []
+  (do
+    (ignore (Email__clinit))
+    Email__sv_SMTP_RETURN_ADDRESS))
+(register Email__sset_SMTP_RETURN_ADDRESS (Fn [Long] Long) "Email__sset_SMTP_RETURN_ADDRESS")
+(defn Email__sset_SMTP_RETURN_ADDRESS [v]
+  (do
+    (ignore (Email__clinit))
+    (set! Email__sv_SMTP_RETURN_ADDRESS v)
+    v))
+(def Email__sv_SMTP_LOCAL_HOST 0l)
+(register Email__sget_SMTP_LOCAL_HOST (Fn [] Long) "Email__sget_SMTP_LOCAL_HOST")
+(defn Email__sget_SMTP_LOCAL_HOST []
+  (do
+    (ignore (Email__clinit))
+    Email__sv_SMTP_LOCAL_HOST))
+(register Email__sset_SMTP_LOCAL_HOST (Fn [Long] Long) "Email__sset_SMTP_LOCAL_HOST")
+(defn Email__sset_SMTP_LOCAL_HOST [v]
+  (do
+    (ignore (Email__clinit))
+    (set! Email__sv_SMTP_LOCAL_HOST v)
+    v))
+(register Email__clinit (Fn [] Long) "Email__clinit")
+(defn Email__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= Email__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! Email__sinit 1l)
+        (ignore (Object__clinit))
+        (set! Email__sv_DEBUG (jr_str "mail.debug"))
+        (set! Email__sv_SMTP_HOST (jr_str "mail.smtp.host"))
+        (set! Email__sv_SMTP_PORT (jr_str "mail.smtp.port"))
+        (set! Email__sv_SMTP_USER (jr_str "mail.smtp.user"))
+        (set! Email__sv_SMTP_RETURN_ADDRESS (jr_str "mail.from"))
+        (set! Email__sv_SMTP_LOCAL_HOST (jr_str "mail.smtp.localhost"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__initFields (Fn [Long] Long) "Email__initFields")
+(defn Email__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Email__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Email__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__init_7 (Fn [Long Long Long Long Long Long Long Long] Long) "Email__init_7")
+(defn Email__init_7 [this p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase]
+  (let-do [l_from 0l l_to 0l l_subject 0l l_server 0l l_textBody 0l l_htmlAttachment 0l l_contentBase 0l jret 0l jx 0l]
+    (set! l_from p_from)
+    (set! l_to p_to)
+    (set! l_subject p_subject)
+    (set! l_server p_server)
+    (set! l_textBody p_textBody)
+    (set! l_htmlAttachment p_htmlAttachment)
+    (set! l_contentBase p_contentBase)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Email__initFields this))
+        (ignore (Email__uset_isDebug this 0l))
+        (ignore (jm_init_7__hSSSSSSS this l_from l_to l_subject l_server l_textBody l_htmlAttachment l_contentBase))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__new_7 (Fn [Long Long Long Long Long Long Long] Long) "Email__new_7")
+(defn Email__new_7 [p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (Email__clinit))
+    (set! this (jnew jcid_Email jsize_Email))
+    (ignore (Email__init_7 this p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register Email__init_8 (Fn [Long Long Long Long Long Long Long Long Long] Long) "Email__init_8")
+(defn Email__init_8 [this p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase p_isDebug]
+  (let-do [l_from 0l l_to 0l l_subject 0l l_server 0l l_textBody 0l l_htmlAttachment 0l l_contentBase 0l l_isDebug 0l jret 0l jx 0l]
+    (set! l_from p_from)
+    (set! l_to p_to)
+    (set! l_subject p_subject)
+    (set! l_server p_server)
+    (set! l_textBody p_textBody)
+    (set! l_htmlAttachment p_htmlAttachment)
+    (set! l_contentBase p_contentBase)
+    (set! l_isDebug p_isDebug)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Email__initFields this))
+        (ignore (Email__uset_isDebug this l_isDebug))
+        (ignore (jm_init_7__hSSSSSSS this l_from l_to l_subject l_server l_textBody l_htmlAttachment l_contentBase))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__new_8 (Fn [Long Long Long Long Long Long Long Long] Long) "Email__new_8")
+(defn Email__new_8 [p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase p_isDebug]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (Email__clinit))
+    (set! this (jnew jcid_Email jsize_Email))
+    (ignore (Email__init_8 this p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase p_isDebug))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register Email__m_init_7__pSSSSSSS (Fn [Long Long Long Long Long Long Long Long] Long) "Email__m_init_7__pSSSSSSS")
+(defn Email__m_init_7__pSSSSSSS [this p_from p_to p_subject p_server p_textBody p_htmlAttachment p_contentBase]
+  (let-do [l_from 0l l_to 0l l_subject 0l l_server 0l l_textBody 0l l_htmlAttachment 0l l_contentBase 0l l_stringValidationUtil 0l l_mimeBodyParts 0l l_internetHeaders 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_from p_from)
+    (set! l_to p_to)
+    (set! l_subject p_subject)
+    (set! l_server p_server)
+    (set! l_textBody p_textBody)
+    (set! l_htmlAttachment p_htmlAttachment)
+    (set! l_contentBase p_contentBase)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_stringValidationUtil (StringValidationUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_mimeBodyParts (jr_newArray (if (jt (jnot (jm_isEmpty_1__hS l_stringValidationUtil l_htmlAttachment))) 2l 1l)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_mimeBodyParts 0l (MimeBodyPart__new_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setText_1__hS (jr_aget l_mimeBodyParts 0l) l_textBody))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_isEmpty_1__hS l_stringValidationUtil l_htmlAttachment)))
+            (do
+              (set! l_internetHeaders (InternetHeaders__new_0))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_addHeader_2__hSS l_internetHeaders (jr_str "Content-Type") (jr_str "text/html")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (when (jt (jnot (jm_isEmpty_1__hS l_stringValidationUtil l_contentBase)))
+                  (do
+                    (ignore (jm_addHeader_2__hSS l_internetHeaders (jr_str "Content-Base") l_contentBase))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jr_aset l_mimeBodyParts 1l (MimeBodyPart__new_2 l_internetHeaders (jm_getBytes_0 l_htmlAttachment))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_init_8__hSOAAAASA this l_server 0l (let-do [ja1 (jr_newArray 1l)]
+              (ignore (jr_aput ja1 0l (InternetAddress__new_1 l_from)))
+              ja1) (let-do [ja2 (jr_newArray 1l)]
+              (ignore (jr_aput ja2 0l (InternetAddress__new_1 l_to)))
+              ja2) 0l 0l l_subject l_mimeBodyParts))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (set! l_commonStrings (CommonStrings__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_4__hSOSU (Email__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "emailConstructor") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__m_init_8__pSOAAAASA (Fn [Long Long Long Long Long Long Long Long Long] Long) "Email__m_init_8__pSOAAAASA")
+(defn Email__m_init_8__pSOAAAASA [this p_server p_authenticator p_addresses_from p_addresses_to p_addresses_cc p_addresses_bcc p_subject p_mimeBodyParts]
+  (let-do [l_server 0l l_authenticator 0l l_addresses_from 0l l_addresses_to 0l l_addresses_cc 0l l_addresses_bcc 0l l_subject 0l l_mimeBodyParts 0l l_hostName 0l l_e 0l l_session 0l l_printStream 0l l_mimeMultipart 0l l_i 0l jfirst_N76035 false jret 0l jx 0l]
+    (set! l_server p_server)
+    (set! l_authenticator p_authenticator)
+    (set! l_addresses_from p_addresses_from)
+    (set! l_addresses_to p_addresses_to)
+    (set! l_addresses_cc p_addresses_cc)
+    (set! l_addresses_bcc p_addresses_bcc)
+    (set! l_subject p_subject)
+    (set! l_mimeBodyParts p_mimeBodyParts)
+    (ignore (Email__uset_properties this (Properties__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS (Email__uget_properties this) (Email__sget_SMTP_HOST) l_server))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_hostName (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_hostName))
+                (do
+                  (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+                    (do
+                      (ignore (jm_putF_3__hSOS (Email__uget_logUtil this) (jr_str "Unable to get HostName so using fake") this (jr_str "init()")))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_put_2__hSS (Email__uget_properties this) (Email__sget_SMTP_LOCAL_HOST) (jr_str "FakeHostName")))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_put_4__hSOSU (Email__uget_logUtil this) (jr_str "Continuing on Exception: Unable to get HostName") this (jr_str "init()") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_put_2__hSS (Email__uget_properties this) (Email__sget_SMTP_LOCAL_HOST) (jr_str "FakeHostName")))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (when (jt (Email__uget_isDebug this))
+        (do
+          (ignore (jm_put_2__hSS (Email__uget_properties this) (Email__sget_DEBUG) (jr_str "true")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_session (Session__s_getInstance_2__hOO (Email__uget_properties this) l_authenticator))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (Email__uget_isDebug this))
+        (do
+          (ignore (jm_setDebug_1__hZ l_session 1l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (Email__uset_bs this (ByteArrayOutputStream__new_0)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_printStream (PrintStream__new_1 (Email__uget_bs this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_setDebugOut_1__hO l_session l_printStream))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Email__uset_msg this (MimeMessage__new_1 l_session)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_addFrom_1__hA (Email__uget_msg this) l_addresses_from))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setRecipients_2__hSA (Email__uget_msg this) (jgetf_TO (Message__sget_RecipientType)) l_addresses_to))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setRecipients_2__hSA (Email__uget_msg this) (jgetf_CC (Message__sget_RecipientType)) l_addresses_cc))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setRecipients_2__hSA (Email__uget_msg this) (jgetf_BCC (Message__sget_RecipientType)) l_addresses_bcc))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setSubject_1__hS (Email__uget_msg this) l_subject))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_mimeMultipart (MimeMultipart__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_i 0l)
+        (set! jfirst_N76035 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N76035)
+              (set! l_i (ji (Long.+ l_i 1l))))
+            (set! jfirst_N76035 false)
+            (when (not (jt (jb (Long.< l_i (jr_alen l_mimeBodyParts)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_addBodyPart_1__hO l_mimeMultipart (jr_aget l_mimeBodyParts l_i)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setContent_1__hO (Email__uget_msg this) l_mimeMultipart))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__m_getMimeMessage_0 (Fn [Long] Long) "Email__m_getMimeMessage_0")
+(defn Email__m_getMimeMessage_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (Email__uget_msg this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__m_getDebugInfo_0 (Fn [Long] Long) "Email__m_getDebugInfo_0")
+(defn Email__m_getDebugInfo_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (Email__uget_isDebug this))
+      (do
+        (set! jret (jr_concat (jr_str "More Logging Before This To Standard Out: ") (jr_strOf (jr_newString1 (jm_toString_0 (Email__uget_bs this))))))
+        (set! jx 1l))
+      (do
+        (set! jret (jr_str "Debugging Is Off"))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__m_log_0 (Fn [Long] Long) "Email__m_log_0")
+(defn Email__m_log_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_concat (jr_str &(jr_cstr [10l 72l 97l 115l 104l 77l 97l 112l 58l 32l])) (jm_toString_0 (jm_toHashMap_0 this))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__m_toHashMap_0 (Fn [Long] Long) "Email__m_toHashMap_0")
+(defn Email__m_toHashMap_0 [this]
+  (let-do [l_hashMap 0l l_addresses 0l l_index 0l jfirst_N76853 false jfirst_N77092 false jfirst_N77331 false jfirst_N77570 false l_mimeMultipart 0l jfirst_N77859 false l_content 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSO l_hashMap (EmailData__sget_SERVER) (jm_get_1__hS (Email__uget_properties this) (Email__sget_SMTP_HOST))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_addresses (jm_getFrom_0 (Email__uget_msg this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_addresses 0l))))
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N76853 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N76853)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N76853 false)
+                  (when (not (jt (jb (Long.< l_index (jr_alen l_addresses)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_put_2__hSS l_hashMap (EmailData__sget_FROM) (jm_toString_0 (jr_aget l_addresses l_index))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_addresses (jm_getRecipients_1__hS (Email__uget_msg this) (jgetf_TO (Message__sget_RecipientType))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_addresses 0l))))
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N77092 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N77092)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N77092 false)
+                  (when (not (jt (jb (Long.< l_index (jr_alen l_addresses)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_put_2__hSS l_hashMap (EmailData__sget_TO) (jm_toString_0 (jr_aget l_addresses l_index))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_addresses (jm_getRecipients_1__hS (Email__uget_msg this) (jgetf_CC (Message__sget_RecipientType))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_addresses 0l))))
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N77331 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N77331)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N77331 false)
+                  (when (not (jt (jb (Long.< l_index (jr_alen l_addresses)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_put_2__hSS l_hashMap (EmailData__sget_CC) (jm_toString_0 (jr_aget l_addresses l_index))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_addresses (jm_getRecipients_1__hS (Email__uget_msg this) (jgetf_BCC (Message__sget_RecipientType))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_addresses 0l))))
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N77570 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N77570)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N77570 false)
+                  (when (not (jt (jb (Long.< l_index (jr_alen l_addresses)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_put_2__hSS l_hashMap (EmailData__sget_BCC) (jm_toString_0 (jr_aget l_addresses l_index))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSU l_hashMap (EmailData__sget_SUBJECT) (jm_getSubject_0 (Email__uget_msg this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_mimeMultipart (jm_getContent_0 (Email__uget_msg this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_mimeMultipart 0l))))
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N77859 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N77859)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N77859 false)
+                  (when (not (jt (jb (Long.< l_index (jm_getCount_0 l_mimeMultipart)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_content (jm_getContent_0 (jm_getBodyPart_1__hI l_mimeMultipart l_index)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_put_2__hSS l_hashMap (EmailData__sget_CONTENT) l_content))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_hashMap)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (Email__uget_logUtil this) (jgetf_EXCEPTION (Email__uget_commonStrings this)) this (jr_str "toHashMap()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__m_toXmlNode_1__pO (Fn [Long Long] Long) "Email__m_toXmlNode_1__pO")
+(defn Email__m_toXmlNode_1__pO [this p_document]
+  (let-do [l_document 0l l_node 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! l_node (ModDomHelper__s_createNameValueNodes_3__hOSO l_document (EmailData__sget_NAME) (jm_toHashMap_0 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_node)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Email__m_toXmlDoc_0 (Fn [Long] Long) "Email__m_toXmlDoc_0")
+(defn Email__m_toXmlDoc_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jthrow (Exception__new_1 (jgetf_NOT_IMPLEMENTED (CommonStrings__s_getInstance_0)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,511 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.loader
+; jclass AbeClassLoader extends ClassLoader
+; jfield AbeClassLoader logUtil abCryptUtil LOAD_CLASS ENCRYPTED_EXTENSION key
+(def AbeClassLoader__sinit 0l)
+(def AbeClassLoader__sv_classes 0l)
+(register AbeClassLoader__sget_classes (Fn [] Long) "AbeClassLoader__sget_classes")
+(defn AbeClassLoader__sget_classes []
+  (do
+    (ignore (AbeClassLoader__clinit))
+    AbeClassLoader__sv_classes))
+(register AbeClassLoader__sset_classes (Fn [Long] Long) "AbeClassLoader__sset_classes")
+(defn AbeClassLoader__sset_classes [v]
+  (do
+    (ignore (AbeClassLoader__clinit))
+    (set! AbeClassLoader__sv_classes v)
+    v))
+(def AbeClassLoader__sv_PATH 0l)
+(register AbeClassLoader__sget_PATH (Fn [] Long) "AbeClassLoader__sget_PATH")
+(defn AbeClassLoader__sget_PATH []
+  (do
+    (ignore (AbeClassLoader__clinit))
+    AbeClassLoader__sv_PATH))
+(register AbeClassLoader__sset_PATH (Fn [Long] Long) "AbeClassLoader__sset_PATH")
+(defn AbeClassLoader__sset_PATH [v]
+  (do
+    (ignore (AbeClassLoader__clinit))
+    (set! AbeClassLoader__sv_PATH v)
+    v))
+(register AbeClassLoader__clinit (Fn [] Long) "AbeClassLoader__clinit")
+(defn AbeClassLoader__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbeClassLoader__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbeClassLoader__sinit 1l)
+        (ignore (ClassLoader__clinit))
+        (set! AbeClassLoader__sv_classes (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClassLoader__initFields (Fn [Long] Long) "AbeClassLoader__initFields")
+(defn AbeClassLoader__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbeClassLoader__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeClassLoader__uset_abCryptUtil this (AbCryptUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeClassLoader__uset_LOAD_CLASS this (jr_str "loadClass")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeClassLoader__uset_ENCRYPTED_EXTENSION this (jr_concat (jgetf_EXTENSION_SEP (AbPathData__s_getInstance_0)) (jr_str "abc"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClassLoader__init_2 (Fn [Long Long Long] Long) "AbeClassLoader__init_2")
+(defn AbeClassLoader__init_2 [this p_parent p_key]
+  (let-do [l_parent 0l l_key 0l jret 0l jx 0l]
+    (set! l_parent p_parent)
+    (set! l_key p_key)
+    (ignore (ClassLoader__init_1 this l_parent))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeClassLoader__initFields this))
+        (ignore (AbeClassLoader__uset_key this l_key))
+        (ignore (AbeClassLoader__sset_PATH (jr_concat (URLGLOBALS__s_getWebappPath_0) (jr_str "WEB-INF/classes/"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClassLoader__new_2 (Fn [Long Long] Long) "AbeClassLoader__new_2")
+(defn AbeClassLoader__new_2 [p_parent p_key]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbeClassLoader__clinit))
+    (set! this (jnew jcid_AbeClassLoader jsize_AbeClassLoader))
+    (ignore (AbeClassLoader__init_2 this p_parent p_key))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbeClassLoader__m_findLoadedClass1_1__pS (Fn [Long Long] Long) "AbeClassLoader__m_findLoadedClass1_1__pS")
+(defn AbeClassLoader__m_findLoadedClass1_1__pS [this p_name]
+  (let-do [l_name 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! jret (jm_get_1__hS (AbeClassLoader__sget_classes) l_name))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClassLoader__m_loadClass_1__pS (Fn [Long Long] Long) "AbeClassLoader__m_loadClass_1__pS")
+(defn AbeClassLoader__m_loadClass_1__pS [this p_name]
+  (let-do [l_name 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! jret (jm_loadClass_2__hSZ this l_name 0l))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClassLoader__m_loadClass_2__pSZ (Fn [Long Long Long] Long) "AbeClassLoader__m_loadClass_2__pSZ")
+(defn AbeClassLoader__m_loadClass_2__pSZ [this p_name p_resolve]
+  (let-do [l_name 0l l_resolve 0l l_loadedWith 0l l_logBuffer 0l l_myClass 0l l_normalClass 0l l_e 0l l_classBytes 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! l_resolve p_resolve)
+    (set! l_loadedWith (jr_str "findLoadedClass1"))
+    (set! l_logBuffer (LogBuffer__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_myClass (jm_findLoadedClass1_1__hS this l_name))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (if (jt (jb (Long.= l_myClass 0l)))
+                (do
+                  (while (Long.= jx 0l)
+                    (do
+                      (set! l_loadedWith (jr_str "super.loadClass"))
+                      (set! l_normalClass (ClassLoader__m_loadClass_2__hSZ this l_name l_resolve))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))
+                      (when (Long.= jx 0l)
+                        (when (jt (jb (not (Long.= l_normalClass 0l))))
+                          (do
+                            (set! jret l_normalClass)
+                            (set! jx 1l))))
+                      (when (Long.= jx 0l)
+                        (set! jx 2l))))
+                  (when (Long.= jx 2l) (set! jx 0l))
+                  (when (Long.= jx 0l)
+                    (if (and (not (Long.= jexc 0l)) (jr_catch jcid_ClassNotFoundException))
+                      (do
+                        (set! l_e jexc)
+                        (set! jexc 0l)
+                        (ignore (jm_add_1__hU l_logBuffer (LogFactory__s_getInstance_4__hSOSU (jr_concat (jr_concat (jr_concat (jr_str "Failed to Load Class: ") l_name) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this) l_e)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))
+                      (if (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                        (do
+                          (set! l_e jexc)
+                          (set! jexc 0l)
+                          (ignore (jm_add_1__hU l_logBuffer (LogFactory__s_getInstance_4__hSOSU (jr_concat (jr_concat (jr_concat (jr_str "Failed to Load Class: ") l_name) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this) l_e)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))
+                        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_NoClassDefFoundError))
+                          (do
+                            (set! l_e jexc)
+                            (set! jexc 0l)
+                            (ignore (jm_add_1__hU l_logBuffer (LogFactory__s_getInstanceF_3__hSOS (jr_concat (jr_concat (jr_concat (jr_str "NoClassDefFoundError Failed Loaded Class: ") l_name) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this))))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))))
+                  (when (Long.= jx 0l)
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_classBytes (jm_loadClassBytesFromFile_1__hS this l_name))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (Long.= l_classBytes 0l)))
+                      (do
+                        (ignore (jthrow (ClassNotFoundException__new_1 (jr_concat (jr_concat (jr_concat (jr_str "My Bytes not loaded for: ") l_name) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) (jr_str "loadClassBytes")))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_myClass (AbeClassLoader__u_defineClass_4__hSAII this l_name l_classBytes 0l (jr_alen l_classBytes)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (Long.= l_myClass 0l)))
+                      (do
+                        (ignore (jthrow (ClassNotFoundException__new_1 (jr_concat (jr_concat (jr_concat (jr_str "My Class Not Defineable for: ") l_name) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) (jr_str "loadClassBytes")))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_put_2__hSO (AbeClassLoader__sget_classes) l_name l_myClass))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))
+                (do
+                  (ignore (jm_add_1__hU l_logBuffer (LogFactory__s_getInstanceF_3__hSOS (jr_concat (jr_concat (jr_concat (jr_str "Already Loaded: ") l_name) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (AbeClassLoader__u_resolveClass_1__hO this l_myClass))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret l_myClass)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_logAll_0 l_logBuffer))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (AbeClassLoader__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_str "Failure loading: ") l_name) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this) l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClassLoader__m_loadClassBytesFromFile_1__pS (Fn [Long Long] Long) "AbeClassLoader__m_loadClassBytesFromFile_1__pS")
+(defn AbeClassLoader__m_loadClassBytesFromFile_1__pS [this p_name]
+  (let-do [l_name 0l l_in 0l l_cname 0l l_decrypted 0l l_e 0l l_loadedWith 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! l_in 0l)
+    (set! l_cname (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_cname (jr_concat (jr_concat (AbeClassLoader__sget_PATH) (String__m_replaceChar_2 l_name 46l (jgetf_SEPARATORCHAR (AbPathData__s_getInstance_0)))) (AbeClassLoader__uget_ENCRYPTED_EXTENSION this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_in (FileInputStream__new_1 l_cname))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_decrypted (jm_decrypt_2__hOS (AbeClassLoader__uget_abCryptUtil this) l_in (AbeClassLoader__uget_key this)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret l_decrypted)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (if (and (not (Long.= jexc 0l)) (jr_catch jcid_IOException))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSSSU (AbeClassLoader__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_str "(Before LogBuffer Output) Failure loading Encrypted: ") l_name) (jr_str " File: ")) l_cname) (jr_str "AbeClassLoader") (jr_str "loadClassBytes") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_in))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (if (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (set! l_loadedWith (jr_str "loadClassBytes"))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_put_4__hSOSU (AbeClassLoader__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_str "(Before LogBuffer Output) Failed to Loaded Class: ") l_name) (jr_str " File: ")) l_cname) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) l_loadedWith) this (jr_str "loadClassBytes") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (when (and (not (Long.= jexc 0l)) (jr_catch jcid_NoClassDefFoundError))
+            (do
+              (set! l_e jexc)
+              (set! jexc 0l)
+              (set! l_loadedWith (jr_str "loadClassBytes"))
+              (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+                (do
+                  (ignore (jm_putF_3__hSOS (AbeClassLoader__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_str "(Before LogBuffer Output) NoClassDefFoundError Failed Loaded Class: ") l_name) (jr_str " File: ")) l_cname) (jr_str &(jr_cstr [10l 119l 105l 116l 104l 58l 32l]))) l_loadedWith) this (jr_str "loadClassBytes")))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbeClassLoader__m_oldLoadClass_2__pSZ (Fn [Long Long Long] Long) "AbeClassLoader__m_oldLoadClass_2__pSZ")
+(defn AbeClassLoader__m_oldLoadClass_2__pSZ [this p_name p_resolve]
+  (let-do [l_name 0l l_resolve 0l l_loadedWith 0l l_myClass 0l l_normalClass 0l l_e 0l l_classBytes 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! l_resolve p_resolve)
+    (set! l_loadedWith (jr_str "findLoadedClass1"))
+    (while (Long.= jx 0l)
+      (do
+        (set! l_myClass (jm_findLoadedClass1_1__hS this l_name))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (jb (Long.= l_myClass 0l)))
+            (do
+              (while (Long.= jx 0l)
+                (do
+                  (set! l_loadedWith (jr_str "super.loadClass"))
+                  (set! l_normalClass (ClassLoader__m_loadClass_2__hSZ this l_name l_resolve))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (not (Long.= l_normalClass 0l))))
+                      (do
+                        (set! jret l_normalClass)
+                        (set! jx 1l))))
+                  (when (Long.= jx 0l)
+                    (set! jx 2l))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (Long.= jx 0l)
+                (if (and (not (Long.= jexc 0l)) (jr_catch jcid_ClassNotFoundException))
+                  (do
+                    (set! l_e jexc)
+                    (set! jexc 0l)
+                    (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADER (LogConfigTypeFactory__s_getInstance_0))))
+                      (do
+                        (ignore (jm_putF_3__hSOS (AbeClassLoader__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_str "Failed Loaded Class: ") l_name) (jr_str " with: ")) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))
+                  (if (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                    (do
+                      (set! l_e jexc)
+                      (set! jexc 0l)
+                      (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADER (LogConfigTypeFactory__s_getInstance_0))))
+                        (do
+                          (ignore (jm_putF_3__hSOS (AbeClassLoader__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_str "Failed Loaded Class: ") l_name) (jr_str " with: ")) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))
+                    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_NoClassDefFoundError))
+                      (do
+                        (set! l_e jexc)
+                        (set! jexc 0l)
+                        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADER (LogConfigTypeFactory__s_getInstance_0))))
+                          (do
+                            (ignore (jm_putF_3__hSOS (AbeClassLoader__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_str "Failed Loaded Class: ") l_name) (jr_str " with: ")) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this)))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))))))
+              (when (Long.= jx 0l)
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l)))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_loadedWith (jr_str "loadClassBytes"))
+                  (set! l_classBytes (jm_loadClassBytesFromFile_1__hS this l_name))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (when (jt (jb (Long.= l_classBytes 0l)))
+                  (do
+                    (ignore (jthrow (ClassNotFoundException__new_1 (jr_concat (jr_str "Bytes not loaded for: ") l_name))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_myClass (AbeClassLoader__u_defineClass_4__hSAII this l_name l_classBytes 0l (jr_alen l_classBytes)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (when (jt (jb (Long.= l_myClass 0l)))
+                  (do
+                    (ignore (jthrow (ClassNotFoundException__new_1 (jr_concat (jr_str "Class Not Defineable for: ") l_name))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_2__hSO (AbeClassLoader__sget_classes) l_name l_myClass))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADER (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_putF_3__hSOS (AbeClassLoader__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_str "Already Loaded: ") l_name) (jr_str " with: ")) l_loadedWith) this (AbeClassLoader__uget_LOAD_CLASS this)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (AbeClassLoader__u_resolveClass_1__hO this l_myClass))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_myClass)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSSSU (AbeClassLoader__uget_logUtil this) (jr_concat (jr_str "Failure loading: ") l_name) (jr_str "AbeClassLoader") (AbeClassLoader__uget_LOAD_CLASS this) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

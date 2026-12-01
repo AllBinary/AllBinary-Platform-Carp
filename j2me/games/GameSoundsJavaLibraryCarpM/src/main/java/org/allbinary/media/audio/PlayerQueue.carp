@@ -1,0 +1,236 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.audio
+; jclass PlayerQueue extends Object
+; jfield PlayerQueue commonStrings list max
+(def PlayerQueue__sinit 0l)
+(def PlayerQueue__sv_TOTAL 0l)
+(register PlayerQueue__sget_TOTAL (Fn [] Long) "PlayerQueue__sget_TOTAL")
+(defn PlayerQueue__sget_TOTAL []
+  (do
+    (ignore (PlayerQueue__clinit))
+    PlayerQueue__sv_TOTAL))
+(register PlayerQueue__sset_TOTAL (Fn [Long] Long) "PlayerQueue__sset_TOTAL")
+(defn PlayerQueue__sset_TOTAL [v]
+  (do
+    (ignore (PlayerQueue__clinit))
+    (set! PlayerQueue__sv_TOTAL v)
+    v))
+(register PlayerQueue__clinit (Fn [] Long) "PlayerQueue__clinit")
+(defn PlayerQueue__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PlayerQueue__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PlayerQueue__sinit 1l)
+        (ignore (Object__clinit))
+        (set! PlayerQueue__sv_TOTAL (jr_str "Sounds In Queue: "))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PlayerQueue__initFields (Fn [Long] Long) "PlayerQueue__initFields")
+(defn PlayerQueue__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PlayerQueue__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PlayerQueue__uset_list this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PlayerQueue__init_1 (Fn [Long Long] Long) "PlayerQueue__init_1")
+(defn PlayerQueue__init_1 [this p_max]
+  (let-do [l_max 0l jret 0l jx 0l]
+    (set! l_max p_max)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PlayerQueue__initFields this))
+        (ignore (PlayerQueue__uset_max this l_max))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PlayerQueue__new_1 (Fn [Long] Long) "PlayerQueue__new_1")
+(defn PlayerQueue__new_1 [p_max]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PlayerQueue__clinit))
+    (set! this (jnew jcid_PlayerQueue jsize_PlayerQueue))
+    (ignore (PlayerQueue__init_1 this p_max))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PlayerQueue__m_add_1__pO (Fn [Long Long] Long) "PlayerQueue__m_add_1__pO")
+(defn PlayerQueue__m_add_1__pO [this p_sound]
+  (let-do [l_sound 0l l_e 0l jret 0l jx 0l]
+    (set! l_sound p_sound)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jnot (jm_contains_1__hO (PlayerQueue__uget_list this) l_sound)))
+          (do
+            (ignore (jm_add_1__hO (PlayerQueue__uget_list this) l_sound))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (PreLogUtil__s_put_3__hSOS (jgetf_EXCEPTION (PlayerQueue__uget_commonStrings this)) this (jgetf_ADD (PlayerQueue__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PlayerQueue__m_process_0 (Fn [Long] Long) "PlayerQueue__m_process_0")
+(defn PlayerQueue__m_process_0 [this]
+  (let-do [l_sound 0l l_played 0l l_e 0l l_resource 0l jret 0l jx 0l]
+    (set! l_sound (NoSound__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_played 0l)
+            (when (jt (jb (Long.> (jm_size_0 (PlayerQueue__uget_list this)) 0l)))
+              (do
+                (set! l_sound (jm_removeAt_1__hI (PlayerQueue__uget_list this) 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (not (Long.= l_sound 0l))))
+                    (do
+                      (ignore (jm_start_0 (jm_getPlayerP_0 l_sound)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))
+                (when (Long.= jx 0l)
+                  (do
+                    (while (and (Long.= jx 0l) (jt (jb (Long.> (jm_size_0 (PlayerQueue__uget_list this)) (PlayerQueue__uget_max this)))))
+                      (do
+                        (ignore (jm_removeAt_1__hI (PlayerQueue__uget_list this) 0l))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 2l) (set! jx 0l))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (set! l_played 1l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret l_played)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_resource (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (jt (jb (not (Long.= l_sound 0l))))
+              (do
+                (set! l_resource (jm_getResource_0 l_sound))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_EXCEPTION_LABEL (PlayerQueue__uget_commonStrings this))) l_resource)) this (jgetf_PROCESS (PlayerQueue__uget_commonStrings this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PlayerQueue__m_clear_0 (Fn [Long] Long) "PlayerQueue__m_clear_0")
+(defn PlayerQueue__m_clear_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_clear_0 (PlayerQueue__uget_list this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PlayerQueue__m_toString_0 (Fn [Long] Long) "PlayerQueue__m_toString_0")
+(defn PlayerQueue__m_toString_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (PlayerQueue__sget_TOTAL)) (jm_size_0 (PlayerQueue__uget_list this)))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

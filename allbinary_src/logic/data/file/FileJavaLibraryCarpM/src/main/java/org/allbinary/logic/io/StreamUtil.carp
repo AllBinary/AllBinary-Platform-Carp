@@ -1,0 +1,235 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io
+; jclass StreamUtil extends Object
+; jfield StreamUtil logUtil
+(def StreamUtil__sinit 0l)
+(def StreamUtil__sv_instance 0l)
+(register StreamUtil__sget_instance (Fn [] Long) "StreamUtil__sget_instance")
+(defn StreamUtil__sget_instance []
+  (do
+    (ignore (StreamUtil__clinit))
+    StreamUtil__sv_instance))
+(register StreamUtil__sset_instance (Fn [Long] Long) "StreamUtil__sset_instance")
+(defn StreamUtil__sset_instance [v]
+  (do
+    (ignore (StreamUtil__clinit))
+    (set! StreamUtil__sv_instance v)
+    v))
+(register StreamUtil__clinit (Fn [] Long) "StreamUtil__clinit")
+(defn StreamUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= StreamUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! StreamUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! StreamUtil__sv_instance (StreamUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StreamUtil__initFields (Fn [Long] Long) "StreamUtil__initFields")
+(defn StreamUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (StreamUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StreamUtil__s_getInstance_0 (Fn [] Long) "StreamUtil__s_getInstance_0")
+(defn StreamUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (StreamUtil__clinit))
+    (set! jret (StreamUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StreamUtil__init_0 (Fn [Long] Long) "StreamUtil__init_0")
+(defn StreamUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StreamUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StreamUtil__new_0 (Fn [] Long) "StreamUtil__new_0")
+(defn StreamUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (StreamUtil__clinit))
+    (set! this (jnew jcid_StreamUtil jsize_StreamUtil))
+    (ignore (StreamUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register StreamUtil__m_get_3__pOOA (Fn [Long Long Long Long] Long) "StreamUtil__m_get_3__pOOA")
+(defn StreamUtil__m_get_3__pOOA [this p_inputStream p_outputStream p_buffer]
+  (let-do [l_inputStream 0l l_outputStream 0l l_buffer 0l l_len 0l jret 0l jx 0l]
+    (set! l_inputStream p_inputStream)
+    (set! l_outputStream p_outputStream)
+    (set! l_buffer p_buffer)
+    (set! l_len 0l)
+    (while (and (Long.= jx 0l) (jt 1l))
+      (do
+        (set! l_len (jm_read_3__hAII l_inputStream l_buffer 0l (jr_alen l_buffer)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.= l_len -1l))))
+            ()
+            (set! jx 2l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_write_3__hAII l_outputStream l_buffer 0l l_len))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_outputStream)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StreamUtil__m_getByteArray_3__pOOA (Fn [Long Long Long Long] Long) "StreamUtil__m_getByteArray_3__pOOA")
+(defn StreamUtil__m_getByteArray_3__pOOA [this p_inputStream p_outputStream2 p_byteArray]
+  (let-do [l_inputStream 0l l_outputStream2 0l l_byteArray 0l l_outputStream 0l l_e 0l jsave_N69233 0l jret 0l jx 0l]
+    (set! l_inputStream p_inputStream)
+    (set! l_outputStream2 p_outputStream2)
+    (set! l_byteArray p_byteArray)
+    (set! l_outputStream l_outputStream2)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_get_3__hOOA this l_inputStream l_outputStream l_byteArray))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_toByteArray_0 l_outputStream))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jthrow l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N69233 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO this l_outputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N69233)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StreamUtil__m_close_1__pO (Fn [Long Long] Long) "StreamUtil__m_close_1__pO")
+(defn StreamUtil__m_close_1__pO [this p_closeable]
+  (let-do [l_closeable 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_closeable p_closeable)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jb (not (Long.= l_closeable 0l))))
+          (do
+            (ignore (jm_close_0 l_closeable))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_commonStrings (CommonStrings__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_4__hSOSU (StreamUtil__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_CLOSE l_commonStrings) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

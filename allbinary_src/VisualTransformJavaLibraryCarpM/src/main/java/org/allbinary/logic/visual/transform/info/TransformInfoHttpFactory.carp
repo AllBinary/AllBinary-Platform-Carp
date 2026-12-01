@@ -1,0 +1,140 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.visual.transform.info
+; jclass TransformInfoHttpFactory extends Object
+(def TransformInfoHttpFactory__sinit 0l)
+(register TransformInfoHttpFactory__clinit (Fn [] Long) "TransformInfoHttpFactory__clinit")
+(defn TransformInfoHttpFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TransformInfoHttpFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TransformInfoHttpFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoHttpFactory__initFields (Fn [Long] Long) "TransformInfoHttpFactory__initFields")
+(defn TransformInfoHttpFactory__initFields [this]
+  0l)
+(register TransformInfoHttpFactory__init_0 (Fn [Long] Long) "TransformInfoHttpFactory__init_0")
+(defn TransformInfoHttpFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TransformInfoHttpFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoHttpFactory__new_0 (Fn [] Long) "TransformInfoHttpFactory__new_0")
+(defn TransformInfoHttpFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TransformInfoHttpFactory__clinit))
+    (set! this (jnew jcid_TransformInfoHttpFactory jsize_TransformInfoHttpFactory))
+    (ignore (TransformInfoHttpFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TransformInfoHttpFactory__s_getInstance_2__pOO (Fn [Long Long] Long) "TransformInfoHttpFactory__s_getInstance_2__pOO")
+(defn TransformInfoHttpFactory__s_getInstance_2__pOO [p_propertiesHashMap p_pageContext]
+  (let-do [l_propertiesHashMap 0l l_pageContext 0l l_logUtil 0l l_weblisketSession 0l l_storeFrontInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (ignore (TransformInfoHttpFactory__clinit))
+    (set! l_propertiesHashMap p_propertiesHashMap)
+    (set! l_pageContext p_pageContext)
+    (set! l_logUtil (LogUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_weblisketSession (WeblisketSession__new_2 l_propertiesHashMap l_pageContext))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (if (jt (jnot (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) (jm_getStoreName_0 l_weblisketSession))))
+                (do
+                  (set! l_storeFrontInterface (StoreFrontFactory__s_getInstance_1__hS (jm_getStoreName_0 l_weblisketSession)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (if (jt (jb (not (Long.= l_storeFrontInterface 0l))))
+                      (do
+                        (set! jret (TransformInfoHttpStore__new_3 l_storeFrontInterface l_propertiesHashMap l_pageContext))
+                        (set! jx 1l))
+                      (do
+                        (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "No StoreFront with: ") (jm_getStoreName_0 l_weblisketSession)))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (do
+                  (set! jret (TransformInfoHttpContext__new_2 l_propertiesHashMap l_pageContext))
+                  (set! jx 1l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORYERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (set! l_commonStrings (CommonStrings__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSSSU l_logUtil (jgetf_EXCEPTION l_commonStrings) (jr_str "TransformInfoFactory") (jgetf_GET_INSTANCE l_commonStrings) l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,131 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.admin.payment.gateways
+; jclass SelectNewView extends PaymentGatewayViewAbstract
+; jfield SelectNewView logUtil
+(def SelectNewView__sinit 0l)
+(register SelectNewView__clinit (Fn [] Long) "SelectNewView__clinit")
+(defn SelectNewView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SelectNewView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SelectNewView__sinit 1l)
+        (ignore (PaymentGatewayViewAbstract__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SelectNewView__initFields (Fn [Long] Long) "SelectNewView__initFields")
+(defn SelectNewView__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (SelectNewView__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SelectNewView__init_1 (Fn [Long Long] Long) "SelectNewView__init_1")
+(defn SelectNewView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (PaymentGatewayViewAbstract__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SelectNewView__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SelectNewView__new_1 (Fn [Long] Long) "SelectNewView__new_1")
+(defn SelectNewView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SelectNewView__clinit))
+    (set! this (jnew jcid_SelectNewView jsize_SelectNewView))
+    (ignore (SelectNewView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register SelectNewView__m_view_0 (Fn [Long] Long) "SelectNewView__m_view_0")
+(defn SelectNewView__m_view_0 [this]
+  (let-do [l_paymentGatewayEntityInterface 0l l_existingGateways 0l l_allGatewaysLessExisting 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_paymentGatewayEntityInterface (PaymentGatewayEntityFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_existingGateways (jm_findPaymentTypeVectorByStore_1__hS l_paymentGatewayEntityInterface (jm_getStoreName_0 (jm_getPaymentGatewayPrimaryKey_0 this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_allGatewaysLessExisting (jm_difference_1__hO (BasicPaymentTypeUtil__s_getInstance_0) l_existingGateways))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_view_0 (PaymentGatewaysView__new_2 (jm_getTransformInfoInterface_0 this) l_allGatewaysLessExisting)))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (SelectNewView__uget_logUtil this) (jgetf_EXCEPTION (SelectNewView__uget_commonStrings this)) this (jr_str "view") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

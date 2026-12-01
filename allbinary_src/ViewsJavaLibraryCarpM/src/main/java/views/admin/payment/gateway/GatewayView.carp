@@ -1,0 +1,143 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.admin.payment.gateway
+; jclass GatewayView extends PaymentGatewayViewAbstract
+; jfield GatewayView logUtil
+(def GatewayView__sinit 0l)
+(register GatewayView__clinit (Fn [] Long) "GatewayView__clinit")
+(defn GatewayView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GatewayView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GatewayView__sinit 1l)
+        (ignore (PaymentGatewayViewAbstract__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GatewayView__initFields (Fn [Long] Long) "GatewayView__initFields")
+(defn GatewayView__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (GatewayView__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GatewayView__init_1 (Fn [Long Long] Long) "GatewayView__init_1")
+(defn GatewayView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (PaymentGatewayViewAbstract__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GatewayView__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GatewayView__new_1 (Fn [Long] Long) "GatewayView__new_1")
+(defn GatewayView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GatewayView__clinit))
+    (set! this (jnew jcid_GatewayView jsize_GatewayView))
+    (ignore (GatewayView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GatewayView__m_getFormData_1__pO (Fn [Long Long] Long) "GatewayView__m_getFormData_1__pO")
+(defn GatewayView__m_getFormData_1__pO [this p_request]
+  (let-do [l_request 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (ignore (PaymentGatewayViewAbstract__m_getFormData_1__hO this l_request))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) (jm_getName_0 (jm_getPaymentGatewayPrimaryKey_0 this))))
+        (do
+          (ignore (jm_setName_1__hS (jm_getPaymentGatewayPrimaryKey_0 this) (jm_getPaymentMethod_0 (jm_getWeblisketSession_0 this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GatewayView__m_view_0 (Fn [Long] Long) "GatewayView__m_view_0")
+(defn GatewayView__m_view_0 [this]
+  (let-do [l_paymentGatewayInterface 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_paymentGatewayInterface (jm_getPaymentGatewayInterface_2__hSU (PaymentGatewayEntityFactory__s_getInstance_0) (jm_getStoreName_0 (jm_getPaymentGatewayPrimaryKey_0 this)) (jm_get_1__hS (BasicPaymentTypeUtil__s_getInstance_0) (jm_getName_0 (jm_getPaymentGatewayPrimaryKey_0 this)))))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_view_0 (PaymentGatewayComponent__new_2 (jm_getTransformInfoInterface_0 this) l_paymentGatewayInterface)))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (GatewayView__uget_logUtil this) (jgetf_EXCEPTION (GatewayView__uget_commonStrings this)) this (jr_str "edit()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

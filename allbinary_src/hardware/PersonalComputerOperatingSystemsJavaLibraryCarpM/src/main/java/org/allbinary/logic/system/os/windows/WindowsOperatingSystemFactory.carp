@@ -1,0 +1,195 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.os.windows
+; jclass WindowsOperatingSystemFactory extends Object
+; jfield WindowsOperatingSystemFactory logUtil
+(def WindowsOperatingSystemFactory__sinit 0l)
+(def WindowsOperatingSystemFactory__sv_instance 0l)
+(register WindowsOperatingSystemFactory__sget_instance (Fn [] Long) "WindowsOperatingSystemFactory__sget_instance")
+(defn WindowsOperatingSystemFactory__sget_instance []
+  (do
+    (ignore (WindowsOperatingSystemFactory__clinit))
+    WindowsOperatingSystemFactory__sv_instance))
+(register WindowsOperatingSystemFactory__sset_instance (Fn [Long] Long) "WindowsOperatingSystemFactory__sset_instance")
+(defn WindowsOperatingSystemFactory__sset_instance [v]
+  (do
+    (ignore (WindowsOperatingSystemFactory__clinit))
+    (set! WindowsOperatingSystemFactory__sv_instance v)
+    v))
+(register WindowsOperatingSystemFactory__clinit (Fn [] Long) "WindowsOperatingSystemFactory__clinit")
+(defn WindowsOperatingSystemFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= WindowsOperatingSystemFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! WindowsOperatingSystemFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! WindowsOperatingSystemFactory__sv_instance (WindowsOperatingSystemFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WindowsOperatingSystemFactory__initFields (Fn [Long] Long) "WindowsOperatingSystemFactory__initFields")
+(defn WindowsOperatingSystemFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (WindowsOperatingSystemFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WindowsOperatingSystemFactory__s_getInstance_0 (Fn [] Long) "WindowsOperatingSystemFactory__s_getInstance_0")
+(defn WindowsOperatingSystemFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (WindowsOperatingSystemFactory__clinit))
+    (set! jret (WindowsOperatingSystemFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WindowsOperatingSystemFactory__init_0 (Fn [Long] Long) "WindowsOperatingSystemFactory__init_0")
+(defn WindowsOperatingSystemFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (WindowsOperatingSystemFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register WindowsOperatingSystemFactory__new_0 (Fn [] Long) "WindowsOperatingSystemFactory__new_0")
+(defn WindowsOperatingSystemFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (WindowsOperatingSystemFactory__clinit))
+    (set! this (jnew jcid_WindowsOperatingSystemFactory jsize_WindowsOperatingSystemFactory))
+    (ignore (WindowsOperatingSystemFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register WindowsOperatingSystemFactory__m_getOperatingSystemInstance_0 (Fn [Long] Long) "WindowsOperatingSystemFactory__m_getOperatingSystemInstance_0")
+(defn WindowsOperatingSystemFactory__m_getOperatingSystemInstance_0 [this]
+  (let-do [l_operatingSystems 0l l_osName 0l l_operatingSystemInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_operatingSystems (OperatingSystems__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_osName (jm_getName_0 (SystemProperties__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_operatingSystemInterface 0l)
+            (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_WINDOWS_NT l_operatingSystems)) 0l)))
+              (do
+                (set! l_operatingSystemInterface (WindowsOS__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l)))
+              (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_WINDOWS_10 l_operatingSystems)) 0l)))
+                (do
+                  (set! l_operatingSystemInterface (WindowsOS__new_0))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))
+                (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_WINDOWS_11 l_operatingSystems)) 0l)))
+                  (do
+                    (set! l_operatingSystemInterface (WindowsOS__new_0))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))
+                  (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_WINDOWS2000 l_operatingSystems)) 0l)))
+                    (do
+                      (set! l_operatingSystemInterface (WindowsOS__new_0))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))
+                    (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_WINDOWS_XP l_operatingSystems)) 0l)))
+                      (do
+                        (set! l_operatingSystemInterface (WindowsOS__new_0))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))
+                      (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_WINDOWS_VISTA l_operatingSystems)) 0l)))
+                        (do
+                          (set! l_operatingSystemInterface (WindowsOS__new_0))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))
+                        (if (jt (jm_isUnknownSpecificOSAllowed_0 l_operatingSystems))
+                          (do
+                            (set! l_operatingSystemInterface (WindowsOS__new_0))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))
+                          (do
+                            (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Specific Windows OS Not Supported: ") l_osName))))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))))))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_operatingSystemInterface)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_FACTORYERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (set! l_commonStrings (CommonStrings__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (WindowsOperatingSystemFactory__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_GET_INSTANCE l_commonStrings) l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (NoOperatingSystem__sget_NO_OPERATING_SYSTEM))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

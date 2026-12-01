@@ -1,0 +1,285 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2026 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io.file
+; jclass AbFileSystem extends Object
+; jfield AbFileSystem logUtil commonStrings
+(def AbFileSystem__sinit 0l)
+(def AbFileSystem__sv_instance 0l)
+(register AbFileSystem__sget_instance (Fn [] Long) "AbFileSystem__sget_instance")
+(defn AbFileSystem__sget_instance []
+  (do
+    (ignore (AbFileSystem__clinit))
+    AbFileSystem__sv_instance))
+(register AbFileSystem__sset_instance (Fn [Long] Long) "AbFileSystem__sset_instance")
+(defn AbFileSystem__sset_instance [v]
+  (do
+    (ignore (AbFileSystem__clinit))
+    (set! AbFileSystem__sv_instance v)
+    v))
+(register AbFileSystem__clinit (Fn [] Long) "AbFileSystem__clinit")
+(defn AbFileSystem__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbFileSystem__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbFileSystem__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AbFileSystem__sv_instance (AbFileSystem__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__initFields (Fn [Long] Long) "AbFileSystem__initFields")
+(defn AbFileSystem__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbFileSystem__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbFileSystem__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__init_0 (Fn [Long] Long) "AbFileSystem__init_0")
+(defn AbFileSystem__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (AbFileSystem__initFields this))
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__new_0 (Fn [] Long) "AbFileSystem__new_0")
+(defn AbFileSystem__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbFileSystem__clinit))
+    (set! this (jnew jcid_AbFileSystem jsize_AbFileSystem))
+    (ignore (AbFileSystem__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__s_getInstance_0 (Fn [] Long) "AbFileSystem__s_getInstance_0")
+(defn AbFileSystem__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (AbFileSystem__clinit))
+    (set! jret (AbFileSystem__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__m_isDirectoryOrFile_1__pS (Fn [Long Long] Long) "AbFileSystem__m_isDirectoryOrFile_1__pS")
+(defn AbFileSystem__m_isDirectoryOrFile_1__pS [this p_path]
+  (let-do [l_path 0l l_file 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_file (File__new_1 l_path))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jb (or (jt (jm_isDirectory_0 l_file)) (jt (jm_isFile_0 l_file)))))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__m_isDirectory_1__pS (Fn [Long Long] Long) "AbFileSystem__m_isDirectory_1__pS")
+(defn AbFileSystem__m_isDirectory_1__pS [this p_path]
+  (let-do [l_path 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! jret (jm_isDirectory_0 (File__new_1 l_path)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__m_getFilesAsStringArrayForPath_1__pS (Fn [Long Long] Long) "AbFileSystem__m_getFilesAsStringArrayForPath_1__pS")
+(defn AbFileSystem__m_getFilesAsStringArrayForPath_1__pS [this p_currentDirPath]
+  (let-do [l_currentDirPath 0l l_file 0l jret 0l jx 0l]
+    (set! l_currentDirPath p_currentDirPath)
+    (set! l_file (File__new_1 l_currentDirPath))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (if (jt (jm_exists_0 l_file))
+        (do
+          (set! jret (jm_list_0 l_file))
+          (set! jx 1l))
+        (do
+          (set! jret (jm_getArrayInstance_0 (StringUtil__s_getInstance_0)))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__m_readAsString_1__pS (Fn [Long Long] Long) "AbFileSystem__m_readAsString_1__pS")
+(defn AbFileSystem__m_readAsString_1__pS [this p_fileName]
+  (let-do [l_fileName 0l l_bytes 0l jret 0l jx 0l]
+    (set! l_fileName p_fileName)
+    (set! l_bytes (jr_newArray 1000000l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_readAsString_2__hSA this l_fileName l_bytes))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__m_readAsString_2__pSA (Fn [Long Long Long] Long) "AbFileSystem__m_readAsString_2__pSA")
+(defn AbFileSystem__m_readAsString_2__pSA [this p_fileName p_bytes]
+  (let-do [l_fileName 0l l_bytes 0l l_closeable 0l l_idFile 0l l_size 0l l_e 0l jsave_N70261 0l jret 0l jx 0l]
+    (set! l_fileName p_fileName)
+    (set! l_bytes p_bytes)
+    (set! l_closeable (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_idFile (FileInputStream__new_1 l_fileName))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_closeable l_idFile)
+                (set! l_size (jm_read_1__hA l_idFile l_bytes))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.> l_size 0l)))
+                (do
+                  (set! jret (jr_newString3 l_bytes 0l l_size))
+                  (set! jx 1l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_put_4__hSOSU (AbFileSystem__uget_logUtil this) (jgetf_EXCEPTION (AbFileSystem__uget_commonStrings this)) this (jr_str "readAsString") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N70261 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO this l_closeable))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N70261)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileSystem__m_close_1__pO (Fn [Long Long] Long) "AbFileSystem__m_close_1__pO")
+(defn AbFileSystem__m_close_1__pO [this p_closeable]
+  (let-do [l_closeable 0l l_inputStream 0l l_e 0l jret 0l jx 0l]
+    (set! l_closeable p_closeable)
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jb (not (Long.= l_closeable 0l))))
+          (do
+            (set! l_inputStream l_closeable)
+            (ignore (jm_close_0 l_inputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_put_4__hSOSU (AbFileSystem__uget_logUtil this) (jgetf_EXCEPTION (AbFileSystem__uget_commonStrings this)) this (jgetf_CLOSE (AbFileSystem__uget_commonStrings this)) l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

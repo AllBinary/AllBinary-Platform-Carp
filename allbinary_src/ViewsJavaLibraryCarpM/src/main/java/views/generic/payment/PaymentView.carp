@@ -1,0 +1,216 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.generic.payment
+; jclass PaymentView extends HttpStoreComponentView implements DomNodeInterface
+; jfield PaymentView logUtil
+(def PaymentView__sinit 0l)
+(register PaymentView__clinit (Fn [] Long) "PaymentView__clinit")
+(defn PaymentView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= PaymentView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! PaymentView__sinit 1l)
+        (ignore (HttpStoreComponentView__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentView__initFields (Fn [Long] Long) "PaymentView__initFields")
+(defn PaymentView__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PaymentView__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentView__init_1 (Fn [Long Long] Long) "PaymentView__init_1")
+(defn PaymentView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (HttpStoreComponentView__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PaymentView__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentView__new_1 (Fn [Long] Long) "PaymentView__new_1")
+(defn PaymentView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (PaymentView__clinit))
+    (set! this (jnew jcid_PaymentView jsize_PaymentView))
+    (ignore (PaymentView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register PaymentView__m_toXmlNode_1__pO (Fn [Long Long] Long) "PaymentView__m_toXmlNode_1__pO")
+(defn PaymentView__m_toXmlNode_1__pO [this p_document]
+  (let-do [l_document 0l l_paymentNode 0l l_paymentVector 0l l_size 0l l_index 0l jfirst_N71807 false l_payment 0l l_e 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_paymentNode (jm_createElement_1__hU l_document (PaymentData__sget_PAYMENT)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hO l_document l_paymentNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_paymentVector (jm_get_1__hS (jm_getPaymentEntityInstance_0 (PaymentEntityFactory__s_getInstance_0)) (jm_getUserName_0 (jm_getWeblisketSession_0 this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size (jm_size_0 l_paymentVector))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N71807 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N71807)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N71807 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_payment (jm_get_1__hI l_paymentVector l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_appendChild_1__hU l_paymentNode (jm_toXmlNode_1__hO l_payment l_document)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_paymentNode)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (PaymentView__uget_logUtil this) (jgetf_FAILURE (PaymentView__uget_commonStrings this)) this (jr_str "toXmlNode") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentView__m_addDomNodeInterfaces_0 (Fn [Long] Long) "PaymentView__m_addDomNodeInterfaces_0")
+(defn PaymentView__m_addDomNodeInterfaces_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_addDomNodeInterface_1__hO this this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register PaymentView__m_view_0 (Fn [Long] Long) "PaymentView__m_view_0")
+(defn PaymentView__m_view_0 [this]
+  (let-do [l_e 0l l_error 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_addDomNodeInterfaces_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (HttpStoreComponentView__m_view_0 this))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_error (jr_str "Failed to view Payment"))
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (PaymentView__uget_logUtil this) (jgetf_EXCEPTION (PaymentView__uget_commonStrings this)) this (jr_str "view()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_error)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

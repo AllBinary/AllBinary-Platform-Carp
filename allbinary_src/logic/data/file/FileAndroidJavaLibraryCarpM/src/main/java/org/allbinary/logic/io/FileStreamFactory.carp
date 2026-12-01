@@ -1,0 +1,164 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io
+; jclass FileStreamFactory extends Object
+; jfield FileStreamFactory context
+(def FileStreamFactory__sinit 0l)
+(def FileStreamFactory__sv_SINGLETON 0l)
+(register FileStreamFactory__sget_SINGLETON (Fn [] Long) "FileStreamFactory__sget_SINGLETON")
+(defn FileStreamFactory__sget_SINGLETON []
+  (do
+    (ignore (FileStreamFactory__clinit))
+    FileStreamFactory__sv_SINGLETON))
+(register FileStreamFactory__sset_SINGLETON (Fn [Long] Long) "FileStreamFactory__sset_SINGLETON")
+(defn FileStreamFactory__sset_SINGLETON [v]
+  (do
+    (ignore (FileStreamFactory__clinit))
+    (set! FileStreamFactory__sv_SINGLETON v)
+    v))
+(register FileStreamFactory__clinit (Fn [] Long) "FileStreamFactory__clinit")
+(defn FileStreamFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FileStreamFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FileStreamFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! FileStreamFactory__sv_SINGLETON (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileStreamFactory__initFields (Fn [Long] Long) "FileStreamFactory__initFields")
+(defn FileStreamFactory__initFields [this]
+  0l)
+(register FileStreamFactory__s_getInstance_0 (Fn [] Long) "FileStreamFactory__s_getInstance_0")
+(defn FileStreamFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (FileStreamFactory__clinit))
+    (when (jt (jb (Long.= (FileStreamFactory__sget_SINGLETON) (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))))
+      (do
+        (ignore (FileStreamFactory__sset_SINGLETON (FileStreamFactory__new_1 (jm_getContext_0 (ResourceUtil__s_getInstance_0)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (FileStreamFactory__sget_SINGLETON))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileStreamFactory__init_1 (Fn [Long Long] Long) "FileStreamFactory__init_1")
+(defn FileStreamFactory__init_1 [this p_context]
+  (let-do [l_context 0l jret 0l jx 0l]
+    (set! l_context p_context)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileStreamFactory__initFields this))
+        (ignore (FileStreamFactory__uset_context this l_context))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileStreamFactory__new_1 (Fn [Long] Long) "FileStreamFactory__new_1")
+(defn FileStreamFactory__new_1 [p_context]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FileStreamFactory__clinit))
+    (set! this (jnew jcid_FileStreamFactory jsize_FileStreamFactory))
+    (ignore (FileStreamFactory__init_1 this p_context))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register FileStreamFactory__m_getFileInputStreamInstance_2__pSS (Fn [Long Long Long] Long) "FileStreamFactory__m_getFileInputStreamInstance_2__pSS")
+(defn FileStreamFactory__m_getFileInputStreamInstance_2__pSS [this p_path p_fileName]
+  (let-do [l_path 0l l_fileName 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_fileName p_fileName)
+    (set! jret (AbFileInputStream__new_1 (jm_openFileInput_1__hS (jm_getContext_0 this) l_fileName)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileStreamFactory__m_getFileOutputStreamInstance_2__pSS (Fn [Long Long Long] Long) "FileStreamFactory__m_getFileOutputStreamInstance_2__pSS")
+(defn FileStreamFactory__m_getFileOutputStreamInstance_2__pSS [this p_path p_fileName]
+  (let-do [l_path 0l l_fileName 0l l_context 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_fileName p_fileName)
+    (set! l_context (jm_getContext_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_deleteFile_1__hS l_context l_fileName))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (AbFileOutputStream__new_1 (jm_openFileOutput_2__hSI l_context l_fileName 0l)))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileStreamFactory__m_delete_2__pSS (Fn [Long Long Long] Long) "FileStreamFactory__m_delete_2__pSS")
+(defn FileStreamFactory__m_delete_2__pSS [this p_path p_fileName]
+  (let-do [l_path 0l l_fileName 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_fileName p_fileName)
+    (ignore (jm_deleteFile_1__hS (jm_getContext_0 this) l_fileName))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileStreamFactory__m_getContext_0 (Fn [Long] Long) "FileStreamFactory__m_getContext_0")
+(defn FileStreamFactory__m_getContext_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (FileStreamFactory__uget_context this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

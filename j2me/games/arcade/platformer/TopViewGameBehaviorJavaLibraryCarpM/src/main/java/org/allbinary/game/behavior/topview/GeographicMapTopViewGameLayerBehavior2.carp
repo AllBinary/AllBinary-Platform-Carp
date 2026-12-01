@@ -1,0 +1,640 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2022 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.behavior.topview
+; jclass GeographicMapTopViewGameLayerBehavior2 extends GeographicMapTopViewLayerBehavior
+; jfield GeographicMapTopViewGameLayerBehavior2 gravityUtil geographicMapBehavior autoStepBlocks offsetY previousGeographicMapCellPosition
+(def GeographicMapTopViewGameLayerBehavior2__sinit 0l)
+(register GeographicMapTopViewGameLayerBehavior2__clinit (Fn [] Long) "GeographicMapTopViewGameLayerBehavior2__clinit")
+(defn GeographicMapTopViewGameLayerBehavior2__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GeographicMapTopViewGameLayerBehavior2__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GeographicMapTopViewGameLayerBehavior2__sinit 1l)
+        (ignore (GeographicMapTopViewLayerBehavior__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__initFields (Fn [Long] Long) "GeographicMapTopViewGameLayerBehavior2__initFields")
+(defn GeographicMapTopViewGameLayerBehavior2__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (GeographicMapTopViewGameLayerBehavior2__uset_gravityUtil this (GravityUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GeographicMapTopViewGameLayerBehavior2__uset_geographicMapBehavior this (MultiGeographicMapBehavior__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GeographicMapTopViewGameLayerBehavior2__uset_previousGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__init_3 (Fn [Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__init_3")
+(defn GeographicMapTopViewGameLayerBehavior2__init_3 [this p_maxGravityActionIndex p_autoStepBlocks p_offsetY]
+  (let-do [l_maxGravityActionIndex 0l l_autoStepBlocks 0l l_offsetY 0l jret 0l jx 0l]
+    (set! l_maxGravityActionIndex p_maxGravityActionIndex)
+    (set! l_autoStepBlocks p_autoStepBlocks)
+    (set! l_offsetY p_offsetY)
+    (ignore (GeographicMapTopViewLayerBehavior__init_1 this l_maxGravityActionIndex))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GeographicMapTopViewGameLayerBehavior2__initFields this))
+        (ignore (GeographicMapTopViewGameLayerBehavior2__uset_autoStepBlocks this l_autoStepBlocks))
+        (ignore (GeographicMapTopViewGameLayerBehavior2__uset_offsetY this l_offsetY))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__new_3 (Fn [Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__new_3")
+(defn GeographicMapTopViewGameLayerBehavior2__new_3 [p_maxGravityActionIndex p_autoStepBlocks p_offsetY]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GeographicMapTopViewGameLayerBehavior2__clinit))
+    (set! this (jnew jcid_GeographicMapTopViewGameLayerBehavior2 jsize_GeographicMapTopViewGameLayerBehavior2))
+    (ignore (GeographicMapTopViewGameLayerBehavior2__init_3 this p_maxGravityActionIndex p_autoStepBlocks p_offsetY))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_gravity_4__pOAAO (Fn [Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_gravity_4__pOAAO")
+(defn GeographicMapTopViewGameLayerBehavior2__m_gravity_4__pOAAO [this p_velocityProperties p_geographicMapInterfaceArray p_geographicMapCellTypeArray p_geographicMapCellPosition]
+  (let-do [l_velocityProperties 0l l_geographicMapInterfaceArray 0l l_geographicMapCellTypeArray 0l l_geographicMapCellPosition 0l l_hasSolidBlock 0l jret 0l jx 0l]
+    (set! l_velocityProperties p_velocityProperties)
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_geographicMapCellTypeArray p_geographicMapCellTypeArray)
+    (set! l_geographicMapCellPosition p_geographicMapCellPosition)
+    (when (jt (jb (not (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
+      (do
+        (ignore (jm_getCellTypeAt_3__hAAO (GeographicMapTopViewGameLayerBehavior2__uget_geographicMapBehavior this) l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_geographicMapCellPosition))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_hasSolidBlock (jm_hasSolidBlock_2__hAA this l_geographicMapInterfaceArray l_geographicMapCellTypeArray))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (if (jt (jnot l_hasSolidBlock))
+            (do
+              (ignore (jm_process_2__hOI (GeographicMapTopViewGameLayerBehavior2__uget_gravityUtil this) l_velocityProperties (jgetf_GAME_GRAVITY_VELOCITY (GeographicMapTopViewGameLayerBehavior2__uget_gravityUtil this))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_limitXYToForwardAndReverseMaxVelocity_0 l_velocityProperties))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_gravity_0 this))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))
+            ()))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_getPositionTopLeft_4__pAOII (Fn [Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_getPositionTopLeft_4__pAOII")
+(defn GeographicMapTopViewGameLayerBehavior2__m_getPositionTopLeft_4__pAOII [this p_geographicMapInterfaceArray p_layer p_x p_y]
+  (let-do [l_geographicMapInterfaceArray 0l l_layer 0l l_x 0l l_y 0l l_xCellPosition 0l l_yCellPosition 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_layer p_layer)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_xCellPosition (ji (Long.+ (jm_getXP_0 l_layer) (ji (Long.- 0l l_x)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_yCellPosition (ji (Long.+ (jm_getYP_0 l_layer) (ji (Long.- 0l l_y)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getCellPositionAtXYNoThrow_2__hII (jr_aget l_geographicMapInterfaceArray 0l) l_xCellPosition l_yCellPosition))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_getPositionTopRight_4__pAOII (Fn [Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_getPositionTopRight_4__pAOII")
+(defn GeographicMapTopViewGameLayerBehavior2__m_getPositionTopRight_4__pAOII [this p_geographicMapInterfaceArray p_layer p_x p_y]
+  (let-do [l_geographicMapInterfaceArray 0l l_layer 0l l_x 0l l_y 0l l_xCellPosition 0l l_yCellPosition 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_layer p_layer)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_xCellPosition (ji (Long.+ (ji (Long.+ (jm_getXP_0 l_layer) (ji (Long.- 0l l_x)))) (jm_getWidth_0 l_layer))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_yCellPosition (ji (Long.+ (jm_getYP_0 l_layer) (ji (Long.- 0l l_y)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getCellPositionAtXYNoThrow_2__hII (jr_aget l_geographicMapInterfaceArray 0l) l_xCellPosition l_yCellPosition))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_getPositionBottomLeft_4__pAOII (Fn [Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_getPositionBottomLeft_4__pAOII")
+(defn GeographicMapTopViewGameLayerBehavior2__m_getPositionBottomLeft_4__pAOII [this p_geographicMapInterfaceArray p_layer p_x p_y]
+  (let-do [l_geographicMapInterfaceArray 0l l_layer 0l l_x 0l l_y 0l l_xCellPosition 0l l_yCellPosition 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_layer p_layer)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_xCellPosition (ji (Long.+ (jm_getXP_0 l_layer) (ji (Long.- 0l l_x)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_yCellPosition (ji (Long.+ (ji (Long.+ (jm_getYP_0 l_layer) (ji (Long.- 0l l_y)))) (jm_getHeight_0 l_layer))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getCellPositionAtXYNoThrow_2__hII (jr_aget l_geographicMapInterfaceArray 0l) l_xCellPosition l_yCellPosition))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_getPositionBottomRight_4__pAOII (Fn [Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_getPositionBottomRight_4__pAOII")
+(defn GeographicMapTopViewGameLayerBehavior2__m_getPositionBottomRight_4__pAOII [this p_geographicMapInterfaceArray p_layer p_x p_y]
+  (let-do [l_geographicMapInterfaceArray 0l l_layer 0l l_x 0l l_y 0l l_xCellPosition 0l l_yCellPosition 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_layer p_layer)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_xCellPosition (ji (Long.+ (ji (Long.+ (jm_getXP_0 l_layer) (ji (Long.- 0l l_x)))) (jm_getWidth_0 l_layer))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_yCellPosition (ji (Long.+ (ji (Long.+ (jm_getYP_0 l_layer) (ji (Long.- 0l l_y)))) (jm_getHeight_0 l_layer))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getCellPositionAtXYNoThrow_2__hII (jr_aget l_geographicMapInterfaceArray 0l) l_xCellPosition l_yCellPosition))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_getLeftPosition_2__pAO (Fn [Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_getLeftPosition_2__pAO")
+(defn GeographicMapTopViewGameLayerBehavior2__m_getLeftPosition_2__pAO [this p_geographicMapInterfaceArray p_layer]
+  (let-do [l_geographicMapInterfaceArray 0l l_layer 0l l_xCellPosition 0l l_yCellPosition 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_layer p_layer)
+    (set! l_xCellPosition (jm_getXP_0 l_layer))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_yCellPosition (ji (Long.+ (jm_getYP_0 l_layer) (jm_getHeight_0 l_layer))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getCellPositionAtXYNoThrow_2__hII (jr_aget l_geographicMapInterfaceArray 0l) l_xCellPosition l_yCellPosition))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_getRightPosition_2__pAO (Fn [Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_getRightPosition_2__pAO")
+(defn GeographicMapTopViewGameLayerBehavior2__m_getRightPosition_2__pAO [this p_geographicMapInterfaceArray p_layer]
+  (let-do [l_geographicMapInterfaceArray 0l l_layer 0l l_xCellPosition 0l l_yCellPosition 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_layer p_layer)
+    (set! l_xCellPosition (ji (Long.+ (jm_getXP_0 l_layer) (jm_getWidth_0 l_layer))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_yCellPosition (ji (Long.+ (jm_getYP_0 l_layer) (jm_getHeight_0 l_layer))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_getCellPositionAtXYNoThrow_2__hII (jr_aget l_geographicMapInterfaceArray 0l) l_xCellPosition l_yCellPosition))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__pAAOOII (Fn [Long Long Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__pAAOOII")
+(defn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__pAAOOII [this p_geographicMapInterfaceArray p_geographicMapCellTypeArray p_velocityProperties p_layer p_x p_y]
+  (let-do [l_geographicMapInterfaceArray 0l l_geographicMapCellTypeArray 0l l_velocityProperties 0l l_layer 0l l_x 0l l_y 0l l_geographicMapCellPosition 0l l_topLeftGeographicMapCellPosition 0l l_topRightGeographicMapCellPosition 0l l_bottomLeftGeographicMapCellPosition 0l l_bottomRightGeographicMapCellPosition 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_geographicMapCellTypeArray p_geographicMapCellTypeArray)
+    (set! l_velocityProperties p_velocityProperties)
+    (set! l_layer p_layer)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+    (set! l_topLeftGeographicMapCellPosition (jm_getPositionTopLeft_4__hAOII this l_geographicMapInterfaceArray l_layer l_x l_y))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_geographicMapCellPosition (jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__hAAOOO this l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_topLeftGeographicMapCellPosition l_velocityProperties l_layer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))
+        (do
+          (set! jret (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_topRightGeographicMapCellPosition (jm_getPositionTopRight_4__hAOII this l_geographicMapInterfaceArray l_layer l_x l_y))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_geographicMapCellPosition (jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__hAAOOO this l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_topRightGeographicMapCellPosition l_velocityProperties l_layer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))
+        (do
+          (set! jret (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_bottomLeftGeographicMapCellPosition (jm_getPositionBottomLeft_4__hAOII this l_geographicMapInterfaceArray l_layer l_x l_y))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_geographicMapCellPosition (jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__hAAOOO this l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_bottomLeftGeographicMapCellPosition l_velocityProperties l_layer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))
+        (do
+          (set! jret (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_bottomRightGeographicMapCellPosition (jm_getPositionBottomRight_4__hAOII this l_geographicMapInterfaceArray l_layer l_x l_y))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_geographicMapCellPosition (jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__hAAOOO this l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_bottomRightGeographicMapCellPosition l_velocityProperties l_layer))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (if (jt (jb (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))
+          ()
+          ())
+        (set! jret l_geographicMapCellPosition)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__pAAOOO (Fn [Long Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__pAAOOO")
+(defn GeographicMapTopViewGameLayerBehavior2__m_getGeographicMapCellPositionIfNotSolidBlockOrOffMap_5__pAAOOO [this p_geographicMapInterfaceArray p_geographicMapCellTypeArray p_geographicMapCellPosition p_velocityProperties p_layer]
+  (let-do [l_geographicMapInterfaceArray 0l l_geographicMapCellTypeArray 0l l_geographicMapCellPosition 0l l_velocityProperties 0l l_layer 0l l_possibleStepGeographicMapCellPosition 0l l_tiledLayer 0l l_hasSolidBlock 0l l_hasOffMap 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_geographicMapCellTypeArray p_geographicMapCellTypeArray)
+    (set! l_geographicMapCellPosition p_geographicMapCellPosition)
+    (set! l_velocityProperties p_velocityProperties)
+    (set! l_layer p_layer)
+    (if (jt (jb (not (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
+      (do
+        (set! l_possibleStepGeographicMapCellPosition l_geographicMapCellPosition)
+        (set! l_tiledLayer (jm_getAllBinaryTiledLayer_0 (jr_aget l_geographicMapInterfaceArray 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (Long.> (jm_getColumn_0 l_possibleStepGeographicMapCellPosition) 0l))) (jt (jb (Long.> (jm_getRow_0 l_possibleStepGeographicMapCellPosition) 0l)))))) (jt (jb (Long.< (jm_getColumn_0 l_possibleStepGeographicMapCellPosition) (jm_getColumns_0 l_tiledLayer))))))) (jt (jb (Long.< (jm_getRow_0 l_possibleStepGeographicMapCellPosition) (jm_getRows_0 l_tiledLayer)))))))
+            (do
+              (ignore (jm_getCellTypeAt_3__hAAO (GeographicMapTopViewGameLayerBehavior2__uget_geographicMapBehavior this) l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_possibleStepGeographicMapCellPosition))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_hasSolidBlock (jm_hasSolidBlock_2__hAA this l_geographicMapInterfaceArray l_geographicMapCellTypeArray))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_hasOffMap (jm_isOffMap_2__hAA this l_geographicMapInterfaceArray l_geographicMapCellTypeArray))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (if (jt (jb (or (jt l_hasSolidBlock) (jt l_hasOffMap))))
+                  (do
+                    (ignore (GeographicMapTopViewGameLayerBehavior2__uset_previousGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+                    (set! jret (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+                    (set! jx 1l))
+                  (do
+                    (ignore (GeographicMapTopViewGameLayerBehavior2__uset_previousGeographicMapCellPosition this l_possibleStepGeographicMapCellPosition))
+                    (set! jret l_possibleStepGeographicMapCellPosition)
+                    (set! jx 1l))))))))
+      ())
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GeographicMapTopViewGameLayerBehavior2__uset_previousGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
+        (set! jret (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_moveAndLand_7__pAAOOOII (Fn [Long Long Long Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_moveAndLand_7__pAAOOOII")
+(defn GeographicMapTopViewGameLayerBehavior2__m_moveAndLand_7__pAAOOOII [this p_geographicMapInterfaceArray p_geographicMapCellTypeArray p_geographicMapCellPosition p_velocityProperties p_layer p_x p_y]
+  (let-do [l_geographicMapInterfaceArray 0l l_geographicMapCellTypeArray 0l l_geographicMapCellPosition 0l l_velocityProperties 0l l_layer 0l l_x 0l l_y 0l l_topViewCharacterInterface 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_geographicMapCellTypeArray p_geographicMapCellTypeArray)
+    (set! l_geographicMapCellPosition p_geographicMapCellPosition)
+    (set! l_velocityProperties p_velocityProperties)
+    (set! l_layer p_layer)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (if (jt (jb (not (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
+      (do
+        (set! l_topViewCharacterInterface l_layer)
+        (ignore (jm_terrainMove_4__hAAII l_topViewCharacterInterface l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_x l_y))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l))))
+      ())
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_move_6__pAAOOII (Fn [Long Long Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_move_6__pAAOOII")
+(defn GeographicMapTopViewGameLayerBehavior2__m_move_6__pAAOOII [this p_geographicMapInterfaceArray p_geographicMapCellTypeArray p_velocityProperties p_layer p_x p_y]
+  (let-do [l_geographicMapInterfaceArray 0l l_geographicMapCellTypeArray 0l l_velocityProperties 0l l_layer 0l l_x 0l l_y 0l l_geographicMapCellPosition 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_geographicMapCellTypeArray p_geographicMapCellTypeArray)
+    (set! l_velocityProperties p_velocityProperties)
+    (set! l_layer p_layer)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_geographicMapCellPosition (jm_getGeographicMapCellPositionIfNotSolidBlockOrOffMapLocation_6__hAAOOII this l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_velocityProperties l_layer l_x l_y))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_moveAndLand_7__hAAOOOII this l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_geographicMapCellPosition l_velocityProperties l_layer l_x l_y))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_left_4__pAAOO (Fn [Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_left_4__pAAOO")
+(defn GeographicMapTopViewGameLayerBehavior2__m_left_4__pAAOO [this p_geographicMapInterfaceArray p_geographicMapCellTypeArray p_velocityProperties p_layer]
+  (let-do [l_geographicMapInterfaceArray 0l l_geographicMapCellTypeArray 0l l_velocityProperties 0l l_layer 0l l_geographicMapCellPosition 0l l_possibleStepGeographicMapCellPosition 0l l_hasSolidBlock 0l l_topViewCharacterInterface 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_geographicMapCellTypeArray p_geographicMapCellTypeArray)
+    (set! l_velocityProperties p_velocityProperties)
+    (set! l_layer p_layer)
+    (set! l_geographicMapCellPosition (jm_getLeftPosition_2__hAO this l_geographicMapInterfaceArray l_layer))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
+        (do
+          (set! l_possibleStepGeographicMapCellPosition (jm_getAt_2__hII (jm_getGeographicMapCellPositionFactory_0 (jr_aget l_geographicMapInterfaceArray 0l)) (jm_getColumn_0 l_geographicMapCellPosition) (ji (Long.- (jm_getRow_0 l_geographicMapCellPosition) 1l))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_getCellTypeAt_3__hAAO (GeographicMapTopViewGameLayerBehavior2__uget_geographicMapBehavior this) l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_possibleStepGeographicMapCellPosition))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_hasSolidBlock (jm_hasSolidBlock_2__hAA this l_geographicMapInterfaceArray l_geographicMapCellTypeArray))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (if (jt l_hasSolidBlock)
+              (if (jt (GeographicMapTopViewGameLayerBehavior2__uget_autoStepBlocks this))
+                (do
+                  (set! l_topViewCharacterInterface l_layer)
+                  (ignore (jm_leftp_0 l_topViewCharacterInterface))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))
+                (do
+                  (ignore (jm_setint_1__hI (jm_getVelocityXBasicDecimalP_0 l_velocityProperties) 0l))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (do
+                (set! l_topViewCharacterInterface l_layer)
+                (ignore (jm_leftp_0 l_topViewCharacterInterface))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GeographicMapTopViewGameLayerBehavior2__m_right_4__pAAOO (Fn [Long Long Long Long Long] Long) "GeographicMapTopViewGameLayerBehavior2__m_right_4__pAAOO")
+(defn GeographicMapTopViewGameLayerBehavior2__m_right_4__pAAOO [this p_geographicMapInterfaceArray p_geographicMapCellTypeArray p_velocityProperties p_layer]
+  (let-do [l_geographicMapInterfaceArray 0l l_geographicMapCellTypeArray 0l l_velocityProperties 0l l_layer 0l l_geographicMapCellPosition 0l l_possibleStepGeographicMapCellPosition 0l l_hasSolidBlock 0l l_topViewCharacterInterface 0l jret 0l jx 0l]
+    (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
+    (set! l_geographicMapCellTypeArray p_geographicMapCellTypeArray)
+    (set! l_velocityProperties p_velocityProperties)
+    (set! l_layer p_layer)
+    (set! l_geographicMapCellPosition (jm_getRightPosition_2__hAO this l_geographicMapInterfaceArray l_layer))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.= l_geographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
+        (do
+          (set! l_possibleStepGeographicMapCellPosition (jm_getAt_2__hII (jm_getGeographicMapCellPositionFactory_0 (jr_aget l_geographicMapInterfaceArray 0l)) (jm_getColumn_0 l_geographicMapCellPosition) (ji (Long.- (jm_getRow_0 l_geographicMapCellPosition) 1l))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_getCellTypeAt_3__hAAO (GeographicMapTopViewGameLayerBehavior2__uget_geographicMapBehavior this) l_geographicMapInterfaceArray l_geographicMapCellTypeArray l_possibleStepGeographicMapCellPosition))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_hasSolidBlock (jm_hasSolidBlock_2__hAA this l_geographicMapInterfaceArray l_geographicMapCellTypeArray))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (if (jt l_hasSolidBlock)
+              (if (jt (GeographicMapTopViewGameLayerBehavior2__uget_autoStepBlocks this))
+                (do
+                  (set! l_topViewCharacterInterface l_layer)
+                  (ignore (jm_rightp_0 l_topViewCharacterInterface))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))
+                (do
+                  (ignore (jm_setint_1__hI (jm_getVelocityXBasicDecimalP_0 l_velocityProperties) 0l))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (do
+                (set! l_topViewCharacterInterface l_layer)
+                (ignore (jm_rightp_0 l_topViewCharacterInterface))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

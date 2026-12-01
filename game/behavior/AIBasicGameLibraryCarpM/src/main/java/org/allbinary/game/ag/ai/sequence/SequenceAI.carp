@@ -1,0 +1,193 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai.sequence
+; jclass SequenceAI extends ArrayAI
+; jfield SequenceAI index
+(def SequenceAI__sinit 0l)
+(def SequenceAI__sv_SEQUENCE_AI 0l)
+(register SequenceAI__sget_SEQUENCE_AI (Fn [] Long) "SequenceAI__sget_SEQUENCE_AI")
+(defn SequenceAI__sget_SEQUENCE_AI []
+  (do
+    (ignore (SequenceAI__clinit))
+    SequenceAI__sv_SEQUENCE_AI))
+(register SequenceAI__sset_SEQUENCE_AI (Fn [Long] Long) "SequenceAI__sset_SEQUENCE_AI")
+(defn SequenceAI__sset_SEQUENCE_AI [v]
+  (do
+    (ignore (SequenceAI__clinit))
+    (set! SequenceAI__sv_SEQUENCE_AI v)
+    v))
+(register SequenceAI__clinit (Fn [] Long) "SequenceAI__clinit")
+(defn SequenceAI__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SequenceAI__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SequenceAI__sinit 1l)
+        (ignore (ArrayAI__clinit))
+        (set! SequenceAI__sv_SEQUENCE_AI (jr_str "Sequence AI"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SequenceAI__initFields (Fn [Long] Long) "SequenceAI__initFields")
+(defn SequenceAI__initFields [this]
+  0l)
+(register SequenceAI__init_3 (Fn [Long Long Long Long] Long) "SequenceAI__init_3")
+(defn SequenceAI__init_3 [this p_artificialIntelligenceInterfaceArray p_ownerLayerInterface p_gameInput]
+  (let-do [l_artificialIntelligenceInterfaceArray 0l l_ownerLayerInterface 0l l_gameInput 0l jret 0l jx 0l]
+    (set! l_artificialIntelligenceInterfaceArray p_artificialIntelligenceInterfaceArray)
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (ignore (ArrayAI__init_3 this l_artificialIntelligenceInterfaceArray l_ownerLayerInterface l_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SequenceAI__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SequenceAI__new_3 (Fn [Long Long Long] Long) "SequenceAI__new_3")
+(defn SequenceAI__new_3 [p_artificialIntelligenceInterfaceArray p_ownerLayerInterface p_gameInput]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SequenceAI__clinit))
+    (set! this (jnew jcid_SequenceAI jsize_SequenceAI))
+    (ignore (SequenceAI__init_3 this p_artificialIntelligenceInterfaceArray p_ownerLayerInterface p_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register SequenceAI__m_processAI_1__pO (Fn [Long Long] Long) "SequenceAI__m_processAI_1__pO")
+(defn SequenceAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l jret 0l jx 0l]
+    (set! l_allBinaryLayerManager p_allBinaryLayerManager)
+    (ignore (jm_processAI_1__hO (jr_aget (jm_getArtificialIntelligenceInterface_0 this) (SequenceAI__uget_index this)) l_allBinaryLayerManager))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SequenceAI__m_next_0 (Fn [Long] Long) "SequenceAI__m_next_0")
+(defn SequenceAI__m_next_0 [this]
+  (let-do [l_artificialIntelligenceInterface 0l l_artificialIntelligenceTransitionInterface 0l jret 0l jx 0l]
+    (ignore (SequenceAI__uset_index this (ji (Long.+ (SequenceAI__uget_index this) 1l))))
+    (set! l_artificialIntelligenceInterface (jm_getSelectedArtificialIntelligenceInterface_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= (jm_getId_0 l_artificialIntelligenceInterface) (ArtificialIntelligence__sget_AI_ID))))
+        (do
+          (set! l_artificialIntelligenceTransitionInterface l_artificialIntelligenceInterface)
+          (ignore (jm_transition_0 l_artificialIntelligenceTransitionInterface))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SequenceAI__m_getIndex_0 (Fn [Long] Long) "SequenceAI__m_getIndex_0")
+(defn SequenceAI__m_getIndex_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (SequenceAI__uget_index this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SequenceAI__m_setIndex_1__pI (Fn [Long Long] Long) "SequenceAI__m_setIndex_1__pI")
+(defn SequenceAI__m_setIndex_1__pI [this p_index]
+  (let-do [l_index 0l]
+    (set! l_index p_index)
+    (ignore (SequenceAI__uset_index this l_index))
+    0l))
+(register SequenceAI__m_getSelectedArtificialIntelligenceInterface_0 (Fn [Long] Long) "SequenceAI__m_getSelectedArtificialIntelligenceInterface_0")
+(defn SequenceAI__m_getSelectedArtificialIntelligenceInterface_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_aget (jm_getArtificialIntelligenceInterface_0 this) (SequenceAI__uget_index this)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SequenceAI__m_getName_0 (Fn [Long] Long) "SequenceAI__m_getName_0")
+(defn SequenceAI__m_getName_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (SequenceAI__sget_SEQUENCE_AI))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SequenceAI__m_toString_0 (Fn [Long] Long) "SequenceAI__m_toString_0")
+(defn SequenceAI__m_toString_0 [this]
+  (let-do [l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (ArrayAI__m_toString_0 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " Selected AI: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO (StringUtil__s_getInstance_0) (jm_getSelectedArtificialIntelligenceInterface_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

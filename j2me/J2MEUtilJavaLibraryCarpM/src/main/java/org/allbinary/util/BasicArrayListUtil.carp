@@ -1,0 +1,371 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.util
+; jclass BasicArrayListUtil extends Object
+; jfield BasicArrayListUtil NULL_ARRAY_OF_ARRAY myRandomFactory immutableInstance
+(def BasicArrayListUtil__sinit 0l)
+(def BasicArrayListUtil__sv_instance 0l)
+(register BasicArrayListUtil__sget_instance (Fn [] Long) "BasicArrayListUtil__sget_instance")
+(defn BasicArrayListUtil__sget_instance []
+  (do
+    (ignore (BasicArrayListUtil__clinit))
+    BasicArrayListUtil__sv_instance))
+(register BasicArrayListUtil__sset_instance (Fn [Long] Long) "BasicArrayListUtil__sset_instance")
+(defn BasicArrayListUtil__sset_instance [v]
+  (do
+    (ignore (BasicArrayListUtil__clinit))
+    (set! BasicArrayListUtil__sv_instance v)
+    v))
+(register BasicArrayListUtil__clinit (Fn [] Long) "BasicArrayListUtil__clinit")
+(defn BasicArrayListUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicArrayListUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicArrayListUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! BasicArrayListUtil__sv_instance (BasicArrayListUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__initFields (Fn [Long] Long) "BasicArrayListUtil__initFields")
+(defn BasicArrayListUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicArrayListUtil__uset_NULL_ARRAY_OF_ARRAY this (jr_newArray2 0l 0l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicArrayListUtil__uset_myRandomFactory this (MyRandomFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicArrayListUtil__uset_immutableInstance this (ImmutableBasicArrayList__new_2 (jr_str "Immutable") 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__init_0 (Fn [Long] Long) "BasicArrayListUtil__init_0")
+(defn BasicArrayListUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (BasicArrayListUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__new_0 (Fn [] Long) "BasicArrayListUtil__new_0")
+(defn BasicArrayListUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicArrayListUtil__clinit))
+    (set! this (jnew jcid_BasicArrayListUtil jsize_BasicArrayListUtil))
+    (ignore (BasicArrayListUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__s_getInstance_0 (Fn [] Long) "BasicArrayListUtil__s_getInstance_0")
+(defn BasicArrayListUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicArrayListUtil__clinit))
+    (set! jret (BasicArrayListUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__m_getRandom_1__pO (Fn [Long Long] Long) "BasicArrayListUtil__m_getRandom_1__pO")
+(defn BasicArrayListUtil__m_getRandom_1__pO [this p_list]
+  (let-do [l_list 0l l_i_random 0l jret 0l jx 0l]
+    (set! l_list p_list)
+    (set! l_i_random (jm_getRandomIndex_1__hO this l_list))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jr_aget (jgetf_objectArray l_list) l_i_random))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__m_getRandomIndex_1__pO (Fn [Long Long] Long) "BasicArrayListUtil__m_getRandomIndex_1__pO")
+(defn BasicArrayListUtil__m_getRandomIndex_1__pO [this p_list]
+  (let-do [l_list 0l jret 0l jx 0l]
+    (set! l_list p_list)
+    (set! jret (jm_getAbsoluteNextInt_1__hI (BasicArrayListUtil__uget_myRandomFactory this) (jm_size_0 l_list)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__m_reverse_1__pO (Fn [Long Long] Long) "BasicArrayListUtil__m_reverse_1__pO")
+(defn BasicArrayListUtil__m_reverse_1__pO [this p_list]
+  (let-do [l_list 0l l_lastMinusOneIndex 0l l_temp 0l l_size 0l l_secondSwapIndex 0l l_index 0l jfirst_N68114 false jret 0l jx 0l]
+    (set! l_list p_list)
+    (set! l_lastMinusOneIndex (ji (Long.- (jm_size_0 l_list) 2l)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_temp 0l)
+        (set! l_size (jidiv l_lastMinusOneIndex 2l))
+        (set! l_secondSwapIndex 0l)
+        (set! l_index 0l)
+        (set! jfirst_N68114 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68114)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N68114 false)
+            (when (not (jt (jb (not (Long.> l_index l_size)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_secondSwapIndex (ji (Long.- l_lastMinusOneIndex l_index)))
+                (set! l_temp (jm_removeAt_1__hI l_list l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_addAt_2__hIU l_list l_index (jm_removeAt_1__hI l_list l_secondSwapIndex)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_addAt_2__hIO l_list (ji (Long.+ l_secondSwapIndex 1l)) l_temp))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__m_log_1__pO (Fn [Long Long] Long) "BasicArrayListUtil__m_log_1__pO")
+(defn BasicArrayListUtil__m_log_1__pO [this p_list]
+  (let-do [l_list 0l l_S_LABEL 0l l_size 0l l_stringBuffer 0l l_index 0l jfirst_N68640 false l_usedList 0l jret 0l jx 0l]
+    (set! l_list p_list)
+    (set! l_S_LABEL (jr_str " s: "))
+    (set! l_size (jm_size_0 l_list))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_stringBuffer (StringMaker__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jgetf_TOTAL_LABEL (CommonLabels__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer l_size))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (ji (Long.- l_size 1l)))
+        (set! jfirst_N68640 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68640)
+              (set! l_index (ji (Long.- l_index 1l))))
+            (set! jfirst_N68640 false)
+            (when (not (jt (jb (not (Long.< l_index 0l)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_usedList (jr_aget (jgetf_objectArray l_list) l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_append_1__hS l_stringBuffer l_S_LABEL))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendint_1__hI l_stringBuffer (jm_size_0 l_usedList)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__m_getImmutableInstance_0 (Fn [Long] Long) "BasicArrayListUtil__m_getImmutableInstance_0")
+(defn BasicArrayListUtil__m_getImmutableInstance_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicArrayListUtil__uget_immutableInstance this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicArrayListUtil__s_main_1__pA (Fn [Long] Long) "BasicArrayListUtil__s_main_1__pA")
+(defn BasicArrayListUtil__s_main_1__pA [p_args]
+  (let-do [l_args 0l l_commonPhoneStrings 0l l_list 0l jret 0l jx 0l]
+    (ignore (BasicArrayListUtil__clinit))
+    (set! l_args p_args)
+    (set! l_commonPhoneStrings (CommonPhoneStrings__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_list (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_ONE l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_TWO l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_THREE l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_FOUR l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_FIVE l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_SIX l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_SEVEN l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_EIGHT l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hS l_list (jgetf_NINE l_commonPhoneStrings)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_reverse_1__hO (BasicArrayListUtil__s_getInstance_0) l_list))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_println (jm_toString_0 l_list)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

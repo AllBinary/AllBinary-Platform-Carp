@@ -1,0 +1,106 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.user
+; jclass CreateUserFactory extends Object
+(def CreateUserFactory__sinit 0l)
+(register CreateUserFactory__clinit (Fn [] Long) "CreateUserFactory__clinit")
+(defn CreateUserFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CreateUserFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CreateUserFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CreateUserFactory__initFields (Fn [Long] Long) "CreateUserFactory__initFields")
+(defn CreateUserFactory__initFields [this]
+  0l)
+(register CreateUserFactory__init_0 (Fn [Long] Long) "CreateUserFactory__init_0")
+(defn CreateUserFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CreateUserFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CreateUserFactory__new_0 (Fn [] Long) "CreateUserFactory__new_0")
+(defn CreateUserFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CreateUserFactory__clinit))
+    (set! this (jnew jcid_CreateUserFactory jsize_CreateUserFactory))
+    (ignore (CreateUserFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register CreateUserFactory__s_getInstance_1__pO (Fn [Long] Long) "CreateUserFactory__s_getInstance_1__pO")
+(defn CreateUserFactory__s_getInstance_1__pO [p_hashMap]
+  (let-do [l_hashMap 0l l_roleString 0l l_role 0l jret 0l jx 0l]
+    (ignore (CreateUserFactory__clinit))
+    (set! l_hashMap p_hashMap)
+    (if (jt (jb (not (Long.= l_hashMap 0l))))
+      (do
+        (set! l_roleString (jm_get_1__hS l_hashMap (jm_toString_0 (UserRoleData__sget_NAME))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (if (jt (jnot (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_roleString)))
+            (do
+              (set! l_role (UserRoleB__s_getRole_1__hS l_roleString))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret (jm_getInstance_1__hO (jm_getUserFactory_0 l_role) l_hashMap))
+                  (set! jx 1l))))
+            (do
+              (ignore (jthrow (Exception__new_1 (jr_str "No Role Specified"))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))))
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_str "Null HashMap"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

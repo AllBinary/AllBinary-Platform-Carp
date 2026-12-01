@@ -1,0 +1,296 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.context.modules.storefront.statistics.orders.history
+; jclass StoreFrontOrdersHistoryStatistics extends Object implements StoreFrontOrdersHistoryStatisticsInterface
+; jfield StoreFrontOrdersHistoryStatistics numberOfOrdersLong subTotalMoney shippingCostMoney taxesMoney totalMoney
+(def StoreFrontOrdersHistoryStatistics__sinit 0l)
+(register StoreFrontOrdersHistoryStatistics__clinit (Fn [] Long) "StoreFrontOrdersHistoryStatistics__clinit")
+(defn StoreFrontOrdersHistoryStatistics__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= StoreFrontOrdersHistoryStatistics__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! StoreFrontOrdersHistoryStatistics__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__initFields (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__initFields")
+(defn StoreFrontOrdersHistoryStatistics__initFields [this]
+  0l)
+(register StoreFrontOrdersHistoryStatistics__init_1 (Fn [Long Long] Long) "StoreFrontOrdersHistoryStatistics__init_1")
+(defn StoreFrontOrdersHistoryStatistics__init_1 [this p_storeFrontInterface]
+  (let-do [l_storeFrontInterface 0l l_orderHistoryEntityInterface 0l l_orderHistoryInterfaceVector 0l l_numberOfOrders 0l l_orderHistoryInterface 0l l_size 0l l_index 0l jfirst_N71042 false jret 0l jx 0l]
+    (set! l_storeFrontInterface p_storeFrontInterface)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontOrdersHistoryStatistics__initFields this))
+        (ignore (StoreFrontOrdersHistoryStatistics__uset_subTotalMoney this (Money__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontOrdersHistoryStatistics__uset_shippingCostMoney this (Money__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontOrdersHistoryStatistics__uset_taxesMoney this (Money__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontOrdersHistoryStatistics__uset_totalMoney this (Money__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_orderHistoryEntityInterface (OrderHistoryEntityFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_orderHistoryInterfaceVector (jm_getStoreOrders_1__hO l_orderHistoryEntityInterface l_storeFrontInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_numberOfOrders 0l)
+        (set! l_orderHistoryInterface 0l)
+        (set! l_size (jm_size_0 l_orderHistoryInterfaceVector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N71042 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71042)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N71042 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_orderHistoryInterface (jm_get_1__hI l_orderHistoryInterfaceVector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_numberOfOrders (jladd l_numberOfOrders 1l))
+                (ignore (jm_add_1__hU (StoreFrontOrdersHistoryStatistics__uget_subTotalMoney this) (jm_getSubTotal_0 l_orderHistoryInterface)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hU (StoreFrontOrdersHistoryStatistics__uget_shippingCostMoney this) (jm_getShippingCost_0 l_orderHistoryInterface)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hU (StoreFrontOrdersHistoryStatistics__uget_taxesMoney this) (jm_getTaxes_0 l_orderHistoryInterface)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_add_1__hU (StoreFrontOrdersHistoryStatistics__uget_totalMoney this) (jm_getTotal_0 l_orderHistoryInterface)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontOrdersHistoryStatistics__uset_numberOfOrdersLong this (Long__new_1 l_numberOfOrders)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__new_1 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__new_1")
+(defn StoreFrontOrdersHistoryStatistics__new_1 [p_storeFrontInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (StoreFrontOrdersHistoryStatistics__clinit))
+    (set! this (jnew jcid_StoreFrontOrdersHistoryStatistics jsize_StoreFrontOrdersHistoryStatistics))
+    (ignore (StoreFrontOrdersHistoryStatistics__init_1 this p_storeFrontInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__m_getNumberOfOrders_0 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__m_getNumberOfOrders_0")
+(defn StoreFrontOrdersHistoryStatistics__m_getNumberOfOrders_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (StoreFrontOrdersHistoryStatistics__uget_numberOfOrdersLong this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__m_getSubTotal_0 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__m_getSubTotal_0")
+(defn StoreFrontOrdersHistoryStatistics__m_getSubTotal_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (StoreFrontOrdersHistoryStatistics__uget_subTotalMoney this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__m_getShippingCost_0 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__m_getShippingCost_0")
+(defn StoreFrontOrdersHistoryStatistics__m_getShippingCost_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (StoreFrontOrdersHistoryStatistics__uget_shippingCostMoney this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__m_getTaxes_0 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__m_getTaxes_0")
+(defn StoreFrontOrdersHistoryStatistics__m_getTaxes_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (StoreFrontOrdersHistoryStatistics__uget_taxesMoney this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__m_getTotal_0 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__m_getTotal_0")
+(defn StoreFrontOrdersHistoryStatistics__m_getTotal_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (StoreFrontOrdersHistoryStatistics__uget_totalMoney this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__m_toHashMap_0 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__m_toHashMap_0")
+(defn StoreFrontOrdersHistoryStatistics__m_toHashMap_0 [this]
+  (let-do [l_hashMap 0l l_storeFrontOrdersHistoryStatisticsData 0l jret 0l jx 0l]
+    (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_storeFrontOrdersHistoryStatisticsData (StoreFrontOrdersHistoryStatisticsData__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_NUMBEROFORDERS l_storeFrontOrdersHistoryStatisticsData) (jm_toString_0 (jm_getNumberOfOrders_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_SUBTOTAL l_storeFrontOrdersHistoryStatisticsData) (jm_toString_0 (jm_getSubTotal_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_SHIPPINGCOST l_storeFrontOrdersHistoryStatisticsData) (jm_toString_0 (jm_getShippingCost_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_TAXES l_storeFrontOrdersHistoryStatisticsData) (jm_toString_0 (jm_getTaxes_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_TOTAL l_storeFrontOrdersHistoryStatisticsData) (jm_toString_0 (jm_getTotal_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_hashMap)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__m_toVector_0 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__m_toVector_0")
+(defn StoreFrontOrdersHistoryStatistics__m_toVector_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register StoreFrontOrdersHistoryStatistics__m_getKey_0 (Fn [Long] Long) "StoreFrontOrdersHistoryStatistics__m_getKey_0")
+(defn StoreFrontOrdersHistoryStatistics__m_getKey_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 0l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

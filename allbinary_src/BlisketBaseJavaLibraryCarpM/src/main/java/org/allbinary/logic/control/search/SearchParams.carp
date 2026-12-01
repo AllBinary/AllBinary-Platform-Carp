@@ -1,0 +1,447 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.control.search
+; jclass SearchParams extends Object
+; jfield SearchParams columnsAndSearchValues order sortBy listLength startPage endPage
+(def SearchParams__sinit 0l)
+(register SearchParams__clinit (Fn [] Long) "SearchParams__clinit")
+(defn SearchParams__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SearchParams__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SearchParams__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__initFields (Fn [Long] Long) "SearchParams__initFields")
+(defn SearchParams__initFields [this]
+  0l)
+(register SearchParams__init_1 (Fn [Long Long] Long) "SearchParams__init_1")
+(defn SearchParams__init_1 [this p_request]
+  (let-do [l_request 0l l_page 0l l_index 0l l_columnName 0l l_columnValue 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SearchParams__initFields this))
+        (ignore (SearchParams__uset_columnsAndSearchValues this (jm_createHashMap_0 (StdUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setLength_1__hU this (jm_getParameter_1__hS l_request (SearchData__sget_LENGTH))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setOrder_1__hU this (jm_getParameter_1__hS l_request (SearchData__sget_ORDER))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_page (jm_getParameter_1__hS l_request (SearchData__sget_PAGE)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setStartPage_1__hS this l_page))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setEndPage_1__hS this l_page))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setSortBy_1__hU this (jm_getParameter_1__hS l_request (SearchData__sget_SORTBY))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! l_columnName (jm_getParameter_1__hS l_request (jr_concat (SearchData__sget_COLUMNNAME) (jr_str "[0]"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_columnValue (jm_getParameter_1__hS l_request (jr_concat (SearchData__sget_COLUMNVALUE) (jr_str "[0]"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (while (and (Long.= jx 0l) (jt (jb (not (Long.= l_columnName 0l)))))
+          (do
+            (ignore (jm_add_2__hSS this l_columnName l_columnValue))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_index (ji (Long.+ l_index 1l)))
+                (set! l_columnName (jm_getParameter_1__hS l_request (jr_concat (jr_concat (jr_concat (SearchData__sget_COLUMNNAME) (jr_str "[")) (jr_strOfLong l_index)) (jr_str "]"))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_columnValue (jm_getParameter_1__hS l_request (jr_concat (jr_concat (jr_concat (SearchData__sget_COLUMNVALUE) (jr_str "[")) (jr_strOfLong l_index)) (jr_str "]"))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__new_1 (Fn [Long] Long) "SearchParams__new_1")
+(defn SearchParams__new_1 [p_request]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SearchParams__clinit))
+    (set! this (jnew jcid_SearchParams jsize_SearchParams))
+    (ignore (SearchParams__init_1 this p_request))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_add_2__pSS (Fn [Long Long Long] Long) "SearchParams__m_add_2__pSS")
+(defn SearchParams__m_add_2__pSS [this p_column p_value]
+  (let-do [l_column 0l l_value 0l jret 0l jx 0l]
+    (set! l_column p_column)
+    (set! l_value p_value)
+    (ignore (jm_put_2__hSS (SearchParams__uget_columnsAndSearchValues this) l_column l_value))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_setOrder_1__pS (Fn [Long Long] Long) "SearchParams__m_setOrder_1__pS")
+(defn SearchParams__m_setOrder_1__pS [this p_value]
+  (let-do [l_value 0l]
+    (set! l_value p_value)
+    (ignore (SearchParams__uset_order this l_value))
+    0l))
+(register SearchParams__m_setSortBy_1__pS (Fn [Long Long] Long) "SearchParams__m_setSortBy_1__pS")
+(defn SearchParams__m_setSortBy_1__pS [this p_value]
+  (let-do [l_value 0l]
+    (set! l_value p_value)
+    (ignore (SearchParams__uset_sortBy this l_value))
+    0l))
+(register SearchParams__m_setLength_1__pS (Fn [Long Long] Long) "SearchParams__m_setLength_1__pS")
+(defn SearchParams__m_setLength_1__pS [this p_value]
+  (let-do [l_value 0l]
+    (set! l_value p_value)
+    (ignore (SearchParams__uset_listLength this l_value))
+    0l))
+(register SearchParams__m_setStartPage_1__pS (Fn [Long Long] Long) "SearchParams__m_setStartPage_1__pS")
+(defn SearchParams__m_setStartPage_1__pS [this p_value]
+  (let-do [l_value 0l]
+    (set! l_value p_value)
+    (ignore (SearchParams__uset_startPage this l_value))
+    0l))
+(register SearchParams__m_setEndPage_1__pS (Fn [Long Long] Long) "SearchParams__m_setEndPage_1__pS")
+(defn SearchParams__m_setEndPage_1__pS [this p_value]
+  (let-do [l_value 0l]
+    (set! l_value p_value)
+    (ignore (SearchParams__uset_endPage this l_value))
+    0l))
+(register SearchParams__m_get_0 (Fn [Long] Long) "SearchParams__m_get_0")
+(defn SearchParams__m_get_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (SearchParams__uget_columnsAndSearchValues this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getOrder_0 (Fn [Long] Long) "SearchParams__m_getOrder_0")
+(defn SearchParams__m_getOrder_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (SearchParams__uget_order this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getSortBy_0 (Fn [Long] Long) "SearchParams__m_getSortBy_0")
+(defn SearchParams__m_getSortBy_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (SearchParams__uget_sortBy this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getLength_0 (Fn [Long] Long) "SearchParams__m_getLength_0")
+(defn SearchParams__m_getLength_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (SearchParams__uget_listLength this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getLengthInt_0 (Fn [Long] Long) "SearchParams__m_getLengthInt_0")
+(defn SearchParams__m_getLengthInt_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jb (not (Long.= (SearchParams__uget_listLength this) 0l))))
+      (do
+        (set! jret (Integer__new_1 (SearchParams__uget_listLength this)))
+        (set! jx 1l))
+      (do
+        (set! jret (Integer__new_1 0l))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getStartPage_0 (Fn [Long] Long) "SearchParams__m_getStartPage_0")
+(defn SearchParams__m_getStartPage_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (SearchParams__uget_startPage this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getEndPage_0 (Fn [Long] Long) "SearchParams__m_getEndPage_0")
+(defn SearchParams__m_getEndPage_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (SearchParams__uget_endPage this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getStartPageInt_0 (Fn [Long] Long) "SearchParams__m_getStartPageInt_0")
+(defn SearchParams__m_getStartPageInt_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jb (not (Long.= (SearchParams__uget_startPage this) 0l))))
+      (do
+        (set! jret (Integer__new_1 (SearchParams__uget_startPage this)))
+        (set! jx 1l))
+      (do
+        (set! jret (Integer__new_1 0l))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getEndPageInt_0 (Fn [Long] Long) "SearchParams__m_getEndPageInt_0")
+(defn SearchParams__m_getEndPageInt_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jb (not (Long.= (SearchParams__uget_endPage this) 0l))))
+      (do
+        (set! jret (Integer__new_1 (SearchParams__uget_endPage this)))
+        (set! jx 1l))
+      (do
+        (set! jret (Integer__new_1 0l))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getParamsNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getParamsNode_1__pO")
+(defn SearchParams__m_getParamsNode_1__pO [this p_document]
+  (let-do [l_document 0l l_paramsNode 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! l_paramsNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_PARAMS) (SearchData__sget_PARAMS)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getFieldsNode_1__hO this l_document)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getOrderNode_1__hO this l_document)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getSortByNode_1__hO this l_document)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getLengthNode_1__hO this l_document)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_paramsNode)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getFieldsNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getFieldsNode_1__pO")
+(defn SearchParams__m_getFieldsNode_1__pO [this p_document]
+  (let-do [l_document 0l l_fieldsNode 0l l_set 0l l_searchValueArray 0l l_size 0l l_index 0l jfirst_N70871 false l_key 0l l_searchValue 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! l_fieldsNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_FIELDS) (jm_toString_0 (Integer__new_1 (jm_size_0 (SearchParams__uget_columnsAndSearchValues this))))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_set (jm_keySet_0 (SearchParams__uget_columnsAndSearchValues this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_searchValueArray (jm_toArray_0 l_set))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_searchValueArray))
+        (set! l_index 0l)
+        (set! jfirst_N70871 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N70871)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N70871 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_key (jr_aget l_searchValueArray l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_searchValue (jm_get_1__hS (SearchParams__uget_columnsAndSearchValues this) l_key))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_appendChild_1__hU l_fieldsNode (ModDomHelper__s_createNameValueNodes_4__hOSSS l_document (SearchData__sget_FIELD) l_key (ToDomHelper__s_convertNull_1__hS l_searchValue))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_fieldsNode)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getOrderNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getOrderNode_1__pO")
+(defn SearchParams__m_getOrderNode_1__pO [this p_document]
+  (let-do [l_document 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_ORDER) (ToDomHelper__s_convertNull_1__hO (jm_getOrder_0 this))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getSortByNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getSortByNode_1__pO")
+(defn SearchParams__m_getSortByNode_1__pO [this p_document]
+  (let-do [l_document 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_SORTBY) (ToDomHelper__s_convertNull_1__hO (jm_getSortBy_0 this))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SearchParams__m_getLengthNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getLengthNode_1__pO")
+(defn SearchParams__m_getLengthNode_1__pO [this p_document]
+  (let-do [l_document 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_LENGTH) (ToDomHelper__s_convertNull_1__hO (jm_getLength_0 this))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

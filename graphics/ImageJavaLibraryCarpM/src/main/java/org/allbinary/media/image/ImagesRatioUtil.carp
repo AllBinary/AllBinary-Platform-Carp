@@ -1,0 +1,431 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.image
+; jclass ImagesRatioUtil extends Object
+; jfield ImagesRatioUtil logUtil imageUtil
+(def ImagesRatioUtil__sinit 0l)
+(def ImagesRatioUtil__sv_instance 0l)
+(register ImagesRatioUtil__sget_instance (Fn [] Long) "ImagesRatioUtil__sget_instance")
+(defn ImagesRatioUtil__sget_instance []
+  (do
+    (ignore (ImagesRatioUtil__clinit))
+    ImagesRatioUtil__sv_instance))
+(register ImagesRatioUtil__sset_instance (Fn [Long] Long) "ImagesRatioUtil__sset_instance")
+(defn ImagesRatioUtil__sset_instance [v]
+  (do
+    (ignore (ImagesRatioUtil__clinit))
+    (set! ImagesRatioUtil__sv_instance v)
+    v))
+(register ImagesRatioUtil__clinit (Fn [] Long) "ImagesRatioUtil__clinit")
+(defn ImagesRatioUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImagesRatioUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImagesRatioUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! ImagesRatioUtil__sv_instance (ImagesRatioUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagesRatioUtil__initFields (Fn [Long] Long) "ImagesRatioUtil__initFields")
+(defn ImagesRatioUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ImagesRatioUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImagesRatioUtil__uset_imageUtil this (ImageUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagesRatioUtil__s_getInstance_0 (Fn [] Long) "ImagesRatioUtil__s_getInstance_0")
+(defn ImagesRatioUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (ImagesRatioUtil__clinit))
+    (set! jret (ImagesRatioUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagesRatioUtil__init_0 (Fn [Long] Long) "ImagesRatioUtil__init_0")
+(defn ImagesRatioUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImagesRatioUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagesRatioUtil__new_0 (Fn [] Long) "ImagesRatioUtil__new_0")
+(defn ImagesRatioUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImagesRatioUtil__clinit))
+    (set! this (jnew jcid_ImagesRatioUtil jsize_ImagesRatioUtil))
+    (ignore (ImagesRatioUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImagesRatioUtil__m_isEqual_2__pAI (Fn [Long Long Long] Long) "ImagesRatioUtil__m_isEqual_2__pAI")
+(defn ImagesRatioUtil__m_isEqual_2__pAI [this p_bufferedImageArray p_totalImages]
+  (let-do [l_bufferedImageArray 0l l_totalImages 0l l_end 0l l_ratio 0l l_index 0l jfirst_N69540 false jret 0l jx 0l]
+    (set! l_bufferedImageArray p_bufferedImageArray)
+    (set! l_totalImages p_totalImages)
+    (set! l_end l_totalImages)
+    (when (jt (jb (Long.< (jr_alen l_bufferedImageArray) l_totalImages)))
+      (set! l_end (jr_alen l_bufferedImageArray)))
+    (set! l_ratio (jd (Double./ (jf (jl2d (jm_getWidth_0 (jr_aget l_bufferedImageArray 0l)))) (jf (jl2d (jm_getHeight_0 (jr_aget l_bufferedImageArray 0l)))))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 1l)
+        (set! jfirst_N69540 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N69540)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N69540 false)
+            (when (not (jt (jb (Long.< l_index l_end))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Double.= (jf l_ratio) (jf (jd (Double./ (jf (jl2d (jm_getWidth_0 (jr_aget l_bufferedImageArray l_index)))) (jf (jl2d (jm_getHeight_0 (jr_aget l_bufferedImageArray l_index)))))))))))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagesRatioUtil__m_getAverage_2__pAI (Fn [Long Long Long] Long) "ImagesRatioUtil__m_getAverage_2__pAI")
+(defn ImagesRatioUtil__m_getAverage_2__pAI [this p_bufferedImageArray p_totalImages]
+  (let-do [l_bufferedImageArray 0l l_totalImages 0l l_ratio 0l l_end 0l l_index 0l jfirst_N69929 false jret 0l jx 0l]
+    (set! l_bufferedImageArray p_bufferedImageArray)
+    (set! l_totalImages p_totalImages)
+    (set! l_ratio (jd 0.0))
+    (set! l_end l_totalImages)
+    (when (jt (jb (Long.< (jr_alen l_bufferedImageArray) l_totalImages)))
+      (set! l_end (jr_alen l_bufferedImageArray)))
+    (set! l_index 0l)
+    (set! jfirst_N69929 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N69929)
+          (set! l_index (ji (Long.+ l_index 1l))))
+        (set! jfirst_N69929 false)
+        (when (not (jt (jb (Long.< l_index l_end))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_ratio (jd (Double.+ (jf l_ratio) (jf (jd (Double./ (jf (jl2d (jm_getWidth_0 (jr_aget l_bufferedImageArray l_index)))) (jf (jl2d (jm_getHeight_0 (jr_aget l_bufferedImageArray l_index))))))))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jd (Double./ (jf l_ratio) (jf (jl2d l_end)))))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagesRatioUtil__m_fudge_2__pOD (Fn [Long Long Long] Long) "ImagesRatioUtil__m_fudge_2__pOD")
+(defn ImagesRatioUtil__m_fudge_2__pOD [this p_bufferedImage p_ratio]
+  (let-do [l_bufferedImage 0l l_ratio 0l l_imageRatio 0l l_point 0l l_newHeight 0l l_newWidth 0l l_commonLabels 0l l_newBufferedImage 0l l_g 0l l_firstColumnBufferedImage 0l l_lastColumnBufferedImage 0l l_index 0l jfirst_N71318 false l_firstRowBufferedImage 0l l_lastRowBufferedImage 0l jfirst_N71759 false jret 0l jx 0l]
+    (set! l_bufferedImage p_bufferedImage)
+    (set! l_ratio p_ratio)
+    (set! l_imageRatio (jd (Double./ (jf (jl2d (jm_getWidth_0 l_bufferedImage))) (jf (jl2d (jm_getHeight_0 l_bufferedImage))))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_point (Point__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_newHeight (jm_getHeight_0 l_bufferedImage))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_newWidth (jm_getWidth_0 l_bufferedImage))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Double.> (jf l_ratio) (jf l_imageRatio))))
+        (do
+          (set! l_newWidth (jr_d2i (jd (Double.* (jf (jl2d (jm_getHeight_0 l_bufferedImage))) (jf l_ratio)))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jsetf_x l_point (jidiv (ji (Long.- l_newWidth (jm_getWidth_0 l_bufferedImage))) 2l)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (set! l_newHeight (jr_d2i (jd (Double./ (jf (jl2d (jm_getWidth_0 l_bufferedImage))) (jf l_ratio)))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jsetf_y l_point (jidiv (ji (Long.- l_newHeight (jm_getHeight_0 l_bufferedImage))) 2l)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_commonLabels (CommonLabels__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (ImagesRatioUtil__uget_logUtil this) (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jr_concat (jgetf_WIDTH_LABEL l_commonLabels) (jr_strOfLong (jm_getWidth_0 l_bufferedImage))) (jr_str " newWidth: ")) (jr_strOfLong l_newWidth)) (jgetf_HEIGHT_LABEL l_commonLabels)) (jr_strOfLong (jm_getHeight_0 l_bufferedImage))) (jr_str " newHeight: ")) (jr_strOfLong l_newHeight)) (jr_str " needed ratio: ")) (jr_strOfDouble (jd (Double./ (jf (jl2d l_newWidth)) (jf (jl2d l_newHeight)))))) this (jr_str "fudge")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_newBufferedImage (jm_create_2__hII (ImagesRatioUtil__uget_imageUtil this) l_newWidth l_newHeight))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_g (jm_createGraphics_0 l_newBufferedImage))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> (jgetf_x l_point) 0l)))
+        (do
+          (set! l_firstColumnBufferedImage (jm_getSubimage_4__hIIII l_bufferedImage 0l 0l 1l (jm_getHeight_0 l_bufferedImage)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_lastColumnBufferedImage (jm_getSubimage_4__hIIII l_bufferedImage (ji (Long.- (jm_getWidth_0 l_bufferedImage) 1l)) 0l 1l (jm_getHeight_0 l_bufferedImage)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_putF_3__hSOS (ImagesRatioUtil__uget_logUtil this) (jr_str "Draw some columns to fill in gap") this (jr_str "fudge")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N71318 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N71318)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N71318 false)
+                  (when (not (jt (jb (Long.< l_index (jgetf_x l_point)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_drawImage_4__hOIIN l_g l_firstColumnBufferedImage l_index 0l 0l))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_drawImage_4__hOIIN l_g l_lastColumnBufferedImage (ji (Long.- l_newWidth l_index)) 0l 0l))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> (jgetf_y l_point) 0l)))
+        (do
+          (set! l_firstRowBufferedImage (jm_getSubimage_4__hIIII l_bufferedImage 0l 0l (jm_getWidth_0 l_bufferedImage) 1l))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_lastRowBufferedImage (jm_getSubimage_4__hIIII l_bufferedImage 0l (ji (Long.- (jm_getHeight_0 l_bufferedImage) 1l)) (jm_getWidth_0 l_bufferedImage) 1l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_putF_3__hSOS (ImagesRatioUtil__uget_logUtil this) (jr_str "Draw some rows to fill in gap") this (jr_str "fudge")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N71759 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N71759)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N71759 false)
+                  (when (not (jt (jb (Long.< l_index (jgetf_y l_point)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_drawImage_4__hOIIN l_g l_firstRowBufferedImage 0l l_index 0l))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_drawImage_4__hOIIN l_g l_lastRowBufferedImage 0l (ji (Long.- l_newHeight l_index)) 0l))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_drawImage_6__hOIIIIN l_g l_bufferedImage (jgetf_x l_point) (jgetf_y l_point) (jm_getWidth_0 l_bufferedImage) (jm_getHeight_0 l_bufferedImage) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_newBufferedImage)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImagesRatioUtil__m_fudge_3__pAID (Fn [Long Long Long Long] Long) "ImagesRatioUtil__m_fudge_3__pAID")
+(defn ImagesRatioUtil__m_fudge_3__pAID [this p_bufferedImageArray p_totalImages p_ratio]
+  (let-do [l_bufferedImageArray 0l l_totalImages 0l l_ratio 0l l_end 0l l_fudgedBufferedImageArray 0l l_index 0l jfirst_N72304 false jret 0l jx 0l]
+    (set! l_bufferedImageArray p_bufferedImageArray)
+    (set! l_totalImages p_totalImages)
+    (set! l_ratio p_ratio)
+    (set! l_end l_totalImages)
+    (when (jt (jb (Long.< (jr_alen l_bufferedImageArray) l_totalImages)))
+      (set! l_end (jr_alen l_bufferedImageArray)))
+    (set! l_fudgedBufferedImageArray (jr_newArray l_end))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N72304 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N72304)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N72304 false)
+            (when (not (jt (jb (Long.< l_index l_end))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_fudgedBufferedImageArray l_index (ImagesRatioUtil__u_fudge_2__hOD this (jr_aget l_bufferedImageArray l_index) l_ratio)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_fudgedBufferedImageArray)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

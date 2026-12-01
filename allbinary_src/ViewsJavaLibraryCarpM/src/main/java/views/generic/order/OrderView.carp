@@ -1,0 +1,240 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage views.generic.order
+; jclass OrderView extends HttpStoreComponentView implements DomNodeInterface
+; jfield OrderView logUtil request order orderHistory basketReview
+(def OrderView__sinit 0l)
+(register OrderView__clinit (Fn [] Long) "OrderView__clinit")
+(defn OrderView__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= OrderView__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! OrderView__sinit 1l)
+        (ignore (HttpStoreComponentView__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderView__initFields (Fn [Long] Long) "OrderView__initFields")
+(defn OrderView__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (OrderView__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderView__init_1 (Fn [Long Long] Long) "OrderView__init_1")
+(defn OrderView__init_1 [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l jret 0l jx 0l]
+    (set! l_transformInfoInterface p_transformInfoInterface)
+    (ignore (HttpStoreComponentView__init_1 this l_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OrderView__initFields this))
+        (ignore (OrderView__uset_request this (jm_getRequest_0 (jm_getPageContext_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_getFormData_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderView__new_1 (Fn [Long] Long) "OrderView__new_1")
+(defn OrderView__new_1 [p_transformInfoInterface]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (OrderView__clinit))
+    (set! this (jnew jcid_OrderView jsize_OrderView))
+    (ignore (OrderView__init_1 this p_transformInfoInterface))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register OrderView__m_getFormData_0 (Fn [Long] Long) "OrderView__m_getFormData_0")
+(defn OrderView__m_getFormData_0 [this]
+  (let-do [l_id 0l jret 0l jx 0l]
+    (set! l_id (jm_getParameter_1__hS (OrderView__uget_request this) (OrderData__sget_ID)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_id 0l)))
+        (do
+          (set! l_id (jm_getId_0 (jm_getOrder_0 (jm_getWeblisketSession_0 this))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OrderView__uset_order this (Order__new_1 (Basket__new_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setId_1__hS (OrderView__uget_order this) l_id))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderView__m_toXmlNode_1__pO (Fn [Long Long] Long) "OrderView__m_toXmlNode_1__pO")
+(defn OrderView__m_toXmlNode_1__pO [this p_document]
+  (let-do [l_document 0l l_orderHistoryNode 0l l_node 0l l_e 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_orderHistoryNode (jm_toXmlNode_1__hO (OrderView__uget_orderHistory this) l_document))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_node (jm_createElement_1__hS l_document (jm_getPaymentMethod_0 (OrderView__uget_orderHistory this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hU l_orderHistoryNode (jm_toXmlNode_1__hO (OrderView__uget_basketReview this) l_document)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_appendChild_1__hO l_node l_orderHistoryNode))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_node)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_XSLLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (OrderView__uget_logUtil this) (jgetf_FAILURE (OrderView__uget_commonStrings this)) this (jr_str "toXmlNode") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderView__m_addDomNodeInterfaces_0 (Fn [Long] Long) "OrderView__m_addDomNodeInterfaces_0")
+(defn OrderView__m_addDomNodeInterfaces_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_addDomNodeInterface_1__hO this this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderView__m_view_0 (Fn [Long] Long) "OrderView__m_view_0")
+(defn OrderView__m_view_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_addDomNodeInterfaces_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (HttpStoreComponentView__m_view_0 this))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (OrderView__uget_logUtil this) (jgetf_EXCEPTION (OrderView__uget_commonStrings this)) this (jr_str "view()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,192 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai.scroller
+; jclass TerrainPatrolAI extends PacePatrolAI
+; jfield TerrainPatrolAI terrainEventListener DOWN CLIFF
+(def TerrainPatrolAI__sinit 0l)
+(register TerrainPatrolAI__clinit (Fn [] Long) "TerrainPatrolAI__clinit")
+(defn TerrainPatrolAI__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TerrainPatrolAI__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TerrainPatrolAI__sinit 1l)
+        (ignore (PacePatrolAI__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TerrainPatrolAI__initFields (Fn [Long] Long) "TerrainPatrolAI__initFields")
+(defn TerrainPatrolAI__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (TerrainPatrolAI__uset_terrainEventListener this (TerrainEventListener__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TerrainPatrolAI__uset_DOWN this (jgetf_DOWN (AngleFactory__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TerrainPatrolAI__uset_CLIFF this (BasicTerrainInfo__new_1 (TerrainPatrolAI__uget_DOWN this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TerrainPatrolAI__init_3 (Fn [Long Long Long Long] Long) "TerrainPatrolAI__init_3")
+(defn TerrainPatrolAI__init_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
+  (let-do [l_hashtable 0l l_ownerLayerInterface 0l l_gameInput 0l jret 0l jx 0l]
+    (set! l_hashtable p_hashtable)
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (ignore (PacePatrolAI__init_3 this l_hashtable l_ownerLayerInterface l_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TerrainPatrolAI__initFields this))
+        (ignore (jm_addListener_1__hO (TerrainEventHandler__s_getInstance_1__hO l_ownerLayerInterface) (TerrainPatrolAI__uget_terrainEventListener this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_onTerrainEvent_1__hU (TerrainPatrolAI__uget_terrainEventListener this) (jm_getNext_1__hO (TerrainEventCircularStaticPool__s_getInstance_0) (TerrainPatrolAI__uget_CLIFF this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TerrainPatrolAI__new_3 (Fn [Long Long Long] Long) "TerrainPatrolAI__new_3")
+(defn TerrainPatrolAI__new_3 [p_hashtable p_ownerLayerInterface p_gameInput]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TerrainPatrolAI__clinit))
+    (set! this (jnew jcid_TerrainPatrolAI jsize_TerrainPatrolAI))
+    (ignore (TerrainPatrolAI__init_3 this p_hashtable p_ownerLayerInterface p_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TerrainPatrolAI__m_update_0 (Fn [Long] Long) "TerrainPatrolAI__m_update_0")
+(defn TerrainPatrolAI__m_update_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (PacePatrolAI__m_update_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_changeDirectionIfCliffReached_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TerrainPatrolAI__m_changeDirectionIfCliffReached_0 (Fn [Long] Long) "TerrainPatrolAI__m_changeDirectionIfCliffReached_0")
+(defn TerrainPatrolAI__m_changeDirectionIfCliffReached_0 [this]
+  (let-do [l_list 0l l_size 0l l_index 0l jfirst_N71593 false l_terrainEvent 0l l_basicTerrainInfo 0l l_angle 0l jret 0l jx 0l]
+    (set! l_list (jm_getList_0 (TerrainPatrolAI__uget_terrainEventListener this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_list))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N71593 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71593)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N71593 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_terrainEvent (jm_removeAt_1__hI l_list l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_basicTerrainInfo (jm_getBasicTerrainInfo_0 l_terrainEvent))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_angle (jm_getAngle_0 l_basicTerrainInfo))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= l_angle (TerrainPatrolAI__uget_DOWN this))))
+                (do
+                  (ignore (jm_nextDirection_0 this))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (when (jt (jnot (TerrainPatrolAI__uget_isFollowLimitedByTerrain this)))
+                      (do
+                        (ignore (jm_putF_3__hSOS (TerrainPatrolAI__uget_logUtil this) (jr_str "Following Limited") this (jr_str "onTerrainEvent")))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (ignore (TerrainPatrolAI__uset_isFollowLimitedByTerrain this 1l)))))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

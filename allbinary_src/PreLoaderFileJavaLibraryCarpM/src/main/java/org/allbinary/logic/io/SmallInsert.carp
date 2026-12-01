@@ -1,0 +1,289 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io
+; jclass SmallInsert extends Object
+; jfield SmallInsert logUtil commonStrings fileName string
+(def SmallInsert__sinit 0l)
+(register SmallInsert__clinit (Fn [] Long) "SmallInsert__clinit")
+(defn SmallInsert__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= SmallInsert__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! SmallInsert__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallInsert__initFields (Fn [Long] Long) "SmallInsert__initFields")
+(defn SmallInsert__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (SmallInsert__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallInsert__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallInsert__init_1 (Fn [Long Long] Long) "SmallInsert__init_1")
+(defn SmallInsert__init_1 [this p_fileName]
+  (let-do [l_fileName 0l jret 0l jx 0l]
+    (set! l_fileName p_fileName)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SmallInsert__initFields this))
+        (ignore (SmallInsert__uset_fileName this l_fileName))
+        (ignore (SmallInsert__uset_string this (jm_readAsString_1__hS (AbFileSystem__s_getInstance_0) l_fileName)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallInsert__new_1 (Fn [Long] Long) "SmallInsert__new_1")
+(defn SmallInsert__new_1 [p_fileName]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (SmallInsert__clinit))
+    (set! this (jnew jcid_SmallInsert jsize_SmallInsert))
+    (ignore (SmallInsert__init_1 this p_fileName))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register SmallInsert__m_atBeginning_1__pS (Fn [Long Long] Long) "SmallInsert__m_atBeginning_1__pS")
+(defn SmallInsert__m_atBeginning_1__pS [this p_text]
+  (let-do [l_text 0l l_idFile 0l l_idOutData 0l l_e 0l jret 0l jx 0l]
+    (set! l_text p_text)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_idFile (FileOutputStream__new_1 (SmallInsert__uget_fileName this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idOutData (DataOutputStream__new_1 l_idFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_writeBytes_1__hS l_idOutData (jr_concat l_text (SmallInsert__uget_string this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_IDLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (SmallInsert__uget_logUtil this) (jgetf_EXCEPTION (SmallInsert__uget_commonStrings this)) this (jr_str "insertAtBeginning") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallInsert__m_after_2__pSS (Fn [Long Long Long] Long) "SmallInsert__m_after_2__pSS")
+(defn SmallInsert__m_after_2__pSS [this p_text p_after]
+  (let-do [l_text 0l l_after 0l l_index 0l l_start 0l l_end 0l l_idFile 0l l_idOutData 0l l_e 0l jret 0l jx 0l]
+    (set! l_text p_text)
+    (set! l_after p_after)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_index (jm_indexOf_1__hS (SmallInsert__uget_string this) l_after))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.< l_index 0l)))
+            (do
+              (ignore (jr_println (jr_concat (jr_concat (jr_concat (jr_str "No such start: ") l_after) (jr_str " in: ")) (SmallInsert__uget_string this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index (ji (Long.+ l_index (jm_length_0 l_after))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_start (jm_substring_2__hII (SmallInsert__uget_string this) 0l l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_end (jm_substring_2__hII (SmallInsert__uget_string this) (ji (Long.+ l_index 1l)) (jm_length_0 (SmallInsert__uget_string this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idFile (FileOutputStream__new_1 (SmallInsert__uget_fileName this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idOutData (DataOutputStream__new_1 l_idFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_writeBytes_1__hS l_idOutData (jr_concat (jr_concat l_start l_text) l_end)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_0 l_idOutData))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_0 l_idFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_IDLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (SmallInsert__uget_logUtil this) (jgetf_EXCEPTION (SmallInsert__uget_commonStrings this)) this (jr_str "after") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SmallInsert__m_atEnd_1__pS (Fn [Long Long] Long) "SmallInsert__m_atEnd_1__pS")
+(defn SmallInsert__m_atEnd_1__pS [this p_text]
+  (let-do [l_text 0l l_idFile 0l l_idOutData 0l l_e 0l jret 0l jx 0l]
+    (set! l_text p_text)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_idFile (FileOutputStream__new_1 (SmallInsert__uget_fileName this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_idOutData (DataOutputStream__new_1 l_idFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_writeBytes_1__hS l_idOutData (jr_concat (SmallInsert__uget_string this) l_text)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 1l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_IDLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (SmallInsert__uget_logUtil this) (jgetf_EXCEPTION (SmallInsert__uget_commonStrings this)) this (jr_str "insertAtEnd") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

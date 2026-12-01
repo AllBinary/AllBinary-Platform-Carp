@@ -1,0 +1,324 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.media.image.comparison.motion
+; jclass AllMotionRectangles extends MotionRectangles
+(def AllMotionRectangles__sinit 0l)
+(def AllMotionRectangles__sv_NAME 0l)
+(register AllMotionRectangles__sget_NAME (Fn [] Long) "AllMotionRectangles__sget_NAME")
+(defn AllMotionRectangles__sget_NAME []
+  (do
+    (ignore (AllMotionRectangles__clinit))
+    AllMotionRectangles__sv_NAME))
+(register AllMotionRectangles__sset_NAME (Fn [Long] Long) "AllMotionRectangles__sset_NAME")
+(defn AllMotionRectangles__sset_NAME [v]
+  (do
+    (ignore (AllMotionRectangles__clinit))
+    (set! AllMotionRectangles__sv_NAME v)
+    v))
+(register AllMotionRectangles__clinit (Fn [] Long) "AllMotionRectangles__clinit")
+(defn AllMotionRectangles__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AllMotionRectangles__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AllMotionRectangles__sinit 1l)
+        (ignore (MotionRectangles__clinit))
+        (set! AllMotionRectangles__sv_NAME (jr_str "allMotionRectangles_"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AllMotionRectangles__initFields (Fn [Long] Long) "AllMotionRectangles__initFields")
+(defn AllMotionRectangles__initFields [this]
+  0l)
+(register AllMotionRectangles__init_1 (Fn [Long Long] Long) "AllMotionRectangles__init_1")
+(defn AllMotionRectangles__init_1 [this p_imageComparisonResult]
+  (let-do [l_imageComparisonResult 0l jret 0l jx 0l]
+    (set! l_imageComparisonResult p_imageComparisonResult)
+    (ignore (MotionRectangles__init_2 this (AllMotionRectangles__uget_NAME this) l_imageComparisonResult))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AllMotionRectangles__initFields this))
+        (ignore (jm_createMotionRectangles_1__hO this l_imageComparisonResult))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AllMotionRectangles__new_1 (Fn [Long] Long) "AllMotionRectangles__new_1")
+(defn AllMotionRectangles__new_1 [p_imageComparisonResult]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AllMotionRectangles__clinit))
+    (set! this (jnew jcid_AllMotionRectangles jsize_AllMotionRectangles))
+    (ignore (AllMotionRectangles__init_1 this p_imageComparisonResult))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AllMotionRectangles__m_createMotionRectangles_1__pO (Fn [Long Long] Long) "AllMotionRectangles__m_createMotionRectangles_1__pO")
+(defn AllMotionRectangles__m_createMotionRectangles_1__pO [this p_imageComparisonInfo]
+  (let-do [l_imageComparisonInfo 0l l_vector 0l l_size 0l l_index 0l jfirst_N67928 false l_pixelDelta 0l jret 0l jx 0l]
+    (set! l_imageComparisonInfo p_imageComparisonInfo)
+    (set! l_vector (jm_getNonMatchingPixelVector_0 l_imageComparisonInfo))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_vector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N67928 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N67928)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N67928 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_pixelDelta (jm_get_1__hI l_vector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_addPixelDeltaToAMotionRectangle_1__hO this l_pixelDelta))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO (Fn [Long Long] Long) "AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO")
+(defn AllMotionRectangles__m_addPixelDeltaToExistingMotionRectangle_1__pO [this p_pixelDelta]
+  (let-do [l_pixelDelta 0l l_vector 0l l_size 0l l_index 0l jfirst_N68245 false l_motionRectangle 0l l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
+    (set! l_pixelDelta p_pixelDelta)
+    (set! l_vector (jm_getVector_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_vector))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N68245 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N68245)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N68245 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_motionRectangle (jm_get_1__hI l_vector l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (AllMotionRectangles__u_shouldPixelDeltaPartOfMotionRectangle_2__hOO this l_motionRectangle l_pixelDelta))
+                (do
+                  (set! l_newWidth (ji (Long.- (jm_getX_0 (jm_getPoint_0 l_pixelDelta)) (jgetf_x (jm_getRectangle_0 l_motionRectangle)))))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_newHeight (ji (Long.- (jm_getY_0 (jm_getPoint_0 l_pixelDelta)) (jgetf_y (jm_getRectangle_0 l_motionRectangle)))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (Long.< l_newWidth (jgetf_width (jm_getRectangle_0 l_motionRectangle)))))
+                      (do
+                        (set! l_newWidth (jgetf_width (jm_getRectangle_0 l_motionRectangle)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (Long.< l_newHeight (jgetf_height (jm_getRectangle_0 l_motionRectangle)))))
+                      (do
+                        (set! l_newHeight (jgetf_height (jm_getRectangle_0 l_motionRectangle)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_setSize_2__hII (jm_getRectangle_0 l_motionRectangle) l_newWidth l_newHeight))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! jret 1l)
+                      (set! jx 1l))))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO (Fn [Long Long] Long) "AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO")
+(defn AllMotionRectangles__m_addPixelDeltaToAMotionRectangle_1__pO [this p_pixelDelta]
+  (let-do [l_pixelDelta 0l l_newRectangle 0l l_motionRectangle 0l jret 0l jx 0l]
+    (set! l_pixelDelta p_pixelDelta)
+    (when (jt (jnot (AllMotionRectangles__u_addPixelDeltaToExistingMotionRectangle_1__hO this l_pixelDelta)))
+      (do
+        (set! l_newRectangle (Rectangle__new_4 (jm_getX_0 (jm_getPoint_0 l_pixelDelta)) (jm_getY_0 (jm_getPoint_0 l_pixelDelta)) 1l 1l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_motionRectangle (MotionRectangle__new_1 l_newRectangle))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hO (jm_getPixelDeltaVector_0 l_motionRectangle) l_pixelDelta))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hO (jm_getVector_0 this) l_motionRectangle))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO (Fn [Long Long Long] Long) "AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO")
+(defn AllMotionRectangles__m_shouldPixelDeltaPartOfMotionRectangle_2__pOO [this p_motionRectangle p_pixelDelta]
+  (let-do [l_motionRectangle 0l l_pixelDelta 0l l_isPixelLeftOfTheRectangle 0l jret 0l jx 0l]
+    (set! l_motionRectangle p_motionRectangle)
+    (set! l_pixelDelta p_pixelDelta)
+    (set! l_isPixelLeftOfTheRectangle 0l)
+    (when (jt (jb (Long.> (jgetf_y (jm_getRectangle_0 l_motionRectangle)) (jm_getY_0 (jm_getPoint_0 l_pixelDelta)))))
+      (do
+        (ignore (jthrow (Exception__new_1 (jr_str "PixelAboveTheRectangle"))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (when (jt (jb (Long.> (jgetf_x (jm_getRectangle_0 l_motionRectangle)) (jm_getX_0 (jm_getPoint_0 l_pixelDelta)))))
+          (set! l_isPixelLeftOfTheRectangle 1l))
+        (when (jt (jnot l_isPixelLeftOfTheRectangle))
+          (do
+            (set! jret (jm_isPixelDeltaLikelyPartOfMotionRectangle_2__hOO this l_motionRectangle l_pixelDelta))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO (Fn [Long Long Long] Long) "AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO")
+(defn AllMotionRectangles__m_isPixelDeltaLikelyPartOfMotionRectangle_2__pOO [this p_motionRectangle p_pixelDelta]
+  (let-do [l_motionRectangle 0l l_pixelDelta 0l l_maxX 0l l_maxY 0l l_horizontalDistance 0l l_verticalDistance 0l jret 0l jx 0l]
+    (set! l_motionRectangle p_motionRectangle)
+    (set! l_pixelDelta p_pixelDelta)
+    (set! l_maxX (ji (Long.+ (jgetf_x (jm_getRectangle_0 l_motionRectangle)) (jgetf_width (jm_getRectangle_0 l_motionRectangle)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_maxY (ji (Long.+ (jgetf_y (jm_getRectangle_0 l_motionRectangle)) (jgetf_height (jm_getRectangle_0 l_motionRectangle)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_horizontalDistance (ji (Long.- (jm_getX_0 (jm_getPoint_0 l_pixelDelta)) l_maxX)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_verticalDistance (ji (Long.- (jm_getY_0 (jm_getPoint_0 l_pixelDelta)) l_maxY)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (and (jt (jb (Long.< l_horizontalDistance (AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD this)))) (jt (jb (Long.< l_verticalDistance (AllMotionRectangles__uget_MAX_PIXEL_DISTANCE_THRESHOLD this)))))))
+        (do
+          (set! jret 1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

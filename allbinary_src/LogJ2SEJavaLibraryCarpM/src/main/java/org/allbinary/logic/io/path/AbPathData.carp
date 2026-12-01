@@ -1,0 +1,306 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io.path
+; jclass AbPathData extends Object
+; jfield AbPathData EXTENSION_SEP SEPARATORCHAR SEPARATOR
+(def AbPathData__sinit 0l)
+(def AbPathData__sv_instance 0l)
+(register AbPathData__sget_instance (Fn [] Long) "AbPathData__sget_instance")
+(defn AbPathData__sget_instance []
+  (do
+    (ignore (AbPathData__clinit))
+    AbPathData__sv_instance))
+(register AbPathData__sset_instance (Fn [Long] Long) "AbPathData__sset_instance")
+(defn AbPathData__sset_instance [v]
+  (do
+    (ignore (AbPathData__clinit))
+    (set! AbPathData__sv_instance v)
+    v))
+(register AbPathData__clinit (Fn [] Long) "AbPathData__clinit")
+(defn AbPathData__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbPathData__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbPathData__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AbPathData__sv_instance (AbPathData__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__initFields (Fn [Long] Long) "AbPathData__initFields")
+(defn AbPathData__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbPathData__uset_EXTENSION_SEP this (jgetf_PERIOD (CommonSeps__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbPathData__uset_SEPARATORCHAR this 47l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbPathData__uset_SEPARATOR this (jgetf_FORWARD_SLASH (CommonSeps__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__s_getInstance_0 (Fn [] Long) "AbPathData__s_getInstance_0")
+(defn AbPathData__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (AbPathData__clinit))
+    (set! jret (AbPathData__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__init_0 (Fn [Long] Long) "AbPathData__init_0")
+(defn AbPathData__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbPathData__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__new_0 (Fn [] Long) "AbPathData__new_0")
+(defn AbPathData__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbPathData__clinit))
+    (set! this (jnew jcid_AbPathData jsize_AbPathData))
+    (ignore (AbPathData__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__m_getExtensionIndex_1__pS (Fn [Long Long] Long) "AbPathData__m_getExtensionIndex_1__pS")
+(defn AbPathData__m_getExtensionIndex_1__pS [this p_filePath]
+  (let-do [l_filePath 0l l_indexOfFileExtensionDelmiter 0l l_indexOfLatDelimiter 0l jret 0l jx 0l]
+    (set! l_filePath p_filePath)
+    (set! l_indexOfFileExtensionDelmiter (jm_lastIndexOf_1__hS l_filePath (AbPathData__uget_EXTENSION_SEP this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_indexOfLatDelimiter (String__m_lastIndexOfChar_1 l_filePath (AbPathData__uget_SEPARATORCHAR this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_indexOfFileExtensionDelmiter 0l)))
+        (do
+          (set! jret -1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_indexOfFileExtensionDelmiter l_indexOfLatDelimiter)))
+        (do
+          (set! jret -1l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_indexOfFileExtensionDelmiter)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__m_getExtensionWithDot_1__pS (Fn [Long Long] Long) "AbPathData__m_getExtensionWithDot_1__pS")
+(defn AbPathData__m_getExtensionWithDot_1__pS [this p_filePath]
+  (let-do [l_filePath 0l l_indexOfFileExtensionDelmiter 0l l_extension 0l jret 0l jx 0l]
+    (set! l_filePath p_filePath)
+    (set! l_indexOfFileExtensionDelmiter (jm_getExtensionIndex_1__hS this l_filePath))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_extension (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.< l_indexOfFileExtensionDelmiter 0l))))
+        (do
+          (set! l_extension (jm_substring_1__hI l_filePath l_indexOfFileExtensionDelmiter))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_extension)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__m_getExtension_1__pS (Fn [Long Long] Long) "AbPathData__m_getExtension_1__pS")
+(defn AbPathData__m_getExtension_1__pS [this p_filePath]
+  (let-do [l_filePath 0l l_indexOfFileExtensionDelmiter 0l l_extension 0l jret 0l jx 0l]
+    (set! l_filePath p_filePath)
+    (set! l_indexOfFileExtensionDelmiter (jm_getExtensionIndex_1__hS this l_filePath))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_extension (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (not (Long.< l_indexOfFileExtensionDelmiter 0l))))
+        (do
+          (set! l_extension (jm_substring_1__hI l_filePath (ji (Long.+ l_indexOfFileExtensionDelmiter 1l))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_extension)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__m_getNameFromPath_1__pS (Fn [Long Long] Long) "AbPathData__m_getNameFromPath_1__pS")
+(defn AbPathData__m_getNameFromPath_1__pS [this p_path]
+  (let-do [l_path 0l l_endIndex 0l l_categoryName 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_endIndex (String__m_lastIndexOfChar_1 l_path (AbPathData__uget_SEPARATORCHAR this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_endIndex 0l)))
+        (do
+          (set! l_endIndex (jm_lastIndexOf_1__hU l_path (jgetf_SEPARATORCHAR (FilePathData__s_getInstance_0))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_endIndex 0l)))
+        (do
+          (set! jret l_path)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= (jm_length_0 l_path) (ji (Long.+ l_endIndex 1l)))))
+        (do
+          (set! l_categoryName (jm_substring_2__hII l_path 0l l_endIndex))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jm_getNameFromPath_1__hS this l_categoryName))
+              (set! jx 1l))))
+        (do
+          (set! l_categoryName (jm_substring_1__hI l_path (ji (Long.+ l_endIndex 1l))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_categoryName)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbPathData__m_removeNameFromPath_1__pS (Fn [Long Long] Long) "AbPathData__m_removeNameFromPath_1__pS")
+(defn AbPathData__m_removeNameFromPath_1__pS [this p_path]
+  (let-do [l_path 0l l_endIndex 0l l_pathWithoutName 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_endIndex (String__m_lastIndexOfChar_1 l_path (AbPathData__uget_SEPARATORCHAR this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_endIndex 0l)))
+        (do
+          (set! l_endIndex (jm_lastIndexOf_1__hU l_path (jgetf_SEPARATORCHAR (FilePathData__s_getInstance_0))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.< l_endIndex 0l)))
+        (do
+          (set! jret (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (Long.= (jm_length_0 l_path) (ji (Long.+ l_endIndex 1l)))))
+        (do
+          (set! jret (jm_removeNameFromPath_1__hS this (jm_substring_2__hII l_path 0l (ji (Long.- l_endIndex 1l)))))
+          (set! jx 1l))
+        (do
+          (set! l_pathWithoutName (jm_substring_2__hII l_path 0l l_endIndex))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret l_pathWithoutName)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

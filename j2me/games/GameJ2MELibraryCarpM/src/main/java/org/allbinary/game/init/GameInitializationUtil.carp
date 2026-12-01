@@ -1,0 +1,225 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.init
+; jclass GameInitializationUtil extends Object
+; jfield GameInitializationUtil EVENT
+(def GameInitializationUtil__sinit 0l)
+(def GameInitializationUtil__sv_instance 0l)
+(register GameInitializationUtil__sget_instance (Fn [] Long) "GameInitializationUtil__sget_instance")
+(defn GameInitializationUtil__sget_instance []
+  (do
+    (ignore (GameInitializationUtil__clinit))
+    GameInitializationUtil__sv_instance))
+(register GameInitializationUtil__sset_instance (Fn [Long] Long) "GameInitializationUtil__sset_instance")
+(defn GameInitializationUtil__sset_instance [v]
+  (do
+    (ignore (GameInitializationUtil__clinit))
+    (set! GameInitializationUtil__sv_instance v)
+    v))
+(register GameInitializationUtil__clinit (Fn [] Long) "GameInitializationUtil__clinit")
+(defn GameInitializationUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= GameInitializationUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! GameInitializationUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! GameInitializationUtil__sv_instance (GameInitializationUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInitializationUtil__initFields (Fn [Long] Long) "GameInitializationUtil__initFields")
+(defn GameInitializationUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (GameInitializationUtil__uset_EVENT this (GameInitializedEvent__new_1 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInitializationUtil__init_0 (Fn [Long] Long) "GameInitializationUtil__init_0")
+(defn GameInitializationUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (GameInitializationUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register GameInitializationUtil__new_0 (Fn [] Long) "GameInitializationUtil__new_0")
+(defn GameInitializationUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (GameInitializationUtil__clinit))
+    (set! this (jnew jcid_GameInitializationUtil jsize_GameInitializationUtil))
+    (ignore (GameInitializationUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register GameInitializationUtil__m_initDemo_3__pOOO (Fn [Long Long Long Long] Long) "GameInitializationUtil__m_initDemo_3__pOOO")
+(defn GameInitializationUtil__m_initDemo_3__pOOO [this p_abeClientInformation p_canvas p_gameInitializationInterfaceFactoryInterface]
+  (let-do [l_abeClientInformation 0l l_canvas 0l l_gameInitializationInterfaceFactoryInterface 0l l_mainFeatureFactory 0l l_gameInitializationInterface 0l l_features 0l l_resourceLoadingLevelFactory 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_canvas p_canvas)
+    (set! l_gameInitializationInterfaceFactoryInterface p_gameInitializationInterfaceFactoryInterface)
+    (set! l_mainFeatureFactory (MainFeatureFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isChangedFeature_1__hU (ChangedGameFeatureListener__s_getInstance_0) (jgetf_STATIC l_mainFeatureFactory)))
+        (do
+          (set! l_gameInitializationInterface (jm_getInstance_0 l_gameInitializationInterfaceFactoryInterface))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_features (Features__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (if (jt (jm_isFeature_1__hU l_features (jgetf_LOAD_ALL l_mainFeatureFactory)))
+              (do
+                (ignore (jm_initGame_3__hOOO this l_abeClientInformation l_canvas l_gameInitializationInterfaceFactoryInterface))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))
+              (if (jt (jm_isFeature_1__hU l_features (jgetf_LOAD_ONDEMAND l_mainFeatureFactory)))
+                (do
+                  (set! l_resourceLoadingLevelFactory (ResourceLoadingLevelFactory__s_getInstance_0))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_init_3__hOUI l_gameInitializationInterface l_abeClientInformation (jm_getCustomCommandListener_0 l_canvas) (jm_getLevel_0 (jgetf_LOAD_EARLY l_resourceLoadingLevelFactory))))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l)))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_setResourceLoadingLevel_1__hU (GameInitializationUtil__uget_EVENT this) (jgetf_LOAD_EARLY l_resourceLoadingLevelFactory)))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l))))))
+                (do
+                  (ignore (jthrow (Exception__new_1 (jr_str "No Loading Feature Available"))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_fireEvent_1__hO (GameInitializedEventHandler__s_getInstance_0) (GameInitializationUtil__uget_EVENT this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInitializationUtil__m_initGame_3__pOOO (Fn [Long Long Long Long] Long) "GameInitializationUtil__m_initGame_3__pOOO")
+(defn GameInitializationUtil__m_initGame_3__pOOO [this p_abeClientInformation p_canvas p_gameInitializationInterfaceFactoryInterface]
+  (let-do [l_abeClientInformation 0l l_canvas 0l l_gameInitializationInterfaceFactoryInterface 0l l_gameInitializationInterface 0l l_resourceLoadingLevelFactory 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_canvas p_canvas)
+    (set! l_gameInitializationInterfaceFactoryInterface p_gameInitializationInterfaceFactoryInterface)
+    (when (jt (jm_isChangedFeature_1__hU (ChangedGameFeatureListener__s_getInstance_0) (jgetf_STATIC (MainFeatureFactory__s_getInstance_0))))
+      (do
+        (set! l_gameInitializationInterface (jm_getInstance_0 l_gameInitializationInterfaceFactoryInterface))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_resourceLoadingLevelFactory (ResourceLoadingLevelFactory__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_init_3__hOUI l_gameInitializationInterface l_abeClientInformation (jm_getCustomCommandListener_0 l_canvas) (jm_getLevel_0 (jgetf_LOAD_ALL l_resourceLoadingLevelFactory))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setResourceLoadingLevel_1__hU (GameInitializationUtil__uget_EVENT this) (jgetf_LOAD_ALL l_resourceLoadingLevelFactory)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_fireEvent_1__hO (GameInitializedEventHandler__s_getInstance_0) (GameInitializationUtil__uget_EVENT this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_remove_1__hU (ChangedGameFeatureListener__s_getInstance_0) (jgetf_STATIC (MainFeatureFactory__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register GameInitializationUtil__s_getInstance_0 (Fn [] Long) "GameInitializationUtil__s_getInstance_0")
+(defn GameInitializationUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (GameInitializationUtil__clinit))
+    (set! jret (GameInitializationUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

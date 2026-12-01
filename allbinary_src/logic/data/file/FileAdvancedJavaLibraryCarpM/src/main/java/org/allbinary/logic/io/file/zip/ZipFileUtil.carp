@@ -1,0 +1,405 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io.file.zip
+; jclass ZipFileUtil extends Object
+; jfield ZipFileUtil logUtil commonStrings
+(def ZipFileUtil__sinit 0l)
+(def ZipFileUtil__sv_instance 0l)
+(register ZipFileUtil__sget_instance (Fn [] Long) "ZipFileUtil__sget_instance")
+(defn ZipFileUtil__sget_instance []
+  (do
+    (ignore (ZipFileUtil__clinit))
+    ZipFileUtil__sv_instance))
+(register ZipFileUtil__sset_instance (Fn [Long] Long) "ZipFileUtil__sset_instance")
+(defn ZipFileUtil__sset_instance [v]
+  (do
+    (ignore (ZipFileUtil__clinit))
+    (set! ZipFileUtil__sv_instance v)
+    v))
+(register ZipFileUtil__clinit (Fn [] Long) "ZipFileUtil__clinit")
+(defn ZipFileUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ZipFileUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ZipFileUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! ZipFileUtil__sv_instance (ZipFileUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ZipFileUtil__initFields (Fn [Long] Long) "ZipFileUtil__initFields")
+(defn ZipFileUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ZipFileUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ZipFileUtil__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ZipFileUtil__init_0 (Fn [Long] Long) "ZipFileUtil__init_0")
+(defn ZipFileUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (ZipFileUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register ZipFileUtil__new_0 (Fn [] Long) "ZipFileUtil__new_0")
+(defn ZipFileUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ZipFileUtil__clinit))
+    (set! this (jnew jcid_ZipFileUtil jsize_ZipFileUtil))
+    (ignore (ZipFileUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ZipFileUtil__s_getInstance_0 (Fn [] Long) "ZipFileUtil__s_getInstance_0")
+(defn ZipFileUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (ZipFileUtil__clinit))
+    (set! jret (ZipFileUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ZipFileUtil__m_create_2__pSO (Fn [Long Long Long] Long) "ZipFileUtil__m_create_2__pSO")
+(defn ZipFileUtil__m_create_2__pSO [this p_outFilename p_fileBasicArrayList]
+  (let-do [l_outFilename 0l l_fileBasicArrayList 0l l_zipFile 0l l_outputStream 0l l_streamUtil 0l l_stringBuffer 0l l_byteArray 0l l_fileInputStream 0l l_size 0l l_current 0l l_i 0l jfirst_N72468 false l_file 0l l_e 0l jret 0l jx 0l]
+    (set! l_outFilename p_outFilename)
+    (set! l_fileBasicArrayList p_fileBasicArrayList)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_zipFile (AbFile__s_createAbFile_1__hS l_outFilename))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (when (jt (jm_exists_0 l_zipFile))
+            (do
+              (ignore (jm_delete_0 l_zipFile))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_createNewFile_0 l_zipFile))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_outputStream (ZipOutputStream__new_1 (AbFileOutputStream__s_createFromAbFile_1__hO l_zipFile)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_streamUtil (StreamUtil__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_stringBuffer (StringMaker__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_byteArray (jr_newArray 16384l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileInputStream 0l)
+            (set! l_size (jm_size_0 l_fileBasicArrayList))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_current 0l)
+            (set! l_i 0l)
+            (set! jfirst_N72468 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N72468)
+                  (set! l_i (ji (Long.+ l_i 1l))))
+                (set! jfirst_N72468 false)
+                (when (not (jt (jb (Long.< l_i l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_file (jm_get_1__hI l_fileBasicArrayList l_i))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (if (jt (jm_isDirectory_0 l_file))
+                    ()
+                    (when (jt (jm_isFile_0 l_file))
+                      (do
+                        (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_appendint_1__hI l_stringBuffer l_current))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_append_1__hS l_stringBuffer (jr_str " Creating Zip File Entry: ")))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 l_file)))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_putF_3__hSOS (ZipFileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "create()")))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 0l)
+                          (do
+                            (while (Long.= jx 0l)
+                              (do
+                                (set! l_fileInputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (ignore (jm_putNextEntry_1__hO l_outputStream (ZipEntry__new_1 (jm_getPath_0 l_file))))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (ignore (jm_get_3__hOOA l_streamUtil l_fileInputStream l_outputStream l_byteArray))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (ignore (jm_closeEntry_0 l_outputStream))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))))
+                                (when (Long.= jx 0l)
+                                  (do
+                                    (ignore (jm_close_1__hO l_streamUtil l_fileInputStream))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))))
+                                (when (Long.= jx 0l)
+                                  (set! jx 2l))))
+                            (when (Long.= jx 2l) (set! jx 0l))
+                            (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                              (do
+                                (set! l_e jexc)
+                                (set! jexc 0l)
+                                (ignore (jm_putF_3__hSOS (ZipFileUtil__uget_logUtil this) (jr_concat (jr_str "Skipping File (Probably Local): ") (jm_getPath_0 l_file)) this (jr_str "create()")))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))))))
+                        (when (Long.= jx 0l)
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l)))))))
+                (when (Long.= jx 0l)
+                  (set! l_current (ji (Long.+ l_current 1l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_close_1__hO l_streamUtil l_outputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (ZipFileUtil__uget_logUtil this) (jgetf_EXCEPTION (ZipFileUtil__uget_commonStrings this)) this (jr_str "create") l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ZipFileUtil__m_unzip_3__pSOS (Fn [Long Long Long Long] Long) "ZipFileUtil__m_unzip_3__pSOS")
+(defn ZipFileUtil__m_unzip_3__pSOS [this p_path p_zipFile p_fileName]
+  (let-do [l_path 0l l_zipFile 0l l_fileName 0l l_buffer 0l l_inputStream 0l l_zipEntry 0l l_stringBuffer 0l l_fileUtil 0l l_entryName 0l l_entryFile 0l l_dataOutputStream 0l jsave_N73424 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_zipFile p_zipFile)
+    (set! l_fileName p_fileName)
+    (set! l_buffer (jr_newArray 16384l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_inputStream 0l)
+        (while (Long.= jx 0l)
+          (do
+            (set! l_inputStream (ZipInputStream__new_1 (AbFileInputStream__s_createFromAbFile_1__hO l_zipFile)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_zipEntry 0l)
+                (set! l_stringBuffer (StringMaker__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_fileUtil (FileUtil__s_getInstance_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (while (and (Long.= jx 0l) (jt (jb (not (Long.= (do (set! l_zipEntry (jm_getNextEntry_0 l_inputStream)) l_zipEntry) 0l)))))
+                  (do
+                    (set! l_entryName (jm_getName_0 l_zipEntry))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (if (jt (jm_isDirectory_0 l_zipEntry))
+                        ()
+                        (do
+                          (set! l_entryFile (AbFile__s_createAbFile_1__hS (jr_concat l_path l_entryName)))
+                          (when (not (Long.= jexc 0l))
+                            (set! jx 2l))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer (jr_str "ZipEntry Name: ")))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer l_entryName))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer (jr_str " isFile: ")))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_appendboolean_1__hZ l_stringBuffer (jm_isFile_0 l_entryFile)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer (jr_str " isDirectory: ")))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_appendboolean_1__hZ l_stringBuffer (jm_isDirectory_0 l_entryFile)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer (jr_str " getParent: ")))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_append_1__hS l_stringBuffer (jm_getParent_0 l_entryFile)))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_putF_3__hSOS (ZipFileUtil__uget_logUtil this) (jm_toString_0 l_stringBuffer) this (jr_str "unzip")))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_entryFile))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_write_3__hOOA l_fileUtil l_inputStream l_dataOutputStream l_buffer))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l)))))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_closeEntry_0 l_inputStream))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (set! jsave_N73424 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_inputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N73424)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

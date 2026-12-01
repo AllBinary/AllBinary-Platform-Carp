@@ -1,0 +1,182 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.java.jar
+; jclass JarUtil extends Object
+; jfield JarUtil jarURL
+(def JarUtil__sinit 0l)
+(register JarUtil__clinit (Fn [] Long) "JarUtil__clinit")
+(defn JarUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= JarUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! JarUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register JarUtil__initFields (Fn [Long] Long) "JarUtil__initFields")
+(defn JarUtil__initFields [this]
+  0l)
+(register JarUtil__init_1 (Fn [Long Long] Long) "JarUtil__init_1")
+(defn JarUtil__init_1 [this p_jarURL]
+  (let-do [l_jarURL 0l jret 0l jx 0l]
+    (set! l_jarURL p_jarURL)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (JarUtil__initFields this))
+        (ignore (JarUtil__uset_jarURL this l_jarURL))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register JarUtil__new_1 (Fn [Long] Long) "JarUtil__new_1")
+(defn JarUtil__new_1 [p_jarURL]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (JarUtil__clinit))
+    (set! this (jnew jcid_JarUtil jsize_JarUtil))
+    (ignore (JarUtil__init_1 this p_jarURL))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register JarUtil__m_show_0 (Fn [Long] Long) "JarUtil__m_show_0")
+(defn JarUtil__m_show_0 [this]
+  (let-do [l_cache 0l l_conn 0l l_jis 0l l_entry 0l l_offset 0l l_i 0l l_newcache 0l l_tmp 0l l_ex 0l jret 0l jx 0l]
+    (set! l_cache (jr_newArray 1024l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (while (Long.= jx 0l)
+          (do
+            (set! l_conn (jm_openConnection_0 (JarUtil__uget_jarURL this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_jis (JarInputStream__new_1 (jm_getInputStream_0 l_conn)))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (while (and (Long.= jx 0l) (jt 1l))
+                  (do
+                    (set! l_entry (jm_getNextJarEntry_0 l_jis))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (if (jt (jb (not (Long.= l_entry 0l))))
+                        (when (jt (jnot (jm_isDirectory_0 l_entry)))
+                          (do
+                            (set! l_offset 0l)
+                            (set! l_i 0l)
+                            (while (and (Long.= jx 0l) (jt (jb (not (Long.= (do (set! l_i (jm_read_3__hAII l_jis l_cache l_offset (ji (Long.- (jr_alen l_cache) l_offset)))) l_i) -1l)))))
+                              (do
+                                (set! l_offset (ji (Long.+ l_offset l_i)))
+                                (when (jt (jb (not (Long.< l_offset (jr_alen l_cache)))))
+                                  (do
+                                    (set! l_newcache (jr_newArray (ji (Long.+ (jr_alen l_cache) 1024l))))
+                                    (when (not (Long.= jexc 0l))
+                                      (set! jx 2l))
+                                    (when (Long.= jx 0l)
+                                      (do
+                                        (ignore (jr_arraycopy l_cache 0l l_newcache 0l (jr_alen l_cache)))
+                                        (when (not (Long.= jexc 0l))
+                                          (set! jx 2l))))
+                                    (when (Long.= jx 0l)
+                                      (set! l_cache l_newcache))))))
+                            (when (Long.= jx 2l) (set! jx 0l))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))
+                            (when (Long.= jx 0l)
+                              (do
+                                (set! l_tmp (jr_newArray l_offset))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))))
+                            (when (Long.= jx 0l)
+                              (do
+                                (ignore (jr_arraycopy l_cache 0l l_tmp 0l l_offset))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))))
+                            (when (Long.= jx 0l)
+                              (do
+                                (ignore (jr_println (jm_getName_0 l_entry)))
+                                (when (not (Long.= jexc 0l))
+                                  (set! jx 2l))))))
+                        (set! jx 2l)))))
+                (when (Long.= jx 2l) (set! jx 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_IOException))
+          (do
+            (set! l_ex jexc)
+            (set! jexc 0l)
+            (ignore (jr_eprintln (jr_strOf l_ex)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_printStackTrace_0 l_ex))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register JarUtil__s_main_1__pA (Fn [Long] Long) "JarUtil__s_main_1__pA")
+(defn JarUtil__s_main_1__pA [p_args]
+  (let-do [l_args 0l jret 0l jx 0l]
+    (ignore (JarUtil__clinit))
+    (set! l_args p_args)
+    (ignore (jm_show_0 (JarUtil__new_1 (URL__new_1 (jr_str "file:///G:/mnt/bc/mydev/working/j2me/MiniSpaceWars/MiniSpaceWars/dist/MiniSpaceWars.jar")))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

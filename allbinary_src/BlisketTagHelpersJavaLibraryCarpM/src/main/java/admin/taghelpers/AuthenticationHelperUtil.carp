@@ -1,0 +1,184 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage admin.taghelpers
+; jclass AuthenticationHelperUtil extends Object
+; jfield AuthenticationHelperUtil logUtil
+(def AuthenticationHelperUtil__sinit 0l)
+(def AuthenticationHelperUtil__sv_instance 0l)
+(register AuthenticationHelperUtil__sget_instance (Fn [] Long) "AuthenticationHelperUtil__sget_instance")
+(defn AuthenticationHelperUtil__sget_instance []
+  (do
+    (ignore (AuthenticationHelperUtil__clinit))
+    AuthenticationHelperUtil__sv_instance))
+(register AuthenticationHelperUtil__sset_instance (Fn [Long] Long) "AuthenticationHelperUtil__sset_instance")
+(defn AuthenticationHelperUtil__sset_instance [v]
+  (do
+    (ignore (AuthenticationHelperUtil__clinit))
+    (set! AuthenticationHelperUtil__sv_instance v)
+    v))
+(register AuthenticationHelperUtil__clinit (Fn [] Long) "AuthenticationHelperUtil__clinit")
+(defn AuthenticationHelperUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AuthenticationHelperUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AuthenticationHelperUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AuthenticationHelperUtil__sv_instance (AuthenticationHelperUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AuthenticationHelperUtil__initFields (Fn [Long] Long) "AuthenticationHelperUtil__initFields")
+(defn AuthenticationHelperUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AuthenticationHelperUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AuthenticationHelperUtil__init_0 (Fn [Long] Long) "AuthenticationHelperUtil__init_0")
+(defn AuthenticationHelperUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (AuthenticationHelperUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register AuthenticationHelperUtil__new_0 (Fn [] Long) "AuthenticationHelperUtil__new_0")
+(defn AuthenticationHelperUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AuthenticationHelperUtil__clinit))
+    (set! this (jnew jcid_AuthenticationHelperUtil jsize_AuthenticationHelperUtil))
+    (ignore (AuthenticationHelperUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AuthenticationHelperUtil__s_getInstance_0 (Fn [] Long) "AuthenticationHelperUtil__s_getInstance_0")
+(defn AuthenticationHelperUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (AuthenticationHelperUtil__clinit))
+    (set! jret (AuthenticationHelperUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AuthenticationHelperUtil__m_isAuthorized_2__pOS (Fn [Long Long Long] Long) "AuthenticationHelperUtil__m_isAuthorized_2__pOS")
+(defn AuthenticationHelperUtil__m_isAuthorized_2__pOS [this p_authenticationHelper p_filePath]
+  (let-do [l_authenticationHelper 0l l_filePath 0l l_endIndex 0l l_fullPath 0l l_downloadFilePermissions 0l l_userRoles 0l l_userRole 0l l_basicUserRole 0l jret 0l jx 0l]
+    (set! l_authenticationHelper p_authenticationHelper)
+    (set! l_filePath p_filePath)
+    (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+      (do
+        (ignore (jm_putF_3__hSOS (AuthenticationHelperUtil__uget_logUtil this) (jr_concat (jgetf_START (CommonLabels__s_getInstance_0)) l_filePath) this (jr_str "isAuthorized()")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_endIndex (jm_getLastSeparatorIndex_1__hS (HttpRequestUtil__s_getInstance_0) l_filePath))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_fullPath (AbPath__new_2 (jr_concat (URLGLOBALS__s_getWebappPath_0) (jm_substring_2__hII l_filePath 0l l_endIndex)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_downloadFilePermissions (HttpFilePermissions__new_1 l_fullPath))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_userRoles (jm_getUserRoles_0 l_downloadFilePermissions))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_userRole (jm_getRole_0 l_authenticationHelper))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_basicUserRole (jm_getBasicUserRole_0 l_userRole))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jm_contains_1__hO l_userRoles l_basicUserRole))
+        (do
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (AuthenticationHelperUtil__uget_logUtil this) (jr_str "Authorized") this (jr_str "isAuthorized()")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 1l)
+              (set! jx 1l))))
+        (do
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_putF_3__hSOS (AuthenticationHelperUtil__uget_logUtil this) (jr_concat (jr_str "Not Authorized: ") (jm_toString_0 l_basicUserRole)) this (jr_str "isAuthorized()")))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

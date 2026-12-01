@@ -1,0 +1,326 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.servlet.file
+; jclass DownloadFileServlet extends HttpServlet
+; jfield DownloadFileServlet logUtil commonStrings DOWNLOAD DEFAULT_BUFFER_SIZE
+(def DownloadFileServlet__sinit 0l)
+(register DownloadFileServlet__clinit (Fn [] Long) "DownloadFileServlet__clinit")
+(defn DownloadFileServlet__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= DownloadFileServlet__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! DownloadFileServlet__sinit 1l)
+        (ignore (HttpServlet__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadFileServlet__initFields (Fn [Long] Long) "DownloadFileServlet__initFields")
+(defn DownloadFileServlet__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (DownloadFileServlet__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DownloadFileServlet__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DownloadFileServlet__uset_DOWNLOAD this (jr_str "download")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DownloadFileServlet__uset_DEFAULT_BUFFER_SIZE this 16384l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadFileServlet__init_0 (Fn [Long] Long) "DownloadFileServlet__init_0")
+(defn DownloadFileServlet__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HttpServlet__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (DownloadFileServlet__initFields this))
+        (set! jx 1l)))
+    jret))
+(register DownloadFileServlet__new_0 (Fn [] Long) "DownloadFileServlet__new_0")
+(defn DownloadFileServlet__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (DownloadFileServlet__clinit))
+    (set! this (jnew jcid_DownloadFileServlet jsize_DownloadFileServlet))
+    (ignore (DownloadFileServlet__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register DownloadFileServlet__m_processRequest_2__pOO (Fn [Long Long Long] Long) "DownloadFileServlet__m_processRequest_2__pOO")
+(defn DownloadFileServlet__m_processRequest_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l l_inputStream 0l l_requestPath 0l l_beginIndex 0l l_filePath 0l l_file 0l l_hashMap 0l l_authenticationHelper 0l l_contentType 0l l_stringBuffer 0l l_e 0l jsave_N72801 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (set! l_inputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_init_1__hO (BlisketServletUtil__s_getInstance_0) l_request))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_requestPath (jm_getRequestURI_0 l_request))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (Long.= l_requestPath 0l)))
+            (do
+              (ignore (jm_sendError_1__hU l_response (HttpServletResponse__sget_SC_NOT_FOUND)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_beginIndex (jm_indexOf_1__hS l_requestPath (DownloadFileServlet__uget_DOWNLOAD this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_filePath (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jb (not (Long.< l_beginIndex 0l))))
+            (do
+              (set! l_filePath (jm_substring_1__hI l_requestPath (ji (Long.+ l_beginIndex (jm_length_0 (DownloadFileServlet__uget_DOWNLOAD this))))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (do
+              (ignore (jm_sendError_1__hU l_response (HttpServletResponse__sget_SC_NOT_FOUND)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_file (AbFile__s_createAbFile_1__hS (jr_concat (URLGLOBALS__s_getWebappPath_0) l_filePath)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_exists_0 l_file)))
+            (do
+              (ignore (jm_sendError_1__hU l_response (HttpServletResponse__sget_SC_NOT_FOUND)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_authenticationHelper (jm_getInstance_2__hOO (AuthenticationHelperFactory__new_0) l_hashMap l_request))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isAuthenticated_0 l_authenticationHelper))
+            (if (jt (jm_isAuthorized_2__hOS (AuthenticationHelperUtil__s_getInstance_0) l_authenticationHelper l_filePath))
+              (do
+                (set! l_inputStream (jm_getFile_1__hO (CloudStreamUtil__s_getInstance_0) l_file))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_contentType (jm_getMimeType_1__hS (DownloadFileServlet__u_getServletContext_0 this) (jm_getName_0 l_file)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (when (jt (jb (Long.= l_contentType 0l)))
+                      (set! l_contentType (jr_str "application/octet-stream")))
+                    (ignore (jm_reset_0 l_response))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setBufferSize_1__hI l_response (DownloadFileServlet__uget_DEFAULT_BUFFER_SIZE this)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setContentType_1__hS l_response l_contentType))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setHeader_2__hSS l_response (jr_str "Content-Length") (jr_strOfLong (jm_length_0 l_file))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_stringBuffer (StringMaker__new_0))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jr_str "attachment; filename=\"")))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jm_getName_0 l_file)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_append_1__hS l_stringBuffer (jgetf_QUOTE (CommonSeps__s_getInstance_0))))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_setHeader_2__hSS l_response (jr_str "Content-Disposition") (jm_toString_0 l_stringBuffer)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_get_3__hOUA (StreamUtil__s_getInstance_0) l_inputStream (jm_getOutputStream_0 l_response) (jr_newArray 16348l)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l)))))
+              (do
+                (ignore (jm_sendError_2__hUS l_response (HttpServletResponse__sget_SC_UNAUTHORIZED) (jr_str "You are not Authorized")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (do
+              (ignore (jm_sendError_2__hUS l_response (HttpServletResponse__sget_SC_UNAUTHORIZED) (jr_str "Please Login")))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (ignore (jm_put_4__hSOSU (DownloadFileServlet__uget_logUtil this) (jgetf_EXCEPTION (DownloadFileServlet__uget_commonStrings this)) this (jr_str "processRequest()") l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_sendError_1__hU l_response (HttpServletResponse__sget_SC_NOT_FOUND)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N72801 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hU (StreamUtil__s_getInstance_0) (jm_getOutputStream_0 l_response)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (when (jt (jnot (jm_close_1__hO (StreamUtil__s_getInstance_0) l_inputStream)))
+              ())
+            (when (Long.= jexc 0l)
+              (set! jexc jsave_N72801))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadFileServlet__m_doGet_2__pOO (Fn [Long Long Long] Long) "DownloadFileServlet__m_doGet_2__pOO")
+(defn DownloadFileServlet__m_doGet_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadFileServlet__m_doPost_2__pOO (Fn [Long Long Long] Long) "DownloadFileServlet__m_doPost_2__pOO")
+(defn DownloadFileServlet__m_doPost_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DownloadFileServlet__m_getServletInfo_0 (Fn [Long] Long) "DownloadFileServlet__m_getServletInfo_0")
+(defn DownloadFileServlet__m_getServletInfo_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_str "Serves Up Cloud Files"))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

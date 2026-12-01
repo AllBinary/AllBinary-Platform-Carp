@@ -1,0 +1,293 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.user.commerce.inventory.order.status
+; jclass OrderStatusEmail extends Object
+; jfield OrderStatusEmail logUtil commonStrings abeClientInformation orderHistory storeFrontInterface user
+(def OrderStatusEmail__sinit 0l)
+(register OrderStatusEmail__clinit (Fn [] Long) "OrderStatusEmail__clinit")
+(defn OrderStatusEmail__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= OrderStatusEmail__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! OrderStatusEmail__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderStatusEmail__initFields (Fn [Long] Long) "OrderStatusEmail__initFields")
+(defn OrderStatusEmail__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (OrderStatusEmail__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OrderStatusEmail__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderStatusEmail__init_2 (Fn [Long Long Long] Long) "OrderStatusEmail__init_2")
+(defn OrderStatusEmail__init_2 [this p_abeClientInformation p_orderHistory]
+  (let-do [l_abeClientInformation 0l l_orderHistory 0l l_storeName 0l jret 0l jx 0l]
+    (set! l_abeClientInformation p_abeClientInformation)
+    (set! l_orderHistory p_orderHistory)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OrderStatusEmail__initFields this))
+        (ignore (OrderStatusEmail__uset_abeClientInformation this l_abeClientInformation))
+        (ignore (OrderStatusEmail__uset_orderHistory this l_orderHistory))
+        (set! l_storeName (jm_getStoreName_0 l_orderHistory))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OrderStatusEmail__uset_storeFrontInterface this (StoreFrontFactory__s_getInstance_1__hS l_storeName)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OrderStatusEmail__uset_user this (jm_getUser_1__hS (UserEntityFactory__s_getInstance_0) (jm_getUserName_0 l_orderHistory))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderStatusEmail__new_2 (Fn [Long Long] Long) "OrderStatusEmail__new_2")
+(defn OrderStatusEmail__new_2 [p_abeClientInformation p_orderHistory]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (OrderStatusEmail__clinit))
+    (set! this (jnew jcid_OrderStatusEmail jsize_OrderStatusEmail))
+    (ignore (OrderStatusEmail__init_2 this p_abeClientInformation p_orderHistory))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register OrderStatusEmail__m_process_0 (Fn [Long] Long) "OrderStatusEmail__m_process_0")
+(defn OrderStatusEmail__m_process_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_notifyStoreAdmin_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_notifyUser_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderStatusEmail__m_notifyStoreAdmin_0 (Fn [Long] Long) "OrderStatusEmail__m_notifyStoreAdmin_0")
+(defn OrderStatusEmail__m_notifyStoreAdmin_0 [this]
+  (let-do [l_adminEmailSubject 0l l_adminEmailTextBody 0l l_adminBasicEmailInfo 0l l_storeAdminBasicEmailInfo 0l l_storeAdminEmailInfo 0l l_adminEmailInfo 0l l_userEmailEventNameData 0l l_adminUserEmailEventHandler 0l l_storeAdminUserEmailEventHandler 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_putF_3__hSOS (OrderStatusEmail__uget_logUtil this) (jr_str "Order Email") this (jr_str "emailStoreAdmin")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_adminEmailSubject (jr_concat (jr_concat (jr_str "Order ") (jm_getStatus_0 (OrderStatusEmail__uget_orderHistory this))) (jr_str " Attempt")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_adminEmailTextBody (jr_concat (jr_concat (jr_concat (jr_str "Order attempt: ") (jm_getId_0 (OrderStatusEmail__uget_orderHistory this))) (jr_str " Preprocessing by: ")) (jm_getUserName_0 (OrderStatusEmail__uget_user this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_adminBasicEmailInfo (AdminEmailInfo__new_2 l_adminEmailSubject l_adminEmailTextBody))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_storeAdminBasicEmailInfo (StoreEmailInfo__new_3 (OrderStatusEmail__uget_storeFrontInterface this) l_adminEmailSubject l_adminEmailTextBody))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_storeAdminEmailInfo (EmailInfo__new_1 l_storeAdminBasicEmailInfo))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_adminEmailInfo (EmailInfo__new_1 l_adminBasicEmailInfo))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_userEmailEventNameData (UserEmailEventNameData__s_getInstance_1__hS (jm_getStatus_0 (OrderStatusEmail__uget_orderHistory this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_adminUserEmailEventHandler (jm_getInstance_2__hOO (AdminUserEmailEventHandlerSingletons__s_getInstance_0) (OrderStatusEmail__uget_abeClientInformation this) l_userEmailEventNameData))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_storeAdminUserEmailEventHandler (jm_getInstance_3__hOOO (StoreAdminUserEmailEventHandlerSingletons__s_getInstance_0) l_userEmailEventNameData (OrderStatusEmail__uget_abeClientInformation this) (OrderStatusEmail__uget_storeFrontInterface this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_receiveEmailInfo_2__hOO l_storeAdminUserEmailEventHandler l_userEmailEventNameData l_storeAdminEmailInfo))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_receiveEmailInfo_2__hOO l_adminUserEmailEventHandler l_userEmailEventNameData l_adminEmailInfo))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hUOSU (OrderStatusEmail__uget_logUtil this) (jgetf_EXCEPTION (OrderStatusEmail__uget_commonStrings this)) this (jr_str "emailAdmin") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderStatusEmail__m_notifyUser_0 (Fn [Long] Long) "OrderStatusEmail__m_notifyUser_0")
+(defn OrderStatusEmail__m_notifyUser_0 [this]
+  (let-do [l_subject 0l l_textBody 0l l_basicEmailInfo 0l l_emailInfo 0l l_userEmailEventNameData 0l l_userEmailEventHandler 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGING (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_putF_3__hSOS (OrderStatusEmail__uget_logUtil this) (jr_str "Email User") this (jr_str "notifyUser()")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_subject (jr_concat (jr_concat (jr_str "Order ") (jm_getStatus_0 (OrderStatusEmail__uget_orderHistory this))) (jr_str " Attempt")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_textBody (jr_concat (jr_concat (jr_concat (jr_str "Order attempt: ") (jm_getId_0 (OrderStatusEmail__uget_orderHistory this))) (jr_str " Preprocessing by: ")) (jm_getUserName_0 (OrderStatusEmail__uget_user this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_basicEmailInfo (StoreEmailInfo__new_3 (OrderStatusEmail__uget_storeFrontInterface this) l_subject l_textBody))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_emailInfo (EmailInfo__new_1 l_basicEmailInfo))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_userEmailEventNameData (UserEmailEventNameData__s_getInstance_1__hS (jm_getStatus_0 (OrderStatusEmail__uget_orderHistory this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_userEmailEventHandler (jm_getInstance_3__hOOO (UserEmailEventHandlerSingletons__s_getInstance_0) (OrderStatusEmail__uget_abeClientInformation this) l_userEmailEventNameData (OrderStatusEmail__uget_user this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_receiveEmailInfo_2__hOO l_userEmailEventHandler l_userEmailEventNameData l_emailInfo))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_EMAILLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hUOSU (OrderStatusEmail__uget_logUtil this) (jgetf_EXCEPTION (OrderStatusEmail__uget_commonStrings this)) this (jr_str "notifyUser") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jthrow l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

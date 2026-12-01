@@ -1,0 +1,317 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.java.byteutil
+; jclass ByteUtil extends Object
+(def ByteUtil__sinit 0l)
+(def ByteUtil__sv_instance 0l)
+(register ByteUtil__sget_instance (Fn [] Long) "ByteUtil__sget_instance")
+(defn ByteUtil__sget_instance []
+  (do
+    (ignore (ByteUtil__clinit))
+    ByteUtil__sv_instance))
+(register ByteUtil__sset_instance (Fn [Long] Long) "ByteUtil__sset_instance")
+(defn ByteUtil__sset_instance [v]
+  (do
+    (ignore (ByteUtil__clinit))
+    (set! ByteUtil__sv_instance v)
+    v))
+(register ByteUtil__clinit (Fn [] Long) "ByteUtil__clinit")
+(defn ByteUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ByteUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ByteUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! ByteUtil__sv_instance (ByteUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ByteUtil__initFields (Fn [Long] Long) "ByteUtil__initFields")
+(defn ByteUtil__initFields [this]
+  0l)
+(register ByteUtil__s_getInstance_0 (Fn [] Long) "ByteUtil__s_getInstance_0")
+(defn ByteUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (ByteUtil__clinit))
+    (set! jret (ByteUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ByteUtil__init_0 (Fn [Long] Long) "ByteUtil__init_0")
+(defn ByteUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ByteUtil__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ByteUtil__new_0 (Fn [] Long) "ByteUtil__new_0")
+(defn ByteUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ByteUtil__clinit))
+    (set! this (jnew jcid_ByteUtil jsize_ByteUtil))
+    (ignore (ByteUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ByteUtil__m_xor_2__pAI (Fn [Long Long Long] Long) "ByteUtil__m_xor_2__pAI")
+(defn ByteUtil__m_xor_2__pAI [this p_array p_mask]
+  (let-do [l_array 0l l_mask 0l l_bytes 0l l_size 0l l_index 0l l_currentByte 0l jret 0l jx 0l]
+    (set! l_array p_array)
+    (set! l_mask p_mask)
+    (set! l_bytes (jr_newArray (jr_alen l_array)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_array))
+        (set! l_index 0l)
+        (set! l_currentByte 0l)
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index l_size))))
+          (do
+            (set! l_currentByte (jr_aget l_array l_index))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_bytes l_index (jr_i8 (Long.bit-xor l_currentByte l_mask))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! l_index (ji (Long.+ l_index 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_bytes)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ByteUtil__m_not_1__pA (Fn [Long Long] Long) "ByteUtil__m_not_1__pA")
+(defn ByteUtil__m_not_1__pA [this p_array]
+  (let-do [l_array 0l l_bytes 0l l_size 0l l_index 0l jret 0l jx 0l]
+    (set! l_array p_array)
+    (set! l_bytes (jr_newArray (jr_alen l_array)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_array))
+        (set! l_index 0l)
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index l_size))))
+          (do
+            (ignore (jr_aset l_bytes l_index (jr_i8 (Long.bit-not (jr_aget l_array l_index)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (set! l_index (ji (Long.+ l_index 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_bytes)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ByteUtil__m_xorByte_2__pAI (Fn [Long Long Long] Long) "ByteUtil__m_xorByte_2__pAI")
+(defn ByteUtil__m_xorByte_2__pAI [this p_array p_index]
+  (let-do [l_array 0l l_index 0l l_mask 0l jret 0l jx 0l]
+    (set! l_array p_array)
+    (set! l_index p_index)
+    (set! l_mask 0l)
+    (when (jt (jb (Long.= l_index 0l)))
+      (set! l_mask 1l))
+    (when (jt (jb (Long.= l_index 1l)))
+      (set! l_mask 2l))
+    (when (jt (jb (Long.= l_index 2l)))
+      (set! l_mask 4l))
+    (when (jt (jb (Long.= l_index 3l)))
+      (set! l_mask 8l))
+    (when (jt (jb (Long.= l_index 4l)))
+      (set! l_mask 16l))
+    (when (jt (jb (Long.= l_index 5l)))
+      (set! l_mask 32l))
+    (when (jt (jb (Long.= l_index 6l)))
+      (set! l_mask 64l))
+    (when (jt (jb (Long.= l_index 7l)))
+      (set! l_mask (jr_i8 -127l)))
+    (set! jret (jm_xor_2__hAI this l_array l_mask))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ByteUtil__m_compare_2__pAA (Fn [Long Long Long] Long) "ByteUtil__m_compare_2__pAA")
+(defn ByteUtil__m_compare_2__pAA [this p_newByteArray p_oldByteArray]
+  (let-do [l_newByteArray 0l l_oldByteArray 0l l_size 0l l_index 0l jfirst_N67088 false jret 0l jx 0l]
+    (set! l_newByteArray p_newByteArray)
+    (set! l_oldByteArray p_oldByteArray)
+    (if (jt (jb (not (Long.= (jr_alen l_newByteArray) (jr_alen l_oldByteArray)))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l))
+      ())
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jr_alen l_newByteArray))
+        (set! l_index 0l)
+        (set! jfirst_N67088 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N67088)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N67088 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Long.= (jr_aget l_newByteArray l_index) (jr_aget l_oldByteArray l_index)))))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ByteUtil__m_compareWithStats_4__pAIAA (Fn [Long Long Long Long Long] Long) "ByteUtil__m_compareWithStats_4__pAIAA")
+(defn ByteUtil__m_compareWithStats_4__pAIAA [this p_newByteArray p_newSize p_oldByteArray p_stats]
+  (let-do [l_newByteArray 0l l_newSize 0l l_oldByteArray 0l l_stats 0l l_size 0l l_index 0l jfirst_N67576 false jret 0l jx 0l]
+    (set! l_newByteArray p_newByteArray)
+    (set! l_newSize p_newSize)
+    (set! l_oldByteArray p_oldByteArray)
+    (set! l_stats p_stats)
+    (if (jt (jb (not (Long.= l_newSize (jr_alen l_oldByteArray)))))
+      (do
+        (ignore (jr_aset l_stats 0l -1l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_stats 2l l_newSize))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_aset l_stats 3l (jr_alen l_oldByteArray)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 0l)
+            (set! jx 1l))))
+      (do
+        (ignore (jr_aset l_stats 0l l_newSize))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jr_aset l_stats 1l 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size l_newSize)
+        (set! l_index 0l)
+        (set! jfirst_N67576 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N67576)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N67576 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Long.= (jr_aget l_newByteArray l_index) (jr_aget l_oldByteArray l_index)))))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset l_stats 1l (ji (Long.+ (jr_aget l_stats 1l) 1l))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 1l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,392 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.user.commerce.inventory.basket
+; jclass Basket extends Object implements BasketInterface Serializable
+; jfield Basket items
+(def Basket__sinit 0l)
+(register Basket__clinit (Fn [] Long) "Basket__clinit")
+(defn Basket__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= Basket__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! Basket__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__initFields (Fn [Long] Long) "Basket__initFields")
+(defn Basket__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Basket__uset_items this (jm_createHashMap_0 (StdUtil__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__init_0 (Fn [Long] Long) "Basket__init_0")
+(defn Basket__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (Basket__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__new_0 (Fn [] Long) "Basket__new_0")
+(defn Basket__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (Basket__clinit))
+    (set! this (jnew jcid_Basket jsize_Basket))
+    (ignore (Basket__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_addItem_2__pSS (Fn [Long Long Long] Long) "Basket__m_addItem_2__pSS")
+(defn Basket__m_addItem_2__pSS [this p_id p_num]
+  (let-do [l_id 0l l_num 0l l_oldNumStr 0l l_oldNumInt 0l l_numInt 0l l_newNumInt 0l jret 0l jx 0l]
+    (set! l_id p_id)
+    (set! l_num p_num)
+    (if (jt (jm_containsKey_1__hS (Basket__uget_items this) l_id))
+      (do
+        (set! l_oldNumStr (jr_newString1 (jm_get_1__hS (Basket__uget_items this) l_id)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_oldNumInt (Integer__s_valueOfString_1 l_oldNumStr))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_numInt (Integer__s_valueOfString_1 l_num))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_newNumInt (Integer__new_1 (ji (Long.+ (jm_intValue_0 l_oldNumInt) (jm_intValue_0 l_numInt)))))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_put_2__hSS (Basket__uget_items this) l_id (jm_toString_0 l_newNumInt)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))))
+      (do
+        (ignore (jm_put_2__hSS (Basket__uget_items this) l_id l_num))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_removeItem_1__pS (Fn [Long Long] Long) "Basket__m_removeItem_1__pS")
+(defn Basket__m_removeItem_1__pS [this p_id]
+  (let-do [l_id 0l jret 0l jx 0l]
+    (set! l_id p_id)
+    (ignore (jm_remove_1__hS (Basket__uget_items this) l_id))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_adjustItem_2__pSS (Fn [Long Long Long] Long) "Basket__m_adjustItem_2__pSS")
+(defn Basket__m_adjustItem_2__pSS [this p_id p_num]
+  (let-do [l_id 0l l_num 0l jret 0l jx 0l]
+    (set! l_id p_id)
+    (set! l_num p_num)
+    (if (jt (jb (Long.> (jm_intValue_0 (Integer__s_valueOfString_1 l_num)) 0l)))
+      (do
+        (ignore (jm_put_2__hSS (Basket__uget_items this) l_id l_num))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l))))
+      (do
+        (ignore (jm_remove_1__hS (Basket__uget_items this) l_id))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_getTotalWeight_0 (Fn [Long] Long) "Basket__m_getTotalWeight_0")
+(defn Basket__m_getTotalWeight_0 [this]
+  (let-do [l_itemsAndNumberInBasket 0l l_totalWeight 0l l_items 0l l_product 0l l_weightFloat 0l l_itemArray 0l l_size 0l l_index 0l jfirst_N73207 false jret 0l jx 0l]
+    (set! l_itemsAndNumberInBasket (jm_getItems_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_totalWeight (Money__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> (jm_size_0 l_itemsAndNumberInBasket) 0l)))
+        (do
+          (set! l_items (jm_keySet_0 l_itemsAndNumberInBasket))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_product 0l)
+              (set! l_weightFloat 0l)
+              (set! l_itemArray (jm_toArray_0 l_items))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_size (jr_alen l_itemArray))
+              (set! l_index 0l)
+              (set! jfirst_N73207 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N73207)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N73207 false)
+                  (when (not (jt (jb (Long.< l_index l_size))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_product (jr_newString1 (jr_aget l_itemArray l_index)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_weightFloat (Float__new_1 (jm_getWeight_1__hS (InventoryEntity__new_0) l_product)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_weightFloat (Float__new_1 (jd2f (jd (Double.* (jf (jm_floatValue_0 (Basket__u_getNumberOf_1__hS this l_product))) (jf (jm_floatValue_0 l_weightFloat)))))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_add_1__hS l_totalWeight (jm_toString_0 l_weightFloat)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_totalWeight))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_getNumberOfItems_0 (Fn [Long] Long) "Basket__m_getNumberOfItems_0")
+(defn Basket__m_getNumberOfItems_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (Integer__new_1 (jm_size_0 (Basket__uget_items this))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_getIds_0 (Fn [Long] Long) "Basket__m_getIds_0")
+(defn Basket__m_getIds_0 [this]
+  (let-do [l_set 0l jret 0l jx 0l]
+    (set! l_set (jm_keySet_0 (Basket__uget_items this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_set)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_getItems_0 (Fn [Long] Long) "Basket__m_getItems_0")
+(defn Basket__m_getItems_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (Basket__uget_items this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_getNumberOf_1__pS (Fn [Long Long] Long) "Basket__m_getNumberOf_1__pS")
+(defn Basket__m_getNumberOf_1__pS [this p_product]
+  (let-do [l_product 0l l_numStr 0l jret 0l jx 0l]
+    (set! l_product p_product)
+    (set! l_numStr (jm_get_1__hS (Basket__uget_items this) l_product))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (Integer__s_valueOfString_1 l_numStr))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register Basket__m_getSubTotal_0 (Fn [Long] Long) "Basket__m_getSubTotal_0")
+(defn Basket__m_getSubTotal_0 [this]
+  (let-do [l_itemsAndNumberInBasket 0l l_subTotal 0l l_items 0l l_inventoryEntityFactory 0l l_inventoryEntity 0l l_itemArray 0l l_size 0l l_index 0l jfirst_N74283 false l_product 0l l_itemInterface 0l l_productTotal 0l jret 0l jx 0l]
+    (set! l_itemsAndNumberInBasket (jm_getItems_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_subTotal (Money__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> (jm_size_0 l_itemsAndNumberInBasket) 0l)))
+        (do
+          (set! l_items (jm_keySet_0 l_itemsAndNumberInBasket))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_inventoryEntityFactory (InventoryEntityFactory__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_inventoryEntity (jm_getInventoryEntityInstance_0 l_inventoryEntityFactory))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_itemArray (jm_toArray_0 l_items))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_size (jr_alen l_itemArray))
+              (set! l_index 0l)
+              (set! jfirst_N74283 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N74283)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N74283 false)
+                  (when (not (jt (jb (Long.< l_index l_size))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_product (jr_newString1 (jr_aget l_itemArray l_index)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_itemInterface (jm_getItem_1__hS l_inventoryEntity l_product))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_productTotal (jm_getPrice_0 l_itemInterface))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_multiply_1__hI l_productTotal (jm_intValue_0 (Basket__u_getNumberOf_1__hS this l_product))))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_add_1__hS l_subTotal (jm_toString_0 l_productTotal)))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_subTotal)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,1459 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.image
+; jclass ImageCache extends ImageCacheBase
+; jfield ImageCache tsUtil concurrentImageLoadingProcessor commonStrings commonSeps resourceUtil gameGlobalsFactory gdResources loadNowList loadSoonList loadList loadAfterList lock firstTime totalLoaded progressEnded hasAnyLazyAnimationFactories processor endProcessor LOAD_IMAGE_FOR_ANIMATION
+(def ImageCache__sinit 0l)
+(def ImageCache__sv_NULL_IMAGE_CACHE 0l)
+(register ImageCache__sget_NULL_IMAGE_CACHE (Fn [] Long) "ImageCache__sget_NULL_IMAGE_CACHE")
+(defn ImageCache__sget_NULL_IMAGE_CACHE []
+  (do
+    (ignore (ImageCache__clinit))
+    ImageCache__sv_NULL_IMAGE_CACHE))
+(register ImageCache__sset_NULL_IMAGE_CACHE (Fn [Long] Long) "ImageCache__sset_NULL_IMAGE_CACHE")
+(defn ImageCache__sset_NULL_IMAGE_CACHE [v]
+  (do
+    (ignore (ImageCache__clinit))
+    (set! ImageCache__sv_NULL_IMAGE_CACHE v)
+    v))
+(register ImageCache__clinit (Fn [] Long) "ImageCache__clinit")
+(defn ImageCache__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= ImageCache__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! ImageCache__sinit 1l)
+        (ignore (ImageCacheBase__clinit))
+        (set! ImageCache__sv_NULL_IMAGE_CACHE (ImageCache__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__initFields (Fn [Long] Long) "ImageCache__initFields")
+(defn ImageCache__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ImageCache__uset_tsUtil this (TsUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_concurrentImageLoadingProcessor this (ConcurrentImageLoadingProcessor__new_1 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_commonSeps this (CommonSeps__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_resourceUtil this (ResourceUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_gameGlobalsFactory this (GameGlobalsFactory__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_gdResources this (GDResources__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_loadNowList this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_loadSoonList this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_loadList this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_loadAfterList this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_lock this (SynchObject__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_firstTime this 1l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_totalLoaded this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_progressEnded this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_hasAnyLazyAnimationFactories this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_processor this (FirstProcessor__new_1 this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_endProcessor this (Processor__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__uset_LOAD_IMAGE_FOR_ANIMATION this (jr_str "Load Image Animation")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__init_0 (Fn [Long] Long) "ImageCache__init_0")
+(defn ImageCache__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (ImageCacheBase__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ImageCache__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__new_0 (Fn [] Long) "ImageCache__new_0")
+(defn ImageCache__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (ImageCache__clinit))
+    (set! this (jnew jcid_ImageCache jsize_ImageCache))
+    (ignore (ImageCache__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_firstProcess_0 (Fn [Long] Long) "ImageCache__m_firstProcess_0")
+(defn ImageCache__m_firstProcess_0 [this]
+  (let-do [l_logUtil 0l l_isHTML 0l l_e 0l jret 0l jx 0l]
+    (set! l_logUtil (LogUtil__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_isHTML (J2MEUtil__s_isHTML_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt l_isHTML)
+        (do
+          (ignore (ImageCache__uset_processor this (Processor__s_getInstance_0)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (ImageCache__uset_endProcessor this (HTMLEndProcessor__new_1 this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (ignore (ImageCache__uset_processor this (NotHTMLProcessor__new_1 this)))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (ImageCache__uset_endProcessor this (NotHTMLEndProcessor__new_1 this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (while (Long.= jx 0l)
+                (do
+                  (ignore (jm_runTask_0 this))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (set! jx 2l))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+                (do
+                  (set! l_e jexc)
+                  (set! jexc 0l)
+                  (ignore (jm_putF_3__hSOS l_logUtil (jgetf_EXCEPTION (ImageCache__uget_commonStrings this)) this (jgetf_END_METHOD_NAME (ImageCache__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_addListener_1__pO (Fn [Long Long] Long) "ImageCache__m_addListener_1__pO")
+(defn ImageCache__m_addListener_1__pO [this p_renderer]
+  (let-do [l_renderer 0l]
+    (set! l_renderer p_renderer)
+    0l))
+(register ImageCache__m_waitForLoadNow_0 (Fn [Long] Long) "ImageCache__m_waitForLoadNow_0")
+(defn ImageCache__m_waitForLoadNow_0 [this]
+  (let-do [l_abToGBUtil 0l l_abCanvas 0l jret 0l jx 0l]
+    (when (jt (ImageCache__uget_firstTime this))
+      (do
+        (set! l_abToGBUtil (ABToGBUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_abCanvas (jgetf_abCanvas l_abToGBUtil))
+            (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (and (jt (jm_isEmpty_0 (ImageCache__uget_loadNowList this))) (jt (jb (or (jt (jnot (jm_isInitialized_0 l_abCanvas))) (jt (jb (and (jt (jm_isInitialized_0 l_abCanvas)) (jt (ImageCache__uget_hasAnyLazyAnimationFactories this))))))))))) (jt (jnot (ImageCache__uget_progressEnded this)))))))
+              (do
+                (ignore (Thread__s_sleep_1__hI 120l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (ignore (ImageCache__uset_firstTime this 0l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_loadImageForAnimation_0 (Fn [Long] Long) "ImageCache__m_loadImageForAnimation_0")
+(defn ImageCache__m_loadImageForAnimation_0 [this]
+  (let-do [l_lazyImageRotationAnimation 0l l_list 0l l_size 0l l_progressCanvas 0l l_isHTML 0l jret 0l jx 0l]
+    (set! l_lazyImageRotationAnimation 0l)
+    (when (jt (jm_isEmpty_0 (ImageCache__uget_loadNowList this)))
+      (do
+        (ignore (jm_process_0 (ImageCache__uget_endProcessor this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isEmpty_0 (ImageCache__uget_loadSoonList this)))
+            (if (jt (jm_isEmpty_0 (ImageCache__uget_loadAfterList this)))
+              (do
+                (if (jt (ImageCache__uget_firstTime this))
+                  ()
+                  (if (jt (jgetf_newCanvas (ImageCache__uget_gameGlobalsFactory this)))
+                    ()
+                    (do
+                      (ignore (jm_loadNextImage_0 this))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l))))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))
+              (do
+                (set! l_lazyImageRotationAnimation (jm_get_1__hI (ImageCache__uget_loadAfterList this) 0l))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (when (jt (jm_loadImageForLazyAnimation_1__hO this l_lazyImageRotationAnimation))
+                    (do
+                      (ignore (jm_remove_1__hO (ImageCache__uget_loadAfterList this) l_lazyImageRotationAnimation))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l))))))))
+            (do
+              (set! l_lazyImageRotationAnimation (jm_get_1__hI (ImageCache__uget_loadSoonList this) 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (when (jt (jm_loadImageForLazyAnimation_1__hO this l_lazyImageRotationAnimation))
+                  (do
+                    (ignore (jm_remove_1__hO (ImageCache__uget_loadSoonList this) l_lazyImageRotationAnimation))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_lazyImageRotationAnimation (jm_get_1__hI (ImageCache__uget_loadNowList this) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jm_loadImageForLazyAnimation_1__hO this l_lazyImageRotationAnimation))
+        (do
+          (ignore (jm_remove_1__hO (ImageCache__uget_loadNowList this) l_lazyImageRotationAnimation))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (jt (jb (not (Long.= (jgetf_layoutIndex l_lazyImageRotationAnimation) 0l))))
+              (do
+                (set! l_list (jm_getAssociated_1__hO this l_lazyImageRotationAnimation))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_size (jm_size_0 l_list))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))
+                    (when (Long.= jx 0l)
+                      (when (jt (jb (Long.> l_size 0l)))
+                        (do
+                          (ignore (jm_addAllList_1__hO (ImageCache__uget_loadSoonList this) l_list))
+                          (when (not (Long.= jexc 0l))
+                            (do
+                              (set! jret 0l)
+                              (set! jx 1l)))))))))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_progressCanvas (ProgressCanvasFactory__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_isHTML (J2MEUtil__s_isHTML_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (if (jt (jb (and (jt (jm_isEmpty_0 (ImageCache__uget_loadNowList this))) (jt (jb (or (jt (jnot l_isHTML)) (jt (ImageCache__uget_firstTime this))))))))
+              (do
+                (ignore (jm_endFromInitialLazyLoadingComplete_0 l_progressCanvas))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))
+              (when (jt (jb (Long.= (jirem (ImageCache__uget_totalLoaded this) 10l) 0l)))
+                (do
+                  (ignore (jm_addNormalPortion_2__hIS l_progressCanvas 1l (ImageCache__uget_LOAD_IMAGE_FOR_ANIMATION this)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_loadImages_0 (Fn [Long] Long) "ImageCache__m_loadImages_0")
+(defn ImageCache__m_loadImages_0 [this]
+  (let-do [jret 0l jx 0l]
+    (while (and (Long.= jx 0l) (jt (jb (or (jt (jnot (jm_isEmpty_0 (ImageCache__uget_loadList this)))) (jt (jnot (jm_isEmpty_0 (ImageCache__uget_loadNowList this))))))))
+      (do
+        (ignore (jm_loadImageForAnimations_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_loadNextImage_0 this))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_loadImageForAnimations_0 (Fn [Long] Long) "ImageCache__m_loadImageForAnimations_0")
+(defn ImageCache__m_loadImageForAnimations_0 [this]
+  (let-do [jret 0l jx 0l]
+    (while (and (Long.= jx 0l) (jt (jnot (jm_isEmpty_0 (ImageCache__uget_loadNowList this)))))
+      (do
+        (ignore (jm_loadImageForAnimation_0 this))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_loadRemainingAnimations_0 (Fn [Long] Long) "ImageCache__m_loadRemainingAnimations_0")
+(defn ImageCache__m_loadRemainingAnimations_0 [this]
+  (let-do [l_lazyImageRotationAnimation 0l jret 0l jx 0l]
+    (while (and (Long.= jx 0l) (jt (jb (or (jt (jnot (jm_isEmpty_0 (ImageCache__uget_loadAfterList this)))) (jt (jnot (jm_isEmpty_0 (ImageCache__uget_loadNowList this))))))))
+      (do
+        (while (and (Long.= jx 0l) (jt (jnot (jm_isEmpty_0 (ImageCache__uget_loadNowList this)))))
+          (do
+            (ignore (jm_loadImageForAnimation_0 this))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_lazyImageRotationAnimation 0l)
+            (when (jt (jnot (jm_isEmpty_0 (ImageCache__uget_loadAfterList this))))
+              (do
+                (set! l_lazyImageRotationAnimation (jm_removeAt_1__hI (ImageCache__uget_loadAfterList this) 0l))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 0l)
+          (when (jt (jb (not (Long.= l_lazyImageRotationAnimation 0l))))
+            (do
+              (ignore (jm_loadImageForLazyAnimation_1__hO this l_lazyImageRotationAnimation))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_loadImageForLazyAnimation_1__pO (Fn [Long Long] Long) "ImageCache__m_loadImageForLazyAnimation_1__pO")
+(defn ImageCache__m_loadImageForLazyAnimation_1__pO [this p_lazyImageRotationAnimation]
+  (let-do [l_lazyImageRotationAnimation 0l l_image 0l jret 0l jx 0l]
+    (set! l_lazyImageRotationAnimation p_lazyImageRotationAnimation)
+    (set! l_image (jm_getImage_0 (jgetf_animationInterfaceFactoryInterface l_lazyImageRotationAnimation)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_loadImage_1__hO this l_image))
+        (do
+          (ignore (jm_setRealAnimation_0 l_lazyImageRotationAnimation))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 1l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_loadNextImage_0 (Fn [Long] Long) "ImageCache__m_loadNextImage_0")
+(defn ImageCache__m_loadNextImage_0 [this]
+  (let-do [l_image 0l jret 0l jx 0l]
+    (set! l_image 0l)
+    (when (jt (jb (Long.= (jm_size_0 (ImageCache__uget_loadList this)) 0l)))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_image (jm_removeAt_1__hI (ImageCache__uget_loadList this) 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_loadImage_1__hO this l_image))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_loadImage_1__pO (Fn [Long Long] Long) "ImageCache__m_loadImage_1__pO")
+(defn ImageCache__m_loadImage_1__pO [this p_image]
+  (let-do [l_image 0l l_key 0l l_image2 0l jret 0l jx 0l]
+    (set! l_image p_image)
+    (if (jt (jm_isReady_0 l_image))
+      (do
+        (set! jret 1l)
+        (set! jx 1l))
+      (if (jt (jb (not (Long.= (jm_getImage_0 l_image) 0l))))
+        (when (jt (jm_setReady_0 l_image))
+          (when (jt (jm_isReady_0 l_image))
+            (do
+              (ignore (ImageCache__uset_totalLoaded this (ji (Long.+ (ImageCache__uget_totalLoaded this) 1l))))
+              (set! jret 1l)
+              (set! jx 1l))))
+        (do
+          (set! l_key (jm_getName_0 l_image))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_image2 (jm_creatImage_1__hS this l_key))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (if (jt (jm_isReady_0 l_image2))
+              (do
+                (ignore (jm_init_2__hOO this l_image l_image2))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! jret 1l)
+                    (set! jx 1l))))
+              (do
+                (ignore (jm_setImage_1__hU l_image (jm_getImage_0 l_image2)))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_init_2__pOO (Fn [Long Long Long] Long) "ImageCache__m_init_2__pOO")
+(defn ImageCache__m_init_2__pOO [this p_image p_image2]
+  (let-do [l_image 0l l_image2 0l jret 0l jx 0l]
+    (set! l_image p_image)
+    (set! l_image2 p_image2)
+    (ignore (jm_init_1__hU l_image (jm_getImage_0 l_image2)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_creatImage_1__pS (Fn [Long Long] Long) "ImageCache__m_creatImage_1__pS")
+(defn ImageCache__m_creatImage_1__pS [this p_key]
+  (let-do [l_key 0l l_inputStream 0l l_image 0l jret 0l jx 0l]
+    (set! l_key p_key)
+    (set! l_inputStream (jm_getResourceAsStream_1__hS (ImageCache__uget_resourceUtil this) l_key))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_image (jm_createImageFromInputStream_1__hO (ImageFactory__s_getInstance_0) l_inputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setName_1__hS l_image l_key))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_image)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_get_3__pSII (Fn [Long Long Long Long] Long) "ImageCache__m_get_3__pSII")
+(defn ImageCache__m_get_3__pSII [this p_caller p_width p_height]
+  (let-do [l_caller 0l l_width 0l l_height 0l l_foundIndex 0l l_image 0l jret 0l jx 0l]
+    (set! l_caller p_caller)
+    (set! l_width p_width)
+    (set! l_height p_height)
+    (set! l_foundIndex (jm_getIndexWH_2__hII this l_width l_height))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_image (jm_getFromAvailable_3__hIII this l_foundIndex l_width l_height))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_image (NullImage__sget_NULL_IMAGE))))
+        (do
+          (ignore (ImageCache__uset_volume this (jladd (ImageCache__uget_volume this) (ji (Long.* l_width l_height)))))
+          (when (jt (jb (Long.> (ImageCache__uget_volume this) 32000l)))
+            (do
+              (ignore (jm_gc_0 (ImageCache__uget_tsUtil this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (ignore (ImageCache__uset_volume this 0l)))))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_image (jm_createImage_3__hSII this l_caller l_width l_height))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (when (jt (jb (Long.> (ImageCache__uget_nextIndex this) (ji (Long.- (jr_alen (ImageCache__uget_widths this)) 1l)))))
+              (do
+                (when (jt (jb (Long.= l_foundIndex -1l)))
+                  (do
+                    (set! l_foundIndex (ImageCache__uget_nextIndex this))
+                    (ignore (jr_aset (ImageCache__uget_widths this) (ImageCache__uget_nextIndex this) l_width))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jr_aset (ImageCache__uget_heights this) (ImageCache__uget_nextIndex this) l_height))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))
+                    (when (Long.= jx 0l)
+                      (ignore (ImageCache__uset_nextIndex this (ji (Long.+ (ImageCache__uget_nextIndex this) 1l)))))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_add_1__hO (jr_aget (ImageCache__uget_listOfList this) l_foundIndex) l_image))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l)))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_image)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_getWithKey_1__pO (Fn [Long Long] Long) "ImageCache__m_getWithKey_1__pO")
+(defn ImageCache__m_getWithKey_1__pO [this p_key]
+  (let-do [l_key 0l l_image 0l l_inputStream 0l l_e 0l jret 0l jx 0l]
+    (set! l_key p_key)
+    (set! l_image (jm_getImage_1__hO this l_key))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.= l_image (NullImage__sget_NULL_IMAGE))))
+        (do
+          (set! l_inputStream 0l)
+          (while (Long.= jx 0l)
+            (do
+              (set! l_image (jm_createImageFromInputStream_2__hOO this l_key l_inputStream))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (set! jx 2l))))
+          (when (Long.= jx 2l) (set! jx 0l))
+          (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+            (do
+              (set! l_e jexc)
+              (set! jexc 0l)
+              (ignore (jm_put_4__hSOSU (ImageCache__uget_logUtil this) (jr_str "Exception: Trying Again After GC") this (jgetf_GET (ImageCache__uget_commonStrings this)) l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_putF_3__hSOS (ImageCache__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "InputStream: ")) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_inputStream))) this (jgetf_GET (ImageCache__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_gc_0 (ImageCache__uget_tsUtil this)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_gc_0 (ImageCache__uget_tsUtil this)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_putF_3__hSOS (ImageCache__uget_logUtil this) (Memory__s_getInfo_0) this (jgetf_GET (ImageCache__uget_commonStrings this))))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (Thread__s_sleep_1__hI 100l))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! l_image (jm_createImageFromInputStream_2__hOO this l_key l_inputStream))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_put_2__hOO (ImageCache__uget_hashtable this) l_key l_image))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_image)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_getIndex_1__pO (Fn [Long Long] Long) "ImageCache__m_getIndex_1__pO")
+(defn ImageCache__m_getIndex_1__pO [this p_key]
+  (let-do [l_key 0l l_gdResources 0l l_resourceStringArray 0l l_size 0l l_index 0l jfirst_N99331 false jret 0l jx 0l]
+    (set! l_key p_key)
+    (set! l_gdResources (GDResources__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_resourceStringArray (jgetf_resourceStringArray l_gdResources))
+        (set! l_size (jr_alen l_resourceStringArray))
+        (set! l_index 0l)
+        (set! jfirst_N99331 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N99331)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N99331 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= (jr_aget l_resourceStringArray l_index) l_key)))
+                (do
+                  (set! jret l_index)
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (ImageCache__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "unable to find key: ")) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_key))) this (jgetf_RUN (ImageCache__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jthrow (RuntimeException__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_createImageFromInputStream_2__pOO (Fn [Long Long Long] Long) "ImageCache__m_createImageFromInputStream_2__pOO")
+(defn ImageCache__m_createImageFromInputStream_2__pOO [this p_key p_inputStream]
+  (let-do [l_key 0l l_inputStream 0l l_gdLazyResources 0l l_resourceStringArray 0l l_size 0l l_index 0l jfirst_N99803 false l_width 0l l_height 0l l_image 0l jret 0l jx 0l]
+    (set! l_key p_key)
+    (set! l_inputStream p_inputStream)
+    (set! l_gdLazyResources (GDLazyResources__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_resourceStringArray (jgetf_requiredResourcesBeforeLoadingArray l_gdLazyResources))
+        (set! l_size (jr_alen l_resourceStringArray))
+        (set! l_index 0l)
+        (set! jfirst_N99803 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N99803)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N99803 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jb (Long.= l_key (jr_aget l_resourceStringArray l_index))))
+                (do
+                  (set! jret (jm_creatImage_1__hO this l_key))
+                  (set! jx 1l))))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_runTask_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index (jm_getIndex_1__hO this l_key))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_width (jr_aget (jgetf_imageResourceWidthArray l_gdLazyResources) l_index))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_height (jr_aget (jgetf_imageResourceHeightArray l_gdLazyResources) l_index))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_image (jm_createImageLater_3__hOII this l_key l_width l_height))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_add_1__hO (ImageCache__uget_loadList this) l_image))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_image)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_createImageLater_3__pSII (Fn [Long Long Long Long] Long) "ImageCache__m_createImageLater_3__pSII")
+(defn ImageCache__m_createImageLater_3__pSII [this p_key p_width p_height]
+  (let-do [l_key 0l l_width 0l l_height 0l jret 0l jx 0l]
+    (set! l_key p_key)
+    (set! l_width p_width)
+    (set! l_height p_height)
+    (set! jret (Image__s_createImageLater_3__hSII l_key l_width l_height))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_getAssociated_1__pO (Fn [Long Long] Long) "ImageCache__m_getAssociated_1__pO")
+(defn ImageCache__m_getAssociated_1__pO [this p_lazyImageRotationAnimation]
+  (let-do [l_lazyImageRotationAnimation 0l l_list 0l l_lazyImageRotationAnimation2 0l l_size 0l l_index 0l jfirst_N100697 false l_size2 0l jfirst_N100955 false jret 0l jx 0l]
+    (set! l_lazyImageRotationAnimation p_lazyImageRotationAnimation)
+    (set! l_list (BasicArrayListD__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_lazyImageRotationAnimation2 0l)
+        (set! l_size (jm_size_0 (ImageCache__uget_loadAfterList this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N100697 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N100697)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N100697 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_lazyImageRotationAnimation2 (jm_get_1__hI (ImageCache__uget_loadAfterList this) l_index))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (Long.= (jgetf_instanceId l_lazyImageRotationAnimation2) (jgetf_instanceId l_lazyImageRotationAnimation))))
+                    (do
+                      (ignore (jm_add_1__hO l_list l_lazyImageRotationAnimation2))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l)))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size2 (jm_size_0 l_list))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N100955 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N100955)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N100955 false)
+                (when (not (jt (jb (Long.< l_index l_size2))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_remove_1__hU (ImageCache__uget_loadAfterList this) (jm_get_1__hI l_list l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_list)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_add_1__pO (Fn [Long Long] Long) "ImageCache__m_add_1__pO")
+(defn ImageCache__m_add_1__pO [this p_lazyImageRotationAnimation]
+  (let-do [l_lazyImageRotationAnimation 0l jret 0l jx 0l]
+    (set! l_lazyImageRotationAnimation p_lazyImageRotationAnimation)
+    (ignore (jm_add_1__hO (ImageCache__uget_loadAfterList this) l_lazyImageRotationAnimation))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_insertFirst_1__pO (Fn [Long Long] Long) "ImageCache__m_insertFirst_1__pO")
+(defn ImageCache__m_insertFirst_1__pO [this p_lazyImageRotationAnimation]
+  (let-do [l_lazyImageRotationAnimation 0l jret 0l jx 0l]
+    (set! l_lazyImageRotationAnimation p_lazyImageRotationAnimation)
+    (if (jt (jm_contains_1__hO (ImageCache__uget_loadNowList this) l_lazyImageRotationAnimation))
+      ()
+      (do
+        (ignore (jm_add_1__hO (ImageCache__uget_loadNowList this) l_lazyImageRotationAnimation))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_remove_1__hO (ImageCache__uget_loadAfterList this) l_lazyImageRotationAnimation))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_runTask_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_progressEnded_0 (Fn [Long] Long) "ImageCache__m_progressEnded_0")
+(defn ImageCache__m_progressEnded_0 [this]
+  (do
+    (ignore (ImageCache__uset_progressEnded this 1l))
+    0l))
+(register ImageCache__m_runTask_0 (Fn [Long] Long) "ImageCache__m_runTask_0")
+(defn ImageCache__m_runTask_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_process_0 (ImageCache__uget_processor this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_initProgress_0 (Fn [Long] Long) "ImageCache__m_initProgress_0")
+(defn ImageCache__m_initProgress_0 [this]
+  (do
+    (when (jt (ImageCache__uget_firstTime this))
+      (ignore (ImageCache__uset_firstTime this 0l)))
+    0l))
+(register ImageCache__m_isLazy_0 (Fn [Long] Long) "ImageCache__m_isLazy_0")
+(defn ImageCache__m_isLazy_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret 1l)
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass NotHTMLProcessor extends ImageCacheBase
+; jfield NotHTMLProcessor jouter
+; jouter NotHTMLProcessor ImageCache
+(def NotHTMLProcessor__sinit 0l)
+(register NotHTMLProcessor__clinit (Fn [] Long) "NotHTMLProcessor__clinit")
+(defn NotHTMLProcessor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= NotHTMLProcessor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! NotHTMLProcessor__sinit 1l)
+        (ignore (ImageCacheBase__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register NotHTMLProcessor__initFields (Fn [Long] Long) "NotHTMLProcessor__initFields")
+(defn NotHTMLProcessor__initFields [this]
+  0l)
+(register NotHTMLProcessor__init_1 (Fn [Long Long] Long) "NotHTMLProcessor__init_1")
+(defn NotHTMLProcessor__init_1 [this p_jouter]
+  (let-do [jret 0l jx 0l]
+    (ignore (NotHTMLProcessor__uset_jouter this p_jouter))
+    (ignore (ImageCacheBase__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (NotHTMLProcessor__initFields this))
+        (set! jx 1l)))
+    jret))
+(register NotHTMLProcessor__new_1 (Fn [Long] Long) "NotHTMLProcessor__new_1")
+(defn NotHTMLProcessor__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (NotHTMLProcessor__clinit))
+    (set! this (jnew jcid_NotHTMLProcessor jsize_NotHTMLProcessor))
+    (ignore (NotHTMLProcessor__init_1 this p_jouter))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_process_0 (Fn [Long] Long) "ImageCache__m_process_0")
+(defn ImageCache__m_process_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_runTask_0 (ImageCache__uget_concurrentImageLoadingProcessor this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass NotHTMLEndProcessor extends ImageCacheBase
+; jfield NotHTMLEndProcessor jouter
+; jouter NotHTMLEndProcessor ImageCache
+(def NotHTMLEndProcessor__sinit 0l)
+(register NotHTMLEndProcessor__clinit (Fn [] Long) "NotHTMLEndProcessor__clinit")
+(defn NotHTMLEndProcessor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= NotHTMLEndProcessor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! NotHTMLEndProcessor__sinit 1l)
+        (ignore (ImageCacheBase__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register NotHTMLEndProcessor__initFields (Fn [Long] Long) "NotHTMLEndProcessor__initFields")
+(defn NotHTMLEndProcessor__initFields [this]
+  0l)
+(register NotHTMLEndProcessor__init_1 (Fn [Long Long] Long) "NotHTMLEndProcessor__init_1")
+(defn NotHTMLEndProcessor__init_1 [this p_jouter]
+  (let-do [jret 0l jx 0l]
+    (ignore (NotHTMLEndProcessor__uset_jouter this p_jouter))
+    (ignore (ImageCacheBase__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (NotHTMLEndProcessor__initFields this))
+        (set! jx 1l)))
+    jret))
+(register NotHTMLEndProcessor__new_1 (Fn [Long] Long) "NotHTMLEndProcessor__new_1")
+(defn NotHTMLEndProcessor__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (NotHTMLEndProcessor__clinit))
+    (set! this (jnew jcid_NotHTMLEndProcessor jsize_NotHTMLEndProcessor))
+    (ignore (NotHTMLEndProcessor__init_1 this p_jouter))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_process_0 (Fn [Long] Long) "ImageCache__m_process_0")
+(defn ImageCache__m_process_0 [this]
+  (let-do [l_progressCanvas 0l jret 0l jx 0l]
+    (set! l_progressCanvas (ProgressCanvasFactory__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_endIfPaintedSinceStart_0 l_progressCanvas))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass HTMLEndProcessor extends ImageCacheBase
+; jfield HTMLEndProcessor jouter
+; jouter HTMLEndProcessor ImageCache
+(def HTMLEndProcessor__sinit 0l)
+(register HTMLEndProcessor__clinit (Fn [] Long) "HTMLEndProcessor__clinit")
+(defn HTMLEndProcessor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= HTMLEndProcessor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! HTMLEndProcessor__sinit 1l)
+        (ignore (ImageCacheBase__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HTMLEndProcessor__initFields (Fn [Long] Long) "HTMLEndProcessor__initFields")
+(defn HTMLEndProcessor__initFields [this]
+  0l)
+(register HTMLEndProcessor__init_1 (Fn [Long Long] Long) "HTMLEndProcessor__init_1")
+(defn HTMLEndProcessor__init_1 [this p_jouter]
+  (let-do [jret 0l jx 0l]
+    (ignore (HTMLEndProcessor__uset_jouter this p_jouter))
+    (ignore (ImageCacheBase__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (HTMLEndProcessor__initFields this))
+        (set! jx 1l)))
+    jret))
+(register HTMLEndProcessor__new_1 (Fn [Long] Long) "HTMLEndProcessor__new_1")
+(defn HTMLEndProcessor__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (HTMLEndProcessor__clinit))
+    (set! this (jnew jcid_HTMLEndProcessor jsize_HTMLEndProcessor))
+    (ignore (HTMLEndProcessor__init_1 this p_jouter))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_process_0 (Fn [Long] Long) "ImageCache__m_process_0")
+(defn ImageCache__m_process_0 [this]
+  (let-do [l_size 0l l_progressCanvas 0l jret 0l jx 0l]
+    (set! l_size (jgetf_currentLayoutRequiredTotal (ImageCache__uget_gdResources this)))
+    (if (jt (jb (Long.= l_size 0l)))
+      (do
+        (set! l_progressCanvas (ProgressCanvasFactory__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_endIfPaintedSinceStart_0 l_progressCanvas))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))))
+      (when (jt (jb (Long.> (ImageCache__uget_totalLoaded this) (jidiv l_size 12l))))
+        (do
+          (set! l_progressCanvas (ProgressCanvasFactory__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_endIfPaintedSinceStart_0 l_progressCanvas))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (ImageCache__uset_endProcessor this (NotHTMLEndProcessor__new_1 this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass FirstProcessor extends ImageCacheBase
+; jfield FirstProcessor jouter
+; jouter FirstProcessor ImageCache
+(def FirstProcessor__sinit 0l)
+(register FirstProcessor__clinit (Fn [] Long) "FirstProcessor__clinit")
+(defn FirstProcessor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FirstProcessor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FirstProcessor__sinit 1l)
+        (ignore (ImageCacheBase__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FirstProcessor__initFields (Fn [Long] Long) "FirstProcessor__initFields")
+(defn FirstProcessor__initFields [this]
+  0l)
+(register FirstProcessor__init_1 (Fn [Long Long] Long) "FirstProcessor__init_1")
+(defn FirstProcessor__init_1 [this p_jouter]
+  (let-do [jret 0l jx 0l]
+    (ignore (FirstProcessor__uset_jouter this p_jouter))
+    (ignore (ImageCacheBase__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (FirstProcessor__initFields this))
+        (set! jx 1l)))
+    jret))
+(register FirstProcessor__new_1 (Fn [Long] Long) "FirstProcessor__new_1")
+(defn FirstProcessor__new_1 [p_jouter]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FirstProcessor__clinit))
+    (set! this (jnew jcid_FirstProcessor jsize_FirstProcessor))
+    (ignore (FirstProcessor__init_1 this p_jouter))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register ImageCache__m_process_0 (Fn [Long] Long) "ImageCache__m_process_0")
+(defn ImageCache__m_process_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_firstProcess_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

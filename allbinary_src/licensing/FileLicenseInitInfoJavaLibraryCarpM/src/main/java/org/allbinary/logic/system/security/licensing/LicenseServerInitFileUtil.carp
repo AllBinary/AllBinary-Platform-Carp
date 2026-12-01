@@ -1,0 +1,234 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security.licensing
+; jclass LicenseServerInitFileUtil extends Object
+; jfield LicenseServerInitFileUtil logUtil commonStrings NULL_OUTPUT_STREAM
+(def LicenseServerInitFileUtil__sinit 0l)
+(register LicenseServerInitFileUtil__clinit (Fn [] Long) "LicenseServerInitFileUtil__clinit")
+(defn LicenseServerInitFileUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= LicenseServerInitFileUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! LicenseServerInitFileUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LicenseServerInitFileUtil__initFields (Fn [Long] Long) "LicenseServerInitFileUtil__initFields")
+(defn LicenseServerInitFileUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (LicenseServerInitFileUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LicenseServerInitFileUtil__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LicenseServerInitFileUtil__uset_NULL_OUTPUT_STREAM this (SimpleFileUtil__s_nullOutputStream_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LicenseServerInitFileUtil__init_0 (Fn [Long] Long) "LicenseServerInitFileUtil__init_0")
+(defn LicenseServerInitFileUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (LicenseServerInitFileUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register LicenseServerInitFileUtil__new_0 (Fn [] Long) "LicenseServerInitFileUtil__new_0")
+(defn LicenseServerInitFileUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (LicenseServerInitFileUtil__clinit))
+    (set! this (jnew jcid_LicenseServerInitFileUtil jsize_LicenseServerInitFileUtil))
+    (ignore (LicenseServerInitFileUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register LicenseServerInitFileUtil__m_init_0 (Fn [Long] Long) "LicenseServerInitFileUtil__m_init_0")
+(defn LicenseServerInitFileUtil__m_init_0 [this]
+  (let-do [l_filePath 0l l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_filePath (jgetf_INITFILENAME (LicenseInitInfoUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setFilePath_1__hS (LicenseInitInfoUtil__s_getInstance_0) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (if (jt (jm_isFile_1__hS (FileFactory__s_getInstance_0) l_filePath))
+            (do
+              (ignore (jm_putF_3__hSOS (LicenseServerInitFileUtil__uget_logUtil this) (jr_str "Using Existing License File") this (jgetf_INIT (LicenseServerInitFileUtil__uget_commonStrings this))))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))
+            (do
+              (ignore (jm_write_0 this))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l)))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (LicenseServerInitFileUtil__uget_logUtil this) (jgetf_EXCEPTION (LicenseServerInitFileUtil__uget_commonStrings this)) this (jgetf_INIT (LicenseServerInitFileUtil__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register LicenseServerInitFileUtil__m_write_0 (Fn [Long] Long) "LicenseServerInitFileUtil__m_write_0")
+(defn LicenseServerInitFileUtil__m_write_0 [this]
+  (let-do [l_fileOutputStream 0l l_resourceUtil 0l l_filePath 0l l_inputStream 0l l_fileStreamFactory 0l l_b 0l l_index 0l l_e 0l jsave_N71670 0l jret 0l jx 0l]
+    (set! l_fileOutputStream (LicenseServerInitFileUtil__uget_NULL_OUTPUT_STREAM this))
+    (while (Long.= jx 0l)
+      (do
+        (set! l_resourceUtil (ResourceUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_filePath (jgetf_INITFILENAME (LicenseInitInfoUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_inputStream (jm_getResourceAsStream_1__hS l_resourceUtil l_filePath))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_putF_3__hSOS (LicenseServerInitFileUtil__uget_logUtil this) (jr_str "Writing Default License File") this (jgetf_INIT (LicenseServerInitFileUtil__uget_commonStrings this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileStreamFactory (FileStreamFactory__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_fileOutputStream (jm_getFileOutputStreamInstance_2__hSS l_fileStreamFactory (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) l_filePath))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_b 0l)
+            (set! l_index 0l)
+            (while (and (Long.= jx 0l) (jt 1l))
+              (do
+                (set! l_b (jm_read_0 l_inputStream))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (when (jt (jb (Long.= l_b -1l)))
+                    (set! jx 2l)))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_write_1__hI l_fileOutputStream l_b))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (set! l_index (ji (Long.+ l_index 1l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_putF_3__hSOS (LicenseServerInitFileUtil__uget_logUtil this) (jr_concat (jr_str "Wrote Bytes: ") (jr_strOfLong l_index)) this (jgetf_INIT (LicenseServerInitFileUtil__uget_commonStrings this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_flush_0 l_fileOutputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (LicenseServerInitFileUtil__uget_logUtil this) (jgetf_EXCEPTION (LicenseServerInitFileUtil__uget_commonStrings this)) this (jgetf_INIT (LicenseServerInitFileUtil__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N71670 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_fileOutputStream))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N71670)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

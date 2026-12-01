@@ -1,0 +1,182 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.communication.log
+; jclass XmlRpcRemoteLogClient extends XmlRpcAbeClient
+; jfield XmlRpcRemoteLogClient noCrypt
+(def XmlRpcRemoteLogClient__sinit 0l)
+(register XmlRpcRemoteLogClient__clinit (Fn [] Long) "XmlRpcRemoteLogClient__clinit")
+(defn XmlRpcRemoteLogClient__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= XmlRpcRemoteLogClient__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! XmlRpcRemoteLogClient__sinit 1l)
+        (ignore (XmlRpcAbeClient__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XmlRpcRemoteLogClient__initFields (Fn [Long] Long) "XmlRpcRemoteLogClient__initFields")
+(defn XmlRpcRemoteLogClient__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (XmlRpcRemoteLogClient__uset_noCrypt this (NoCrypt__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XmlRpcRemoteLogClient__init_1 (Fn [Long Long] Long) "XmlRpcRemoteLogClient__init_1")
+(defn XmlRpcRemoteLogClient__init_1 [this p_clientInfo]
+  (let-do [l_clientInfo 0l jret 0l jx 0l]
+    (set! l_clientInfo p_clientInfo)
+    (ignore (XmlRpcAbeClient__init_2 this l_clientInfo (jr_str "SSLLogServ.logUtil")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (XmlRpcRemoteLogClient__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XmlRpcRemoteLogClient__new_1 (Fn [Long] Long) "XmlRpcRemoteLogClient__new_1")
+(defn XmlRpcRemoteLogClient__new_1 [p_clientInfo]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (XmlRpcRemoteLogClient__clinit))
+    (set! this (jnew jcid_XmlRpcRemoteLogClient jsize_XmlRpcRemoteLogClient))
+    (ignore (XmlRpcRemoteLogClient__init_1 this p_clientInfo))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register XmlRpcRemoteLogClient__m_get_1__pO (Fn [Long Long] Long) "XmlRpcRemoteLogClient__m_get_1__pO")
+(defn XmlRpcRemoteLogClient__m_get_1__pO [this p_anyType]
+  (let-do [l_anyType 0l l_param 0l l_serverUrl 0l l_index 0l l_xmlRpcClient 0l l_hashtable 0l l_result 0l l_e 0l jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_param (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_serverUrl (jm_getLicenseServer_1__hI (XmlRpcRemoteLogClient__u_getClientInfo_0 this) (jm_getServer_0 this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index (jm_lastIndexOf_1__hS l_serverUrl (jr_str "/")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_serverUrl (jr_concat (jm_substring_2__hII l_serverUrl 0l (ji (Long.+ l_index 1l))) (jr_str "logservssl.php")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_xmlRpcClient (XmlRpcClient__new_1 l_serverUrl))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setClient_1__hO this l_xmlRpcClient))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setBasicAuthentication_2__hSS l_xmlRpcClient (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_hashtable l_anyType)
+            (ignore (jm_add_1__hO l_param l_hashtable))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_result (jm_executeWithCrypt_3__hUOO l_xmlRpcClient (jm_getRemoteMethod_0 this) l_param (XmlRpcRemoteLogClient__uget_noCrypt this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jr_println (jr_concat (jr_concat (jgetf_RESULT_ (CommonLabels__s_getInstance_0)) (jgetf_NEW_LINE (CommonSeps__s_getInstance_0))) (jm_toString_0 l_result))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_result)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (if (and (not (Long.= jexc 0l)) (jr_catch jcid_IOException))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jr_println (jr_str "IOException Trying Other Servers")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (if (jt (jnot (jm_startsWith_1__hU (jm_getMessage_0 l_e) (XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED this))))
+              (do
+                (set! jret (jm_tryAnother_1__hO this l_anyType))
+                (set! jx 1l))
+              (do
+                (ignore (jthrow (Exception__new_1 (XmlRpcRemoteLogClient__uget_HOST_NOT_RESOLVED_MSG this))))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))
+        (if (and (not (Long.= jexc 0l)) (jr_catch jcid_XmlRpcException))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (set! jret (jm_tryAnother_1__hO this l_anyType))
+            (set! jx 1l))
+          (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+            (do
+              (set! l_e jexc)
+              (set! jexc 0l)
+              (set! jret (jm_tryAnother_1__hO this l_anyType))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

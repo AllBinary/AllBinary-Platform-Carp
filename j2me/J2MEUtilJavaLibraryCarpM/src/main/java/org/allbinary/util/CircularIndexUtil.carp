@@ -1,0 +1,222 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.util
+; jclass CircularIndexUtil extends Object
+; jfield CircularIndexUtil index lastIndex size
+(def CircularIndexUtil__sinit 0l)
+(def CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL 0l)
+(register CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL (Fn [] Long) "CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL")
+(defn CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL []
+  (do
+    (ignore (CircularIndexUtil__clinit))
+    CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL))
+(register CircularIndexUtil__sset_NULL_CIRCULAR_INDEX_UTIL (Fn [Long] Long) "CircularIndexUtil__sset_NULL_CIRCULAR_INDEX_UTIL")
+(defn CircularIndexUtil__sset_NULL_CIRCULAR_INDEX_UTIL [v]
+  (do
+    (ignore (CircularIndexUtil__clinit))
+    (set! CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL v)
+    v))
+(register CircularIndexUtil__clinit (Fn [] Long) "CircularIndexUtil__clinit")
+(defn CircularIndexUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= CircularIndexUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! CircularIndexUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL (CircularIndexUtil__new_2 0l 0l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__initFields (Fn [Long] Long) "CircularIndexUtil__initFields")
+(defn CircularIndexUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (CircularIndexUtil__uset_index this 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CircularIndexUtil__uset_lastIndex this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CircularIndexUtil__uset_size this 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__init_2 (Fn [Long Long Long] Long) "CircularIndexUtil__init_2")
+(defn CircularIndexUtil__init_2 [this p_index p_size]
+  (let-do [l_index 0l l_size 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (set! l_size p_size)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CircularIndexUtil__initFields this))
+        (ignore (jm_setSize_1__hI this l_size))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setIndex_1__hI this l_index))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__new_2 (Fn [Long Long] Long) "CircularIndexUtil__new_2")
+(defn CircularIndexUtil__new_2 [p_index p_size]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (CircularIndexUtil__clinit))
+    (set! this (jnew jcid_CircularIndexUtil jsize_CircularIndexUtil))
+    (ignore (CircularIndexUtil__init_2 this p_index p_size))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__m_next_0 (Fn [Long] Long) "CircularIndexUtil__m_next_0")
+(defn CircularIndexUtil__m_next_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jb (not (Long.< (CircularIndexUtil__uget_index this) (CircularIndexUtil__uget_lastIndex this)))))
+      (ignore (CircularIndexUtil__uset_index this 0l))
+      (ignore (CircularIndexUtil__uset_index this (ji (Long.+ (CircularIndexUtil__uget_index this) 1l)))))
+    (set! jret (CircularIndexUtil__uget_index this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__m_previous_0 (Fn [Long] Long) "CircularIndexUtil__m_previous_0")
+(defn CircularIndexUtil__m_previous_0 [this]
+  (let-do [jret 0l jx 0l]
+    (if (jt (jb (Long.< (CircularIndexUtil__uget_index this) 1l)))
+      (ignore (CircularIndexUtil__uset_index this (CircularIndexUtil__uget_lastIndex this)))
+      (ignore (CircularIndexUtil__uset_index this (ji (Long.- (CircularIndexUtil__uget_index this) 1l)))))
+    (set! jret (CircularIndexUtil__uget_index this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__m_setIndex_1__pI (Fn [Long Long] Long) "CircularIndexUtil__m_setIndex_1__pI")
+(defn CircularIndexUtil__m_setIndex_1__pI [this p_index]
+  (let-do [l_index 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (when (jt (jb (Long.> l_index (CircularIndexUtil__uget_lastIndex this))))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (CircularIndexUtil__uset_index this l_index))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__m_getIndex_0 (Fn [Long] Long) "CircularIndexUtil__m_getIndex_0")
+(defn CircularIndexUtil__m_getIndex_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (CircularIndexUtil__uget_index this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__s_createInstance_1__pI (Fn [Long] Long) "CircularIndexUtil__s_createInstance_1__pI")
+(defn CircularIndexUtil__s_createInstance_1__pI [p_max]
+  (let-do [l_max 0l jret 0l jx 0l]
+    (ignore (CircularIndexUtil__clinit))
+    (set! l_max p_max)
+    (set! jret (CircularIndexUtil__new_2 0l l_max))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__s_createInstanceAt_2__pII (Fn [Long Long] Long) "CircularIndexUtil__s_createInstanceAt_2__pII")
+(defn CircularIndexUtil__s_createInstanceAt_2__pII [p_index p_max]
+  (let-do [l_index 0l l_max 0l jret 0l jx 0l]
+    (ignore (CircularIndexUtil__clinit))
+    (set! l_index p_index)
+    (set! l_max p_max)
+    (set! jret (CircularIndexUtil__new_2 l_index l_max))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__m_setSize_1__pI (Fn [Long Long] Long) "CircularIndexUtil__m_setSize_1__pI")
+(defn CircularIndexUtil__m_setSize_1__pI [this p_size]
+  (let-do [l_size 0l]
+    (set! l_size p_size)
+    (ignore (CircularIndexUtil__uset_size this l_size))
+    (ignore (CircularIndexUtil__uset_lastIndex this (ji (Long.- l_size 1l))))
+    (ignore (CircularIndexUtil__uset_index this 0l))
+    0l))
+(register CircularIndexUtil__m_getSize_0 (Fn [Long] Long) "CircularIndexUtil__m_getSize_0")
+(defn CircularIndexUtil__m_getSize_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (CircularIndexUtil__uget_size this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CircularIndexUtil__m_toString_0 (Fn [Long] Long) "CircularIndexUtil__m_toString_0")
+(defn CircularIndexUtil__m_toString_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jgetf_INDEX_LABEL (CommonLabels__s_getInstance_0))) (CircularIndexUtil__uget_index this)) (jr_str "lastIndex: ")) (CircularIndexUtil__uget_lastIndex this)) (jr_str "size: ")) (CircularIndexUtil__uget_size this))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,146 @@
+;
+; * 
+; * AllBinary Open License Version 1 
+; * Copyright (c) 2011 AllBinary 
+; *  
+; * By agreeing to this license you and any business entity you represent are 
+; * legally bound to the AllBinary Open License Version 1 legal agreement. 
+; *  
+; * You may obtain the AllBinary Open License Version 1 legal agreement from 
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository. 
+; *  
+; * Created By: Travis Berthelot 
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.business.user.commerce.inventory.order
+; jclass OrderProcessorUtil extends Object
+; jfield OrderProcessorUtil ORDER_PROCESSED
+(def OrderProcessorUtil__sinit 0l)
+(def OrderProcessorUtil__sv_instance 0l)
+(register OrderProcessorUtil__sget_instance (Fn [] Long) "OrderProcessorUtil__sget_instance")
+(defn OrderProcessorUtil__sget_instance []
+  (do
+    (ignore (OrderProcessorUtil__clinit))
+    OrderProcessorUtil__sv_instance))
+(register OrderProcessorUtil__sset_instance (Fn [Long] Long) "OrderProcessorUtil__sset_instance")
+(defn OrderProcessorUtil__sset_instance [v]
+  (do
+    (ignore (OrderProcessorUtil__clinit))
+    (set! OrderProcessorUtil__sv_instance v)
+    v))
+(register OrderProcessorUtil__clinit (Fn [] Long) "OrderProcessorUtil__clinit")
+(defn OrderProcessorUtil__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= OrderProcessorUtil__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! OrderProcessorUtil__sinit 1l)
+        (ignore (Object__clinit))
+        (set! OrderProcessorUtil__sv_instance (OrderProcessorUtil__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderProcessorUtil__initFields (Fn [Long] Long) "OrderProcessorUtil__initFields")
+(defn OrderProcessorUtil__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (OrderProcessorUtil__uset_ORDER_PROCESSED this (jr_str "Order Processed")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderProcessorUtil__init_0 (Fn [Long] Long) "OrderProcessorUtil__init_0")
+(defn OrderProcessorUtil__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (OrderProcessorUtil__initFields this))
+        (set! jx 1l)))
+    jret))
+(register OrderProcessorUtil__new_0 (Fn [] Long) "OrderProcessorUtil__new_0")
+(defn OrderProcessorUtil__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (OrderProcessorUtil__clinit))
+    (set! this (jnew jcid_OrderProcessorUtil jsize_OrderProcessorUtil))
+    (ignore (OrderProcessorUtil__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register OrderProcessorUtil__s_getInstance_0 (Fn [] Long) "OrderProcessorUtil__s_getInstance_0")
+(defn OrderProcessorUtil__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (OrderProcessorUtil__clinit))
+    (set! jret (OrderProcessorUtil__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register OrderProcessorUtil__m_process_2__pSO (Fn [Long Long Long] Long) "OrderProcessorUtil__m_process_2__pSO")
+(defn OrderProcessorUtil__m_process_2__pSO [this p_userName p_order]
+  (let-do [l_userName 0l l_order 0l l_orderItems 0l l_orderHistory 0l jret 0l jx 0l]
+    (set! l_userName p_userName)
+    (set! l_order p_order)
+    (set! l_orderItems (OrderItemsEntity__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_orderHistory (OrderHistoryEntity__new_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_setId_1__hS l_order (jm_getNext_0 (OrderIdGenerator__new_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_insert_2 l_orderItems l_userName (jr_strOf l_order)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_insert_2 l_orderHistory l_userName (jr_strOf l_order)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (OrderProcessorUtil__uget_ORDER_PROCESSED this))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

@@ -1,0 +1,544 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *   
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.io.file
+; jclass FileListFetcher extends Object
+; jfield FileListFetcher subDirectory
+(def FileListFetcher__sinit 0l)
+(def FileListFetcher__sv_instance 0l)
+(register FileListFetcher__sget_instance (Fn [] Long) "FileListFetcher__sget_instance")
+(defn FileListFetcher__sget_instance []
+  (do
+    (ignore (FileListFetcher__clinit))
+    FileListFetcher__sv_instance))
+(register FileListFetcher__sset_instance (Fn [Long] Long) "FileListFetcher__sset_instance")
+(defn FileListFetcher__sset_instance [v]
+  (do
+    (ignore (FileListFetcher__clinit))
+    (set! FileListFetcher__sv_instance v)
+    v))
+(register FileListFetcher__clinit (Fn [] Long) "FileListFetcher__clinit")
+(defn FileListFetcher__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FileListFetcher__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FileListFetcher__sinit 1l)
+        (ignore (Object__clinit))
+        (set! FileListFetcher__sv_instance (FileListFetcher__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__initFields (Fn [Long] Long) "FileListFetcher__initFields")
+(defn FileListFetcher__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (FileListFetcher__uset_subDirectory this (SubDirectory__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__init_0 (Fn [Long] Long) "FileListFetcher__init_0")
+(defn FileListFetcher__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (FileListFetcher__initFields this))
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__new_0 (Fn [] Long) "FileListFetcher__new_0")
+(defn FileListFetcher__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FileListFetcher__clinit))
+    (set! this (jnew jcid_FileListFetcher jsize_FileListFetcher))
+    (ignore (FileListFetcher__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__s_getInstance_0 (Fn [] Long) "FileListFetcher__s_getInstance_0")
+(defn FileListFetcher__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (FileListFetcher__clinit))
+    (set! jret (FileListFetcher__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__m_getFiles_1__pS (Fn [Long Long] Long) "FileListFetcher__m_getFiles_1__pS")
+(defn FileListFetcher__m_getFiles_1__pS [this p_path]
+  (let-do [l_path 0l l_files 0l l_e 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_files (jm_search_1__hU (FileListFetcher__uget_subDirectory this) (AbFile__s_createAbFile_1__hS l_path)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_files)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_printStackTrace_0 l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jr_println (jr_concat (jr_concat (jr_concat (jr_str "Error: ") (jr_strOf l_e)) (jr_str &(jr_cstr [10l 77l 115l 103l 58l 32l]))) (jm_getMessage_0 l_e))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__m_getFiles_2__pSA (Fn [Long Long Long] Long) "FileListFetcher__m_getFiles_2__pSA")
+(defn FileListFetcher__m_getFiles_2__pSA [this p_path p_includeExtensions]
+  (let-do [l_path 0l l_includeExtensions 0l l_includeExtensionBasicArrayList 0l l_size 0l l_index 0l jfirst_N69323 false l_visitorFileFilter 0l l_files 0l l_e 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_includeExtensions p_includeExtensions)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_includeExtensionBasicArrayList (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size (jr_alen l_includeExtensions))
+            (set! l_index 0l)
+            (set! jfirst_N69323 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N69323)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N69323 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_add_1__hS l_includeExtensionBasicArrayList (jr_aget l_includeExtensions l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_visitorFileFilter (VisitorFileFilter__new_1 (DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1 l_includeExtensionBasicArrayList)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_files (jm_search_2__hOU (FileListFetcher__uget_subDirectory this) l_visitorFileFilter (AbFile__s_createAbFile_1__hS l_path)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_files)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_printStackTrace_0 l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jr_println (jr_concat (jr_concat (jr_concat (jr_str "Error: ") (jr_strOf l_e)) (jr_str &(jr_cstr [10l 77l 115l 103l 58l 32l]))) (jm_getMessage_0 l_e))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__m_getFiles_2__pSS (Fn [Long Long Long] Long) "FileListFetcher__m_getFiles_2__pSS")
+(defn FileListFetcher__m_getFiles_2__pSS [this p_path p_includeExtension]
+  (let-do [l_path 0l l_includeExtension 0l l_includeExtensionBasicArrayList 0l l_visitorFileFilter 0l l_files 0l l_e 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_includeExtension p_includeExtension)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_includeExtensionBasicArrayList (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_includeExtensionBasicArrayList l_includeExtension))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_visitorFileFilter (VisitorFileFilter__new_1 (DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_1 l_includeExtensionBasicArrayList)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_files (jm_search_2__hOU (FileListFetcher__uget_subDirectory this) l_visitorFileFilter (AbFile__s_createAbFile_1__hS l_path)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_files)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_printStackTrace_0 l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jr_println (jr_concat (jr_concat (jr_concat (jr_str "Error: ") (jr_strOf l_e)) (jr_str &(jr_cstr [10l 77l 115l 103l 58l 32l]))) (jm_getMessage_0 l_e))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__m_getFiles_3__pSSS (Fn [Long Long Long Long] Long) "FileListFetcher__m_getFiles_3__pSSS")
+(defn FileListFetcher__m_getFiles_3__pSSS [this p_path p_pathIncludes p_includeExtension]
+  (let-do [l_path 0l l_pathIncludes 0l l_includeExtension 0l l_includeExtensionBasicArrayList 0l l_visitorFileFilter 0l l_files 0l l_e 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_pathIncludes p_pathIncludes)
+    (set! l_includeExtension p_includeExtension)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_includeExtensionBasicArrayList (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_includeExtensionBasicArrayList l_includeExtension))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_visitorFileFilter (VisitorFileFilter__new_1 (DirectoryOrIncludeFileExtensionBooleanFileVisitor__new_2 l_includeExtensionBasicArrayList l_pathIncludes)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_files (jm_search_2__hOU (FileListFetcher__uget_subDirectory this) l_visitorFileFilter (AbFile__s_createAbFile_1__hS l_path)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_files)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_printStackTrace_0 l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jr_println (jr_concat (jr_concat (jr_concat (jr_str "Error: ") (jr_strOf l_e)) (jr_str &(jr_cstr [10l 77l 115l 103l 58l 32l]))) (jm_getMessage_0 l_e))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__m_getTrackedFiles_2__pSA (Fn [Long Long Long] Long) "FileListFetcher__m_getTrackedFiles_2__pSA")
+(defn FileListFetcher__m_getTrackedFiles_2__pSA [this p_path p_includeExtensions]
+  (let-do [l_path 0l l_includeExtensions 0l l_includeExtensionBasicArrayList 0l l_size 0l l_index 0l jfirst_N70932 false l_visitorFileFilter 0l l_files 0l l_e 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_includeExtensions p_includeExtensions)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_includeExtensionBasicArrayList (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_size (jr_alen l_includeExtensions))
+            (set! l_index 0l)
+            (set! jfirst_N70932 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N70932)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N70932 false)
+                (when (not (jt (jb (Long.< l_index l_size))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_add_1__hS l_includeExtensionBasicArrayList (jr_aget l_includeExtensions l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_visitorFileFilter (VisitorFileFilter__new_1 (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1 l_includeExtensionBasicArrayList)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_files (jm_search_2__hOU (FileListFetcher__uget_subDirectory this) l_visitorFileFilter (AbFile__s_createAbFile_1__hS l_path)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_files)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_printStackTrace_0 l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jr_println (jr_concat (jr_concat (jr_concat (jr_str "Error: ") (jr_strOf l_e)) (jr_str &(jr_cstr [10l 77l 115l 103l 58l 32l]))) (jm_getMessage_0 l_e))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__m_getTrackedFiles_2__pSS (Fn [Long Long Long] Long) "FileListFetcher__m_getTrackedFiles_2__pSS")
+(defn FileListFetcher__m_getTrackedFiles_2__pSS [this p_path p_includeExtension]
+  (let-do [l_path 0l l_includeExtension 0l l_includeExtensionBasicArrayList 0l l_visitorFileFilter 0l l_files 0l l_e 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (set! l_includeExtension p_includeExtension)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_includeExtensionBasicArrayList (BasicArrayListD__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_add_1__hS l_includeExtensionBasicArrayList l_includeExtension))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_visitorFileFilter (VisitorFileFilter__new_1 (DirectoryOrIncludeFileExtensionAndTrackedBooleanFileVisitor__new_1 l_includeExtensionBasicArrayList)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_files (jm_search_2__hOU (FileListFetcher__uget_subDirectory this) l_visitorFileFilter (AbFile__s_createAbFile_1__hS l_path)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_files)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_printStackTrace_0 l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jr_println (jr_concat (jr_concat (jr_concat (jr_str "Error: ") (jr_strOf l_e)) (jr_str &(jr_cstr [10l 77l 115l 103l 58l 32l]))) (jm_getMessage_0 l_e))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FileListFetcher__m_getDirectories_1__pS (Fn [Long Long] Long) "FileListFetcher__m_getDirectories_1__pS")
+(defn FileListFetcher__m_getDirectories_1__pS [this p_path]
+  (let-do [l_path 0l l_visitorFileFilter 0l l_files 0l l_e 0l jret 0l jx 0l]
+    (set! l_path p_path)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_visitorFileFilter (VisitorFileFilter__new_1 (DirectoryBooleanFileVisitor__new_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_files (jm_search_2__hOU (FileListFetcher__uget_subDirectory this) l_visitorFileFilter (AbFile__s_createAbFile_1__hS l_path)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_files)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (jm_printStackTrace_0 l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jr_println (jr_concat (jr_concat (jr_concat (jr_str "Error: ") (jr_strOf l_e)) (jr_str &(jr_cstr [10l 77l 115l 103l 58l 32l]))) (jm_getMessage_0 l_e))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

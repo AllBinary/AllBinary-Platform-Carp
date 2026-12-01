@@ -1,0 +1,212 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.servlet
+; jclass MagicalImageServlet extends HttpServlet
+; jfield MagicalImageServlet logUtil commonStrings
+(def MagicalImageServlet__sinit 0l)
+(register MagicalImageServlet__clinit (Fn [] Long) "MagicalImageServlet__clinit")
+(defn MagicalImageServlet__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= MagicalImageServlet__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! MagicalImageServlet__sinit 1l)
+        (ignore (HttpServlet__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MagicalImageServlet__initFields (Fn [Long] Long) "MagicalImageServlet__initFields")
+(defn MagicalImageServlet__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (MagicalImageServlet__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MagicalImageServlet__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MagicalImageServlet__init_0 (Fn [Long] Long) "MagicalImageServlet__init_0")
+(defn MagicalImageServlet__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HttpServlet__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (MagicalImageServlet__initFields this))
+        (set! jx 1l)))
+    jret))
+(register MagicalImageServlet__new_0 (Fn [] Long) "MagicalImageServlet__new_0")
+(defn MagicalImageServlet__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (MagicalImageServlet__clinit))
+    (set! this (jnew jcid_MagicalImageServlet jsize_MagicalImageServlet))
+    (ignore (MagicalImageServlet__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register MagicalImageServlet__m_processRequest_2__pOO (Fn [Long Long Long] Long) "MagicalImageServlet__m_processRequest_2__pOO")
+(defn MagicalImageServlet__m_processRequest_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l l_inputStream 0l l_requestURI 0l l_file 0l l_outputStream 0l l_byteArray 0l l_e 0l jsave_N71279 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (set! l_inputStream 0l)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_init_1__hO (BlisketServletUtil__s_getInstance_0) l_request))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_requestURI (jm_getRequestURI_0 l_request))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_file (AbFile__s_createAbFile_1__hS (jr_concat (URLGLOBALS__s_getWebappPath_0) l_requestURI)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_inputStream (jm_getFileAnyWhere_1__hO (CloudStreamUtil__s_getInstance_0) l_file))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_outputStream (ByteArrayOutputStream__new_1 8000l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_byteArray (jm_getByteArray_3__hOOA (StreamUtil__s_getInstance_0) l_inputStream l_outputStream (jr_newArray 16384l)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_setContentType_1__hS l_response (jr_str "image/jpeg;charset=utf-8")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_write_1__hA (jm_getOutputStream_0 l_response) l_byteArray))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEWERROR (LogConfigTypeFactory__s_getInstance_0))))
+          (do
+            (ignore (jm_put_4__hSOSU (MagicalImageServlet__uget_logUtil this) (jgetf_EXCEPTION (MagicalImageServlet__uget_commonStrings this)) this (jr_str "processRequest()") l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jsave_N71279 jexc)
+        (set! jexc 0l)
+        (ignore (jm_close_1__hU (StreamUtil__s_getInstance_0) (jm_getOutputStream_0 l_response)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (when (jt (jnot (jm_close_1__hO (StreamUtil__s_getInstance_0) l_inputStream)))
+            (do
+              (ignore (jm_sendError_1__hU l_response (HttpServletResponse__sget_SC_NOT_FOUND)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (when (Long.= jx 0l)
+          (when (Long.= jexc 0l)
+            (set! jexc jsave_N71279)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MagicalImageServlet__m_doGet_2__pOO (Fn [Long Long Long] Long) "MagicalImageServlet__m_doGet_2__pOO")
+(defn MagicalImageServlet__m_doGet_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MagicalImageServlet__m_doPost_2__pOO (Fn [Long Long Long] Long) "MagicalImageServlet__m_doPost_2__pOO")
+(defn MagicalImageServlet__m_doPost_2__pOO [this p_request p_response]
+  (let-do [l_request 0l l_response 0l jret 0l jx 0l]
+    (set! l_request p_request)
+    (set! l_response p_response)
+    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register MagicalImageServlet__m_getServletInfo_0 (Fn [Long] Long) "MagicalImageServlet__m_getServletInfo_0")
+(defn MagicalImageServlet__m_getServletInfo_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jr_str "Serves Up Image From Local or Cloud"))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

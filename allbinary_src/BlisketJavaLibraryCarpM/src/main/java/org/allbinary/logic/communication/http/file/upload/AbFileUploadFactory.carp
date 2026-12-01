@@ -1,0 +1,238 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.communication.http.file.upload
+; jclass AbFileUploadFactory extends Object
+; jfield AbFileUploadFactory logUtil
+(def AbFileUploadFactory__sinit 0l)
+(def AbFileUploadFactory__sv_instance 0l)
+(register AbFileUploadFactory__sget_instance (Fn [] Long) "AbFileUploadFactory__sget_instance")
+(defn AbFileUploadFactory__sget_instance []
+  (do
+    (ignore (AbFileUploadFactory__clinit))
+    AbFileUploadFactory__sv_instance))
+(register AbFileUploadFactory__sset_instance (Fn [Long] Long) "AbFileUploadFactory__sset_instance")
+(defn AbFileUploadFactory__sset_instance [v]
+  (do
+    (ignore (AbFileUploadFactory__clinit))
+    (set! AbFileUploadFactory__sv_instance v)
+    v))
+(register AbFileUploadFactory__clinit (Fn [] Long) "AbFileUploadFactory__clinit")
+(defn AbFileUploadFactory__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbFileUploadFactory__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbFileUploadFactory__sinit 1l)
+        (ignore (Object__clinit))
+        (set! AbFileUploadFactory__sv_instance (AbFileUploadFactory__new_0))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileUploadFactory__initFields (Fn [Long] Long) "AbFileUploadFactory__initFields")
+(defn AbFileUploadFactory__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (AbFileUploadFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileUploadFactory__s_getInstance_0 (Fn [] Long) "AbFileUploadFactory__s_getInstance_0")
+(defn AbFileUploadFactory__s_getInstance_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (AbFileUploadFactory__clinit))
+    (set! jret (AbFileUploadFactory__sget_instance))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileUploadFactory__init_0 (Fn [Long] Long) "AbFileUploadFactory__init_0")
+(defn AbFileUploadFactory__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbFileUploadFactory__initFields this))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileUploadFactory__new_0 (Fn [] Long) "AbFileUploadFactory__new_0")
+(defn AbFileUploadFactory__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbFileUploadFactory__clinit))
+    (set! this (jnew jcid_AbFileUploadFactory jsize_AbFileUploadFactory))
+    (ignore (AbFileUploadFactory__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbFileUploadFactory__m_getFileItemStreamList_1__pO (Fn [Long Long] Long) "AbFileUploadFactory__m_getFileItemStreamList_1__pO")
+(defn AbFileUploadFactory__m_getFileItemStreamList_1__pO [this p_httpServletRequest]
+  (let-do [l_httpServletRequest 0l l_fileUpload 0l l_iterator 0l l_items 0l l_fileItemStream 0l l_fileItem 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_httpServletRequest p_httpServletRequest)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_fileUpload (AbFileUpload__new_1 (AbFileItemFactory__new_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_iterator (jm_getItemIterator_1__hO l_fileUpload l_httpServletRequest))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_items (ArrayList__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (while (and (Long.= jx 0l) (jt (jm_hasNext_0 l_iterator)))
+              (do
+                (set! l_fileItemStream (jm_next_0 l_iterator))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (HttpFileUploadUtil__s_log_1__hO l_fileItemStream))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! l_fileItem (AbFileItem__new_3 (jm_getName_0 l_fileItemStream) (jm_getFieldName_0 l_fileItemStream) (jm_getBytes_1__hO (FileItemUtil__s_getInstance_0) l_fileItemStream)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jm_add_1__hO l_items l_fileItem))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_items)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_HTTPERROR (LogConfigTypeFactory__s_getInstance_0))))
+            (do
+              (set! l_commonStrings (CommonStrings__s_getInstance_0))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jm_put_4__hSOSU (AbFileUploadFactory__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "get()") l_e))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l)))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbFileUploadFactory__m_getFileItemList_1__pO (Fn [Long Long] Long) "AbFileUploadFactory__m_getFileItemList_1__pO")
+(defn AbFileUploadFactory__m_getFileItemList_1__pO [this p_httpServletRequest]
+  (let-do [l_httpServletRequest 0l l_abFileUpload 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_httpServletRequest p_httpServletRequest)
+    (while (Long.= jx 0l)
+      (do
+        (set! l_abFileUpload (AbFileUpload__new_1 (AbFileItemFactory__new_0)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret (jm_parseRequest_1__hO l_abFileUpload l_httpServletRequest))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (set! l_commonStrings (CommonStrings__s_getInstance_0))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_HTTPERROR (LogConfigTypeFactory__s_getInstance_0))))
+              (do
+                (ignore (jm_put_4__hSOSU (AbFileUploadFactory__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jr_str "get()") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l))))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jthrow l_e))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

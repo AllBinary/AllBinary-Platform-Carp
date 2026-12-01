@@ -1,0 +1,149 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.automation.osgi
+; jclass DesktopBundle extends Object
+; jfield DesktopBundle bundle
+(def DesktopBundle__sinit 0l)
+(def DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME 0l)
+(register DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME (Fn [] Long) "DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME")
+(defn DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME []
+  (do
+    (ignore (DesktopBundle__clinit))
+    DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME))
+(register DesktopBundle__sset_DESKTOP_SYMBOLIC_NAME (Fn [Long] Long) "DesktopBundle__sset_DESKTOP_SYMBOLIC_NAME")
+(defn DesktopBundle__sset_DESKTOP_SYMBOLIC_NAME [v]
+  (do
+    (ignore (DesktopBundle__clinit))
+    (set! DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME v)
+    v))
+(register DesktopBundle__clinit (Fn [] Long) "DesktopBundle__clinit")
+(defn DesktopBundle__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= DesktopBundle__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! DesktopBundle__sinit 1l)
+        (ignore (Object__clinit))
+        (set! DesktopBundle__sv_DESKTOP_SYMBOLIC_NAME (jr_str "org.knopflerfish.bundle.desktop"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DesktopBundle__initFields (Fn [Long] Long) "DesktopBundle__initFields")
+(defn DesktopBundle__initFields [this]
+  0l)
+(register DesktopBundle__init_0 (Fn [Long] Long) "DesktopBundle__init_0")
+(defn DesktopBundle__init_0 [this]
+  (let-do [l_bundleContext 0l l_bundleArray 0l l_index 0l jfirst_N67271 false l_bundle 0l l_symbolicName 0l l_textJDialog 0l jret 0l jx 0l]
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (DesktopBundle__initFields this))
+        (set! l_bundleContext (InputAutomationBundleActivator__s_getBundleContext_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= l_bundleContext 0l))))
+        (do
+          (set! l_bundleArray (jm_getBundles_0 l_bundleContext))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N67271 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N67271)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N67271 false)
+                  (when (not (jt (jb (Long.< l_index (jr_alen l_bundleArray)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_bundle (jr_aget l_bundleArray l_index))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_symbolicName (jm_getSymbolicName_0 l_bundle))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (Long.= (jm_compareTo_1__hS l_symbolicName (DesktopBundle__sget_DESKTOP_SYMBOLIC_NAME)) 0l)))
+                      (ignore (DesktopBundle__uset_bundle this l_bundle))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (set! l_textJDialog (BasicTextJDialog__new_1 (jr_str "BundlContext is Null")))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_setVisible_1__hZ l_textJDialog 1l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register DesktopBundle__new_0 (Fn [] Long) "DesktopBundle__new_0")
+(defn DesktopBundle__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (DesktopBundle__clinit))
+    (set! this (jnew jcid_DesktopBundle jsize_DesktopBundle))
+    (ignore (DesktopBundle__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register DesktopBundle__m_start_0 (Fn [Long] Long) "DesktopBundle__m_start_0")
+(defn DesktopBundle__m_start_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_start_0 (DesktopBundle__uget_bundle this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

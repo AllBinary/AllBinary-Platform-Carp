@@ -1,0 +1,266 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.layer.hud.basic.health
+; jclass HealthHudWidget extends BasicHud implements PaintableInterface HealthListenerInterface
+; jfield HealthHudWidget healthScale animationInterface healthInterface max xArray gameTickTimeDelayHelper timeDelayHelper slowBeatTimeDelayHelper mediumBeatTimeDelayHelper fastBeatTimeDelayHelper
+(def HealthHudWidget__sinit 0l)
+(register HealthHudWidget__clinit (Fn [] Long) "HealthHudWidget__clinit")
+(defn HealthHudWidget__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= HealthHudWidget__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! HealthHudWidget__sinit 1l)
+        (ignore (BasicHud__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthHudWidget__initFields (Fn [Long] Long) "HealthHudWidget__initFields")
+(defn HealthHudWidget__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HealthHudWidget__uset_gameTickTimeDelayHelper this (GameTickTimeDelayHelperFactory__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__uset_timeDelayHelper this (NoTimeDelayHelper__sget_SINGLETON)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__uset_slowBeatTimeDelayHelper this (TimeDelayHelper__new_1 1280l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__uset_mediumBeatTimeDelayHelper this (TimeDelayHelper__new_1 640l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__uset_fastBeatTimeDelayHelper this (TimeDelayHelper__new_1 320l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthHudWidget__init_4 (Fn [Long Long Long Long Long] Long) "HealthHudWidget__init_4")
+(defn HealthHudWidget__init_4 [this p_animationInterface p_healthInterface p_location p_direction]
+  (let-do [l_animationInterface 0l l_healthInterface 0l l_location 0l l_direction 0l jret 0l jx 0l]
+    (set! l_animationInterface p_animationInterface)
+    (set! l_healthInterface p_healthInterface)
+    (set! l_location p_location)
+    (set! l_direction p_direction)
+    (ignore (BasicHud__init_4 this l_location l_direction 2l (jgetf_WHITE (BasicColorFactory__s_getInstance_0))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__initFields this))
+        (ignore (HealthHudWidget__uset_animationInterface this l_animationInterface))
+        (ignore (HealthHudWidget__uset_healthInterface this l_healthInterface))
+        (ignore (jm_addListener_1__hO (HealthHudWidget__uget_healthInterface this) this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__uset_healthScale this (ji (Long.+ (jidiv (jm_getMaxHealth_0 (HealthHudWidget__uget_healthInterface this)) 6l) 1l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_onHealthChange_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__uset_updateMaxWidth this (ji (Long.* (jm_getMaxHealth_0 l_healthInterface) 16l))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__uset_updateMaxHeight this 16l))
+        (ignore (HealthHudWidget__uset_xArray this (jr_newArray 30l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_update_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthHudWidget__new_4 (Fn [Long Long Long Long] Long) "HealthHudWidget__new_4")
+(defn HealthHudWidget__new_4 [p_animationInterface p_healthInterface p_location p_direction]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (HealthHudWidget__clinit))
+    (set! this (jnew jcid_HealthHudWidget jsize_HealthHudWidget))
+    (ignore (HealthHudWidget__init_4 this p_animationInterface p_healthInterface p_location p_direction))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register HealthHudWidget__m_update_0 (Fn [Long] Long) "HealthHudWidget__m_update_0")
+(defn HealthHudWidget__m_update_0 [this]
+  (let-do [l_index 0l jfirst_N70183 false jret 0l jx 0l]
+    (when (jt (jb (not (Long.= (HealthHudWidget__uget_xArray this) 0l))))
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N70183 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N70183)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N70183 false)
+            (when (not (jt (jb (Long.< l_index (jr_alen (HealthHudWidget__uget_xArray this))))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jr_aset (HealthHudWidget__uget_xArray this) l_index (ji (Long.+ (jm_getX_0 this) (ji (Long.* l_index 16l))))))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthHudWidget__m_setX_1__pI (Fn [Long Long] Long) "HealthHudWidget__m_setX_1__pI")
+(defn HealthHudWidget__m_setX_1__pI [this p_x]
+  (let-do [l_x 0l jret 0l jx 0l]
+    (set! l_x p_x)
+    (ignore (BasicHud__m_setX_1__hI this l_x))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_update_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthHudWidget__m_onHealthChange_0 (Fn [Long] Long) "HealthHudWidget__m_onHealthChange_0")
+(defn HealthHudWidget__m_onHealthChange_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (HealthHudWidget__uset_max this (jidiv (jm_getHealth_0 (HealthHudWidget__uget_healthInterface this)) (HealthHudWidget__uget_healthScale this))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (HealthHudWidget__uset_timeDelayHelper this (NoTimeDelayHelper__sget_SINGLETON)))
+        (when (jt (jb (and (jt (jb (not (Long.> (HealthHudWidget__uget_max this) 1l)))) (jt (jm_isAlive_0 (HealthHudWidget__uget_healthInterface this))))))
+          (do
+            (ignore (HealthHudWidget__uset_max this 1l))
+            (if (jt (jb (Long.> (ji (Long.- (HealthHudWidget__uget_healthScale this) (jm_getHealth_0 (HealthHudWidget__uget_healthInterface this)))) (jidiv (ji (Long.* (HealthHudWidget__uget_healthScale this) 2l)) 3l))))
+              (ignore (HealthHudWidget__uset_timeDelayHelper this (HealthHudWidget__uget_slowBeatTimeDelayHelper this)))
+              (if (jt (jb (Long.> (ji (Long.- (HealthHudWidget__uget_healthScale this) (jm_getHealth_0 (HealthHudWidget__uget_healthInterface this)))) (jidiv (HealthHudWidget__uget_healthScale this) 3l))))
+                (ignore (HealthHudWidget__uset_timeDelayHelper this (HealthHudWidget__uget_mediumBeatTimeDelayHelper this)))
+                (ignore (HealthHudWidget__uset_timeDelayHelper this (HealthHudWidget__uget_fastBeatTimeDelayHelper this)))))))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthHudWidget__m_paint_1__pO (Fn [Long Long] Long) "HealthHudWidget__m_paint_1__pO")
+(defn HealthHudWidget__m_paint_1__pO [this p_graphics]
+  (let-do [l_graphics 0l l_index 0l jfirst_N71174 false jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (ignore (jm_process_1__hO (HealthHudWidget__uget_myFontProcessor this) l_graphics))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_index 0l)
+        (set! jfirst_N71174 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N71174)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N71174 false)
+            (when (not (jt (jb (Long.< l_index (HealthHudWidget__uget_max this)))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (when (jt (jm_isTime_1__hL (HealthHudWidget__uget_timeDelayHelper this) (jgetf_startTime (HealthHudWidget__uget_gameTickTimeDelayHelper this))))
+                (do
+                  (ignore (jm_paintXY_3__hOII (HealthHudWidget__uget_animationInterface this) l_graphics (jr_aget (HealthHudWidget__uget_xArray this) l_index) (jm_getY_0 this)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l)))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register HealthHudWidget__m_paintThreed_1__pO (Fn [Long Long] Long) "HealthHudWidget__m_paintThreed_1__pO")
+(defn HealthHudWidget__m_paintThreed_1__pO [this p_graphics]
+  (let-do [l_graphics 0l]
+    (set! l_graphics p_graphics)
+    0l))
+

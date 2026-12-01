@@ -1,0 +1,363 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.logic.system.security.crypt.jcehelper
+; jclass AbBasicCrypt extends Object implements CryptInterface
+; jfield AbBasicCrypt cipher secretKey algorithm key
+(def AbBasicCrypt__sinit 0l)
+(register AbBasicCrypt__clinit (Fn [] Long) "AbBasicCrypt__clinit")
+(defn AbBasicCrypt__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= AbBasicCrypt__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! AbBasicCrypt__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbBasicCrypt__initFields (Fn [Long] Long) "AbBasicCrypt__initFields")
+(defn AbBasicCrypt__initFields [this]
+  0l)
+(register AbBasicCrypt__init_2 (Fn [Long Long Long] Long) "AbBasicCrypt__init_2")
+(defn AbBasicCrypt__init_2 [this p_algorithm p_key]
+  (let-do [l_algorithm 0l l_key 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (set! l_algorithm p_algorithm)
+    (set! l_key p_key)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbBasicCrypt__initFields this))
+        (while (Long.= jx 0l)
+          (do
+            (ignore (AbBasicCrypt__uset_algorithm this l_algorithm))
+            (ignore (AbBasicCrypt__uset_key this (jm_getBytes_0 l_key)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (jm_init_0 this))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)
+            (set! l_commonStrings (CommonStrings__s_getInstance_0))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (do
+                (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION l_commonStrings) this (jr_str "AbCrypt(alg,key)") l_e))
+                (when (not (Long.= jexc 0l))
+                  (do
+                    (set! jret 0l)
+                    (set! jx 1l)))))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbBasicCrypt__new_2 (Fn [Long Long] Long) "AbBasicCrypt__new_2")
+(defn AbBasicCrypt__new_2 [p_algorithm p_key]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (AbBasicCrypt__clinit))
+    (set! this (jnew jcid_AbBasicCrypt jsize_AbBasicCrypt))
+    (ignore (AbBasicCrypt__init_2 this p_algorithm p_key))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register AbBasicCrypt__m_init_0 (Fn [Long] Long) "AbBasicCrypt__m_init_0")
+(defn AbBasicCrypt__m_init_0 [this]
+  (let-do [l_sunJce 0l l_keySpec 0l l_keyFactory 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! l_sunJce (SunJCE__new_0))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (Security__s_addProvider_1__hO l_sunJce))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_keySpec (jm_getInstance_2__hSA (KeySpecFactory__s_getInstance_0) (AbBasicCrypt__uget_algorithm this) (AbBasicCrypt__uget_key this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_keyFactory (SecretKeyFactory__s_getInstance_1__hS (AbBasicCrypt__uget_algorithm this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (AbBasicCrypt__uset_secretKey this (jm_generateSecret_1__hO l_keyFactory l_keySpec)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (AbBasicCrypt__uset_cipher this (Cipher__s_getInstance_1__hS (AbBasicCrypt__uget_algorithm this))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (set! l_commonStrings (CommonStrings__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_str "init Failed") this (jgetf_INIT l_commonStrings) l_e))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbBasicCrypt__m_encrypt_1__pA (Fn [Long Long] Long) "AbBasicCrypt__m_encrypt_1__pA")
+(defn AbBasicCrypt__m_encrypt_1__pA [this p_array]
+  (let-do [l_array 0l l_ivArray 0l l_encrypted 0l l_result 0l l_index 0l jfirst_N67833 false jfirst_N67968 false l_e 0l jret 0l jx 0l]
+    (set! l_array p_array)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_init_2__hUO (AbBasicCrypt__uget_cipher this) (Cipher__sget_ENCRYPT_MODE) (AbBasicCrypt__uget_secretKey this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_ivArray (jm_getEncoded_0 (AbBasicCrypt__uget_secretKey this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_encrypted (jm_doFinal_1__hA (AbBasicCrypt__uget_cipher this) l_array))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_result (jr_newArray (ji (Long.+ (jr_alen l_ivArray) (jr_alen l_encrypted)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (PreLogUtil__s_put_3__hSOS (jr_concat (jr_str "ivArray Length: ") (jr_strOfLong (jr_alen l_ivArray))) this (jr_str "encrypt")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N67833 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N67833)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N67833 false)
+                (when (not (jt (jb (Long.< l_index (jr_alen l_ivArray)))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jr_aset l_result l_index (jr_aget l_ivArray l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N67968 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N67968)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N67968 false)
+                (when (not (jt (jb (Long.< l_index (jr_alen l_encrypted)))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jr_aset l_result (ji (Long.+ l_index (jr_alen l_ivArray))) (jr_aget l_encrypted l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_result)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_str "Encrypt Failed") this (jr_str "encrypt") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register AbBasicCrypt__m_decrypt_1__pA (Fn [Long Long] Long) "AbBasicCrypt__m_decrypt_1__pA")
+(defn AbBasicCrypt__m_decrypt_1__pA [this p_array]
+  (let-do [l_array 0l l_ivArray 0l l_index 0l jfirst_N68380 false l_result 0l jfirst_N68642 false l_decrypted 0l l_e 0l jret 0l jx 0l]
+    (set! l_array p_array)
+    (while (Long.= jx 0l)
+      (do
+        (ignore (jm_init_2__hUO (AbBasicCrypt__uget_cipher this) (Cipher__sget_DECRYPT_MODE) (AbBasicCrypt__uget_secretKey this)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_ivArray (jr_newArray 8l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index 0l)
+            (set! jfirst_N68380 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N68380)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N68380 false)
+                (when (not (jt (jb (Long.< l_index 8l))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jr_aset l_ivArray l_index (jr_aget l_array l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (PreLogUtil__s_put_3__hSOS (jr_concat (jr_str "ivArray Length: ") (jr_strOfLong (jr_alen l_ivArray))) this (jr_str "encrypt")))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_result (jr_newArray (ji (Long.- (jr_alen l_array) (jr_alen l_ivArray)))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_index (jr_alen l_ivArray))
+            (set! jfirst_N68642 true)
+            (while (Long.= jx 0l)
+              (do
+                (when (not jfirst_N68642)
+                  (set! l_index (ji (Long.+ l_index 1l))))
+                (set! jfirst_N68642 false)
+                (when (not (jt (jb (Long.< l_index (jr_alen l_array)))))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (ignore (jr_aset l_result (ji (Long.- l_index (jr_alen l_ivArray))) (jr_aget l_array l_index)))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))))))
+            (when (Long.= jx 2l) (set! jx 0l))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! l_decrypted (jm_doFinal_1__hA (AbBasicCrypt__uget_cipher this) l_result))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret l_result)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jr_str "decrypt Failed") this (jr_str "decrypt") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

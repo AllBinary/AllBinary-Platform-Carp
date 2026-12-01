@@ -1,0 +1,233 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.game.ag.ai.scroller
+; jclass FlockingAI extends BasicAI
+; jfield FlockingAI allowedDistance
+(def FlockingAI__sinit 0l)
+(register FlockingAI__clinit (Fn [] Long) "FlockingAI__clinit")
+(defn FlockingAI__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= FlockingAI__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! FlockingAI__sinit 1l)
+        (ignore (BasicAI__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FlockingAI__initFields (Fn [Long] Long) "FlockingAI__initFields")
+(defn FlockingAI__initFields [this]
+  0l)
+(register FlockingAI__init_3 (Fn [Long Long Long Long] Long) "FlockingAI__init_3")
+(defn FlockingAI__init_3 [this p_hashtable p_ownerLayerInterface p_gameInput]
+  (let-do [l_hashtable 0l l_ownerLayerInterface 0l l_gameInput 0l l_allowedDistance 0l jret 0l jx 0l]
+    (set! l_hashtable p_hashtable)
+    (set! l_ownerLayerInterface p_ownerLayerInterface)
+    (set! l_gameInput p_gameInput)
+    (ignore (BasicAI__init_2 this l_ownerLayerInterface l_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FlockingAI__initFields this))
+        (set! l_allowedDistance (jm_get_1__hU l_hashtable (BasePatrolAI__sget_MAX_DISTANCE)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FlockingAI__uset_allowedDistance this (jm_intValue_0 l_allowedDistance)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FlockingAI__new_3 (Fn [Long Long Long] Long) "FlockingAI__new_3")
+(defn FlockingAI__new_3 [p_hashtable p_ownerLayerInterface p_gameInput]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (FlockingAI__clinit))
+    (set! this (jnew jcid_FlockingAI jsize_FlockingAI))
+    (ignore (FlockingAI__init_3 this p_hashtable p_ownerLayerInterface p_gameInput))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register FlockingAI__m_processAI_1__pO (Fn [Long Long] Long) "FlockingAI__m_processAI_1__pO")
+(defn FlockingAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l l_maxDistance 0l l_farAllbinaryLayer 0l l_groupLayerManagerListener 0l l_list 0l l_size 0l l_allBinaryLayer 0l l_ownerLayerInterface 0l l_index 0l jfirst_N80771 false l_distance 0l jret 0l jx 0l]
+    (set! l_allBinaryLayerManager p_allBinaryLayerManager)
+    (set! l_maxDistance 0l)
+    (set! l_farAllbinaryLayer (AllBinaryLayer__sget_NULL_ALLBINARY_LAYER))
+    (set! l_groupLayerManagerListener (GroupLayerManagerListener__s_getInstance_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_list (jm_getList_1__hU l_groupLayerManagerListener (jgetf_ENEMY (BasicGroupFactory__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_size (jm_size_0 l_list))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_allBinaryLayer 0l)
+        (set! l_ownerLayerInterface 0l)
+        (set! l_index 0l)
+        (set! jfirst_N80771 true)
+        (while (Long.= jx 0l)
+          (do
+            (when (not jfirst_N80771)
+              (set! l_index (ji (Long.+ l_index 1l))))
+            (set! jfirst_N80771 false)
+            (when (not (jt (jb (Long.< l_index l_size))))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! l_allBinaryLayer (jm_get_1__hI l_list l_index))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (when (jt (jb (not (Long.= (jm_getType_0 l_allBinaryLayer) (WeaponLayer__s_getStaticType_0)))))
+                (do
+                  (set! l_distance (jm_getXYDistance_1__hO this l_allBinaryLayer))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (when (jt (jb (Long.> l_distance l_maxDistance)))
+                      (do
+                        (set! l_maxDistance l_distance)
+                        (set! l_farAllbinaryLayer l_allBinaryLayer)
+                        (when (jt (jb (Long.> l_distance (FlockingAI__uget_allowedDistance this))))
+                          (set! jx 2l))))))))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (jt (jb (Long.> l_maxDistance (FlockingAI__uget_allowedDistance this))))
+        (when (jt (jb (not (Long.= l_farAllbinaryLayer (AllBinaryLayer__sget_NULL_ALLBINARY_LAYER)))))
+          (do
+            (set! l_ownerLayerInterface (jm_getOwnerLayerInterface_0 this))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))
+            (when (Long.= jx 0l)
+              (if (jt (jb (Long.< (jm_getXP_0 l_farAllbinaryLayer) (jm_getXP_0 l_ownerLayerInterface))))
+                (do
+                  (ignore (jm_processKeyAI_1__hU this (Canvas__sget_LEFT)))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))
+                (if (jt (jb (Long.> (jm_getXP_0 l_farAllbinaryLayer) (jm_getXP_0 l_ownerLayerInterface))))
+                  (do
+                    (ignore (jm_processKeyAI_1__hU this (Canvas__sget_RIGHT)))
+                    (when (not (Long.= jexc 0l))
+                      (do
+                        (set! jret 0l)
+                        (set! jx 1l))))
+                  (if (jt (jb (Long.> (jm_getYP_0 l_farAllbinaryLayer) (jm_getYP_0 l_ownerLayerInterface))))
+                    (do
+                      (ignore (jm_processKeyAI_1__hU this (Canvas__sget_UP)))
+                      (when (not (Long.= jexc 0l))
+                        (do
+                          (set! jret 0l)
+                          (set! jx 1l))))
+                    (when (jt (jb (Long.< (jm_getYP_0 l_farAllbinaryLayer) (jm_getYP_0 l_ownerLayerInterface))))
+                      (do
+                        (ignore (jm_processKeyAI_1__hU this (Canvas__sget_DOWN)))
+                        (when (not (Long.= jexc 0l))
+                          (do
+                            (set! jret 0l)
+                            (set! jx 1l)))))))))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register FlockingAI__m_getXYDistance_1__pO (Fn [Long Long] Long) "FlockingAI__m_getXYDistance_1__pO")
+(defn FlockingAI__m_getXYDistance_1__pO [this p_allBinaryLayer]
+  (let-do [l_allBinaryLayer 0l l_ownerLayerInterface 0l l_xTotalDistance 0l l_yTotalDistance 0l l_mathUtil 0l l_totalDistance 0l jret 0l jx 0l]
+    (set! l_allBinaryLayer p_allBinaryLayer)
+    (set! l_ownerLayerInterface (jm_getOwnerLayerInterface_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_xTotalDistance (ji (Long.- (ji (Long.+ (jm_getXP_0 l_allBinaryLayer) (jm_getHalfWidth_0 l_allBinaryLayer))) (ji (Long.+ (jm_getXP_0 l_ownerLayerInterface) (jm_getHalfWidth_0 l_ownerLayerInterface))))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_yTotalDistance (ji (Long.- (ji (Long.+ (jm_getYP_0 l_allBinaryLayer) (jm_getHalfHeight_0 l_allBinaryLayer))) (ji (Long.+ (jm_getYP_0 l_ownerLayerInterface) (jm_getHalfHeight_0 l_ownerLayerInterface))))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_mathUtil (MathUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! l_totalDistance (ji (Long.+ (jm_abs_1__hI l_mathUtil l_xTotalDistance) (jm_abs_1__hI l_mathUtil l_yTotalDistance))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_totalDistance)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

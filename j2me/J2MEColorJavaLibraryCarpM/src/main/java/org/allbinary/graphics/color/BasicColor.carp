@@ -1,0 +1,260 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.graphics.color
+; jclass BasicColor extends Object
+; jfield BasicColor name value redComponent greenComponent blueComponent alphaComponent red green blue alpha
+(def BasicColor__sinit 0l)
+(register BasicColor__clinit (Fn [] Long) "BasicColor__clinit")
+(defn BasicColor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= BasicColor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! BasicColor__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__initFields (Fn [Long] Long) "BasicColor__initFields")
+(defn BasicColor__initFields [this]
+  0l)
+(register BasicColor__init_3 (Fn [Long Long Long Long] Long) "BasicColor__init_3")
+(defn BasicColor__init_3 [this p_alphaValue p_value p_name]
+  (let-do [l_alphaValue 0l l_value 0l l_name 0l l_tempValue 0l l_basicColorUtil 0l l_alphaInt 0l l_redInt 0l l_greenInt 0l l_blueInt 0l jret 0l jx 0l]
+    (set! l_alphaValue p_alphaValue)
+    (set! l_value p_value)
+    (set! l_name p_name)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicColor__initFields this))
+        (ignore (BasicColor__uset_name this l_name))
+        (set! l_tempValue 0l)
+        (set! l_basicColorUtil (BasicColorUtil__s_getInstance_0))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (if (jt (jgetf_isAlpha l_basicColorUtil))
+          (if (jt (jgetf_ffOpaque l_basicColorUtil))
+            (set! l_tempValue (Long.bit-or l_alphaValue l_value))
+            (set! l_tempValue (Long.bit-or 0l l_value)))
+          (set! l_tempValue l_value))
+        (set! l_alphaInt (Long.bit-and (jishr l_tempValue 24l) 255l))
+        (ignore (BasicColor__uset_alpha this (jr_i16 l_alphaInt)))
+        (ignore (BasicColor__uset_alphaComponent this (jd2f (jd (Double./ (jf (jd2f (jl2d l_alphaInt))) (jf (jd 255.0)))))))
+        (set! l_redInt (Long.bit-and (jishr l_tempValue 16l) 255l))
+        (ignore (BasicColor__uset_red this (jr_i16 l_redInt)))
+        (ignore (BasicColor__uset_redComponent this (jd2f (jd (Double./ (jf (jd2f (jl2d l_redInt))) (jf (jd 255.0)))))))
+        (set! l_greenInt (Long.bit-and (jishr l_tempValue 8l) 255l))
+        (ignore (BasicColor__uset_green this (jr_i16 l_greenInt)))
+        (ignore (BasicColor__uset_greenComponent this (jd2f (jd (Double./ (jf (jd2f (jl2d l_greenInt))) (jf (jd 255.0)))))))
+        (set! l_blueInt (Long.bit-and l_tempValue 255l))
+        (ignore (BasicColor__uset_blue this (jr_i16 l_blueInt)))
+        (ignore (BasicColor__uset_blueComponent this (jd2f (jd (Double./ (jf (jd2f (jl2d l_blueInt))) (jf (jd 255.0)))))))
+        (ignore (BasicColor__uset_value this l_tempValue))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__new_3 (Fn [Long Long Long] Long) "BasicColor__new_3")
+(defn BasicColor__new_3 [p_alphaValue p_value p_name]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (BasicColor__clinit))
+    (set! this (jnew jcid_BasicColor jsize_BasicColor))
+    (ignore (BasicColor__init_3 this p_alphaValue p_value p_name))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__m_intValue_0 (Fn [Long] Long) "BasicColor__m_intValue_0")
+(defn BasicColor__m_intValue_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicColor__uget_value this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__m_toInt_0 (Fn [Long] Long) "BasicColor__m_toInt_0")
+(defn BasicColor__m_toInt_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicColor__uget_value this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__m_toString_0 (Fn [Long] Long) "BasicColor__m_toString_0")
+(defn BasicColor__m_toString_0 [this]
+  (let-do [l_stringBuffer 0l jret 0l jx 0l]
+    (set! l_stringBuffer (StringMaker__new_0))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str "BasicColor: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str "Alpha: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendshort_1__hI l_stringBuffer (BasicColor__uget_alpha this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " Red: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendshort_1__hI l_stringBuffer (BasicColor__uget_red this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " Green: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendshort_1__hI l_stringBuffer (BasicColor__uget_green this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " Blue: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendshort_1__hI l_stringBuffer (BasicColor__uget_blue this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_append_1__hS l_stringBuffer (jr_str " Value: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendint_1__hI l_stringBuffer (BasicColor__uget_value this)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (jm_toString_0 l_stringBuffer))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__m_getName_0 (Fn [Long] Long) "BasicColor__m_getName_0")
+(defn BasicColor__m_getName_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicColor__uget_name this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__m_getRedComponent_0 (Fn [Long] Long) "BasicColor__m_getRedComponent_0")
+(defn BasicColor__m_getRedComponent_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicColor__uget_redComponent this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__m_getGreenComponent_0 (Fn [Long] Long) "BasicColor__m_getGreenComponent_0")
+(defn BasicColor__m_getGreenComponent_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicColor__uget_greenComponent this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__m_getBlueComponent_0 (Fn [Long] Long) "BasicColor__m_getBlueComponent_0")
+(defn BasicColor__m_getBlueComponent_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicColor__uget_blueComponent this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register BasicColor__m_getAlphaComponent_0 (Fn [Long] Long) "BasicColor__m_getAlphaComponent_0")
+(defn BasicColor__m_getAlphaComponent_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (BasicColor__uget_alphaComponent this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+

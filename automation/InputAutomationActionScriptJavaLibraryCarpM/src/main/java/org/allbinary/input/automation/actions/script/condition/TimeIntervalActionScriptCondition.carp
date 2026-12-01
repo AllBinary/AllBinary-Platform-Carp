@@ -1,0 +1,338 @@
+;
+; *
+; * AllBinary Open License Version 1
+; * Copyright (c) 2011 AllBinary
+; * 
+; * By agreeing to this license you and any business entity you represent are
+; * legally bound to the AllBinary Open License Version 1 legal agreement.
+; * 
+; * You may obtain the AllBinary Open License Version 1 legal agreement from
+; * AllBinary or the root directory of AllBinary's AllBinary Platform repository.
+; * 
+; * Created By: Travis Berthelot
+; *  
+; 
+; Generated Code Do Not Modify
+; jpackage org.allbinary.input.automation.actions.script.condition
+; jclass TimeIntervalActionScriptCondition extends BasicProfileActionScriptCondition implements TimeIntervalActionScriptConditionInterface
+; jfield TimeIntervalActionScriptCondition logUtil timeIntervalActionScriptConditionJPanel timeHelper
+(def TimeIntervalActionScriptCondition__sinit 0l)
+(def TimeIntervalActionScriptCondition__sv_NAME 0l)
+(register TimeIntervalActionScriptCondition__sget_NAME (Fn [] Long) "TimeIntervalActionScriptCondition__sget_NAME")
+(defn TimeIntervalActionScriptCondition__sget_NAME []
+  (do
+    (ignore (TimeIntervalActionScriptCondition__clinit))
+    TimeIntervalActionScriptCondition__sv_NAME))
+(register TimeIntervalActionScriptCondition__sset_NAME (Fn [Long] Long) "TimeIntervalActionScriptCondition__sset_NAME")
+(defn TimeIntervalActionScriptCondition__sset_NAME [v]
+  (do
+    (ignore (TimeIntervalActionScriptCondition__clinit))
+    (set! TimeIntervalActionScriptCondition__sv_NAME v)
+    v))
+(register TimeIntervalActionScriptCondition__clinit (Fn [] Long) "TimeIntervalActionScriptCondition__clinit")
+(defn TimeIntervalActionScriptCondition__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TimeIntervalActionScriptCondition__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TimeIntervalActionScriptCondition__sinit 1l)
+        (ignore (BasicProfileActionScriptCondition__clinit))
+        (set! TimeIntervalActionScriptCondition__sv_NAME (jr_str "Time Interval"))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__initFields (Fn [Long] Long) "TimeIntervalActionScriptCondition__initFields")
+(defn TimeIntervalActionScriptCondition__initFields [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (TimeIntervalActionScriptCondition__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__init_1 (Fn [Long Long] Long) "TimeIntervalActionScriptCondition__init_1")
+(defn TimeIntervalActionScriptCondition__init_1 [this p_node]
+  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N70347 false l_childNode 0l l_interval 0l jret 0l jx 0l]
+    (set! l_node p_node)
+    (ignore (BasicProfileActionScriptCondition__init_2 this (TimeIntervalActionScriptCondition__sget_NAME) l_node))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TimeIntervalActionScriptCondition__initFields this))
+        (set! l_actionNode (DomSearchHelper__s_getNode_2__hSU (TimeIntervalActionScriptConditionData__sget_NAME) (jm_getChildNodes_0 l_node)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (if (jt (jb (not (Long.= l_actionNode 0l))))
+        (do
+          (set! l_nodeList (jm_getChildNodes_0 l_actionNode))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! l_index 0l)
+              (set! jfirst_N70347 true)
+              (while (Long.= jx 0l)
+                (do
+                  (when (not jfirst_N70347)
+                    (set! l_index (ji (Long.+ l_index 1l))))
+                  (set! jfirst_N70347 false)
+                  (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! l_childNode (jm_item_1__hI l_nodeList l_index))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (TimeIntervalActionScriptConditionData__sget_TIME)) 0l)))
+                      (do
+                        (set! l_interval (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (ignore (jm_setTimeDelayHelper_1__hO this (TimeDelayHelper__new_1 (Integer__s_valueOfString_1 l_interval))))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l)))))
+                      (do
+                        (ignore (jthrow (Exception__new_1 (jr_str "Time Interval Action Script Condition Unknown Node"))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l)))))))
+              (when (Long.= jx 2l) (set! jx 0l))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l))))))
+        (do
+          (ignore (jthrow (Exception__new_1 (jr_str "Time Interval Action Script Condition Node Null"))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_init_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__new_1 (Fn [Long] Long) "TimeIntervalActionScriptCondition__new_1")
+(defn TimeIntervalActionScriptCondition__new_1 [p_node]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TimeIntervalActionScriptCondition__clinit))
+    (set! this (jnew jcid_TimeIntervalActionScriptCondition jsize_TimeIntervalActionScriptCondition))
+    (ignore (TimeIntervalActionScriptCondition__init_1 this p_node))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__init_0 (Fn [Long] Long) "TimeIntervalActionScriptCondition__init_0")
+(defn TimeIntervalActionScriptCondition__init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (BasicProfileActionScriptCondition__init_1 this (TimeIntervalActionScriptCondition__sget_NAME)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TimeIntervalActionScriptCondition__initFields this))
+        (ignore (jm_setTimeDelayHelper_1__hO this (TimeDelayHelper__new_1 0l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_init_0 this))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__new_0 (Fn [] Long) "TimeIntervalActionScriptCondition__new_0")
+(defn TimeIntervalActionScriptCondition__new_0 []
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TimeIntervalActionScriptCondition__clinit))
+    (set! this (jnew jcid_TimeIntervalActionScriptCondition jsize_TimeIntervalActionScriptCondition))
+    (ignore (TimeIntervalActionScriptCondition__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__m_init_0 (Fn [Long] Long) "TimeIntervalActionScriptCondition__m_init_0")
+(defn TimeIntervalActionScriptCondition__m_init_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (TimeIntervalActionScriptCondition__uset_timeIntervalActionScriptConditionJPanel this (TimeIntervalActionScriptConditionJPanel__new_1 this)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__m_showDialog_0 (Fn [Long] Long) "TimeIntervalActionScriptCondition__m_showDialog_0")
+(defn TimeIntervalActionScriptCondition__m_showDialog_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_setVisible_1__hZ (jm_getTimeIntervalActionJDialog_0 (TimeIntervalActionScriptCondition__uget_timeIntervalActionScriptConditionJPanel this)) 1l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__m_toHashMap_0 (Fn [Long] Long) "TimeIntervalActionScriptCondition__m_toHashMap_0")
+(defn TimeIntervalActionScriptCondition__m_toHashMap_0 [this]
+  (let-do [l_hashMap 0l jret 0l jx 0l]
+    (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_put_2__hSS l_hashMap (TimeIntervalActionScriptConditionData__sget_TIME) (jr_strOfLong (jgetf_delay (TimeIntervalActionScriptCondition__uget_timeHelper this)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_putF_3__hSOS (TimeIntervalActionScriptCondition__uget_logUtil this) (jr_concat (jr_str "HashMap: ") (jm_toString_0 l_hashMap)) this (jr_str "toHashMap()")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_hashMap)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__m_toXmlNode_1__pO (Fn [Long Long] Long) "TimeIntervalActionScriptCondition__m_toXmlNode_1__pO")
+(defn TimeIntervalActionScriptCondition__m_toXmlNode_1__pO [this p_document]
+  (let-do [l_document 0l l_node 0l jret 0l jx 0l]
+    (set! l_document p_document)
+    (set! l_node (BasicProfileActionScriptCondition__m_toXmlNode_1__hO this l_document))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (jm_appendChild_1__hU l_node (ModDomHelper__s_createNodeWithValueNodes_3__hOSO l_document (TimeIntervalActionScriptConditionData__sget_NAME) (jm_toHashMap_0 this))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret l_node)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__m_log_0 (Fn [Long] Long) "TimeIntervalActionScriptCondition__m_log_0")
+(defn TimeIntervalActionScriptCondition__m_log_0 [this]
+  (let-do [jret 0l jx 0l]
+    (ignore (jm_putF_3__hSOS (TimeIntervalActionScriptCondition__uget_logUtil this) (jr_concat (jr_str "Time Interval: ") (jr_strOfLong (jgetf_delay (TimeIntervalActionScriptCondition__uget_timeHelper this)))) this (jr_str "log")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__m_getTimeDelayHelper_0 (Fn [Long] Long) "TimeIntervalActionScriptCondition__m_getTimeDelayHelper_0")
+(defn TimeIntervalActionScriptCondition__m_getTimeDelayHelper_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (TimeIntervalActionScriptCondition__uget_timeHelper this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO (Fn [Long Long] Long) "TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO")
+(defn TimeIntervalActionScriptCondition__m_setTimeDelayHelper_1__pO [this p_timeHelper]
+  (let-do [l_timeHelper 0l]
+    (set! l_timeHelper p_timeHelper)
+    (ignore (TimeIntervalActionScriptCondition__uset_timeHelper this l_timeHelper))
+    0l))
+(register TimeIntervalActionScriptCondition__m_shouldProcess_1__pO (Fn [Long Long] Long) "TimeIntervalActionScriptCondition__m_shouldProcess_1__pO")
+(defn TimeIntervalActionScriptCondition__m_shouldProcess_1__pO [this p_frame]
+  (let-do [l_frame 0l l_timeHelper 0l jret 0l jx 0l]
+    (set! l_frame p_frame)
+    (set! l_timeHelper (jm_getTimeDelayHelper_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isTimeTNT_0 l_timeHelper))
+        (do
+          (ignore (jm_setStartTimeTNT_0 l_timeHelper))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (BasicProfileActionScriptCondition__m_shouldProcess_1__hO this l_frame))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+
