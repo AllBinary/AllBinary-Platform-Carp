@@ -13,14 +13,16 @@
 # carp --check exits 0 even when it reports errors, so the module fails on ANY output line other than the line
 # "Carp program loaded" the program prints at its end (macro-log), and also when that line is missing (carp stopped
 # before the end, for example on a parse error).
-# When the check passes, carp -b --generate-only writes the program's C (out/main.c), gcc (MinGW, CARP_GCC or the
+# When the check passes, CarpRunProgramPruner writes jprogram_run.carp (only the functions main reaches), carp -b
+# --generate-only writes its C (out/main.c), gcc (MinGW, CARP_GCC or the
 # AIOGnuCOBOL one) builds allbinary_carp_<artifact>_clinits.exe and it runs (CARP_RUN_TIMEOUT seconds, default 120):
 # every static initializer of the program, in class name order. A static initializer that leaves a Java exception is
 # reported ("Carp static initializer X__clinit left exception E", every such line goes to the build log) and the
 # exception is reset, so it does not fail the module (Tier 3, as GNU Awk, Ring and Hare); the run ends with "Carp static
 # initializers run: N (K left an exception)". A failed C output, a failed gcc, a nonzero run exit or a missing count line
 # fails the module. carp runs with +RTS -N1 -RTS (its parallel runtime is several times slower on a busy machine), the C
-# output also with -A1g (a 1 GB allocation area: about 40% less time, ~3.6 GB memory for a 9000 function program).
+# output also with -A256m (a larger allocation area: less GC time); both capped with -M3500m and the generator with -Xmx2g
+# (every process under 4 GB: a 14000 function program peaks at ~3.5 GB in carp -b, ~1.1 GB in cc1).
 # CARP_DIR (the folder with carp's core/) is taken from the environment, else it is the folder of the compiler's bin folder.
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
@@ -41,6 +43,7 @@ read -r -a compiler_flags <<< "$7"
 artifact="$8"
 fail_on_error="${9:-true}"
 generator="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/main/java/org/allbinary/converter/carp/CarpProgramGenerator.java"
+pruner="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/main/java/org/allbinary/converter/carp/CarpRunProgramPruner.java"
 loaded="Carp program loaded"
 
 if [ -z "${CARP_DIR:-}" ]; then
@@ -122,7 +125,7 @@ short_tree="$(mktemp -d /tmp/carpXXXXXX)"
 trap 'rm -rf "$short_tree"' EXIT
 cp -R "$tree/." "$short_tree/"
 cd "$short_tree" || exit 1
-generated="$(java "$generator" . jprogram.carp -clinits)" || { echo "$generated"; exit 1; }
+generated="$(java -Xmx2g "$generator" . jprogram.carp -clinits)" || { echo "$generated"; exit 1; }
 echo "$generated" | grep -v -E '^Carp program: (same name interface|a class of another package)' | head -60
 # The classes the program has, so an optional dependency adder adds only classes no file defines
 grep -h -o -E "^; j(class|interface) [A-Za-z0-9_\$]+" -r --include='*.carp' . | sed 's/^.* //' | sort -u > "$object_dir/defined.txt"
@@ -134,7 +137,7 @@ errors=0
 findings="$(echo "$generated" | grep -c -E '^Carp (missing class|unresolved|duplicate function|untranslated file):')"
 errors=$((errors + findings))
 # carp --check type checks every function (it exits 0 even on errors: every output line but the end marker is an error)
-output="$(timeout 3600 "$compiler" "${compiler_flags[@]}" jprogram.carp +RTS -N1 -RTS < /dev/null 2>&1 | tr -d '\r')"
+output="$(timeout 3600 "$compiler" "${compiler_flags[@]}" jprogram.carp +RTS -N1 -M3500m -RTS < /dev/null 2>&1 | tr -d '\r')"
 status=$?
 diagnostics="$(echo "$output" | grep -v -x -F "$loaded" | grep -v -E '^[[:space:]]*$')"
 diagnostic_count=0
@@ -156,7 +159,11 @@ if [ "$errors" = "0" ]; then
     # The C of the program, built and run: every static initializer
     gcc_exe="${CARP_GCC:-C:/AIOGnuCOBOL/mingw64/bin/gcc.exe}"
     exe="allbinary_carp_${artifact}_clinits.exe"
-    generate_output="$(timeout 3600 "$compiler" -b --generate-only jprogram.carp +RTS -N1 -A1g -RTS < /dev/null 2>&1 | tr -d '\r')"
+    # Only the functions main reaches (CarpRunProgramPruner: the C output time grows faster than the program)
+    pruned="$(java -Xmx2g "$pruner" jprogram.carp jprogram_run.carp 2>&1)"
+    echo "$pruned"
+    cp jprogram_run.carp "$object_dir/" 2>/dev/null
+    generate_output="$(timeout 3600 "$compiler" -b --generate-only jprogram_run.carp +RTS -N1 -A256m -M3500m -RTS < /dev/null 2>&1 | tr -d '\r')"
     generate_status=$?
     if [ "$generate_status" != "0" ] || [ ! -s out/main.c ]; then
         echo "$generate_output" | grep -v -x -F "$loaded" | head -40
