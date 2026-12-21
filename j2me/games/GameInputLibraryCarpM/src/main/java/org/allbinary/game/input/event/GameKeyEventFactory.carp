@@ -27,7 +27,8 @@
 (defn GameKeyEventFactory__sset_instance [v]
   (do
     (ignore (GameKeyEventFactory__clinit))
-    (set! GameKeyEventFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameKeyEventFactory__sv_instance v))
     v))
 (register GameKeyEventFactory__clinit (Fn [] Long) "GameKeyEventFactory__clinit")
 (defn GameKeyEventFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameKeyEventFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameKeyEventFactory__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GameKeyEventFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -185,8 +186,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameKeyEventFactory__m_getInstanceForKey_2__pOI (Fn [Long Long Long] Long) "GameKeyEventFactory__m_getInstanceForKey_2__pOI")
-(defn GameKeyEventFactory__m_getInstanceForKey_2__pOI [this p_anyType p_key]
+(register GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int (Fn [Long Long Long] Long) "GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int")
+(defn GameKeyEventFactory__m_getInstanceForKey_2__pOI__xGameKeyEventSourceInterface_int [this p_anyType p_key]
   (let-do [l_anyType 0l l_key 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! l_key p_key)
@@ -204,8 +205,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameKeyEventFactory__m_getInstanceForInput_2__pOO (Fn [Long Long Long] Long) "GameKeyEventFactory__m_getInstanceForInput_2__pOO")
-(defn GameKeyEventFactory__m_getInstanceForInput_2__pOO [this p_anyType p_input]
+(register GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input (Fn [Long Long Long] Long) "GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input")
+(defn GameKeyEventFactory__m_getInstanceForInput_2__pOO__xGameKeyEventSourceInterface_Input [this p_anyType p_input]
   (let-do [l_anyType 0l l_input 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! l_input p_input)

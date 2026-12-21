@@ -27,7 +27,8 @@
 (defn GameInputMotionEventProcessorAPI5__sset_instance [v]
   (do
     (ignore (GameInputMotionEventProcessorAPI5__clinit))
-    (set! GameInputMotionEventProcessorAPI5__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameInputMotionEventProcessorAPI5__sv_instance v))
     v))
 (register GameInputMotionEventProcessorAPI5__clinit (Fn [] Long) "GameInputMotionEventProcessorAPI5__clinit")
 (defn GameInputMotionEventProcessorAPI5__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameInputMotionEventProcessorAPI5__sinit 1l)
         (ignore (BaseGameInputMotionEventProcessor__clinit))
-        (set! GameInputMotionEventProcessorAPI5__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GameInputMotionEventProcessorAPI5__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -173,8 +174,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameInputMotionEventProcessorAPI5__m_process_1__pO (Fn [Long Long] Long) "GameInputMotionEventProcessorAPI5__m_process_1__pO")
-(defn GameInputMotionEventProcessorAPI5__m_process_1__pO [this p_motionEvent]
+(register GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent (Fn [Long Long] Long) "GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent")
+(defn GameInputMotionEventProcessorAPI5__m_process_1__pO__xMotionEvent [this p_motionEvent]
   (let-do [l_motionEvent 0l l_action 0l l_total 0l l_message 0l l_totalMinusOne 0l l_pointerIndex 0l jfirst_N71572 false l_pointerId 0l l_scalableListener 0l l_x 0l l_y 0l jfirst_N70985 false jfirst_N70406 false l_e 0l jret 0l jx 0l]
     (set! l_motionEvent p_motionEvent)
     (while (Long.= jx 0l)
@@ -187,7 +188,7 @@
             (set! l_total (jr_alen (GameInputMotionEventProcessorAPI5__uget_motionRecognizerArray this)))
             (if (jt (jb (Long.> l_total (jm_getPointerCount_0 l_motionEvent))))
               (do
-                (set! l_total (jm_getPointerCount_0 l_motionEvent))
+                (let [jo1 (jm_getPointerCount_0 l_motionEvent)] (when (Long.= jexc 0l) (set! l_total jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l)))
               (do

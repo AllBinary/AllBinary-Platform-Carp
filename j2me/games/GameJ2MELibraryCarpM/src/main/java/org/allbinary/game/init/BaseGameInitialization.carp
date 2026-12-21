@@ -27,7 +27,8 @@
 (defn BaseGameInitialization__sset_NULL_BASE_GAME_INITIALIZATION [v]
   (do
     (ignore (BaseGameInitialization__clinit))
-    (set! BaseGameInitialization__sv_NULL_BASE_GAME_INITIALIZATION v)
+    (when (Long.= jexc 0l)
+      (set! BaseGameInitialization__sv_NULL_BASE_GAME_INITIALIZATION v))
     v))
 (register BaseGameInitialization__clinit (Fn [] Long) "BaseGameInitialization__clinit")
 (defn BaseGameInitialization__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BaseGameInitialization__sinit 1l)
         (ignore (Object__clinit))
-        (set! BaseGameInitialization__sv_NULL_BASE_GAME_INITIALIZATION (BaseGameInitialization__new_2 (jr_newArray 0l) 0l))
+        (let [jo1 (BaseGameInitialization__new_2 (jr_newArray 0l) 0l)] (when (Long.= jexc 0l) (set! BaseGameInitialization__sv_NULL_BASE_GAME_INITIALIZATION jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -116,14 +117,14 @@
   (let-do [l_portion 0l]
     (set! l_portion p_portion)
     0l))
-(register BaseGameInitialization__m_initKeyMapping_2__pOI (Fn [Long Long Long] Long) "BaseGameInitialization__m_initKeyMapping_2__pOI")
-(defn BaseGameInitialization__m_initKeyMapping_2__pOI [this p_abeClientInformation p_portion]
+(register BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int (Fn [Long Long Long] Long) "BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int")
+(defn BaseGameInitialization__m_initKeyMapping_2__pOI__xAbeClientInformationInterface_int [this p_abeClientInformation p_portion]
   (let-do [l_abeClientInformation 0l l_portion 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_portion p_portion)
     (when (jt (jm_isChangedFeature_1__hU (ChangedGameFeatureListener__s_getInstance_0) (jgetf_INPUT_MAPPING (InputFeatureFactory__s_getInstance_0))))
       (do
-        (ignore (jm_init_1__hO (jm_getPersistentInputMappingInstance_0 (PlatformInputMappingFactory__s_getInstance_0)) l_abeClientInformation))
+        (ignore (jm_init_1__hO__xAbeClientInformationInterface (jm_getPersistentInputMappingInstance_0 (PlatformInputMappingFactory__s_getInstance_0)) l_abeClientInformation))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -147,8 +148,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BaseGameInitialization__m_init_3__pOOI (Fn [Long Long Long Long] Long) "BaseGameInitialization__m_init_3__pOOI")
-(defn BaseGameInitialization__m_init_3__pOOI [this p_abeClientInformation p_commandListener p_level]
+(register BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int (Fn [Long Long Long Long] Long) "BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int")
+(defn BaseGameInitialization__m_init_3__pOOI__xAbeClientInformationInterface_CommandListener_int [this p_abeClientInformation p_commandListener p_level]
   (let-do [l_abeClientInformation 0l l_commandListener 0l l_level 0l l_resourceLoadingLevelFactory 0l l_localPortion 0l l_progressCanvas 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_commandListener p_commandListener)
@@ -178,7 +179,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_initKeyMapping_2__hOI this l_abeClientInformation (jm_getPortion_0 this)))
+              (ignore (jm_initKeyMapping_2__hOI__xAbeClientInformationInterface_int this l_abeClientInformation (jm_getPortion_0 this)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

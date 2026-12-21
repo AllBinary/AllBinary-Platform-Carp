@@ -27,7 +27,8 @@
 (defn PlayerStateUtil__sset_instance [v]
   (do
     (ignore (PlayerStateUtil__clinit))
-    (set! PlayerStateUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PlayerStateUtil__sv_instance v))
     v))
 (register PlayerStateUtil__clinit (Fn [] Long) "PlayerStateUtil__clinit")
 (defn PlayerStateUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PlayerStateUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! PlayerStateUtil__sv_instance (PlayerStateUtil__new_0))
+        (let [jo1 (PlayerStateUtil__new_0)] (when (Long.= jexc 0l) (set! PlayerStateUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

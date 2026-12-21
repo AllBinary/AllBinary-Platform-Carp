@@ -27,7 +27,8 @@
 (defn ThreadPool__sset_ROOT_NAME [v]
   (do
     (ignore (ThreadPool__clinit))
-    (set! ThreadPool__sv_ROOT_NAME v)
+    (when (Long.= jexc 0l)
+      (set! ThreadPool__sv_ROOT_NAME v))
     v))
 (def ThreadPool__sv_NORMAL_PRIORITY 0l)
 (register ThreadPool__sget_NORMAL_PRIORITY (Fn [] Long) "ThreadPool__sget_NORMAL_PRIORITY")
@@ -39,7 +40,8 @@
 (defn ThreadPool__sset_NORMAL_PRIORITY [v]
   (do
     (ignore (ThreadPool__clinit))
-    (set! ThreadPool__sv_NORMAL_PRIORITY v)
+    (when (Long.= jexc 0l)
+      (set! ThreadPool__sv_NORMAL_PRIORITY v))
     v))
 (register ThreadPool__clinit (Fn [] Long) "ThreadPool__clinit")
 (defn ThreadPool__clinit []
@@ -53,7 +55,7 @@
         (set! ThreadPool__sinit 1l)
         (ignore (Object__clinit))
         (set! ThreadPool__sv_ROOT_NAME (jr_str "-PooledThread-"))
-        (set! ThreadPool__sv_NORMAL_PRIORITY (Thread__sget_NORM_PRIORITY))
+        (let [jo1 (Thread__sget_NORM_PRIORITY)] (when (Long.= jexc 0l) (set! ThreadPool__sv_NORMAL_PRIORITY jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -172,7 +174,7 @@
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_pooledThread (PooledThread__new_1 this))
+                    (let [jo1 (PooledThread__new_1 this)] (when (Long.= jexc 0l) (set! l_pooledThread jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -208,8 +210,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadPool__m_runTaskWithPriority_1__pO (Fn [Long Long] Long) "ThreadPool__m_runTaskWithPriority_1__pO")
-(defn ThreadPool__m_runTaskWithPriority_1__pO [this p_task]
+(register ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable (Fn [Long Long] Long) "ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable")
+(defn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable [this p_task]
   (let-do [l_task 0l l_size 0l l_runnable 0l l_lowerPriorityRunnable 0l l_index 0l jfirst_N71167 false jret 0l jx 0l]
     (set! l_task p_task)
     (when (jt (jnot (ThreadPool__uget_isAlive this)))
@@ -242,7 +244,7 @@
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_runnable (jm_get_1__hI (ThreadPool__uget_taskQueue this) l_index))
+                      (let [jo1 (jm_get_1__hI (ThreadPool__uget_taskQueue this) l_index)] (when (Long.= jexc 0l) (set! l_runnable jo1)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
@@ -258,20 +260,20 @@
           (when (Long.= jx 0l)
             (if (jt (jb (Long.= l_lowerPriorityRunnable (jgetf_NULL_PRIORITY_RUNNABLE (ThreadPool__uget_threadObjectUtil this)))))
               (do
-                (ignore (jm_add_1__hO (ThreadPool__uget_taskQueue this) l_task))
+                (ignore (jm_add_1__hO__xPriorityRunnable (ThreadPool__uget_taskQueue this) l_task))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l))))
               (do
-                (set! l_index (jm_indexOf_1__hO (ThreadPool__uget_taskQueue this) l_lowerPriorityRunnable))
+                (set! l_index (jm_indexOf_1__hO__xPriorityRunnable (ThreadPool__uget_taskQueue this) l_lowerPriorityRunnable))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l)))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_addAt_2__hIO (ThreadPool__uget_taskQueue this) l_index l_task))
+                    (ignore (jm_addAt_2__hIO__xint_PriorityRunnable (ThreadPool__uget_taskQueue this) l_index l_task))
                     (when (not (Long.= jexc 0l))
                       (do
                         (set! jret 0l)
@@ -288,8 +290,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadPool__m_runTask_1__pO (Fn [Long Long] Long) "ThreadPool__m_runTask_1__pO")
-(defn ThreadPool__m_runTask_1__pO [this p_task]
+(register ThreadPool__m_runTask_1__pO__xRunnable (Fn [Long Long] Long) "ThreadPool__m_runTask_1__pO__xRunnable")
+(defn ThreadPool__m_runTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l jret 0l jx 0l]
     (set! l_task p_task)
     (when (jt (jnot (ThreadPool__uget_isAlive this)))
@@ -302,7 +304,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_task 0l))))
         (do
-          (ignore (jm_add_1__hO (ThreadPool__uget_taskQueue this) l_task))
+          (ignore (jm_add_1__hO__xRunnable (ThreadPool__uget_taskQueue this) l_task))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -322,7 +324,7 @@
 (register ThreadPool__m_getTask_0 (Fn [Long] Long) "ThreadPool__m_getTask_0")
 (defn ThreadPool__m_getTask_0 [this]
   (let-do [l_runnable 0l jret 0l jx 0l]
-    (while (and (Long.= jx 0l) (jt (jb (Long.= (jm_size_0 (ThreadPool__uget_taskQueue this)) 0l))))
+    (while (and (Long.= jx 0l) (jt (jb (Long.= (jm_size_0 (ThreadPool__uget_taskQueue this)) 0l))) (Long.= jexc 0l))
       (do
         (when (jt (jnot (ThreadPool__uget_isAlive this)))
           (do
@@ -452,13 +454,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadPool__m_startTask_1__pO (Fn [Long Long] Long) "ThreadPool__m_startTask_1__pO")
-(defn ThreadPool__m_startTask_1__pO [this p_task]
+(register ThreadPool__m_startTask_1__pO__xRunnable (Fn [Long Long] Long) "ThreadPool__m_startTask_1__pO__xRunnable")
+(defn ThreadPool__m_startTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l]
     (set! l_task p_task)
     0l))
-(register ThreadPool__m_completedTask_1__pO (Fn [Long Long] Long) "ThreadPool__m_completedTask_1__pO")
-(defn ThreadPool__m_completedTask_1__pO [this p_task]
+(register ThreadPool__m_completedTask_1__pO__xRunnable (Fn [Long Long] Long) "ThreadPool__m_completedTask_1__pO__xRunnable")
+(defn ThreadPool__m_completedTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l]
     (set! l_task p_task)
     0l))

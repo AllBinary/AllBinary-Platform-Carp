@@ -26,7 +26,8 @@
 (defn InGameMenuBehavior__sset_instanceC [v]
   (do
     (ignore (InGameMenuBehavior__clinit))
-    (set! InGameMenuBehavior__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! InGameMenuBehavior__sv_instanceC v))
     v))
 (register InGameMenuBehavior__clinit (Fn [] Long) "InGameMenuBehavior__clinit")
 (defn InGameMenuBehavior__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! InGameMenuBehavior__sinit 1l)
         (ignore (BaseMenuBehavior__clinit))
-        (set! InGameMenuBehavior__sv_instanceC (InGameMenuBehavior__new_0))
+        (let [jo1 (InGameMenuBehavior__new_0)] (when (Long.= jexc 0l) (set! InGameMenuBehavior__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,12 +86,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO (Fn [Long Long Long] Long) "InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO")
-(defn InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO [this p_allBinaryGameCanvas p_displayChangeEvent]
+(register InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO__xAllBinaryGameCanvas_DisplayChangeEvent (Fn [Long Long Long] Long) "InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO__xAllBinaryGameCanvas_DisplayChangeEvent")
+(defn InGameMenuBehavior__m_onDisplayChangeEvent_2__pOO__xAllBinaryGameCanvas_DisplayChangeEvent [this p_allBinaryGameCanvas p_displayChangeEvent]
   (let-do [l_allBinaryGameCanvas 0l l_displayChangeEvent 0l jret 0l jx 0l]
     (set! l_allBinaryGameCanvas p_allBinaryGameCanvas)
     (set! l_displayChangeEvent p_displayChangeEvent)
-    (ignore (jm_updateMenuFromEvent_1__hO l_allBinaryGameCanvas l_displayChangeEvent))
+    (ignore (jm_updateMenuFromEvent_1__hO__xDisplayChangeEvent l_allBinaryGameCanvas l_displayChangeEvent))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -100,11 +101,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InGameMenuBehavior__m_initSpecialPaint_1__pO (Fn [Long Long] Long) "InGameMenuBehavior__m_initSpecialPaint_1__pO")
-(defn InGameMenuBehavior__m_initSpecialPaint_1__pO [this p_allBinaryGameCanvas]
+(register InGameMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas (Fn [Long Long] Long) "InGameMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas")
+(defn InGameMenuBehavior__m_initSpecialPaint_1__pO__xAllBinaryGameCanvas [this p_allBinaryGameCanvas]
   (let-do [l_allBinaryGameCanvas 0l jret 0l jx 0l]
     (set! l_allBinaryGameCanvas p_allBinaryGameCanvas)
-    (ignore (jm_setNonBotPaintableP_1__hO l_allBinaryGameCanvas (GameCanvasNonBotPaintable__new_1 l_allBinaryGameCanvas)))
+    (ignore (jm_setNonBotPaintableP_1__hO__xGameCanvasNonBotPaintable l_allBinaryGameCanvas (GameCanvasNonBotPaintable__new_1 l_allBinaryGameCanvas)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -114,22 +115,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InGameMenuBehavior__m_initMenu_1__pO (Fn [Long Long] Long) "InGameMenuBehavior__m_initMenu_1__pO")
-(defn InGameMenuBehavior__m_initMenu_1__pO [this p_allBinaryGameCanvas]
-  (let-do [l_allBinaryGameCanvas 0l jret 0l jx 0l]
-    (set! l_allBinaryGameCanvas p_allBinaryGameCanvas)
-    (ignore (jm_initMenu2_0 l_allBinaryGameCanvas))
-    (when (not (Long.= jexc 0l))
-      (do
-        (set! jret 0l)
-        (set! jx 1l)))
-    (when (Long.= jx 0l)
-      (do
-        (set! jret 0l)
-        (set! jx 1l)))
-    jret))
-(register InGameMenuBehavior__m_updateMenu_1__pO (Fn [Long Long] Long) "InGameMenuBehavior__m_updateMenu_1__pO")
-(defn InGameMenuBehavior__m_updateMenu_1__pO [this p_allBinaryGameCanvas]
+(register InGameMenuBehavior__m_initMenu_1__pO__xAllBinaryGameCanvas (Fn [Long Long] Long) "InGameMenuBehavior__m_initMenu_1__pO__xAllBinaryGameCanvas")
+(defn InGameMenuBehavior__m_initMenu_1__pO__xAllBinaryGameCanvas [this p_allBinaryGameCanvas]
   (let-do [l_allBinaryGameCanvas 0l jret 0l jx 0l]
     (set! l_allBinaryGameCanvas p_allBinaryGameCanvas)
     (ignore (jm_initMenu2_0 l_allBinaryGameCanvas))
@@ -142,8 +129,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InGameMenuBehavior__m_popupMenu_1__pO (Fn [Long Long] Long) "InGameMenuBehavior__m_popupMenu_1__pO")
-(defn InGameMenuBehavior__m_popupMenu_1__pO [this p_allBinaryGameCanvas]
+(register InGameMenuBehavior__m_updateMenu_1__pO__xAllBinaryGameCanvas (Fn [Long Long] Long) "InGameMenuBehavior__m_updateMenu_1__pO__xAllBinaryGameCanvas")
+(defn InGameMenuBehavior__m_updateMenu_1__pO__xAllBinaryGameCanvas [this p_allBinaryGameCanvas]
+  (let-do [l_allBinaryGameCanvas 0l jret 0l jx 0l]
+    (set! l_allBinaryGameCanvas p_allBinaryGameCanvas)
+    (ignore (jm_initMenu2_0 l_allBinaryGameCanvas))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register InGameMenuBehavior__m_popupMenu_1__pO__xAllBinaryGameCanvas (Fn [Long Long] Long) "InGameMenuBehavior__m_popupMenu_1__pO__xAllBinaryGameCanvas")
+(defn InGameMenuBehavior__m_popupMenu_1__pO__xAllBinaryGameCanvas [this p_allBinaryGameCanvas]
   (let-do [l_allBinaryGameCanvas 0l jret 0l jx 0l]
     (set! l_allBinaryGameCanvas p_allBinaryGameCanvas)
     (ignore (jm_popupMenu2_0 l_allBinaryGameCanvas))
@@ -156,8 +157,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InGameMenuBehavior__m_closeMenu_1__pO (Fn [Long Long] Long) "InGameMenuBehavior__m_closeMenu_1__pO")
-(defn InGameMenuBehavior__m_closeMenu_1__pO [this p_allBinaryGameCanvas]
+(register InGameMenuBehavior__m_closeMenu_1__pO__xAllBinaryGameCanvas (Fn [Long Long] Long) "InGameMenuBehavior__m_closeMenu_1__pO__xAllBinaryGameCanvas")
+(defn InGameMenuBehavior__m_closeMenu_1__pO__xAllBinaryGameCanvas [this p_allBinaryGameCanvas]
   (let-do [l_allBinaryGameCanvas 0l jret 0l jx 0l]
     (set! l_allBinaryGameCanvas p_allBinaryGameCanvas)
     (ignore (jm_closeMenu2_0 l_allBinaryGameCanvas))

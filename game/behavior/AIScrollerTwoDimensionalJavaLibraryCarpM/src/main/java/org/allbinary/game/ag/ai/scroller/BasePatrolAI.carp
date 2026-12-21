@@ -27,7 +27,8 @@
 (defn BasePatrolAI__sset_MAX_DISTANCE [v]
   (do
     (ignore (BasePatrolAI__clinit))
-    (set! BasePatrolAI__sv_MAX_DISTANCE v)
+    (when (Long.= jexc 0l)
+      (set! BasePatrolAI__sv_MAX_DISTANCE v))
     v))
 (def BasePatrolAI__sv_DIRECTION_ARRAY 0l)
 (register BasePatrolAI__sget_DIRECTION_ARRAY (Fn [] Long) "BasePatrolAI__sget_DIRECTION_ARRAY")
@@ -39,7 +40,8 @@
 (defn BasePatrolAI__sset_DIRECTION_ARRAY [v]
   (do
     (ignore (BasePatrolAI__clinit))
-    (set! BasePatrolAI__sv_DIRECTION_ARRAY v)
+    (when (Long.= jexc 0l)
+      (set! BasePatrolAI__sv_DIRECTION_ARRAY v))
     v))
 (def BasePatrolAI__sv_FIRING_DISTANCE 0l)
 (register BasePatrolAI__sget_FIRING_DISTANCE (Fn [] Long) "BasePatrolAI__sget_FIRING_DISTANCE")
@@ -51,7 +53,8 @@
 (defn BasePatrolAI__sset_FIRING_DISTANCE [v]
   (do
     (ignore (BasePatrolAI__clinit))
-    (set! BasePatrolAI__sv_FIRING_DISTANCE v)
+    (when (Long.= jexc 0l)
+      (set! BasePatrolAI__sv_FIRING_DISTANCE v))
     v))
 (def BasePatrolAI__sv_SPEED 0l)
 (register BasePatrolAI__sget_SPEED (Fn [] Long) "BasePatrolAI__sget_SPEED")
@@ -63,7 +66,8 @@
 (defn BasePatrolAI__sset_SPEED [v]
   (do
     (ignore (BasePatrolAI__clinit))
-    (set! BasePatrolAI__sv_SPEED v)
+    (when (Long.= jexc 0l)
+      (set! BasePatrolAI__sv_SPEED v))
     v))
 (register BasePatrolAI__clinit (Fn [] Long) "BasePatrolAI__clinit")
 (defn BasePatrolAI__clinit []
@@ -76,10 +80,10 @@
       (do
         (set! BasePatrolAI__sinit 1l)
         (ignore (BasicAI__clinit))
-        (set! BasePatrolAI__sv_MAX_DISTANCE (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 2l))
-        (set! BasePatrolAI__sv_DIRECTION_ARRAY (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 3l))
-        (set! BasePatrolAI__sv_FIRING_DISTANCE (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 4l))
-        (set! BasePatrolAI__sv_SPEED (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 5l))
+        (let [jo1 (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 2l)] (when (Long.= jexc 0l) (set! BasePatrolAI__sv_MAX_DISTANCE jo1)))
+        (let [jo2 (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 3l)] (when (Long.= jexc 0l) (set! BasePatrolAI__sv_DIRECTION_ARRAY jo2)))
+        (let [jo3 (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 4l)] (when (Long.= jexc 0l) (set! BasePatrolAI__sv_FIRING_DISTANCE jo3)))
+        (let [jo4 (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 5l)] (when (Long.= jexc 0l) (set! BasePatrolAI__sv_SPEED jo4)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

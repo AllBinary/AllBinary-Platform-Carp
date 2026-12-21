@@ -26,7 +26,8 @@
 (defn RectangleFactory__sset_SINGLETON [v]
   (do
     (ignore (RectangleFactory__clinit))
-    (set! RectangleFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! RectangleFactory__sv_SINGLETON v))
     v))
 (def RectangleFactory__sv_ARRAY_OF_ARRAYS 0l)
 (register RectangleFactory__sget_ARRAY_OF_ARRAYS (Fn [] Long) "RectangleFactory__sget_ARRAY_OF_ARRAYS")
@@ -38,7 +39,8 @@
 (defn RectangleFactory__sset_ARRAY_OF_ARRAYS [v]
   (do
     (ignore (RectangleFactory__clinit))
-    (set! RectangleFactory__sv_ARRAY_OF_ARRAYS v)
+    (when (Long.= jexc 0l)
+      (set! RectangleFactory__sv_ARRAY_OF_ARRAYS v))
     v))
 (register RectangleFactory__clinit (Fn [] Long) "RectangleFactory__clinit")
 (defn RectangleFactory__clinit []
@@ -51,8 +53,8 @@
       (do
         (set! RectangleFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! RectangleFactory__sv_SINGLETON (Rectangle__new_3 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) 0l 0l))
-        (set! RectangleFactory__sv_ARRAY_OF_ARRAYS (jr_newArray2 0l 0l))
+        (let [jo1 (Rectangle__new_3 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) 0l 0l)] (when (Long.= jexc 0l) (set! RectangleFactory__sv_SINGLETON jo1)))
+        (let [jo2 (jr_newArray2 0l 0l)] (when (Long.= jexc 0l) (set! RectangleFactory__sv_ARRAY_OF_ARRAYS jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

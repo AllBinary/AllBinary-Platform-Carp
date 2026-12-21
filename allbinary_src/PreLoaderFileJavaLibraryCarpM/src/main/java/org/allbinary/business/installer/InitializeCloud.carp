@@ -27,7 +27,8 @@
 (defn InitializeCloud__sset_CLOUD [v]
   (do
     (ignore (InitializeCloud__clinit))
-    (set! InitializeCloud__sv_CLOUD v)
+    (when (Long.= jexc 0l)
+      (set! InitializeCloud__sv_CLOUD v))
     v))
 (def InitializeCloud__sv_CLOUD_UPDATE 0l)
 (register InitializeCloud__sget_CLOUD_UPDATE (Fn [] Long) "InitializeCloud__sget_CLOUD_UPDATE")
@@ -39,7 +40,8 @@
 (defn InitializeCloud__sset_CLOUD_UPDATE [v]
   (do
     (ignore (InitializeCloud__clinit))
-    (set! InitializeCloud__sv_CLOUD_UPDATE v)
+    (when (Long.= jexc 0l)
+      (set! InitializeCloud__sv_CLOUD_UPDATE v))
     v))
 (register InitializeCloud__clinit (Fn [] Long) "InitializeCloud__clinit")
 (defn InitializeCloud__clinit []
@@ -101,7 +103,7 @@
     jret))
 (register InitializeCloud__m_initialize_5__pSZZII (Fn [Long Long Long Long Long Long] Long) "InitializeCloud__m_initialize_5__pSZZII")
 (defn InitializeCloud__m_initialize_5__pSZZII [this p_cloud p_overwriteNewer p_overwriteAll p_current p_total]
-  (let-do [l_cloud 0l l_overwriteNewer 0l l_overwriteAll 0l l_current 0l l_total 0l l_stringBuffer 0l l_path 0l l_realPath 0l l_file 0l l_fileBasicArrayList 0l l_size 0l l_portion 0l l_start 0l l_end 0l l_nextFile 0l l_index 0l jfirst_N71550 false l_e 0l jret 0l jx 0l]
+  (let-do [l_cloud 0l l_overwriteNewer 0l l_overwriteAll 0l l_current 0l l_total 0l l_stringBuffer 0l l_path 0l l_realPath 0l l_file 0l l_fileBasicArrayList 0l l_size 0l l_portion 0l l_start 0l l_end 0l l_nextFile 0l l_index 0l jfirst_N71666 false l_e 0l jret 0l jx 0l]
     (set! l_cloud p_cloud)
     (set! l_overwriteNewer p_overwriteNewer)
     (set! l_overwriteAll p_overwriteAll)
@@ -151,12 +153,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_path))
+                (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_path))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_fileBasicArrayList (jm_search_2__hOZ (Directory__s_getInstance_0) l_file 1l))
+                (set! l_fileBasicArrayList (jm_search_2__hOZ__xAbFile_boolean (Directory__s_getInstance_0) l_file 1l))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -223,24 +225,24 @@
               (do
                 (set! l_nextFile 0l)
                 (set! l_index l_start)
-                (set! jfirst_N71550 true)
+                (set! jfirst_N71666 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N71550)
+                    (when (not jfirst_N71666)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N71550 false)
+                    (set! jfirst_N71666 false)
                     (when (not (jt (jb (Long.< l_index l_end))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_nextFile (jm_get_1__hI l_fileBasicArrayList l_index))
+                        (let [jo1 (jm_get_1__hI l_fileBasicArrayList l_index)] (when (Long.= jexc 0l) (set! l_nextFile jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (if (jt (jm_isDirectory_0 l_nextFile))
                         ()
                         (do
-                          (ignore (jm_copyToCloud_6__hOOOSZZ (FileUtil__s_getInstance_0) l_nextFile l_path l_realPath l_cloud l_overwriteNewer l_overwriteAll))
+                          (ignore (jm_copyToCloud_6__hOOOSZZ__xAbFile_AbPath_AbPath_String_boolean_boolean (FileUtil__s_getInstance_0) l_nextFile l_path l_realPath l_cloud l_overwriteNewer l_overwriteAll))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l)))))))
                 (when (Long.= jx 2l) (set! jx 0l))

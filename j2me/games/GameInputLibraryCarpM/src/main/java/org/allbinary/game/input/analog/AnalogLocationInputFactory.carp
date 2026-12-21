@@ -13,7 +13,8 @@
 (defn AnalogLocationInputFactory__sset_instance [v]
   (do
     (ignore (AnalogLocationInputFactory__clinit))
-    (set! AnalogLocationInputFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AnalogLocationInputFactory__sv_instance v))
     v))
 (register AnalogLocationInputFactory__clinit (Fn [] Long) "AnalogLocationInputFactory__clinit")
 (defn AnalogLocationInputFactory__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! AnalogLocationInputFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AnalogLocationInputFactory__sv_instance (AnalogLocationInputFactory__new_0))
+        (let [jo1 (AnalogLocationInputFactory__new_0)] (when (Long.= jexc 0l) (set! AnalogLocationInputFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -90,7 +91,7 @@
     (set! l_analogLocationInput (AnalogLocationInput__sget_NULL_ANALOG_LOCATION_INPUT))
     (when (jt (jb (Long.< l_playerInputId (jm_size_0 (AnalogLocationInputFactory__uget_list this)))))
       (do
-        (set! l_analogLocationInput (jm_get_1__hI (AnalogLocationInputFactory__uget_list this) l_playerInputId))
+        (let [jo1 (jm_get_1__hI (AnalogLocationInputFactory__uget_list this) l_playerInputId)] (when (Long.= jexc 0l) (set! l_analogLocationInput jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -98,14 +99,14 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_analogLocationInput (AnalogLocationInput__sget_NULL_ANALOG_LOCATION_INPUT))))
         (do
-          (set! l_analogLocationInput (AnalogLocationInput__new_1 l_playerInputId))
+          (let [jo2 (AnalogLocationInput__new_1 l_playerInputId)] (when (Long.= jexc 0l) (set! l_analogLocationInput jo2)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_add_1__hO (AnalogLocationInputFactory__uget_list this) l_analogLocationInput))
+              (ignore (jm_add_1__hO__xAnalogLocationInput (AnalogLocationInputFactory__uget_list this) l_analogLocationInput))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

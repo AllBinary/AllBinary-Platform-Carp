@@ -26,7 +26,8 @@
 (defn AppletUtil__sset_applet [v]
   (do
     (ignore (AppletUtil__clinit))
-    (set! AppletUtil__sv_applet v)
+    (when (Long.= jexc 0l)
+      (set! AppletUtil__sv_applet v))
     v))
 (register AppletUtil__clinit (Fn [] Long) "AppletUtil__clinit")
 (defn AppletUtil__clinit []

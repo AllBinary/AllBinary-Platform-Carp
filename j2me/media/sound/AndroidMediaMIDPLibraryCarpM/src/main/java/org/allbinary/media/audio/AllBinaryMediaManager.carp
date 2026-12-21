@@ -26,7 +26,8 @@
 (defn AllBinaryMediaManager__sset_THIS [v]
   (do
     (ignore (AllBinaryMediaManager__clinit))
-    (set! AllBinaryMediaManager__sv_THIS v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMediaManager__sv_THIS v))
     v))
 (def AllBinaryMediaManager__sv_mostUsedTotal 0l)
 (register AllBinaryMediaManager__sget_mostUsedTotal (Fn [] Long) "AllBinaryMediaManager__sget_mostUsedTotal")
@@ -38,7 +39,8 @@
 (defn AllBinaryMediaManager__sset_mostUsedTotal [v]
   (do
     (ignore (AllBinaryMediaManager__clinit))
-    (set! AllBinaryMediaManager__sv_mostUsedTotal v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMediaManager__sv_mostUsedTotal v))
     v))
 (register AllBinaryMediaManager__clinit (Fn [] Long) "AllBinaryMediaManager__clinit")
 (defn AllBinaryMediaManager__clinit []
@@ -142,7 +144,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (AllBinaryMediaManager__s_shutdown_1__hO l_soundsFactoryInterface))
+        (ignore (AllBinaryMediaManager__s_shutdown_1__hO__xSoundsFactoryInterface l_soundsFactoryInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -182,7 +184,7 @@
     jret))
 (register AllBinaryMediaManager__s_shutdown_1__pO (Fn [Long] Long) "AllBinaryMediaManager__s_shutdown_1__pO")
 (defn AllBinaryMediaManager__s_shutdown_1__pO [p_soundsFactoryInterface]
-  (let-do [l_soundsFactoryInterface 0l l_logUtil 0l l_commonString 0l l_soundInterfaceArray 0l l_player 0l l_player2 0l l_androidMediaPlayerWrapper 0l l_i 0l jfirst_N76307 false jret 0l jx 0l]
+  (let-do [l_soundsFactoryInterface 0l l_logUtil 0l l_commonString 0l l_soundInterfaceArray 0l l_player 0l l_player2 0l l_androidMediaPlayerWrapper 0l l_i 0l jfirst_N76389 false jret 0l jx 0l]
     (ignore (AllBinaryMediaManager__clinit))
     (set! l_soundsFactoryInterface p_soundsFactoryInterface)
     (set! l_logUtil (LogUtil__s_getInstance_0))
@@ -225,24 +227,24 @@
               (set! l_player2 0l)
               (set! l_androidMediaPlayerWrapper 0l)
               (set! l_i 0l)
-              (set! jfirst_N76307 true)
+              (set! jfirst_N76389 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N76307)
+                  (when (not jfirst_N76389)
                     (set! l_i (ji (Long.+ l_i 1l))))
-                  (set! jfirst_N76307 false)
+                  (set! jfirst_N76389 false)
                   (when (not (jt (jb (Long.< l_i (jr_alen l_soundInterfaceArray)))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (when (jt (jb (not (Long.= (jr_aget l_soundInterfaceArray l_i) 0l))))
                       (do
-                        (set! l_player (jm_getPlayerP_0 (jr_aget l_soundInterfaceArray l_i)))
+                        (let [jo1 (jm_getPlayerP_0 (jr_aget l_soundInterfaceArray l_i))] (when (Long.= jexc 0l) (set! l_player jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
                           (when (jt (jb (not (Long.= l_player 0l))))
                             (do
-                              (set! l_player2 (jm_getPlayerP_0 l_player))
+                              (let [jo2 (jm_getPlayerP_0 l_player)] (when (Long.= jexc 0l) (set! l_player2 jo2)))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))
                               (when (Long.= jx 0l)

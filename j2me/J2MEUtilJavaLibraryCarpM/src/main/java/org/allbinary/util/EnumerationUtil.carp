@@ -26,7 +26,8 @@
 (defn EnumerationUtil__sset_instance [v]
   (do
     (ignore (EnumerationUtil__clinit))
-    (set! EnumerationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! EnumerationUtil__sv_instance v))
     v))
 (register EnumerationUtil__clinit (Fn [] Long) "EnumerationUtil__clinit")
 (defn EnumerationUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! EnumerationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! EnumerationUtil__sv_instance (EnumerationUtil__new_0))
+        (let [jo1 (EnumerationUtil__new_0)] (when (Long.= jexc 0l) (set! EnumerationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register EnumerationUtil__m_hasMoreElements_1__pO (Fn [Long Long] Long) "EnumerationUtil__m_hasMoreElements_1__pO")
-(defn EnumerationUtil__m_hasMoreElements_1__pO [this p_enumeration]
+(register EnumerationUtil__m_hasMoreElements_1__pO__xEnumeration (Fn [Long Long] Long) "EnumerationUtil__m_hasMoreElements_1__pO__xEnumeration")
+(defn EnumerationUtil__m_hasMoreElements_1__pO__xEnumeration [this p_enumeration]
   (let-do [l_enumeration 0l jret 0l jx 0l]
     (set! l_enumeration p_enumeration)
     (set! jret (jm_hasMoreElements_0 l_enumeration))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register EnumerationUtil__m_nextElement_1__pO (Fn [Long Long] Long) "EnumerationUtil__m_nextElement_1__pO")
-(defn EnumerationUtil__m_nextElement_1__pO [this p_enumeration]
+(register EnumerationUtil__m_nextElement_1__pO__xEnumeration (Fn [Long Long] Long) "EnumerationUtil__m_nextElement_1__pO__xEnumeration")
+(defn EnumerationUtil__m_nextElement_1__pO__xEnumeration [this p_enumeration]
   (let-do [l_enumeration 0l jret 0l jx 0l]
     (set! l_enumeration p_enumeration)
     (set! jret (jm_nextElement_0 l_enumeration))
@@ -107,8 +108,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register EnumerationUtil__m_getAsArray_1__pO (Fn [Long Long] Long) "EnumerationUtil__m_getAsArray_1__pO")
-(defn EnumerationUtil__m_getAsArray_1__pO [this p_enumeration]
+(register EnumerationUtil__m_getAsArray_1__pO__xEnumeration (Fn [Long Long] Long) "EnumerationUtil__m_getAsArray_1__pO__xEnumeration")
+(defn EnumerationUtil__m_getAsArray_1__pO__xEnumeration [this p_enumeration]
   (let-do [l_enumeration 0l l_basicArrayList 0l jret 0l jx 0l]
     (set! l_enumeration p_enumeration)
     (set! l_basicArrayList (BasicArrayListD__new_0))
@@ -118,9 +119,9 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO this l_enumeration)))
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO__xEnumeration this l_enumeration)) (Long.= jexc 0l))
           (do
-            (ignore (jm_add_1__hO l_basicArrayList (jm_nextElement_1__hO this l_enumeration)))
+            (ignore (jm_add_1__hO l_basicArrayList (jm_nextElement_1__hO__xEnumeration this l_enumeration)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))

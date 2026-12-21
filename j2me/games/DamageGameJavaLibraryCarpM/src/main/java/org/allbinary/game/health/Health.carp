@@ -27,7 +27,8 @@
 (defn Health__sset_NULL_HEALTH [v]
   (do
     (ignore (Health__clinit))
-    (set! Health__sv_NULL_HEALTH v)
+    (when (Long.= jexc 0l)
+      (set! Health__sv_NULL_HEALTH v))
     v))
 (def Health__sv_NAME 0l)
 (register Health__sget_NAME (Fn [] Long) "Health__sget_NAME")
@@ -39,7 +40,8 @@
 (defn Health__sset_NAME [v]
   (do
     (ignore (Health__clinit))
-    (set! Health__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! Health__sv_NAME v))
     v))
 (def Health__sv_HEALTH_LABEL 0l)
 (register Health__sget_HEALTH_LABEL (Fn [] Long) "Health__sget_HEALTH_LABEL")
@@ -51,7 +53,8 @@
 (defn Health__sset_HEALTH_LABEL [v]
   (do
     (ignore (Health__clinit))
-    (set! Health__sv_HEALTH_LABEL v)
+    (when (Long.= jexc 0l)
+      (set! Health__sv_HEALTH_LABEL v))
     v))
 (def Health__sv_MAX_HEALTH_LABEL 0l)
 (register Health__sget_MAX_HEALTH_LABEL (Fn [] Long) "Health__sget_MAX_HEALTH_LABEL")
@@ -63,7 +66,8 @@
 (defn Health__sset_MAX_HEALTH_LABEL [v]
   (do
     (ignore (Health__clinit))
-    (set! Health__sv_MAX_HEALTH_LABEL v)
+    (when (Long.= jexc 0l)
+      (set! Health__sv_MAX_HEALTH_LABEL v))
     v))
 (register Health__clinit (Fn [] Long) "Health__clinit")
 (defn Health__clinit []
@@ -76,7 +80,7 @@
       (do
         (set! Health__sinit 1l)
         (ignore (Object__clinit))
-        (set! Health__sv_NULL_HEALTH (Health__new_1 0l))
+        (let [jo1 (Health__new_1 0l)] (when (Long.= jexc 0l) (set! Health__sv_NULL_HEALTH jo1)))
         (set! Health__sv_NAME (jr_str "Health Resource"))
         (set! Health__sv_HEALTH_LABEL (jr_str "Health: "))
         (set! Health__sv_MAX_HEALTH_LABEL (jr_str " Max: "))
@@ -333,8 +337,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Health__m_addListener_1__pO (Fn [Long Long] Long) "Health__m_addListener_1__pO")
-(defn Health__m_addListener_1__pO [this p_healthGraphic]
+(register Health__m_addListener_1__pO__xHealthListenerInterface (Fn [Long Long] Long) "Health__m_addListener_1__pO__xHealthListenerInterface")
+(defn Health__m_addListener_1__pO__xHealthListenerInterface [this p_healthGraphic]
   (let-do [l_healthGraphic 0l]
     (set! l_healthGraphic p_healthGraphic)
     (ignore (Health__uset_healthListenerInterface this l_healthGraphic))

@@ -27,7 +27,8 @@
 (defn FileUnamedUtil__sset_instance [v]
   (do
     (ignore (FileUnamedUtil__clinit))
-    (set! FileUnamedUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FileUnamedUtil__sv_instance v))
     v))
 (register FileUnamedUtil__clinit (Fn [] Long) "FileUnamedUtil__clinit")
 (defn FileUnamedUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FileUnamedUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileUnamedUtil__sv_instance (FileUnamedUtil__new_0))
+        (let [jo1 (FileUnamedUtil__new_0)] (when (Long.= jexc 0l) (set! FileUnamedUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -107,14 +108,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_simplifiedString (jm_replace_2__hSS l_simplifiedString (jgetf_SPACE (FileUnamedUtil__uget_commonSeps this)) (jgetf_UNDERSCORE (FileUnamedUtil__uget_commonSeps this))))
+        (let [jo1 (jm_replace_2__hSS l_simplifiedString (jgetf_SPACE (FileUnamedUtil__uget_commonSeps this)) (jgetf_UNDERSCORE (FileUnamedUtil__uget_commonSeps this)))] (when (Long.= jexc 0l) (set! l_simplifiedString jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_simplifiedString (jm_replace_2__hSS l_simplifiedString (jgetf_DASH (FileUnamedUtil__uget_commonSeps this)) (jgetf_UNDERSCORE (FileUnamedUtil__uget_commonSeps this))))
+        (let [jo2 (jm_replace_2__hSS l_simplifiedString (jgetf_DASH (FileUnamedUtil__uget_commonSeps this)) (jgetf_UNDERSCORE (FileUnamedUtil__uget_commonSeps this)))] (when (Long.= jexc 0l) (set! l_simplifiedString jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

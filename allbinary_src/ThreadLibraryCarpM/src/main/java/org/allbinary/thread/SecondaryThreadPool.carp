@@ -26,7 +26,8 @@
 (defn SecondaryThreadPool__sset_instance [v]
   (do
     (ignore (SecondaryThreadPool__clinit))
-    (set! SecondaryThreadPool__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SecondaryThreadPool__sv_instance v))
     v))
 (register SecondaryThreadPool__clinit (Fn [] Long) "SecondaryThreadPool__clinit")
 (defn SecondaryThreadPool__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! SecondaryThreadPool__sinit 1l)
         (ignore (ThreadPool__clinit))
-        (set! SecondaryThreadPool__sv_instance (SecondaryThreadPool__new_3 (jr_str "Secondary") 1l (ThreadPool__sget_NORMAL_PRIORITY)))
+        (let [jo1 (SecondaryThreadPool__new_3 (jr_str "Secondary") 1l (ThreadPool__sget_NORMAL_PRIORITY))] (when (Long.= jexc 0l) (set! SecondaryThreadPool__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -89,18 +90,18 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register SecondaryThreadPool__m_runTask_1__pO (Fn [Long Long] Long) "SecondaryThreadPool__m_runTask_1__pO")
-(defn SecondaryThreadPool__m_runTask_1__pO [this p_task]
+(register SecondaryThreadPool__m_runTask_1__pO__xRunnable (Fn [Long Long] Long) "SecondaryThreadPool__m_runTask_1__pO__xRunnable")
+(defn SecondaryThreadPool__m_runTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l jret 0l jx 0l]
     (set! l_task p_task)
-    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (StringMaker__new_0) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_ADD_TASK (SecondaryThreadPool__uget_threadPoolStrings this))))
+    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (StringMaker__new_0) (jm_toString_1__hO__xRunnable (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_ADD_TASK (SecondaryThreadPool__uget_threadPoolStrings this))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (ThreadPool__m_runTask_1__hO this l_task))
+        (ignore (ThreadPool__m_runTask_1__hO__xRunnable this l_task))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -110,11 +111,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SecondaryThreadPool__m_startTask_1__pO (Fn [Long Long] Long) "SecondaryThreadPool__m_startTask_1__pO")
-(defn SecondaryThreadPool__m_startTask_1__pO [this p_task]
+(register SecondaryThreadPool__m_startTask_1__pO__xRunnable (Fn [Long Long] Long) "SecondaryThreadPool__m_startTask_1__pO__xRunnable")
+(defn SecondaryThreadPool__m_startTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l jret 0l jx 0l]
     (set! l_task p_task)
-    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_TASK (SecondaryThreadPool__uget_threadPoolStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_RUN (SecondaryThreadPool__uget_commonStrings this))))
+    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_TASK (SecondaryThreadPool__uget_threadPoolStrings this))) (jm_toString_1__hO__xRunnable (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_RUN (SecondaryThreadPool__uget_commonStrings this))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -124,11 +125,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SecondaryThreadPool__m_completedTask_1__pO (Fn [Long Long] Long) "SecondaryThreadPool__m_completedTask_1__pO")
-(defn SecondaryThreadPool__m_completedTask_1__pO [this p_task]
+(register SecondaryThreadPool__m_completedTask_1__pO__xRunnable (Fn [Long Long] Long) "SecondaryThreadPool__m_completedTask_1__pO__xRunnable")
+(defn SecondaryThreadPool__m_completedTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l jret 0l jx 0l]
     (set! l_task p_task)
-    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_COMPLETE_TASK (SecondaryThreadPool__uget_threadPoolStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_RUN (SecondaryThreadPool__uget_commonStrings this))))
+    (ignore (jm_putF_3__hSOS (SecondaryThreadPool__uget_logUtil this) (jm_toString_0 (jm_appendlong_1__hL (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_COMPLETE_TASK (SecondaryThreadPool__uget_threadPoolStrings this))) (jm_toString_1__hO__xRunnable (StringUtil__s_getInstance_0) l_task)) (System__s_currentTimeMillis_0))) this (jgetf_RUN (SecondaryThreadPool__uget_commonStrings this))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

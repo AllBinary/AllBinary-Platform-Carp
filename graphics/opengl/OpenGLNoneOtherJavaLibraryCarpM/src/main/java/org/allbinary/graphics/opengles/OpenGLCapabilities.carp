@@ -27,7 +27,8 @@
 (defn OpenGLCapabilities__sset_instance [v]
   (do
     (ignore (OpenGLCapabilities__clinit))
-    (set! OpenGLCapabilities__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLCapabilities__sv_instance v))
     v))
 (register OpenGLCapabilities__clinit (Fn [] Long) "OpenGLCapabilities__clinit")
 (defn OpenGLCapabilities__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OpenGLCapabilities__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLCapabilities__sv_instance (OpenGLCapabilities__new_0))
+        (let [jo1 (OpenGLCapabilities__new_0)] (when (Long.= jexc 0l) (set! OpenGLCapabilities__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -184,8 +185,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLCapabilities__m_initCapabilities_1__pO (Fn [Long Long] Long) "OpenGLCapabilities__m_initCapabilities_1__pO")
-(defn OpenGLCapabilities__m_initCapabilities_1__pO [this p_gl]
+(register OpenGLCapabilities__m_initCapabilities_1__pO__xAny (Fn [Long Long] Long) "OpenGLCapabilities__m_initCapabilities_1__pO__xAny")
+(defn OpenGLCapabilities__m_initCapabilities_1__pO__xAny [this p_gl]
   (let-do [l_gl 0l]
     (set! l_gl p_gl)
     0l))

@@ -27,7 +27,8 @@
 (defn AppUrlGlobals__sset_NULL_APP_URL_GLOBALS [v]
   (do
     (ignore (AppUrlGlobals__clinit))
-    (set! AppUrlGlobals__sv_NULL_APP_URL_GLOBALS v)
+    (when (Long.= jexc 0l)
+      (set! AppUrlGlobals__sv_NULL_APP_URL_GLOBALS v))
     v))
 (register AppUrlGlobals__clinit (Fn [] Long) "AppUrlGlobals__clinit")
 (defn AppUrlGlobals__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AppUrlGlobals__sinit 1l)
         (ignore (UrlGlobalsInterface__clinit))
-        (set! AppUrlGlobals__sv_NULL_APP_URL_GLOBALS (AppUrlGlobals__new_0))
+        (let [jo1 (AppUrlGlobals__new_0)] (when (Long.= jexc 0l) (set! AppUrlGlobals__sv_NULL_APP_URL_GLOBALS jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

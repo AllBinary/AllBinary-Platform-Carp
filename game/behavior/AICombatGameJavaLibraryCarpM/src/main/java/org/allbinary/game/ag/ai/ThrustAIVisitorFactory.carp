@@ -26,7 +26,8 @@
 (defn ThrustAIVisitorFactory__sset_instance [v]
   (do
     (ignore (ThrustAIVisitorFactory__clinit))
-    (set! ThrustAIVisitorFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ThrustAIVisitorFactory__sv_instance v))
     v))
 (register ThrustAIVisitorFactory__clinit (Fn [] Long) "ThrustAIVisitorFactory__clinit")
 (defn ThrustAIVisitorFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ThrustAIVisitorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ThrustAIVisitorFactory__sv_instance (ThrustAIVisitor__new_0))
+        (let [jo1 (ThrustAIVisitor__new_0)] (when (Long.= jexc 0l) (set! ThrustAIVisitorFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

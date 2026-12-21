@@ -26,7 +26,8 @@
 (defn ScreenRepaintProcessorFactory__sset_instance [v]
   (do
     (ignore (ScreenRepaintProcessorFactory__clinit))
-    (set! ScreenRepaintProcessorFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ScreenRepaintProcessorFactory__sv_instance v))
     v))
 (register ScreenRepaintProcessorFactory__clinit (Fn [] Long) "ScreenRepaintProcessorFactory__clinit")
 (defn ScreenRepaintProcessorFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ScreenRepaintProcessorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ScreenRepaintProcessorFactory__sv_instance (ScreenRepaintProcessorFactory__new_0))
+        (let [jo1 (ScreenRepaintProcessorFactory__new_0)] (when (Long.= jexc 0l) (set! ScreenRepaintProcessorFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,8 +87,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ScreenRepaintProcessorFactory__m_create_1__pO (Fn [Long Long] Long) "ScreenRepaintProcessorFactory__m_create_1__pO")
-(defn ScreenRepaintProcessorFactory__m_create_1__pO [this p_displayable]
+(register ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable (Fn [Long Long] Long) "ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable")
+(defn ScreenRepaintProcessorFactory__m_create_1__pO__xDisplayable [this p_displayable]
   (let-do [l_displayable 0l jret 0l jx 0l]
     (set! l_displayable p_displayable)
     (if (jt (jnot (J2MEUtil__s_isJ2ME_0)))

@@ -27,7 +27,8 @@
 (defn CommonDataFileStrings__sset_instance [v]
   (do
     (ignore (CommonDataFileStrings__clinit))
-    (set! CommonDataFileStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CommonDataFileStrings__sv_instance v))
     v))
 (register CommonDataFileStrings__clinit (Fn [] Long) "CommonDataFileStrings__clinit")
 (defn CommonDataFileStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CommonDataFileStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! CommonDataFileStrings__sv_instance (CommonDataFileStrings__new_0))
+        (let [jo1 (CommonDataFileStrings__new_0)] (when (Long.= jexc 0l) (set! CommonDataFileStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

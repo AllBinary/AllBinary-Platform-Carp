@@ -13,7 +13,8 @@
 (defn TimeTypeUtil__sset_instance [v]
   (do
     (ignore (TimeTypeUtil__clinit))
-    (set! TimeTypeUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TimeTypeUtil__sv_instance v))
     v))
 (register TimeTypeUtil__clinit (Fn [] Long) "TimeTypeUtil__clinit")
 (defn TimeTypeUtil__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! TimeTypeUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! TimeTypeUtil__sv_instance (TimeTypeUtil__new_0))
+        (let [jo1 (TimeTypeUtil__new_0)] (when (Long.= jexc 0l) (set! TimeTypeUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

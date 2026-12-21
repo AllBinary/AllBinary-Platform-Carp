@@ -27,7 +27,8 @@
 (defn VectorExplosionGenerator__sset_instance [v]
   (do
     (ignore (VectorExplosionGenerator__clinit))
-    (set! VectorExplosionGenerator__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! VectorExplosionGenerator__sv_instance v))
     v))
 (register VectorExplosionGenerator__clinit (Fn [] Long) "VectorExplosionGenerator__clinit")
 (defn VectorExplosionGenerator__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! VectorExplosionGenerator__sinit 1l)
         (ignore (Object__clinit))
-        (set! VectorExplosionGenerator__sv_instance (VectorExplosionGenerator__new_0))
+        (let [jo1 (VectorExplosionGenerator__new_0)] (when (Long.= jexc 0l) (set! VectorExplosionGenerator__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -118,8 +119,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register VectorExplosionGenerator__m_createList_3__pOIO (Fn [Long Long Long Long] Long) "VectorExplosionGenerator__m_createList_3__pOIO")
-(defn VectorExplosionGenerator__m_createList_3__pOIO [this p_list p_howMuch p_type]
+(register VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType (Fn [Long Long Long Long] Long) "VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType")
+(defn VectorExplosionGenerator__m_createList_3__pOIO__xBasicArrayList_int_VectorExplosionType [this p_list p_howMuch p_type]
   (let-do [l_list 0l l_howMuch 0l l_type 0l l_point 0l l_size 0l l_points 0l l_index 0l jfirst_N67412 false jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_howMuch p_howMuch)
@@ -150,7 +151,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_point (jr_aget (jgetf_objectArray l_list) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_point jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -170,20 +171,20 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_createListFromPoints_4__hOAIO this l_list l_points l_howMuch l_type))
+        (set! jret (jm_createListFromPoints_4__hOAIO__xBasicArrayList_intAA_int_VectorExplosionType this l_list l_points l_howMuch l_type))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorExplosionGenerator__m_getInstance_3__pAIO (Fn [Long Long Long Long] Long) "VectorExplosionGenerator__m_getInstance_3__pAIO")
-(defn VectorExplosionGenerator__m_getInstance_3__pAIO [this p_points p_howMuch p_type]
+(register VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType (Fn [Long Long Long Long] Long) "VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType")
+(defn VectorExplosionGenerator__m_getInstance_3__pAIO__xintAA_int_VectorExplosionType [this p_points p_howMuch p_type]
   (let-do [l_points 0l l_howMuch 0l l_type 0l l_pointsBasicArrayList 0l l_tempBasicArrayList 0l l_newPoints 0l jret 0l jx 0l]
     (set! l_points p_points)
     (set! l_howMuch p_howMuch)
     (set! l_type p_type)
-    (set! l_pointsBasicArrayList (jm_getInstanceStartFrame_4__hAIOZ this l_points l_howMuch l_type 1l))
+    (set! l_pointsBasicArrayList (jm_getInstanceStartFrame_4__hAIOZ__xintAA_int_VectorExplosionType_boolean this l_points l_howMuch l_type 1l))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -197,7 +198,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_newPoints (jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI (VectorExplosionGenerator__uget_vectorAnimationUtil this) l_pointsBasicArrayList (jm_size_0 l_tempBasicArrayList)))
+        (set! l_newPoints (jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int (VectorExplosionGenerator__uget_vectorAnimationUtil this) l_pointsBasicArrayList (jm_size_0 l_tempBasicArrayList)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -211,8 +212,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ (Fn [Long Long Long Long Long] Long) "VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ")
-(defn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ [this p_points p_howMuch p_type p_startFrame]
+(register VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean (Fn [Long Long Long Long Long] Long) "VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean")
+(defn VectorExplosionGenerator__m_getInstanceStartFrame_4__pAIOZ__xintAA_int_VectorExplosionType_boolean [this p_points p_howMuch p_type p_startFrame]
   (let-do [l_points 0l l_howMuch 0l l_type 0l l_startFrame 0l l_pointsBasicArrayList 0l l_frameIndex 0l l_tempBasicArrayList 0l l_pointBasicArrayList 0l l_e 0l jret 0l jx 0l]
     (set! l_points p_points)
     (set! l_howMuch p_howMuch)
@@ -225,7 +226,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO l_pointsBasicArrayList (jm_createPointsBasicArrayList_1__hA this l_points)))
+            (ignore (jm_add_1__hO l_pointsBasicArrayList (jm_createPointsBasicArrayList_1__hA__xintAA this l_points)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -235,17 +236,17 @@
             (set! l_pointBasicArrayList 0l)
             (while (and (Long.= jx 0l) (jt (jb (Long.< l_frameIndex l_howMuch))))
               (do
-                (set! l_tempBasicArrayList (jr_aget (jgetf_objectArray l_pointsBasicArrayList) l_frameIndex))
+                (let [jo1 (jr_aget (jgetf_objectArray l_pointsBasicArrayList) l_frameIndex)] (when (Long.= jexc 0l) (set! l_tempBasicArrayList jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_pointBasicArrayList (jm_createListFromPoints_4__hOAIO this l_tempBasicArrayList l_points l_howMuch l_type))
+                    (let [jo2 (jm_createListFromPoints_4__hOAIO__xBasicArrayList_intAA_int_VectorExplosionType this l_tempBasicArrayList l_points l_howMuch l_type)] (when (Long.= jexc 0l) (set! l_pointBasicArrayList jo2)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_add_1__hO l_pointsBasicArrayList l_pointBasicArrayList))
+                    (ignore (jm_add_1__hO__xBasicArrayList l_pointsBasicArrayList l_pointBasicArrayList))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -286,8 +287,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorExplosionGenerator__m_createListFromPoints_4__pOAIO (Fn [Long Long Long Long Long] Long) "VectorExplosionGenerator__m_createListFromPoints_4__pOAIO")
-(defn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO [this p_tempBasicArrayList p_points p_howMuch p_type]
+(register VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType (Fn [Long Long Long Long Long] Long) "VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType")
+(defn VectorExplosionGenerator__m_createListFromPoints_4__pOAIO__xBasicArrayList_intAA_int_VectorExplosionType [this p_tempBasicArrayList p_points p_howMuch p_type]
   (let-do [l_tempBasicArrayList 0l l_points 0l l_howMuch 0l l_type 0l l_index 0l l_pointBasicArrayList 0l l_sectionBasicArrayList 0l l_size 0l l_index2 0l jfirst_N69374 false jret 0l jx 0l]
     (set! l_tempBasicArrayList p_tempBasicArrayList)
     (set! l_points p_points)
@@ -302,14 +303,14 @@
     (when (Long.= jx 0l)
       (do
         (set! l_sectionBasicArrayList 0l)
-        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jr_alen l_points)))))
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jr_alen l_points)))) (Long.= jexc 0l))
           (do
-            (set! l_sectionBasicArrayList (BasicArrayListD__new_0))
+            (let [jo1 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! l_sectionBasicArrayList jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (while (and (Long.= jx 0l) (jt (jb (not (Long.= (jr_aget (jr_aget l_points l_index) 0l) 1000l)))))
+                (while (and (Long.= jx 0l) (jt (jb (not (Long.= (jr_aget (jr_aget l_points l_index) 0l) 1000l)))) (Long.= jexc 0l))
                   (do
                     (ignore (jm_add_1__hU l_sectionBasicArrayList (jr_aget (jgetf_objectArray l_tempBasicArrayList) l_index)))
                     (when (not (Long.= jexc 0l))
@@ -324,13 +325,13 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_sectionBasicArrayList (RandomTranslation__s_getInstance_2__hOI l_sectionBasicArrayList l_howMuch))
+                (let [jo2 (RandomTranslation__s_getInstance_2__hOI__xBasicArrayList_int l_sectionBasicArrayList l_howMuch)] (when (Long.= jexc 0l) (set! l_sectionBasicArrayList jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= l_type (VectorExplosionGenerator__uget_ROTATION this))))
                 (do
-                  (set! l_sectionBasicArrayList (jm_getInstanceList_2__hOI (VectorExplosionGenerator__uget_randomRotationFactory this) l_sectionBasicArrayList l_howMuch))
+                  (let [jo3 (jm_getInstanceList_2__hOI__xBasicArrayList_int (VectorExplosionGenerator__uget_randomRotationFactory this) l_sectionBasicArrayList l_howMuch)] (when (Long.= jexc 0l) (set! l_sectionBasicArrayList jo3)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))
             (when (Long.= jx 0l)
@@ -381,8 +382,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA (Fn [Long Long] Long) "VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA")
-(defn VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA [this p_points]
+(register VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA (Fn [Long Long] Long) "VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA")
+(defn VectorExplosionGenerator__m_createPointsBasicArrayList_1__pA__xintAA [this p_points]
   (let-do [l_points 0l l_firstPointBasicArrayList 0l l_pointFactory 0l l_index 0l jfirst_N70022 false jret 0l jx 0l]
     (set! l_points p_points)
     (when (jt (jb (Long.= (jr_alen l_points) 0l)))
@@ -419,7 +420,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hU l_firstPointBasicArrayList (jm_createXY_2__hUU l_pointFactory (jr_aget (jr_aget l_points l_index) 0l) (jr_aget (jr_aget l_points l_index) 1l))))
+                (ignore (jm_add_1__hU l_firstPointBasicArrayList (jm_createXY_2__hII l_pointFactory (jr_aget (jr_aget l_points l_index) 0l) (jr_aget (jr_aget l_points l_index) 1l))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

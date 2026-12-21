@@ -26,7 +26,8 @@
 (defn CombatGameCanvas__sset_basicLayerProcessor [v]
   (do
     (ignore (CombatGameCanvas__clinit))
-    (set! CombatGameCanvas__sv_basicLayerProcessor v)
+    (when (Long.= jexc 0l)
+      (set! CombatGameCanvas__sv_basicLayerProcessor v))
     v))
 (register CombatGameCanvas__clinit (Fn [] Long) "CombatGameCanvas__clinit")
 (defn CombatGameCanvas__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! CombatGameCanvas__sinit 1l)
         (ignore (AllBinaryGameCanvas__clinit))
-        (set! CombatGameCanvas__sv_basicLayerProcessor (jr_newArray 0l))
+        (let [jo1 (jr_newArray 0l)] (when (Long.= jexc 0l) (set! CombatGameCanvas__sv_basicLayerProcessor jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -100,8 +101,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CombatGameCanvas__m_initApp_1__pO (Fn [Long Long] Long) "CombatGameCanvas__m_initApp_1__pO")
-(defn CombatGameCanvas__m_initApp_1__pO [this p_abeClientInformation]
+(register CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface (Fn [Long Long] Long) "CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface")
+(defn CombatGameCanvas__m_initApp_1__pO__xAbeClientInformationInterface [this p_abeClientInformation]
   (let-do [l_abeClientInformation 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (ignore (jm_CombatGameCanvas_init_0 this))
@@ -111,7 +112,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (AllBinaryGameCanvas__m_initApp_1__hO this l_abeClientInformation))
+        (ignore (AllBinaryGameCanvas__m_initApp_1__hO__xAbeClientInformationInterface this l_abeClientInformation))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -193,7 +194,7 @@
     jret))
 (register CombatGameCanvas__m_processPlayingGame_0 (Fn [Long] Long) "CombatGameCanvas__m_processPlayingGame_0")
 (defn CombatGameCanvas__m_processPlayingGame_0 [this]
-  (let-do [l_index 0l jfirst_N84425 false jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N84503 false jret 0l jx 0l]
     (ignore (AllBinaryGameCanvas__m_processPlayingGame_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -202,10 +203,10 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (jr_alen (CombatGameCanvas__sget_basicLayerProcessor)))
-        (set! jfirst_N84425 true)
+        (set! jfirst_N84503 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N84425 false)
+            (set! jfirst_N84503 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -225,7 +226,7 @@
     jret))
 (register CombatGameCanvas__m_cleanupGame_0 (Fn [Long] Long) "CombatGameCanvas__m_cleanupGame_0")
 (defn CombatGameCanvas__m_cleanupGame_0 [this]
-  (let-do [l_index 0l jfirst_N84620 false jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N84698 false jret 0l jx 0l]
     (ignore (AllBinaryGameCanvas__m_cleanupGame_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -234,10 +235,10 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (jr_alen (CombatGameCanvas__sget_basicLayerProcessor)))
-        (set! jfirst_N84620 true)
+        (set! jfirst_N84698 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N84620 false)
+            (set! jfirst_N84698 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

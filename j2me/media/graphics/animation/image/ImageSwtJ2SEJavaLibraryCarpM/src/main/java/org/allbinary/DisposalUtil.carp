@@ -27,7 +27,8 @@
 (defn DisposalUtil__sset_instance [v]
   (do
     (ignore (DisposalUtil__clinit))
-    (set! DisposalUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DisposalUtil__sv_instance v))
     v))
 (register DisposalUtil__clinit (Fn [] Long) "DisposalUtil__clinit")
 (defn DisposalUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! DisposalUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! DisposalUtil__sv_instance (DisposalUtil__new_0))
+        (let [jo1 (DisposalUtil__new_0)] (when (Long.= jexc 0l) (set! DisposalUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DisposalUtil__m_disposeImage_1__pO (Fn [Long Long] Long) "DisposalUtil__m_disposeImage_1__pO")
-(defn DisposalUtil__m_disposeImage_1__pO [this p_image]
+(register DisposalUtil__m_disposeImage_1__pO__xImage (Fn [Long Long] Long) "DisposalUtil__m_disposeImage_1__pO__xImage")
+(defn DisposalUtil__m_disposeImage_1__pO__xImage [this p_image]
   (let-do [l_image 0l l_mutableImage 0l jret 0l jx 0l]
     (set! l_image p_image)
     (when (jt (jb (Long.= l_image 0l)))
@@ -108,7 +109,7 @@
       (if (jt (jm_isMutable_0 l_image))
         (do
           (set! l_mutableImage l_image)
-          (ignore (jm_disposeResource_1__hO this (jm_getImage_0 l_mutableImage)))
+          (ignore (jm_disposeResource_1__hO__xResource this (jm_getImage_0 l_mutableImage)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -119,8 +120,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DisposalUtil__m_disposeResource_1__pO (Fn [Long Long] Long) "DisposalUtil__m_disposeResource_1__pO")
-(defn DisposalUtil__m_disposeResource_1__pO [this p_resource]
+(register DisposalUtil__m_disposeResource_1__pO__xResource (Fn [Long Long] Long) "DisposalUtil__m_disposeResource_1__pO__xResource")
+(defn DisposalUtil__m_disposeResource_1__pO__xResource [this p_resource]
   (let-do [l_resource 0l jret 0l jx 0l]
     (set! l_resource p_resource)
     (when (jt (jnot (jm_isDisposed_0 l_resource)))

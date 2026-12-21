@@ -27,7 +27,8 @@
 (defn KeyboardActionScriptInput__sset_NAME [v]
   (do
     (ignore (KeyboardActionScriptInput__clinit))
-    (set! KeyboardActionScriptInput__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! KeyboardActionScriptInput__sv_NAME v))
     v))
 (register KeyboardActionScriptInput__clinit (Fn [] Long) "KeyboardActionScriptInput__clinit")
 (defn KeyboardActionScriptInput__clinit []
@@ -68,7 +69,7 @@
     jret))
 (register KeyboardActionScriptInput__init_1 (Fn [Long Long] Long) "KeyboardActionScriptInput__init_1")
 (defn KeyboardActionScriptInput__init_1 [this p_node]
-  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_vector 0l l_index 0l jfirst_N71479 false l_childNode 0l l_keyString 0l l_time 0l l_value 0l jret 0l jx 0l]
+  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_vector 0l l_index 0l jfirst_N72791 false l_childNode 0l l_keyString 0l l_time 0l l_value 0l jret 0l jx 0l]
     (set! l_node p_node)
     (ignore (BasicProfileActionScriptInput__init_2 this (KeyboardActionScriptInput__uget_NAME this) l_node))
     (when (not (Long.= jexc 0l))
@@ -108,13 +109,13 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N71479 true)
+              (set! jfirst_N72791 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N71479)
+                  (when (not jfirst_N72791)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N71479 false)
-                  (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                  (set! jfirst_N72791 false)
+                  (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
@@ -124,7 +125,7 @@
                   (when (Long.= jx 0l)
                     (if (jt (jm_startsWith_1__hS (jm_getNodeName_0 l_childNode) (KeyboardActionScriptInputData__sget_KEY)))
                       (do
-                        (set! l_keyString (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                        (set! l_keyString (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -134,7 +135,7 @@
                               (set! jx 2l)))))
                       (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (KeyboardActionScriptInputData__sget_DELAY_BETWEEN_KEYS)) 0l)))
                         (do
-                          (set! l_time (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                          (set! l_time (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -144,7 +145,7 @@
                                 (set! jx 2l)))))
                         (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (KeyboardActionScriptInputData__sget_PRESS)) 0l)))
                           (do
-                            (set! l_value (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                            (set! l_value (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))
                             (when (Long.= jx 0l)
@@ -154,7 +155,7 @@
                                   (set! jx 2l)))))
                           (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (KeyboardActionScriptInputData__sget_RELEASE)) 0l)))
                             (do
-                              (set! l_value (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                              (set! l_value (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
@@ -173,7 +174,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_setKeyArray_1__hA this (jm_toArrayType_1__hA l_vector (jr_newArray (jm_size_0 l_vector)))))
+              (ignore (jm_setKeyArray_1__hA this (jm_toArrayType_1__hA__xIntegerA l_vector (jr_newArray (jm_size_0 l_vector)))))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -373,8 +374,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register KeyboardActionScriptInput__m_setKeyArray_1__pA (Fn [Long Long] Long) "KeyboardActionScriptInput__m_setKeyArray_1__pA")
-(defn KeyboardActionScriptInput__m_setKeyArray_1__pA [this p_keyArray]
+(register KeyboardActionScriptInput__m_setKeyArray_1__pA__xIntegerA (Fn [Long Long] Long) "KeyboardActionScriptInput__m_setKeyArray_1__pA__xIntegerA")
+(defn KeyboardActionScriptInput__m_setKeyArray_1__pA__xIntegerA [this p_keyArray]
   (let-do [l_keyArray 0l jret 0l jx 0l]
     (set! l_keyArray p_keyArray)
     (when (jt (jb (not (Long.= l_keyArray 0l))))
@@ -431,7 +432,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setKeyArray_1__hA this l_integerArray))
+        (ignore (jm_setKeyArray_1__hA__xIntegerA this l_integerArray))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -454,15 +455,15 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jr_alen l_integerArray)))))
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jr_alen l_integerArray)))) (Long.= jexc 0l))
           (do
             (set! l_nextInteger (jr_aget l_integerArray l_index))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
-              (if (jt (KeyUtil__s_isNormallyDisplayed_1__hO l_nextInteger))
+              (if (jt (KeyUtil__s_isNormallyDisplayed_1__hO__xInteger l_nextInteger))
                 (do
-                  (ignore (jm_append_1__hU l_stringBuffer (AwtKeyEvent__s_getKeyText_1__hO l_nextInteger)))
+                  (ignore (jm_append_1__hU l_stringBuffer (AwtKeyEvent__s_getKeyText_1__hO__xInteger l_nextInteger)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 (do
@@ -504,7 +505,7 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_length_0 l_text)))))
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_length_0 l_text)))) (Long.= jexc 0l))
           (do
             (set! l_aChar (jm_charAt_1__hI l_text l_index))
             (when (not (Long.= jexc 0l))
@@ -534,7 +535,7 @@
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
                             (do
-                              (set! l_index (ji (Long.+ (ji (Long.+ l_index (jm_length_0 l_nextCharString))) 3l)))
+                              (let [jo1 (ji (Long.+ (ji (Long.+ l_index (jm_length_0 l_nextCharString))) 3l))] (when (Long.= jexc 0l) (set! l_index jo1)))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
@@ -554,7 +555,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_integerArray (jm_toArrayType_1__hA l_vector (jr_newArray (jm_size_0 l_vector))))
+        (set! l_integerArray (jm_toArrayType_1__hA__xIntegerA l_vector (jr_newArray (jm_size_0 l_vector))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -570,7 +571,7 @@
     jret))
 (register KeyboardActionScriptInput__m_toHashMap_0 (Fn [Long] Long) "KeyboardActionScriptInput__m_toHashMap_0")
 (defn KeyboardActionScriptInput__m_toHashMap_0 [this]
-  (let-do [l_hashMap 0l l_index 0l jfirst_N75165 false jret 0l jx 0l]
+  (let-do [l_hashMap 0l l_index 0l jfirst_N76477 false jret 0l jx 0l]
     (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
     (when (not (Long.= jexc 0l))
       (do
@@ -579,13 +580,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N75165 true)
+        (set! jfirst_N76477 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N75165)
+            (when (not jfirst_N76477)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N75165 false)
-            (when (not (jt (jb (Long.< l_index (jr_alen (jm_getKeyArray_0 this))))))
+            (set! jfirst_N76477 false)
+            (when (not (and (jt (jb (Long.< l_index (jr_alen (jm_getKeyArray_0 this))))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -634,11 +635,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register KeyboardActionScriptInput__m_toXmlNode_1__pO (Fn [Long Long] Long) "KeyboardActionScriptInput__m_toXmlNode_1__pO")
-(defn KeyboardActionScriptInput__m_toXmlNode_1__pO [this p_document]
+(register KeyboardActionScriptInput__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "KeyboardActionScriptInput__m_toXmlNode_1__pO__xDocument")
+(defn KeyboardActionScriptInput__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_node 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_node (BasicProfileActionScriptInput__m_toXmlNode_1__hO this l_document))
+    (set! l_node (BasicProfileActionScriptInput__m_toXmlNode_1__hO__xDocument this l_document))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -659,8 +660,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register KeyboardActionScriptInput__m_process_1__pO (Fn [Long Long] Long) "KeyboardActionScriptInput__m_process_1__pO")
-(defn KeyboardActionScriptInput__m_process_1__pO [this p_frame]
+(register KeyboardActionScriptInput__m_process_1__pO__xLong (Fn [Long Long] Long) "KeyboardActionScriptInput__m_process_1__pO__xLong")
+(defn KeyboardActionScriptInput__m_process_1__pO__xLong [this p_frame]
   (let-do [l_frame 0l jret 0l jx 0l]
     (set! l_frame p_frame)
     (ignore (KeyboardInputAutomationProcessor__s_process_1__hO this))
@@ -710,7 +711,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getText_0 this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getText_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

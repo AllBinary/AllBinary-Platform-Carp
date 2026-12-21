@@ -19,7 +19,8 @@
 (defn JTreeInterfaceFactory__sset_instance [v]
   (do
     (ignore (JTreeInterfaceFactory__clinit))
-    (set! JTreeInterfaceFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! JTreeInterfaceFactory__sv_instance v))
     v))
 (register JTreeInterfaceFactory__clinit (Fn [] Long) "JTreeInterfaceFactory__clinit")
 (defn JTreeInterfaceFactory__clinit []
@@ -32,7 +33,7 @@
       (do
         (set! JTreeInterfaceFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! JTreeInterfaceFactory__sv_instance (JTreeInterfaceFactory__new_0))
+        (let [jo1 (JTreeInterfaceFactory__new_0)] (when (Long.= jexc 0l) (set! JTreeInterfaceFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -78,8 +79,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register JTreeInterfaceFactory__m_set_1__pO (Fn [Long Long] Long) "JTreeInterfaceFactory__m_set_1__pO")
-(defn JTreeInterfaceFactory__m_set_1__pO [this p_jTreeInterface]
+(register JTreeInterfaceFactory__m_set_1__pO__xJTreeInterface (Fn [Long Long] Long) "JTreeInterfaceFactory__m_set_1__pO__xJTreeInterface")
+(defn JTreeInterfaceFactory__m_set_1__pO__xJTreeInterface [this p_jTreeInterface]
   (let-do [l_jTreeInterface 0l]
     (set! l_jTreeInterface p_jTreeInterface)
     (ignore (JTreeInterfaceFactory__uset_jTreeInterface this l_jTreeInterface))

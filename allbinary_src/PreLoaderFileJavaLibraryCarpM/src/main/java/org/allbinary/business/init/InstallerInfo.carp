@@ -27,7 +27,8 @@
 (defn InstallerInfo__sset_instance [v]
   (do
     (ignore (InstallerInfo__clinit))
-    (set! InstallerInfo__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InstallerInfo__sv_instance v))
     v))
 (def InstallerInfo__sv_INITFILENAME 0l)
 (register InstallerInfo__sget_INITFILENAME (Fn [] Long) "InstallerInfo__sget_INITFILENAME")
@@ -39,7 +40,8 @@
 (defn InstallerInfo__sset_INITFILENAME [v]
   (do
     (ignore (InstallerInfo__clinit))
-    (set! InstallerInfo__sv_INITFILENAME v)
+    (when (Long.= jexc 0l)
+      (set! InstallerInfo__sv_INITFILENAME v))
     v))
 (def InstallerInfo__sv_PACKAGE 0l)
 (register InstallerInfo__sget_PACKAGE (Fn [] Long) "InstallerInfo__sget_PACKAGE")
@@ -51,7 +53,8 @@
 (defn InstallerInfo__sset_PACKAGE [v]
   (do
     (ignore (InstallerInfo__clinit))
-    (set! InstallerInfo__sv_PACKAGE v)
+    (when (Long.= jexc 0l)
+      (set! InstallerInfo__sv_PACKAGE v))
     v))
 (def InstallerInfo__sv_userName 0l)
 (register InstallerInfo__sget_userName (Fn [] Long) "InstallerInfo__sget_userName")
@@ -63,7 +66,8 @@
 (defn InstallerInfo__sset_userName [v]
   (do
     (ignore (InstallerInfo__clinit))
-    (set! InstallerInfo__sv_userName v)
+    (when (Long.= jexc 0l)
+      (set! InstallerInfo__sv_userName v))
     v))
 (def InstallerInfo__sv_password 0l)
 (register InstallerInfo__sget_password (Fn [] Long) "InstallerInfo__sget_password")
@@ -75,7 +79,8 @@
 (defn InstallerInfo__sset_password [v]
   (do
     (ignore (InstallerInfo__clinit))
-    (set! InstallerInfo__sv_password v)
+    (when (Long.= jexc 0l)
+      (set! InstallerInfo__sv_password v))
     v))
 (def InstallerInfo__sv_hasRead 0l)
 (register InstallerInfo__sget_hasRead (Fn [] Long) "InstallerInfo__sget_hasRead")
@@ -87,7 +92,8 @@
 (defn InstallerInfo__sset_hasRead [v]
   (do
     (ignore (InstallerInfo__clinit))
-    (set! InstallerInfo__sv_hasRead v)
+    (when (Long.= jexc 0l)
+      (set! InstallerInfo__sv_hasRead v))
     v))
 (register InstallerInfo__clinit (Fn [] Long) "InstallerInfo__clinit")
 (defn InstallerInfo__clinit []
@@ -100,11 +106,11 @@
       (do
         (set! InstallerInfo__sinit 1l)
         (ignore (Object__clinit))
-        (set! InstallerInfo__sv_instance (InstallerInfo__new_0))
+        (let [jo1 (InstallerInfo__new_0)] (when (Long.= jexc 0l) (set! InstallerInfo__sv_instance jo1)))
         (set! InstallerInfo__sv_INITFILENAME (jr_str "installerdata.dat"))
-        (set! InstallerInfo__sv_PACKAGE (jgetf_INIT_PATH (PATH_GLOBALS__s_getInstance_0)))
-        (set! InstallerInfo__sv_userName (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
-        (set! InstallerInfo__sv_password (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+        (let [jo2 (jgetf_INIT_PATH (PATH_GLOBALS__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_PACKAGE jo2)))
+        (let [jo3 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_userName jo3)))
+        (let [jo4 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_password jo4)))
         (set! InstallerInfo__sv_hasRead 0l)
         (set! jret 0l)
         (set! jx 1l)))
@@ -163,7 +169,7 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! l_newFile (AbFile__s_createAbFileFromAbPath_1__hO l_FILEABPATH))
+            (set! l_newFile (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_FILEABPATH))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -173,27 +179,27 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_newFile))
+                (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO__xAbFile (DataOutputStreamFactory__s_getInstance_0) l_newFile))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_cryptedUserName (jm_getBytes_0 (jm_encrypt_1__hO (WeakCrypt__new_1 1l) (jm_getUserName_0 this))))
+                (set! l_cryptedUserName (jm_getBytes_0 (jm_encrypt_1__hS (WeakCrypt__new_1 1l) (jm_getUserName_0 this))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_cryptedPassword (jm_getBytes_0 (jm_encrypt_1__hO (WeakCrypt__new_1 2l) (jm_getPassword_0 this))))
+                (set! l_cryptedPassword (jm_getBytes_0 (jm_encrypt_1__hS (WeakCrypt__new_1 2l) (jm_getPassword_0 this))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedUserName)))
+                (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA__xbyteA l_cryptedUserName)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA l_cryptedPassword)))
+                (ignore (jm_writeUTF_1__hS l_dataOutputStream (DatabaseEncoder__s_encode_1__hA__xbyteA l_cryptedPassword)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -241,7 +247,7 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_FILEABPATH))
+            (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_FILEABPATH))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -267,12 +273,12 @@
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_setUserName_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 1l) l_decryptedUserName)))
+                      (ignore (jm_setUserName_1__hS this (jm_decrypt_1__hS (WeakCrypt__new_1 1l) l_decryptedUserName)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_setPassword_1__hU this (jm_decrypt_1__hS (WeakCrypt__new_1 2l) l_decryptedPassword)))
+                      (ignore (jm_setPassword_1__hS this (jm_decrypt_1__hS (WeakCrypt__new_1 2l) l_decryptedPassword)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))
                 (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_PRELOADER (LogConfigTypeFactory__s_getInstance_0))))

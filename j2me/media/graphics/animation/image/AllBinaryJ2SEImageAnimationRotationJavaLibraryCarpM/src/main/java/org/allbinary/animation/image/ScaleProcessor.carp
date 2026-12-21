@@ -27,7 +27,8 @@
 (defn ScaleProcessor__sset_instanceC [v]
   (do
     (ignore (ScaleProcessor__clinit))
-    (set! ScaleProcessor__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! ScaleProcessor__sv_instanceC v))
     v))
 (register ScaleProcessor__clinit (Fn [] Long) "ScaleProcessor__clinit")
 (defn ScaleProcessor__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ScaleProcessor__sinit 1l)
         (ignore (ScaleBaseProcessor__clinit))
-        (set! ScaleProcessor__sv_instanceC (ScaleProcessor__new_0))
+        (let [jo1 (ScaleProcessor__new_0)] (when (Long.= jexc 0l) (set! ScaleProcessor__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +111,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ScaleProcessor__m_update_8__pOAAIDDDD (Fn [Long Long Long Long Long Long Long Long Long] Long) "ScaleProcessor__m_update_8__pOAAIDDDD")
-(defn ScaleProcessor__m_update_8__pOAAIDDDD [this p_originalImage p_originalImageArray p_ximageToShowArray p_unused p_scaleX p_scaleY p_maxScaleX p_maxScaleY]
+(register ScaleProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float (Fn [Long Long Long Long Long Long Long Long Long] Long) "ScaleProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float")
+(defn ScaleProcessor__m_update_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float [this p_originalImage p_originalImageArray p_ximageToShowArray p_unused p_scaleX p_scaleY p_maxScaleX p_maxScaleY]
   (let-do [l_originalImage 0l l_originalImageArray 0l l_ximageToShowArray 0l l_unused 0l l_scaleX 0l l_scaleY 0l l_maxScaleX 0l l_maxScaleY 0l l_e 0l jret 0l jx 0l]
     (set! l_originalImage p_originalImage)
     (set! l_originalImageArray p_originalImageArray)
@@ -123,7 +124,7 @@
     (set! l_maxScaleY p_maxScaleY)
     (while (Long.= jx 0l)
       (do
-        (ignore (jm_scale2_8__hOAAIDDDD (ScaleProcessor__uget_imageScaleUtil this) l_originalImage l_originalImageArray l_ximageToShowArray l_unused l_scaleX l_scaleY l_maxScaleX l_maxScaleY))
+        (ignore (jm_scale2_8__hOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float (ScaleProcessor__uget_imageScaleUtil this) l_originalImage l_originalImageArray l_ximageToShowArray l_unused l_scaleX l_scaleY l_maxScaleX l_maxScaleY))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)

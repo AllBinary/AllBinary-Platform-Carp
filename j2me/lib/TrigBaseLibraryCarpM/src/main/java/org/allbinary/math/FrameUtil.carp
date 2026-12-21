@@ -26,7 +26,8 @@
 (defn FrameUtil__sset_instance [v]
   (do
     (ignore (FrameUtil__clinit))
-    (set! FrameUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FrameUtil__sv_instance v))
     v))
 (register FrameUtil__clinit (Fn [] Long) "FrameUtil__clinit")
 (defn FrameUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! FrameUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! FrameUtil__sv_instance (FrameUtil__new_0))
+        (let [jo1 (FrameUtil__new_0)] (when (Long.= jexc 0l) (set! FrameUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -124,14 +125,14 @@
       (do
         (when (jt (jb (Long.> l_currentAngle 359l)))
           (do
-            (set! l_currentAngle (ji (Long.- l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory))))
+            (let [jo1 (ji (Long.- l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory)))] (when (Long.= jexc 0l) (set! l_currentAngle jo1)))
             (while (jt (jb (Long.> l_currentAngle 359l)))
-              (set! l_currentAngle (ji (Long.- l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory)))))))
+              (let [jo2 (ji (Long.- l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory)))] (when (Long.= jexc 0l) (set! l_currentAngle jo2))))))
         (when (jt (jb (Long.< l_currentAngle 0l)))
           (do
-            (set! l_currentAngle (ji (Long.+ l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory))))
+            (let [jo3 (ji (Long.+ l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory)))] (when (Long.= jexc 0l) (set! l_currentAngle jo3)))
             (while (jt (jb (Long.< l_currentAngle 0l)))
-              (set! l_currentAngle (ji (Long.+ l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory)))))))
+              (let [jo4 (ji (Long.+ l_currentAngle (jgetf_TOTAL_ANGLE l_angleFactory)))] (when (Long.= jexc 0l) (set! l_currentAngle jo4))))))
         (set! jret l_currentAngle)
         (set! jx 1l)))
     (when (Long.= jx 0l)

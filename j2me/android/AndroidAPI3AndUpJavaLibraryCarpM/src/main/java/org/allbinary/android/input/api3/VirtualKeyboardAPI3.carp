@@ -27,7 +27,8 @@
 (defn VirtualKeyboardAPI3__sset_MAX_API [v]
   (do
     (ignore (VirtualKeyboardAPI3__clinit))
-    (set! VirtualKeyboardAPI3__sv_MAX_API v)
+    (when (Long.= jexc 0l)
+      (set! VirtualKeyboardAPI3__sv_MAX_API v))
     v))
 (def VirtualKeyboardAPI3__sv_MIN_API 0l)
 (register VirtualKeyboardAPI3__sget_MIN_API (Fn [] Long) "VirtualKeyboardAPI3__sget_MIN_API")
@@ -39,7 +40,8 @@
 (defn VirtualKeyboardAPI3__sset_MIN_API [v]
   (do
     (ignore (VirtualKeyboardAPI3__clinit))
-    (set! VirtualKeyboardAPI3__sv_MIN_API v)
+    (when (Long.= jexc 0l)
+      (set! VirtualKeyboardAPI3__sv_MIN_API v))
     v))
 (register VirtualKeyboardAPI3__clinit (Fn [] Long) "VirtualKeyboardAPI3__clinit")
 (defn VirtualKeyboardAPI3__clinit []
@@ -52,7 +54,7 @@
       (do
         (set! VirtualKeyboardAPI3__sinit 1l)
         (ignore (VirtualKeyboard__clinit))
-        (set! VirtualKeyboardAPI3__sv_MAX_API (Integer__sget_MAX_VALUE))
+        (let [jo1 (Integer__sget_MAX_VALUE)] (when (Long.= jexc 0l) (set! VirtualKeyboardAPI3__sv_MAX_API jo1)))
         (set! VirtualKeyboardAPI3__sv_MIN_API 3l)
         (set! jret 0l)
         (set! jx 1l)))
@@ -126,8 +128,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register VirtualKeyboardAPI3__m_onEvent_1__pO (Fn [Long Long] Long) "VirtualKeyboardAPI3__m_onEvent_1__pO")
-(defn VirtualKeyboardAPI3__m_onEvent_1__pO [this p_eventObject]
+(register VirtualKeyboardAPI3__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "VirtualKeyboardAPI3__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn VirtualKeyboardAPI3__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -140,8 +142,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO (Fn [Long Long] Long) "VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO")
-(defn VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO [this p_virtualKeyboardEvent]
+(register VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent (Fn [Long Long] Long) "VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent")
+(defn VirtualKeyboardAPI3__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent [this p_virtualKeyboardEvent]
   (let-do [l_virtualKeyboardEvent 0l l_isShow 0l jret 0l jx 0l]
     (set! l_virtualKeyboardEvent p_virtualKeyboardEvent)
     (set! l_isShow (jm_getSource_0 l_virtualKeyboardEvent))

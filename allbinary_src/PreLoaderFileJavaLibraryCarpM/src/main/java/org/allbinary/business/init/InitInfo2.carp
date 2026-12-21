@@ -27,7 +27,8 @@
 (defn InitInfo2__sset_instance [v]
   (do
     (ignore (InitInfo2__clinit))
-    (set! InitInfo2__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InitInfo2__sv_instance v))
     v))
 (register InitInfo2__clinit (Fn [] Long) "InitInfo2__clinit")
 (defn InitInfo2__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InitInfo2__sinit 1l)
         (ignore (Object__clinit))
-        (set! InitInfo2__sv_instance (InitInfo2__new_0))
+        (let [jo1 (InitInfo2__new_0)] (when (Long.= jexc 0l) (set! InitInfo2__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,22 +97,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InitInfo2__m_isTestHtmlPathValid_1__pO (Fn [Long Long] Long) "InitInfo2__m_isTestHtmlPathValid_1__pO")
-(defn InitInfo2__m_isTestHtmlPathValid_1__pO [this p_value]
+(register InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath (Fn [Long Long] Long) "InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath")
+(defn InitInfo2__m_isTestHtmlPathValid_1__pO__xAbPath [this p_value]
   (let-do [l_value 0l jret 0l jx 0l]
     (set! l_value p_value)
-    (set! jret (jm_create_1__hO (InitInfo2__uget_directory this) l_value))
+    (set! jret (jm_create_1__hO__xAbPath (InitInfo2__uget_directory this) l_value))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InitInfo2__m_isMainPathValid_1__pO (Fn [Long Long] Long) "InitInfo2__m_isMainPathValid_1__pO")
-(defn InitInfo2__m_isMainPathValid_1__pO [this p_value]
+(register InitInfo2__m_isMainPathValid_1__pO__xAbPath (Fn [Long Long] Long) "InitInfo2__m_isMainPathValid_1__pO__xAbPath")
+(defn InitInfo2__m_isMainPathValid_1__pO__xAbPath [this p_value]
   (let-do [l_value 0l jret 0l jx 0l]
     (set! l_value p_value)
-    (set! jret (jm_create_1__hO (InitInfo2__uget_directory this) l_value))
+    (set! jret (jm_create_1__hO__xAbPath (InitInfo2__uget_directory this) l_value))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do

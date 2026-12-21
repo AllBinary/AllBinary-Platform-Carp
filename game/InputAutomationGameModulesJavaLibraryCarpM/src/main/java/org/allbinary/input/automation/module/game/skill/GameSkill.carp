@@ -27,7 +27,8 @@
 (defn GameSkill__sset_hashMap [v]
   (do
     (ignore (GameSkill__clinit))
-    (set! GameSkill__sv_hashMap v)
+    (when (Long.= jexc 0l)
+      (set! GameSkill__sv_hashMap v))
     v))
 (register GameSkill__clinit (Fn [] Long) "GameSkill__clinit")
 (defn GameSkill__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameSkill__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameSkill__sv_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (let [jo1 (jm_createHashMap_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GameSkill__sv_hashMap jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,7 +86,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (GameSkill__initFields this))
-        (ignore (jm_setGameSkillType_1__hO this l_gameSkillType))
+        (ignore (jm_setGameSkillType_1__hO__xGameSkillType this l_gameSkillType))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -148,8 +149,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameSkill__m_setGameSkillType_1__pO (Fn [Long Long] Long) "GameSkill__m_setGameSkillType_1__pO")
-(defn GameSkill__m_setGameSkillType_1__pO [this p_gameSkillType]
+(register GameSkill__m_setGameSkillType_1__pO__xGameSkillType (Fn [Long Long] Long) "GameSkill__m_setGameSkillType_1__pO__xGameSkillType")
+(defn GameSkill__m_setGameSkillType_1__pO__xGameSkillType [this p_gameSkillType]
   (let-do [l_gameSkillType 0l]
     (set! l_gameSkillType p_gameSkillType)
     (ignore (GameSkill__uset_gameSkillType this l_gameSkillType))
@@ -186,11 +187,11 @@
     (set! l_time p_time)
     (ignore (GameSkill__uset_time this l_time))
     0l))
-(register GameSkill__m_addProperty_1__pO (Fn [Long Long] Long) "GameSkill__m_addProperty_1__pO")
-(defn GameSkill__m_addProperty_1__pO [this p_gameSkillPropertyInterface]
+(register GameSkill__m_addProperty_1__pO__xGameSkillPropertyInterface (Fn [Long Long] Long) "GameSkill__m_addProperty_1__pO__xGameSkillPropertyInterface")
+(defn GameSkill__m_addProperty_1__pO__xGameSkillPropertyInterface [this p_gameSkillPropertyInterface]
   (let-do [l_gameSkillPropertyInterface 0l jret 0l jx 0l]
     (set! l_gameSkillPropertyInterface p_gameSkillPropertyInterface)
-    (ignore (jm_add_1__hO (GameSkill__uget_vector this) l_gameSkillPropertyInterface))
+    (ignore (jm_add_1__hO__xGameSkillPropertyInterface (GameSkill__uget_vector this) l_gameSkillPropertyInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -268,7 +269,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getExtra_0 this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getExtra_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

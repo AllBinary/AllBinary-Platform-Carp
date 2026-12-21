@@ -26,7 +26,8 @@
 (defn DestroyedLayerProcessor__sset_DESTROYED_LAYER_PROCESSOR [v]
   (do
     (ignore (DestroyedLayerProcessor__clinit))
-    (set! DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR v)
+    (when (Long.= jexc 0l)
+      (set! DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR v))
     v))
 (register DestroyedLayerProcessor__clinit (Fn [] Long) "DestroyedLayerProcessor__clinit")
 (defn DestroyedLayerProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! DestroyedLayerProcessor__sinit 1l)
         (ignore (BasicLayerProcessor__clinit))
-        (set! DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR (BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR))
+        (let [jo1 (BasicLayerProcessor__sget_NULL_LAYER_PROCESSOR)] (when (Long.= jexc 0l) (set! DestroyedLayerProcessor__sv_DESTROYED_LAYER_PROCESSOR jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -100,9 +101,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DestroyedLayerProcessor__m_process_1__pO (Fn [Long Long] Long) "DestroyedLayerProcessor__m_process_1__pO")
-(defn DestroyedLayerProcessor__m_process_1__pO [this p_allBinaryLayerManager]
-  (let-do [l_allBinaryLayerManager 0l l_list 0l l_size 0l l_destroyedEventHandler 0l l_destroyEventCircularStaticPool 0l l_destroyedEvent 0l l_layerInterface 0l l_index 0l jfirst_N74046 false l_layerInterfaceCanBeNull 0l l_commonStrings 0l jret 0l jx 0l]
+(register DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager")
+(defn DestroyedLayerProcessor__m_process_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l l_list 0l l_size 0l l_destroyedEventHandler 0l l_destroyEventCircularStaticPool 0l l_destroyedEvent 0l l_layerInterface 0l l_index 0l jfirst_N74067 false l_layerInterfaceCanBeNull 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (set! l_list (jm_getList_0 this))
     (when (not (Long.= jexc 0l))
@@ -135,12 +136,12 @@
         (set! l_destroyedEvent 0l)
         (set! l_layerInterface 0l)
         (set! l_index 0l)
-        (set! jfirst_N74046 true)
+        (set! jfirst_N74067 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74046)
+            (when (not jfirst_N74067)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74046 false)
+            (set! jfirst_N74067 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -152,17 +153,22 @@
               (if (jt (jb (not (Long.= l_layerInterfaceCanBeNull 0l))))
                 (do
                   (set! l_layerInterface l_layerInterfaceCanBeNull)
-                  (ignore (jm_remove_1__hO l_allBinaryLayerManager l_layerInterface))
+                  (ignore (jm_remove_1__hO__xAllBinaryLayer l_allBinaryLayerManager l_layerInterface))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_destroyedEvent (jm_getInstanceForLayer_1__hO l_destroyEventCircularStaticPool l_layerInterface))
+                      (let [jo1 (jm_getInstanceForLayer_1__hO__xAllBinaryLayer l_destroyEventCircularStaticPool l_layerInterface)] (when (Long.= jexc 0l) (set! l_destroyedEvent jo1)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_fireEvent_1__hO l_destroyedEventHandler l_destroyedEvent))
+                      (ignore (jm_fireEvent_1__hO__xDestroyedEvent l_destroyedEventHandler l_destroyedEvent))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_release_0 l_layerInterface))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))
                 (do

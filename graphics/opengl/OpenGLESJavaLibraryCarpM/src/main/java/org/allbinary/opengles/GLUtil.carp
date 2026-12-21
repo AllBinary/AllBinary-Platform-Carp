@@ -27,7 +27,8 @@
 (defn GLUtil__sset_instance [v]
   (do
     (ignore (GLUtil__clinit))
-    (set! GLUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GLUtil__sv_instance v))
     v))
 (register GLUtil__clinit (Fn [] Long) "GLUtil__clinit")
 (defn GLUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GLUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! GLUtil__sv_instance (GLUtil__new_0))
+        (let [jo1 (GLUtil__new_0)] (when (Long.= jexc 0l) (set! GLUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -151,7 +152,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_position_2__hOI this l_buffer 0l))
+        (ignore (jm_position_2__hOI__xFloatBuffer_int this l_buffer 0l))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -221,7 +222,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_position_2__hOI this l_buffer 0l))
+        (ignore (jm_position_2__hOI__xFloatBuffer_int this l_buffer 0l))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -235,8 +236,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GLUtil__m_makeFloatBuffer_1__pO (Fn [Long Long] Long) "GLUtil__m_makeFloatBuffer_1__pO")
-(defn GLUtil__m_makeFloatBuffer_1__pO [this p_byteBuffer]
+(register GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer (Fn [Long Long] Long) "GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer")
+(defn GLUtil__m_makeFloatBuffer_1__pO__xByteBuffer [this p_byteBuffer]
   (let-do [l_byteBuffer 0l l_b 0l l_buffer 0l l_unsigned 0l l_v 0l jret 0l jx 0l]
     (set! l_byteBuffer p_byteBuffer)
     (set! l_b (ByteBuffer__s_allocateDirect_1__hU (ji (Long.* (jm_limit_0 l_byteBuffer) (GLUtil__uget_BYTES_PER_FLOAT this)))))
@@ -262,9 +263,9 @@
       (do
         (set! l_unsigned 0l)
         (set! l_v 0l)
-        (while (and (Long.= jx 0l) (jt (jm_hasRemaining_0 l_byteBuffer)))
+        (while (and (Long.= jx 0l) (jt (jm_hasRemaining_0 l_byteBuffer)) (Long.= jexc 0l))
           (do
-            (set! l_unsigned (Long.bit-and (ji (jm_get_0 l_byteBuffer)) 255l))
+            (let [jo1 (Long.bit-and (ji (jm_get_0 l_byteBuffer)) 255l)] (when (Long.= jexc 0l) (set! l_unsigned jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -280,7 +281,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_position_2__hOI this l_buffer 0l))
+        (ignore (jm_position_2__hOI__xFloatBuffer_int this l_buffer 0l))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -294,8 +295,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GLUtil__m_position_2__pOI (Fn [Long Long Long] Long) "GLUtil__m_position_2__pOI")
-(defn GLUtil__m_position_2__pOI [this p_buffer p_newPosition]
+(register GLUtil__m_position_2__pOI__xBuffer_int (Fn [Long Long Long] Long) "GLUtil__m_position_2__pOI__xBuffer_int")
+(defn GLUtil__m_position_2__pOI__xBuffer_int [this p_buffer p_newPosition]
   (let-do [l_buffer 0l l_newPosition 0l jret 0l jx 0l]
     (set! l_buffer p_buffer)
     (set! l_newPosition p_newPosition)
@@ -306,8 +307,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GLUtil__m_rotateUVs_4__pADDD (Fn [Long Long Long Long Long] Long) "GLUtil__m_rotateUVs_4__pADDD")
-(defn GLUtil__m_rotateUVs_4__pADDD [this p_uvs p_angleDegrees p_pivotU p_pivotV]
+(register GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float (Fn [Long Long Long Long Long] Long) "GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float")
+(defn GLUtil__m_rotateUVs_4__pADDD__xfloatA_float_float_float [this p_uvs p_angleDegrees p_pivotU p_pivotV]
   (let-do [l_uvs 0l l_angleDegrees 0l l_pivotU 0l l_pivotV 0l l_angleRad 0l l_cosA 0l l_sinA 0l l_i 0l jfirst_N67646 false l_u 0l l_v 0l l_du 0l l_dv 0l l_ru 0l l_rv 0l jret 0l jx 0l]
     (set! l_uvs p_uvs)
     (set! l_angleDegrees p_angleDegrees)

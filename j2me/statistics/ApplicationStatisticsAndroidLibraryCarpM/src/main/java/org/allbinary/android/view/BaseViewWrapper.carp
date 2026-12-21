@@ -26,7 +26,8 @@
 (defn BaseViewWrapper__sset_NULL_VIEW_WRAPPER [v]
   (do
     (ignore (BaseViewWrapper__clinit))
-    (set! BaseViewWrapper__sv_NULL_VIEW_WRAPPER v)
+    (when (Long.= jexc 0l)
+      (set! BaseViewWrapper__sv_NULL_VIEW_WRAPPER v))
     v))
 (register BaseViewWrapper__clinit (Fn [] Long) "BaseViewWrapper__clinit")
 (defn BaseViewWrapper__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! BaseViewWrapper__sinit 1l)
         (ignore (Object__clinit))
-        (set! BaseViewWrapper__sv_NULL_VIEW_WRAPPER (BaseViewWrapper__new_0))
+        (let [jo1 (BaseViewWrapper__new_0)] (when (Long.= jexc 0l) (set! BaseViewWrapper__sv_NULL_VIEW_WRAPPER jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

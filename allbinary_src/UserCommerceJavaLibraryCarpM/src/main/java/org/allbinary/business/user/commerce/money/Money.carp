@@ -208,8 +208,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Money__m_add_1__pO (Fn [Long Long] Long) "Money__m_add_1__pO")
-(defn Money__m_add_1__pO [this p_moreMoney]
+(register Money__m_add_1__pO__xMoney (Fn [Long Long] Long) "Money__m_add_1__pO__xMoney")
+(defn Money__m_add_1__pO__xMoney [this p_moreMoney]
   (let-do [l_moreMoney 0l jret 0l jx 0l]
     (set! l_moreMoney p_moreMoney)
     (ignore (jm_add_1__hS this (jm_toString_0 l_moreMoney)))
@@ -250,8 +250,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Money__m_multiply_1__pO (Fn [Long Long] Long) "Money__m_multiply_1__pO")
-(defn Money__m_multiply_1__pO [this p_multiplier]
+(register Money__m_multiply_1__pO__xFloat (Fn [Long Long] Long) "Money__m_multiply_1__pO__xFloat")
+(defn Money__m_multiply_1__pO__xFloat [this p_multiplier]
   (let-do [l_multiplier 0l jret 0l jx 0l]
     (set! l_multiplier p_multiplier)
     (ignore (Money__uset_units this (Long__new_1 (jm_longValue_0 (Float__new_1 (jd2f (jd (Double.* (jf (jd2f (jl2d (jm_longValue_0 (Money__uget_units this))))) (jf (jm_floatValue_0 l_multiplier))))))))))
@@ -363,7 +363,7 @@
         (set! l_centsStr (jgetf_EMPTY_STRING l_stringUtil))
         (if (jt (jb (Long.< l_index 1l)))
           (do
-            (set! l_dollarStr (jr_newString1 l_usDollarStr))
+            (let [jo1 (jr_newString1 l_usDollarStr)] (when (Long.= jexc 0l) (set! l_dollarStr jo1)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -371,28 +371,28 @@
             (when (Long.= jx 0l)
               (set! l_centsStr (jr_str "00"))))
           (do
-            (set! l_dollarStr (jr_newString1 (jm_substring_2__hII l_usDollarStr 0l l_index)))
+            (let [jo2 (jr_newString1 (jm_substring_2__hII l_usDollarStr 0l l_index))] (when (Long.= jexc 0l) (set! l_dollarStr jo2)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (do
-                (set! l_centsStr (jr_newString1 (jm_substring_1__hI l_usDollarStr (ji (Long.+ l_index 1l)))))
+                (let [jo3 (jr_newString1 (jm_substring_1__hI l_usDollarStr (ji (Long.+ l_index 1l))))] (when (Long.= jexc 0l) (set! l_centsStr jo3)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l)))))))))
     (when (Long.= jx 0l)
       (do
-        (set! l_localUnit (jm_longValue_0 (Long__new_1 (jlmul (jm_longValue_0 (Long__new_1 l_dollarStr)) 100l))))
+        (let [jo4 (jm_longValue_0 (Long__new_1 (jlmul (jm_longValue_0 (Long__new_1 l_dollarStr)) 100l)))] (when (Long.= jexc 0l) (set! l_localUnit jo4)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_localUnit (jladd l_localUnit (jm_longValue_0 (Long__new_1 l_centsStr))))
+        (let [jo5 (jladd l_localUnit (jm_longValue_0 (Long__new_1 l_centsStr)))] (when (Long.= jexc 0l) (set! l_localUnit jo5)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

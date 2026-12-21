@@ -27,7 +27,8 @@
 (defn GameLevelDisplayChangeEventListenersFactory__sset_instance [v]
   (do
     (ignore (GameLevelDisplayChangeEventListenersFactory__clinit))
-    (set! GameLevelDisplayChangeEventListenersFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameLevelDisplayChangeEventListenersFactory__sv_instance v))
     v))
 (register GameLevelDisplayChangeEventListenersFactory__clinit (Fn [] Long) "GameLevelDisplayChangeEventListenersFactory__clinit")
 (defn GameLevelDisplayChangeEventListenersFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameLevelDisplayChangeEventListenersFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameLevelDisplayChangeEventListenersFactory__sv_instance (GameLevelDisplayChangeEventListenersFactory__new_0))
+        (let [jo1 (GameLevelDisplayChangeEventListenersFactory__new_0)] (when (Long.= jexc 0l) (set! GameLevelDisplayChangeEventListenersFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,18 +97,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameLevelDisplayChangeEventListenersFactory__m_add_1__pO (Fn [Long Long] Long) "GameLevelDisplayChangeEventListenersFactory__m_add_1__pO")
-(defn GameLevelDisplayChangeEventListenersFactory__m_add_1__pO [this p_displayChangeEventListener]
+(register GameLevelDisplayChangeEventListenersFactory__m_add_1__pO__xDisplayChangeEventListener (Fn [Long Long] Long) "GameLevelDisplayChangeEventListenersFactory__m_add_1__pO__xDisplayChangeEventListener")
+(defn GameLevelDisplayChangeEventListenersFactory__m_add_1__pO__xDisplayChangeEventListener [this p_displayChangeEventListener]
   (let-do [l_displayChangeEventListener 0l jret 0l jx 0l]
     (set! l_displayChangeEventListener p_displayChangeEventListener)
-    (ignore (jm_add_1__hO (GameLevelDisplayChangeEventListenersFactory__uget_list this) l_displayChangeEventListener))
+    (ignore (jm_add_1__hO__xDisplayChangeEventListener (GameLevelDisplayChangeEventListenersFactory__uget_list this) l_displayChangeEventListener))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addListenerInterface_1__hO (DisplayChangeEventHandler__s_getInstance_0) l_displayChangeEventListener))
+        (ignore (jm_addListenerInterface_1__hO__xDisplayChangeEventListener (DisplayChangeEventHandler__s_getInstance_0) l_displayChangeEventListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -137,12 +138,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_displayChangeEventListener (jr_aget (jgetf_objectArray (GameLevelDisplayChangeEventListenersFactory__uget_list this)) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray (GameLevelDisplayChangeEventListenersFactory__uget_list this)) l_index)] (when (Long.= jexc 0l) (set! l_displayChangeEventListener jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_removeListener_1__hO l_displayChangeEventHandler l_displayChangeEventListener))
+                (ignore (jm_removeListener_1__hO__xDisplayChangeEventListener l_displayChangeEventHandler l_displayChangeEventListener))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

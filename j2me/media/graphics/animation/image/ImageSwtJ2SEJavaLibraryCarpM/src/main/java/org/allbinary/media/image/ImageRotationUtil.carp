@@ -27,7 +27,8 @@
 (defn ImageRotationUtil__sset_instance [v]
   (do
     (ignore (ImageRotationUtil__clinit))
-    (set! ImageRotationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageRotationUtil__sv_instance v))
     v))
 (register ImageRotationUtil__clinit (Fn [] Long) "ImageRotationUtil__clinit")
 (defn ImageRotationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageRotationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageRotationUtil__sv_instance (ImageRotationUtil__new_0))
+        (let [jo1 (ImageRotationUtil__new_0)] (when (Long.= jexc 0l) (set! ImageRotationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,8 +105,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImageRotationUtil__m_rotateImage_3__pOOI (Fn [Long Long Long Long] Long) "ImageRotationUtil__m_rotateImage_3__pOOI")
-(defn ImageRotationUtil__m_rotateImage_3__pOOI [this p_originalImage p_image p_totalAngle]
+(register ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int (Fn [Long Long Long Long] Long) "ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int")
+(defn ImageRotationUtil__m_rotateImage_3__pOOI__xImage_Image_int [this p_originalImage p_image p_totalAngle]
   (let-do [l_originalImage 0l l_image 0l l_totalAngle 0l l_originalImage2 0l l_openGLESImage 0l l_originalSwtImage 0l l_gc 0l l_copySwtImage 0l l_swtImage 0l jret 0l jx 0l]
     (set! l_originalImage p_originalImage)
     (set! l_image p_image)
@@ -114,7 +115,7 @@
     (when (jt (jm_isFeature_1__hU (ImageRotationUtil__uget_features this) (jgetf_OPENGL (OpenGLFeatureFactory__s_getInstance_0))))
       (if (jt (jb (not (Long.< (jm_getType_0 l_image) (OpenGLESImage__sget_TYPE)))))
         (do
-          (set! l_openGLESImage (SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO l_image))
+          (set! l_openGLESImage (SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage l_image))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -144,21 +145,21 @@
         (if (jt (jm_isMutable_0 l_image))
           (do
             (set! l_swtImage l_image)
-            (set! l_copySwtImage (jm_getImage_0 l_swtImage))
+            (let [jo1 (jm_getImage_0 l_swtImage)] (when (Long.= jexc 0l) (set! l_copySwtImage jo1)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (do
-                (set! l_gc (jm_getGc_0 l_swtImage))
+                (let [jo2 (jm_getGc_0 l_swtImage)] (when (Long.= jexc 0l) (set! l_gc jo2)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_rotateImage_4__hOOOI (ImageRotationUtil__uget_imageSwtRotationUtil this) l_originalSwtImage l_copySwtImage l_gc l_totalAngle))
+                (ignore (jm_rotateImage_4__hOOOI__xSwtGraphicsImage_SwtGraphicsImage_GC_int (ImageRotationUtil__uget_imageSwtRotationUtil this) l_originalSwtImage l_copySwtImage l_gc l_totalAngle))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -174,8 +175,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageRotationUtil__m_createRotatedImage_2__pOI (Fn [Long Long Long] Long) "ImageRotationUtil__m_createRotatedImage_2__pOI")
-(defn ImageRotationUtil__m_createRotatedImage_2__pOI [this p_originalImage p_rotationInDegrees]
+(register ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int (Fn [Long Long Long] Long) "ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int")
+(defn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int [this p_originalImage p_rotationInDegrees]
   (let-do [l_originalImage 0l l_rotationInDegrees 0l jret 0l jx 0l]
     (set! l_originalImage p_originalImage)
     (set! l_rotationInDegrees p_rotationInDegrees)

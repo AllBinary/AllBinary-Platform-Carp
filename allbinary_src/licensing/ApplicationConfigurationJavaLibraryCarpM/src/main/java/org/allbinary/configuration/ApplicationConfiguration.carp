@@ -13,7 +13,8 @@
 (defn ApplicationConfiguration__sset_instance [v]
   (do
     (ignore (ApplicationConfiguration__clinit))
-    (set! ApplicationConfiguration__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ApplicationConfiguration__sv_instance v))
     v))
 (register ApplicationConfiguration__clinit (Fn [] Long) "ApplicationConfiguration__clinit")
 (defn ApplicationConfiguration__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! ApplicationConfiguration__sinit 1l)
         (ignore (Object__clinit))
-        (set! ApplicationConfiguration__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! ApplicationConfiguration__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -277,7 +278,7 @@
     jret))
 (register ApplicationConfiguration__m_write_0 (Fn [Long] Long) "ApplicationConfiguration__m_write_0")
 (defn ApplicationConfiguration__m_write_0 [this]
-  (let-do [l_closeable 0l l_fileInputStreamFactory 0l l_fileOutputStream 0l l_dataOutputStream 0l l_e 0l jsave_N73076 0l jret 0l jx 0l]
+  (let-do [l_closeable 0l l_fileInputStreamFactory 0l l_fileOutputStream 0l l_dataOutputStream 0l l_e 0l jsave_N73210 0l jfx_1 0l jret 0l jx 0l]
     (set! l_closeable (NullCloseable__sget_NULL_CLOSEABLE))
     (while (Long.= jx 0l)
       (do
@@ -348,18 +349,19 @@
           (do
             (set! jret 0l)
             (set! jx 1l)))))
-    (when (Long.= jx 0l)
+    (set! jfx_1 jx)
+    (set! jx 0l)
+    (set! jsave_N73210 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xCloseable (StreamUtil__s_getInstance_0) l_closeable))
+    (when (not (Long.= jexc 0l))
       (do
-        (set! jsave_N73076 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_closeable))
-        (when (not (Long.= jexc 0l))
-          (do
-            (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N73076)))))
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73210)))
+    (when (Long.= jx 0l) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -370,8 +372,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ApplicationConfiguration__m_update_1__pO (Fn [Long Long] Long) "ApplicationConfiguration__m_update_1__pO")
-(defn ApplicationConfiguration__m_update_1__pO [this p_gameFeature]
+(register ApplicationConfiguration__m_update_1__pO__xFeature (Fn [Long Long] Long) "ApplicationConfiguration__m_update_1__pO__xFeature")
+(defn ApplicationConfiguration__m_update_1__pO__xFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l l_features 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
     (when (jt (jb (Long.= l_gameFeature (jgetf_FULL_SCREEN (MainFeatureFactory__s_getInstance_0)))))
@@ -382,7 +384,7 @@
             (set! jret 0l)
             (set! jx 1l)))
         (when (Long.= jx 0l)
-          (if (jt (jm_isFeature_1__hO l_features l_gameFeature))
+          (if (jt (jm_isFeature_1__hO__xFeature l_features l_gameFeature))
             (when (jt (jnot (jm_isFullscreen_0 this)))
               (do
                 (ignore (jm_setFullscreen_1__hZ this 1l))

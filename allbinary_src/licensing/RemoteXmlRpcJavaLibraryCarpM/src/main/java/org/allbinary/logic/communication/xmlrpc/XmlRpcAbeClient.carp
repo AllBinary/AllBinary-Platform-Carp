@@ -27,7 +27,8 @@
 (defn XmlRpcAbeClient__sset_isOnline [v]
   (do
     (ignore (XmlRpcAbeClient__clinit))
-    (set! XmlRpcAbeClient__sv_isOnline v)
+    (when (Long.= jexc 0l)
+      (set! XmlRpcAbeClient__sv_isOnline v))
     v))
 (register XmlRpcAbeClient__clinit (Fn [] Long) "XmlRpcAbeClient__clinit")
 (defn XmlRpcAbeClient__clinit []
@@ -259,8 +260,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register XmlRpcAbeClient__m_get_1__pO (Fn [Long Long] Long) "XmlRpcAbeClient__m_get_1__pO")
-(defn XmlRpcAbeClient__m_get_1__pO [this p_anyType]
+(register XmlRpcAbeClient__m_get_1__pO__xAny (Fn [Long Long] Long) "XmlRpcAbeClient__m_get_1__pO__xAny")
+(defn XmlRpcAbeClient__m_get_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_NOT_IMPLEMENTED (XmlRpcAbeClient__uget_commonStrings this)) this))
@@ -277,8 +278,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XmlRpcAbeClient__m_tryAnother_1__pO (Fn [Long Long] Long) "XmlRpcAbeClient__m_tryAnother_1__pO")
-(defn XmlRpcAbeClient__m_tryAnother_1__pO [this p_anyType]
+(register XmlRpcAbeClient__m_tryAnother_1__pO__xAny (Fn [Long Long] Long) "XmlRpcAbeClient__m_tryAnother_1__pO__xAny")
+(defn XmlRpcAbeClient__m_tryAnother_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (if (jt (jb (Long.< (XmlRpcAbeClient__u_getServer_0 this) (XmlRpcAbeClient__u_getMaxServers_0 this))))
@@ -297,7 +298,7 @@
     (when (Long.= jx 0l)
       (if (jt (jb (and (jt (jb (not (Long.= (XmlRpcAbeClient__u_getServer_0 this) (XmlRpcAbeClient__u_getStart_0 this))))) (jt (jnot (XmlRpcAbeClient__u_isIsDone_0 this))))))
         (do
-          (set! jret (jm_get_1__hO this l_anyType))
+          (set! jret (jm_get_1__hO__xAny this l_anyType))
           (set! jx 1l))
         (do
           (ignore (jm_setIsDone_1__hZ this 1l))
@@ -337,8 +338,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XmlRpcAbeClient__m_setClient_1__pO (Fn [Long Long] Long) "XmlRpcAbeClient__m_setClient_1__pO")
-(defn XmlRpcAbeClient__m_setClient_1__pO [this p_client]
+(register XmlRpcAbeClient__m_setClient_1__pO__xXmlRpcClient (Fn [Long Long] Long) "XmlRpcAbeClient__m_setClient_1__pO__xXmlRpcClient")
+(defn XmlRpcAbeClient__m_setClient_1__pO__xXmlRpcClient [this p_client]
   (let-do [l_client 0l]
     (set! l_client p_client)
     (ignore (XmlRpcAbeClient__uset_client this l_client))

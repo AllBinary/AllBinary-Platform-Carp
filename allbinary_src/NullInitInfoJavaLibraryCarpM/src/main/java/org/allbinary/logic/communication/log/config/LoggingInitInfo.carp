@@ -26,7 +26,8 @@
 (defn LoggingInitInfo__sset_logConfigInfoList [v]
   (do
     (ignore (LoggingInitInfo__clinit))
-    (set! LoggingInitInfo__sv_logConfigInfoList v)
+    (when (Long.= jexc 0l)
+      (set! LoggingInitInfo__sv_logConfigInfoList v))
     v))
 (def LoggingInitInfo__sv_hasRead 0l)
 (register LoggingInitInfo__sget_hasRead (Fn [] Long) "LoggingInitInfo__sget_hasRead")
@@ -38,7 +39,8 @@
 (defn LoggingInitInfo__sset_hasRead [v]
   (do
     (ignore (LoggingInitInfo__clinit))
-    (set! LoggingInitInfo__sv_hasRead v)
+    (when (Long.= jexc 0l)
+      (set! LoggingInitInfo__sv_hasRead v))
     v))
 (register LoggingInitInfo__clinit (Fn [] Long) "LoggingInitInfo__clinit")
 (defn LoggingInitInfo__clinit []
@@ -224,7 +226,7 @@
     jret))
 (register LoggingInitInfo__s_getTypeList_0 (Fn [] Long) "LoggingInitInfo__s_getTypeList_0")
 (defn LoggingInitInfo__s_getTypeList_0 []
-  (let-do [l_allLogTypeVector 0l l_size 0l l_index 0l jfirst_N67701 false l_logConfigInfo 0l l_logTypeVector 0l jret 0l jx 0l]
+  (let-do [l_allLogTypeVector 0l l_size 0l l_index 0l jfirst_N67803 false l_logConfigInfo 0l l_logTypeVector 0l jret 0l jx 0l]
     (ignore (LoggingInitInfo__clinit))
     (ignore (LoggingInitInfo__s_updateIfNeeded_0))
     (when (not (Long.= jexc 0l))
@@ -248,12 +250,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N67701 true)
+        (set! jfirst_N67803 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N67701)
+            (when (not jfirst_N67803)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N67701 false)
+            (set! jfirst_N67803 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -269,7 +271,7 @@
             (when (Long.= jx 0l)
               (when (jt (jm_isEnabled_0 l_logConfigInfo))
                 (do
-                  (ignore (jm_addAllList_1__hO l_allLogTypeVector l_logTypeVector))
+                  (ignore (jm_addAllList_1__hO__xBasicArrayList l_allLogTypeVector l_logTypeVector))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))

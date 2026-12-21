@@ -27,7 +27,8 @@
 (defn StoreRoleFactory__sset_instance [v]
   (do
     (ignore (StoreRoleFactory__clinit))
-    (set! StoreRoleFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StoreRoleFactory__sv_instance v))
     v))
 (register StoreRoleFactory__clinit (Fn [] Long) "StoreRoleFactory__clinit")
 (defn StoreRoleFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StoreRoleFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! StoreRoleFactory__sv_instance (StoreRoleFactory__new_0))
+        (let [jo1 (StoreRoleFactory__new_0)] (when (Long.= jexc 0l) (set! StoreRoleFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

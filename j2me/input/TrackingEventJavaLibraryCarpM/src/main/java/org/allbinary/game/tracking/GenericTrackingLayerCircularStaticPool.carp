@@ -26,7 +26,8 @@
 (defn GenericTrackingLayerCircularStaticPool__sset_SINGLETON [v]
   (do
     (ignore (GenericTrackingLayerCircularStaticPool__clinit))
-    (set! GenericTrackingLayerCircularStaticPool__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! GenericTrackingLayerCircularStaticPool__sv_SINGLETON v))
     v))
 (register GenericTrackingLayerCircularStaticPool__clinit (Fn [] Long) "GenericTrackingLayerCircularStaticPool__clinit")
 (defn GenericTrackingLayerCircularStaticPool__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GenericTrackingLayerCircularStaticPool__sinit 1l)
         (ignore (AllBinaryLayerCircularPool__clinit))
-        (set! GenericTrackingLayerCircularStaticPool__sv_SINGLETON (GenericTrackingLayerCircularStaticPool__new_0))
+        (let [jo1 (GenericTrackingLayerCircularStaticPool__new_0)] (when (Long.= jexc 0l) (set! GenericTrackingLayerCircularStaticPool__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

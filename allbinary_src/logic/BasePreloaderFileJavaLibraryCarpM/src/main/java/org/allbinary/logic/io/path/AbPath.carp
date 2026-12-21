@@ -27,7 +27,8 @@
 (defn AbPath__sset_NETWORK_SEP [v]
   (do
     (ignore (AbPath__clinit))
-    (set! AbPath__sv_NETWORK_SEP v)
+    (when (Long.= jexc 0l)
+      (set! AbPath__sv_NETWORK_SEP v))
     v))
 (register AbPath__clinit (Fn [] Long) "AbPath__clinit")
 (defn AbPath__clinit []
@@ -178,7 +179,7 @@
           (when (Long.= jx 0l)
             (do
               (ignore (AbPath__uset_nameP this l_name))
-              (ignore (AbPath__uset_path this (jm_adjustEnd_1__hS (AbPath__uget_abPathUtil this) (jm_adjust_1__hO (AbPath__uget_abPathUtil this) (jm_getPathFromPath_1__hS this l_aPath)))))
+              (ignore (AbPath__uset_path this (jm_adjustEnd_1__hS (AbPath__uget_abPathUtil this) (jm_adjust_1__hS (AbPath__uget_abPathUtil this) (jm_getPathFromPath_1__hS this l_aPath)))))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -276,7 +277,7 @@
         (set! l_tempPath l_aPath)
         (if (jt (jnot (jm_hasSchema_0 this)))
           (do
-            (set! l_tempPath (jm_adjustStart_1__hS (AbPath__uget_abPathUtil this) l_tempPath))
+            (let [jo1 (jm_adjustStart_1__hS (AbPath__uget_abPathUtil this) l_tempPath)] (when (Long.= jexc 0l) (set! l_tempPath jo1)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -291,7 +292,7 @@
               (when (jt (jb (not (Long.< l_beginIndex 0l))))
                 (do
                   (set! l_beginIndex (ji (Long.+ l_beginIndex 1l)))
-                  (while (and (Long.= jx 0l) (jt (jb (or (jt (jb (Long.= (jm_charAt_1__hI l_tempPath l_beginIndex) (jgetf_SEPARATORCHAR (AbPath__uget_abPathData this))))) (jt (jb (Long.= (jm_charAt_1__hI l_tempPath l_beginIndex) (jgetf_SEPARATORCHAR l_filePathData))))))))
+                  (while (and (Long.= jx 0l) (jt (jb (or (jt (jb (Long.= (jm_charAt_1__hI l_tempPath l_beginIndex) (jgetf_SEPARATORCHAR (AbPath__uget_abPathData this))))) (jt (jb (Long.= (jm_charAt_1__hI l_tempPath l_beginIndex) (jgetf_SEPARATORCHAR l_filePathData))))))) (Long.= jexc 0l))
                     (do
                       (set! l_beginIndex (ji (Long.+ l_beginIndex 1l)))
                       (ignore (AbPath__uset_numberOfSeps this (ji (Long.+ (AbPath__uget_numberOfSeps this) 1l))))
@@ -307,7 +308,7 @@
                       (set! jx 1l)))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_tempPath (jm_substring_2__hII l_tempPath l_beginIndex (jm_length_0 l_tempPath)))
+                      (let [jo2 (jm_substring_2__hII l_tempPath l_beginIndex (jm_length_0 l_tempPath))] (when (Long.= jexc 0l) (set! l_tempPath jo2)))
                       (when (not (Long.= jexc 0l))
                         (do
                           (set! jret 0l)
@@ -362,7 +363,7 @@
                   (set! jx 1l))))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getPath_0 this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getPath_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -423,7 +424,7 @@
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_append_1__hS l_stringBuffer (FilePathUtil__s_adjust_1__hO (jm_getPath_0 this))))
+            (ignore (jm_append_1__hS l_stringBuffer (FilePathUtil__s_adjust_1__hS (jm_getPath_0 this))))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -440,7 +441,7 @@
             (set! jret (jm_toString_0 l_stringBuffer))
             (set! jx 1l))))
       (do
-        (set! jret (jr_concat (FilePathUtil__s_adjust_1__hO (jm_getPath_0 this)) (AbPath__uget_nameP this)))
+        (set! jret (jr_concat (FilePathUtil__s_adjust_1__hS (jm_getPath_0 this)) (AbPath__uget_nameP this)))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do

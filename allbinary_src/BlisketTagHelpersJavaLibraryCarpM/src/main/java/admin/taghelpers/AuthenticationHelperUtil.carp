@@ -27,7 +27,8 @@
 (defn AuthenticationHelperUtil__sset_instance [v]
   (do
     (ignore (AuthenticationHelperUtil__clinit))
-    (set! AuthenticationHelperUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AuthenticationHelperUtil__sv_instance v))
     v))
 (register AuthenticationHelperUtil__clinit (Fn [] Long) "AuthenticationHelperUtil__clinit")
 (defn AuthenticationHelperUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AuthenticationHelperUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! AuthenticationHelperUtil__sv_instance (AuthenticationHelperUtil__new_0))
+        (let [jo1 (AuthenticationHelperUtil__new_0)] (when (Long.= jexc 0l) (set! AuthenticationHelperUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AuthenticationHelperUtil__m_isAuthorized_2__pOS (Fn [Long Long Long] Long) "AuthenticationHelperUtil__m_isAuthorized_2__pOS")
-(defn AuthenticationHelperUtil__m_isAuthorized_2__pOS [this p_authenticationHelper p_filePath]
+(register AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String (Fn [Long Long Long] Long) "AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String")
+(defn AuthenticationHelperUtil__m_isAuthorized_2__pOS__xAuthenticationHelper_String [this p_authenticationHelper p_filePath]
   (let-do [l_authenticationHelper 0l l_filePath 0l l_endIndex 0l l_fullPath 0l l_downloadFilePermissions 0l l_userRoles 0l l_userRole 0l l_basicUserRole 0l jret 0l jx 0l]
     (set! l_authenticationHelper p_authenticationHelper)
     (set! l_filePath p_filePath)
@@ -151,7 +152,7 @@
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
-      (if (jt (jm_contains_1__hO l_userRoles l_basicUserRole))
+      (if (jt (jm_contains_1__hO__xBasicUserRole l_userRoles l_basicUserRole))
         (do
           (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
             (do

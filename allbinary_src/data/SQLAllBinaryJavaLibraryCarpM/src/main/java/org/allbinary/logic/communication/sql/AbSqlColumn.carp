@@ -143,7 +143,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hU l_stringBuffer (jm_getTableName_0 this)))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getTableName_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -200,7 +200,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)))
+                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)) (Long.= jexc 0l))
                   (do
                     (set! l_intValue (jm_getInt_1__hS l_rset l_columnName))
                     (when (not (Long.= jexc 0l))
@@ -261,7 +261,7 @@
           (set! jexc 0l)
           (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
             (do
-              (ignore (jm_put_4__hSOSU (AbSqlColumn__uget_logUtil this) (jr_concat (jr_strOf (AbSqlColumn__uget_FAILED_SQL_STATEMENT this)) l_sqlStatement) this (AbSqlColumn__uget_METHOD_GET_LARGETS_INTEGER_IN_COLUMN this) l_e))
+              (ignore (jm_put_4__hSOSU (AbSqlColumn__uget_logUtil this) (jr_concat (AbSqlColumn__uget_FAILED_SQL_STATEMENT this) l_sqlStatement) this (AbSqlColumn__uget_METHOD_GET_LARGETS_INTEGER_IN_COLUMN this) l_e))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -319,7 +319,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hU l_stringBuffer (jm_getTableName_0 this)))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getTableName_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -340,7 +340,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)))
+                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)) (Long.= jexc 0l))
                   (do
                     (set! l_field (jm_toString_0 (jm_getObject_1__hS l_rset l_columnName)))
                     (when (not (Long.= jexc 0l))
@@ -398,7 +398,7 @@
           (set! jexc 0l)
           (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
             (do
-              (ignore (jm_put_4__hSOSU (AbSqlColumn__uget_logUtil this) (jr_concat (jr_strOf (AbSqlColumn__uget_FAILED_SQL_STATEMENT this)) l_sqlStatement) this (AbSqlColumn__uget_METHOD_GET_COLUMN this) l_e))
+              (ignore (jm_put_4__hSOSU (AbSqlColumn__uget_logUtil this) (jr_concat (AbSqlColumn__uget_FAILED_SQL_STATEMENT this) l_sqlStatement) this (AbSqlColumn__uget_METHOD_GET_COLUMN this) l_e))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -451,7 +451,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hU l_stringBuffer (jm_getTableName_0 this)))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getTableName_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -511,14 +511,14 @@
         (set! l_field 0l)
         (while (Long.= jx 0l)
           (do
-            (set! l_rset (AbSqlColumn__u_executeSQLStatement_1__hS this l_sqlStatement))
+            (let [jo1 (AbSqlColumn__u_executeSQLStatement_1__hS this l_sqlStatement)] (when (Long.= jexc 0l) (set! l_rset jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)))
+                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)) (Long.= jexc 0l))
                   (do
-                    (set! l_field (jm_toString_0 (jm_getObject_1__hS l_rset l_columnName)))
+                    (let [jo2 (jm_toString_0 (jm_getObject_1__hS l_rset l_columnName))] (when (Long.= jexc 0l) (set! l_field jo2)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -574,7 +574,7 @@
           (set! jexc 0l)
           (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGINGERROR (LogConfigTypeFactory__s_getInstance_0))))
             (do
-              (ignore (jm_put_4__hSOSU (AbSqlColumn__uget_logUtil this) (jr_concat (jr_strOf (AbSqlColumn__uget_FAILED_SQL_STATEMENT this)) l_sqlStatement) this (AbSqlColumn__uget_METHOD_GET_COLUMN_WHERE this) l_e))
+              (ignore (jm_put_4__hSOSU (AbSqlColumn__uget_logUtil this) (jr_concat (AbSqlColumn__uget_FAILED_SQL_STATEMENT this) l_sqlStatement) this (AbSqlColumn__uget_METHOD_GET_COLUMN_WHERE this) l_e))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

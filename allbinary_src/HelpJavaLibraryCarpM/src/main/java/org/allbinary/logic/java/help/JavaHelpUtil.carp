@@ -27,7 +27,8 @@
 (defn JavaHelpUtil__sset_instance [v]
   (do
     (ignore (JavaHelpUtil__clinit))
-    (set! JavaHelpUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! JavaHelpUtil__sv_instance v))
     v))
 (register JavaHelpUtil__clinit (Fn [] Long) "JavaHelpUtil__clinit")
 (defn JavaHelpUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! JavaHelpUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! JavaHelpUtil__sv_instance (JavaHelpUtil__new_0))
+        (let [jo1 (JavaHelpUtil__new_0)] (when (Long.= jexc 0l) (set! JavaHelpUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -141,7 +142,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_getHelpSet_1__hO this l_helpSetURL))
+            (set! jret (jm_getHelpSet_1__hO__xURL this l_helpSetURL))
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -170,8 +171,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register JavaHelpUtil__m_getHelpSet_1__pO (Fn [Long Long] Long) "JavaHelpUtil__m_getHelpSet_1__pO")
-(defn JavaHelpUtil__m_getHelpSet_1__pO [this p_url]
+(register JavaHelpUtil__m_getHelpSet_1__pO__xURL (Fn [Long Long] Long) "JavaHelpUtil__m_getHelpSet_1__pO__xURL")
+(defn JavaHelpUtil__m_getHelpSet_1__pO__xURL [this p_url]
   (let-do [l_url 0l l_e 0l jret 0l jx 0l]
     (set! l_url p_url)
     (while (Long.= jx 0l)
@@ -205,8 +206,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register JavaHelpUtil__m_show_1__pO (Fn [Long Long] Long) "JavaHelpUtil__m_show_1__pO")
-(defn JavaHelpUtil__m_show_1__pO [this p_helpSet]
+(register JavaHelpUtil__m_show_1__pO__xHelpSet (Fn [Long Long] Long) "JavaHelpUtil__m_show_1__pO__xHelpSet")
+(defn JavaHelpUtil__m_show_1__pO__xHelpSet [this p_helpSet]
   (let-do [l_helpSet 0l l_helpBroker 0l l_e 0l jret 0l jx 0l]
     (set! l_helpSet p_helpSet)
     (while (Long.= jx 0l)

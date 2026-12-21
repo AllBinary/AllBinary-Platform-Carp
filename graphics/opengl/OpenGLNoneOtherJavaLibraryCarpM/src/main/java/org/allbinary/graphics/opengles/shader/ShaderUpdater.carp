@@ -27,7 +27,8 @@
 (defn ShaderUpdater__sset_instance [v]
   (do
     (ignore (ShaderUpdater__clinit))
-    (set! ShaderUpdater__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ShaderUpdater__sv_instance v))
     v))
 (register ShaderUpdater__clinit (Fn [] Long) "ShaderUpdater__clinit")
 (defn ShaderUpdater__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ShaderUpdater__sinit 1l)
         (ignore (Object__clinit))
-        (set! ShaderUpdater__sv_instance (ShaderUpdater__new_0))
+        (let [jo1 (ShaderUpdater__new_0)] (when (Long.= jexc 0l) (set! ShaderUpdater__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,8 +104,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ShaderUpdater__m_onSurfaceCreated_2__pOO (Fn [Long Long Long] Long) "ShaderUpdater__m_onSurfaceCreated_2__pOO")
-(defn ShaderUpdater__m_onSurfaceCreated_2__pOO [this p_gl p_eglConfig]
+(register ShaderUpdater__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig (Fn [Long Long Long] Long) "ShaderUpdater__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig")
+(defn ShaderUpdater__m_onSurfaceCreated_2__pOO__xGL10_EGLConfig [this p_gl p_eglConfig]
   (let-do [l_gl 0l l_eglConfig 0l]
     (set! l_gl p_gl)
     (set! l_eglConfig p_eglConfig)

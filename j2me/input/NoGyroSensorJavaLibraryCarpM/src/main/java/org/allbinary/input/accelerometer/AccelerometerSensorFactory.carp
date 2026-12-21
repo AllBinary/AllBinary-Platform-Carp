@@ -26,7 +26,8 @@
 (defn AccelerometerSensorFactory__sset_allBinaryAccelerometerSensor [v]
   (do
     (ignore (AccelerometerSensorFactory__clinit))
-    (set! AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor v)
+    (when (Long.= jexc 0l)
+      (set! AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor v))
     v))
 (register AccelerometerSensorFactory__clinit (Fn [] Long) "AccelerometerSensorFactory__clinit")
 (defn AccelerometerSensorFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AccelerometerSensorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor (AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR))
+        (let [jo1 (AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR)] (when (Long.= jexc 0l) (set! AccelerometerSensorFactory__sv_allBinaryAccelerometerSensor jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -26,7 +26,8 @@
 (defn UnitRTSFormInput__sset_DECAL_ID [v]
   (do
     (ignore (UnitRTSFormInput__clinit))
-    (set! UnitRTSFormInput__sv_DECAL_ID v)
+    (when (Long.= jexc 0l)
+      (set! UnitRTSFormInput__sv_DECAL_ID v))
     v))
 (register UnitRTSFormInput__clinit (Fn [] Long) "UnitRTSFormInput__clinit")
 (defn UnitRTSFormInput__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! UnitRTSFormInput__sinit 1l)
         (ignore (RTSFormInput__clinit))
-        (set! UnitRTSFormInput__sv_DECAL_ID (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 23l))
+        (let [jo1 (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 23l)] (when (Long.= jexc 0l) (set! UnitRTSFormInput__sv_DECAL_ID jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,11 +112,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register UnitRTSFormInput__m_setAllBinaryGameLayerManager_1__pO (Fn [Long Long] Long) "UnitRTSFormInput__m_setAllBinaryGameLayerManager_1__pO")
-(defn UnitRTSFormInput__m_setAllBinaryGameLayerManager_1__pO [this p_allBinaryGameLayerManager]
+(register UnitRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager (Fn [Long Long] Long) "UnitRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager")
+(defn UnitRTSFormInput__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager [this p_allBinaryGameLayerManager]
   (let-do [l_allBinaryGameLayerManager 0l l_geographicMapCompositeInterface 0l l_geographicMapInterface 0l jret 0l jx 0l]
     (set! l_allBinaryGameLayerManager p_allBinaryGameLayerManager)
-    (ignore (RTSFormInput__m_setAllBinaryGameLayerManager_1__hO this l_allBinaryGameLayerManager))
+    (ignore (RTSFormInput__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager this l_allBinaryGameLayerManager))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -147,15 +148,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitRTSFormInput__m_processGameSpecific_5__pOOOOI (Fn [Long Long Long Long Long Long] Long) "UnitRTSFormInput__m_processGameSpecific_5__pOOOOI")
-(defn UnitRTSFormInput__m_processGameSpecific_5__pOOOOI [this p_associatedRtsLayer p_rtsPlayerLayerInterface p_layerManager p_item p_itemIndex]
+(register UnitRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int (Fn [Long Long Long Long Long Long] Long) "UnitRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int")
+(defn UnitRTSFormInput__m_processGameSpecific_5__pOOOOI__xCollidableDestroyableDamageableLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_ABCustomItem_int [this p_associatedRtsLayer p_rtsPlayerLayerInterface p_layerManager p_item p_itemIndex]
   (let-do [l_associatedRtsLayer 0l l_rtsPlayerLayerInterface 0l l_layerManager 0l l_item 0l l_itemIndex 0l l_associatedRtsLayer2 0l l_geographicMapCellPositionArea 0l l_geographicMapCellPosition 0l l_selectedCellPoint 0l l_positionedLayer 0l l_geographicMapCompositeInterface 0l l_geographicMapInterface 0l l_cellPoint 0l l_rtsLayer 0l jret 0l jx 0l]
     (set! l_associatedRtsLayer p_associatedRtsLayer)
     (set! l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface)
     (set! l_layerManager p_layerManager)
     (set! l_item p_item)
     (set! l_itemIndex p_itemIndex)
-    (ignore (RTSFormInput__m_process_1__hO this l_layerManager))
+    (ignore (RTSFormInput__m_process_1__hO__xAllBinaryLayerManager this l_layerManager))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -186,7 +187,7 @@
     (when (Long.= jx 0l)
       (if (jt (jb (Long.= (jr_aget (UnitRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray this) l_itemIndex) (CollidableDestroyableDamageableLayer__s_getNullInstance_0))))
         (do
-          (ignore (jr_aset (UnitRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray this) l_itemIndex (jm_getInstance_3__hOOO this l_layerManager l_item l_geographicMapCellPosition)))
+          (ignore (jr_aset (UnitRTSFormInput__uget_newUnconstructedRTSLayerInterfaceArray this) l_itemIndex (jm_getInstance_3__hOOO__xAllBinaryLayerManager_ABCustomItem_GeographicMapCellPosition this l_layerManager l_item l_geographicMapCellPosition)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -221,7 +222,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_update_1__hO (jgetf_geographicMapCellPositionAreaBase l_positionedLayer) l_geographicMapInterface))
+              (ignore (jm_update_1__hO__xBasicGeographicMap (jgetf_geographicMapCellPositionAreaBase l_positionedLayer) l_geographicMapInterface))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -249,7 +250,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_attemptBuild_5__hOOOOI this l_associatedRtsLayer2 l_rtsPlayerLayerInterface l_layerManager l_rtsLayer l_itemIndex))
+        (ignore (jm_attemptBuild_5__hOOOOI__xRTSLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int this l_associatedRtsLayer2 l_rtsPlayerLayerInterface l_layerManager l_rtsLayer l_itemIndex))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -259,8 +260,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitRTSFormInput__m_attemptBuild_5__pOOOOI (Fn [Long Long Long Long Long Long] Long) "UnitRTSFormInput__m_attemptBuild_5__pOOOOI")
-(defn UnitRTSFormInput__m_attemptBuild_5__pOOOOI [this p_associatedRtsLayer p_rtsPlayerLayerInterface p_layerManager p_layerInterface p_itemIndex]
+(register UnitRTSFormInput__m_attemptBuild_5__pOOOOI__xRTSLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int (Fn [Long Long Long Long Long Long] Long) "UnitRTSFormInput__m_attemptBuild_5__pOOOOI__xRTSLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int")
+(defn UnitRTSFormInput__m_attemptBuild_5__pOOOOI__xRTSLayer_RTSPlayerLayerInterface_AllBinaryLayerManager_RTSLayer_int [this p_associatedRtsLayer p_rtsPlayerLayerInterface p_layerManager p_layerInterface p_itemIndex]
   (let-do [l_associatedRtsLayer 0l l_rtsPlayerLayerInterface 0l l_layerManager 0l l_layerInterface 0l l_itemIndex 0l l_cost 0l l_capital 0l l_stringBuffer 0l l_advancedRTSPlayerLayerInterface 0l l_advancedPlayerOwnedRTSLayers 0l jret 0l jx 0l]
     (set! l_associatedRtsLayer p_associatedRtsLayer)
     (set! l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface)
@@ -338,7 +339,7 @@
     (when (Long.= jx 0l)
       (if (jt (jb (not (Long.> l_cost (jm_getTotalMoney_0 l_capital)))))
         (do
-          (ignore (jm_construct_1__hO l_layerInterface l_rtsPlayerLayerInterface))
+          (ignore (jm_construct_1__hO__xRTSPlayerLayerInterface l_layerInterface l_rtsPlayerLayerInterface))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -366,14 +367,14 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_set_2__hOO (AssignWaypointsUtil__s_getInstance_0) l_layerInterface l_associatedRtsLayer))
+              (ignore (jm_set_2__hOO__xUnitLayer_AdvancedRTSGameLayer (AssignWaypointsUtil__s_getInstance_0) l_layerInterface l_associatedRtsLayer))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_appendAt_2__hOI l_layerManager l_layerInterface (PlayersSingletonFactory__sget_total)))
+              (ignore (jm_appendAt_2__hOI__xRTSLayer_int l_layerManager l_layerInterface (PlayersSingletonFactory__sget_total)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -388,7 +389,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_addUnit_1__hO l_advancedPlayerOwnedRTSLayers l_layerInterface))
+              (ignore (jm_addUnit_1__hO__xRTSLayer l_advancedPlayerOwnedRTSLayers l_layerInterface))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

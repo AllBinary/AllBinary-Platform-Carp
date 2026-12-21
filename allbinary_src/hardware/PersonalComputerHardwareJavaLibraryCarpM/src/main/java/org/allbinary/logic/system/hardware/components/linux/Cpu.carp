@@ -138,7 +138,7 @@
     (set! l_lineNumberReader 0l)
     (while (Long.= jx 0l)
       (do
-        (ignore (jm_init_2__hOS this l_lineNumberReader l_filePath))
+        (ignore (jm_init_2__hOS__xLineNumberReader_String this l_lineNumberReader l_filePath))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -172,9 +172,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Cpu__m_init_2__pOS (Fn [Long Long Long] Long) "Cpu__m_init_2__pOS")
-(defn Cpu__m_init_2__pOS [this p_lineNumberReader p_filePath]
-  (let-do [l_lineNumberReader 0l l_filePath 0l l_fileReader 0l l_fileVector 0l l_file 0l l_nextLine 0l l_index 0l l_key 0l l_valueIndex 0l l_value 0l jsave_N89439 0l jret 0l jx 0l]
+(register Cpu__m_init_2__pOS__xLineNumberReader_String (Fn [Long Long Long] Long) "Cpu__m_init_2__pOS__xLineNumberReader_String")
+(defn Cpu__m_init_2__pOS__xLineNumberReader_String [this p_lineNumberReader p_filePath]
+  (let-do [l_lineNumberReader 0l l_filePath 0l l_fileReader 0l l_fileVector 0l l_file 0l l_nextLine 0l l_index 0l l_key 0l l_valueIndex 0l l_value 0l jsave_N89459 0l jfx_4 0l jret 0l jx 0l]
     (set! l_lineNumberReader p_lineNumberReader)
     (set! l_filePath p_filePath)
     (while (Long.= jx 0l)
@@ -184,7 +184,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_lineNumberReader (LineNumberReader__new_1 l_fileReader))
+            (let [jo1 (LineNumberReader__new_1 l_fileReader)] (when (Long.= jexc 0l) (set! l_lineNumberReader jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -212,7 +212,7 @@
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_lineNumberReader (LineNumberReader__new_1 (FileReader__new_1 (jm_getPath_0 l_file))))
+                        (let [jo2 (LineNumberReader__new_1 (FileReader__new_1 (jm_getPath_0 l_file)))] (when (Long.= jexc 0l) (set! l_lineNumberReader jo2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))))))
         (when (Long.= jx 0l)
@@ -290,7 +290,7 @@
                                     (set! jx 2l))))))))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_nextLine (jm_readLine_0 l_lineNumberReader))
+                          (let [jo3 (jm_readLine_0 l_lineNumberReader)] (when (Long.= jexc 0l) (set! l_nextLine jo3)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))))
                   (when (Long.= jx 2l) (set! jx 0l))
@@ -299,7 +299,9 @@
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))
-    (set! jsave_N89439 jexc)
+    (set! jfx_4 jx)
+    (set! jx 0l)
+    (set! jsave_N89459 jexc)
     (set! jexc 0l)
     (when (jt (jb (not (Long.= l_lineNumberReader 0l))))
       (do
@@ -310,7 +312,8 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
-        (set! jexc jsave_N89439)))
+        (set! jexc jsave_N89459)))
+    (when (Long.= jx 0l) (set! jx jfx_4))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -401,8 +404,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Cpu__m_compareTo_1__pO (Fn [Long Long] Long) "Cpu__m_compareTo_1__pO")
-(defn Cpu__m_compareTo_1__pO [this p_cpuInterface]
+(register Cpu__m_compareTo_1__pO__xCpuInterface (Fn [Long Long] Long) "Cpu__m_compareTo_1__pO__xCpuInterface")
+(defn Cpu__m_compareTo_1__pO__xCpuInterface [this p_cpuInterface]
   (let-do [l_cpuInterface 0l jret 0l jx 0l]
     (set! l_cpuInterface p_cpuInterface)
     (set! jret 1l)
@@ -412,8 +415,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Cpu__m_compareTo_1__pO (Fn [Long Long] Long) "Cpu__m_compareTo_1__pO")
-(defn Cpu__m_compareTo_1__pO [this p_componentInterface]
+(register Cpu__m_compareTo_1__pO__xHardwareComponentInterface (Fn [Long Long] Long) "Cpu__m_compareTo_1__pO__xHardwareComponentInterface")
+(defn Cpu__m_compareTo_1__pO__xHardwareComponentInterface [this p_componentInterface]
   (let-do [l_componentInterface 0l jret 0l jx 0l]
     (set! l_componentInterface p_componentInterface)
     (set! jret 1l)
@@ -447,7 +450,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_PROCESSOR))) (jgetf_COLON_SEP l_commonLabels)) (jr_strOf (jm_getProcessor_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_PROCESSOR))) (jgetf_COLON_SEP l_commonLabels)) (jm_getProcessor_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -461,7 +464,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_VENDORID))) (jgetf_COLON_SEP l_commonLabels)) (jr_strOf (jm_getVendorId_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_VENDORID))) (jgetf_COLON_SEP l_commonLabels)) (jm_getVendorId_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -475,7 +478,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_CPUFAMILY))) (jgetf_COLON_SEP l_commonLabels)) (jr_strOf (jm_getCpuFamily_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_CPUFAMILY))) (jgetf_COLON_SEP l_commonLabels)) (jm_getCpuFamily_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -489,7 +492,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_MODEL))) (jgetf_COLON_SEP l_commonLabels)) (jr_strOf (jm_getModel_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_MODEL))) (jgetf_COLON_SEP l_commonLabels)) (jm_getModel_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -503,7 +506,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_MODELNAME))) (jgetf_COLON_SEP l_commonLabels)) (jr_strOf (jm_getModelName_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_MODELNAME))) (jgetf_COLON_SEP l_commonLabels)) (jm_getModelName_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -517,7 +520,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_STEPPING))) (jgetf_COLON_SEP l_commonLabels)) (jr_strOf (jm_getStepping_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_STEPPING))) (jgetf_COLON_SEP l_commonLabels)) (jm_getStepping_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -531,7 +534,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_CPUMHZ))) (jgetf_COLON_SEP l_commonLabels)) (jr_strOf (jm_getCpuSpeed_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_CPUMHZ))) (jgetf_COLON_SEP l_commonLabels)) (jm_getCpuSpeed_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -545,7 +548,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_CACHESIZE))) (jgetf_COLON_SEP l_commonLabels)) (jr_strOf (jm_getCacheSize_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jm_toString_0 (CpuInfo__sget_CACHESIZE))) (jgetf_COLON_SEP l_commonLabels)) (jm_getCacheSize_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

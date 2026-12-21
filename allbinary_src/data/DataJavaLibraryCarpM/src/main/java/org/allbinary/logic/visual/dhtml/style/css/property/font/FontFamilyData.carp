@@ -27,7 +27,8 @@
 (defn FontFamilyData__sset_instance [v]
   (do
     (ignore (FontFamilyData__clinit))
-    (set! FontFamilyData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FontFamilyData__sv_instance v))
     v))
 (register FontFamilyData__clinit (Fn [] Long) "FontFamilyData__clinit")
 (defn FontFamilyData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FontFamilyData__sinit 1l)
         (ignore (Object__clinit))
-        (set! FontFamilyData__sv_instance (FontFamilyData__new_0))
+        (let [jo1 (FontFamilyData__new_0)] (when (Long.= jexc 0l) (set! FontFamilyData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

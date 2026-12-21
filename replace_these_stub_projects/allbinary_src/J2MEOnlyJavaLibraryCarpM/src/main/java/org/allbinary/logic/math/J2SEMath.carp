@@ -26,7 +26,8 @@
 (defn J2SEMath__sset_instance [v]
   (do
     (ignore (J2SEMath__clinit))
-    (set! J2SEMath__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! J2SEMath__sv_instance v))
     v))
 (register J2SEMath__clinit (Fn [] Long) "J2SEMath__clinit")
 (defn J2SEMath__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! J2SEMath__sinit 1l)
         (ignore (Object__clinit))
-        (set! J2SEMath__sv_instance (J2SEMath__new_0))
+        (let [jo1 (J2SEMath__new_0)] (when (Long.= jexc 0l) (set! J2SEMath__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

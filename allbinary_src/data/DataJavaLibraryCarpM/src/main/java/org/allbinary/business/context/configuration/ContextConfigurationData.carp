@@ -27,7 +27,8 @@
 (defn ContextConfigurationData__sset_instance [v]
   (do
     (ignore (ContextConfigurationData__clinit))
-    (set! ContextConfigurationData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ContextConfigurationData__sv_instance v))
     v))
 (register ContextConfigurationData__clinit (Fn [] Long) "ContextConfigurationData__clinit")
 (defn ContextConfigurationData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ContextConfigurationData__sinit 1l)
         (ignore (Object__clinit))
-        (set! ContextConfigurationData__sv_instance (ContextConfigurationData__new_0))
+        (let [jo1 (ContextConfigurationData__new_0)] (when (Long.= jexc 0l) (set! ContextConfigurationData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

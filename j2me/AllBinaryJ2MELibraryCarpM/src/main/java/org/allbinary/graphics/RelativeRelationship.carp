@@ -27,7 +27,8 @@
 (defn RelativeRelationship__sset_NULL_RELATIVE_RELATIONSHIP [v]
   (do
     (ignore (RelativeRelationship__clinit))
-    (set! RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP v)
+    (when (Long.= jexc 0l)
+      (set! RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP v))
     v))
 (register RelativeRelationship__clinit (Fn [] Long) "RelativeRelationship__clinit")
 (defn RelativeRelationship__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! RelativeRelationship__sinit 1l)
         (ignore (Object__clinit))
-        (set! RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP (RelativeRelationship__new_2 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) (jm_getImmutableInstance_0 (BasicArrayListUtil__s_getInstance_0))))
+        (let [jo1 (RelativeRelationship__new_2 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) (jm_getImmutableInstance_0 (BasicArrayListUtil__s_getInstance_0)))] (when (Long.= jexc 0l) (set! RelativeRelationship__sv_NULL_RELATIVE_RELATIONSHIP jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -140,8 +141,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RelativeRelationship__m_setTypesAllowedList_1__pO (Fn [Long Long] Long) "RelativeRelationship__m_setTypesAllowedList_1__pO")
-(defn RelativeRelationship__m_setTypesAllowedList_1__pO [this p_typesAllowedList]
+(register RelativeRelationship__m_setTypesAllowedList_1__pO__xBasicArrayList (Fn [Long Long] Long) "RelativeRelationship__m_setTypesAllowedList_1__pO__xBasicArrayList")
+(defn RelativeRelationship__m_setTypesAllowedList_1__pO__xBasicArrayList [this p_typesAllowedList]
   (let-do [l_typesAllowedList 0l]
     (set! l_typesAllowedList p_typesAllowedList)
     (ignore (RelativeRelationship__uset_typesAllowedList this l_typesAllowedList))

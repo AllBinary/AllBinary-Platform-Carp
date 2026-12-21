@@ -27,7 +27,8 @@
 (defn WaypointBase__sset_NULL_WAYPOINT_BASE [v]
   (do
     (ignore (WaypointBase__clinit))
-    (set! WaypointBase__sv_NULL_WAYPOINT_BASE v)
+    (when (Long.= jexc 0l)
+      (set! WaypointBase__sv_NULL_WAYPOINT_BASE v))
     v))
 (register WaypointBase__clinit (Fn [] Long) "WaypointBase__clinit")
 (defn WaypointBase__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! WaypointBase__sinit 1l)
         (ignore (Object__clinit))
-        (set! WaypointBase__sv_NULL_WAYPOINT_BASE (WaypointBase__new_1 (NoSound__s_getInstance_0)))
+        (let [jo1 (WaypointBase__new_1 (NoSound__s_getInstance_0))] (when (Long.= jexc 0l) (set! WaypointBase__sv_NULL_WAYPOINT_BASE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -105,8 +106,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WaypointBase__m_setAllBinaryGameLayerManager_1__pO (Fn [Long Long] Long) "WaypointBase__m_setAllBinaryGameLayerManager_1__pO")
-(defn WaypointBase__m_setAllBinaryGameLayerManager_1__pO [this p_allBinaryGameLayerManager]
+(register WaypointBase__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager (Fn [Long Long] Long) "WaypointBase__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager")
+(defn WaypointBase__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager [this p_allBinaryGameLayerManager]
   (let-do [l_allBinaryGameLayerManager 0l]
     (set! l_allBinaryGameLayerManager p_allBinaryGameLayerManager)
     (ignore (WaypointBase__uset_allBinaryGameLayerManagerP this l_allBinaryGameLayerManager))
@@ -121,8 +122,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WaypointBase__m_onEvent_1__pO (Fn [Long Long] Long) "WaypointBase__m_onEvent_1__pO")
-(defn WaypointBase__m_onEvent_1__pO [this p_eventObject]
+(register WaypointBase__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "WaypointBase__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn WaypointBase__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -135,8 +136,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WaypointBase__m_getPathFindingInfo_1__pO (Fn [Long Long] Long) "WaypointBase__m_getPathFindingInfo_1__pO")
-(defn WaypointBase__m_getPathFindingInfo_1__pO [this p_geographicMapCellPosition]
+(register WaypointBase__m_getPathFindingInfo_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "WaypointBase__m_getPathFindingInfo_1__pO__xGeographicMapCellPosition")
+(defn WaypointBase__m_getPathFindingInfo_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
     (ignore (jthrow (RuntimeException__new_0)))
@@ -149,8 +150,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WaypointBase__m_getPathsList_3__pOOO (Fn [Long Long Long Long] Long) "WaypointBase__m_getPathsList_3__pOOO")
-(defn WaypointBase__m_getPathsList_3__pOOO [this p_geographicMapCellPosition p_pathFindingInfo p_multipassState]
+(register WaypointBase__m_getPathsList_3__pOOO__xGeographicMapCellPosition_PathFindingInfo_MultipassState (Fn [Long Long Long Long] Long) "WaypointBase__m_getPathsList_3__pOOO__xGeographicMapCellPosition_PathFindingInfo_MultipassState")
+(defn WaypointBase__m_getPathsList_3__pOOO__xGeographicMapCellPosition_PathFindingInfo_MultipassState [this p_geographicMapCellPosition p_pathFindingInfo p_multipassState]
   (let-do [l_geographicMapCellPosition 0l l_pathFindingInfo 0l l_multipassState 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
     (set! l_pathFindingInfo p_pathFindingInfo)
@@ -165,8 +166,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WaypointBase__m_getPathsListRunnable_1__pO (Fn [Long Long] Long) "WaypointBase__m_getPathsListRunnable_1__pO")
-(defn WaypointBase__m_getPathsListRunnable_1__pO [this p_geographicMapCellPosition]
+(register WaypointBase__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "WaypointBase__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition")
+(defn WaypointBase__m_getPathsListRunnable_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
     (ignore (jthrow (RuntimeException__new_0)))
@@ -179,8 +180,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WaypointBase__m_getPathsListFromCacheOnly_1__pO (Fn [Long Long] Long) "WaypointBase__m_getPathsListFromCacheOnly_1__pO")
-(defn WaypointBase__m_getPathsListFromCacheOnly_1__pO [this p_geographicMapCellPosition]
+(register WaypointBase__m_getPathsListFromCacheOnly_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "WaypointBase__m_getPathsListFromCacheOnly_1__pO__xGeographicMapCellPosition")
+(defn WaypointBase__m_getPathsListFromCacheOnly_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
     (ignore (jthrow (RuntimeException__new_0)))
@@ -193,8 +194,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WaypointBase__m_visit_1__pO (Fn [Long Long] Long) "WaypointBase__m_visit_1__pO")
-(defn WaypointBase__m_visit_1__pO [this p_unitLayer]
+(register WaypointBase__m_visit_1__pO__xPathFindingLayerInterface (Fn [Long Long] Long) "WaypointBase__m_visit_1__pO__xPathFindingLayerInterface")
+(defn WaypointBase__m_visit_1__pO__xPathFindingLayerInterface [this p_unitLayer]
   (let-do [l_unitLayer 0l]
     (set! l_unitLayer p_unitLayer)
     0l))

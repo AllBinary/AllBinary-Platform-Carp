@@ -26,7 +26,8 @@
 (defn AllBinaryRenderer__sset_instance [v]
   (do
     (ignore (AllBinaryRenderer__clinit))
-    (set! AllBinaryRenderer__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryRenderer__sv_instance v))
     v))
 (register AllBinaryRenderer__clinit (Fn [] Long) "AllBinaryRenderer__clinit")
 (defn AllBinaryRenderer__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AllBinaryRenderer__sinit 1l)
         (ignore (Object__clinit))
-        (set! AllBinaryRenderer__sv_instance (AllBinaryRenderer__new_0))
+        (let [jo1 (AllBinaryRenderer__new_0)] (when (Long.= jexc 0l) (set! AllBinaryRenderer__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AllBinaryRenderer__m_setRunnable_1__pO (Fn [Long Long] Long) "AllBinaryRenderer__m_setRunnable_1__pO")
-(defn AllBinaryRenderer__m_setRunnable_1__pO [this p_runnable]
+(register AllBinaryRenderer__m_setRunnable_1__pO__xRunnable (Fn [Long Long] Long) "AllBinaryRenderer__m_setRunnable_1__pO__xRunnable")
+(defn AllBinaryRenderer__m_setRunnable_1__pO__xRunnable [this p_runnable]
   (let-do [l_runnable 0l]
     (set! l_runnable p_runnable)
     0l))

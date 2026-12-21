@@ -27,7 +27,8 @@
 (defn BooleanUtil__sset_instance [v]
   (do
     (ignore (BooleanUtil__clinit))
-    (set! BooleanUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BooleanUtil__sv_instance v))
     v))
 (register BooleanUtil__clinit (Fn [] Long) "BooleanUtil__clinit")
 (defn BooleanUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BooleanUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! BooleanUtil__sv_instance (BooleanUtil__new_0))
+        (let [jo1 (BooleanUtil__new_0)] (when (Long.= jexc 0l) (set! BooleanUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -175,8 +176,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BooleanUtil__m_toStringFromBooleanArray_1__pA (Fn [Long Long] Long) "BooleanUtil__m_toStringFromBooleanArray_1__pA")
-(defn BooleanUtil__m_toStringFromBooleanArray_1__pA [this p_booleanArray]
+(register BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA (Fn [Long Long] Long) "BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA")
+(defn BooleanUtil__m_toStringFromBooleanArray_1__pA__xbooleanA [this p_booleanArray]
   (let-do [l_booleanArray 0l l_stringMaker 0l l_size 0l l_index 0l jfirst_N67537 false jret 0l jx 0l]
     (set! l_booleanArray p_booleanArray)
     (set! l_stringMaker (StringMaker__new_0))

@@ -132,12 +132,12 @@
     jret))
 (register AndroidHardware__m_init_1__pS (Fn [Long Long] Long) "AndroidHardware__m_init_1__pS")
 (defn AndroidHardware__m_init_1__pS [this p_filePath]
-  (let-do [l_filePath 0l l_lineNumberReader 0l l_e 0l jsave_N69939 0l jret 0l jx 0l]
+  (let-do [l_filePath 0l l_lineNumberReader 0l l_e 0l jsave_N69982 0l jfx_2 0l jret 0l jx 0l]
     (set! l_filePath p_filePath)
     (set! l_lineNumberReader (NullCloseable__sget_NULL_CLOSEABLE))
     (while (Long.= jx 0l)
       (do
-        (set! l_lineNumberReader (jm_get_1__hS this l_filePath))
+        (let [jo1 (jm_get_1__hS this l_filePath)] (when (Long.= jexc 0l) (set! l_lineNumberReader jo1)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -159,20 +159,21 @@
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))))
-    (when (Long.= jx 0l)
+    (set! jfx_2 jx)
+    (set! jx 0l)
+    (set! jsave_N69982 jexc)
+    (set! jexc 0l)
+    (when (jt (jb (not (Long.= l_lineNumberReader 0l))))
       (do
-        (set! jsave_N69939 jexc)
-        (set! jexc 0l)
-        (when (jt (jb (not (Long.= l_lineNumberReader 0l))))
+        (ignore (jm_close_0 l_lineNumberReader))
+        (when (not (Long.= jexc 0l))
           (do
-            (ignore (jm_close_0 l_lineNumberReader))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N69939)))))
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N69982)))
+    (when (Long.= jx 0l) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -224,12 +225,12 @@
       (do
         (while (and (Long.= jx 0l) (jt (jb (not (Long.= l_nextLine 0l)))))
           (do
-            (set! l_nextLine (jm_readLine_0 l_lineNumberReader))
+            (let [jo1 (jm_readLine_0 l_lineNumberReader)] (when (Long.= jexc 0l) (set! l_nextLine jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (AndroidHardware__uget_componentInterfaceVector this) (UnknownHardware__new_1 l_nextLine)))
+                (ignore (jm_add_1__hO__xUnknownHardware (AndroidHardware__uget_componentInterfaceVector this) (UnknownHardware__new_1 l_nextLine)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -259,7 +260,7 @@
     jret))
 (register AndroidHardware__m_toString_0 (Fn [Long] Long) "AndroidHardware__m_toString_0")
 (defn AndroidHardware__m_toString_0 [this]
-  (let-do [l_stringBuilder 0l l_size 0l l_index 0l jfirst_N70873 false l_componentInterface 0l jret 0l jx 0l]
+  (let-do [l_stringBuilder 0l l_size 0l l_index 0l jfirst_N70916 false l_componentInterface 0l jret 0l jx 0l]
     (set! l_stringBuilder (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -275,12 +276,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70873 true)
+        (set! jfirst_N70916 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70873)
+            (when (not jfirst_N70916)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70873 false)
+            (set! jfirst_N70916 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -312,8 +313,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AndroidHardware__m_compareTo_1__pO (Fn [Long Long] Long) "AndroidHardware__m_compareTo_1__pO")
-(defn AndroidHardware__m_compareTo_1__pO [this p_hardwareInterface]
+(register AndroidHardware__m_compareTo_1__pO__xHardwareInterface (Fn [Long Long] Long) "AndroidHardware__m_compareTo_1__pO__xHardwareInterface")
+(defn AndroidHardware__m_compareTo_1__pO__xHardwareInterface [this p_hardwareInterface]
   (let-do [l_hardwareInterface 0l jret 0l jx 0l]
     (set! l_hardwareInterface p_hardwareInterface)
     (set! jret 1l)
@@ -323,8 +324,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AndroidHardware__m_difference_1__pO (Fn [Long Long] Long) "AndroidHardware__m_difference_1__pO")
-(defn AndroidHardware__m_difference_1__pO [this p_hardwareInterface]
+(register AndroidHardware__m_difference_1__pO__xHardwareInterface (Fn [Long Long] Long) "AndroidHardware__m_difference_1__pO__xHardwareInterface")
+(defn AndroidHardware__m_difference_1__pO__xHardwareInterface [this p_hardwareInterface]
   (let-do [l_hardwareInterface 0l jret 0l jx 0l]
     (set! l_hardwareInterface p_hardwareInterface)
     (set! jret (jgetf_NULL_TABLE (StdUtil__s_getInstance_0)))

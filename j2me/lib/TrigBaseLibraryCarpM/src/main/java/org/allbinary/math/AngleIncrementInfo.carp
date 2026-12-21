@@ -27,7 +27,8 @@
 (defn AngleIncrementInfo__sset_INCREMENT [v]
   (do
     (ignore (AngleIncrementInfo__clinit))
-    (set! AngleIncrementInfo__sv_INCREMENT v)
+    (when (Long.= jexc 0l)
+      (set! AngleIncrementInfo__sv_INCREMENT v))
     v))
 (register AngleIncrementInfo__clinit (Fn [] Long) "AngleIncrementInfo__clinit")
 (defn AngleIncrementInfo__clinit []
@@ -173,13 +174,13 @@
     (when (Long.= jx 0l)
       (do
         (when (jt (jb (Long.< (ji (Long.- (jm_intValue_0 (AngleIncrementInfo__uget_UP_FRAME this)) l_angle)) (ji (Long.- (jm_intValue_0 l_closestDirection) l_angle)))))
-          (set! l_closestDirection (AngleIncrementInfo__uget_UP_FRAME this)))
+          (let [jo1 (AngleIncrementInfo__uget_UP_FRAME this)] (when (Long.= jexc 0l) (set! l_closestDirection jo1))))
         (when (jt (jb (Long.< (ji (Long.- (jm_intValue_0 (AngleIncrementInfo__uget_DOWN_FRAME this)) l_angle)) (ji (Long.- (jm_intValue_0 l_closestDirection) l_angle)))))
-          (set! l_closestDirection (AngleIncrementInfo__uget_DOWN_FRAME this)))
+          (let [jo2 (AngleIncrementInfo__uget_DOWN_FRAME this)] (when (Long.= jexc 0l) (set! l_closestDirection jo2))))
         (when (jt (jb (Long.< (ji (Long.- (jm_intValue_0 (AngleIncrementInfo__uget_LEFT_FRAME this)) l_angle)) (ji (Long.- (jm_intValue_0 l_closestDirection) l_angle)))))
-          (set! l_closestDirection (AngleIncrementInfo__uget_LEFT_FRAME this)))
+          (let [jo3 (AngleIncrementInfo__uget_LEFT_FRAME this)] (when (Long.= jexc 0l) (set! l_closestDirection jo3))))
         (when (jt (jb (Long.< (ji (Long.- (jm_intValue_0 (AngleIncrementInfo__uget_RIGHT_FRAME this)) l_angle)) (ji (Long.- (jm_intValue_0 l_closestDirection) l_angle)))))
-          (set! l_closestDirection (AngleIncrementInfo__uget_RIGHT_FRAME this)))
+          (let [jo4 (AngleIncrementInfo__uget_RIGHT_FRAME this)] (when (Long.= jexc 0l) (set! l_closestDirection jo4))))
         (set! jret (jm_intValue_0 l_closestDirection))
         (set! jx 1l)))
     (when (Long.= jx 0l)

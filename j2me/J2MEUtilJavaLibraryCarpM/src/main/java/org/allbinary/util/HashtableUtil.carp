@@ -27,7 +27,8 @@
 (defn HashtableUtil__sset_instance [v]
   (do
     (ignore (HashtableUtil__clinit))
-    (set! HashtableUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! HashtableUtil__sv_instance v))
     v))
 (register HashtableUtil__clinit (Fn [] Long) "HashtableUtil__clinit")
 (defn HashtableUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HashtableUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! HashtableUtil__sv_instance (HashtableUtil__new_0))
+        (let [jo1 (HashtableUtil__new_0)] (when (Long.= jexc 0l) (set! HashtableUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HashtableUtil__m_putAll_2__pOO (Fn [Long Long Long] Long) "HashtableUtil__m_putAll_2__pOO")
-(defn HashtableUtil__m_putAll_2__pOO [this p_fromHashtable p_hashtable]
+(register HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable (Fn [Long Long Long] Long) "HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable")
+(defn HashtableUtil__m_putAll_2__pOO__xABHashtable_ABHashtable [this p_fromHashtable p_hashtable]
   (let-do [l_fromHashtable 0l l_hashtable 0l l_enumeration 0l l_keyCanBeNull 0l l_valueCanBeNull 0l jret 0l jx 0l]
     (set! l_fromHashtable p_fromHashtable)
     (set! l_hashtable p_hashtable)
@@ -110,21 +111,21 @@
       (do
         (set! l_keyCanBeNull 0l)
         (set! l_valueCanBeNull 0l)
-        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO__xEnumeration (HashtableUtil__uget_enumerationUtil this) l_enumeration)) (Long.= jexc 0l))
           (do
-            (set! l_keyCanBeNull (jm_nextElement_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration))
+            (let [jo1 (jm_nextElement_1__hO__xEnumeration (HashtableUtil__uget_enumerationUtil this) l_enumeration)] (when (Long.= jexc 0l) (set! l_keyCanBeNull jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_valueCanBeNull (jm_get_1__hO l_hashtable l_keyCanBeNull))
+                (let [jo2 (jm_get_1__hO__xAny l_hashtable l_keyCanBeNull)] (when (Long.= jexc 0l) (set! l_valueCanBeNull jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (if (jt (jb (Long.= l_valueCanBeNull 0l)))
                 ()
                 (do
-                  (ignore (jm_put_2__hOO l_hashtable l_keyCanBeNull l_valueCanBeNull))
+                  (ignore (jm_put_2__hOO__xAny_Any l_hashtable l_keyCanBeNull l_valueCanBeNull))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -137,8 +138,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HashtableUtil__m_getKeysAsArray_1__pO (Fn [Long Long] Long) "HashtableUtil__m_getKeysAsArray_1__pO")
-(defn HashtableUtil__m_getKeysAsArray_1__pO [this p_hashtable]
+(register HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable (Fn [Long Long] Long) "HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable")
+(defn HashtableUtil__m_getKeysAsArray_1__pO__xABHashtable [this p_hashtable]
   (let-do [l_hashtable 0l l_objectArray 0l l_index 0l l_enumeration 0l jret 0l jx 0l]
     (set! l_hashtable p_hashtable)
     (set! l_objectArray (jr_newArray (jm_size_0 l_hashtable)))
@@ -156,9 +157,9 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO__xEnumeration (HashtableUtil__uget_enumerationUtil this) l_enumeration)) (Long.= jexc 0l))
           (do
-            (ignore (jr_aset l_objectArray (let [jo1 l_index] (do (set! l_index (ji (Long.+ jo1 1l))) jo1)) (jm_nextElement_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+            (ignore (jr_aset l_objectArray (let [jo1 l_index] (do (set! l_index (ji (Long.+ jo1 1l))) jo1)) (jm_nextElement_1__hO__xEnumeration (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -175,8 +176,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HashtableUtil__m_getKeysAsList_1__pO (Fn [Long Long] Long) "HashtableUtil__m_getKeysAsList_1__pO")
-(defn HashtableUtil__m_getKeysAsList_1__pO [this p_hashtable]
+(register HashtableUtil__m_getKeysAsList_1__pO__xABHashtable (Fn [Long Long] Long) "HashtableUtil__m_getKeysAsList_1__pO__xABHashtable")
+(defn HashtableUtil__m_getKeysAsList_1__pO__xABHashtable [this p_hashtable]
   (let-do [l_hashtable 0l l_list 0l l_enumeration 0l jret 0l jx 0l]
     (set! l_hashtable p_hashtable)
     (set! l_list (BasicArrayListS__new_1 (jm_size_0 l_hashtable)))
@@ -193,9 +194,9 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO__xEnumeration (HashtableUtil__uget_enumerationUtil this) l_enumeration)) (Long.= jexc 0l))
           (do
-            (ignore (jm_add_1__hU l_list (jm_nextElement_1__hO (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
+            (ignore (jm_add_1__hU l_list (jm_nextElement_1__hO__xEnumeration (HashtableUtil__uget_enumerationUtil this) l_enumeration)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))

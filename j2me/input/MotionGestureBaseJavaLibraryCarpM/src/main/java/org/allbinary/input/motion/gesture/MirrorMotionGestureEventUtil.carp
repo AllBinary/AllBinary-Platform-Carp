@@ -27,7 +27,8 @@
 (defn MirrorMotionGestureEventUtil__sset_instance [v]
   (do
     (ignore (MirrorMotionGestureEventUtil__clinit))
-    (set! MirrorMotionGestureEventUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MirrorMotionGestureEventUtil__sv_instance v))
     v))
 (register MirrorMotionGestureEventUtil__clinit (Fn [] Long) "MirrorMotionGestureEventUtil__clinit")
 (defn MirrorMotionGestureEventUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! MirrorMotionGestureEventUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! MirrorMotionGestureEventUtil__sv_instance (MirrorMotionGestureEventUtil__new_0))
+        (let [jo1 (MirrorMotionGestureEventUtil__new_0)] (when (Long.= jexc 0l) (set! MirrorMotionGestureEventUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -83,8 +84,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI (Fn [Long Long Long] Long) "MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI")
-(defn MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI [this p_motionGestureEvent p_halfWidth]
+(register MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int (Fn [Long Long Long] Long) "MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int")
+(defn MirrorMotionGestureEventUtil__m_mirrorVerticle_2__pOI__xMotionGestureEvent_int [this p_motionGestureEvent p_halfWidth]
   (let-do [l_motionGestureEvent 0l l_halfWidth 0l l_event 0l l_previousNewX 0l l_currentNewX 0l l_pointFactory 0l l_mirroredPreviousPoint 0l l_mirroredCurrentPoint 0l jret 0l jx 0l]
     (set! l_motionGestureEvent p_motionGestureEvent)
     (set! l_halfWidth p_halfWidth)
@@ -130,14 +131,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setPreviousPoint_1__hO l_event l_mirroredPreviousPoint))
+        (ignore (jm_setPreviousPoint_1__hO__xGPoint l_event l_mirroredPreviousPoint))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setCurrentPoint_1__hO l_event l_mirroredCurrentPoint))
+        (ignore (jm_setCurrentPoint_1__hO__xGPoint l_event l_mirroredCurrentPoint))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

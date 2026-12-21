@@ -26,7 +26,8 @@
 (defn AndroidImageUtil__sset_instance [v]
   (do
     (ignore (AndroidImageUtil__clinit))
-    (set! AndroidImageUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AndroidImageUtil__sv_instance v))
     v))
 (register AndroidImageUtil__clinit (Fn [] Long) "AndroidImageUtil__clinit")
 (defn AndroidImageUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AndroidImageUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! AndroidImageUtil__sv_instance (AndroidImageUtil__new_0))
+        (let [jo1 (AndroidImageUtil__new_0)] (when (Long.= jexc 0l) (set! AndroidImageUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AndroidImageUtil__m_paintBitmap_3__pOOO (Fn [Long Long Long Long] Long) "AndroidImageUtil__m_paintBitmap_3__pOOO")
-(defn AndroidImageUtil__m_paintBitmap_3__pOOO [this p_bitmap p_originalBitmap p_paint]
+(register AndroidImageUtil__m_paintBitmap_3__pOOO__xBitmap_Bitmap_Paint (Fn [Long Long Long Long] Long) "AndroidImageUtil__m_paintBitmap_3__pOOO__xBitmap_Bitmap_Paint")
+(defn AndroidImageUtil__m_paintBitmap_3__pOOO__xBitmap_Bitmap_Paint [this p_bitmap p_originalBitmap p_paint]
   (let-do [l_bitmap 0l l_originalBitmap 0l l_paint 0l l_canvas 0l jret 0l jx 0l]
     (set! l_bitmap p_bitmap)
     (set! l_originalBitmap p_originalBitmap)
@@ -105,14 +106,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setBitmap_1__hO l_canvas l_bitmap))
+        (ignore (jm_setBitmap_1__hO__xBitmap l_canvas l_bitmap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawBitmap_4__hODDO l_canvas l_originalBitmap (jd 0.0) (jd 0.0) l_paint))
+        (ignore (jm_drawBitmap_4__hODDO__xBitmap_float_float_Paint l_canvas l_originalBitmap (jd 0.0) (jd 0.0) l_paint))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -122,8 +123,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AndroidImageUtil__m_paint_3__pOOO (Fn [Long Long Long Long] Long) "AndroidImageUtil__m_paint_3__pOOO")
-(defn AndroidImageUtil__m_paint_3__pOOO [this p_image p_originalImage p_paint]
+(register AndroidImageUtil__m_paint_3__pOOO__xImage_Image_Paint (Fn [Long Long Long Long] Long) "AndroidImageUtil__m_paint_3__pOOO__xImage_Image_Paint")
+(defn AndroidImageUtil__m_paint_3__pOOO__xImage_Image_Paint [this p_image p_originalImage p_paint]
   (let-do [l_image 0l l_originalImage 0l l_paint 0l l_androidImage 0l l_canvas 0l l_originalAndroidImage 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_originalImage p_originalImage)
@@ -154,8 +155,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AndroidImageUtil__m_rotate_4__pOOOO (Fn [Long Long Long Long Long] Long) "AndroidImageUtil__m_rotate_4__pOOOO")
-(defn AndroidImageUtil__m_rotate_4__pOOOO [this p_image p_originalImage p_matrix p_paint]
+(register AndroidImageUtil__m_rotate_4__pOOOO__xImage_Image_Matrix_Paint (Fn [Long Long Long Long Long] Long) "AndroidImageUtil__m_rotate_4__pOOOO__xImage_Image_Matrix_Paint")
+(defn AndroidImageUtil__m_rotate_4__pOOOO__xImage_Image_Matrix_Paint [this p_image p_originalImage p_matrix p_paint]
   (let-do [l_image 0l l_originalImage 0l l_matrix 0l l_paint 0l l_androidImage 0l l_canvas 0l l_originalAndroidImage 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_originalImage p_originalImage)
@@ -176,7 +177,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_concat_1__hO l_canvas l_matrix))
+        (ignore (jm_concat_1__hO__xMatrix l_canvas l_matrix))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

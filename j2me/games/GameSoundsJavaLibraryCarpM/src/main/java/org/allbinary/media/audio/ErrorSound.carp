@@ -26,7 +26,8 @@
 (defn ErrorSound__sset_soundInterface [v]
   (do
     (ignore (ErrorSound__clinit))
-    (set! ErrorSound__sv_soundInterface v)
+    (when (Long.= jexc 0l)
+      (set! ErrorSound__sv_soundInterface v))
     v))
 (register ErrorSound__clinit (Fn [] Long) "ErrorSound__clinit")
 (defn ErrorSound__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ErrorSound__sinit 1l)
         (ignore (CompositeSound__clinit))
-        (set! ErrorSound__sv_soundInterface (ErrorSound__new_0))
+        (let [jo1 (ErrorSound__new_0)] (when (Long.= jexc 0l) (set! ErrorSound__sv_soundInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

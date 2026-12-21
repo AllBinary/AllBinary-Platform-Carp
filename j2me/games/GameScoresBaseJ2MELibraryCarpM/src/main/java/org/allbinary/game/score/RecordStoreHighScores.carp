@@ -27,7 +27,8 @@
 (defn RecordStoreHighScores__sset_hashTable [v]
   (do
     (ignore (RecordStoreHighScores__clinit))
-    (set! RecordStoreHighScores__sv_hashTable v)
+    (when (Long.= jexc 0l)
+      (set! RecordStoreHighScores__sv_hashTable v))
     v))
 (register RecordStoreHighScores__clinit (Fn [] Long) "RecordStoreHighScores__clinit")
 (defn RecordStoreHighScores__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! RecordStoreHighScores__sinit 1l)
         (ignore (HighScores__clinit))
-        (set! RecordStoreHighScores__sv_hashTable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
+        (let [jo1 (jm_createHashtable_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! RecordStoreHighScores__sv_hashTable jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -147,7 +148,7 @@
     (set! l_heading p_heading)
     (set! l_columnTwoHeading p_columnTwoHeading)
     (set! l_recordComparatorInterface p_recordComparatorInterface)
-    (set! l_highScoresCanBeNull (jm_get_1__hO (RecordStoreHighScores__sget_hashTable) l_highScoreName))
+    (set! l_highScoresCanBeNull (jm_get_1__hO__xAny (RecordStoreHighScores__sget_hashTable) l_highScoreName))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -162,7 +163,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_put_2__hSO (RecordStoreHighScores__sget_hashTable) (jm_getName_0 l_highScores) l_highScores))
+              (ignore (jm_put_2__hSO__xString_HighScores (RecordStoreHighScores__sget_hashTable) (jm_getName_0 l_highScores) l_highScores))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -180,20 +181,20 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RecordStoreHighScores__m_getRecordId_1__pO (Fn [Long Long] Long) "RecordStoreHighScores__m_getRecordId_1__pO")
-(defn RecordStoreHighScores__m_getRecordId_1__pO [this p_abeClientInformation]
+(register RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface (Fn [Long Long] Long) "RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface")
+(defn RecordStoreHighScores__m_getRecordId_1__pO__xAbeClientInformationInterface [this p_abeClientInformation]
   (let-do [l_abeClientInformation 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
-    (set! jret (jm_getRecordId_2__hOS (RecordStoreHighScores__uget_platformRecordIdUtil this) l_abeClientInformation (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_UNDERSCORE (CommonSeps__s_getInstance_0))) (jm_getName_0 this)) (RecordStoreHighScores__uget_RECORD_ID this)))))
+    (set! jret (jm_getRecordId_2__hOS__xAbeClientInformationInterface_String (RecordStoreHighScores__uget_platformRecordIdUtil this) l_abeClientInformation (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_UNDERSCORE (CommonSeps__s_getInstance_0))) (jm_getName_0 this)) (RecordStoreHighScores__uget_RECORD_ID this)))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RecordStoreHighScores__m_addHighScore_1__pO (Fn [Long Long] Long) "RecordStoreHighScores__m_addHighScore_1__pO")
-(defn RecordStoreHighScores__m_addHighScore_1__pO [this p_newHighScore]
-  (let-do [l_newHighScore 0l l_recordStore 0l l_highScoreBytes 0l l_recordId 0l l_e 0l jsave_N74206 0l jret 0l jx 0l]
+(register RecordStoreHighScores__m_addHighScore_1__pO__xHighScore (Fn [Long Long] Long) "RecordStoreHighScores__m_addHighScore_1__pO__xHighScore")
+(defn RecordStoreHighScores__m_addHighScore_1__pO__xHighScore [this p_newHighScore]
+  (let-do [l_newHighScore 0l l_recordStore 0l l_highScoreBytes 0l l_recordId 0l l_e 0l jsave_N74249 0l jfx_2 0l jret 0l jx 0l]
     (set! l_newHighScore p_newHighScore)
     (set! l_recordStore (NullRecordStore__sget_NULL_RECORD_STORE))
     (while (Long.= jx 0l)
@@ -214,7 +215,7 @@
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)
           (do
-            (set! l_recordStore (RecordStore__s_openRecordStore_2__hOZ (jm_getRecordId_1__hO this (RecordStoreHighScores__uget_abeClientInformation this)) 1l))
+            (let [jo1 (RecordStore__s_openRecordStore_2__hSZ (jm_getRecordId_1__hO this (RecordStoreHighScores__uget_abeClientInformation this)) 1l)] (when (Long.= jexc 0l) (set! l_recordStore jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -224,7 +225,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_recordId (jm_addRecord_3__hAII l_recordStore l_highScoreBytes 0l (jr_alen l_highScoreBytes)))
+            (set! l_recordId (jm_addRecord_3__hAII__xbyteA_int_int l_recordStore l_highScoreBytes 0l (jr_alen l_highScoreBytes)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -262,42 +263,43 @@
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))))
-    (when (Long.= jx 0l)
+    (set! jfx_2 jx)
+    (set! jx 0l)
+    (set! jsave_N74249 jexc)
+    (set! jexc 0l)
+    (while (Long.= jx 0l)
       (do
-        (set! jsave_N74206 jexc)
-        (set! jexc 0l)
-        (while (Long.= jx 0l)
+        (when (jt (jb (not (Long.= l_recordStore 0l))))
           (do
-            (when (jt (jb (not (Long.= l_recordStore 0l))))
-              (do
-                (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_ADD (RecordStoreHighScores__uget_commonStrings this))))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))
-                (when (Long.= jx 0l)
-                  (do
-                    (ignore (jm_closeRecordStore_0 l_recordStore))
-                    (when (not (Long.= jexc 0l))
-                      (set! jx 2l))))))
-            (when (Long.= jx 0l)
-              (set! jx 2l))))
-        (when (Long.= jx 2l) (set! jx 0l))
-        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
-          (do
-            (set! l_e jexc)
-            (set! jexc 0l)
-            (ignore (jm_put_4__hSOSU (RecordStoreHighScores__uget_logUtil this) (jgetf_EXCEPTION (RecordStoreHighScores__uget_commonStrings this)) this (jgetf_ADD (RecordStoreHighScores__uget_commonStrings this)) l_e))
+            (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_ADD (RecordStoreHighScores__uget_commonStrings this))))
             (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
               (do
-                (set! jret 0l)
-                (set! jx 1l)))))
+                (ignore (jm_closeRecordStore_0 l_recordStore))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
         (when (Long.= jx 0l)
-          (when (not (Long.= jexc 0l))
-            (do
-              (set! jret 0l)
-              (set! jx 1l))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N74206)))))
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (RecordStoreHighScores__uget_logUtil this) (jgetf_EXCEPTION (RecordStoreHighScores__uget_commonStrings this)) this (jgetf_ADD (RecordStoreHighScores__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N74249)))
+    (when (Long.= jx 0l) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -310,11 +312,11 @@
     jret))
 (register RecordStoreHighScores__m_removeLowestHighScore_0 (Fn [Long] Long) "RecordStoreHighScores__m_removeLowestHighScore_0")
 (defn RecordStoreHighScores__m_removeLowestHighScore_0 [this]
-  (let-do [l_recordStore 0l l_recordEnum 0l l_scoreComparator 0l l_bestHighScore 0l l_recordAsBytes 0l l_byteArrayInputStream 0l l_inputStream 0l l_id 0l l_name 0l l_nextScore 0l l_nextCurrentHighScore 0l l_e 0l jsave_N75288 0l jret 0l jx 0l]
+  (let-do [l_recordStore 0l l_recordEnum 0l l_scoreComparator 0l l_bestHighScore 0l l_recordAsBytes 0l l_byteArrayInputStream 0l l_inputStream 0l l_id 0l l_name 0l l_nextScore 0l l_nextCurrentHighScore 0l l_e 0l jsave_N75331 0l jfx_5 0l jret 0l jx 0l]
     (set! l_recordStore (NullRecordStore__sget_NULL_RECORD_STORE))
     (while (Long.= jx 0l)
       (do
-        (set! l_recordStore (RecordStore__s_openRecordStore_2__hOZ (jm_getRecordId_1__hO this (RecordStoreHighScores__uget_abeClientInformation this)) 1l))
+        (let [jo1 (RecordStore__s_openRecordStore_2__hSZ (jm_getRecordId_1__hO this (RecordStoreHighScores__uget_abeClientInformation this)) 1l)] (when (Long.= jexc 0l) (set! l_recordStore jo1)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -333,25 +335,25 @@
             (set! l_recordAsBytes 0l)
             (set! l_byteArrayInputStream 0l)
             (set! l_inputStream 0l)
-            (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)))
+            (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)) (Long.= jexc 0l))
               (do
                 (set! l_id (jm_nextRecordId_0 l_recordEnum))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_recordAsBytes (jm_getRecord_2__hOI (RecordStoreHighScores__uget_tsUtil this) l_recordStore l_id))
+                    (let [jo2 (jm_getRecord_2__hOI__xRecordStore_int (RecordStoreHighScores__uget_tsUtil this) l_recordStore l_id)] (when (Long.= jexc 0l) (set! l_recordAsBytes jo2)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (when (jt (jb (not (Long.= l_recordAsBytes 0l))))
                     (do
-                      (set! l_byteArrayInputStream (ByteArrayInputStream__new_1 l_recordAsBytes))
+                      (let [jo3 (ByteArrayInputStream__new_1 l_recordAsBytes)] (when (Long.= jexc 0l) (set! l_byteArrayInputStream jo3)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_inputStream (DataInputStream__new_1 l_byteArrayInputStream))
+                          (let [jo4 (DataInputStream__new_1 l_byteArrayInputStream)] (when (Long.= jexc 0l) (set! l_inputStream jo4)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
@@ -370,7 +372,7 @@
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
-                        (when (jt (jb (Long.= (jm_compare_2__hUU (RecordStoreHighScores__uget_recordComparatorInterface this) (jm_getAsBytes_0 l_nextCurrentHighScore) (jm_getAsBytes_0 l_bestHighScore)) (RecordComparator__sget_FOLLOWS))))
+                        (when (jt (jb (Long.= (jm_compare_2__hAA (RecordStoreHighScores__uget_recordComparatorInterface this) (jm_getAsBytes_0 l_nextCurrentHighScore) (jm_getAsBytes_0 l_bestHighScore)) (RecordComparator__sget_FOLLOWS))))
                           (set! l_bestHighScore l_nextCurrentHighScore))))))))
             (when (Long.= jx 2l) (set! jx 0l))
             (when (not (Long.= jexc 0l))
@@ -407,42 +409,43 @@
             (do
               (set! jret 0l)
               (set! jx 1l))))))
-    (when (Long.= jx 0l)
+    (set! jfx_5 jx)
+    (set! jx 0l)
+    (set! jsave_N75331 jexc)
+    (set! jexc 0l)
+    (while (Long.= jx 0l)
       (do
-        (set! jsave_N75288 jexc)
-        (set! jexc 0l)
-        (while (Long.= jx 0l)
+        (when (jt (jb (not (Long.= l_recordStore 0l))))
           (do
-            (when (jt (jb (not (Long.= l_recordStore 0l))))
-              (do
-                (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jr_str "removeLowestHighScore")))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))
-                (when (Long.= jx 0l)
-                  (do
-                    (ignore (jm_closeRecordStore_0 l_recordStore))
-                    (when (not (Long.= jexc 0l))
-                      (set! jx 2l))))))
-            (when (Long.= jx 0l)
-              (set! jx 2l))))
-        (when (Long.= jx 2l) (set! jx 0l))
-        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
-          (do
-            (set! l_e jexc)
-            (set! jexc 0l)
-            (ignore (jm_put_4__hSOSU (RecordStoreHighScores__uget_logUtil this) (jgetf_EXCEPTION (RecordStoreHighScores__uget_commonStrings this)) this (jr_str "removeLowestHighScore") l_e))
+            (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jr_str "removeLowestHighScore")))
             (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
               (do
-                (set! jret 0l)
-                (set! jx 1l)))))
+                (ignore (jm_closeRecordStore_0 l_recordStore))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
         (when (Long.= jx 0l)
-          (when (not (Long.= jexc 0l))
-            (do
-              (set! jret 0l)
-              (set! jx 1l))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N75288)))))
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (RecordStoreHighScores__uget_logUtil this) (jgetf_EXCEPTION (RecordStoreHighScores__uget_commonStrings this)) this (jr_str "removeLowestHighScore") l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N75331)))
+    (when (Long.= jx 0l) (set! jx jfx_5))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -455,16 +458,16 @@
     jret))
 (register RecordStoreHighScores__m_load_0 (Fn [Long] Long) "RecordStoreHighScores__m_load_0")
 (defn RecordStoreHighScores__m_load_0 [this]
-  (let-do [l_recordStore 0l l_recordEnum 0l l_recordAsBytes 0l l_byteArrayInputStream 0l l_inputStream 0l l_id 0l l_name 0l l_score 0l l_newHighScore 0l l_list 0l l_size 0l l_lastIndex 0l l_index 0l jfirst_N77882 false l_highScore 0l l_e 0l jsave_N76851 0l jret 0l jx 0l]
+  (let-do [l_recordStore 0l l_recordEnum 0l l_recordAsBytes 0l l_byteArrayInputStream 0l l_inputStream 0l l_id 0l l_name 0l l_score 0l l_newHighScore 0l l_list 0l l_size 0l l_lastIndex 0l l_index 0l jfirst_N77925 false l_highScore 0l l_e 0l jsave_N76894 0l jfx_5 0l jret 0l jx 0l]
     (set! l_recordStore (NullRecordStore__sget_NULL_RECORD_STORE))
     (while (Long.= jx 0l)
       (do
-        (set! l_recordStore (RecordStore__s_openRecordStore_2__hOZ (jm_getRecordId_1__hO this (RecordStoreHighScores__uget_abeClientInformation this)) 1l))
+        (let [jo1 (RecordStore__s_openRecordStore_2__hSZ (jm_getRecordId_1__hO this (RecordStoreHighScores__uget_abeClientInformation this)) 1l)] (when (Long.= jexc 0l) (set! l_recordStore jo1)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setList_1__hO this (BasicArrayListD__new_0)))
+            (ignore (jm_setList_1__hO__xBasicArrayListD this (BasicArrayListD__new_0)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -477,25 +480,25 @@
             (set! l_recordAsBytes 0l)
             (set! l_byteArrayInputStream 0l)
             (set! l_inputStream 0l)
-            (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)))
+            (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)) (Long.= jexc 0l))
               (do
                 (set! l_id (jm_nextRecordId_0 l_recordEnum))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_recordAsBytes (jm_getRecord_2__hOI (RecordStoreHighScores__uget_tsUtil this) l_recordStore l_id))
+                    (let [jo2 (jm_getRecord_2__hOI__xRecordStore_int (RecordStoreHighScores__uget_tsUtil this) l_recordStore l_id)] (when (Long.= jexc 0l) (set! l_recordAsBytes jo2)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (when (jt (jb (not (Long.= l_recordAsBytes 0l))))
                     (do
-                      (set! l_byteArrayInputStream (ByteArrayInputStream__new_1 l_recordAsBytes))
+                      (let [jo3 (ByteArrayInputStream__new_1 l_recordAsBytes)] (when (Long.= jexc 0l) (set! l_byteArrayInputStream jo3)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_inputStream (DataInputStream__new_1 l_byteArrayInputStream))
+                          (let [jo4 (DataInputStream__new_1 l_byteArrayInputStream)] (when (Long.= jexc 0l) (set! l_inputStream jo4)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
@@ -529,12 +532,12 @@
                                 (do
                                   (set! l_lastIndex l_size)
                                   (set! l_index 0l)
-                                  (set! jfirst_N77882 true)
+                                  (set! jfirst_N77925 true)
                                   (while (Long.= jx 0l)
                                     (do
-                                      (when (not jfirst_N77882)
+                                      (when (not jfirst_N77925)
                                         (set! l_index (ji (Long.+ l_index 1l))))
-                                      (set! jfirst_N77882 false)
+                                      (set! jfirst_N77925 false)
                                       (when (not (jt (jb (Long.< l_index l_size))))
                                         (set! jx 2l))
                                       (when (Long.= jx 0l)
@@ -543,7 +546,7 @@
                                           (when (not (Long.= jexc 0l))
                                             (set! jx 2l))))
                                       (when (Long.= jx 0l)
-                                        (when (jt (jb (Long.= (jm_compare_2__hUU (RecordStoreHighScores__uget_recordComparatorInterface this) (jm_getAsBytes_0 l_newHighScore) (jm_getAsBytes_0 l_highScore)) (RecordComparator__sget_PRECEDES))))
+                                        (when (jt (jb (Long.= (jm_compare_2__hAA (RecordStoreHighScores__uget_recordComparatorInterface this) (jm_getAsBytes_0 l_newHighScore) (jm_getAsBytes_0 l_highScore)) (RecordComparator__sget_PRECEDES))))
                                           (do
                                             (set! l_lastIndex l_index)
                                             (set! jx 2l))))))
@@ -552,7 +555,7 @@
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
                                 (do
-                                  (ignore (jm_addAt_2__hIO l_list l_lastIndex l_newHighScore))
+                                  (ignore (jm_addAt_2__hIO__xint_HighScore l_list l_lastIndex l_newHighScore))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
@@ -615,42 +618,43 @@
                 (do
                   (set! jret 0l)
                   (set! jx 1l))))))))
-    (when (Long.= jx 0l)
+    (set! jfx_5 jx)
+    (set! jx 0l)
+    (set! jsave_N76894 jexc)
+    (set! jexc 0l)
+    (while (Long.= jx 0l)
       (do
-        (set! jsave_N76851 jexc)
-        (set! jexc 0l)
-        (while (Long.= jx 0l)
+        (when (jt (jb (not (Long.= l_recordStore 0l))))
           (do
-            (when (jt (jb (not (Long.= l_recordStore 0l))))
-              (do
-                (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_LOAD (RecordStoreHighScores__uget_commonStrings this))))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))
-                (when (Long.= jx 0l)
-                  (do
-                    (ignore (jm_closeRecordStore_0 l_recordStore))
-                    (when (not (Long.= jexc 0l))
-                      (set! jx 2l))))))
-            (when (Long.= jx 0l)
-              (set! jx 2l))))
-        (when (Long.= jx 2l) (set! jx 0l))
-        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
-          (do
-            (set! l_e jexc)
-            (set! jexc 0l)
-            (ignore (jm_put_4__hSOSU (RecordStoreHighScores__uget_logUtil this) (jgetf_EXCEPTION (RecordStoreHighScores__uget_commonStrings this)) this (jgetf_LOAD (RecordStoreHighScores__uget_commonStrings this)) l_e))
+            (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_LOAD (RecordStoreHighScores__uget_commonStrings this))))
             (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
               (do
-                (set! jret 0l)
-                (set! jx 1l)))))
+                (ignore (jm_closeRecordStore_0 l_recordStore))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
         (when (Long.= jx 0l)
-          (when (not (Long.= jexc 0l))
-            (do
-              (set! jret 0l)
-              (set! jx 1l))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N76851)))))
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (RecordStoreHighScores__uget_logUtil this) (jgetf_EXCEPTION (RecordStoreHighScores__uget_commonStrings this)) this (jgetf_LOAD (RecordStoreHighScores__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N76894)))
+    (when (Long.= jx 0l) (set! jx jfx_5))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -683,9 +687,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RecordStoreHighScores__m_isBestScore_1__pO (Fn [Long Long] Long) "RecordStoreHighScores__m_isBestScore_1__pO")
-(defn RecordStoreHighScores__m_isBestScore_1__pO [this p_newHighScore]
-  (let-do [l_newHighScore 0l l_list 0l l_size 0l l_index 0l jfirst_N79105 false l_highScore 0l l_e 0l jret 0l jx 0l]
+(register RecordStoreHighScores__m_isBestScore_1__pO__xHighScore (Fn [Long Long] Long) "RecordStoreHighScores__m_isBestScore_1__pO__xHighScore")
+(defn RecordStoreHighScores__m_isBestScore_1__pO__xHighScore [this p_newHighScore]
+  (let-do [l_newHighScore 0l l_list 0l l_size 0l l_index 0l jfirst_N79148 false l_highScore 0l l_e 0l jret 0l jx 0l]
     (set! l_newHighScore p_newHighScore)
     (while (Long.= jx 0l)
       (do
@@ -710,12 +714,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index 0l)
-                (set! jfirst_N79105 true)
+                (set! jfirst_N79148 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N79105)
+                    (when (not jfirst_N79148)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N79105 false)
+                    (set! jfirst_N79148 false)
                     (when (not (jt (jb (Long.< l_index l_size))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -724,7 +728,7 @@
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
-                      (when (jt (jb (Long.= (jm_compare_2__hUU (RecordStoreHighScores__uget_recordComparatorInterface this) (jm_getAsBytes_0 l_newHighScore) (jm_getAsBytes_0 l_highScore)) (RecordComparator__sget_FOLLOWS))))
+                      (when (jt (jb (Long.= (jm_compare_2__hAA (RecordStoreHighScores__uget_recordComparatorInterface this) (jm_getAsBytes_0 l_newHighScore) (jm_getAsBytes_0 l_highScore)) (RecordComparator__sget_FOLLOWS))))
                         (do
                           (ignore (jm_putF_3__hSOS (RecordStoreHighScores__uget_logUtil this) (jr_str "Obtained a High Score") this (jr_str "isBestScore")))
                           (when (not (Long.= jexc 0l))
@@ -778,7 +782,7 @@
     jret))
 (register RecordStoreHighScores__m_toString_0 (Fn [Long] Long) "RecordStoreHighScores__m_toString_0")
 (defn RecordStoreHighScores__m_toString_0 [this]
-  (let-do [l_stringBuffer 0l l_list 0l l_size 0l l_index 0l jfirst_N79856 false l_highScore 0l jret 0l jx 0l]
+  (let-do [l_stringBuffer 0l l_list 0l l_size 0l l_index 0l jfirst_N79899 false l_highScore 0l jret 0l jx 0l]
     (set! l_stringBuffer (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -808,12 +812,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N79856 true)
+        (set! jfirst_N79899 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N79856)
+            (when (not jfirst_N79899)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N79856 false)
+            (set! jfirst_N79899 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

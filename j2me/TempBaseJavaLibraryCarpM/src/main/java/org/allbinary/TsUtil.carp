@@ -26,7 +26,8 @@
 (defn TsUtil__sset_instance [v]
   (do
     (ignore (TsUtil__clinit))
-    (set! TsUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TsUtil__sv_instance v))
     v))
 (register TsUtil__clinit (Fn [] Long) "TsUtil__clinit")
 (defn TsUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! TsUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! TsUtil__sv_instance (TsUtil__new_0))
+        (let [jo1 (TsUtil__new_0)] (when (Long.= jexc 0l) (set! TsUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -107,8 +108,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TsUtil__m_hashCode_1__pO (Fn [Long Long] Long) "TsUtil__m_hashCode_1__pO")
-(defn TsUtil__m_hashCode_1__pO [this p_anyType]
+(register TsUtil__m_hashCode_1__pO__xAny (Fn [Long Long] Long) "TsUtil__m_hashCode_1__pO__xAny")
+(defn TsUtil__m_hashCode_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! jret (jm_hashCode_0 l_anyType))
@@ -118,8 +119,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TsUtil__m_waitFor_2__pOL (Fn [Long Long Long] Long) "TsUtil__m_waitFor_2__pOL")
-(defn TsUtil__m_waitFor_2__pOL [this p_any p_timeoutMillis]
+(register TsUtil__m_waitFor_2__pOL__xAny_long (Fn [Long Long Long] Long) "TsUtil__m_waitFor_2__pOL__xAny_long")
+(defn TsUtil__m_waitFor_2__pOL__xAny_long [this p_any p_timeoutMillis]
   (let-do [l_any 0l l_timeoutMillis 0l l_anyType 0l jret 0l jx 0l]
     (set! l_any p_any)
     (set! l_timeoutMillis p_timeoutMillis)

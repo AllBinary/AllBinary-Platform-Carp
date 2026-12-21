@@ -27,7 +27,8 @@
 (defn TerrainEventHandler__sset_hashtable [v]
   (do
     (ignore (TerrainEventHandler__clinit))
-    (set! TerrainEventHandler__sv_hashtable v)
+    (when (Long.= jexc 0l)
+      (set! TerrainEventHandler__sv_hashtable v))
     v))
 (register TerrainEventHandler__clinit (Fn [] Long) "TerrainEventHandler__clinit")
 (defn TerrainEventHandler__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TerrainEventHandler__sinit 1l)
         (ignore (BasicEventHandler__clinit))
-        (set! TerrainEventHandler__sv_hashtable (jgetf_NULL_TABLE (StdUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_TABLE (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! TerrainEventHandler__sv_hashtable jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -76,7 +77,7 @@
   (let-do [l_anyType 0l l_eventHandlerCanBeNull 0l jret 0l jx 0l]
     (ignore (TerrainEventHandler__clinit))
     (set! l_anyType p_anyType)
-    (set! l_eventHandlerCanBeNull (jm_get_1__hO (TerrainEventHandler__sget_hashtable) l_anyType))
+    (set! l_eventHandlerCanBeNull (jm_get_1__hO__xAny (TerrainEventHandler__sget_hashtable) l_anyType))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -84,14 +85,14 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_eventHandlerCanBeNull 0l)))
         (do
-          (set! l_eventHandlerCanBeNull (TerrainEventHandler__new_0))
+          (let [jo1 (TerrainEventHandler__new_0)] (when (Long.= jexc 0l) (set! l_eventHandlerCanBeNull jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_put_2__hOO (TerrainEventHandler__sget_hashtable) l_anyType l_eventHandlerCanBeNull))
+              (ignore (jm_put_2__hOO__xAny_Any (TerrainEventHandler__sget_hashtable) l_anyType l_eventHandlerCanBeNull))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -134,13 +135,13 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TerrainEventHandler__m_addListener_1__pO (Fn [Long Long] Long) "TerrainEventHandler__m_addListener_1__pO")
-(defn TerrainEventHandler__m_addListener_1__pO [this p_terrainEventListener]
+(register TerrainEventHandler__m_addListener_1__pO__xTerrainEventListener (Fn [Long Long] Long) "TerrainEventHandler__m_addListener_1__pO__xTerrainEventListener")
+(defn TerrainEventHandler__m_addListener_1__pO__xTerrainEventListener [this p_terrainEventListener]
   (let-do [l_terrainEventListener 0l jret 0l jx 0l]
     (set! l_terrainEventListener p_terrainEventListener)
-    (when (jt (jnot (jm_contains_1__hO (TerrainEventHandler__uget_list this) l_terrainEventListener)))
+    (when (jt (jnot (jm_contains_1__hO__xTerrainEventListener (TerrainEventHandler__uget_list this) l_terrainEventListener)))
       (do
-        (ignore (jm_add_1__hO (TerrainEventHandler__uget_list this) l_terrainEventListener))
+        (ignore (jm_add_1__hO__xTerrainEventListener (TerrainEventHandler__uget_list this) l_terrainEventListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -170,18 +171,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TerrainEventHandler__m_removeListener_1__pO (Fn [Long Long] Long) "TerrainEventHandler__m_removeListener_1__pO")
-(defn TerrainEventHandler__m_removeListener_1__pO [this p_eventListenerInterface]
+(register TerrainEventHandler__m_removeListener_1__pO__xEventListenerInterface (Fn [Long Long] Long) "TerrainEventHandler__m_removeListener_1__pO__xEventListenerInterface")
+(defn TerrainEventHandler__m_removeListener_1__pO__xEventListenerInterface [this p_eventListenerInterface]
   (let-do [l_eventListenerInterface 0l jret 0l jx 0l]
     (set! l_eventListenerInterface p_eventListenerInterface)
-    (ignore (jm_remove_1__hO (TerrainEventHandler__uget_list this) l_eventListenerInterface))
+    (ignore (jm_remove_1__hO__xEventListenerInterface (TerrainEventHandler__uget_list this) l_eventListenerInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (BasicEventHandler__m_removeListener_1__hO this l_eventListenerInterface))
+        (ignore (BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface this l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -191,15 +192,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TerrainEventHandler__m_fireEvent_1__pO (Fn [Long Long] Long) "TerrainEventHandler__m_fireEvent_1__pO")
-(defn TerrainEventHandler__m_fireEvent_1__pO [this p_eventObject]
-  (let-do [l_eventObject 0l l_index 0l jfirst_N69420 false l_terrainEventListener 0l l_e 0l jret 0l jx 0l]
+(register TerrainEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "TerrainEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject")
+(defn TerrainEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
+  (let-do [l_eventObject 0l l_index 0l jfirst_N69508 false l_terrainEventListener 0l l_e 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (set! l_index (jm_size_0 (TerrainEventHandler__uget_list this)))
-    (set! jfirst_N69420 true)
+    (set! jfirst_N69508 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N69420 false)
+        (set! jfirst_N69508 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -211,7 +212,7 @@
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_onTerrainEvent_1__hO l_terrainEventListener l_eventObject))
+                    (ignore (jm_onTerrainEvent_1__hO__xTerrainEvent l_terrainEventListener l_eventObject))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -234,7 +235,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (BasicEventHandler__m_fireEvent_1__hO this l_eventObject))
+        (ignore (BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject this l_eventObject))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -244,13 +245,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TerrainEventHandler__m_process_2__pOO (Fn [Long Long Long] Long) "TerrainEventHandler__m_process_2__pOO")
-(defn TerrainEventHandler__m_process_2__pOO [this p_eventObject p_eventListenerInterface]
+(register TerrainEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface (Fn [Long Long Long] Long) "TerrainEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface")
+(defn TerrainEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface [this p_eventObject p_eventListenerInterface]
   (let-do [l_eventObject 0l l_eventListenerInterface 0l l_terrainEventListenerInterface 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (set! l_eventListenerInterface p_eventListenerInterface)
     (set! l_terrainEventListenerInterface l_eventListenerInterface)
-    (ignore (jm_onTerrainEvent_1__hO l_terrainEventListenerInterface l_eventObject))
+    (ignore (jm_onTerrainEvent_1__hO__xTerrainEvent l_terrainEventListenerInterface l_eventObject))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

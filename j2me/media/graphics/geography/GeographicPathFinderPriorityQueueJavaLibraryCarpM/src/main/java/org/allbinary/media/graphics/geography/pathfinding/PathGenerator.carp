@@ -26,7 +26,8 @@
 (defn PathGenerator__sset_SINGLETON [v]
   (do
     (ignore (PathGenerator__clinit))
-    (set! PathGenerator__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! PathGenerator__sv_SINGLETON v))
     v))
 (register PathGenerator__clinit (Fn [] Long) "PathGenerator__clinit")
 (defn PathGenerator__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! PathGenerator__sinit 1l)
         (ignore (Object__clinit))
-        (set! PathGenerator__sv_SINGLETON (PathGenerator__new_0))
+        (let [jo1 (PathGenerator__new_0)] (when (Long.= jexc 0l) (set! PathGenerator__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,19 +87,19 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PathGenerator__m_init_2__pOI (Fn [Long Long Long] Long) "PathGenerator__m_init_2__pOI")
-(defn PathGenerator__m_init_2__pOI [this p_geographicMapInterface p_totalPaths]
+(register PathGenerator__m_init_2__pOI__xAny_int (Fn [Long Long Long] Long) "PathGenerator__m_init_2__pOI__xAny_int")
+(defn PathGenerator__m_init_2__pOI__xAny_int [this p_geographicMapInterface p_totalPaths]
   (let-do [l_geographicMapInterface 0l l_totalPaths 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_totalPaths p_totalPaths)
     0l))
-(register PathGenerator__m_getInstanceNoCache_3__pOOI (Fn [Long Long Long Long] Long) "PathGenerator__m_getInstanceNoCache_3__pOOI")
-(defn PathGenerator__m_getInstanceNoCache_3__pOOI [this p_geographicMapInterface p_pathFindingInfo p_totalPaths]
+(register PathGenerator__m_getInstanceNoCache_3__pOOI__xBasicGeographicMap_PathFindingInfo_int (Fn [Long Long Long Long] Long) "PathGenerator__m_getInstanceNoCache_3__pOOI__xBasicGeographicMap_PathFindingInfo_int")
+(defn PathGenerator__m_getInstanceNoCache_3__pOOI__xBasicGeographicMap_PathFindingInfo_int [this p_geographicMapInterface p_pathFindingInfo p_totalPaths]
   (let-do [l_geographicMapInterface 0l l_pathFindingInfo 0l l_totalPaths 0l l_geographicMapCellPositionBasicArrayList 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_pathFindingInfo p_pathFindingInfo)
     (set! l_totalPaths p_totalPaths)
-    (set! l_geographicMapCellPositionBasicArrayList (jm_create_3__hOOI this l_geographicMapInterface l_pathFindingInfo l_totalPaths))
+    (set! l_geographicMapCellPositionBasicArrayList (jm_create_3__hOOI__xBasicGeographicMap_PathFindingInfo_int this l_geographicMapInterface l_pathFindingInfo l_totalPaths))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -112,8 +113,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathGenerator__m_createList_4__pOOOI (Fn [Long Long Long Long Long] Long) "PathGenerator__m_createList_4__pOOOI")
-(defn PathGenerator__m_createList_4__pOOOI [this p_geographicMapInterface p_geographicMapCellHistory p_pathFindingInfo p_totalPaths]
+(register PathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMapCellHistory_PathFindingInfo_int (Fn [Long Long Long Long Long] Long) "PathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMapCellHistory_PathFindingInfo_int")
+(defn PathGenerator__m_createList_4__pOOOI__xBasicGeographicMap_GeographicMapCellHistory_PathFindingInfo_int [this p_geographicMapInterface p_geographicMapCellHistory p_pathFindingInfo p_totalPaths]
   (let-do [l_geographicMapInterface 0l l_geographicMapCellHistory 0l l_pathFindingInfo 0l l_totalPaths 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_geographicMapCellHistory p_geographicMapCellHistory)
@@ -129,8 +130,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathGenerator__m_create_3__pOOI (Fn [Long Long Long Long] Long) "PathGenerator__m_create_3__pOOI")
-(defn PathGenerator__m_create_3__pOOI [this p_geographicMapInterface p_pathFindingInfo p_totalPaths]
+(register PathGenerator__m_create_3__pOOI__xBasicGeographicMap_PathFindingInfo_int (Fn [Long Long Long Long] Long) "PathGenerator__m_create_3__pOOI__xBasicGeographicMap_PathFindingInfo_int")
+(defn PathGenerator__m_create_3__pOOI__xBasicGeographicMap_PathFindingInfo_int [this p_geographicMapInterface p_pathFindingInfo p_totalPaths]
   (let-do [l_geographicMapInterface 0l l_pathFindingInfo 0l l_totalPaths 0l l_startPathFindingNodeList 0l l_endPathFindingNodeList 0l l_geographicPathFinderInterface 0l l_geographicMapCellPositionBasicArrayList 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_pathFindingInfo p_pathFindingInfo)
@@ -156,7 +157,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_geographicMapCellPositionBasicArrayList (jm_searchTotalPath_3__hOOI l_geographicPathFinderInterface l_startPathFindingNodeList l_endPathFindingNodeList l_totalPaths))
+        (set! l_geographicMapCellPositionBasicArrayList (jm_searchTotalPath_3__hOOI__xBasicArrayList_BasicArrayList_int l_geographicPathFinderInterface l_startPathFindingNodeList l_endPathFindingNodeList l_totalPaths))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -170,8 +171,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathGenerator__m_createN_4__pOOIO (Fn [Long Long Long Long Long] Long) "PathGenerator__m_createN_4__pOOIO")
-(defn PathGenerator__m_createN_4__pOOIO [this p_geographicMapInterface p_pathFindingInfo p_totalPaths p_multipassState]
+(register PathGenerator__m_createN_4__pOOIO__xBasicGeographicMap_PathFindingInfo_int_MultipassState (Fn [Long Long Long Long Long] Long) "PathGenerator__m_createN_4__pOOIO__xBasicGeographicMap_PathFindingInfo_int_MultipassState")
+(defn PathGenerator__m_createN_4__pOOIO__xBasicGeographicMap_PathFindingInfo_int_MultipassState [this p_geographicMapInterface p_pathFindingInfo p_totalPaths p_multipassState]
   (let-do [l_geographicMapInterface 0l l_pathFindingInfo 0l l_totalPaths 0l l_multipassState 0l l_startPathFindingNodeList 0l l_endPathFindingNodeList 0l l_geographicPathFinderInterface 0l l_geographicMapCellPositionBasicArrayList 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_pathFindingInfo p_pathFindingInfo)
@@ -198,7 +199,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_geographicMapCellPositionBasicArrayList (jm_searchTotalPathN_4__hOOIO l_geographicPathFinderInterface l_startPathFindingNodeList l_endPathFindingNodeList l_totalPaths l_multipassState))
+        (set! l_geographicMapCellPositionBasicArrayList (jm_searchTotalPathN_4__hOOIO__xBasicArrayList_BasicArrayList_int_MultipassState l_geographicPathFinderInterface l_startPathFindingNodeList l_endPathFindingNodeList l_totalPaths l_multipassState))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -212,8 +213,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathGenerator__m_isValid_2__pOO (Fn [Long Long Long] Long) "PathGenerator__m_isValid_2__pOO")
-(defn PathGenerator__m_isValid_2__pOO [this p_pathList p_geographicMapCellHistory]
+(register PathGenerator__m_isValid_2__pOO__xBasicArrayList_GeographicMapCellHistory (Fn [Long Long Long] Long) "PathGenerator__m_isValid_2__pOO__xBasicArrayList_GeographicMapCellHistory")
+(defn PathGenerator__m_isValid_2__pOO__xBasicArrayList_GeographicMapCellHistory [this p_pathList p_geographicMapCellHistory]
   (let-do [l_pathList 0l l_geographicMapCellHistory 0l jret 0l jx 0l]
     (set! l_pathList p_pathList)
     (set! l_geographicMapCellHistory p_geographicMapCellHistory)

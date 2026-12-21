@@ -99,7 +99,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_id 0l)))
         (do
-          (set! l_id (jm_getId_0 (jm_getOrder_0 (jm_getWeblisketSession_0 this))))
+          (let [jo1 (jm_getId_0 (jm_getOrder_0 (jm_getWeblisketSession_0 this)))] (when (Long.= jexc 0l) (set! l_id jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -123,13 +123,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OrderView__m_toXmlNode_1__pO (Fn [Long Long] Long) "OrderView__m_toXmlNode_1__pO")
-(defn OrderView__m_toXmlNode_1__pO [this p_document]
+(register OrderView__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "OrderView__m_toXmlNode_1__pO__xDocument")
+(defn OrderView__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_orderHistoryNode 0l l_node 0l l_e 0l jret 0l jx 0l]
     (set! l_document p_document)
     (while (Long.= jx 0l)
       (do
-        (set! l_orderHistoryNode (jm_toXmlNode_1__hO (OrderView__uget_orderHistory this) l_document))
+        (set! l_orderHistoryNode (jm_toXmlNode_1__hO__xDocument (OrderView__uget_orderHistory this) l_document))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -139,12 +139,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_appendChild_1__hU l_orderHistoryNode (jm_toXmlNode_1__hO (OrderView__uget_basketReview this) l_document)))
+            (ignore (jm_appendChild_1__hU l_orderHistoryNode (jm_toXmlNode_1__hO__xDocument (OrderView__uget_basketReview this) l_document)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_appendChild_1__hO l_node l_orderHistoryNode))
+            (ignore (jm_appendChild_1__hO__xNode l_node l_orderHistoryNode))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -183,7 +183,7 @@
 (register OrderView__m_addDomNodeInterfaces_0 (Fn [Long] Long) "OrderView__m_addDomNodeInterfaces_0")
 (defn OrderView__m_addDomNodeInterfaces_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_addDomNodeInterface_1__hO this this))
+    (ignore (jm_addDomNodeInterface_1__hO__xDomNodeInterface this this))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

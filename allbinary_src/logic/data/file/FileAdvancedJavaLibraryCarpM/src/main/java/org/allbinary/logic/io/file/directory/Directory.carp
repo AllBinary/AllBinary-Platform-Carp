@@ -26,7 +26,8 @@
 (defn Directory__sset_instance [v]
   (do
     (ignore (Directory__clinit))
-    (set! Directory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! Directory__sv_instance v))
     v))
 (register Directory__clinit (Fn [] Long) "Directory__clinit")
 (defn Directory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! Directory__sinit 1l)
         (ignore (Object__clinit))
-        (set! Directory__sv_instance (Directory__new_0))
+        (let [jo1 (Directory__new_0)] (when (Long.= jexc 0l) (set! Directory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,8 +87,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register Directory__m_create_1__pO (Fn [Long Long] Long) "Directory__m_create_1__pO")
-(defn Directory__m_create_1__pO [this p_directoryAbPath]
+(register Directory__m_create_1__pO__xAbPath (Fn [Long Long] Long) "Directory__m_create_1__pO__xAbPath")
+(defn Directory__m_create_1__pO__xAbPath [this p_directoryAbPath]
   (let-do [l_directoryAbPath 0l jret 0l jx 0l]
     (set! l_directoryAbPath p_directoryAbPath)
     (set! jret (jm_create_1__hS this (jm_toFileSystemString_0 l_directoryAbPath)))
@@ -97,8 +98,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_remove_1__pO (Fn [Long Long] Long) "Directory__m_remove_1__pO")
-(defn Directory__m_remove_1__pO [this p_existingDirectoryAbPath]
+(register Directory__m_remove_1__pO__xAbPath (Fn [Long Long] Long) "Directory__m_remove_1__pO__xAbPath")
+(defn Directory__m_remove_1__pO__xAbPath [this p_existingDirectoryAbPath]
   (let-do [l_existingDirectoryAbPath 0l jret 0l jx 0l]
     (set! l_existingDirectoryAbPath p_existingDirectoryAbPath)
     (ignore (jm_remove_1__hS this (jm_toFileSystemString_0 l_existingDirectoryAbPath)))
@@ -198,21 +199,21 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_search_2__pOO (Fn [Long Long Long] Long) "Directory__m_search_2__pOO")
-(defn Directory__m_search_2__pOO [this p_fileFilter p_file]
+(register Directory__m_search_2__pOO__xFileFilter_AbFile (Fn [Long Long Long] Long) "Directory__m_search_2__pOO__xFileFilter_AbFile")
+(defn Directory__m_search_2__pOO__xFileFilter_AbFile [this p_fileFilter p_file]
   (let-do [l_fileFilter 0l l_file 0l jret 0l jx 0l]
     (set! l_fileFilter p_fileFilter)
     (set! l_file p_file)
-    (set! jret (jm_search_3__hOOZ this l_fileFilter l_file 0l))
+    (set! jret (jm_search_3__hOOZ__xFileFilter_AbFile_boolean this l_fileFilter l_file 0l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_search_3__pOOZ (Fn [Long Long Long Long] Long) "Directory__m_search_3__pOOZ")
-(defn Directory__m_search_3__pOOZ [this p_fileFilter p_file p_isRecursiveSearch]
-  (let-do [l_fileFilter 0l l_file 0l l_isRecursiveSearch 0l l_fileList 0l l_recursiveFileList 0l l_fileArray 0l l_files 0l l_size 0l l_index 0l jfirst_N69872 false jret 0l jx 0l]
+(register Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean (Fn [Long Long Long Long] Long) "Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean")
+(defn Directory__m_search_3__pOOZ__xFileFilter_AbFile_boolean [this p_fileFilter p_file p_isRecursiveSearch]
+  (let-do [l_fileFilter 0l l_file 0l l_isRecursiveSearch 0l l_fileList 0l l_recursiveFileList 0l l_fileArray 0l l_files 0l l_size 0l l_index 0l jfirst_N70006 false jret 0l jx 0l]
     (set! l_fileFilter p_fileFilter)
     (set! l_file p_file)
     (set! l_isRecursiveSearch p_isRecursiveSearch)
@@ -226,7 +227,7 @@
         (set! l_recursiveFileList 0l)
         (when (jt (jm_isDirectory_0 l_file))
           (do
-            (set! l_fileArray (jm_listFilesFileFilter_1__hO l_file l_fileFilter))
+            (set! l_fileArray (jm_listFilesFileFilter_1__hO__xFileFilter l_file l_fileFilter))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -238,7 +239,7 @@
                   (set! jx 1l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_files (FileWrapperUtil__s_wrapFiles_1__hA l_fileArray))
+                (set! l_files (FileWrapperUtil__s_wrapFiles_1__hA__xAnyA l_fileArray))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -252,12 +253,12 @@
               (do
                 (set! l_size (jr_alen l_files))
                 (set! l_index 0l)
-                (set! jfirst_N69872 true)
+                (set! jfirst_N70006 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N69872)
+                    (when (not jfirst_N70006)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N69872 false)
+                    (set! jfirst_N70006 false)
                     (when (not (jt (jb (Long.< l_index l_size))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -268,12 +269,12 @@
                     (when (Long.= jx 0l)
                       (when (jt l_isRecursiveSearch)
                         (do
-                          (set! l_recursiveFileList (jm_search_3__hOOZ this l_fileFilter (jr_aget l_files l_index) l_isRecursiveSearch))
+                          (let [jo1 (jm_search_3__hOOZ this l_fileFilter (jr_aget l_files l_index) l_isRecursiveSearch)] (when (Long.= jexc 0l) (set! l_recursiveFileList jo1)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
                             (do
-                              (ignore (jm_addAllList_1__hO l_fileList l_recursiveFileList))
+                              (ignore (jm_addAllList_1__hO__xBasicArrayList l_fileList l_recursiveFileList))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -290,20 +291,20 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_search_1__pO (Fn [Long Long] Long) "Directory__m_search_1__pO")
-(defn Directory__m_search_1__pO [this p_file]
+(register Directory__m_search_1__pO__xAbFile (Fn [Long Long] Long) "Directory__m_search_1__pO__xAbFile")
+(defn Directory__m_search_1__pO__xAbFile [this p_file]
   (let-do [l_file 0l jret 0l jx 0l]
     (set! l_file p_file)
-    (set! jret (jm_search_2__hOZ this l_file 0l))
+    (set! jret (jm_search_2__hOZ__xAbFile_boolean this l_file 0l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_search_2__pOZ (Fn [Long Long Long] Long) "Directory__m_search_2__pOZ")
-(defn Directory__m_search_2__pOZ [this p_file p_isRecursiveSearch]
-  (let-do [l_file 0l l_isRecursiveSearch 0l l_fileList 0l l_recursiveFileList 0l l_fileArray 0l l_files 0l l_index 0l jfirst_N70609 false jret 0l jx 0l]
+(register Directory__m_search_2__pOZ__xAbFile_boolean (Fn [Long Long Long] Long) "Directory__m_search_2__pOZ__xAbFile_boolean")
+(defn Directory__m_search_2__pOZ__xAbFile_boolean [this p_file p_isRecursiveSearch]
+  (let-do [l_file 0l l_isRecursiveSearch 0l l_fileList 0l l_recursiveFileList 0l l_fileArray 0l l_files 0l l_index 0l jfirst_N70743 false jret 0l jx 0l]
     (set! l_file p_file)
     (set! l_isRecursiveSearch p_isRecursiveSearch)
     (set! l_fileList (BasicArrayListD__new_0))
@@ -328,7 +329,7 @@
                   (set! jx 1l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_files (FileWrapperUtil__s_wrapFiles_1__hA l_fileArray))
+                (set! l_files (FileWrapperUtil__s_wrapFiles_1__hA__xAnyA l_fileArray))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -341,12 +342,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index 0l)
-                (set! jfirst_N70609 true)
+                (set! jfirst_N70743 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N70609)
+                    (when (not jfirst_N70743)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N70609 false)
+                    (set! jfirst_N70743 false)
                     (when (not (jt (jb (Long.< l_index (jr_alen l_files)))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -357,12 +358,12 @@
                     (when (Long.= jx 0l)
                       (when (jt l_isRecursiveSearch)
                         (do
-                          (set! l_recursiveFileList (jm_search_2__hOZ this (jr_aget l_files l_index) l_isRecursiveSearch))
+                          (let [jo1 (jm_search_2__hOZ this (jr_aget l_files l_index) l_isRecursiveSearch)] (when (Long.= jexc 0l) (set! l_recursiveFileList jo1)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
                             (do
-                              (ignore (jm_addAllList_1__hO l_fileList l_recursiveFileList))
+                              (ignore (jm_addAllList_1__hO__xBasicArrayList l_fileList l_recursiveFileList))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -379,21 +380,21 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_search_2__pSO (Fn [Long Long Long] Long) "Directory__m_search_2__pSO")
-(defn Directory__m_search_2__pSO [this p_searchValue p_file]
+(register Directory__m_search_2__pSO__xString_AbFile (Fn [Long Long Long] Long) "Directory__m_search_2__pSO__xString_AbFile")
+(defn Directory__m_search_2__pSO__xString_AbFile [this p_searchValue p_file]
   (let-do [l_searchValue 0l l_file 0l jret 0l jx 0l]
     (set! l_searchValue p_searchValue)
     (set! l_file p_file)
-    (set! jret (jm_search_3__hSOZ this l_searchValue l_file 0l))
+    (set! jret (jm_search_3__hSOZ__xString_AbFile_boolean this l_searchValue l_file 0l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_search_3__pSOZ (Fn [Long Long Long Long] Long) "Directory__m_search_3__pSOZ")
-(defn Directory__m_search_3__pSOZ [this p_searchValue p_file p_isRecursiveSearch]
-  (let-do [l_searchValue 0l l_file 0l l_isRecursiveSearch 0l l_fileList 0l l_recursiveFileList 0l l_fileArray 0l l_files 0l l_index 0l jfirst_N71354 false jret 0l jx 0l]
+(register Directory__m_search_3__pSOZ__xString_AbFile_boolean (Fn [Long Long Long Long] Long) "Directory__m_search_3__pSOZ__xString_AbFile_boolean")
+(defn Directory__m_search_3__pSOZ__xString_AbFile_boolean [this p_searchValue p_file p_isRecursiveSearch]
+  (let-do [l_searchValue 0l l_file 0l l_isRecursiveSearch 0l l_fileList 0l l_recursiveFileList 0l l_fileArray 0l l_files 0l l_index 0l jfirst_N71488 false jret 0l jx 0l]
     (set! l_searchValue p_searchValue)
     (set! l_file p_file)
     (set! l_isRecursiveSearch p_isRecursiveSearch)
@@ -419,7 +420,7 @@
                   (set! jx 1l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_files (FileWrapperUtil__s_wrapFiles_1__hA l_fileArray))
+                (set! l_files (FileWrapperUtil__s_wrapFiles_1__hA__xAnyA l_fileArray))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -432,12 +433,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index 0l)
-                (set! jfirst_N71354 true)
+                (set! jfirst_N71488 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N71354)
+                    (when (not jfirst_N71488)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N71354 false)
+                    (set! jfirst_N71488 false)
                     (when (not (jt (jb (Long.< l_index (jr_alen l_files)))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -449,12 +450,12 @@
                     (when (Long.= jx 0l)
                       (when (jt l_isRecursiveSearch)
                         (do
-                          (set! l_recursiveFileList (jm_search_3__hSOZ this l_searchValue (jr_aget l_files l_index) l_isRecursiveSearch))
+                          (let [jo1 (jm_search_3__hSOZ this l_searchValue (jr_aget l_files l_index) l_isRecursiveSearch)] (when (Long.= jexc 0l) (set! l_recursiveFileList jo1)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
                             (do
-                              (ignore (jm_addAllList_1__hO l_fileList l_recursiveFileList))
+                              (ignore (jm_addAllList_1__hO__xBasicArrayList l_fileList l_recursiveFileList))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -471,21 +472,21 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_search_2__pIO (Fn [Long Long Long] Long) "Directory__m_search_2__pIO")
-(defn Directory__m_search_2__pIO [this p_level p_file]
+(register Directory__m_search_2__pIO__xint_AbFile (Fn [Long Long Long] Long) "Directory__m_search_2__pIO__xint_AbFile")
+(defn Directory__m_search_2__pIO__xint_AbFile [this p_level p_file]
   (let-do [l_level 0l l_file 0l jret 0l jx 0l]
     (set! l_level p_level)
     (set! l_file p_file)
-    (set! jret (jm_search_3__hIOZ this l_level l_file 0l))
+    (set! jret (jm_search_3__hIOZ__xint_AbFile_boolean this l_level l_file 0l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Directory__m_search_3__pIOZ (Fn [Long Long Long Long] Long) "Directory__m_search_3__pIOZ")
-(defn Directory__m_search_3__pIOZ [this p_level p_file p_isRecursiveSearch]
-  (let-do [l_level 0l l_file 0l l_isRecursiveSearch 0l l_fileList 0l l_recursiveFileList 0l l_fileArray 0l l_files 0l l_index 0l jfirst_N72194 false jret 0l jx 0l]
+(register Directory__m_search_3__pIOZ__xint_AbFile_boolean (Fn [Long Long Long Long] Long) "Directory__m_search_3__pIOZ__xint_AbFile_boolean")
+(defn Directory__m_search_3__pIOZ__xint_AbFile_boolean [this p_level p_file p_isRecursiveSearch]
+  (let-do [l_level 0l l_file 0l l_isRecursiveSearch 0l l_fileList 0l l_recursiveFileList 0l l_fileArray 0l l_files 0l l_index 0l jfirst_N72328 false jret 0l jx 0l]
     (set! l_level p_level)
     (set! l_file p_file)
     (set! l_isRecursiveSearch p_isRecursiveSearch)
@@ -511,7 +512,7 @@
                   (set! jx 1l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_files (FileWrapperUtil__s_wrapFiles_1__hA l_fileArray))
+                (set! l_files (FileWrapperUtil__s_wrapFiles_1__hA__xAnyA l_fileArray))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -524,12 +525,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index 0l)
-                (set! jfirst_N72194 true)
+                (set! jfirst_N72328 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N72194)
+                    (when (not jfirst_N72328)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N72194 false)
+                    (set! jfirst_N72328 false)
                     (when (not (jt (jb (Long.< l_index (jr_alen l_files)))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -544,12 +545,12 @@
                           (set! jx 1l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_recursiveFileList (jm_search_3__hIOZ this (ji (Long.- l_level 1l)) (jr_aget l_files l_index) l_isRecursiveSearch))
+                        (let [jo1 (jm_search_3__hIOZ this (ji (Long.- l_level 1l)) (jr_aget l_files l_index) l_isRecursiveSearch)] (when (Long.= jexc 0l) (set! l_recursiveFileList jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_addAllList_1__hO l_fileList l_recursiveFileList))
+                        (ignore (jm_addAllList_1__hO__xBasicArrayList l_fileList l_recursiveFileList))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (when (Long.= jx 2l) (set! jx 0l))))

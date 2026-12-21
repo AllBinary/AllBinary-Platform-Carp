@@ -26,7 +26,8 @@
 (defn InGameOptionsForm__sset_DISPLAY [v]
   (do
     (ignore (InGameOptionsForm__clinit))
-    (set! InGameOptionsForm__sv_DISPLAY v)
+    (when (Long.= jexc 0l)
+      (set! InGameOptionsForm__sv_DISPLAY v))
     v))
 (def InGameOptionsForm__sv_SAVE 0l)
 (register InGameOptionsForm__sget_SAVE (Fn [] Long) "InGameOptionsForm__sget_SAVE")
@@ -38,7 +39,8 @@
 (defn InGameOptionsForm__sset_SAVE [v]
   (do
     (ignore (InGameOptionsForm__clinit))
-    (set! InGameOptionsForm__sv_SAVE v)
+    (when (Long.= jexc 0l)
+      (set! InGameOptionsForm__sv_SAVE v))
     v))
 (def InGameOptionsForm__sv_DEFAULT 0l)
 (register InGameOptionsForm__sget_DEFAULT (Fn [] Long) "InGameOptionsForm__sget_DEFAULT")
@@ -50,7 +52,8 @@
 (defn InGameOptionsForm__sset_DEFAULT [v]
   (do
     (ignore (InGameOptionsForm__clinit))
-    (set! InGameOptionsForm__sv_DEFAULT v)
+    (when (Long.= jexc 0l)
+      (set! InGameOptionsForm__sv_DEFAULT v))
     v))
 (register InGameOptionsForm__clinit (Fn [] Long) "InGameOptionsForm__clinit")
 (defn InGameOptionsForm__clinit []
@@ -63,9 +66,9 @@
       (do
         (set! InGameOptionsForm__sinit 1l)
         (ignore (CommandForm__clinit))
-        (set! InGameOptionsForm__sv_DISPLAY (Command__new_4 (jr_str "Options In Game") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l))
-        (set! InGameOptionsForm__sv_SAVE (Command__new_4 (jr_str "Save") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l))
-        (set! InGameOptionsForm__sv_DEFAULT (Command__new_4 (jr_str "Default") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l))
+        (let [jo1 (Command__new_4 (jr_str "Options In Game") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l)] (when (Long.= jexc 0l) (set! InGameOptionsForm__sv_DISPLAY jo1)))
+        (let [jo2 (Command__new_4 (jr_str "Save") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l)] (when (Long.= jexc 0l) (set! InGameOptionsForm__sv_SAVE jo2)))
+        (let [jo3 (Command__new_4 (jr_str "Default") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l)] (when (Long.= jexc 0l) (set! InGameOptionsForm__sv_DEFAULT jo3)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -115,7 +118,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_initCommands_1__hO this l_commandListener))
+        (ignore (jm_initCommands_1__hO__xCommandListener this l_commandListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -140,8 +143,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register InGameOptionsForm__m_initCommands_1__pO (Fn [Long Long] Long) "InGameOptionsForm__m_initCommands_1__pO")
-(defn InGameOptionsForm__m_initCommands_1__pO [this p_cmdListener]
+(register InGameOptionsForm__m_initCommands_1__pO__xCommandListener (Fn [Long Long] Long) "InGameOptionsForm__m_initCommands_1__pO__xCommandListener")
+(defn InGameOptionsForm__m_initCommands_1__pO__xCommandListener [this p_cmdListener]
   (let-do [l_cmdListener 0l jret 0l jx 0l]
     (set! l_cmdListener p_cmdListener)
     (ignore (jm_removeAllCommands_0 this))
@@ -165,7 +168,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setCommandListener_1__hO this l_cmdListener))
+        (ignore (jm_setCommandListener_1__hO__xCommandListener this l_cmdListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

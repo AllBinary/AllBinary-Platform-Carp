@@ -18,7 +18,8 @@
 (defn RemoteInfo__sset_NEW_PLAYER_ID [v]
   (do
     (ignore (RemoteInfo__clinit))
-    (set! RemoteInfo__sv_NEW_PLAYER_ID v)
+    (when (Long.= jexc 0l)
+      (set! RemoteInfo__sv_NEW_PLAYER_ID v))
     v))
 (def RemoteInfo__sv_REMOTE_INFO 0l)
 (register RemoteInfo__sget_REMOTE_INFO (Fn [] Long) "RemoteInfo__sget_REMOTE_INFO")
@@ -30,7 +31,8 @@
 (defn RemoteInfo__sset_REMOTE_INFO [v]
   (do
     (ignore (RemoteInfo__clinit))
-    (set! RemoteInfo__sv_REMOTE_INFO v)
+    (when (Long.= jexc 0l)
+      (set! RemoteInfo__sv_REMOTE_INFO v))
     v))
 (register RemoteInfo__clinit (Fn [] Long) "RemoteInfo__clinit")
 (defn RemoteInfo__clinit []
@@ -44,7 +46,7 @@
         (set! RemoteInfo__sinit 1l)
         (ignore (Object__clinit))
         (set! RemoteInfo__sv_NEW_PLAYER_ID 0l)
-        (set! RemoteInfo__sv_REMOTE_INFO (RemoteInfo__new_4 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) -1l -1l (RemoteInfo__sget_NEW_PLAYER_ID)))
+        (let [jo1 (RemoteInfo__new_4 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) -1l -1l (RemoteInfo__sget_NEW_PLAYER_ID))] (when (Long.= jexc 0l) (set! RemoteInfo__sv_REMOTE_INFO jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

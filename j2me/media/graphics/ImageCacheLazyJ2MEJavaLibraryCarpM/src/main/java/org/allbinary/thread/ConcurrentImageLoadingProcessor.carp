@@ -96,7 +96,7 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-; jclass ImageCacheRunnable extends BaseImageLoadingProcessor
+; jclass ImageCacheRunnable extends ABRunnable
 ; jfield ImageCacheRunnable jouter imageCache
 ; jouter ImageCacheRunnable ConcurrentImageLoadingProcessor
 (def ImageCacheRunnable__sinit 0l)
@@ -110,35 +110,36 @@
     (when (Long.= jx 0l)
       (do
         (set! ImageCacheRunnable__sinit 1l)
-        (ignore (BaseImageLoadingProcessor__clinit))
+        (ignore (ABRunnable__clinit))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
 (register ImageCacheRunnable__initFields (Fn [Long] Long) "ImageCacheRunnable__initFields")
 (defn ImageCacheRunnable__initFields [this]
   0l)
-(register ConcurrentImageLoadingProcessor__init_1 (Fn [Long Long] Long) "ConcurrentImageLoadingProcessor__init_1")
-(defn ConcurrentImageLoadingProcessor__init_1 [this p_imageCache]
+(register ImageCacheRunnable__init_2 (Fn [Long Long Long] Long) "ImageCacheRunnable__init_2")
+(defn ImageCacheRunnable__init_2 [this p_jouter p_imageCache]
   (let-do [l_imageCache 0l jret 0l jx 0l]
+    (ignore (ImageCacheRunnable__uset_jouter this p_jouter))
     (set! l_imageCache p_imageCache)
-    (ignore (BaseImageLoadingProcessor__init_0 this))
+    (ignore (ABRunnable__init_0 this))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (ConcurrentImageLoadingProcessor__initFields this))
-        (ignore (ConcurrentImageLoadingProcessor__uset_imageCache this l_imageCache))
+        (ignore (ImageCacheRunnable__initFields this))
+        (ignore (ImageCacheRunnable__uset_imageCache this l_imageCache))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ConcurrentImageLoadingProcessor__new_1 (Fn [Long] Long) "ConcurrentImageLoadingProcessor__new_1")
-(defn ConcurrentImageLoadingProcessor__new_1 [p_imageCache]
+(register ImageCacheRunnable__new_2 (Fn [Long Long] Long) "ImageCacheRunnable__new_2")
+(defn ImageCacheRunnable__new_2 [p_jouter p_imageCache]
   (let-do [this 0l jret 0l jx 0l]
-    (ignore (ConcurrentImageLoadingProcessor__clinit))
-    (set! this (jnew jcid_ConcurrentImageLoadingProcessor jsize_ConcurrentImageLoadingProcessor))
-    (ignore (ConcurrentImageLoadingProcessor__init_1 this p_imageCache))
+    (ignore (ImageCacheRunnable__clinit))
+    (set! this (jnew jcid_ImageCacheRunnable jsize_ImageCacheRunnable))
+    (ignore (ImageCacheRunnable__init_2 this p_jouter p_imageCache))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -148,8 +149,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ConcurrentImageLoadingProcessor__m_run_0 (Fn [Long] Long) "ConcurrentImageLoadingProcessor__m_run_0")
-(defn ConcurrentImageLoadingProcessor__m_run_0 [this]
+(register ImageCacheRunnable__m_run_0 (Fn [Long] Long) "ImageCacheRunnable__m_run_0")
+(defn ImageCacheRunnable__m_run_0 [this]
   (let-do [l_logUtil 0l l_progressCanvas 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_logUtil (LogUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -165,17 +166,17 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_waitForLoadNow_0 (ConcurrentImageLoadingProcessor__uget_imageCache this)))
+                (ignore (jm_waitForLoadNow_0 (ImageCacheRunnable__uget_imageCache this)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_loadImages_0 (ConcurrentImageLoadingProcessor__uget_imageCache this)))
+                (ignore (jm_loadImages_0 (ImageCacheRunnable__uget_imageCache this)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_loadRemainingAnimations_0 (ConcurrentImageLoadingProcessor__uget_imageCache this)))
+                (ignore (jm_loadRemainingAnimations_0 (ImageCacheRunnable__uget_imageCache this)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

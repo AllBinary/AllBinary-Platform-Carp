@@ -27,7 +27,8 @@
 (defn HudGraphicsPosition__sset_NULL_HUD_GRAPHICS_POSITION [v]
   (do
     (ignore (HudGraphicsPosition__clinit))
-    (set! HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION v)
+    (when (Long.= jexc 0l)
+      (set! HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION v))
     v))
 (register HudGraphicsPosition__clinit (Fn [] Long) "HudGraphicsPosition__clinit")
 (defn HudGraphicsPosition__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HudGraphicsPosition__sinit 1l)
         (ignore (Object__clinit))
-        (set! HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION (HudGraphicsPosition__new_2 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) 9l))
+        (let [jo1 (HudGraphicsPosition__new_2 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) 9l)] (when (Long.= jexc 0l) (set! HudGraphicsPosition__sv_NULL_HUD_GRAPHICS_POSITION jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -77,7 +78,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setPoint_1__hO this l_point))
+        (ignore (jm_setPoint_1__hO__xGPoint this l_point))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -128,8 +129,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HudGraphicsPosition__m_setPoint_1__pO (Fn [Long Long] Long) "HudGraphicsPosition__m_setPoint_1__pO")
-(defn HudGraphicsPosition__m_setPoint_1__pO [this p_point]
+(register HudGraphicsPosition__m_setPoint_1__pO__xGPoint (Fn [Long Long] Long) "HudGraphicsPosition__m_setPoint_1__pO__xGPoint")
+(defn HudGraphicsPosition__m_setPoint_1__pO__xGPoint [this p_point]
   (let-do [l_point 0l]
     (set! l_point p_point)
     (ignore (HudGraphicsPosition__uset_point this l_point))

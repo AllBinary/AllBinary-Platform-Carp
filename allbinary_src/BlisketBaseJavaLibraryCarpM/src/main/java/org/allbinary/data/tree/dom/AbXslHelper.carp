@@ -26,7 +26,8 @@
 (defn AbXslHelper__sset_instance [v]
   (do
     (ignore (AbXslHelper__clinit))
-    (set! AbXslHelper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbXslHelper__sv_instance v))
     v))
 (register AbXslHelper__clinit (Fn [] Long) "AbXslHelper__clinit")
 (defn AbXslHelper__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AbXslHelper__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbXslHelper__sv_instance (AbXslHelper__new_0))
+        (let [jo1 (AbXslHelper__new_0)] (when (Long.= jexc 0l) (set! AbXslHelper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbXslHelper__m_translate_2__pOO (Fn [Long Long Long] Long) "AbXslHelper__m_translate_2__pOO")
-(defn AbXslHelper__m_translate_2__pOO [this p_xslFile p_xmlFile]
+(register AbXslHelper__m_translate_2__pOO__xAbFile_AbFile (Fn [Long Long Long] Long) "AbXslHelper__m_translate_2__pOO__xAbFile_AbFile")
+(defn AbXslHelper__m_translate_2__pOO__xAbFile_AbFile [this p_xslFile p_xmlFile]
   (let-do [l_xslFile 0l l_xmlFile 0l jret 0l jx 0l]
     (set! l_xslFile p_xslFile)
     (set! l_xmlFile p_xmlFile)
@@ -97,8 +98,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbXslHelper__m_translate_2__pOO (Fn [Long Long Long] Long) "AbXslHelper__m_translate_2__pOO")
-(defn AbXslHelper__m_translate_2__pOO [this p_xslPath p_xmlPath]
+(register AbXslHelper__m_translate_2__pOO__xAbPath_AbPath (Fn [Long Long Long] Long) "AbXslHelper__m_translate_2__pOO__xAbPath_AbPath")
+(defn AbXslHelper__m_translate_2__pOO__xAbPath_AbPath [this p_xslPath p_xmlPath]
   (let-do [l_xslPath 0l l_xmlPath 0l jret 0l jx 0l]
     (set! l_xslPath p_xslPath)
     (set! l_xmlPath p_xmlPath)
@@ -121,7 +122,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_toString_0 (jm_translate_3__hOOO (XslHelper__s_getInstance_0) (StreamSource__new_1 l_xsltFilePath) (StreamSource__new_1 l_xmlFilePath) (StreamResult__new_1 l_outputStream))))
+            (set! jret (jm_toString_0 (jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult (XslHelper__s_getInstance_0) (StreamSource__new_1 l_xsltFilePath) (StreamSource__new_1 l_xmlFilePath) (StreamResult__new_1 l_outputStream))))
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

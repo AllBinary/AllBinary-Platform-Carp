@@ -26,7 +26,8 @@
 (defn MyGraphicItemEventService__sset_listenerList [v]
   (do
     (ignore (MyGraphicItemEventService__clinit))
-    (set! MyGraphicItemEventService__sv_listenerList v)
+    (when (Long.= jexc 0l)
+      (set! MyGraphicItemEventService__sv_listenerList v))
     v))
 (def MyGraphicItemEventService__sv_DELETE 0l)
 (register MyGraphicItemEventService__sget_DELETE (Fn [] Long) "MyGraphicItemEventService__sget_DELETE")
@@ -38,7 +39,8 @@
 (defn MyGraphicItemEventService__sset_DELETE [v]
   (do
     (ignore (MyGraphicItemEventService__clinit))
-    (set! MyGraphicItemEventService__sv_DELETE v)
+    (when (Long.= jexc 0l)
+      (set! MyGraphicItemEventService__sv_DELETE v))
     v))
 (def MyGraphicItemEventService__sv_DESELECT 0l)
 (register MyGraphicItemEventService__sget_DESELECT (Fn [] Long) "MyGraphicItemEventService__sget_DESELECT")
@@ -50,7 +52,8 @@
 (defn MyGraphicItemEventService__sset_DESELECT [v]
   (do
     (ignore (MyGraphicItemEventService__clinit))
-    (set! MyGraphicItemEventService__sv_DESELECT v)
+    (when (Long.= jexc 0l)
+      (set! MyGraphicItemEventService__sv_DESELECT v))
     v))
 (def MyGraphicItemEventService__sv_SELECT 0l)
 (register MyGraphicItemEventService__sget_SELECT (Fn [] Long) "MyGraphicItemEventService__sget_SELECT")
@@ -62,7 +65,8 @@
 (defn MyGraphicItemEventService__sset_SELECT [v]
   (do
     (ignore (MyGraphicItemEventService__clinit))
-    (set! MyGraphicItemEventService__sv_SELECT v)
+    (when (Long.= jexc 0l)
+      (set! MyGraphicItemEventService__sv_SELECT v))
     v))
 (def MyGraphicItemEventService__sv_DUPLICATE 0l)
 (register MyGraphicItemEventService__sget_DUPLICATE (Fn [] Long) "MyGraphicItemEventService__sget_DUPLICATE")
@@ -74,7 +78,8 @@
 (defn MyGraphicItemEventService__sset_DUPLICATE [v]
   (do
     (ignore (MyGraphicItemEventService__clinit))
-    (set! MyGraphicItemEventService__sv_DUPLICATE v)
+    (when (Long.= jexc 0l)
+      (set! MyGraphicItemEventService__sv_DUPLICATE v))
     v))
 (def MyGraphicItemEventService__sv_ROTATE 0l)
 (register MyGraphicItemEventService__sget_ROTATE (Fn [] Long) "MyGraphicItemEventService__sget_ROTATE")
@@ -86,7 +91,8 @@
 (defn MyGraphicItemEventService__sset_ROTATE [v]
   (do
     (ignore (MyGraphicItemEventService__clinit))
-    (set! MyGraphicItemEventService__sv_ROTATE v)
+    (when (Long.= jexc 0l)
+      (set! MyGraphicItemEventService__sv_ROTATE v))
     v))
 (register MyGraphicItemEventService__clinit (Fn [] Long) "MyGraphicItemEventService__clinit")
 (defn MyGraphicItemEventService__clinit []
@@ -99,7 +105,7 @@
       (do
         (set! MyGraphicItemEventService__sinit 1l)
         (ignore (Object__clinit))
-        (set! MyGraphicItemEventService__sv_listenerList (EventListenerList__new_0))
+        (let [jo1 (EventListenerList__new_0)] (when (Long.= jexc 0l) (set! MyGraphicItemEventService__sv_listenerList jo1)))
         (set! MyGraphicItemEventService__sv_DELETE (jr_str "delete"))
         (set! MyGraphicItemEventService__sv_DESELECT (jr_str "deselect"))
         (set! MyGraphicItemEventService__sv_SELECT (jr_str "select"))
@@ -145,7 +151,7 @@
   (let-do [l_listener 0l jret 0l jx 0l]
     (ignore (MyGraphicItemEventService__clinit))
     (set! l_listener p_listener)
-    (ignore (jm_add_2__hOO (MyGraphicItemEventService__sget_listenerList) (jr_classNameOf l_listener) l_listener))
+    (ignore (jm_add_2__hOO__xClass_EventListener (MyGraphicItemEventService__sget_listenerList) (jr_classNameOf l_listener) l_listener))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -160,7 +166,7 @@
   (let-do [l_listener 0l jret 0l jx 0l]
     (ignore (MyGraphicItemEventService__clinit))
     (set! l_listener p_listener)
-    (ignore (jm_remove_2__hOO (MyGraphicItemEventService__sget_listenerList) (jr_classNameOf l_listener) l_listener))
+    (ignore (jm_remove_2__hOO__xClass_EventListener (MyGraphicItemEventService__sget_listenerList) (jr_classNameOf l_listener) l_listener))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -195,27 +201,27 @@
               (when (jt (jb (Long.= (jr_aget l_listeners l_i) (jr_classNameOf (jr_aget l_listeners (ji (Long.+ l_i 1l)))))))
                 (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyGraphicItemEventService__sget_SELECT)) 0l)))
                   (do
-                    (ignore (jm_highlight_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                    (ignore (jm_highlight_1__hO__xMyGraphicItemEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l)))
                   (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyGraphicItemEventService__sget_DESELECT)) 0l)))
                     (do
-                      (ignore (jm_deselect_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                      (ignore (jm_deselect_1__hO__xMyGraphicItemEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))
                     (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyGraphicItemEventService__sget_DELETE)) 0l)))
                       (do
-                        (ignore (jm_delete_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                        (ignore (jm_delete_1__hO__xMyGraphicItemEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l)))
                       (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyGraphicItemEventService__sget_DUPLICATE)) 0l)))
                         (do
-                          (ignore (jm_duplicate_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                          (ignore (jm_duplicate_1__hO__xMyGraphicItemEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l)))
                         (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyGraphicItemEventService__sget_ROTATE)) 0l)))
                           (do
-                            (ignore (jm_rotate_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                            (ignore (jm_rotate_1__hO__xMyGraphicItemEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))))))))))))
         (when (Long.= jx 2l) (set! jx 0l))

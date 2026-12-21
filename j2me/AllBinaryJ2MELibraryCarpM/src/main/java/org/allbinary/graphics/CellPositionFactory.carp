@@ -27,7 +27,8 @@
 (defn CellPositionFactory__sset_SINGLETON [v]
   (do
     (ignore (CellPositionFactory__clinit))
-    (set! CellPositionFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! CellPositionFactory__sv_SINGLETON v))
     v))
 (register CellPositionFactory__clinit (Fn [] Long) "CellPositionFactory__clinit")
 (defn CellPositionFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CellPositionFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! CellPositionFactory__sv_SINGLETON (CellPositionFactory__new_0))
+        (let [jo1 (CellPositionFactory__new_0)] (when (Long.= jexc 0l) (set! CellPositionFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -268,7 +269,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_cellPositionCanBeNull 0l)))
         (do
-          (set! l_cellPositionCanBeNull (CellPosition__new_4 l_i_column l_i_row (CellPositionFactory__uget_columns this) (CellPositionFactory__uget_rows this)))
+          (let [jo1 (CellPosition__new_4 l_i_column l_i_row (CellPositionFactory__uget_columns this) (CellPositionFactory__uget_rows this))] (when (Long.= jexc 0l) (set! l_cellPositionCanBeNull jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

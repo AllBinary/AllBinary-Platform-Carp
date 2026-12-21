@@ -26,7 +26,8 @@
 (defn RemoteHighScoresProcessorFactory__sset_SINGLETON [v]
   (do
     (ignore (RemoteHighScoresProcessorFactory__clinit))
-    (set! RemoteHighScoresProcessorFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! RemoteHighScoresProcessorFactory__sv_SINGLETON v))
     v))
 (register RemoteHighScoresProcessorFactory__clinit (Fn [] Long) "RemoteHighScoresProcessorFactory__clinit")
 (defn RemoteHighScoresProcessorFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! RemoteHighScoresProcessorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! RemoteHighScoresProcessorFactory__sv_SINGLETON (RemoteHighScoresProcessor__new_0))
+        (let [jo1 (RemoteHighScoresProcessor__new_0)] (when (Long.= jexc 0l) (set! RemoteHighScoresProcessorFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn BasicPaymentTypeUtil__sset_instance [v]
   (do
     (ignore (BasicPaymentTypeUtil__clinit))
-    (set! BasicPaymentTypeUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicPaymentTypeUtil__sv_instance v))
     v))
 (register BasicPaymentTypeUtil__clinit (Fn [] Long) "BasicPaymentTypeUtil__clinit")
 (defn BasicPaymentTypeUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicPaymentTypeUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicPaymentTypeUtil__sv_instance (BasicPaymentTypeUtil__new_0))
+        (let [jo1 (BasicPaymentTypeUtil__new_0)] (when (Long.= jexc 0l) (set! BasicPaymentTypeUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,11 +98,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BasicPaymentTypeUtil__m_add_1__pO (Fn [Long Long] Long) "BasicPaymentTypeUtil__m_add_1__pO")
-(defn BasicPaymentTypeUtil__m_add_1__pO [this p_paymentType]
+(register BasicPaymentTypeUtil__m_add_1__pO__xBasicPaymentType (Fn [Long Long] Long) "BasicPaymentTypeUtil__m_add_1__pO__xBasicPaymentType")
+(defn BasicPaymentTypeUtil__m_add_1__pO__xBasicPaymentType [this p_paymentType]
   (let-do [l_paymentType 0l jret 0l jx 0l]
     (set! l_paymentType p_paymentType)
-    (ignore (jm_add_1__hO (BasicPaymentTypeUtil__uget_paymentTypeVector this) l_paymentType))
+    (ignore (jm_add_1__hO__xBasicPaymentType (BasicPaymentTypeUtil__uget_paymentTypeVector this) l_paymentType))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -113,7 +114,7 @@
     jret))
 (register BasicPaymentTypeUtil__m_get_1__pS (Fn [Long Long] Long) "BasicPaymentTypeUtil__m_get_1__pS")
 (defn BasicPaymentTypeUtil__m_get_1__pS [this p_paymentTypeString]
-  (let-do [l_paymentTypeString 0l l_size 0l l_i 0l jfirst_N67760 false l_paymentType 0l jret 0l jx 0l]
+  (let-do [l_paymentTypeString 0l l_size 0l l_i 0l jfirst_N68242 false l_paymentType 0l jret 0l jx 0l]
     (set! l_paymentTypeString p_paymentTypeString)
     (set! l_size (jm_size_0 (BasicPaymentTypeUtil__uget_paymentTypeVector this)))
     (when (not (Long.= jexc 0l))
@@ -123,12 +124,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_i 0l)
-        (set! jfirst_N67760 true)
+        (set! jfirst_N68242 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N67760)
+            (when (not jfirst_N68242)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N67760 false)
+            (set! jfirst_N68242 false)
             (when (not (jt (jb (Long.< l_i l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -159,20 +160,20 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicPaymentTypeUtil__m_isContain_1__pO (Fn [Long Long] Long) "BasicPaymentTypeUtil__m_isContain_1__pO")
-(defn BasicPaymentTypeUtil__m_isContain_1__pO [this p_paymentType]
+(register BasicPaymentTypeUtil__m_isContain_1__pO__xBasicPaymentType (Fn [Long Long] Long) "BasicPaymentTypeUtil__m_isContain_1__pO__xBasicPaymentType")
+(defn BasicPaymentTypeUtil__m_isContain_1__pO__xBasicPaymentType [this p_paymentType]
   (let-do [l_paymentType 0l jret 0l jx 0l]
     (set! l_paymentType p_paymentType)
-    (set! jret (jm_contains_1__hO (BasicPaymentTypeUtil__uget_paymentTypeVector this) l_paymentType))
+    (set! jret (jm_contains_1__hO__xBasicPaymentType (BasicPaymentTypeUtil__uget_paymentTypeVector this) l_paymentType))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicPaymentTypeUtil__m_difference_1__pO (Fn [Long Long] Long) "BasicPaymentTypeUtil__m_difference_1__pO")
-(defn BasicPaymentTypeUtil__m_difference_1__pO [this p_a_PaymentTypeVector]
-  (let-do [l_a_PaymentTypeVector 0l l_diff 0l l_size 0l l_i 0l jfirst_N68228 false l_paymentType 0l jret 0l jx 0l]
+(register BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList (Fn [Long Long] Long) "BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList")
+(defn BasicPaymentTypeUtil__m_difference_1__pO__xBasicArrayList [this p_a_PaymentTypeVector]
+  (let-do [l_a_PaymentTypeVector 0l l_diff 0l l_size 0l l_i 0l jfirst_N68710 false l_paymentType 0l jret 0l jx 0l]
     (set! l_a_PaymentTypeVector p_a_PaymentTypeVector)
     (set! l_diff (BasicArrayListD__new_0))
     (when (not (Long.= jexc 0l))
@@ -189,12 +190,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_i 0l)
-        (set! jfirst_N68228 true)
+        (set! jfirst_N68710 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N68228)
+            (when (not jfirst_N68710)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N68228 false)
+            (set! jfirst_N68710 false)
             (when (not (jt (jb (Long.< l_i l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -203,9 +204,9 @@
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (when (jt (jnot (jm_contains_1__hO l_a_PaymentTypeVector l_paymentType)))
+              (when (jt (jnot (jm_contains_1__hO__xBasicPaymentType l_a_PaymentTypeVector l_paymentType)))
                 (do
-                  (ignore (jm_add_1__hO l_diff l_paymentType))
+                  (ignore (jm_add_1__hO__xBasicPaymentType l_diff l_paymentType))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))

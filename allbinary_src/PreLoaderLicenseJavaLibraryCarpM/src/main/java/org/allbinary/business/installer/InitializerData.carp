@@ -27,7 +27,8 @@
 (defn InitializerData__sset_instance [v]
   (do
     (ignore (InitializerData__clinit))
-    (set! InitializerData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InitializerData__sv_instance v))
     v))
 (register InitializerData__clinit (Fn [] Long) "InitializerData__clinit")
 (defn InitializerData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InitializerData__sinit 1l)
         (ignore (Object__clinit))
-        (set! InitializerData__sv_instance (InitializerData__new_0))
+        (let [jo1 (InitializerData__new_0)] (when (Long.= jexc 0l) (set! InitializerData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

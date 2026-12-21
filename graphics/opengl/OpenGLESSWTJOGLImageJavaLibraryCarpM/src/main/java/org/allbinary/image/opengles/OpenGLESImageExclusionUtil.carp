@@ -27,7 +27,8 @@
 (defn OpenGLESImageExclusionUtil__sset_instance [v]
   (do
     (ignore (OpenGLESImageExclusionUtil__clinit))
-    (set! OpenGLESImageExclusionUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLESImageExclusionUtil__sv_instance v))
     v))
 (register OpenGLESImageExclusionUtil__clinit (Fn [] Long) "OpenGLESImageExclusionUtil__clinit")
 (defn OpenGLESImageExclusionUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OpenGLESImageExclusionUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLESImageExclusionUtil__sv_instance (OpenGLESImageExclusionUtil__new_0))
+        (let [jo1 (OpenGLESImageExclusionUtil__new_0)] (when (Long.= jexc 0l) (set! OpenGLESImageExclusionUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,9 +105,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO (Fn [Long Long] Long) "OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO")
-(defn OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO [this p_image]
-  (let-do [l_image 0l l_imageName 0l l_isNormalScaling 0l l_size 0l l_name 0l l_index 0l jfirst_N70735 false jret 0l jx 0l]
+(register OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage (Fn [Long Long] Long) "OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage")
+(defn OpenGLESImageExclusionUtil__m_isCustomScaling_1__pO__xImage [this p_image]
+  (let-do [l_image 0l l_imageName 0l l_isNormalScaling 0l l_size 0l l_name 0l l_index 0l jfirst_N70803 false jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_imageName (jm_getName_0 l_image))
     (when (not (Long.= jexc 0l))
@@ -135,17 +136,17 @@
             (do
               (set! l_name 0l)
               (set! l_index 0l)
-              (set! jfirst_N70735 true)
+              (set! jfirst_N70803 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N70735)
+                  (when (not jfirst_N70803)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N70735 false)
+                  (set! jfirst_N70803 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_name (jm_get_1__hI (OpenGLESImageExclusionUtil__uget_list this) l_index))
+                      (let [jo1 (jm_get_1__hI (OpenGLESImageExclusionUtil__uget_list this) l_index)] (when (Long.= jexc 0l) (set! l_name jo1)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)

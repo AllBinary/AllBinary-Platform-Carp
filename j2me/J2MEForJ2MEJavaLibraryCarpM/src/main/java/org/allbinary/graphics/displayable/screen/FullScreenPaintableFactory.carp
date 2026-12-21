@@ -27,7 +27,8 @@
 (defn FullScreenPaintableFactory__sset_instance [v]
   (do
     (ignore (FullScreenPaintableFactory__clinit))
-    (set! FullScreenPaintableFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FullScreenPaintableFactory__sv_instance v))
     v))
 (register FullScreenPaintableFactory__clinit (Fn [] Long) "FullScreenPaintableFactory__clinit")
 (defn FullScreenPaintableFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FullScreenPaintableFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! FullScreenPaintableFactory__sv_instance (FullScreenPaintableFactory__new_0))
+        (let [jo1 (FullScreenPaintableFactory__new_0)] (when (Long.= jexc 0l) (set! FullScreenPaintableFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

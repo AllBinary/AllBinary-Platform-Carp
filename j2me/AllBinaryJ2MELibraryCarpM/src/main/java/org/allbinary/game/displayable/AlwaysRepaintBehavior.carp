@@ -27,7 +27,8 @@
 (defn AlwaysRepaintBehavior__sset_instanceC [v]
   (do
     (ignore (AlwaysRepaintBehavior__clinit))
-    (set! AlwaysRepaintBehavior__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! AlwaysRepaintBehavior__sv_instanceC v))
     v))
 (register AlwaysRepaintBehavior__clinit (Fn [] Long) "AlwaysRepaintBehavior__clinit")
 (defn AlwaysRepaintBehavior__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AlwaysRepaintBehavior__sinit 1l)
         (ignore (RepaintBehavior__clinit))
-        (set! AlwaysRepaintBehavior__sv_instanceC (AlwaysRepaintBehavior__new_0))
+        (let [jo1 (AlwaysRepaintBehavior__new_0)] (when (Long.= jexc 0l) (set! AlwaysRepaintBehavior__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AlwaysRepaintBehavior__m_repaint_1__pO (Fn [Long Long] Long) "AlwaysRepaintBehavior__m_repaint_1__pO")
-(defn AlwaysRepaintBehavior__m_repaint_1__pO [this p_canvas]
+(register AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas (Fn [Long Long] Long) "AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas")
+(defn AlwaysRepaintBehavior__m_repaint_1__pO__xCanvas [this p_canvas]
   (let-do [l_canvas 0l l_features 0l l_openGLFeatureFactory 0l l_thread 0l jret 0l jx 0l]
     (set! l_canvas p_canvas)
     (set! l_features (Features__s_getInstance_0))
@@ -138,8 +139,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AlwaysRepaintBehavior__m_onChangeRepaint_1__pO (Fn [Long Long] Long) "AlwaysRepaintBehavior__m_onChangeRepaint_1__pO")
-(defn AlwaysRepaintBehavior__m_onChangeRepaint_1__pO [this p_canvas]
+(register AlwaysRepaintBehavior__m_onChangeRepaint_1__pO__xCanvas (Fn [Long Long] Long) "AlwaysRepaintBehavior__m_onChangeRepaint_1__pO__xCanvas")
+(defn AlwaysRepaintBehavior__m_onChangeRepaint_1__pO__xCanvas [this p_canvas]
   (let-do [l_canvas 0l]
     (set! l_canvas p_canvas)
     0l))

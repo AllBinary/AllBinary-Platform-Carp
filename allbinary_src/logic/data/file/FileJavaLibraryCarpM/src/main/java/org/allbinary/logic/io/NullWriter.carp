@@ -26,7 +26,8 @@
 (defn NullWriter__sset_NULL_WRITER [v]
   (do
     (ignore (NullWriter__clinit))
-    (set! NullWriter__sv_NULL_WRITER v)
+    (when (Long.= jexc 0l)
+      (set! NullWriter__sv_NULL_WRITER v))
     v))
 (register NullWriter__clinit (Fn [] Long) "NullWriter__clinit")
 (defn NullWriter__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullWriter__sinit 1l)
         (ignore (Writer__clinit))
-        (set! NullWriter__sv_NULL_WRITER (NullWriter__new_0))
+        (let [jo1 (NullWriter__new_0)] (when (Long.= jexc 0l) (set! NullWriter__sv_NULL_WRITER jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -79,8 +80,8 @@
   (let-do [l_c 0l]
     (set! l_c p_c)
     0l))
-(register NullWriter__m_write_3__pAII (Fn [Long Long Long Long] Long) "NullWriter__m_write_3__pAII")
-(defn NullWriter__m_write_3__pAII [this p_cbuf p_off p_len]
+(register NullWriter__m_write_3__pAII__xcharA_int_int (Fn [Long Long Long Long] Long) "NullWriter__m_write_3__pAII__xcharA_int_int")
+(defn NullWriter__m_write_3__pAII__xcharA_int_int [this p_cbuf p_off p_len]
   (let-do [l_cbuf 0l l_off 0l l_len 0l]
     (set! l_cbuf p_cbuf)
     (set! l_off p_off)

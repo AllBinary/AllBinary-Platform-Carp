@@ -26,7 +26,8 @@
 (defn GameKey__sset_NULL_GAME_KEY [v]
   (do
     (ignore (GameKey__clinit))
-    (set! GameKey__sv_NULL_GAME_KEY v)
+    (when (Long.= jexc 0l)
+      (set! GameKey__sv_NULL_GAME_KEY v))
     v))
 (register GameKey__clinit (Fn [] Long) "GameKey__clinit")
 (defn GameKey__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GameKey__sinit 1l)
         (ignore (Input__clinit))
-        (set! GameKey__sv_NULL_GAME_KEY (GameKey__new_2 -1l (jgetf_NULL_STRING (StringUtil__s_getInstance_0))))
+        (let [jo1 (GameKey__new_2 -1l (jgetf_NULL_STRING (StringUtil__s_getInstance_0)))] (when (Long.= jexc 0l) (set! GameKey__sv_NULL_GAME_KEY jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

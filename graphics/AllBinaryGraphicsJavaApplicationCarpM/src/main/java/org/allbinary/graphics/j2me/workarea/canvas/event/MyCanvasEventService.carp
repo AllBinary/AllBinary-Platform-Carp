@@ -26,7 +26,8 @@
 (defn MyCanvasEventService__sset_listenerList [v]
   (do
     (ignore (MyCanvasEventService__clinit))
-    (set! MyCanvasEventService__sv_listenerList v)
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_listenerList v))
     v))
 (def MyCanvasEventService__sv_DELETE 0l)
 (register MyCanvasEventService__sget_DELETE (Fn [] Long) "MyCanvasEventService__sget_DELETE")
@@ -38,7 +39,8 @@
 (defn MyCanvasEventService__sset_DELETE [v]
   (do
     (ignore (MyCanvasEventService__clinit))
-    (set! MyCanvasEventService__sv_DELETE v)
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_DELETE v))
     v))
 (def MyCanvasEventService__sv_DUPLICATE 0l)
 (register MyCanvasEventService__sget_DUPLICATE (Fn [] Long) "MyCanvasEventService__sget_DUPLICATE")
@@ -50,7 +52,8 @@
 (defn MyCanvasEventService__sset_DUPLICATE [v]
   (do
     (ignore (MyCanvasEventService__clinit))
-    (set! MyCanvasEventService__sv_DUPLICATE v)
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_DUPLICATE v))
     v))
 (def MyCanvasEventService__sv_SELECT 0l)
 (register MyCanvasEventService__sget_SELECT (Fn [] Long) "MyCanvasEventService__sget_SELECT")
@@ -62,7 +65,8 @@
 (defn MyCanvasEventService__sset_SELECT [v]
   (do
     (ignore (MyCanvasEventService__clinit))
-    (set! MyCanvasEventService__sv_SELECT v)
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_SELECT v))
     v))
 (def MyCanvasEventService__sv_ROTATE 0l)
 (register MyCanvasEventService__sget_ROTATE (Fn [] Long) "MyCanvasEventService__sget_ROTATE")
@@ -74,7 +78,8 @@
 (defn MyCanvasEventService__sset_ROTATE [v]
   (do
     (ignore (MyCanvasEventService__clinit))
-    (set! MyCanvasEventService__sv_ROTATE v)
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_ROTATE v))
     v))
 (def MyCanvasEventService__sv_EXPLODE 0l)
 (register MyCanvasEventService__sget_EXPLODE (Fn [] Long) "MyCanvasEventService__sget_EXPLODE")
@@ -86,7 +91,8 @@
 (defn MyCanvasEventService__sset_EXPLODE [v]
   (do
     (ignore (MyCanvasEventService__clinit))
-    (set! MyCanvasEventService__sv_EXPLODE v)
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_EXPLODE v))
     v))
 (def MyCanvasEventService__sv_AUTOEXPLODE 0l)
 (register MyCanvasEventService__sget_AUTOEXPLODE (Fn [] Long) "MyCanvasEventService__sget_AUTOEXPLODE")
@@ -98,7 +104,8 @@
 (defn MyCanvasEventService__sset_AUTOEXPLODE [v]
   (do
     (ignore (MyCanvasEventService__clinit))
-    (set! MyCanvasEventService__sv_AUTOEXPLODE v)
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_AUTOEXPLODE v))
     v))
 (def MyCanvasEventService__sv_CENTER 0l)
 (register MyCanvasEventService__sget_CENTER (Fn [] Long) "MyCanvasEventService__sget_CENTER")
@@ -110,7 +117,8 @@
 (defn MyCanvasEventService__sset_CENTER [v]
   (do
     (ignore (MyCanvasEventService__clinit))
-    (set! MyCanvasEventService__sv_CENTER v)
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_CENTER v))
     v))
 (register MyCanvasEventService__clinit (Fn [] Long) "MyCanvasEventService__clinit")
 (defn MyCanvasEventService__clinit []
@@ -123,7 +131,7 @@
       (do
         (set! MyCanvasEventService__sinit 1l)
         (ignore (Object__clinit))
-        (set! MyCanvasEventService__sv_listenerList (EventListenerList__new_0))
+        (let [jo1 (EventListenerList__new_0)] (when (Long.= jexc 0l) (set! MyCanvasEventService__sv_listenerList jo1)))
         (set! MyCanvasEventService__sv_DELETE (jr_str "delete"))
         (set! MyCanvasEventService__sv_DUPLICATE (jr_str "duplicate"))
         (set! MyCanvasEventService__sv_SELECT (jr_str "select"))
@@ -171,7 +179,7 @@
   (let-do [l_listener 0l jret 0l jx 0l]
     (ignore (MyCanvasEventService__clinit))
     (set! l_listener p_listener)
-    (ignore (jm_add_2__hOO (MyCanvasEventService__sget_listenerList) (jr_classNameOf l_listener) l_listener))
+    (ignore (jm_add_2__hOO__xClass_EventListener (MyCanvasEventService__sget_listenerList) (jr_classNameOf l_listener) l_listener))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -186,7 +194,7 @@
   (let-do [l_listener 0l jret 0l jx 0l]
     (ignore (MyCanvasEventService__clinit))
     (set! l_listener p_listener)
-    (ignore (jm_remove_2__hOO (MyCanvasEventService__sget_listenerList) (jr_classNameOf l_listener) l_listener))
+    (ignore (jm_remove_2__hOO__xClass_EventListener (MyCanvasEventService__sget_listenerList) (jr_classNameOf l_listener) l_listener))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -221,37 +229,37 @@
               (when (jt (jb (Long.= (jr_aget l_listeners l_i) (jr_classNameOf (jr_aget l_listeners (ji (Long.+ l_i 1l)))))))
                 (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyCanvasEventService__sget_DELETE)) 0l)))
                   (do
-                    (ignore (jm_delete_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                    (ignore (jm_delete_1__hO__xMyCanvasEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l)))
                   (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyCanvasEventService__sget_DUPLICATE)) 0l)))
                     (do
-                      (ignore (jm_duplicate_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                      (ignore (jm_duplicate_1__hO__xMyCanvasEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))
                     (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyCanvasEventService__sget_SELECT)) 0l)))
                       (do
-                        (ignore (jm_select_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                        (ignore (jm_select_1__hO__xMyCanvasEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l)))
                       (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyCanvasEventService__sget_ROTATE)) 0l)))
                         (do
-                          (ignore (jm_rotate_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                          (ignore (jm_rotate_1__hO__xMyCanvasEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l)))
                         (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyCanvasEventService__sget_EXPLODE)) 0l)))
                           (do
-                            (ignore (jm_explode_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                            (ignore (jm_explode_1__hO__xMyCanvasEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l)))
                           (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyCanvasEventService__sget_AUTOEXPLODE)) 0l)))
                             (do
-                              (ignore (jm_autoExplode_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                              (ignore (jm_autoExplode_1__hO__xMyCanvasEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))
                             (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getCommand_0 l_evt) (MyCanvasEventService__sget_CENTER)) 0l)))
                               (do
-                                (ignore (jm_center_1__hO (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
+                                (ignore (jm_center_1__hO__xMyCanvasEvent (jr_aget l_listeners (ji (Long.+ l_i 1l))) l_evt))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l))))))))))))))
         (when (Long.= jx 2l) (set! jx 0l))

@@ -27,7 +27,8 @@
 (defn SetLicenseInitInfo__sset_stdinput [v]
   (do
     (ignore (SetLicenseInitInfo__clinit))
-    (set! SetLicenseInitInfo__sv_stdinput v)
+    (when (Long.= jexc 0l)
+      (set! SetLicenseInitInfo__sv_stdinput v))
     v))
 (register SetLicenseInitInfo__clinit (Fn [] Long) "SetLicenseInitInfo__clinit")
 (defn SetLicenseInitInfo__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SetLicenseInitInfo__sinit 1l)
         (ignore (Object__clinit))
-        (set! SetLicenseInitInfo__sv_stdinput (BufferedReader__new_1 (InputStreamReader__new_1 (System__sget_in))))
+        (let [jo1 (BufferedReader__new_1 (InputStreamReader__new_1 (System__sget_in)))] (when (Long.= jexc 0l) (set! SetLicenseInitInfo__sv_stdinput jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -59,7 +60,7 @@
     jret))
 (register SetLicenseInitInfo__init_1 (Fn [Long Long] Long) "SetLicenseInitInfo__init_1")
 (defn SetLicenseInitInfo__init_1 [this p_options]
-  (let-do [l_options 0l l_index 0l jfirst_N68790 false jret 0l jx 0l]
+  (let-do [l_options 0l l_index 0l jfirst_N70439 false jret 0l jx 0l]
     (set! l_options p_options)
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -77,12 +78,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 1l)
-        (set! jfirst_N68790 true)
+        (set! jfirst_N70439 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N68790)
+            (when (not jfirst_N70439)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N68790 false)
+            (set! jfirst_N70439 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_options)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -136,8 +137,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO (Fn [Long Long] Long) "SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO")
-(defn SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO [this p_licenceServerVector]
+(register SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList (Fn [Long Long] Long) "SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList")
+(defn SetLicenseInitInfo__m_createNewLicenseInitInfo_1__pO__xBasicArrayList [this p_licenceServerVector]
   (let-do [l_licenceServerVector 0l l_licenseInitInfo 0l l_file 0l l_reader 0l l_lineNumberReader 0l l_e 0l jret 0l jx 0l]
     (set! l_licenceServerVector p_licenceServerVector)
     (while (Long.= jx 0l)
@@ -179,7 +180,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (while (and (Long.= jx 0l) (jt (jm_ready_0 l_lineNumberReader)))
+            (while (and (Long.= jx 0l) (jt (jm_ready_0 l_lineNumberReader)) (Long.= jexc 0l))
               (do
                 (ignore (jm_addServer_1__hU l_licenseInitInfo (jm_readLine_0 l_lineNumberReader)))
                 (when (not (Long.= jexc 0l))
@@ -189,7 +190,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_write_1__hO (LicenseInitInfoUtil__s_getInstance_0) l_licenseInitInfo))
+            (ignore (jm_write_1__hO__xLicenseInitInfo (LicenseInitInfoUtil__s_getInstance_0) l_licenseInitInfo))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -238,7 +239,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_createNewLicenseInitInfo_1__hO l_initInfo (BasicArrayListD__new_0)))
+        (ignore (jm_createNewLicenseInitInfo_1__hO__xBasicArrayListD l_initInfo (BasicArrayListD__new_0)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

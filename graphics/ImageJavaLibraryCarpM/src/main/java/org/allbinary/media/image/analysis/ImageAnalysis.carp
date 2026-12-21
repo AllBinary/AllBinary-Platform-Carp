@@ -27,7 +27,8 @@
 (defn ImageAnalysis__sset_instance [v]
   (do
     (ignore (ImageAnalysis__clinit))
-    (set! ImageAnalysis__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageAnalysis__sv_instance v))
     v))
 (register ImageAnalysis__clinit (Fn [] Long) "ImageAnalysis__clinit")
 (defn ImageAnalysis__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageAnalysis__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageAnalysis__sv_instance (ImageAnalysis__new_0))
+        (let [jo1 (ImageAnalysis__new_0)] (when (Long.= jexc 0l) (set! ImageAnalysis__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImageAnalysis__m_process_2__pAO (Fn [Long Long Long] Long) "ImageAnalysis__m_process_2__pAO")
-(defn ImageAnalysis__m_process_2__pAO [this p_bufferedImageArray p_colorRangeInterface]
+(register ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface (Fn [Long Long Long] Long) "ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface")
+(defn ImageAnalysis__m_process_2__pAO__xBufferedImageA_ColorRangeInterface [this p_bufferedImageArray p_colorRangeInterface]
   (let-do [l_bufferedImageArray 0l l_colorRangeInterface 0l l_commonStrings 0l l_imageAnalysisResultsArray 0l l_index 0l jfirst_N69377 false jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_colorRangeInterface p_colorRangeInterface)
@@ -174,7 +175,7 @@
             (when (not jfirst_N69755)
               (set! l_indexY (ji (Long.+ l_indexY 1l))))
             (set! jfirst_N69755 false)
-            (when (not (jt (jb (Long.< l_indexY (jm_getHeight_0 l_bufferedImage)))))
+            (when (not (and (jt (jb (Long.< l_indexY (jm_getHeight_0 l_bufferedImage)))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -185,7 +186,7 @@
                     (when (not jfirst_N69763)
                       (set! l_indexX (ji (Long.+ l_indexX 1l))))
                     (set! jfirst_N69763 false)
-                    (when (not (jt (jb (Long.< l_indexX (jm_getWidth_0 l_bufferedImage)))))
+                    (when (not (and (jt (jb (Long.< l_indexX (jm_getWidth_0 l_bufferedImage)))) (Long.= jexc 0l)))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
@@ -194,7 +195,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_colorCacheable (jm_get_1__hO (ColorCacheFactory__s_getInstance_0) l_keyInteger))
+                        (set! l_colorCacheable (jm_get_1__hO__xInteger (ColorCacheFactory__s_getInstance_0) l_keyInteger))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -204,7 +205,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (ImageAnalysis__s_processColorRangeResults_3__hOOO l_imageAnalysisResults l_colorRangeInterface l_color))
+                        (ignore (ImageAnalysis__s_processColorRangeResults_3__hOOO__xImageAnalysisResults_ColorRangeInterface_Color l_imageAnalysisResults l_colorRangeInterface l_color))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -214,17 +215,17 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_redTotal (jladd l_redTotal (jm_getRed_0 l_color)))
+                        (let [jo1 (jladd l_redTotal (jm_getRed_0 l_color))] (when (Long.= jexc 0l) (set! l_redTotal jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_greenTotal (jladd l_greenTotal (jm_getGreen_0 l_color)))
+                        (let [jo2 (jladd l_greenTotal (jm_getGreen_0 l_color))] (when (Long.= jexc 0l) (set! l_greenTotal jo2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_blueTotal (jladd l_blueTotal (jm_getBlue_0 l_color)))
+                        (let [jo3 (jladd l_blueTotal (jm_getBlue_0 l_color))] (when (Long.= jexc 0l) (set! l_blueTotal jo3)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -286,7 +287,7 @@
     (set! l_imageAnalysisResults p_imageAnalysisResults)
     (set! l_colorRangeInterface p_colorRangeInterface)
     (set! l_color p_color)
-    (if (jt (jm_isInRange_1__hO l_colorRangeInterface l_color))
+    (if (jt (jm_isInRange_1__hO__xColor l_colorRangeInterface l_color))
       (do
         (ignore (jm_addMatchingPixelsChecked_0 (jm_getImageColorRangeResults_0 l_imageAnalysisResults)))
         (when (not (Long.= jexc 0l))

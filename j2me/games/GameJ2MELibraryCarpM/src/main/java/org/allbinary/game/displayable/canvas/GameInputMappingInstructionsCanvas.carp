@@ -27,7 +27,8 @@
 (defn GameInputMappingInstructionsCanvas__sset_DISPLAY [v]
   (do
     (ignore (GameInputMappingInstructionsCanvas__clinit))
-    (set! GameInputMappingInstructionsCanvas__sv_DISPLAY v)
+    (when (Long.= jexc 0l)
+      (set! GameInputMappingInstructionsCanvas__sv_DISPLAY v))
     v))
 (def GameInputMappingInstructionsCanvas__sv_CLOSE 0l)
 (register GameInputMappingInstructionsCanvas__sget_CLOSE (Fn [] Long) "GameInputMappingInstructionsCanvas__sget_CLOSE")
@@ -39,7 +40,8 @@
 (defn GameInputMappingInstructionsCanvas__sset_CLOSE [v]
   (do
     (ignore (GameInputMappingInstructionsCanvas__clinit))
-    (set! GameInputMappingInstructionsCanvas__sv_CLOSE v)
+    (when (Long.= jexc 0l)
+      (set! GameInputMappingInstructionsCanvas__sv_CLOSE v))
     v))
 (def GameInputMappingInstructionsCanvas__sv_NAME 0l)
 (register GameInputMappingInstructionsCanvas__sget_NAME (Fn [] Long) "GameInputMappingInstructionsCanvas__sget_NAME")
@@ -51,7 +53,8 @@
 (defn GameInputMappingInstructionsCanvas__sset_NAME [v]
   (do
     (ignore (GameInputMappingInstructionsCanvas__clinit))
-    (set! GameInputMappingInstructionsCanvas__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! GameInputMappingInstructionsCanvas__sv_NAME v))
     v))
 (register GameInputMappingInstructionsCanvas__clinit (Fn [] Long) "GameInputMappingInstructionsCanvas__clinit")
 (defn GameInputMappingInstructionsCanvas__clinit []
@@ -64,8 +67,8 @@
       (do
         (set! GameInputMappingInstructionsCanvas__sinit 1l)
         (ignore (GameCommandCanvas__clinit))
-        (set! GameInputMappingInstructionsCanvas__sv_DISPLAY (Command__new_4 (jr_str "Help") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l))
-        (set! GameInputMappingInstructionsCanvas__sv_CLOSE (Command__new_4 (jr_str "Close") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l))
+        (let [jo1 (Command__new_4 (jr_str "Help") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l)] (when (Long.= jexc 0l) (set! GameInputMappingInstructionsCanvas__sv_DISPLAY jo1)))
+        (let [jo2 (Command__new_4 (jr_str "Close") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l)] (when (Long.= jexc 0l) (set! GameInputMappingInstructionsCanvas__sv_CLOSE jo2)))
         (set! GameInputMappingInstructionsCanvas__sv_NAME (jr_str "GameInputMappingInstructionsCanvas"))
         (set! jret 0l)
         (set! jx 1l)))
@@ -165,8 +168,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GameInputMappingInstructionsCanvas__m_initCommands_1__pO (Fn [Long Long] Long) "GameInputMappingInstructionsCanvas__m_initCommands_1__pO")
-(defn GameInputMappingInstructionsCanvas__m_initCommands_1__pO [this p_cmdListener]
+(register GameInputMappingInstructionsCanvas__m_initCommands_1__pO__xCommandListener (Fn [Long Long] Long) "GameInputMappingInstructionsCanvas__m_initCommands_1__pO__xCommandListener")
+(defn GameInputMappingInstructionsCanvas__m_initCommands_1__pO__xCommandListener [this p_cmdListener]
   (let-do [l_cmdListener 0l jret 0l jx 0l]
     (set! l_cmdListener p_cmdListener)
     (ignore (jm_removeAllCommands_0 this))
@@ -183,7 +186,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setCommandListener_1__hO this l_cmdListener))
+        (ignore (jm_setCommandListener_1__hO__xCommandListener this l_cmdListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -193,18 +196,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameInputMappingInstructionsCanvas__m_paint_1__pO (Fn [Long Long] Long) "GameInputMappingInstructionsCanvas__m_paint_1__pO")
-(defn GameInputMappingInstructionsCanvas__m_paint_1__pO [this p_graphics]
+(register GameInputMappingInstructionsCanvas__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "GameInputMappingInstructionsCanvas__m_paint_1__pO__xGraphics")
+(defn GameInputMappingInstructionsCanvas__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_halfWidth 0l l_beginWidth 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (jm_process_1__hO (GameInputMappingInstructionsCanvas__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (GameInputMappingInstructionsCanvas__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (GameInputMappingInstructionsCanvas__uget_colorFillPaintable this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (GameInputMappingInstructionsCanvas__uget_colorFillPaintable this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -225,28 +228,28 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setColor_1__hU l_graphics (GameInputMappingInstructionsCanvas__uget_foregroundColor this)))
+        (ignore (jm_setColor_1__hI l_graphics (GameInputMappingInstructionsCanvas__uget_foregroundColor this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawString_4__hSIUI l_graphics (GameInputMappingInstructionsCanvas__uget_TITLE this) (ji (Long.- l_halfWidth l_beginWidth)) (GameInputMappingInstructionsCanvas__uget_fontHeight this) (GameInputMappingInstructionsCanvas__uget_anchor this)))
+        (ignore (jm_drawString_4__hSIII l_graphics (GameInputMappingInstructionsCanvas__uget_TITLE this) (ji (Long.- l_halfWidth l_beginWidth)) (GameInputMappingInstructionsCanvas__uget_fontHeight this) (GameInputMappingInstructionsCanvas__uget_anchor this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawCenterStrings_6__hOAIUIU (GameInputMappingInstructionsCanvas__uget_drawStringUtil this) l_graphics (GameInputMappingInstructionsCanvas__uget_instructions this) (jm_getLastWidth_0 (GameInputMappingInstructionsCanvas__uget_displayInfo this)) (GameInputMappingInstructionsCanvas__uget_fontHeight this) l_halfWidth (ji (Long.* 3l (GameInputMappingInstructionsCanvas__uget_fontHeight this)))))
+        (ignore (jm_drawCenterStrings_6__hOAIIII (GameInputMappingInstructionsCanvas__uget_drawStringUtil this) l_graphics (GameInputMappingInstructionsCanvas__uget_instructions this) (jm_getLastWidth_0 (GameInputMappingInstructionsCanvas__uget_displayInfo this)) (GameInputMappingInstructionsCanvas__uget_fontHeight this) l_halfWidth (ji (Long.* 3l (GameInputMappingInstructionsCanvas__uget_fontHeight this)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (GameCommandCanvas__m_paint_1__hO this l_graphics))
+        (ignore (GameCommandCanvas__m_paint_1__hO__xGraphics this l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

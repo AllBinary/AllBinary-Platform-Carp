@@ -27,7 +27,8 @@
 (defn GenericProfileDataWorkerType__sset_hashMap [v]
   (do
     (ignore (GenericProfileDataWorkerType__clinit))
-    (set! GenericProfileDataWorkerType__sv_hashMap v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfileDataWorkerType__sv_hashMap v))
     v))
 (def GenericProfileDataWorkerType__sv_SAVED_CAPTURE 0l)
 (register GenericProfileDataWorkerType__sget_SAVED_CAPTURE (Fn [] Long) "GenericProfileDataWorkerType__sget_SAVED_CAPTURE")
@@ -39,7 +40,8 @@
 (defn GenericProfileDataWorkerType__sset_SAVED_CAPTURE [v]
   (do
     (ignore (GenericProfileDataWorkerType__clinit))
-    (set! GenericProfileDataWorkerType__sv_SAVED_CAPTURE v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfileDataWorkerType__sv_SAVED_CAPTURE v))
     v))
 (def GenericProfileDataWorkerType__sv_SCREEN_CAPTURE 0l)
 (register GenericProfileDataWorkerType__sget_SCREEN_CAPTURE (Fn [] Long) "GenericProfileDataWorkerType__sget_SCREEN_CAPTURE")
@@ -51,7 +53,8 @@
 (defn GenericProfileDataWorkerType__sset_SCREEN_CAPTURE [v]
   (do
     (ignore (GenericProfileDataWorkerType__clinit))
-    (set! GenericProfileDataWorkerType__sv_SCREEN_CAPTURE v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfileDataWorkerType__sv_SCREEN_CAPTURE v))
     v))
 (def GenericProfileDataWorkerType__sv_COMPARISON 0l)
 (register GenericProfileDataWorkerType__sget_COMPARISON (Fn [] Long) "GenericProfileDataWorkerType__sget_COMPARISON")
@@ -63,7 +66,8 @@
 (defn GenericProfileDataWorkerType__sset_COMPARISON [v]
   (do
     (ignore (GenericProfileDataWorkerType__clinit))
-    (set! GenericProfileDataWorkerType__sv_COMPARISON v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfileDataWorkerType__sv_COMPARISON v))
     v))
 (def GenericProfileDataWorkerType__sv_MOTION 0l)
 (register GenericProfileDataWorkerType__sget_MOTION (Fn [] Long) "GenericProfileDataWorkerType__sget_MOTION")
@@ -75,7 +79,8 @@
 (defn GenericProfileDataWorkerType__sset_MOTION [v]
   (do
     (ignore (GenericProfileDataWorkerType__clinit))
-    (set! GenericProfileDataWorkerType__sv_MOTION v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfileDataWorkerType__sv_MOTION v))
     v))
 (register GenericProfileDataWorkerType__clinit (Fn [] Long) "GenericProfileDataWorkerType__clinit")
 (defn GenericProfileDataWorkerType__clinit []
@@ -88,11 +93,11 @@
       (do
         (set! GenericProfileDataWorkerType__sinit 1l)
         (ignore (Object__clinit))
-        (set! GenericProfileDataWorkerType__sv_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
-        (set! GenericProfileDataWorkerType__sv_SAVED_CAPTURE (SavedCaptureGenericProfileDataWorkerType__sget_SAVED_CAPTURE))
-        (set! GenericProfileDataWorkerType__sv_SCREEN_CAPTURE (GenericProfileDataWorkerType__new_1 (jr_concat (jr_str "Screen ") (jm_getName_0 (InputImageType__sget_CAPTURE)))))
-        (set! GenericProfileDataWorkerType__sv_COMPARISON (GenericProfileDataWorkerType__new_1 (jm_getName_0 (InputImageType__sget_COMPARISON))))
-        (set! GenericProfileDataWorkerType__sv_MOTION (GenericProfileDataWorkerType__new_1 (jm_getName_0 (InputImageType__sget_MOTION))))
+        (let [jo1 (jm_createHashMap_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GenericProfileDataWorkerType__sv_hashMap jo1)))
+        (let [jo2 (SavedCaptureGenericProfileDataWorkerType__sget_SAVED_CAPTURE)] (when (Long.= jexc 0l) (set! GenericProfileDataWorkerType__sv_SAVED_CAPTURE jo2)))
+        (let [jo3 (GenericProfileDataWorkerType__new_1 (jr_concat (jr_str "Screen ") (jm_getName_0 (InputImageType__sget_CAPTURE))))] (when (Long.= jexc 0l) (set! GenericProfileDataWorkerType__sv_SCREEN_CAPTURE jo3)))
+        (let [jo4 (GenericProfileDataWorkerType__new_1 (jm_getName_0 (InputImageType__sget_COMPARISON)))] (when (Long.= jexc 0l) (set! GenericProfileDataWorkerType__sv_COMPARISON jo4)))
+        (let [jo5 (GenericProfileDataWorkerType__new_1 (jm_getName_0 (InputImageType__sget_MOTION)))] (when (Long.= jexc 0l) (set! GenericProfileDataWorkerType__sv_MOTION jo5)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -159,11 +164,11 @@
     (set! l_name p_name)
     (ignore (GenericProfileDataWorkerType__uset_name this l_name))
     0l))
-(register GenericProfileDataWorkerType__m_toXmlNode_1__pO (Fn [Long Long] Long) "GenericProfileDataWorkerType__m_toXmlNode_1__pO")
-(defn GenericProfileDataWorkerType__m_toXmlNode_1__pO [this p_document]
+(register GenericProfileDataWorkerType__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "GenericProfileDataWorkerType__m_toXmlNode_1__pO__xDocument")
+(defn GenericProfileDataWorkerType__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_node 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_node (ModDomHelper__s_createTextNode_3__hOSS l_document (GenericProfileDataWorkerData__sget_NAME) (GenericProfileDataWorkerType__uget_name this)))
+    (set! l_node (ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String l_document (GenericProfileDataWorkerData__sget_NAME) (GenericProfileDataWorkerType__uget_name this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -192,7 +197,7 @@
   (let-do [l_node 0l l_name 0l jret 0l jx 0l]
     (ignore (GenericProfileDataWorkerType__clinit))
     (set! l_node p_node)
-    (set! l_name (DomNodeHelper__s_getTextNodeValue_1__hO l_node))
+    (set! l_name (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_node))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

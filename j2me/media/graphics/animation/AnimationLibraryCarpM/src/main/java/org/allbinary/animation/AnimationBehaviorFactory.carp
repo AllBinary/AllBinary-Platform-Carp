@@ -26,7 +26,8 @@
 (defn AnimationBehaviorFactory__sset_instance [v]
   (do
     (ignore (AnimationBehaviorFactory__clinit))
-    (set! AnimationBehaviorFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AnimationBehaviorFactory__sv_instance v))
     v))
 (register AnimationBehaviorFactory__clinit (Fn [] Long) "AnimationBehaviorFactory__clinit")
 (defn AnimationBehaviorFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AnimationBehaviorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AnimationBehaviorFactory__sv_instance (AnimationBehaviorFactory__new_0))
+        (let [jo1 (AnimationBehaviorFactory__new_0)] (when (Long.= jexc 0l) (set! AnimationBehaviorFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

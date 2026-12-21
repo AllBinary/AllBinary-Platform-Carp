@@ -27,7 +27,8 @@
 (defn MediaData__sset_hashMap [v]
   (do
     (ignore (MediaData__clinit))
-    (set! MediaData__sv_hashMap v)
+    (when (Long.= jexc 0l)
+      (set! MediaData__sv_hashMap v))
     v))
 (register MediaData__clinit (Fn [] Long) "MediaData__clinit")
 (defn MediaData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! MediaData__sinit 1l)
         (ignore (Object__clinit))
-        (set! MediaData__sv_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (let [jo1 (jm_createHashMap_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! MediaData__sv_hashMap jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -123,8 +124,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MediaData__m_isConvertableTo_1__pO (Fn [Long Long] Long) "MediaData__m_isConvertableTo_1__pO")
-(defn MediaData__m_isConvertableTo_1__pO [this p_mediaData]
+(register MediaData__m_isConvertableTo_1__pO__xMediaData (Fn [Long Long] Long) "MediaData__m_isConvertableTo_1__pO__xMediaData")
+(defn MediaData__m_isConvertableTo_1__pO__xMediaData [this p_mediaData]
   (let-do [l_mediaData 0l jret 0l jx 0l]
     (set! l_mediaData p_mediaData)
     (when (jt (jb (and (jt (jb (Long.= this (jgetf_GIF (MediaDataFactory__s_getInstance_0))))) (jt (jb (Long.= l_mediaData (jgetf_JPG (MediaDataFactory__s_getInstance_0))))))))

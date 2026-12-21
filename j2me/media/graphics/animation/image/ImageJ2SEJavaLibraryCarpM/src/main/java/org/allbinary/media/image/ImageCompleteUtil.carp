@@ -26,7 +26,8 @@
 (defn ImageCompleteUtil__sset_instance [v]
   (do
     (ignore (ImageCompleteUtil__clinit))
-    (set! ImageCompleteUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageCompleteUtil__sv_instance v))
     v))
 (register ImageCompleteUtil__clinit (Fn [] Long) "ImageCompleteUtil__clinit")
 (defn ImageCompleteUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ImageCompleteUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageCompleteUtil__sv_instance (ImageCompleteUtil__new_0))
+        (let [jo1 (ImageCompleteUtil__new_0)] (when (Long.= jexc 0l) (set! ImageCompleteUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageCompleteUtil__m_waitForImage_2__pOS (Fn [Long Long Long] Long) "ImageCompleteUtil__m_waitForImage_2__pOS")
-(defn ImageCompleteUtil__m_waitForImage_2__pOS [this p_image p_name]
+(register ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String (Fn [Long Long Long] Long) "ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String")
+(defn ImageCompleteUtil__m_waitForImage_2__pOS__xImage_String [this p_image p_name]
   (let-do [l_image 0l l_name 0l]
     (set! l_image p_image)
     (set! l_name p_name)

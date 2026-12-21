@@ -27,7 +27,8 @@
 (defn MirrorImageUtil__sset_instance [v]
   (do
     (ignore (MirrorImageUtil__clinit))
-    (set! MirrorImageUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MirrorImageUtil__sv_instance v))
     v))
 (register MirrorImageUtil__clinit (Fn [] Long) "MirrorImageUtil__clinit")
 (defn MirrorImageUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! MirrorImageUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! MirrorImageUtil__sv_instance (MirrorImageUtil__new_0))
+        (let [jo1 (MirrorImageUtil__new_0)] (when (Long.= jexc 0l) (set! MirrorImageUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,8 +105,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MirrorImageUtil__m_getImage_3__pOZZ (Fn [Long Long Long Long] Long) "MirrorImageUtil__m_getImage_3__pOZZ")
-(defn MirrorImageUtil__m_getImage_3__pOZZ [this p_bufferedImage p_verticle p_horizontal]
+(register MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean (Fn [Long Long Long Long] Long) "MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean")
+(defn MirrorImageUtil__m_getImage_3__pOZZ__xBufferedImage_boolean_boolean [this p_bufferedImage p_verticle p_horizontal]
   (let-do [l_bufferedImage 0l l_verticle 0l l_horizontal 0l l_newBufferedImage 0l l_g 0l l_tx 0l l_op 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_verticle p_verticle)
@@ -153,7 +154,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (set! l_bufferedImage (jm_filter_2__hON l_op l_bufferedImage 0l))
+              (let [jo1 (jm_filter_2__hON l_op l_bufferedImage 0l)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -182,7 +183,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (set! l_bufferedImage (jm_filter_2__hON l_op l_bufferedImage 0l))
+              (let [jo2 (jm_filter_2__hON l_op l_bufferedImage 0l)] (when (Long.= jexc 0l) (set! l_bufferedImage jo2)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -210,9 +211,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MirrorImageUtil__m_getImages_3__pOZZ (Fn [Long Long Long Long] Long) "MirrorImageUtil__m_getImages_3__pOZZ")
-(defn MirrorImageUtil__m_getImages_3__pOZZ [this p_bufferedImage p_verticle p_horizontal]
-  (let-do [l_bufferedImage 0l l_verticle 0l l_horizontal 0l l_width 0l l_height 0l l_cellHeight 0l l_cellWidth 0l l_numberOfFramesPerOrientation 0l l_numberOfFrames 0l l_bufferedImageArray 0l l_y 0l l_index 0l jfirst_N70448 false l_x 0l jfirst_N70646 false jret 0l jx 0l]
+(register MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean (Fn [Long Long Long Long] Long) "MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean")
+(defn MirrorImageUtil__m_getImages_3__pOZZ__xBufferedImage_boolean_boolean [this p_bufferedImage p_verticle p_horizontal]
+  (let-do [l_bufferedImage 0l l_verticle 0l l_horizontal 0l l_width 0l l_height 0l l_cellHeight 0l l_cellWidth 0l l_numberOfFramesPerOrientation 0l l_numberOfFrames 0l l_bufferedImageArray 0l l_y 0l l_index 0l jfirst_N70510 false l_x 0l jfirst_N70708 false jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_verticle p_verticle)
     (set! l_horizontal p_horizontal)
@@ -254,12 +255,12 @@
       (do
         (set! l_y 0l)
         (set! l_index 0l)
-        (set! jfirst_N70448 true)
+        (set! jfirst_N70510 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70448)
+            (when (not jfirst_N70510)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70448 false)
+            (set! jfirst_N70510 false)
             (when (not (jt (jb (Long.< l_index l_numberOfFramesPerOrientation))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -276,12 +277,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70646 true)
+        (set! jfirst_N70708 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70646)
+            (when (not jfirst_N70708)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70646 false)
+            (set! jfirst_N70708 false)
             (when (not (jt (jb (Long.< l_index l_numberOfFramesPerOrientation))))
               (set! jx 2l))
             (when (Long.= jx 0l)

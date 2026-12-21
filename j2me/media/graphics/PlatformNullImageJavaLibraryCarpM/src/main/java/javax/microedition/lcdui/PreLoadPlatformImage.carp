@@ -26,7 +26,8 @@
 (defn PreLoadPlatformImage__sset_instance [v]
   (do
     (ignore (PreLoadPlatformImage__clinit))
-    (set! PreLoadPlatformImage__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PreLoadPlatformImage__sv_instance v))
     v))
 (register PreLoadPlatformImage__clinit (Fn [] Long) "PreLoadPlatformImage__clinit")
 (defn PreLoadPlatformImage__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! PreLoadPlatformImage__sinit 1l)
         (ignore (PlatformImage__clinit))
-        (set! PreLoadPlatformImage__sv_instance (PreLoadPlatformImage__new_0))
+        (let [jo1 (PreLoadPlatformImage__new_0)] (when (Long.= jexc 0l) (set! PreLoadPlatformImage__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

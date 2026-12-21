@@ -63,12 +63,12 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MultitouchReleaseHelper__m_release_2__pOI (Fn [Long Long Long] Long) "MultitouchReleaseHelper__m_release_2__pOI")
-(defn MultitouchReleaseHelper__m_release_2__pOI [this p_touchButtonInput p_deviceId]
+(register MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int (Fn [Long Long Long] Long) "MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int")
+(defn MultitouchReleaseHelper__m_release_2__pOI__xTouchButtonInput_int [this p_touchButtonInput p_deviceId]
   (let-do [l_touchButtonInput 0l l_deviceId 0l l_cancelTouchButtonInput 0l l_nextTouchButtonInput 0l l_gameKeyEvent 0l l_index 0l jfirst_N67291 false jret 0l jx 0l]
     (set! l_touchButtonInput p_touchButtonInput)
     (set! l_deviceId p_deviceId)
-    (set! l_cancelTouchButtonInput (jm_getCancel_1__hO (CancelTouchButtonInputFactory__s_getInstance_0) l_touchButtonInput))
+    (set! l_cancelTouchButtonInput (jm_getCancel_1__hO__xTouchButtonInput (CancelTouchButtonInputFactory__s_getInstance_0) l_touchButtonInput))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -88,23 +88,23 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextTouchButtonInput (jm_get_1__hI (jgetf_currentlyPressedTouchButtonSingleton (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_index))
+                (let [jo1 (jm_get_1__hI (jgetf_currentlyPressedTouchButtonSingleton (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_index)] (when (Long.= jexc 0l) (set! l_nextTouchButtonInput jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= l_cancelTouchButtonInput l_nextTouchButtonInput)))
                 (do
-                  (set! l_gameKeyEvent (jm_getGameKeyEvent_0 l_nextTouchButtonInput))
+                  (let [jo2 (jm_getGameKeyEvent_0 l_nextTouchButtonInput)] (when (Long.= jexc 0l) (set! l_gameKeyEvent jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_fireEvent_1__hO (jgetf_upGameKeyEventHandler (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_gameKeyEvent))
+                      (ignore (jm_fireEvent_1__hO__xGameKeyEvent (jgetf_upGameKeyEventHandler (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_gameKeyEvent))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_fireEvent_1__hO (jm_getInstanceForDevice_1__hI (jgetf_upGameKeyEventHandler (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_deviceId) l_gameKeyEvent))
+                      (ignore (jm_fireEvent_1__hO__xGameKeyEvent (jm_getInstanceForDevice_1__hI (jgetf_upGameKeyEventHandler (MultitouchReleaseHelper__uget_touchButtonRecognizer this)) l_deviceId) l_gameKeyEvent))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)

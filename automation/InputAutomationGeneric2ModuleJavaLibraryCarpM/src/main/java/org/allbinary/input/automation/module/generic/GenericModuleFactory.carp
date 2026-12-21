@@ -26,7 +26,8 @@
 (defn GenericModuleFactory__sset_NAME [v]
   (do
     (ignore (GenericModuleFactory__clinit))
-    (set! GenericModuleFactory__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! GenericModuleFactory__sv_NAME v))
     v))
 (register GenericModuleFactory__clinit (Fn [] Long) "GenericModuleFactory__clinit")
 (defn GenericModuleFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GenericModuleFactory__sinit 1l)
         (ignore (AbstractInputAutomationFactory__clinit))
-        (set! GenericModuleFactory__sv_NAME (jr_concat (jr_str "Generic") (InputAutomationModuleData__sget_MODULE_NAME_END)))
+        (let [jo1 (jr_concat (jr_str "Generic") (InputAutomationModuleData__sget_MODULE_NAME_END))] (when (Long.= jexc 0l) (set! GenericModuleFactory__sv_NAME jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn StoreAdminUserEmailEventHandlerSingletons__sset_instance [v]
   (do
     (ignore (StoreAdminUserEmailEventHandlerSingletons__clinit))
-    (set! StoreAdminUserEmailEventHandlerSingletons__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StoreAdminUserEmailEventHandlerSingletons__sv_instance v))
     v))
 (register StoreAdminUserEmailEventHandlerSingletons__clinit (Fn [] Long) "StoreAdminUserEmailEventHandlerSingletons__clinit")
 (defn StoreAdminUserEmailEventHandlerSingletons__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StoreAdminUserEmailEventHandlerSingletons__sinit 1l)
         (ignore (Object__clinit))
-        (set! StoreAdminUserEmailEventHandlerSingletons__sv_instance (StoreAdminUserEmailEventHandlerSingletons__new_0))
+        (let [jo1 (StoreAdminUserEmailEventHandlerSingletons__new_0)] (when (Long.= jexc 0l) (set! StoreAdminUserEmailEventHandlerSingletons__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -120,8 +121,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO (Fn [Long Long Long Long] Long) "StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO")
-(defn StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO [this p_userEmailEventNameData p_abeClientInformation p_storeFrontInterface]
+(register StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface (Fn [Long Long Long Long] Long) "StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface")
+(defn StoreAdminUserEmailEventHandlerSingletons__m_getInstance_3__pOOO__xUserEmailEventNameData_AbeClientInformationInterface_StoreFrontInterface [this p_userEmailEventNameData p_abeClientInformation p_storeFrontInterface]
   (let-do [l_userEmailEventNameData 0l l_abeClientInformation 0l l_storeFrontInterface 0l l_userEmailEventHandler 0l l_userVector 0l l_newUserEmailEventHandler 0l jret 0l jx 0l]
     (set! l_userEmailEventNameData p_userEmailEventNameData)
     (set! l_abeClientInformation p_abeClientInformation)
@@ -135,7 +136,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_userEmailEventHandler (jm_get_1__hO (StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap this) l_userEmailEventNameData))
+        (set! l_userEmailEventHandler (jm_get_1__hO__xUserEmailEventNameData (StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap this) l_userEmailEventNameData))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -152,21 +153,21 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (set! l_userVector (jm_getStoreManagers_1__hO (UserEntityFactory__s_getInstance_0) l_storeFrontInterface))
+              (set! l_userVector (jm_getStoreManagers_1__hO__xStoreFrontInterface (UserEntityFactory__s_getInstance_0) l_storeFrontInterface))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (set! l_newUserEmailEventHandler (jm_getEventHandler_3__hOOO (EmailEventHandlerUtil__s_getInstance_0) l_abeClientInformation l_userEmailEventNameData l_userVector))
+              (set! l_newUserEmailEventHandler (jm_getEventHandler_3__hOOO__xAbeClientInformationInterface_UserEmailEventNameData_BasicArrayList (EmailEventHandlerUtil__s_getInstance_0) l_abeClientInformation l_userEmailEventNameData l_userVector))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_put_2__hOO (StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap this) l_userEmailEventNameData l_newUserEmailEventHandler))
+              (ignore (jm_put_2__hOO__xUserEmailEventNameData_UserEmailEventHandler (StoreAdminUserEmailEventHandlerSingletons__uget_userEmailEventHandlerHashMap this) l_userEmailEventNameData l_newUserEmailEventHandler))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

@@ -75,8 +75,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BasicGraphicsPipeline__m_setInitMatrix_1__pO (Fn [Long Long] Long) "BasicGraphicsPipeline__m_setInitMatrix_1__pO")
-(defn BasicGraphicsPipeline__m_setInitMatrix_1__pO [this p_points]
+(register BasicGraphicsPipeline__m_setInitMatrix_1__pO__xBasicArrayList (Fn [Long Long] Long) "BasicGraphicsPipeline__m_setInitMatrix_1__pO__xBasicArrayList")
+(defn BasicGraphicsPipeline__m_setInitMatrix_1__pO__xBasicArrayList [this p_points]
   (let-do [l_points 0l]
     (set! l_points p_points)
     (ignore (BasicGraphicsPipeline__uset_pointBasicArrayList this l_points))
@@ -122,7 +122,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_secondPoint (jr_aget (jgetf_objectArray (BasicGraphicsPipeline__uget_pointBasicArrayList this)) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray (BasicGraphicsPipeline__uget_pointBasicArrayList this)) l_index)] (when (Long.= jexc 0l) (set! l_secondPoint jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -132,7 +132,7 @@
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 (do
-                  (ignore (jm_add_1__hO l_newBasicArrayList l_secondPoint))
+                  (ignore (jm_add_1__hO__xGPoint l_newBasicArrayList l_secondPoint))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -146,8 +146,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGraphicsPipeline__m_rotateToAngle_1__pO (Fn [Long Long] Long) "BasicGraphicsPipeline__m_rotateToAngle_1__pO")
-(defn BasicGraphicsPipeline__m_rotateToAngle_1__pO [this p_angle]
+(register BasicGraphicsPipeline__m_rotateToAngle_1__pO__xAngle (Fn [Long Long] Long) "BasicGraphicsPipeline__m_rotateToAngle_1__pO__xAngle")
+(defn BasicGraphicsPipeline__m_rotateToAngle_1__pO__xAngle [this p_angle]
   (let-do [l_angle 0l jret 0l jx 0l]
     (set! l_angle p_angle)
     (ignore (jm_rotate_1__hI this (jm_getValue_0 l_angle)))
@@ -203,47 +203,47 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_secondPoint (jr_aget (jgetf_objectArray (BasicGraphicsPipeline__uget_pointBasicArrayList this)) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray (BasicGraphicsPipeline__uget_pointBasicArrayList this)) l_index)] (when (Long.= jexc 0l) (set! l_secondPoint jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (if (jt (jb (not (Long.= (jm_getX_0 l_secondPoint) 1000l))))
                 (do
-                  (set! l_sin (jm_sin_1__hI (BasicGraphicsPipeline__uget_noDecimalTrigTable this) l_angle))
+                  (let [jo2 (jm_sin_1__hI (BasicGraphicsPipeline__uget_noDecimalTrigTable this) l_angle)] (when (Long.= jexc 0l) (set! l_sin jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_cos (jm_cos_1__hI (BasicGraphicsPipeline__uget_noDecimalTrigTable this) l_angle))
+                      (let [jo3 (jm_cos_1__hI (BasicGraphicsPipeline__uget_noDecimalTrigTable this) l_angle)] (when (Long.= jexc 0l) (set! l_cos jo3)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_y (jlmul (jm_getY_0 l_secondPoint) l_sin))
+                      (let [jo4 (jlmul (jm_getY_0 l_secondPoint) l_sin)] (when (Long.= jexc 0l) (set! l_y jo4)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_secondX (jlsub (jlmul (jm_getX_0 l_secondPoint) l_cos) l_y))
+                      (let [jo5 (jlsub (jlmul (jm_getX_0 l_secondPoint) l_cos) l_y)] (when (Long.= jexc 0l) (set! l_secondX jo5)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_secondY (jladd (jlmul (jm_getX_0 l_secondPoint) l_sin) (jlmul (jm_getY_0 l_secondPoint) l_cos)))
+                      (let [jo6 (jladd (jlmul (jm_getX_0 l_secondPoint) l_sin) (jlmul (jm_getY_0 l_secondPoint) l_cos))] (when (Long.= jexc 0l) (set! l_secondY jo6)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_point (jm_createXY_2__hII l_pointFactory (jidiv (ji l_secondX) 10000l) (jidiv (ji l_secondY) 10000l)))
+                      (let [jo7 (jm_createXY_2__hII l_pointFactory (jidiv (ji l_secondX) 10000l) (jidiv (ji l_secondY) 10000l))] (when (Long.= jexc 0l) (set! l_point jo7)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_add_1__hO l_newBasicArrayList l_point))
+                      (ignore (jm_add_1__hO__xGPoint l_newBasicArrayList l_point))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))
                 (do
-                  (ignore (jm_add_1__hO l_newBasicArrayList l_secondPoint))
+                  (ignore (jm_add_1__hO__xGPoint l_newBasicArrayList l_secondPoint))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -297,7 +297,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_secondPoint (jr_aget (jgetf_objectArray (BasicGraphicsPipeline__uget_pointBasicArrayList this)) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray (BasicGraphicsPipeline__uget_pointBasicArrayList this)) l_index)] (when (Long.= jexc 0l) (set! l_secondPoint jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -306,25 +306,25 @@
                   (set! l_newX 0l)
                   (if (jt (jb (Long.> (jm_getX_0 l_secondPoint) l_halfWidth)))
                     (do
-                      (set! l_newX (ji (Long.- l_halfWidth (ji (Long.- (jm_getX_0 l_secondPoint) l_halfWidth)))))
+                      (let [jo2 (ji (Long.- l_halfWidth (ji (Long.- (jm_getX_0 l_secondPoint) l_halfWidth))))] (when (Long.= jexc 0l) (set! l_newX jo2)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))
                     (do
-                      (set! l_newX (ji (Long.+ l_halfWidth (ji (Long.- l_halfWidth (jm_getX_0 l_secondPoint))))))
+                      (let [jo3 (ji (Long.+ l_halfWidth (ji (Long.- l_halfWidth (jm_getX_0 l_secondPoint)))))] (when (Long.= jexc 0l) (set! l_newX jo3)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_point (jm_createXY_2__hII l_pointFactory l_newX (jm_getY_0 l_secondPoint)))
+                      (let [jo4 (jm_createXY_2__hII l_pointFactory l_newX (jm_getY_0 l_secondPoint))] (when (Long.= jexc 0l) (set! l_point jo4)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_add_1__hO l_newBasicArrayList l_point))
+                      (ignore (jm_add_1__hO__xGPoint l_newBasicArrayList l_point))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))
                 (do
-                  (ignore (jm_add_1__hO l_newBasicArrayList l_secondPoint))
+                  (ignore (jm_add_1__hO__xGPoint l_newBasicArrayList l_secondPoint))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))

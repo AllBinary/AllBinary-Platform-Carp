@@ -26,7 +26,8 @@
 (defn MIDPUtil__sset_instance [v]
   (do
     (ignore (MIDPUtil__clinit))
-    (set! MIDPUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MIDPUtil__sv_instance v))
     v))
 (register MIDPUtil__clinit (Fn [] Long) "MIDPUtil__clinit")
 (defn MIDPUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! MIDPUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! MIDPUtil__sv_instance (MIDPUtil__new_0))
+        (let [jo1 (MIDPUtil__new_0)] (when (Long.= jexc 0l) (set! MIDPUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MIDPUtil__m_createImageFromByteArray_3__pAII (Fn [Long Long Long Long] Long) "MIDPUtil__m_createImageFromByteArray_3__pAII")
-(defn MIDPUtil__m_createImageFromByteArray_3__pAII [this p_imageData p_imageOffset p_imageLength]
+(register MIDPUtil__m_createImageFromByteArray_3__pAII__xbyteA_int_int (Fn [Long Long Long Long] Long) "MIDPUtil__m_createImageFromByteArray_3__pAII__xbyteA_int_int")
+(defn MIDPUtil__m_createImageFromByteArray_3__pAII__xbyteA_int_int [this p_imageData p_imageOffset p_imageLength]
   (let-do [l_imageData 0l l_imageOffset 0l l_imageLength 0l jret 0l jx 0l]
     (set! l_imageData p_imageData)
     (set! l_imageOffset p_imageOffset)
@@ -110,8 +111,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MIDPUtil__m_createImageFromInputStream_1__pO (Fn [Long Long] Long) "MIDPUtil__m_createImageFromInputStream_1__pO")
-(defn MIDPUtil__m_createImageFromInputStream_1__pO [this p_inputStream]
+(register MIDPUtil__m_createImageFromInputStream_1__pO__xInputStream (Fn [Long Long] Long) "MIDPUtil__m_createImageFromInputStream_1__pO__xInputStream")
+(defn MIDPUtil__m_createImageFromInputStream_1__pO__xInputStream [this p_inputStream]
   (let-do [l_inputStream 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! jret (Image__s_createImageFromInputStream_1 l_inputStream))
@@ -121,8 +122,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MIDPUtil__m_createPlayerFromInputStream_2__pOS (Fn [Long Long Long] Long) "MIDPUtil__m_createPlayerFromInputStream_2__pOS")
-(defn MIDPUtil__m_createPlayerFromInputStream_2__pOS [this p_inputStream p_type]
+(register MIDPUtil__m_createPlayerFromInputStream_2__pOS__xInputStream_String (Fn [Long Long Long] Long) "MIDPUtil__m_createPlayerFromInputStream_2__pOS__xInputStream_String")
+(defn MIDPUtil__m_createPlayerFromInputStream_2__pOS__xInputStream_String [this p_inputStream p_type]
   (let-do [l_inputStream 0l l_type 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_type p_type)
@@ -133,8 +134,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MIDPUtil__m_appendItem_2__pOO (Fn [Long Long Long] Long) "MIDPUtil__m_appendItem_2__pOO")
-(defn MIDPUtil__m_appendItem_2__pOO [this p_form p_item]
+(register MIDPUtil__m_appendItem_2__pOO__xForm_LcduiItem (Fn [Long Long Long] Long) "MIDPUtil__m_appendItem_2__pOO__xForm_LcduiItem")
+(defn MIDPUtil__m_appendItem_2__pOO__xForm_LcduiItem [this p_form p_item]
   (let-do [l_form 0l l_item 0l jret 0l jx 0l]
     (set! l_form p_form)
     (set! l_item p_item)

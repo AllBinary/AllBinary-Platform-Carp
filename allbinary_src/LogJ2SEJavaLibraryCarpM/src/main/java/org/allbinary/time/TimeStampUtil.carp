@@ -27,7 +27,8 @@
 (defn TimeStampUtil__sset_instance [v]
   (do
     (ignore (TimeStampUtil__clinit))
-    (set! TimeStampUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TimeStampUtil__sv_instance v))
     v))
 (register TimeStampUtil__clinit (Fn [] Long) "TimeStampUtil__clinit")
 (defn TimeStampUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TimeStampUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! TimeStampUtil__sv_instance (TimeStampUtil__new_0))
+        (let [jo1 (TimeStampUtil__new_0)] (when (Long.= jexc 0l) (set! TimeStampUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -114,7 +115,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_format_1__hO (TimeStampUtil__uget_simpleDataFormat this) l_date))
+        (set! jret (jm_format_1__hO__xDate (TimeStampUtil__uget_simpleDataFormat this) l_date))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do

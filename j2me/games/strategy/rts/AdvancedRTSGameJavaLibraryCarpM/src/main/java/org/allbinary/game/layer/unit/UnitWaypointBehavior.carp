@@ -195,8 +195,8 @@
     (set! l_weaponRange p_weaponRange)
     (ignore (UnitWaypointBehavior__uset_longWeaponRange this (jidiv l_weaponRange 2l)))
     0l))
-(register UnitWaypointBehavior__m_onEvent_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_onEvent_1__pO")
-(defn UnitWaypointBehavior__m_onEvent_1__pO [this p_eventObject]
+(register UnitWaypointBehavior__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "UnitWaypointBehavior__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn UnitWaypointBehavior__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -209,8 +209,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_onWaypointEvent_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_onWaypointEvent_1__pO")
-(defn UnitWaypointBehavior__m_onWaypointEvent_1__pO [this p_event]
+(register UnitWaypointBehavior__m_onWaypointEvent_1__pO__xRTSLayerEvent (Fn [Long Long] Long) "UnitWaypointBehavior__m_onWaypointEvent_1__pO__xRTSLayerEvent")
+(defn UnitWaypointBehavior__m_onWaypointEvent_1__pO__xRTSLayerEvent [this p_event]
   (let-do [l_event 0l l_advancedRTSGameLayer 0l jret 0l jx 0l]
     (set! l_event p_event)
     (set! l_advancedRTSGameLayer (jm_getRtsLayer_0 l_event))
@@ -228,14 +228,14 @@
     (when (Long.= jx 0l)
       (if (jt (jm_isSelected_0 (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this)))
         (do
-          (ignore (jm_addWaypointFromUser_1__hO this l_advancedRTSGameLayer))
+          (ignore (jm_addWaypointFromUser_1__hO__xAdvancedRTSGameLayer this l_advancedRTSGameLayer))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))
         (when (jt (jm_shouldAddWaypointFromBuilding_0 l_advancedRTSGameLayer))
           (do
-            (ignore (jm_addWaypointFromBuilding_1__hO this l_advancedRTSGameLayer))
+            (ignore (jm_addWaypointFromBuilding_1__hO__xAdvancedRTSGameLayer this l_advancedRTSGameLayer))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -245,17 +245,17 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_addWaypointFromUser_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_addWaypointFromUser_1__pO")
-(defn UnitWaypointBehavior__m_addWaypointFromUser_1__pO [this p_advancedRTSGameLayer]
+(register UnitWaypointBehavior__m_addWaypointFromUser_1__pO__xAdvancedRTSGameLayer (Fn [Long Long] Long) "UnitWaypointBehavior__m_addWaypointFromUser_1__pO__xAdvancedRTSGameLayer")
+(defn UnitWaypointBehavior__m_addWaypointFromUser_1__pO__xAdvancedRTSGameLayer [this p_advancedRTSGameLayer]
   (let-do [l_advancedRTSGameLayer 0l]
     (set! l_advancedRTSGameLayer p_advancedRTSGameLayer)
     0l))
-(register UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO")
-(defn UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO [this p_advancedRTSGameLayer]
+(register UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO__xAdvancedRTSGameLayer (Fn [Long Long] Long) "UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO__xAdvancedRTSGameLayer")
+(defn UnitWaypointBehavior__m_addWaypointFromBuilding_1__pO__xAdvancedRTSGameLayer [this p_advancedRTSGameLayer]
   (let-do [l_advancedRTSGameLayer 0l jret 0l jx 0l]
     (set! l_advancedRTSGameLayer p_advancedRTSGameLayer)
     (when (jt (jb (or (jt (jb (Long.= l_advancedRTSGameLayer (jm_getWaypointLayer_0 (PrimaryWaypointHelper__s_getInstance_0))))) (jt (jb (Long.= (jm_getParentLayer_0 l_advancedRTSGameLayer) (jm_getParentLayer_0 (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this))))))))
-      (when (jt (jnot (jm_contains_1__hO (UnitWaypointBehavior__uget_targetList this) l_advancedRTSGameLayer)))
+      (when (jt (jnot (jm_contains_1__hO__xAdvancedRTSGameLayer (UnitWaypointBehavior__uget_targetList this) l_advancedRTSGameLayer)))
         (do
           (ignore (jm_addWaypointFromBuilding_2__hOO (jgetf_waypointLogHelperP (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this) l_advancedRTSGameLayer))
           (when (not (Long.= jexc 0l))
@@ -272,7 +272,7 @@
                     (set! jx 1l))))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_add_1__hO (UnitWaypointBehavior__uget_targetList this) l_advancedRTSGameLayer))
+              (ignore (jm_add_1__hO__xAdvancedRTSGameLayer (UnitWaypointBehavior__uget_targetList this) l_advancedRTSGameLayer))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -299,12 +299,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_insertWaypoint_2__pIO (Fn [Long Long Long] Long) "UnitWaypointBehavior__m_insertWaypoint_2__pIO")
-(defn UnitWaypointBehavior__m_insertWaypoint_2__pIO [this p_index p_rtsLayer]
+(register UnitWaypointBehavior__m_insertWaypoint_2__pIO__xint_CollidableDestroyableDamageableLayer (Fn [Long Long Long] Long) "UnitWaypointBehavior__m_insertWaypoint_2__pIO__xint_CollidableDestroyableDamageableLayer")
+(defn UnitWaypointBehavior__m_insertWaypoint_2__pIO__xint_CollidableDestroyableDamageableLayer [this p_index p_rtsLayer]
   (let-do [l_index 0l l_rtsLayer 0l jret 0l jx 0l]
     (set! l_index p_index)
     (set! l_rtsLayer p_rtsLayer)
-    (when (jt (jm_canInsertWaypoint_2__hIO this l_index l_rtsLayer))
+    (when (jt (jm_canInsertWaypoint_2__hIO__xint_CollidableDestroyableDamageableLayer this l_index l_rtsLayer))
       (do
         (ignore (jm_insertWaypoint_4__hOIOS (jgetf_waypointLogHelperP (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this) l_index l_rtsLayer (jm_getName_0 this)))
         (when (not (Long.= jexc 0l))
@@ -321,7 +321,7 @@
                   (set! jx 1l))))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_addAt_2__hIO (UnitWaypointBehavior__uget_targetList this) l_index l_rtsLayer))
+            (ignore (jm_addAt_2__hIO__xint_CollidableDestroyableDamageableLayer (UnitWaypointBehavior__uget_targetList this) l_index l_rtsLayer))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -374,8 +374,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO")
-(defn UnitWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO [this p_pathsList]
+(register UnitWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO__xBasicArrayList (Fn [Long Long] Long) "UnitWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO__xBasicArrayList")
+(defn UnitWaypointBehavior__m_setRandomGeographicMapCellHistory_1__pO__xBasicArrayList [this p_pathsList]
   (let-do [l_pathsList 0l l_size 0l l_geographicMapCellPositionBasicArrayList 0l jret 0l jx 0l]
     (set! l_pathsList p_pathsList)
     (set! l_size (jm_size_0 l_pathsList))
@@ -393,14 +393,14 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.> l_size 0l)))
         (do
-          (set! l_geographicMapCellPositionBasicArrayList (jm_getRandom_1__hO (BasicArrayListUtil__s_getInstance_0) l_pathsList))
+          (set! l_geographicMapCellPositionBasicArrayList (jm_getRandom_1__hO__xBasicArrayList (BasicArrayListUtil__s_getInstance_0) l_pathsList))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_setGeographicMapCellHistoryPath_1__hO this l_geographicMapCellPositionBasicArrayList))
+              (ignore (jm_setGeographicMapCellHistoryPath_1__hO__xBasicArrayList this l_geographicMapCellPositionBasicArrayList))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -410,8 +410,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_setGeographicMapCellHistoryPath_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_setGeographicMapCellHistoryPath_1__pO")
-(defn UnitWaypointBehavior__m_setGeographicMapCellHistoryPath_1__pO [this p_geographicMapCellPositionBasicArrayList]
+(register UnitWaypointBehavior__m_setGeographicMapCellHistoryPath_1__pO__xBasicArrayList (Fn [Long Long] Long) "UnitWaypointBehavior__m_setGeographicMapCellHistoryPath_1__pO__xBasicArrayList")
+(defn UnitWaypointBehavior__m_setGeographicMapCellHistoryPath_1__pO__xBasicArrayList [this p_geographicMapCellPositionBasicArrayList]
   (let-do [l_geographicMapCellPositionBasicArrayList 0l jret 0l jx 0l]
     (set! l_geographicMapCellPositionBasicArrayList p_geographicMapCellPositionBasicArrayList)
     (ignore (UnitWaypointBehavior__uset_lastPathGeographicMapCellPosition this (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))
@@ -455,14 +455,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_canInsertWaypoint_2__pIO (Fn [Long Long Long] Long) "UnitWaypointBehavior__m_canInsertWaypoint_2__pIO")
-(defn UnitWaypointBehavior__m_canInsertWaypoint_2__pIO [this p_index p_rtsLayer]
+(register UnitWaypointBehavior__m_canInsertWaypoint_2__pIO__xint_CollidableDestroyableDamageableLayer (Fn [Long Long Long] Long) "UnitWaypointBehavior__m_canInsertWaypoint_2__pIO__xint_CollidableDestroyableDamageableLayer")
+(defn UnitWaypointBehavior__m_canInsertWaypoint_2__pIO__xint_CollidableDestroyableDamageableLayer [this p_index p_rtsLayer]
   (let-do [l_index 0l l_rtsLayer 0l jret 0l jx 0l]
     (set! l_index p_index)
     (set! l_rtsLayer p_rtsLayer)
     (if (jt (jb (Long.> (jm_size_0 (UnitWaypointBehavior__uget_targetList this)) 4l)))
       ()
-      (if (jt (jm_contains_1__hO (UnitWaypointBehavior__uget_targetList this) l_rtsLayer))
+      (if (jt (jm_contains_1__hO__xCollidableDestroyableDamageableLayer (UnitWaypointBehavior__uget_targetList this) l_rtsLayer))
         ()
         (do
           (set! jret 1l)
@@ -476,14 +476,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_addBuildingChase_2__pOO (Fn [Long Long Long] Long) "UnitWaypointBehavior__m_addBuildingChase_2__pOO")
-(defn UnitWaypointBehavior__m_addBuildingChase_2__pOO [this p_allbinaryLayer p_cellPosition]
+(register UnitWaypointBehavior__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition (Fn [Long Long Long] Long) "UnitWaypointBehavior__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition")
+(defn UnitWaypointBehavior__m_addBuildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition [this p_allbinaryLayer p_cellPosition]
   (let-do [l_allbinaryLayer 0l l_cellPosition 0l]
     (set! l_allbinaryLayer p_allbinaryLayer)
     (set! l_cellPosition p_cellPosition)
     0l))
-(register UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO")
-(defn UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO [this p_buildingLayer]
+(register UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO__xBuildingLayer (Fn [Long Long] Long) "UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO__xBuildingLayer")
+(defn UnitWaypointBehavior__m_moveAwayFromBuilding_1__pO__xBuildingLayer [this p_buildingLayer]
   (let-do [l_buildingLayer 0l l_geographicMapCellPosition 0l l_list 0l l_pathsList 0l jret 0l jx 0l]
     (set! l_buildingLayer p_buildingLayer)
     (set! l_geographicMapCellPosition (jm_getCurrentGeographicMapCellPosition_0 (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this)))
@@ -499,7 +499,7 @@
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
-      (when (jt (jm_contains_1__hO l_list l_geographicMapCellPosition))
+      (when (jt (jm_contains_1__hO__xGeographicMapCellPosition l_list l_geographicMapCellPosition))
         (when (jt (jm_insertWaypoint_2__hIO this 0l (UnitWaypointBehavior__uget_FAKE_WAYPOINT_LAYER this)))
           (do
             (ignore (jm_moveAwayFromBuilding_1__hO (jgetf_waypointLogHelperP (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this)) (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this)))
@@ -509,21 +509,21 @@
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_setCurrentTargetLayerInterface_1__hO this (UnitWaypointBehavior__uget_FAKE_WAYPOINT_LAYER this)))
+                (ignore (jm_setCurrentTargetLayerInterface_1__hO__xCollidableDestroyableDamageableLayer this (UnitWaypointBehavior__uget_FAKE_WAYPOINT_LAYER this)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l)))))
             (when (Long.= jx 0l)
               (do
-                (set! l_pathsList (jm_getMoveOutOfBuildAreaPath_1__hO l_buildingLayer l_geographicMapCellPosition))
+                (set! l_pathsList (jm_getMoveOutOfBuildAreaPath_1__hO__xGeographicMapCellPosition l_buildingLayer l_geographicMapCellPosition))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_setClosestGeographicMapCellHistory_1__hO (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this) l_pathsList))
+                (ignore (jm_setClosestGeographicMapCellHistory_1__hO__xBasicArrayList (UnitWaypointBehavior__uget_associatedAdvancedRTSGameLayer this) l_pathsList))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -556,7 +556,7 @@
     (when (Long.= jx 0l)
       (when (jt (jm_isTimeTNT_0 (UnitWaypointBehavior__uget_repeatedToLong this)))
         (do
-          (set! l_message (jr_concat (jr_str "Repeating too long: ") (jr_strOf (jm_getMovementLogicAsString_0 this))))
+          (set! l_message (jr_concat (jr_str "Repeating too long: ") (jm_getMovementLogicAsString_0 this)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -681,8 +681,8 @@
     (set! l_movingFromStopped p_movingFromStopped)
     (ignore (UnitWaypointBehavior__uset_movingFromStopped this l_movingFromStopped))
     0l))
-(register UnitWaypointBehavior__m_setWaypointPathsList_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_setWaypointPathsList_1__pO")
-(defn UnitWaypointBehavior__m_setWaypointPathsList_1__pO [this p_waypointPathsList]
+(register UnitWaypointBehavior__m_setWaypointPathsList_1__pO__xBasicArrayList (Fn [Long Long] Long) "UnitWaypointBehavior__m_setWaypointPathsList_1__pO__xBasicArrayList")
+(defn UnitWaypointBehavior__m_setWaypointPathsList_1__pO__xBasicArrayList [this p_waypointPathsList]
   (let-do [l_waypointPathsList 0l]
     (set! l_waypointPathsList p_waypointPathsList)
     (ignore (UnitWaypointBehavior__uset_waypointPathsListP this l_waypointPathsList))
@@ -733,8 +733,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_setLastPathGeographicMapCellPosition_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_setLastPathGeographicMapCellPosition_1__pO")
-(defn UnitWaypointBehavior__m_setLastPathGeographicMapCellPosition_1__pO [this p_lastPathGeographicMapCellPosition]
+(register UnitWaypointBehavior__m_setLastPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "UnitWaypointBehavior__m_setLastPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition")
+(defn UnitWaypointBehavior__m_setLastPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition [this p_lastPathGeographicMapCellPosition]
   (let-do [l_lastPathGeographicMapCellPosition 0l]
     (set! l_lastPathGeographicMapCellPosition p_lastPathGeographicMapCellPosition)
     (ignore (UnitWaypointBehavior__uset_lastPathGeographicMapCellPosition this l_lastPathGeographicMapCellPosition))
@@ -749,8 +749,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_setCurrentPathGeographicMapCellPosition_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_setCurrentPathGeographicMapCellPosition_1__pO")
-(defn UnitWaypointBehavior__m_setCurrentPathGeographicMapCellPosition_1__pO [this p_currentPathGeographicMapCellPosition]
+(register UnitWaypointBehavior__m_setCurrentPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "UnitWaypointBehavior__m_setCurrentPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition")
+(defn UnitWaypointBehavior__m_setCurrentPathGeographicMapCellPosition_1__pO__xGeographicMapCellPosition [this p_currentPathGeographicMapCellPosition]
   (let-do [l_currentPathGeographicMapCellPosition 0l]
     (set! l_currentPathGeographicMapCellPosition p_currentPathGeographicMapCellPosition)
     (ignore (UnitWaypointBehavior__uset_currentPathGeographicMapCellPosition this l_currentPathGeographicMapCellPosition))
@@ -765,8 +765,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_setSensorAction_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_setSensorAction_1__pO")
-(defn UnitWaypointBehavior__m_setSensorAction_1__pO [this p_sensorAction]
+(register UnitWaypointBehavior__m_setSensorAction_1__pO__xSensorAction (Fn [Long Long] Long) "UnitWaypointBehavior__m_setSensorAction_1__pO__xSensorAction")
+(defn UnitWaypointBehavior__m_setSensorAction_1__pO__xSensorAction [this p_sensorAction]
   (let-do [l_sensorAction 0l]
     (set! l_sensorAction p_sensorAction)
     (ignore (UnitWaypointBehavior__uset_sensorAction this l_sensorAction))
@@ -781,8 +781,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitWaypointBehavior__m_setCurrentTargetLayerInterface_1__pO (Fn [Long Long] Long) "UnitWaypointBehavior__m_setCurrentTargetLayerInterface_1__pO")
-(defn UnitWaypointBehavior__m_setCurrentTargetLayerInterface_1__pO [this p_currentTargetLayerInterface]
+(register UnitWaypointBehavior__m_setCurrentTargetLayerInterface_1__pO__xCollidableDestroyableDamageableLayer (Fn [Long Long] Long) "UnitWaypointBehavior__m_setCurrentTargetLayerInterface_1__pO__xCollidableDestroyableDamageableLayer")
+(defn UnitWaypointBehavior__m_setCurrentTargetLayerInterface_1__pO__xCollidableDestroyableDamageableLayer [this p_currentTargetLayerInterface]
   (let-do [l_currentTargetLayerInterface 0l]
     (set! l_currentTargetLayerInterface p_currentTargetLayerInterface)
     (ignore (UnitWaypointBehavior__uset_currentTargetLayerInterfaceP this l_currentTargetLayerInterface))

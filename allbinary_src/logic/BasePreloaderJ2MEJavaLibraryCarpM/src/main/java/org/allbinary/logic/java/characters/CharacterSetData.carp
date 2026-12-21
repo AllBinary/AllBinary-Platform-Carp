@@ -27,7 +27,8 @@
 (defn CharacterSetData__sset_instance [v]
   (do
     (ignore (CharacterSetData__clinit))
-    (set! CharacterSetData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CharacterSetData__sv_instance v))
     v))
 (register CharacterSetData__clinit (Fn [] Long) "CharacterSetData__clinit")
 (defn CharacterSetData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CharacterSetData__sinit 1l)
         (ignore (Object__clinit))
-        (set! CharacterSetData__sv_instance (CharacterSetData__new_0))
+        (let [jo1 (CharacterSetData__new_0)] (when (Long.= jexc 0l) (set! CharacterSetData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

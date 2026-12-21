@@ -26,7 +26,8 @@
 (defn ArtificialIntelligence__sset_AI_ID [v]
   (do
     (ignore (ArtificialIntelligence__clinit))
-    (set! ArtificialIntelligence__sv_AI_ID v)
+    (when (Long.= jexc 0l)
+      (set! ArtificialIntelligence__sv_AI_ID v))
     v))
 (def ArtificialIntelligence__sv_instance 0l)
 (register ArtificialIntelligence__sget_instance (Fn [] Long) "ArtificialIntelligence__sget_instance")
@@ -38,7 +39,8 @@
 (defn ArtificialIntelligence__sset_instance [v]
   (do
     (ignore (ArtificialIntelligence__clinit))
-    (set! ArtificialIntelligence__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ArtificialIntelligence__sv_instance v))
     v))
 (register ArtificialIntelligence__clinit (Fn [] Long) "ArtificialIntelligence__clinit")
 (defn ArtificialIntelligence__clinit []
@@ -52,7 +54,7 @@
         (set! ArtificialIntelligence__sinit 1l)
         (ignore (Object__clinit))
         (set! ArtificialIntelligence__sv_AI_ID 2l)
-        (set! ArtificialIntelligence__sv_instance (ArtificialIntelligence__new_0))
+        (let [jo1 (ArtificialIntelligence__new_0)] (when (Long.= jexc 0l) (set! ArtificialIntelligence__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -99,8 +101,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ArtificialIntelligence__m_processAI_1__pO (Fn [Long Long] Long) "ArtificialIntelligence__m_processAI_1__pO")
-(defn ArtificialIntelligence__m_processAI_1__pO [this p_layerManager]
+(register ArtificialIntelligence__m_processAI_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "ArtificialIntelligence__m_processAI_1__pO__xAllBinaryLayerManager")
+(defn ArtificialIntelligence__m_processAI_1__pO__xAllBinaryLayerManager [this p_layerManager]
   (let-do [l_layerManager 0l]
     (set! l_layerManager p_layerManager)
     0l))

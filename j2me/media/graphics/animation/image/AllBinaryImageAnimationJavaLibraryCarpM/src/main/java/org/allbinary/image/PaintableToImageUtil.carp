@@ -26,7 +26,8 @@
 (defn PaintableToImageUtil__sset_instance [v]
   (do
     (ignore (PaintableToImageUtil__clinit))
-    (set! PaintableToImageUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PaintableToImageUtil__sv_instance v))
     v))
 (register PaintableToImageUtil__clinit (Fn [] Long) "PaintableToImageUtil__clinit")
 (defn PaintableToImageUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! PaintableToImageUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! PaintableToImageUtil__sv_instance (PaintableToImageUtil__new_0))
+        (let [jo1 (PaintableToImageUtil__new_0)] (when (Long.= jexc 0l) (set! PaintableToImageUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -95,7 +96,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO l_paintableInterface l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics l_paintableInterface l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

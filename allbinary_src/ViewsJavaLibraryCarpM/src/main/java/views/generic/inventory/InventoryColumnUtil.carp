@@ -27,7 +27,8 @@
 (defn InventoryColumnUtil__sset_instance [v]
   (do
     (ignore (InventoryColumnUtil__clinit))
-    (set! InventoryColumnUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InventoryColumnUtil__sv_instance v))
     v))
 (register InventoryColumnUtil__clinit (Fn [] Long) "InventoryColumnUtil__clinit")
 (defn InventoryColumnUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InventoryColumnUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! InventoryColumnUtil__sv_instance (InventoryColumnUtil__new_0))
+        (let [jo1 (InventoryColumnUtil__new_0)] (when (Long.= jexc 0l) (set! InventoryColumnUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,9 +104,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InventoryColumnUtil__m_getColumnWhereLike_3__pOSS (Fn [Long Long Long Long] Long) "InventoryColumnUtil__m_getColumnWhereLike_3__pOSS")
-(defn InventoryColumnUtil__m_getColumnWhereLike_3__pOSS [this p_inventoryEntity p_category p_column]
-  (let-do [l_inventoryEntity 0l l_category 0l l_column 0l l_keywords 0l l_vectorOfHashMaps 0l l_size 0l l_index 0l jfirst_N71716 false l_hashMap 0l l_categoryName 0l jret 0l jx 0l]
+(register InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String (Fn [Long Long Long Long] Long) "InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String")
+(defn InventoryColumnUtil__m_getColumnWhereLike_3__pOSS__xInventoryEntity_String_String [this p_inventoryEntity p_category p_column]
+  (let-do [l_inventoryEntity 0l l_category 0l l_column 0l l_keywords 0l l_vectorOfHashMaps 0l l_size 0l l_index 0l jfirst_N72899 false l_hashMap 0l l_categoryName 0l jret 0l jx 0l]
     (set! l_inventoryEntity p_inventoryEntity)
     (set! l_category p_category)
     (set! l_column p_column)
@@ -138,12 +139,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71716 true)
+        (set! jfirst_N72899 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71716)
+            (when (not jfirst_N72899)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71716 false)
+            (set! jfirst_N72899 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

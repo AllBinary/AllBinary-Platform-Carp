@@ -26,7 +26,8 @@
 (defn GameKeyUtil__sset_instance [v]
   (do
     (ignore (GameKeyUtil__clinit))
-    (set! GameKeyUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameKeyUtil__sv_instance v))
     v))
 (register GameKeyUtil__clinit (Fn [] Long) "GameKeyUtil__clinit")
 (defn GameKeyUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GameKeyUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameKeyUtil__sv_instance (GameKeyUtil__new_0))
+        (let [jo1 (GameKeyUtil__new_0)] (when (Long.= jexc 0l) (set! GameKeyUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

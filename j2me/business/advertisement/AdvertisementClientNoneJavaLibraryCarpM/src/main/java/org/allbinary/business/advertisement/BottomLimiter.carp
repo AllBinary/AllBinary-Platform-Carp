@@ -27,7 +27,8 @@
 (defn BottomLimiter__sset_instance [v]
   (do
     (ignore (BottomLimiter__clinit))
-    (set! BottomLimiter__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BottomLimiter__sv_instance v))
     v))
 (register BottomLimiter__clinit (Fn [] Long) "BottomLimiter__clinit")
 (defn BottomLimiter__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BottomLimiter__sinit 1l)
         (ignore (Object__clinit))
-        (set! BottomLimiter__sv_instance (BottomLimiter__new_0))
+        (let [jo1 (BottomLimiter__new_0)] (when (Long.= jexc 0l) (set! BottomLimiter__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

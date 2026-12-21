@@ -27,7 +27,8 @@
 (defn FeatureResourceInitializationUtil__sset_instance [v]
   (do
     (ignore (FeatureResourceInitializationUtil__clinit))
-    (set! FeatureResourceInitializationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FeatureResourceInitializationUtil__sv_instance v))
     v))
 (register FeatureResourceInitializationUtil__clinit (Fn [] Long) "FeatureResourceInitializationUtil__clinit")
 (defn FeatureResourceInitializationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FeatureResourceInitializationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! FeatureResourceInitializationUtil__sv_instance (FeatureResourceInitializationUtil__new_0))
+        (let [jo1 (FeatureResourceInitializationUtil__new_0)] (when (Long.= jexc 0l) (set! FeatureResourceInitializationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

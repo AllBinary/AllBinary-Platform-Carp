@@ -168,7 +168,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (InitSql__initFields this))
-        (ignore (jm_setDatabaseConnectionInfoInterface_1__hO this l_databaseConnectionInfoInterface))
+        (ignore (jm_setDatabaseConnectionInfoInterface_1__hO__xDbConnectionInfo this l_databaseConnectionInfoInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -199,8 +199,8 @@
     (set! l_tableName p_tableName)
     (ignore (InitSql__uset_tableName this l_tableName))
     0l))
-(register InitSql__m_setDatabaseConnectionInfoInterface_1__pO (Fn [Long Long] Long) "InitSql__m_setDatabaseConnectionInfoInterface_1__pO")
-(defn InitSql__m_setDatabaseConnectionInfoInterface_1__pO [this p_databaseConnectionInfoInterface]
+(register InitSql__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo (Fn [Long Long] Long) "InitSql__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo")
+(defn InitSql__m_setDatabaseConnectionInfoInterface_1__pO__xDbConnectionInfo [this p_databaseConnectionInfoInterface]
   (let-do [l_databaseConnectionInfoInterface 0l]
     (set! l_databaseConnectionInfoInterface p_databaseConnectionInfoInterface)
     (ignore (InitSql__uset_databaseConnectionInfoInterface this l_databaseConnectionInfoInterface))
@@ -309,9 +309,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InitSql__m_getRow_1__pO (Fn [Long Long] Long) "InitSql__m_getRow_1__pO")
-(defn InitSql__m_getRow_1__pO [this p_keysAndValues]
-  (let-do [l_keysAndValues 0l l_stringBuffer 0l l_result 0l l_set 0l l_keyArray 0l l_size 0l l_i 0l jfirst_N76551 false l_key 0l l_value 0l l_sqlStatement 0l l_rset 0l l_resultSetMetaData 0l l_columnCount 0l l_index 0l jfirst_N77366 false l_columnName 0l l_field 0l l_e 0l jret 0l jx 0l]
+(register InitSql__m_getRow_1__pO__xHashMap (Fn [Long Long] Long) "InitSql__m_getRow_1__pO__xHashMap")
+(defn InitSql__m_getRow_1__pO__xHashMap [this p_keysAndValues]
+  (let-do [l_keysAndValues 0l l_stringBuffer 0l l_result 0l l_set 0l l_keyArray 0l l_size 0l l_i 0l jfirst_N76780 false l_key 0l l_value 0l l_sqlStatement 0l l_rset 0l l_resultSetMetaData 0l l_columnCount 0l l_index 0l jfirst_N77595 false l_columnName 0l l_field 0l l_e 0l jret 0l jx 0l]
     (set! l_keysAndValues p_keysAndValues)
     (set! l_stringBuffer (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
@@ -356,12 +356,12 @@
               (do
                 (set! l_size (jr_alen l_keyArray))
                 (set! l_i 0l)
-                (set! jfirst_N76551 true)
+                (set! jfirst_N76780 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N76551)
+                    (when (not jfirst_N76780)
                       (set! l_i (ji (Long.+ l_i 1l))))
-                    (set! jfirst_N76551 false)
+                    (set! jfirst_N76780 false)
                     (when (not (jt (jb (Long.< l_i l_size))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -386,7 +386,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getValue_1__hS this l_value))))
+                        (ignore (jm_append_1__hS l_stringBuffer (jm_getValue_1__hS this l_value)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -426,9 +426,9 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)))
+                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)) (Long.= jexc 0l))
                   (do
-                    (set! l_result (jm_createHashMap_0 (InitSql__uget_stdUtil this)))
+                    (let [jo1 (jm_createHashMap_0 (InitSql__uget_stdUtil this))] (when (Long.= jexc 0l) (set! l_result jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -439,12 +439,12 @@
                     (when (Long.= jx 0l)
                       (do
                         (set! l_index 1l)
-                        (set! jfirst_N77366 true)
+                        (set! jfirst_N77595 true)
                         (while (Long.= jx 0l)
                           (do
-                            (when (not jfirst_N77366)
+                            (when (not jfirst_N77595)
                               (set! l_index (ji (Long.+ l_index 1l))))
-                            (set! jfirst_N77366 false)
+                            (set! jfirst_N77595 false)
                             (when (not (jt (jb (not (Long.> l_index l_columnCount)))))
                               (set! jx 2l))
                             (when (Long.= jx 0l)
@@ -518,9 +518,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InitSql__m_updateWhere_3__pSSO (Fn [Long Long Long Long] Long) "InitSql__m_updateWhere_3__pSSO")
-(defn InitSql__m_updateWhere_3__pSSO [this p_key p_value p_updatedKeyValuePairs]
-  (let-do [l_key 0l l_value 0l l_updatedKeyValuePairs 0l l_stringBuffer 0l l_columnArray 0l l_size 0l l_i 0l jfirst_N78372 false l_columnName 0l l_columnValue 0l l_sqlStatement 0l l_e 0l jret 0l jx 0l]
+(register InitSql__m_updateWhere_3__pSSO__xString_String_HashMap (Fn [Long Long Long Long] Long) "InitSql__m_updateWhere_3__pSSO__xString_String_HashMap")
+(defn InitSql__m_updateWhere_3__pSSO__xString_String_HashMap [this p_key p_value p_updatedKeyValuePairs]
+  (let-do [l_key 0l l_value 0l l_updatedKeyValuePairs 0l l_stringBuffer 0l l_columnArray 0l l_size 0l l_i 0l jfirst_N78601 false l_columnName 0l l_columnValue 0l l_sqlStatement 0l l_e 0l jret 0l jx 0l]
     (set! l_key p_key)
     (set! l_value p_value)
     (set! l_updatedKeyValuePairs p_updatedKeyValuePairs)
@@ -561,12 +561,12 @@
               (do
                 (set! l_size (jr_alen l_columnArray))
                 (set! l_i 0l)
-                (set! jfirst_N78372 true)
+                (set! jfirst_N78601 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N78372)
+                    (when (not jfirst_N78601)
                       (set! l_i (ji (Long.+ l_i 1l))))
-                    (set! jfirst_N78372 false)
+                    (set! jfirst_N78601 false)
                     (when (not (jt (jb (Long.< l_i l_size))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -597,9 +597,9 @@
                     (when (Long.= jx 0l)
                       (do
                         (if (jt (jb (Long.= l_columnValue 0l)))
-                          (set! l_columnValue (jgetf_EMPTY_STRING (InitSql__uget_stringUtil this)))
+                          (let [jo1 (jgetf_EMPTY_STRING (InitSql__uget_stringUtil this))] (when (Long.= jexc 0l) (set! l_columnValue jo1)))
                           ())
-                        (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getValue_1__hS this l_columnValue))))
+                        (ignore (jm_append_1__hS l_stringBuffer (jm_getValue_1__hS this l_columnValue)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -633,7 +633,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getValue_1__hS this l_value))))
+                (ignore (jm_append_1__hS l_stringBuffer (jm_getValue_1__hS this l_value)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -681,9 +681,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InitSql__m_insert_1__pO (Fn [Long Long] Long) "InitSql__m_insert_1__pO")
-(defn InitSql__m_insert_1__pO [this p_values]
-  (let-do [l_values 0l l_stringBuffer 0l l_size 0l l_i 0l jfirst_N79780 false l_value 0l l_sqlStatement 0l l_e 0l jret 0l jx 0l]
+(register InitSql__m_insert_1__pO__xBasicArrayList (Fn [Long Long] Long) "InitSql__m_insert_1__pO__xBasicArrayList")
+(defn InitSql__m_insert_1__pO__xBasicArrayList [this p_values]
+  (let-do [l_values 0l l_stringBuffer 0l l_size 0l l_i 0l jfirst_N80009 false l_value 0l l_sqlStatement 0l l_e 0l jret 0l jx 0l]
     (set! l_values p_values)
     (set! l_stringBuffer (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
@@ -706,7 +706,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hU l_stringBuffer (jgetf_VALUES (InitSql__uget_sqlStrings this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jgetf_VALUES (InitSql__uget_sqlStrings this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -721,17 +721,17 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_i 0l)
-                (set! jfirst_N79780 true)
+                (set! jfirst_N80009 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N79780)
+                    (when (not jfirst_N80009)
                       (set! l_i (ji (Long.+ l_i 1l))))
-                    (set! jfirst_N79780 false)
+                    (set! jfirst_N80009 false)
                     (when (not (jt (jb (Long.< l_i (ji (Long.- l_size 1l))))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_value (jm_getValue_1__hO this (jm_get_1__hI l_values l_i)))
+                        (set! l_value (jm_getValue_1__hS this (jm_get_1__hI l_values l_i)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -749,7 +749,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_value (jm_getValue_1__hO this (jm_get_1__hI l_values (ji (Long.- (jm_size_0 l_values) 1l)))))
+                (set! l_value (jm_getValue_1__hS this (jm_get_1__hI l_values (ji (Long.- (jm_size_0 l_values) 1l)))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

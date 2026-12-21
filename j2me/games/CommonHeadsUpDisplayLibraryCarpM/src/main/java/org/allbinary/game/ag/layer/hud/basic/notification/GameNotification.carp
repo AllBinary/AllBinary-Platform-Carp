@@ -27,7 +27,8 @@
 (defn GameNotification__sset_NULL_GAME_NOTIFICATION_EVENT [v]
   (do
     (ignore (GameNotification__clinit))
-    (set! GameNotification__sv_NULL_GAME_NOTIFICATION_EVENT v)
+    (when (Long.= jexc 0l)
+      (set! GameNotification__sv_NULL_GAME_NOTIFICATION_EVENT v))
     v))
 (register GameNotification__clinit (Fn [] Long) "GameNotification__clinit")
 (defn GameNotification__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameNotification__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameNotification__sv_NULL_GAME_NOTIFICATION_EVENT (GameNotificationEvent__new_5 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Integer__new_1 0l) (jgetf_RED (BasicColorFactory__s_getInstance_0)) (jgetf_FALSE (BooleanFactory__s_getInstance_0))))
+        (let [jo1 (GameNotificationEvent__new_5 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Integer__new_1 0l) (jgetf_RED (BasicColorFactory__s_getInstance_0)) (jgetf_FALSE (BooleanFactory__s_getInstance_0)))] (when (Long.= jexc 0l) (set! GameNotification__sv_NULL_GAME_NOTIFICATION_EVENT jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -99,8 +100,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GameNotification__m_add_3__pSOO (Fn [Long Long Long Long] Long) "GameNotification__m_add_3__pSOO")
-(defn GameNotification__m_add_3__pSOO [this p_string p_seconds p_basicColor]
+(register GameNotification__m_add_3__pSOO__xString_Integer_BasicColor (Fn [Long Long Long Long] Long) "GameNotification__m_add_3__pSOO__xString_Integer_BasicColor")
+(defn GameNotification__m_add_3__pSOO__xString_Integer_BasicColor [this p_string p_seconds p_basicColor]
   (let-do [l_string 0l l_seconds 0l l_basicColor 0l jret 0l jx 0l]
     (set! l_string p_string)
     (set! l_seconds p_seconds)
@@ -114,14 +115,14 @@
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (GameNotification__uget_timeList this) l_seconds))
+            (ignore (jm_add_1__hO__xInteger (GameNotification__uget_timeList this) l_seconds))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (GameNotification__uget_colorList this) l_basicColor))
+            (ignore (jm_add_1__hO__xBasicColor (GameNotification__uget_colorList this) l_basicColor))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)

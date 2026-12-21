@@ -27,7 +27,8 @@
 (defn PlayerTypesFactory__sset_SINGLETON [v]
   (do
     (ignore (PlayerTypesFactory__clinit))
-    (set! PlayerTypesFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! PlayerTypesFactory__sv_SINGLETON v))
     v))
 (register PlayerTypesFactory__clinit (Fn [] Long) "PlayerTypesFactory__clinit")
 (defn PlayerTypesFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PlayerTypesFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PlayerTypesFactory__sv_SINGLETON (PlayerTypesFactory__new_0))
+        (let [jo1 (PlayerTypesFactory__new_0)] (when (Long.= jexc 0l) (set! PlayerTypesFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

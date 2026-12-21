@@ -27,7 +27,8 @@
 (defn RTSLayer__sset_id [v]
   (do
     (ignore (RTSLayer__clinit))
-    (set! RTSLayer__sv_id v)
+    (when (Long.= jexc 0l)
+      (set! RTSLayer__sv_id v))
     v))
 (def RTSLayer__sv_MAIN_INDEX 0l)
 (register RTSLayer__sget_MAIN_INDEX (Fn [] Long) "RTSLayer__sget_MAIN_INDEX")
@@ -39,7 +40,8 @@
 (defn RTSLayer__sset_MAIN_INDEX [v]
   (do
     (ignore (RTSLayer__clinit))
-    (set! RTSLayer__sv_MAIN_INDEX v)
+    (when (Long.= jexc 0l)
+      (set! RTSLayer__sv_MAIN_INDEX v))
     v))
 (def RTSLayer__sv_SECONDARY_INDEX 0l)
 (register RTSLayer__sget_SECONDARY_INDEX (Fn [] Long) "RTSLayer__sget_SECONDARY_INDEX")
@@ -51,7 +53,8 @@
 (defn RTSLayer__sset_SECONDARY_INDEX [v]
   (do
     (ignore (RTSLayer__clinit))
-    (set! RTSLayer__sv_SECONDARY_INDEX v)
+    (when (Long.= jexc 0l)
+      (set! RTSLayer__sv_SECONDARY_INDEX v))
     v))
 (register RTSLayer__clinit (Fn [] Long) "RTSLayer__clinit")
 (defn RTSLayer__clinit []
@@ -279,7 +282,7 @@
         (ignore (RTSLayer__uset_rootName this l_rootName))
         (ignore (RTSLayer__uset_healthInterface this l_healthInterface))
         (ignore (RTSLayer__uset_rtsFormInput this l_rtsFormInput))
-        (ignore (jm_setPosition_3__hIIU this l_x l_y (RTSLayer__uget_z this)))
+        (ignore (jm_setPosition_3__hIII this l_x l_y (RTSLayer__uget_z this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -366,11 +369,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_setAllBinaryGameLayerManager_1__pO (Fn [Long Long] Long) "RTSLayer__m_setAllBinaryGameLayerManager_1__pO")
-(defn RTSLayer__m_setAllBinaryGameLayerManager_1__pO [this p_allBinaryGameLayerManager]
+(register RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager (Fn [Long Long] Long) "RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager")
+(defn RTSLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager [this p_allBinaryGameLayerManager]
   (let-do [l_allBinaryGameLayerManager 0l l_geographicMapCompositeInterface 0l l_geographicMapInterface 0l l_tiledLayer 0l l_viewPosition2 0l jret 0l jx 0l]
     (set! l_allBinaryGameLayerManager p_allBinaryGameLayerManager)
-    (ignore (MultiPlayerGameLayer__m_setAllBinaryGameLayerManager_1__hO this l_allBinaryGameLayerManager))
+    (ignore (MultiPlayerGameLayer__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager this l_allBinaryGameLayerManager))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -399,14 +402,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setTiledLayer_1__hO l_viewPosition2 l_tiledLayer))
+        (ignore (jm_setTiledLayer_1__hO__xAllBinaryTiledLayer l_viewPosition2 l_tiledLayer))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_updateWaypointBehavior_1__hO this l_geographicMapInterface))
+        (ignore (jm_updateWaypointBehavior_1__hO__xBasicGeographicMap this l_geographicMapInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -416,11 +419,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_updateWaypointBehavior_1__pO (Fn [Long Long] Long) "RTSLayer__m_updateWaypointBehavior_1__pO")
-(defn RTSLayer__m_updateWaypointBehavior_1__pO [this p_geographicMapInterface]
+(register RTSLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap (Fn [Long Long] Long) "RTSLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap")
+(defn RTSLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap [this p_geographicMapInterface]
   (let-do [l_geographicMapInterface 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
-    (ignore (jm_update_1__hO (RTSLayer__uget_geographicMapCellPositionAreaBase this) l_geographicMapInterface))
+    (ignore (jm_update_1__hO__xBasicGeographicMap (RTSLayer__uget_geographicMapCellPositionAreaBase this) l_geographicMapInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -430,11 +433,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_construct_1__pO (Fn [Long Long] Long) "RTSLayer__m_construct_1__pO")
-(defn RTSLayer__m_construct_1__pO [this p_rtsPlayerLayerInterface]
+(register RTSLayer__m_construct_1__pO__xRTSPlayerLayerInterface (Fn [Long Long] Long) "RTSLayer__m_construct_1__pO__xRTSPlayerLayerInterface")
+(defn RTSLayer__m_construct_1__pO__xRTSPlayerLayerInterface [this p_rtsPlayerLayerInterface]
   (let-do [l_rtsPlayerLayerInterface 0l jret 0l jx 0l]
     (set! l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface)
-    (ignore (jm_addListener_1__hO (ViewPositionEventHandler__s_getInstance_0) this))
+    (ignore (jm_addListener_1__hO__xAllBinaryLayer (ViewPositionEventHandler__s_getInstance_0) this))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -532,21 +535,21 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_processBuiltTick_1__pO (Fn [Long Long] Long) "RTSLayer__m_processBuiltTick_1__pO")
-(defn RTSLayer__m_processBuiltTick_1__pO [this p_allBinaryLayerManager]
+(register RTSLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "RTSLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager")
+(defn RTSLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
   (let-do [l_allBinaryLayerManager 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (ignore (RTSLayer__uset_animationInterface this (RTSLayer__uget_indexedButShouldBeRotationAnimationInterface this)))
     0l))
-(register RTSLayer__m_processTick_1__pO (Fn [Long Long] Long) "RTSLayer__m_processTick_1__pO")
-(defn RTSLayer__m_processTick_1__pO [this p_allBinaryLayerManager]
+(register RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager")
+(defn RTSLayer__m_processTick_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
   (let-do [l_allBinaryLayerManager 0l l_e 0l jret 0l jx 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (while (Long.= jx 0l)
       (do
         (if (jt (jm_isCompleted_0 this))
           (do
-            (ignore (jm_processBuiltTick_1__hO this l_allBinaryLayerManager))
+            (ignore (jm_processBuiltTick_1__hO__xAllBinaryLayerManager this l_allBinaryLayerManager))
             (when (not (Long.= jexc 0l))
               (set! jx 2l)))
           (do
@@ -575,29 +578,29 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_processInput_1__pO (Fn [Long Long] Long) "RTSLayer__m_processInput_1__pO")
-(defn RTSLayer__m_processInput_1__pO [this p_layerManager]
+(register RTSLayer__m_processInput_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "RTSLayer__m_processInput_1__pO__xAllBinaryLayerManager")
+(defn RTSLayer__m_processInput_1__pO__xAllBinaryLayerManager [this p_layerManager]
   (let-do [l_layerManager 0l]
     (set! l_layerManager p_layerManager)
     0l))
 (register RTSLayer__m_reload_0 (Fn [Long] Long) "RTSLayer__m_reload_0")
 (defn RTSLayer__m_reload_0 [this]
   0l)
-(register RTSLayer__m_onMovement_1__pO (Fn [Long Long] Long) "RTSLayer__m_onMovement_1__pO")
-(defn RTSLayer__m_onMovement_1__pO [this p_trackingEvent]
+(register RTSLayer__m_onMovement_1__pO__xTrackingEvent (Fn [Long Long] Long) "RTSLayer__m_onMovement_1__pO__xTrackingEvent")
+(defn RTSLayer__m_onMovement_1__pO__xTrackingEvent [this p_trackingEvent]
   (let-do [l_trackingEvent 0l]
     (set! l_trackingEvent p_trackingEvent)
     0l))
-(register RTSLayer__m_onMovementFound_1__pO (Fn [Long Long] Long) "RTSLayer__m_onMovementFound_1__pO")
-(defn RTSLayer__m_onMovementFound_1__pO [this p_trackingEvent]
+(register RTSLayer__m_onMovementFound_1__pO__xTrackingEvent (Fn [Long Long] Long) "RTSLayer__m_onMovementFound_1__pO__xTrackingEvent")
+(defn RTSLayer__m_onMovementFound_1__pO__xTrackingEvent [this p_trackingEvent]
   (let-do [l_trackingEvent 0l]
     (set! l_trackingEvent p_trackingEvent)
     0l))
-(register RTSLayer__m_paint_1__pO (Fn [Long Long] Long) "RTSLayer__m_paint_1__pO")
-(defn RTSLayer__m_paint_1__pO [this p_graphics]
+(register RTSLayer__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "RTSLayer__m_paint_1__pO__xGraphics")
+(defn RTSLayer__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_viewPosition 0l l_viewX 0l l_viewY 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (MultiPlayerGameLayer__m_paintFirst_1__hO this l_graphics))
+    (ignore (MultiPlayerGameLayer__m_paintFirst_1__hO__xGraphics this l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -625,7 +628,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paintXY_3__hOII (jm_getAnimationInterface_0 this) l_graphics l_viewX l_viewY))
+        (ignore (jm_paintXY_3__hOII__xGraphics_int_int (jm_getAnimationInterface_0 this) l_graphics l_viewX l_viewY))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -824,17 +827,17 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_setAnimationInterface_1__pO (Fn [Long Long] Long) "RTSLayer__m_setAnimationInterface_1__pO")
-(defn RTSLayer__m_setAnimationInterface_1__pO [this p_animationInterface]
+(register RTSLayer__m_setAnimationInterface_1__pO__xAnimation (Fn [Long Long] Long) "RTSLayer__m_setAnimationInterface_1__pO__xAnimation")
+(defn RTSLayer__m_setAnimationInterface_1__pO__xAnimation [this p_animationInterface]
   (let-do [l_animationInterface 0l]
     (set! l_animationInterface p_animationInterface)
     (ignore (RTSLayer__uset_animationInterface this l_animationInterface))
     0l))
-(register RTSLayer__m_setTarget_1__pO (Fn [Long Long] Long) "RTSLayer__m_setTarget_1__pO")
-(defn RTSLayer__m_setTarget_1__pO [this p_targetGameLayer]
+(register RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface (Fn [Long Long] Long) "RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface")
+(defn RTSLayer__m_setTarget_1__pO__xPathFindingLayerInterface [this p_targetGameLayer]
   (let-do [l_targetGameLayer 0l l_anotherTargetDistance 0l l_waypointBehaviorBase 0l jret 0l jx 0l]
     (set! l_targetGameLayer p_targetGameLayer)
-    (set! l_anotherTargetDistance (jm_getDistance_2__hOO (RTSLayer__uget_layerDistanceUtil this) this l_targetGameLayer))
+    (set! l_anotherTargetDistance (jm_getDistance_2__hOO__xAllBinaryLayer_AllBinaryLayer (RTSLayer__uget_layerDistanceUtil this) this l_targetGameLayer))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -848,7 +851,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setTargetWithDistance_2__hOI l_waypointBehaviorBase l_targetGameLayer l_anotherTargetDistance))
+        (ignore (jm_setTargetWithDistance_2__hOI__xPathFindingLayerInterface_int l_waypointBehaviorBase l_targetGameLayer l_anotherTargetDistance))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -910,8 +913,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_setHealthInterface_1__pO (Fn [Long Long] Long) "RTSLayer__m_setHealthInterface_1__pO")
-(defn RTSLayer__m_setHealthInterface_1__pO [this p_healthInterface]
+(register RTSLayer__m_setHealthInterface_1__pO__xHealth (Fn [Long Long] Long) "RTSLayer__m_setHealthInterface_1__pO__xHealth")
+(defn RTSLayer__m_setHealthInterface_1__pO__xHealth [this p_healthInterface]
   (let-do [l_healthInterface 0l]
     (set! l_healthInterface p_healthInterface)
     (ignore (RTSLayer__uset_healthInterface this l_healthInterface))
@@ -990,8 +993,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_handleCost_1__pO (Fn [Long Long] Long) "RTSLayer__m_handleCost_1__pO")
-(defn RTSLayer__m_handleCost_1__pO [this p_ownerLayer]
+(register RTSLayer__m_handleCost_1__pO__xPathFindingLayerInterface (Fn [Long Long] Long) "RTSLayer__m_handleCost_1__pO__xPathFindingLayerInterface")
+(defn RTSLayer__m_handleCost_1__pO__xPathFindingLayerInterface [this p_ownerLayer]
   (let-do [l_ownerLayer 0l]
     (set! l_ownerLayer p_ownerLayer)
     0l))
@@ -1094,8 +1097,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_init_2__pOO (Fn [Long Long Long] Long) "RTSLayer__m_init_2__pOO")
-(defn RTSLayer__m_init_2__pOO [this p_geographicMapCellHistory p_geographicMapCellPositionBasicArrayList]
+(register RTSLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList (Fn [Long Long Long] Long) "RTSLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList")
+(defn RTSLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList [this p_geographicMapCellHistory p_geographicMapCellPositionBasicArrayList]
   (let-do [l_geographicMapCellHistory 0l l_geographicMapCellPositionBasicArrayList 0l]
     (set! l_geographicMapCellHistory p_geographicMapCellHistory)
     (set! l_geographicMapCellPositionBasicArrayList p_geographicMapCellPositionBasicArrayList)
@@ -1126,8 +1129,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO (Fn [Long Long] Long) "RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO")
-(defn RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO [this p_geographicMapCellPosition]
+(register RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition")
+(defn RTSLayer__m_getMoveOutOfBuildAreaPath_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
     (ignore (jthrow (RuntimeException__new_0)))
@@ -1140,13 +1143,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_setClosestGeographicMapCellHistory_1__pO (Fn [Long Long] Long) "RTSLayer__m_setClosestGeographicMapCellHistory_1__pO")
-(defn RTSLayer__m_setClosestGeographicMapCellHistory_1__pO [this p_pathsList]
+(register RTSLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList (Fn [Long Long] Long) "RTSLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList")
+(defn RTSLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList [this p_pathsList]
   (let-do [l_pathsList 0l]
     (set! l_pathsList p_pathsList)
     0l))
-(register RTSLayer__m_teleportTo_1__pO (Fn [Long Long] Long) "RTSLayer__m_teleportTo_1__pO")
-(defn RTSLayer__m_teleportTo_1__pO [this p_geographicMapCellPosition]
+(register RTSLayer__m_teleportTo_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "RTSLayer__m_teleportTo_1__pO__xGeographicMapCellPosition")
+(defn RTSLayer__m_teleportTo_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
     0l))
@@ -1202,8 +1205,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_buildingChase_2__pOO (Fn [Long Long Long] Long) "RTSLayer__m_buildingChase_2__pOO")
-(defn RTSLayer__m_buildingChase_2__pOO [this p_allbinaryLayer p_cellPosition]
+(register RTSLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition (Fn [Long Long Long] Long) "RTSLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition")
+(defn RTSLayer__m_buildingChase_2__pOO__xAllBinaryLayer_GeographicMapCellPosition [this p_allbinaryLayer p_cellPosition]
   (let-do [l_allbinaryLayer 0l l_cellPosition 0l jret 0l jx 0l]
     (set! l_allbinaryLayer p_allbinaryLayer)
     (set! l_cellPosition p_cellPosition)
@@ -1311,8 +1314,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayer__m_setRotationAnimationInterface_1__pO (Fn [Long Long] Long) "RTSLayer__m_setRotationAnimationInterface_1__pO")
-(defn RTSLayer__m_setRotationAnimationInterface_1__pO [this p_rotationAnimationInterface]
+(register RTSLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation (Fn [Long Long] Long) "RTSLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation")
+(defn RTSLayer__m_setRotationAnimationInterface_1__pO__xRotationAnimation [this p_rotationAnimationInterface]
   (let-do [l_rotationAnimationInterface 0l]
     (set! l_rotationAnimationInterface p_rotationAnimationInterface)
     (ignore (RTSLayer__uset_indexedButShouldBeRotationAnimationInterface this l_rotationAnimationInterface))

@@ -26,7 +26,8 @@
 (defn GameSpeed__sset_instance [v]
   (do
     (ignore (GameSpeed__clinit))
-    (set! GameSpeed__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameSpeed__sv_instance v))
     v))
 (register GameSpeed__clinit (Fn [] Long) "GameSpeed__clinit")
 (defn GameSpeed__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GameSpeed__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameSpeed__sv_instance (GameSpeed__new_0))
+        (let [jo1 (GameSpeed__new_0)] (when (Long.= jexc 0l) (set! GameSpeed__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

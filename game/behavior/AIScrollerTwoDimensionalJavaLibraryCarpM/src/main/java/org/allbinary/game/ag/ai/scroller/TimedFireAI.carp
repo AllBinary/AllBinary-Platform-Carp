@@ -27,7 +27,8 @@
 (defn TimedFireAI__sset_TIME [v]
   (do
     (ignore (TimedFireAI__clinit))
-    (set! TimedFireAI__sv_TIME v)
+    (when (Long.= jexc 0l)
+      (set! TimedFireAI__sv_TIME v))
     v))
 (register TimedFireAI__clinit (Fn [] Long) "TimedFireAI__clinit")
 (defn TimedFireAI__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TimedFireAI__sinit 1l)
         (ignore (BasicAI__clinit))
-        (set! TimedFireAI__sv_TIME (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 1l))
+        (let [jo1 (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 1l)] (when (Long.= jexc 0l) (set! TimedFireAI__sv_TIME jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -90,8 +91,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TimedFireAI__m_processAI_1__pO (Fn [Long Long] Long) "TimedFireAI__m_processAI_1__pO")
-(defn TimedFireAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+(register TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager")
+(defn TimedFireAI__m_processAI_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
   (let-do [l_allBinaryLayerManager 0l l_timeFiredInterface 0l jret 0l jx 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (set! l_timeFiredInterface (jm_getOwnerLayerInterface_0 this))

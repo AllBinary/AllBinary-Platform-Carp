@@ -26,7 +26,8 @@
 (defn PointsUtil__sset_instance [v]
   (do
     (ignore (PointsUtil__clinit))
-    (set! PointsUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PointsUtil__sv_instance v))
     v))
 (register PointsUtil__clinit (Fn [] Long) "PointsUtil__clinit")
 (defn PointsUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! PointsUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! PointsUtil__sv_instance (PointsUtil__new_0))
+        (let [jo1 (PointsUtil__new_0)] (when (Long.= jexc 0l) (set! PointsUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PointsUtil__m_doTransforms_3__pOOO (Fn [Long Long Long Long] Long) "PointsUtil__m_doTransforms_3__pOOO")
-(defn PointsUtil__m_doTransforms_3__pOOO [this p_pointVector p_angle p_fulcrumPoint]
+(register PointsUtil__m_doTransforms_3__pOOO__xBasicArrayList_Double_GPoint (Fn [Long Long Long Long] Long) "PointsUtil__m_doTransforms_3__pOOO__xBasicArrayList_Double_GPoint")
+(defn PointsUtil__m_doTransforms_3__pOOO__xBasicArrayList_Double_GPoint [this p_pointVector p_angle p_fulcrumPoint]
   (let-do [l_pointVector 0l l_angle 0l l_fulcrumPoint 0l jret 0l jx 0l]
     (set! l_pointVector p_pointVector)
     (set! l_angle p_angle)

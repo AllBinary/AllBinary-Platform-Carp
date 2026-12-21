@@ -26,7 +26,8 @@
 (defn LicenseUtil__sset_instance [v]
   (do
     (ignore (LicenseUtil__clinit))
-    (set! LicenseUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LicenseUtil__sv_instance v))
     v))
 (register LicenseUtil__clinit (Fn [] Long) "LicenseUtil__clinit")
 (defn LicenseUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LicenseUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! LicenseUtil__sv_instance (LicenseUtil__new_0))
+        (let [jo1 (LicenseUtil__new_0)] (when (Long.= jexc 0l) (set! LicenseUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,8 +104,8 @@
   (let-do [l_running 0l]
     (set! l_running p_running)
     0l))
-(register LicenseUtil__m_shouldWait_1__pO (Fn [Long Long] Long) "LicenseUtil__m_shouldWait_1__pO")
-(defn LicenseUtil__m_shouldWait_1__pO [this p_commandListener]
+(register LicenseUtil__m_shouldWait_1__pO__xCommandListener (Fn [Long Long] Long) "LicenseUtil__m_shouldWait_1__pO__xCommandListener")
+(defn LicenseUtil__m_shouldWait_1__pO__xCommandListener [this p_commandListener]
   (let-do [l_commandListener 0l jret 0l jx 0l]
     (set! l_commandListener p_commandListener)
     (set! jret (jm_isRunning_0 this))

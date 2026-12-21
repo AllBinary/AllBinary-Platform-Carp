@@ -27,7 +27,8 @@
 (defn IntermissionFactory__sset_instance [v]
   (do
     (ignore (IntermissionFactory__clinit))
-    (set! IntermissionFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! IntermissionFactory__sv_instance v))
     v))
 (register IntermissionFactory__clinit (Fn [] Long) "IntermissionFactory__clinit")
 (defn IntermissionFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! IntermissionFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! IntermissionFactory__sv_instance (IntermissionFactory__new_0))
+        (let [jo1 (IntermissionFactory__new_0)] (when (Long.= jexc 0l) (set! IntermissionFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

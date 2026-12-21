@@ -26,7 +26,8 @@
 (defn FileFactory__sset_instance [v]
   (do
     (ignore (FileFactory__clinit))
-    (set! FileFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FileFactory__sv_instance v))
     v))
 (register FileFactory__clinit (Fn [] Long) "FileFactory__clinit")
 (defn FileFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! FileFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileFactory__sv_instance (FileFactory__new_0))
+        (let [jo1 (FileFactory__new_0)] (when (Long.= jexc 0l) (set! FileFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,12 +97,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileFactory__m_getInstance_2__pOS (Fn [Long Long Long] Long) "FileFactory__m_getInstance_2__pOS")
-(defn FileFactory__m_getInstance_2__pOS [this p_file p_childFilePath]
+(register FileFactory__m_getInstance_2__pOS__xAbFile_String (Fn [Long Long Long] Long) "FileFactory__m_getInstance_2__pOS__xAbFile_String")
+(defn FileFactory__m_getInstance_2__pOS__xAbFile_String [this p_file p_childFilePath]
   (let-do [l_file 0l l_childFilePath 0l jret 0l jx 0l]
     (set! l_file p_file)
     (set! l_childFilePath p_childFilePath)
-    (set! jret (AbFile__s_createAbFileWithChild_2__hOS l_file l_childFilePath))
+    (set! jret (AbFile__s_createAbFileWithChild_2__hOS__xAbFile_String l_file l_childFilePath))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do

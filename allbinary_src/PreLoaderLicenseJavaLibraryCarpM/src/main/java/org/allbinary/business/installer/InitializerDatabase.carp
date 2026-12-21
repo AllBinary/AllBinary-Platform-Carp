@@ -27,7 +27,8 @@
 (defn InitializerDatabase__sset_MAXDB [v]
   (do
     (ignore (InitializerDatabase__clinit))
-    (set! InitializerDatabase__sv_MAXDB v)
+    (when (Long.= jexc 0l)
+      (set! InitializerDatabase__sv_MAXDB v))
     v))
 (def InitializerDatabase__sv_MAX 0l)
 (register InitializerDatabase__sget_MAX (Fn [] Long) "InitializerDatabase__sget_MAX")
@@ -39,7 +40,8 @@
 (defn InitializerDatabase__sset_MAX [v]
   (do
     (ignore (InitializerDatabase__clinit))
-    (set! InitializerDatabase__sv_MAX v)
+    (when (Long.= jexc 0l)
+      (set! InitializerDatabase__sv_MAX v))
     v))
 (def InitializerDatabase__sv_MIN 0l)
 (register InitializerDatabase__sget_MIN (Fn [] Long) "InitializerDatabase__sget_MIN")
@@ -51,7 +53,8 @@
 (defn InitializerDatabase__sset_MIN [v]
   (do
     (ignore (InitializerDatabase__clinit))
-    (set! InitializerDatabase__sv_MIN v)
+    (when (Long.= jexc 0l)
+      (set! InitializerDatabase__sv_MIN v))
     v))
 (def InitializerDatabase__sv_MINPASSWORD 0l)
 (register InitializerDatabase__sget_MINPASSWORD (Fn [] Long) "InitializerDatabase__sget_MINPASSWORD")
@@ -63,7 +66,8 @@
 (defn InitializerDatabase__sset_MINPASSWORD [v]
   (do
     (ignore (InitializerDatabase__clinit))
-    (set! InitializerDatabase__sv_MINPASSWORD v)
+    (when (Long.= jexc 0l)
+      (set! InitializerDatabase__sv_MINPASSWORD v))
     v))
 (register InitializerDatabase__clinit (Fn [] Long) "InitializerDatabase__clinit")
 (defn InitializerDatabase__clinit []
@@ -98,7 +102,7 @@
     jret))
 (register InitializerDatabase__init_2 (Fn [Long Long Long] Long) "InitializerDatabase__init_2")
 (defn InitializerDatabase__init_2 [this p_abeClientInformation p_map]
-  (let-do [l_abeClientInformation 0l l_map 0l l_stringBuffer 0l l_hashMap 0l l_keys 0l l_keyArray 0l l_size 0l l_index 0l jfirst_N71897 false l_key 0l l_values 0l jret 0l jx 0l]
+  (let-do [l_abeClientInformation 0l l_map 0l l_stringBuffer 0l l_hashMap 0l l_keys 0l l_keyArray 0l l_size 0l l_index 0l jfirst_N71931 false l_key 0l l_values 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_map p_map)
     (ignore (Object__init_0 this))
@@ -139,12 +143,12 @@
       (do
         (set! l_size (jr_alen l_keyArray))
         (set! l_index 0l)
-        (set! jfirst_N71897 true)
+        (set! jfirst_N71931 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71897)
+            (when (not jfirst_N71931)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71897 false)
+            (set! jfirst_N71931 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -159,7 +163,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_put_2__hOO l_hashMap (jr_newString1 l_key) (jr_newString1 (jr_aget l_values 0l))))
+                (ignore (jm_put_2__hOO__xString_String l_hashMap (jr_newString1 l_key) (jr_newString1 (jr_aget l_values 0l))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -199,7 +203,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_getFormData_2__hOO this l_abeClientInformation l_hashMap))
+        (ignore (jm_getFormData_2__hOO__xAbeClientInformationInterface_HashMap this l_abeClientInformation l_hashMap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -237,7 +241,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (InitializerDatabase__initFields this))
-        (ignore (jm_getFormData_2__hOO this l_abeClientInformation l_initHashMap))
+        (ignore (jm_getFormData_2__hOO__xAbeClientInformationInterface_HashMap this l_abeClientInformation l_initHashMap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -262,8 +266,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register InitializerDatabase__m_getFormData_2__pOO (Fn [Long Long Long] Long) "InitializerDatabase__m_getFormData_2__pOO")
-(defn InitializerDatabase__m_getFormData_2__pOO [this p_abeClientInformation p_hashMap]
+(register InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap (Fn [Long Long Long] Long) "InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap")
+(defn InitializerDatabase__m_getFormData_2__pOO__xAbeClientInformationInterface_HashMap [this p_abeClientInformation p_hashMap]
   (let-do [l_abeClientInformation 0l l_hashMap 0l l_initializerData 0l l_dbConnectionInfo 0l l_adminDbName 0l l_e 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_hashMap p_hashMap)
@@ -274,32 +278,32 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setAdminDbUserName_1__hO this (jm_get_1__hS l_hashMap (jgetf_DBUSER l_initializerData))))
+            (ignore (jm_setAdminDbUserName_1__hS this (jm_get_1__hS l_hashMap (jgetf_DBUSER l_initializerData))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setAdminDbPassword_1__hO this (jm_get_1__hS l_hashMap (jgetf_DBPASSWORD l_initializerData))))
+            (ignore (jm_setAdminDbPassword_1__hS this (jm_get_1__hS l_hashMap (jgetf_DBPASSWORD l_initializerData))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setAdminJdbcDriver_1__hO this (jm_get_1__hS l_hashMap (jgetf_ADMINJDBCDRIVER l_initializerData))))
+            (ignore (jm_setAdminJdbcDriver_1__hS this (jm_get_1__hS l_hashMap (jgetf_ADMINJDBCDRIVER l_initializerData))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setAdminSchema_1__hO this (jm_get_1__hS l_hashMap (jgetf_ADMINSCHEMA l_initializerData))))
+            (ignore (jm_setAdminSchema_1__hS this (jm_get_1__hS l_hashMap (jgetf_ADMINSCHEMA l_initializerData))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setAdminServer_1__hO this (jm_get_1__hS l_hashMap (jgetf_ADMINSERVER l_initializerData))))
+            (ignore (jm_setAdminServer_1__hS this (jm_get_1__hS l_hashMap (jgetf_ADMINSERVER l_initializerData))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setAdminPort_1__hO this (jm_get_1__hS l_hashMap (jgetf_ADMINPORT l_initializerData))))
+            (ignore (jm_setAdminPort_1__hS this (jm_get_1__hS l_hashMap (jgetf_ADMINPORT l_initializerData))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -314,7 +318,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setJdbcDriver_1__hO l_dbConnectionInfo (InitializerDatabase__u_getAdminJdbcDriver_0 this)))
+            (ignore (jm_setJdbcDriver_1__hS l_dbConnectionInfo (InitializerDatabase__u_getAdminJdbcDriver_0 this)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -324,27 +328,27 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setUserName_1__hO l_dbConnectionInfo (InitializerDatabase__u_getAdminDbUserName_0 this)))
+            (ignore (jm_setUserName_1__hS l_dbConnectionInfo (InitializerDatabase__u_getAdminDbUserName_0 this)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setPassword_1__hO l_dbConnectionInfo (InitializerDatabase__u_getAdminDbPassword_0 this)))
+            (ignore (jm_setPassword_1__hS l_dbConnectionInfo (InitializerDatabase__u_getAdminDbPassword_0 this)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setSchema_1__hO l_dbConnectionInfo (InitializerDatabase__u_getAdminSchema_0 this)))
+            (ignore (jm_setSchema_1__hS l_dbConnectionInfo (InitializerDatabase__u_getAdminSchema_0 this)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setServer_1__hO l_dbConnectionInfo (InitializerDatabase__u_getAdminServer_0 this)))
+            (ignore (jm_setServer_1__hS l_dbConnectionInfo (InitializerDatabase__u_getAdminServer_0 this)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setPort_1__hO l_dbConnectionInfo (InitializerDatabase__u_getAdminPort_0 this)))
+            (ignore (jm_setPort_1__hS l_dbConnectionInfo (InitializerDatabase__u_getAdminPort_0 this)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -500,7 +504,7 @@
       (when (jt (jnot (jm_isJdbcDriverValid_1__hS this (InitializerDatabase__uget_adminJdbcDriver this))))
         (do
           (set! l_isJdbcDriversValid 0l)
-          (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getJdbcDriverValidationInfo_1__hO this (jm_getAdminJdbcDriver_0 this)))))
+          (ignore (jm_append_1__hS l_stringBuffer (jm_getJdbcDriverValidationInfo_1__hS this (jm_getAdminJdbcDriver_0 this))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

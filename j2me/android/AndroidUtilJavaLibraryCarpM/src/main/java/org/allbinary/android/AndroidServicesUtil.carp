@@ -27,7 +27,8 @@
 (defn AndroidServicesUtil__sset_instance [v]
   (do
     (ignore (AndroidServicesUtil__clinit))
-    (set! AndroidServicesUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AndroidServicesUtil__sv_instance v))
     v))
 (register AndroidServicesUtil__clinit (Fn [] Long) "AndroidServicesUtil__clinit")
 (defn AndroidServicesUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AndroidServicesUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! AndroidServicesUtil__sv_instance (AndroidServicesUtil__new_0))
+        (let [jo1 (AndroidServicesUtil__new_0)] (when (Long.= jexc 0l) (set! AndroidServicesUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -126,7 +127,7 @@
     jret))
 (register AndroidServicesUtil__m_isServiceRunning_1__pS (Fn [Long Long] Long) "AndroidServicesUtil__m_isServiceRunning_1__pS")
 (defn AndroidServicesUtil__m_isServiceRunning_1__pS [this p_name]
-  (let-do [l_name 0l l_activityManager 0l l_runningServicesList 0l l_runningServiceInfo 0l l_serviceComponent 0l l_serviceName 0l l_size 0l l_index 0l jfirst_N77343 false jret 0l jx 0l]
+  (let-do [l_name 0l l_activityManager 0l l_runningServicesList 0l l_runningServiceInfo 0l l_serviceComponent 0l l_serviceName 0l l_size 0l l_index 0l jfirst_N78312 false jret 0l jx 0l]
     (set! l_name p_name)
     (set! l_activityManager (jm_getSystemService_1__hU (jm_getContext_0 (AndroidServicesUtil__uget_resourceUtil this)) (Context__sget_ACTIVITY_SERVICE)))
     (when (not (Long.= jexc 0l))
@@ -153,23 +154,23 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N77343 true)
+        (set! jfirst_N78312 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N77343)
+            (when (not jfirst_N78312)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77343 false)
+            (set! jfirst_N78312 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_runningServiceInfo (jm_get_1__hI l_runningServicesList l_index))
+                (let [jo1 (jm_get_1__hI l_runningServicesList l_index)] (when (Long.= jexc 0l) (set! l_runningServiceInfo jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_serviceComponent (jgetf_service l_runningServiceInfo))
-                (set! l_serviceName (jm_toString_0 l_serviceComponent))
+                (let [jo2 (jgetf_service l_runningServiceInfo)] (when (Long.= jexc 0l) (set! l_serviceComponent jo2)))
+                (let [jo3 (jm_toString_0 l_serviceComponent)] (when (Long.= jexc 0l) (set! l_serviceName jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

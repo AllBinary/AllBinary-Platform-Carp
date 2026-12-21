@@ -27,7 +27,8 @@
 (defn NoMovementFactory__sset_instance [v]
   (do
     (ignore (NoMovementFactory__clinit))
-    (set! NoMovementFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NoMovementFactory__sv_instance v))
     v))
 (register NoMovementFactory__clinit (Fn [] Long) "NoMovementFactory__clinit")
 (defn NoMovementFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! NoMovementFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! NoMovementFactory__sv_instance (NoMovementFactory__new_0))
+        (let [jo1 (NoMovementFactory__new_0)] (when (Long.= jexc 0l) (set! NoMovementFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

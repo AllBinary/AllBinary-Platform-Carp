@@ -27,7 +27,8 @@
 (defn FrameLog__sset_frameBytes [v]
   (do
     (ignore (FrameLog__clinit))
-    (set! FrameLog__sv_frameBytes v)
+    (when (Long.= jexc 0l)
+      (set! FrameLog__sv_frameBytes v))
     v))
 (def FrameLog__sv_info 0l)
 (register FrameLog__sget_info (Fn [] Long) "FrameLog__sget_info")
@@ -39,7 +40,8 @@
 (defn FrameLog__sset_info [v]
   (do
     (ignore (FrameLog__clinit))
-    (set! FrameLog__sv_info v)
+    (when (Long.= jexc 0l)
+      (set! FrameLog__sv_info v))
     v))
 (def FrameLog__sv_actions 0l)
 (register FrameLog__sget_actions (Fn [] Long) "FrameLog__sget_actions")
@@ -51,7 +53,8 @@
 (defn FrameLog__sset_actions [v]
   (do
     (ignore (FrameLog__clinit))
-    (set! FrameLog__sv_actions v)
+    (when (Long.= jexc 0l)
+      (set! FrameLog__sv_actions v))
     v))
 (register FrameLog__clinit (Fn [] Long) "FrameLog__clinit")
 (defn FrameLog__clinit []
@@ -64,9 +67,9 @@
       (do
         (set! FrameLog__sinit 1l)
         (ignore (Object__clinit))
-        (set! FrameLog__sv_frameBytes (jm_getBytes_0 (jr_newString1 (jr_str "Frame: "))))
-        (set! FrameLog__sv_info (jm_getBytes_0 (jr_newString1 (jr_str &(jr_cstr [73l 110l 102l 111l 58l 32l 10l])))))
-        (set! FrameLog__sv_actions (jm_getBytes_0 (jr_newString1 (jr_str &(jr_cstr [65l 99l 116l 105l 111l 110l 115l 58l 32l 10l])))))
+        (let [jo1 (jm_getBytes_0 (jr_newString1 (jr_str "Frame: ")))] (when (Long.= jexc 0l) (set! FrameLog__sv_frameBytes jo1)))
+        (let [jo2 (jm_getBytes_0 (jr_newString1 (jr_str &(jr_cstr [73l 110l 102l 111l 58l 32l 10l]))))] (when (Long.= jexc 0l) (set! FrameLog__sv_info jo2)))
+        (let [jo3 (jm_getBytes_0 (jr_newString1 (jr_str &(jr_cstr [65l 99l 116l 105l 111l 110l 115l 58l 32l 10l]))))] (when (Long.= jexc 0l) (set! FrameLog__sv_actions jo3)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -135,9 +138,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FrameLog__m_addActions_1__pO (Fn [Long Long] Long) "FrameLog__m_addActions_1__pO")
-(defn FrameLog__m_addActions_1__pO [this p_vectorOfStrings]
-  (let-do [l_vectorOfStrings 0l l_size 0l l_index 0l jfirst_N67990 false jret 0l jx 0l]
+(register FrameLog__m_addActions_1__pO__xBasicArrayList (Fn [Long Long] Long) "FrameLog__m_addActions_1__pO__xBasicArrayList")
+(defn FrameLog__m_addActions_1__pO__xBasicArrayList [this p_vectorOfStrings]
+  (let-do [l_vectorOfStrings 0l l_size 0l l_index 0l jfirst_N68004 false jret 0l jx 0l]
     (set! l_vectorOfStrings p_vectorOfStrings)
     (set! l_size (jm_size_0 l_vectorOfStrings))
     (when (not (Long.= jexc 0l))
@@ -147,17 +150,17 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N67990 true)
+        (set! jfirst_N68004 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N67990)
+            (when (not jfirst_N68004)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N67990 false)
+            (set! jfirst_N68004 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_addAction_1__hO this (jm_get_1__hI l_vectorOfStrings l_index)))
+                (ignore (jm_addAction_1__hS this (jm_get_1__hI l_vectorOfStrings l_index)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -243,7 +246,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_write_1__hU l_fileOutputStream (jm_getBytes_0 (jm_toString_0 (FrameLog__u_getFrame_0 this)))))
+        (ignore (jm_write_1__hA l_fileOutputStream (jm_getBytes_0 (jm_toString_0 (FrameLog__u_getFrame_0 this)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -264,7 +267,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_write_1__hU l_fileOutputStream (jm_getBytes_0 (jm_toString_0 (FrameLog__uget_infoStringBuffer this)))))
+        (ignore (jm_write_1__hA l_fileOutputStream (jm_getBytes_0 (jm_toString_0 (FrameLog__uget_infoStringBuffer this)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -285,7 +288,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_write_1__hU l_fileOutputStream (jm_getBytes_0 (jm_toString_0 (FrameLog__uget_actionsStringBuffer this)))))
+        (ignore (jm_write_1__hA l_fileOutputStream (jm_getBytes_0 (jm_toString_0 (FrameLog__uget_actionsStringBuffer this)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

@@ -27,7 +27,8 @@
 (defn AbFileSystem__sset_instance [v]
   (do
     (ignore (AbFileSystem__clinit))
-    (set! AbFileSystem__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbFileSystem__sv_instance v))
     v))
 (register AbFileSystem__clinit (Fn [] Long) "AbFileSystem__clinit")
 (defn AbFileSystem__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbFileSystem__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbFileSystem__sv_instance (AbFileSystem__new_0))
+        (let [jo1 (AbFileSystem__new_0)] (when (Long.= jexc 0l) (set! AbFileSystem__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -147,15 +148,15 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_readAsString_2__hSA this l_fileName l_bytes))
+        (set! jret (jm_readAsString_2__hSA__xString_byteA this l_fileName l_bytes))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFileSystem__m_readAsString_2__pSA (Fn [Long Long Long] Long) "AbFileSystem__m_readAsString_2__pSA")
-(defn AbFileSystem__m_readAsString_2__pSA [this p_fileName p_bytes]
+(register AbFileSystem__m_readAsString_2__pSA__xString_byteA (Fn [Long Long Long] Long) "AbFileSystem__m_readAsString_2__pSA__xString_byteA")
+(defn AbFileSystem__m_readAsString_2__pSA__xString_byteA [this p_fileName p_bytes]
   (let-do [l_fileName 0l l_bytes 0l jret 0l jx 0l]
     (set! l_fileName p_fileName)
     (set! l_bytes p_bytes)
@@ -166,8 +167,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFileSystem__m_close_1__pO (Fn [Long Long] Long) "AbFileSystem__m_close_1__pO")
-(defn AbFileSystem__m_close_1__pO [this p_closeable]
+(register AbFileSystem__m_close_1__pO__xAny (Fn [Long Long] Long) "AbFileSystem__m_close_1__pO__xAny")
+(defn AbFileSystem__m_close_1__pO__xAny [this p_closeable]
   (let-do [l_closeable 0l l_inputStream 0l l_e 0l jret 0l jx 0l]
     (set! l_closeable p_closeable)
     (while (Long.= jx 0l)

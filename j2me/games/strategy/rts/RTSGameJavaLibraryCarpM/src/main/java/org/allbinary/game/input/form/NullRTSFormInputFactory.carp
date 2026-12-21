@@ -26,7 +26,8 @@
 (defn NullRTSFormInputFactory__sset_SINGLETON [v]
   (do
     (ignore (NullRTSFormInputFactory__clinit))
-    (set! NullRTSFormInputFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NullRTSFormInputFactory__sv_SINGLETON v))
     v))
 (register NullRTSFormInputFactory__clinit (Fn [] Long) "NullRTSFormInputFactory__clinit")
 (defn NullRTSFormInputFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullRTSFormInputFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullRTSFormInputFactory__sv_SINGLETON (RTSFormInput__new_1 (jgetf_NONE_ARRAY (BasicGroupFactory__s_getInstance_0))))
+        (let [jo1 (RTSFormInput__new_1 (jgetf_NONE_ARRAY (BasicGroupFactory__s_getInstance_0)))] (when (Long.= jexc 0l) (set! NullRTSFormInputFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

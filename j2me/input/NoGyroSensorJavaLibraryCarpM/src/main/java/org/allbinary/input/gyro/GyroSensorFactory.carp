@@ -26,7 +26,8 @@
 (defn GyroSensorFactory__sset_allBinaryGyroSensor [v]
   (do
     (ignore (GyroSensorFactory__clinit))
-    (set! GyroSensorFactory__sv_allBinaryGyroSensor v)
+    (when (Long.= jexc 0l)
+      (set! GyroSensorFactory__sv_allBinaryGyroSensor v))
     v))
 (register GyroSensorFactory__clinit (Fn [] Long) "GyroSensorFactory__clinit")
 (defn GyroSensorFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GyroSensorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GyroSensorFactory__sv_allBinaryGyroSensor (AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR))
+        (let [jo1 (AllBinaryOrientationSensor__sget_NULL_ALLBINARY_ORIENTATION_SENSOR)] (when (Long.= jexc 0l) (set! GyroSensorFactory__sv_allBinaryGyroSensor jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

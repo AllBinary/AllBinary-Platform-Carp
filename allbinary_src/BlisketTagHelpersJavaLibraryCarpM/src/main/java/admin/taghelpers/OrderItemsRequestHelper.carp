@@ -123,7 +123,7 @@
     (while (Long.= jx 0l)
       (do
         (when (jt (jb (Long.= l_newStatus 0l)))
-          (set! l_newStatus (OrderItemsRequestHelper__uget_status this)))
+          (let [jo1 (OrderItemsRequestHelper__uget_status this)] (when (Long.= jexc 0l) (set! l_newStatus jo1))))
         (set! l_success (jr_concat (jr_str "Status successfully set to: ") l_newStatus))
         (ignore (jm_setStatus_3__hSSS (OrderItemsEntityFactory__s_getInstance_0) (OrderItemsRequestHelper__uget_id this) (OrderItemsRequestHelper__uget_groupId this) l_newStatus))
         (when (not (Long.= jexc 0l))

@@ -26,7 +26,8 @@
 (defn ProgressCanvasFactory__sset_PROGRESS_FORM_SCREEN [v]
   (do
     (ignore (ProgressCanvasFactory__clinit))
-    (set! ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN v)
+    (when (Long.= jexc 0l)
+      (set! ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN v))
     v))
 (register ProgressCanvasFactory__clinit (Fn [] Long) "ProgressCanvasFactory__clinit")
 (defn ProgressCanvasFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ProgressCanvasFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! ProgressCanvasFactory__sv_PROGRESS_FORM_SCREEN jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

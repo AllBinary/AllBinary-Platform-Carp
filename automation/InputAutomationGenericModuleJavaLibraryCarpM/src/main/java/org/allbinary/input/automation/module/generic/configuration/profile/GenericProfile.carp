@@ -46,7 +46,7 @@
     jret))
 (register GenericProfile__init_1 (Fn [Long Long] Long) "GenericProfile__init_1")
 (defn GenericProfile__init_1 [this p_node]
-  (let-do [l_node 0l l_nodeList 0l l_index 0l jfirst_N71119 false l_profileNode 0l l_genericProfileDataWorkerType 0l jret 0l jx 0l]
+  (let-do [l_node 0l l_nodeList 0l l_index 0l jfirst_N72476 false l_profileNode 0l l_genericProfileDataWorkerType 0l jret 0l jx 0l]
     (set! l_node p_node)
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -56,7 +56,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (GenericProfile__initFields this))
-        (ignore (jm_setName_1__hS this (DomNodeHelper__s_getTextNodeValue_1__hO l_node)))
+        (ignore (jm_setName_1__hS this (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_node)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -85,13 +85,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71119 true)
+        (set! jfirst_N72476 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71119)
+            (when (not jfirst_N72476)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71119 false)
-            (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+            (set! jfirst_N72476 false)
+            (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -101,7 +101,7 @@
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_profileNode) (GenericProfileDataWorkerData__sget_NAME)) 0l)))
                 (do
-                  (set! l_genericProfileDataWorkerType (GenericProfileDataWorkerType__s_getInstance_1__hO l_profileNode))
+                  (set! l_genericProfileDataWorkerType (GenericProfileDataWorkerType__s_getInstance_1__hO__xNode l_profileNode))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -111,7 +111,7 @@
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_add_1__hO (GenericProfile__uget_vector this) l_genericProfileDataWorkerType))
+                      (ignore (jm_add_1__hO__xGenericProfileDataWorkerType (GenericProfile__uget_vector this) l_genericProfileDataWorkerType))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -193,13 +193,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GenericProfile__m_add_1__pO (Fn [Long Long] Long) "GenericProfile__m_add_1__pO")
-(defn GenericProfile__m_add_1__pO [this p_genericProfileDataWorkerType]
+(register GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType (Fn [Long Long] Long) "GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType")
+(defn GenericProfile__m_add_1__pO__xGenericProfileDataWorkerType [this p_genericProfileDataWorkerType]
   (let-do [l_genericProfileDataWorkerType 0l jret 0l jx 0l]
     (set! l_genericProfileDataWorkerType p_genericProfileDataWorkerType)
-    (when (jt (jnot (jm_contains_1__hO (GenericProfile__uget_vector this) l_genericProfileDataWorkerType)))
+    (when (jt (jnot (jm_contains_1__hO__xGenericProfileDataWorkerType (GenericProfile__uget_vector this) l_genericProfileDataWorkerType)))
       (do
-        (ignore (jm_add_1__hO (GenericProfile__uget_vector this) l_genericProfileDataWorkerType))
+        (ignore (jm_add_1__hO__xGenericProfileDataWorkerType (GenericProfile__uget_vector this) l_genericProfileDataWorkerType))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -209,11 +209,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GenericProfile__m_remove_1__pO (Fn [Long Long] Long) "GenericProfile__m_remove_1__pO")
-(defn GenericProfile__m_remove_1__pO [this p_genericProfileDataWorkerType]
+(register GenericProfile__m_remove_1__pO__xGenericProfileDataWorkerType (Fn [Long Long] Long) "GenericProfile__m_remove_1__pO__xGenericProfileDataWorkerType")
+(defn GenericProfile__m_remove_1__pO__xGenericProfileDataWorkerType [this p_genericProfileDataWorkerType]
   (let-do [l_genericProfileDataWorkerType 0l jret 0l jx 0l]
     (set! l_genericProfileDataWorkerType p_genericProfileDataWorkerType)
-    (ignore (jm_remove_1__hO (GenericProfile__uget_vector this) l_genericProfileDataWorkerType))
+    (ignore (jm_remove_1__hO__xGenericProfileDataWorkerType (GenericProfile__uget_vector this) l_genericProfileDataWorkerType))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -223,11 +223,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GenericProfile__m_toXmlNode_1__pO (Fn [Long Long] Long) "GenericProfile__m_toXmlNode_1__pO")
-(defn GenericProfile__m_toXmlNode_1__pO [this p_document]
-  (let-do [l_document 0l l_node 0l l_size 0l l_index 0l jfirst_N71978 false l_genericProfileDataWorkerType 0l jret 0l jx 0l]
+(register GenericProfile__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "GenericProfile__m_toXmlNode_1__pO__xDocument")
+(defn GenericProfile__m_toXmlNode_1__pO__xDocument [this p_document]
+  (let-do [l_document 0l l_node 0l l_size 0l l_index 0l jfirst_N73335 false l_genericProfileDataWorkerType 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_node (ModDomHelper__s_createTextNode_3__hOSS l_document (GenericProfileData__sget_NAME) (GenericProfile__uget_name this)))
+    (set! l_node (ModDomHelper__s_createTextNode_3__hOSS__xDocument_String_String l_document (GenericProfileData__sget_NAME) (GenericProfile__uget_name this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -242,12 +242,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71978 true)
+        (set! jfirst_N73335 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71978)
+            (when (not jfirst_N73335)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71978 false)
+            (set! jfirst_N73335 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -257,7 +257,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO l_genericProfileDataWorkerType l_document)))
+                (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO__xDocument l_genericProfileDataWorkerType l_document)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -300,8 +300,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GenericProfile__m_setGenericProfileActions_1__pO (Fn [Long Long] Long) "GenericProfile__m_setGenericProfileActions_1__pO")
-(defn GenericProfile__m_setGenericProfileActions_1__pO [this p_genericProfileActions]
+(register GenericProfile__m_setGenericProfileActions_1__pO__xGenericProfileActions (Fn [Long Long] Long) "GenericProfile__m_setGenericProfileActions_1__pO__xGenericProfileActions")
+(defn GenericProfile__m_setGenericProfileActions_1__pO__xGenericProfileActions [this p_genericProfileActions]
   (let-do [l_genericProfileActions 0l]
     (set! l_genericProfileActions p_genericProfileActions)
     (ignore (GenericProfile__uset_genericProfileActions this l_genericProfileActions))

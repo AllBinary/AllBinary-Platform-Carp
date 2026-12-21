@@ -27,7 +27,8 @@
 (defn InGameOptionsFormFactory__sset_instance [v]
   (do
     (ignore (InGameOptionsFormFactory__clinit))
-    (set! InGameOptionsFormFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InGameOptionsFormFactory__sv_instance v))
     v))
 (register InGameOptionsFormFactory__clinit (Fn [] Long) "InGameOptionsFormFactory__clinit")
 (defn InGameOptionsFormFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InGameOptionsFormFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! InGameOptionsFormFactory__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InGameOptionsFormFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -112,8 +113,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InGameOptionsFormFactory__m_init_5__pOOSOO (Fn [Long Long Long Long Long Long] Long) "InGameOptionsFormFactory__m_init_5__pOOSOO")
-(defn InGameOptionsFormFactory__m_init_5__pOOSOO [this p_commandListener p_initInterface p_title p_backgrounBasicColor p_foregroundBasicColor]
+(register InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor (Fn [Long Long Long Long Long Long] Long) "InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor")
+(defn InGameOptionsFormFactory__m_init_5__pOOSOO__xCommandListener_Init_String_BasicColor_BasicColor [this p_commandListener p_initInterface p_title p_backgrounBasicColor p_foregroundBasicColor]
   (let-do [l_commandListener 0l l_initInterface 0l l_title 0l l_backgrounBasicColor 0l l_foregroundBasicColor 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_commandListener p_commandListener)
     (set! l_initInterface p_initInterface)

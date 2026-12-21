@@ -13,7 +13,8 @@
 (defn GameMidletStateFactory__sset_INSTANCE [v]
   (do
     (ignore (GameMidletStateFactory__clinit))
-    (set! GameMidletStateFactory__sv_INSTANCE v)
+    (when (Long.= jexc 0l)
+      (set! GameMidletStateFactory__sv_INSTANCE v))
     v))
 (register GameMidletStateFactory__clinit (Fn [] Long) "GameMidletStateFactory__clinit")
 (defn GameMidletStateFactory__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! GameMidletStateFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameMidletStateFactory__sv_INSTANCE (GameMidletStateFactory__new_0))
+        (let [jo1 (GameMidletStateFactory__new_0)] (when (Long.= jexc 0l) (set! GameMidletStateFactory__sv_INSTANCE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -100,11 +101,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameMidletStateFactory__m_setCurrentGameState_1__pO (Fn [Long Long] Long) "GameMidletStateFactory__m_setCurrentGameState_1__pO")
-(defn GameMidletStateFactory__m_setCurrentGameState_1__pO [this p_currentGameState]
+(register GameMidletStateFactory__m_setCurrentGameState_1__pO__xGameState (Fn [Long Long] Long) "GameMidletStateFactory__m_setCurrentGameState_1__pO__xGameState")
+(defn GameMidletStateFactory__m_setCurrentGameState_1__pO__xGameState [this p_currentGameState]
   (let-do [l_currentGameState 0l jret 0l jx 0l]
     (set! l_currentGameState p_currentGameState)
-    (ignore (jm_putF_3__hSOS (GameMidletStateFactory__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_CURRENT (CommonLabels__s_getInstance_0))) (jr_str " GameState: ")) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_currentGameState))) this (jr_str "setCurrentGameState")))
+    (ignore (jm_putF_3__hSOS (GameMidletStateFactory__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_CURRENT (CommonLabels__s_getInstance_0))) (jr_str " GameState: ")) (jm_toString_1__hO__xGameState (StringUtil__s_getInstance_0) l_currentGameState))) this (jr_str "setCurrentGameState")))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

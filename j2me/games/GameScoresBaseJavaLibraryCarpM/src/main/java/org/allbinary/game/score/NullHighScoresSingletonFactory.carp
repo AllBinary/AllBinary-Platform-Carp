@@ -26,7 +26,8 @@
 (defn NullHighScoresSingletonFactory__sset_SINGLETON [v]
   (do
     (ignore (NullHighScoresSingletonFactory__clinit))
-    (set! NullHighScoresSingletonFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NullHighScoresSingletonFactory__sv_SINGLETON v))
     v))
 (register NullHighScoresSingletonFactory__clinit (Fn [] Long) "NullHighScoresSingletonFactory__clinit")
 (defn NullHighScoresSingletonFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullHighScoresSingletonFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullHighScoresSingletonFactory__sv_SINGLETON (HighScores__new_3 (jgetf_LOADING (CommonStrings__s_getInstance_0)) (jr_str "High Scores Not Loaded") (jgetf_PERIODS (CommonStrings__s_getInstance_0))))
+        (let [jo1 (HighScores__new_3 (jgetf_LOADING (CommonStrings__s_getInstance_0)) (jr_str "High Scores Not Loaded") (jgetf_PERIODS (CommonStrings__s_getInstance_0)))] (when (Long.= jexc 0l) (set! NullHighScoresSingletonFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

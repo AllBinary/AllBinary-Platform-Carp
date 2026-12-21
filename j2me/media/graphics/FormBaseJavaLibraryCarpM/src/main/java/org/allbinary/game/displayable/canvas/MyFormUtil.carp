@@ -27,7 +27,8 @@
 (defn MyFormUtil__sset_instance [v]
   (do
     (ignore (MyFormUtil__clinit))
-    (set! MyFormUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MyFormUtil__sv_instance v))
     v))
 (register MyFormUtil__clinit (Fn [] Long) "MyFormUtil__clinit")
 (defn MyFormUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! MyFormUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! MyFormUtil__sv_instance (MyFormUtil__new_0))
+        (let [jo1 (MyFormUtil__new_0)] (when (Long.= jexc 0l) (set! MyFormUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +111,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFormUtil__m_updateMeasurement_1__pO (Fn [Long Long] Long) "MyFormUtil__m_updateMeasurement_1__pO")
-(defn MyFormUtil__m_updateMeasurement_1__pO [this p_graphics]
+(register MyFormUtil__m_updateMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "MyFormUtil__m_updateMeasurement_1__pO__xGraphics")
+(defn MyFormUtil__m_updateMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_font 0l l_displayInfo 0l l_features 0l l_isOpenGL 0l l_TOTAL_CHAR_WIDTH 0l l_width 0l l_pointFactory 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_font (jm_getFont_0 l_graphics))
@@ -149,7 +150,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_width (MyFontProcessor__s_defaultStringWidth_2__hOI l_font l_TOTAL_CHAR_WIDTH))
+        (set! l_width (MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int l_font l_TOTAL_CHAR_WIDTH))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

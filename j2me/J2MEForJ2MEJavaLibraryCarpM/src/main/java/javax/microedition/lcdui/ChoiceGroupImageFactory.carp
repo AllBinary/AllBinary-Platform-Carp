@@ -27,7 +27,8 @@
 (defn ChoiceGroupImageFactory__sset_instance [v]
   (do
     (ignore (ChoiceGroupImageFactory__clinit))
-    (set! ChoiceGroupImageFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ChoiceGroupImageFactory__sv_instance v))
     v))
 (register ChoiceGroupImageFactory__clinit (Fn [] Long) "ChoiceGroupImageFactory__clinit")
 (defn ChoiceGroupImageFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ChoiceGroupImageFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ChoiceGroupImageFactory__sv_instance (ChoiceGroupImageFactory__new_0))
+        (let [jo1 (ChoiceGroupImageFactory__new_0)] (when (Long.= jexc 0l) (set! ChoiceGroupImageFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -696,8 +697,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ChoiceGroupImageFactory__m_init_1__pA (Fn [Long Long] Long) "ChoiceGroupImageFactory__m_init_1__pA")
-(defn ChoiceGroupImageFactory__m_init_1__pA [this p_imageArray]
+(register ChoiceGroupImageFactory__m_init_1__pA__xImageA (Fn [Long Long] Long) "ChoiceGroupImageFactory__m_init_1__pA__xImageA")
+(defn ChoiceGroupImageFactory__m_init_1__pA__xImageA [this p_imageArray]
   (let-do [l_imageArray 0l jret 0l jx 0l]
     (set! l_imageArray p_imageArray)
     (ignore (ChoiceGroupImageFactory__uset_imgMultiOff this (jr_aget l_imageArray 0l)))

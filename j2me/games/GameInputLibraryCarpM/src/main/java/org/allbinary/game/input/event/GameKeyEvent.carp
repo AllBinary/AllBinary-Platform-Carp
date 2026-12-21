@@ -27,7 +27,8 @@
 (defn GameKeyEvent__sset_NONE [v]
   (do
     (ignore (GameKeyEvent__clinit))
-    (set! GameKeyEvent__sv_NONE v)
+    (when (Long.= jexc 0l)
+      (set! GameKeyEvent__sv_NONE v))
     v))
 (register GameKeyEvent__clinit (Fn [] Long) "GameKeyEvent__clinit")
 (defn GameKeyEvent__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameKeyEvent__sinit 1l)
         (ignore (AllBinaryEventObject__clinit))
-        (set! GameKeyEvent__sv_NONE (GameKeyEvent__new_6 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)) -1l -1l -1l -1l 0l))
+        (let [jo1 (GameKeyEvent__new_6 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)) -1l -1l -1l -1l 0l)] (when (Long.= jexc 0l) (set! GameKeyEvent__sv_NONE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -119,11 +120,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GameKeyEvent__m_init_1__pO (Fn [Long Long] Long) "GameKeyEvent__m_init_1__pO")
-(defn GameKeyEvent__m_init_1__pO [this p_anyType]
+(register GameKeyEvent__m_init_1__pO__xAny (Fn [Long Long] Long) "GameKeyEvent__m_init_1__pO__xAny")
+(defn GameKeyEvent__m_init_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
-    (ignore (jm_setSource_1__hO this l_anyType))
+    (ignore (jm_setSource_1__hO__xAny this l_anyType))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

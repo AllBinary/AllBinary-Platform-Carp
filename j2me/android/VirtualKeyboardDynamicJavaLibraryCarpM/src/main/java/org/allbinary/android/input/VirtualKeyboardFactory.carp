@@ -26,7 +26,8 @@
 (defn VirtualKeyboardFactory__sset_virtualKeyboard [v]
   (do
     (ignore (VirtualKeyboardFactory__clinit))
-    (set! VirtualKeyboardFactory__sv_virtualKeyboard v)
+    (when (Long.= jexc 0l)
+      (set! VirtualKeyboardFactory__sv_virtualKeyboard v))
     v))
 (register VirtualKeyboardFactory__clinit (Fn [] Long) "VirtualKeyboardFactory__clinit")
 (defn VirtualKeyboardFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! VirtualKeyboardFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! VirtualKeyboardFactory__sv_virtualKeyboard (VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD))
+        (let [jo1 (VirtualKeyboard__sget_NULL_VIRTUAL_KEYBOARD)] (when (Long.= jexc 0l) (set! VirtualKeyboardFactory__sv_virtualKeyboard jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

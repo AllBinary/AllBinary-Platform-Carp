@@ -27,7 +27,8 @@
 (defn CollidableCompositeLayer__sset_NULL_COLLIDABLE_COMPOSITE_LAYER [v]
   (do
     (ignore (CollidableCompositeLayer__clinit))
-    (set! CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER v)
+    (when (Long.= jexc 0l)
+      (set! CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER v))
     v))
 (register CollidableCompositeLayer__clinit (Fn [] Long) "CollidableCompositeLayer__clinit")
 (defn CollidableCompositeLayer__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CollidableCompositeLayer__sinit 1l)
         (ignore (AllBinaryGameLayer__clinit))
-        (set! CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! CollidableCompositeLayer__sv_NULL_COLLIDABLE_COMPOSITE_LAYER jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -146,8 +147,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableCompositeLayer__m_setCollidableInferface_1__pO (Fn [Long Long] Long) "CollidableCompositeLayer__m_setCollidableInferface_1__pO")
-(defn CollidableCompositeLayer__m_setCollidableInferface_1__pO [this p_collidableInferface]
+(register CollidableCompositeLayer__m_setCollidableInferface_1__pO__xCollidableBaseBehavior (Fn [Long Long] Long) "CollidableCompositeLayer__m_setCollidableInferface_1__pO__xCollidableBaseBehavior")
+(defn CollidableCompositeLayer__m_setCollidableInferface_1__pO__xCollidableBaseBehavior [this p_collidableInferface]
   (let-do [l_collidableInferface 0l]
     (set! l_collidableInferface p_collidableInferface)
     (ignore (CollidableCompositeLayer__uset_collidableInferface this l_collidableInferface))
@@ -162,8 +163,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableCompositeLayer__m_toStringAppend_1__pO (Fn [Long Long] Long) "CollidableCompositeLayer__m_toStringAppend_1__pO")
-(defn CollidableCompositeLayer__m_toStringAppend_1__pO [this p_stringBuffer]
+(register CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker (Fn [Long Long] Long) "CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker")
+(defn CollidableCompositeLayer__m_toStringAppend_1__pO__xStringMaker [this p_stringBuffer]
   (let-do [l_stringBuffer 0l l_commonSeps 0l jret 0l jx 0l]
     (set! l_stringBuffer p_stringBuffer)
     (set! l_commonSeps (CommonSeps__s_getInstance_0))
@@ -173,7 +174,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (AllBinaryGameLayer__m_toStringAppend_1__hO this l_stringBuffer))
+        (ignore (AllBinaryGameLayer__m_toStringAppend_1__hO__xStringMaker this l_stringBuffer))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -207,7 +208,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_toStringAppend_1__hO this l_stringBuffer))
+        (ignore (jm_toStringAppend_1__hO__xStringMaker this l_stringBuffer))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

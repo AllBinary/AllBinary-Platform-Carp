@@ -80,9 +80,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register FlockingAI__m_processAI_1__pO (Fn [Long Long] Long) "FlockingAI__m_processAI_1__pO")
-(defn FlockingAI__m_processAI_1__pO [this p_allBinaryLayerManager]
-  (let-do [l_allBinaryLayerManager 0l l_maxDistance 0l l_farAllbinaryLayer 0l l_groupLayerManagerListener 0l l_list 0l l_size 0l l_allBinaryLayer 0l l_ownerLayerInterface 0l l_index 0l jfirst_N80771 false l_distance 0l jret 0l jx 0l]
+(register FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager")
+(defn FlockingAI__m_processAI_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
+  (let-do [l_allBinaryLayerManager 0l l_maxDistance 0l l_farAllbinaryLayer 0l l_groupLayerManagerListener 0l l_list 0l l_size 0l l_allBinaryLayer 0l l_ownerLayerInterface 0l l_index 0l jfirst_N80913 false l_distance 0l jret 0l jx 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (set! l_maxDistance 0l)
     (set! l_farAllbinaryLayer (AllBinaryLayer__sget_NULL_ALLBINARY_LAYER))
@@ -110,23 +110,23 @@
         (set! l_allBinaryLayer 0l)
         (set! l_ownerLayerInterface 0l)
         (set! l_index 0l)
-        (set! jfirst_N80771 true)
+        (set! jfirst_N80913 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N80771)
+            (when (not jfirst_N80913)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N80771 false)
+            (set! jfirst_N80913 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_allBinaryLayer (jm_get_1__hI l_list l_index))
+                (let [jo1 (jm_get_1__hI l_list l_index)] (when (Long.= jexc 0l) (set! l_allBinaryLayer jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (when (jt (jb (not (Long.= (jm_getType_0 l_allBinaryLayer) (WeaponLayer__s_getStaticType_0)))))
                 (do
-                  (set! l_distance (jm_getXYDistance_1__hO this l_allBinaryLayer))
+                  (set! l_distance (jm_getXYDistance_1__hO__xAllBinaryLayer this l_allBinaryLayer))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -145,7 +145,7 @@
       (when (jt (jb (Long.> l_maxDistance (FlockingAI__uget_allowedDistance this))))
         (when (jt (jb (not (Long.= l_farAllbinaryLayer (AllBinaryLayer__sget_NULL_ALLBINARY_LAYER)))))
           (do
-            (set! l_ownerLayerInterface (jm_getOwnerLayerInterface_0 this))
+            (let [jo2 (jm_getOwnerLayerInterface_0 this)] (when (Long.= jexc 0l) (set! l_ownerLayerInterface jo2)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -153,28 +153,28 @@
             (when (Long.= jx 0l)
               (if (jt (jb (Long.< (jm_getXP_0 l_farAllbinaryLayer) (jm_getXP_0 l_ownerLayerInterface))))
                 (do
-                  (ignore (jm_processKeyAI_1__hU this (Canvas__sget_LEFT)))
+                  (ignore (jm_processKeyAI_1__hI this (Canvas__sget_LEFT)))
                   (when (not (Long.= jexc 0l))
                     (do
                       (set! jret 0l)
                       (set! jx 1l))))
                 (if (jt (jb (Long.> (jm_getXP_0 l_farAllbinaryLayer) (jm_getXP_0 l_ownerLayerInterface))))
                   (do
-                    (ignore (jm_processKeyAI_1__hU this (Canvas__sget_RIGHT)))
+                    (ignore (jm_processKeyAI_1__hI this (Canvas__sget_RIGHT)))
                     (when (not (Long.= jexc 0l))
                       (do
                         (set! jret 0l)
                         (set! jx 1l))))
                   (if (jt (jb (Long.> (jm_getYP_0 l_farAllbinaryLayer) (jm_getYP_0 l_ownerLayerInterface))))
                     (do
-                      (ignore (jm_processKeyAI_1__hU this (Canvas__sget_UP)))
+                      (ignore (jm_processKeyAI_1__hI this (Canvas__sget_UP)))
                       (when (not (Long.= jexc 0l))
                         (do
                           (set! jret 0l)
                           (set! jx 1l))))
                     (when (jt (jb (Long.< (jm_getYP_0 l_farAllbinaryLayer) (jm_getYP_0 l_ownerLayerInterface))))
                       (do
-                        (ignore (jm_processKeyAI_1__hU this (Canvas__sget_DOWN)))
+                        (ignore (jm_processKeyAI_1__hI this (Canvas__sget_DOWN)))
                         (when (not (Long.= jexc 0l))
                           (do
                             (set! jret 0l)
@@ -184,8 +184,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FlockingAI__m_getXYDistance_1__pO (Fn [Long Long] Long) "FlockingAI__m_getXYDistance_1__pO")
-(defn FlockingAI__m_getXYDistance_1__pO [this p_allBinaryLayer]
+(register FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer (Fn [Long Long] Long) "FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer")
+(defn FlockingAI__m_getXYDistance_1__pO__xAllBinaryLayer [this p_allBinaryLayer]
   (let-do [l_allBinaryLayer 0l l_ownerLayerInterface 0l l_xTotalDistance 0l l_yTotalDistance 0l l_mathUtil 0l l_totalDistance 0l jret 0l jx 0l]
     (set! l_allBinaryLayer p_allBinaryLayer)
     (set! l_ownerLayerInterface (jm_getOwnerLayerInterface_0 this))

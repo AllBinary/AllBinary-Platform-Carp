@@ -26,7 +26,8 @@
 (defn RaceTrackGameFeature__sset_MINI_MAP [v]
   (do
     (ignore (RaceTrackGameFeature__clinit))
-    (set! RaceTrackGameFeature__sv_MINI_MAP v)
+    (when (Long.= jexc 0l)
+      (set! RaceTrackGameFeature__sv_MINI_MAP v))
     v))
 (def RaceTrackGameFeature__sv_AUTO_FINISH_AI 0l)
 (register RaceTrackGameFeature__sget_AUTO_FINISH_AI (Fn [] Long) "RaceTrackGameFeature__sget_AUTO_FINISH_AI")
@@ -38,7 +39,8 @@
 (defn RaceTrackGameFeature__sset_AUTO_FINISH_AI [v]
   (do
     (ignore (RaceTrackGameFeature__clinit))
-    (set! RaceTrackGameFeature__sv_AUTO_FINISH_AI v)
+    (when (Long.= jexc 0l)
+      (set! RaceTrackGameFeature__sv_AUTO_FINISH_AI v))
     v))
 (register RaceTrackGameFeature__clinit (Fn [] Long) "RaceTrackGameFeature__clinit")
 (defn RaceTrackGameFeature__clinit []
@@ -51,8 +53,8 @@
       (do
         (set! RaceTrackGameFeature__sinit 1l)
         (ignore (GameFeature__clinit))
-        (set! RaceTrackGameFeature__sv_MINI_MAP (RaceTrackGameFeature__new_1 (jr_str "Mini Map")))
-        (set! RaceTrackGameFeature__sv_AUTO_FINISH_AI (RaceTrackGameFeature__new_1 (jr_str "Auto Finish AI")))
+        (let [jo1 (RaceTrackGameFeature__new_1 (jr_str "Mini Map"))] (when (Long.= jexc 0l) (set! RaceTrackGameFeature__sv_MINI_MAP jo1)))
+        (let [jo2 (RaceTrackGameFeature__new_1 (jr_str "Auto Finish AI"))] (when (Long.= jexc 0l) (set! RaceTrackGameFeature__sv_AUTO_FINISH_AI jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

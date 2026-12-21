@@ -26,7 +26,8 @@
 (defn VectorUtil__sset_instance [v]
   (do
     (ignore (VectorUtil__clinit))
-    (set! VectorUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! VectorUtil__sv_instance v))
     v))
 (register VectorUtil__clinit (Fn [] Long) "VectorUtil__clinit")
 (defn VectorUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! VectorUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! VectorUtil__sv_instance (VectorUtil__new_0))
+        (let [jo1 (VectorUtil__new_0)] (when (Long.= jexc 0l) (set! VectorUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorUtil__m_getSize_1__pO (Fn [Long Long] Long) "VectorUtil__m_getSize_1__pO")
-(defn VectorUtil__m_getSize_1__pO [this p_anyType]
+(register VectorUtil__m_getSize_1__pO__xAny (Fn [Long Long] Long) "VectorUtil__m_getSize_1__pO__xAny")
+(defn VectorUtil__m_getSize_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l l_vector 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! l_vector l_anyType)
@@ -97,8 +98,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorUtil__m_elementAt_2__pOI (Fn [Long Long Long] Long) "VectorUtil__m_elementAt_2__pOI")
-(defn VectorUtil__m_elementAt_2__pOI [this p_anyType p_index]
+(register VectorUtil__m_elementAt_2__pOI__xAny_int (Fn [Long Long Long] Long) "VectorUtil__m_elementAt_2__pOI__xAny_int")
+(defn VectorUtil__m_elementAt_2__pOI__xAny_int [this p_anyType p_index]
   (let-do [l_anyType 0l l_index 0l l_vector 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! l_index p_index)

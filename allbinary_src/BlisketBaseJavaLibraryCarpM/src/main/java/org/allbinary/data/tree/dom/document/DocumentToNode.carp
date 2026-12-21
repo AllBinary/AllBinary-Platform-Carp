@@ -26,7 +26,8 @@
 (defn DocumentToNode__sset_XMLROOT [v]
   (do
     (ignore (DocumentToNode__clinit))
-    (set! DocumentToNode__sv_XMLROOT v)
+    (when (Long.= jexc 0l)
+      (set! DocumentToNode__sv_XMLROOT v))
     v))
 (def DocumentToNode__sv_XMLROOTSTART 0l)
 (register DocumentToNode__sget_XMLROOTSTART (Fn [] Long) "DocumentToNode__sget_XMLROOTSTART")
@@ -38,7 +39,8 @@
 (defn DocumentToNode__sset_XMLROOTSTART [v]
   (do
     (ignore (DocumentToNode__clinit))
-    (set! DocumentToNode__sv_XMLROOTSTART v)
+    (when (Long.= jexc 0l)
+      (set! DocumentToNode__sv_XMLROOTSTART v))
     v))
 (def DocumentToNode__sv_XMLROOTEND 0l)
 (register DocumentToNode__sget_XMLROOTEND (Fn [] Long) "DocumentToNode__sget_XMLROOTEND")
@@ -50,7 +52,8 @@
 (defn DocumentToNode__sset_XMLROOTEND [v]
   (do
     (ignore (DocumentToNode__clinit))
-    (set! DocumentToNode__sv_XMLROOTEND v)
+    (when (Long.= jexc 0l)
+      (set! DocumentToNode__sv_XMLROOTEND v))
     v))
 (def DocumentToNode__sv_XMLJSPROOTSTART 0l)
 (register DocumentToNode__sget_XMLJSPROOTSTART (Fn [] Long) "DocumentToNode__sget_XMLJSPROOTSTART")
@@ -62,7 +65,8 @@
 (defn DocumentToNode__sset_XMLJSPROOTSTART [v]
   (do
     (ignore (DocumentToNode__clinit))
-    (set! DocumentToNode__sv_XMLJSPROOTSTART v)
+    (when (Long.= jexc 0l)
+      (set! DocumentToNode__sv_XMLJSPROOTSTART v))
     v))
 (def DocumentToNode__sv_XMLEND 0l)
 (register DocumentToNode__sget_XMLEND (Fn [] Long) "DocumentToNode__sget_XMLEND")
@@ -74,7 +78,8 @@
 (defn DocumentToNode__sset_XMLEND [v]
   (do
     (ignore (DocumentToNode__clinit))
-    (set! DocumentToNode__sv_XMLEND v)
+    (when (Long.= jexc 0l)
+      (set! DocumentToNode__sv_XMLEND v))
     v))
 (def DocumentToNode__sv_XMLJSPROOTENDSTART 0l)
 (register DocumentToNode__sget_XMLJSPROOTENDSTART (Fn [] Long) "DocumentToNode__sget_XMLJSPROOTENDSTART")
@@ -86,7 +91,8 @@
 (defn DocumentToNode__sset_XMLJSPROOTENDSTART [v]
   (do
     (ignore (DocumentToNode__clinit))
-    (set! DocumentToNode__sv_XMLJSPROOTENDSTART v)
+    (when (Long.= jexc 0l)
+      (set! DocumentToNode__sv_XMLJSPROOTENDSTART v))
     v))
 (register DocumentToNode__clinit (Fn [] Long) "DocumentToNode__clinit")
 (defn DocumentToNode__clinit []
@@ -145,14 +151,14 @@
   (let-do [l_documentString 0l l_replaceXmlRoot 0l jret 0l jx 0l]
     (ignore (DocumentToNode__clinit))
     (set! l_documentString p_documentString)
-    (set! l_documentString (DocumentToNode__s_remove_3__hSSS l_documentString (DocumentToNode__sget_XMLJSPROOTSTART) (DocumentToNode__sget_XMLEND)))
+    (let [jo1 (DocumentToNode__s_remove_3__hSSS l_documentString (DocumentToNode__sget_XMLJSPROOTSTART) (DocumentToNode__sget_XMLEND))] (when (Long.= jexc 0l) (set! l_documentString jo1)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_documentString (DocumentToNode__s_remove_3__hSSS l_documentString (DocumentToNode__sget_XMLJSPROOTENDSTART) (DocumentToNode__sget_XMLEND)))
+        (let [jo2 (DocumentToNode__s_remove_3__hSSS l_documentString (DocumentToNode__sget_XMLJSPROOTENDSTART) (DocumentToNode__sget_XMLEND))] (when (Long.= jexc 0l) (set! l_documentString jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -193,7 +199,7 @@
     (set! l_start p_start)
     (set! l_end p_end)
     (set! l_startIndex 0l)
-    (while (and (Long.= jx 0l) (jt (jb (not (Long.= (do (set! l_startIndex (jm_indexOf_1__hS l_documentString l_start)) l_startIndex) -1l)))))
+    (while (and (Long.= jx 0l) (jt (jb (not (Long.= (let [jo1 (jm_indexOf_1__hS l_documentString l_start)] (do (when (Long.= jexc 0l) (set! l_startIndex jo1)) l_startIndex)) -1l)))) (Long.= jexc 0l))
       (when (jt (jb (not (Long.< l_startIndex 0l))))
         (do
           (set! l_endIndex (jm_indexOf_2__hSI l_documentString l_end l_startIndex))

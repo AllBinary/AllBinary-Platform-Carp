@@ -27,7 +27,8 @@
 (defn PartnerIdentifierFileUtil__sset_instance [v]
   (do
     (ignore (PartnerIdentifierFileUtil__clinit))
-    (set! PartnerIdentifierFileUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PartnerIdentifierFileUtil__sv_instance v))
     v))
 (register PartnerIdentifierFileUtil__clinit (Fn [] Long) "PartnerIdentifierFileUtil__clinit")
 (defn PartnerIdentifierFileUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PartnerIdentifierFileUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! PartnerIdentifierFileUtil__sv_instance (PartnerIdentifierFileUtil__new_0))
+        (let [jo1 (PartnerIdentifierFileUtil__new_0)] (when (Long.= jexc 0l) (set! PartnerIdentifierFileUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -128,7 +129,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_size (jm_read_1__hA l_inputStreamReader l_chars))
+            (set! l_size (jm_read_1__hA__xcharA l_inputStreamReader l_chars))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -139,7 +140,7 @@
         (when (Long.= jx 0l)
           (when (jt (jb (Long.> l_size 0l)))
             (do
-              (set! l_partnerString (jr_newString3 l_chars 0l l_size))
+              (let [jo1 (jr_newString3 l_chars 0l l_size)] (when (Long.= jexc 0l) (set! l_partnerString jo1)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))
         (when (Long.= jx 0l)

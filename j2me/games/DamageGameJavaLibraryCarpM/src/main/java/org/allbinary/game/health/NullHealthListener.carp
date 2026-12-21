@@ -26,7 +26,8 @@
 (defn NullHealthListener__sset_NULL_HEALTH_LISTENER [v]
   (do
     (ignore (NullHealthListener__clinit))
-    (set! NullHealthListener__sv_NULL_HEALTH_LISTENER v)
+    (when (Long.= jexc 0l)
+      (set! NullHealthListener__sv_NULL_HEALTH_LISTENER v))
     v))
 (register NullHealthListener__clinit (Fn [] Long) "NullHealthListener__clinit")
 (defn NullHealthListener__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullHealthListener__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullHealthListener__sv_NULL_HEALTH_LISTENER (NullHealthListener__new_0))
+        (let [jo1 (NullHealthListener__new_0)] (when (Long.= jexc 0l) (set! NullHealthListener__sv_NULL_HEALTH_LISTENER jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

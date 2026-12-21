@@ -27,7 +27,8 @@
 (defn TrueTypeFontUtil__sset_instance [v]
   (do
     (ignore (TrueTypeFontUtil__clinit))
-    (set! TrueTypeFontUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TrueTypeFontUtil__sv_instance v))
     v))
 (register TrueTypeFontUtil__clinit (Fn [] Long) "TrueTypeFontUtil__clinit")
 (defn TrueTypeFontUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TrueTypeFontUtil__sinit 1l)
         (ignore (TrueTypeFontUtilBase__clinit))
-        (set! TrueTypeFontUtil__sv_instance (TrueTypeFontUtil__new_0))
+        (let [jo1 (TrueTypeFontUtil__new_0)] (when (Long.= jexc 0l) (set! TrueTypeFontUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -125,8 +126,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TrueTypeFontUtil__m_getFontBitmap_4__pSIIO (Fn [Long Long Long Long Long] Long) "TrueTypeFontUtil__m_getFontBitmap_4__pSIIO")
-(defn TrueTypeFontUtil__m_getFontBitmap_4__pSIIO [this p_filename p_fontSize p_cellSize p_basicColor]
+(register TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor (Fn [Long Long Long Long Long] Long) "TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor")
+(defn TrueTypeFontUtil__m_getFontBitmap_4__pSIIO__xString_int_int_BasicColor [this p_filename p_fontSize p_cellSize p_basicColor]
   (let-do [l_filename 0l l_fontSize 0l l_cellSize 0l l_basicColor 0l jret 0l jx 0l]
     (set! l_filename p_filename)
     (set! l_fontSize p_fontSize)
@@ -145,8 +146,8 @@
 (register TrueTypeFontUtil__m_saveFontAtlasAsFile_0 (Fn [Long] Long) "TrueTypeFontUtil__m_saveFontAtlasAsFile_0")
 (defn TrueTypeFontUtil__m_saveFontAtlasAsFile_0 [this]
   0l)
-(register TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO (Fn [Long Long Long Long Long] Long) "TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO")
-(defn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO [this p_gl p_filename p_cellSize p_basicColor]
+(register TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor (Fn [Long Long Long Long Long] Long) "TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor")
+(defn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor [this p_gl p_filename p_cellSize p_basicColor]
   (let-do [l_gl 0l l_filename 0l l_cellSize 0l l_basicColor 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_filename p_filename)

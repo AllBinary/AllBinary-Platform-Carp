@@ -26,7 +26,8 @@
 (defn PropertyInitUtil__sset_instance [v]
   (do
     (ignore (PropertyInitUtil__clinit))
-    (set! PropertyInitUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PropertyInitUtil__sv_instance v))
     v))
 (register PropertyInitUtil__clinit (Fn [] Long) "PropertyInitUtil__clinit")
 (defn PropertyInitUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! PropertyInitUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! PropertyInitUtil__sv_instance (PropertyInitUtil__new_0))
+        (let [jo1 (PropertyInitUtil__new_0)] (when (Long.= jexc 0l) (set! PropertyInitUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -93,7 +94,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_putF_3__hSOS l_logUtil (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jr_str "PropertyInitUtil: ")) l_value)) l_logUtil (jgetf_CONSTRUCTOR l_commonStrings)))
+        (ignore (jm_putF_3__hSOS__xString_LogUtil_String l_logUtil (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jr_str "PropertyInitUtil: ")) l_value)) l_logUtil (jgetf_CONSTRUCTOR l_commonStrings)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

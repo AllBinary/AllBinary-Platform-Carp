@@ -27,7 +27,8 @@
 (defn Orientation__sset_NONE [v]
   (do
     (ignore (Orientation__clinit))
-    (set! Orientation__sv_NONE v)
+    (when (Long.= jexc 0l)
+      (set! Orientation__sv_NONE v))
     v))
 (def Orientation__sv_SINGLETON 0l)
 (register Orientation__sget_SINGLETON (Fn [] Long) "Orientation__sget_SINGLETON")
@@ -39,7 +40,8 @@
 (defn Orientation__sset_SINGLETON [v]
   (do
     (ignore (Orientation__clinit))
-    (set! Orientation__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! Orientation__sv_SINGLETON v))
     v))
 (register Orientation__clinit (Fn [] Long) "Orientation__clinit")
 (defn Orientation__clinit []
@@ -52,8 +54,8 @@
       (do
         (set! Orientation__sinit 1l)
         (ignore (Object__clinit))
-        (set! Orientation__sv_NONE (Orientation__new_3 0l 0l 0l))
-        (set! Orientation__sv_SINGLETON (Orientation__new_3 0l 0l 0l))
+        (let [jo1 (Orientation__new_3 0l 0l 0l)] (when (Long.= jexc 0l) (set! Orientation__sv_NONE jo1)))
+        (let [jo2 (Orientation__new_3 0l 0l 0l)] (when (Long.= jexc 0l) (set! Orientation__sv_SINGLETON jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

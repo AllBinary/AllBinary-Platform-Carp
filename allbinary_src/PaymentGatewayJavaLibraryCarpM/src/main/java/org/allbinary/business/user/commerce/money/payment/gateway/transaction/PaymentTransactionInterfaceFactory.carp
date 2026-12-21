@@ -27,7 +27,8 @@
 (defn PaymentTransactionInterfaceFactory__sset_instance [v]
   (do
     (ignore (PaymentTransactionInterfaceFactory__clinit))
-    (set! PaymentTransactionInterfaceFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PaymentTransactionInterfaceFactory__sv_instance v))
     v))
 (register PaymentTransactionInterfaceFactory__clinit (Fn [] Long) "PaymentTransactionInterfaceFactory__clinit")
 (defn PaymentTransactionInterfaceFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PaymentTransactionInterfaceFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PaymentTransactionInterfaceFactory__sv_instance (PaymentTransactionInterfaceFactory__new_0))
+        (let [jo1 (PaymentTransactionInterfaceFactory__new_0)] (when (Long.= jexc 0l) (set! PaymentTransactionInterfaceFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PaymentTransactionInterfaceFactory__m_getInstance_1__pO (Fn [Long Long] Long) "PaymentTransactionInterfaceFactory__m_getInstance_1__pO")
-(defn PaymentTransactionInterfaceFactory__m_getInstance_1__pO [this p_orderReview]
+(register PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory (Fn [Long Long] Long) "PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory")
+(defn PaymentTransactionInterfaceFactory__m_getInstance_1__pO__xOrderHistory [this p_orderReview]
   (let-do [l_orderReview 0l l_gatewayName 0l l_paymentType 0l l_paymentTransactionInterfaceFactoryInterface 0l l_paymentTransactionInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_orderReview p_orderReview)
     (while (Long.= jx 0l)
@@ -119,7 +120,7 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_paymentTransactionInterface (jm_getInstance_1__hO l_paymentTransactionInterfaceFactoryInterface l_orderReview))
+                  (set! l_paymentTransactionInterface (jm_getInstance_1__hO__xOrderHistory l_paymentTransactionInterfaceFactoryInterface l_orderReview))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)

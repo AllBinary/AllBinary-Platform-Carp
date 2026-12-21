@@ -27,7 +27,8 @@
 (defn Initializer__sset_MAXDB [v]
   (do
     (ignore (Initializer__clinit))
-    (set! Initializer__sv_MAXDB v)
+    (when (Long.= jexc 0l)
+      (set! Initializer__sv_MAXDB v))
     v))
 (def Initializer__sv_MAX 0l)
 (register Initializer__sget_MAX (Fn [] Long) "Initializer__sget_MAX")
@@ -39,7 +40,8 @@
 (defn Initializer__sset_MAX [v]
   (do
     (ignore (Initializer__clinit))
-    (set! Initializer__sv_MAX v)
+    (when (Long.= jexc 0l)
+      (set! Initializer__sv_MAX v))
     v))
 (def Initializer__sv_MIN 0l)
 (register Initializer__sget_MIN (Fn [] Long) "Initializer__sget_MIN")
@@ -51,7 +53,8 @@
 (defn Initializer__sset_MIN [v]
   (do
     (ignore (Initializer__clinit))
-    (set! Initializer__sv_MIN v)
+    (when (Long.= jexc 0l)
+      (set! Initializer__sv_MIN v))
     v))
 (def Initializer__sv_MINPASSWORD 0l)
 (register Initializer__sget_MINPASSWORD (Fn [] Long) "Initializer__sget_MINPASSWORD")
@@ -63,7 +66,8 @@
 (defn Initializer__sset_MINPASSWORD [v]
   (do
     (ignore (Initializer__clinit))
-    (set! Initializer__sv_MINPASSWORD v)
+    (when (Long.= jexc 0l)
+      (set! Initializer__sv_MINPASSWORD v))
     v))
 (register Initializer__clinit (Fn [] Long) "Initializer__clinit")
 (defn Initializer__clinit []
@@ -98,7 +102,7 @@
     jret))
 (register Initializer__init_1 (Fn [Long Long] Long) "Initializer__init_1")
 (defn Initializer__init_1 [this p_map]
-  (let-do [l_map 0l l_stringBuffer 0l l_hashMap 0l l_keys 0l l_keyArray 0l l_size 0l l_index 0l jfirst_N72888 false l_key 0l l_values 0l jret 0l jx 0l]
+  (let-do [l_map 0l l_stringBuffer 0l l_hashMap 0l l_keys 0l l_keyArray 0l l_size 0l l_index 0l jfirst_N72967 false l_key 0l l_values 0l jret 0l jx 0l]
     (set! l_map p_map)
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -138,12 +142,12 @@
       (do
         (set! l_size (jr_alen l_keyArray))
         (set! l_index 0l)
-        (set! jfirst_N72888 true)
+        (set! jfirst_N72967 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72888)
+            (when (not jfirst_N72967)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72888 false)
+            (set! jfirst_N72967 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -158,7 +162,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_put_2__hOO l_hashMap (jr_newString1 l_key) (jr_newString1 (jr_aget l_values 0l))))
+                (ignore (jm_put_2__hOO__xString_String l_hashMap (jr_newString1 l_key) (jr_newString1 (jr_aget l_values 0l))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -198,7 +202,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_getFormData_1__hO this l_hashMap))
+        (ignore (jm_getFormData_1__hO__xHashMap this l_hashMap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -235,7 +239,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (Initializer__initFields this))
-        (ignore (jm_getFormData_1__hO this l_initHashMap))
+        (ignore (jm_getFormData_1__hO__xHashMap this l_initHashMap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -260,8 +264,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register Initializer__m_getFormData_1__pO (Fn [Long Long] Long) "Initializer__m_getFormData_1__pO")
-(defn Initializer__m_getFormData_1__pO [this p_hashMap]
+(register Initializer__m_getFormData_1__pO__xHashMap (Fn [Long Long] Long) "Initializer__m_getFormData_1__pO__xHashMap")
+(defn Initializer__m_getFormData_1__pO__xHashMap [this p_hashMap]
   (let-do [l_hashMap 0l l_initializerData 0l l_e 0l jret 0l jx 0l]
     (set! l_hashMap p_hashMap)
     (while (Long.= jx 0l)
@@ -705,7 +709,7 @@
       (when (jt (jnot (jm_isJdbcDriverValid_1__hS this (Initializer__uget_userJdbcDriver this))))
         (do
           (set! l_isJdbcDriversValid 0l)
-          (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_userJdbcDriver this)))))
+          (ignore (jm_append_1__hS l_stringBuffer (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_userJdbcDriver this))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -745,7 +749,7 @@
       (when (jt (jnot (jm_isJdbcDriverValid_1__hS this (Initializer__uget_historyJdbcDriver this))))
         (do
           (set! l_isJdbcDriversValid 0l)
-          (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_historyJdbcDriver this)))))
+          (ignore (jm_append_1__hS l_stringBuffer (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_historyJdbcDriver this))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -778,7 +782,7 @@
       (when (jt (jnot (jm_isJdbcDriverValid_1__hS this (Initializer__uget_logJdbcDriver this))))
         (do
           (set! l_isJdbcDriversValid 0l)
-          (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_logJdbcDriver this)))))
+          (ignore (jm_append_1__hS l_stringBuffer (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_logJdbcDriver this))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -811,7 +815,7 @@
       (when (jt (jnot (jm_isJdbcDriverValid_1__hS this (Initializer__uget_inventoryJdbcDriver this))))
         (do
           (set! l_isJdbcDriversValid 0l)
-          (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_inventoryJdbcDriver this)))))
+          (ignore (jm_append_1__hS l_stringBuffer (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_inventoryJdbcDriver this))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -844,7 +848,7 @@
       (when (jt (jnot (jm_isJdbcDriverValid_1__hS this (Initializer__uget_staticPagesJdbcDriver this))))
         (do
           (set! l_isJdbcDriversValid 0l)
-          (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_staticPagesJdbcDriver this)))))
+          (ignore (jm_append_1__hS l_stringBuffer (jm_getJdbcDriverValidationInfo_1__hS this (Initializer__uget_staticPagesJdbcDriver this))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -876,7 +880,7 @@
     (when (Long.= jx 0l)
       (when (jt (jnot l_isJdbcDriversValid))
         (do
-          (ignore (jm_append_1 l_stringBuffer (jr_strOf (Initializer__u_getJdbcDriverSolutionInfo_0 this))))
+          (ignore (jm_append_1__hS l_stringBuffer (Initializer__u_getJdbcDriverSolutionInfo_0 this)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

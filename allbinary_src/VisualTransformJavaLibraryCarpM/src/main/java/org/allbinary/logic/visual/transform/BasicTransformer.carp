@@ -90,25 +90,25 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO (Fn [Long Long] Long) "BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO")
-(defn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO [this p_file]
-  (let-do [l_file 0l l_outputStream 0l l_inputStream 0l l_abCrypt 0l l_decrypted 0l l_e 0l l_stringBuffer 0l jsave_N73428 0l jret 0l jx 0l]
+(register BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile (Fn [Long Long] Long) "BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile")
+(defn BasicTransformer__m_setEncryptedTemplateFileAsInputStream_1__pO__xAbFile [this p_file]
+  (let-do [l_file 0l l_outputStream 0l l_inputStream 0l l_abCrypt 0l l_decrypted 0l l_e 0l l_stringBuffer 0l jsave_N73579 0l jfx_4 0l jret 0l jx 0l]
     (set! l_file p_file)
     (set! l_outputStream 0l)
     (set! l_inputStream 0l)
     (while (Long.= jx 0l)
       (do
-        (set! l_outputStream (ByteArrayOutputStream__new_0))
+        (let [jo1 (ByteArrayOutputStream__new_0)] (when (Long.= jexc 0l) (set! l_outputStream jo1)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+            (let [jo2 (AbFileInputStream__s_createFromAbFile_1__hO__xAbFile l_file)] (when (Long.= jexc 0l) (set! l_inputStream jo2)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_outputStream (jm_get_3__hOOA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l)))
+            (let [jo3 (jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l))] (when (Long.= jexc 0l) (set! l_outputStream jo3)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -118,7 +118,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_decrypted (jm_decrypt_1__hU l_abCrypt (jm_toByteArray_0 l_outputStream)))
+            (set! l_decrypted (jm_decrypt_1__hA l_abCrypt (jm_toByteArray_0 l_outputStream)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -129,12 +129,12 @@
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setInputStream_1__hO this (ByteArrayInputStream__new_1 l_decrypted)))
+            (ignore (jm_setInputStream_1__hO__xInputStream this (ByteArrayInputStream__new_1 l_decrypted)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setURIResolver_1__hO this (BasicUriResolver__new_1 (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)))))
+            (ignore (jm_setURIResolver_1__hO__xURIResolver this (BasicUriResolver__new_1 (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -193,25 +193,26 @@
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))))
+    (set! jfx_4 jx)
+    (set! jx 0l)
+    (set! jsave_N73579 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xByteArrayOutputStream (BasicTransformer__uget_streamUtil this) l_outputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N73428 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_outputStream))
+        (ignore (jm_close_1__hO__xAbFileInputStream (BasicTransformer__uget_streamUtil this) l_inputStream))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (do
-            (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_inputStream))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N73428)))))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73579)))
+    (when (Long.= jx 0l) (set! jx jfx_4))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -224,22 +225,22 @@
     jret))
 (register BasicTransformer__m_setEncryptedTemplateAsInputStream_0 (Fn [Long] Long) "BasicTransformer__m_setEncryptedTemplateAsInputStream_0")
 (defn BasicTransformer__m_setEncryptedTemplateAsInputStream_0 [this]
-  (let-do [l_outputStream 0l l_inputStream 0l l_abCrypt 0l l_decrypted 0l l_e 0l jsave_N74571 0l jret 0l jx 0l]
+  (let-do [l_outputStream 0l l_inputStream 0l l_abCrypt 0l l_decrypted 0l l_e 0l jsave_N74722 0l jfx_4 0l jret 0l jx 0l]
     (set! l_outputStream 0l)
     (set! l_inputStream 0l)
     (while (Long.= jx 0l)
       (do
-        (set! l_outputStream (ByteArrayOutputStream__new_0))
+        (let [jo1 (ByteArrayOutputStream__new_0)] (when (Long.= jexc 0l) (set! l_outputStream jo1)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_inputStream (ByteArrayInputStream__new_1 (jm_getBytes_0 (jm_getTemplate_0 (jm_getTransformInfoInterface_0 this)))))
+            (let [jo2 (ByteArrayInputStream__new_1 (jm_getBytes_0 (jm_getTemplate_0 (jm_getTransformInfoInterface_0 this))))] (when (Long.= jexc 0l) (set! l_inputStream jo2)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_outputStream (jm_get_3__hOOA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l)))
+            (let [jo3 (jm_get_3__hOOA__xByteArrayInputStream_ByteArrayOutputStream_byteA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l))] (when (Long.= jexc 0l) (set! l_outputStream jo3)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -249,7 +250,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_decrypted (jm_decrypt_1__hU l_abCrypt (jm_toByteArray_0 l_outputStream)))
+            (set! l_decrypted (jm_decrypt_1__hA l_abCrypt (jm_toByteArray_0 l_outputStream)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -260,12 +261,12 @@
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setInputStream_1__hO this (ByteArrayInputStream__new_1 l_decrypted)))
+            (ignore (jm_setInputStream_1__hO__xInputStream this (ByteArrayInputStream__new_1 l_decrypted)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setURIResolver_1__hO this (BasicUriResolver__new_1 (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)))))
+            (ignore (jm_setURIResolver_1__hO__xURIResolver this (BasicUriResolver__new_1 (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -289,25 +290,26 @@
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))))
+    (set! jfx_4 jx)
+    (set! jx 0l)
+    (set! jsave_N74722 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xByteArrayOutputStream (BasicTransformer__uget_streamUtil this) l_outputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N74571 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_outputStream))
+        (ignore (jm_close_1__hO__xByteArrayInputStream (BasicTransformer__uget_streamUtil this) l_inputStream))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (do
-            (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_inputStream))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N74571)))))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N74722)))
+    (when (Long.= jx 0l) (set! jx jfx_4))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -320,7 +322,7 @@
     jret))
 (register BasicTransformer__m_setTemplateAsInputStream_0 (Fn [Long] Long) "BasicTransformer__m_setTemplateAsInputStream_0")
 (defn BasicTransformer__m_setTemplateAsInputStream_0 [this]
-  (let-do [l_inputStream 0l l_outputStream 0l l_transformInfoTemplateData 0l l_pathUtil 0l l_extension 0l l_filePath 0l l_stringBuffer 0l l_encFile 0l l_file 0l l_e 0l jsave_N75535 0l jret 0l jx 0l]
+  (let-do [l_inputStream 0l l_outputStream 0l l_transformInfoTemplateData 0l l_pathUtil 0l l_extension 0l l_filePath 0l l_stringBuffer 0l l_encFile 0l l_file 0l l_e 0l jsave_N75686 0l jfx_5 0l jret 0l jx 0l]
     (set! l_inputStream 0l)
     (set! l_outputStream 0l)
     (while (Long.= jx 0l)
@@ -392,7 +394,7 @@
                     (when (Long.= jx 0l)
                       (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPERFACTORY (LogConfigTypeFactory__s_getInstance_0))))
                         (do
-                          (set! l_stringBuffer (StringMaker__new_0))
+                          (let [jo1 (StringMaker__new_0)] (when (Long.= jexc 0l) (set! l_stringBuffer jo1)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -423,7 +425,7 @@
                     (when (Long.= jx 0l)
                       (if (jt (jm_isFile_0 l_encFile))
                         (do
-                          (ignore (jm_setEncryptedTemplateFileAsInputStream_1__hO this l_encFile))
+                          (ignore (jm_setEncryptedTemplateFileAsInputStream_1__hO__xAbFile this l_encFile))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -449,17 +451,17 @@
                           (when (Long.= jx 0l)
                             (when (jt (jm_isFile_0 l_file))
                               (do
-                                (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+                                (let [jo2 (AbFileInputStream__s_createFromAbFile_1__hO__xAbFile l_file)] (when (Long.= jexc 0l) (set! l_inputStream jo2)))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l))
                                 (when (Long.= jx 0l)
                                   (do
-                                    (set! l_outputStream (ByteArrayOutputStream__new_0))
+                                    (let [jo3 (ByteArrayOutputStream__new_0)] (when (Long.= jexc 0l) (set! l_outputStream jo3)))
                                     (when (not (Long.= jexc 0l))
                                       (set! jx 2l))))
                                 (when (Long.= jx 0l)
                                   (do
-                                    (set! l_outputStream (jm_get_3__hOOA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l)))
+                                    (let [jo4 (jm_get_3__hOOA__xAbFileInputStream_ByteArrayOutputStream_byteA (BasicTransformer__uget_streamUtil this) l_inputStream l_outputStream (jr_newArray 16384l))] (when (Long.= jexc 0l) (set! l_outputStream jo4)))
                                     (when (not (Long.= jexc 0l))
                                       (set! jx 2l))))
                                 (when (Long.= jx 0l)
@@ -470,12 +472,12 @@
                                         (set! jx 2l)))))
                                 (when (Long.= jx 0l)
                                   (do
-                                    (ignore (jm_setInputStream_1__hO this (ByteArrayInputStream__new_1 (jm_toByteArray_0 l_outputStream))))
+                                    (ignore (jm_setInputStream_1__hO__xInputStream this (ByteArrayInputStream__new_1 (jm_toByteArray_0 l_outputStream))))
                                     (when (not (Long.= jexc 0l))
                                       (set! jx 2l))))
                                 (when (Long.= jx 0l)
                                   (do
-                                    (ignore (jm_setURIResolver_1__hO this (BasicUriResolver__new_1 (jgetf_UNCRYPTED_EXTENSION l_transformInfoTemplateData))))
+                                    (ignore (jm_setURIResolver_1__hO__xURIResolver this (BasicUriResolver__new_1 (jgetf_UNCRYPTED_EXTENSION l_transformInfoTemplateData))))
                                     (when (not (Long.= jexc 0l))
                                       (set! jx 2l))))
                                 (when (Long.= jx 0l)
@@ -510,7 +512,7 @@
                       (when (Long.= jx 0l)
                         (when (jt (jm_isFile_0 l_file))
                           (do
-                            (ignore (jm_setEncryptedTemplateFileAsInputStream_1__hO this l_file))
+                            (ignore (jm_setEncryptedTemplateFileAsInputStream_1__hO__xAbFile this l_file))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))))))
                     (do
@@ -543,25 +545,26 @@
                 (do
                   (set! jret 0l)
                   (set! jx 1l))))))))
+    (set! jfx_5 jx)
+    (set! jx 0l)
+    (set! jsave_N75686 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xByteArrayOutputStream (BasicTransformer__uget_streamUtil this) l_outputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N75535 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_outputStream))
+        (ignore (jm_close_1__hO__xAbFileInputStream (BasicTransformer__uget_streamUtil this) l_inputStream))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (do
-            (ignore (jm_close_1__hO (BasicTransformer__uget_streamUtil this) l_inputStream))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N75535)))))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N75686)))
+    (when (Long.= jx 0l) (set! jx jfx_5))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

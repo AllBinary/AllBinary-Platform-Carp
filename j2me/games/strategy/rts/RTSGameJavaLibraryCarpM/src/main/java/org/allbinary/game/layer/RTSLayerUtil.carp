@@ -27,7 +27,8 @@
 (defn RTSLayerUtil__sset_instance [v]
   (do
     (ignore (RTSLayerUtil__clinit))
-    (set! RTSLayerUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! RTSLayerUtil__sv_instance v))
     v))
 (register RTSLayerUtil__clinit (Fn [] Long) "RTSLayerUtil__clinit")
 (defn RTSLayerUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! RTSLayerUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! RTSLayerUtil__sv_instance (RTSLayerUtil__new_0))
+        (let [jo1 (RTSLayerUtil__new_0)] (when (Long.= jexc 0l) (set! RTSLayerUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +111,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_createWeaponProperties_3__pOII (Fn [Long Long Long Long] Long) "RTSLayerUtil__m_createWeaponProperties_3__pOII")
-(defn RTSLayerUtil__m_createWeaponProperties_3__pOII [this p_weaponProperties p_currentLevel p_lastLevel]
+(register RTSLayerUtil__m_createWeaponProperties_3__pOII__xWeaponProperties_int_int (Fn [Long Long Long Long] Long) "RTSLayerUtil__m_createWeaponProperties_3__pOII__xWeaponProperties_int_int")
+(defn RTSLayerUtil__m_createWeaponProperties_3__pOII__xWeaponProperties_int_int [this p_weaponProperties p_currentLevel p_lastLevel]
   (let-do [l_weaponProperties 0l l_currentLevel 0l l_lastLevel 0l l_reloadTime 0l l_newWeaponProperties 0l jret 0l jx 0l]
     (set! l_weaponProperties p_weaponProperties)
     (set! l_currentLevel p_currentLevel)
@@ -141,9 +142,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_downgrade_1__pO (Fn [Long Long] Long) "RTSLayerUtil__m_downgrade_1__pO")
-(defn RTSLayerUtil__m_downgrade_1__pO [this p_rtsLayer]
-  (let-do [l_rtsLayer 0l l_partInterfaceArray 0l l_size 0l l_partInterface 0l l_index 0l jfirst_N80758 false jret 0l jx 0l]
+(register RTSLayerUtil__m_downgrade_1__pO__xRTSLayer (Fn [Long Long] Long) "RTSLayerUtil__m_downgrade_1__pO__xRTSLayer")
+(defn RTSLayerUtil__m_downgrade_1__pO__xRTSLayer [this p_rtsLayer]
+  (let-do [l_rtsLayer 0l l_partInterfaceArray 0l l_size 0l l_partInterface 0l l_index 0l jfirst_N83445 false jret 0l jx 0l]
     (set! l_rtsLayer p_rtsLayer)
     (ignore (jm_setLevel_1__hI l_rtsLayer (ji (Long.- (jm_getLevel_0 l_rtsLayer) 1l))))
     (when (not (Long.= jexc 0l))
@@ -162,15 +163,15 @@
         (set! l_size (jr_alen l_partInterfaceArray))
         (set! l_partInterface 0l)
         (set! l_index l_size)
-        (set! jfirst_N80758 true)
+        (set! jfirst_N83445 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N80758 false)
+            (set! jfirst_N83445 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_partInterface (jr_aget l_partInterfaceArray l_index))
+                (let [jo1 (jr_aget l_partInterfaceArray l_index)] (when (Long.= jexc 0l) (set! l_partInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -195,9 +196,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_upgrade_1__pO (Fn [Long Long] Long) "RTSLayerUtil__m_upgrade_1__pO")
-(defn RTSLayerUtil__m_upgrade_1__pO [this p_rtsLayer]
-  (let-do [l_rtsLayer 0l l_partInterfaceArray 0l l_size 0l l_partInterface 0l l_index 0l jfirst_N81212 false jret 0l jx 0l]
+(register RTSLayerUtil__m_upgrade_1__pO__xRTSLayer (Fn [Long Long] Long) "RTSLayerUtil__m_upgrade_1__pO__xRTSLayer")
+(defn RTSLayerUtil__m_upgrade_1__pO__xRTSLayer [this p_rtsLayer]
+  (let-do [l_rtsLayer 0l l_partInterfaceArray 0l l_size 0l l_partInterface 0l l_index 0l jfirst_N83899 false jret 0l jx 0l]
     (set! l_rtsLayer p_rtsLayer)
     (ignore (jm_setLevel_1__hI l_rtsLayer (ji (Long.+ (jm_getLevel_0 l_rtsLayer) 1l))))
     (when (not (Long.= jexc 0l))
@@ -216,15 +217,15 @@
         (set! l_size (jr_alen l_partInterfaceArray))
         (set! l_partInterface 0l)
         (set! l_index l_size)
-        (set! jfirst_N81212 true)
+        (set! jfirst_N83899 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N81212 false)
+            (set! jfirst_N83899 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_partInterface (jr_aget l_partInterfaceArray l_index))
+                (let [jo1 (jr_aget l_partInterfaceArray l_index)] (when (Long.= jexc 0l) (set! l_partInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -260,8 +261,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_getWeaponPropertiesCost_1__pO (Fn [Long Long] Long) "RTSLayerUtil__m_getWeaponPropertiesCost_1__pO")
-(defn RTSLayerUtil__m_getWeaponPropertiesCost_1__pO [this p_weaponProperties]
+(register RTSLayerUtil__m_getWeaponPropertiesCost_1__pO__xWeaponProperties (Fn [Long Long] Long) "RTSLayerUtil__m_getWeaponPropertiesCost_1__pO__xWeaponProperties")
+(defn RTSLayerUtil__m_getWeaponPropertiesCost_1__pO__xWeaponProperties [this p_weaponProperties]
   (let-do [l_weaponProperties 0l l_cost 0l jret 0l jx 0l]
     (set! l_weaponProperties p_weaponProperties)
     (set! l_cost (jladd (ji (Long.+ (jm_getDamage_0 l_weaponProperties) (jm_getRange_0 l_weaponProperties))) (jlshr (jldiv (RTSLayerUtil__uget_MAX_RELOAD_TIME this) (jm_getReloadTime_0 l_weaponProperties)) 1l)))
@@ -271,7 +272,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_cost (jm_getCostExponential_1__hL this l_cost))
+        (let [jo1 (jm_getCostExponential_1__hL this l_cost)] (when (Long.= jexc 0l) (set! l_cost jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -285,9 +286,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_getCost_1__pO (Fn [Long Long] Long) "RTSLayerUtil__m_getCost_1__pO")
-(defn RTSLayerUtil__m_getCost_1__pO [this p_rtsLayer]
-  (let-do [l_rtsLayer 0l l_total 0l l_partInterfaceArray 0l l_size 0l l_partInterface 0l l_weaponProperties 0l l_index 0l jfirst_N82102 false jret 0l jx 0l]
+(register RTSLayerUtil__m_getCost_1__pO__xRTSLayer (Fn [Long Long] Long) "RTSLayerUtil__m_getCost_1__pO__xRTSLayer")
+(defn RTSLayerUtil__m_getCost_1__pO__xRTSLayer [this p_rtsLayer]
+  (let-do [l_rtsLayer 0l l_total 0l l_partInterfaceArray 0l l_size 0l l_partInterface 0l l_weaponProperties 0l l_index 0l jfirst_N84789 false jret 0l jx 0l]
     (set! l_rtsLayer p_rtsLayer)
     (set! l_total 0l)
     (set! l_partInterfaceArray (jm_getPartInterfaceArray_0 l_rtsLayer))
@@ -301,27 +302,27 @@
         (set! l_partInterface 0l)
         (set! l_weaponProperties 0l)
         (set! l_index (ji (Long.- l_size 1l)))
-        (set! jfirst_N82102 true)
+        (set! jfirst_N84789 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N82102)
+            (when (not jfirst_N84789)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N82102 false)
+            (set! jfirst_N84789 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_partInterface (jr_aget l_partInterfaceArray l_index))
+                (let [jo1 (jr_aget l_partInterfaceArray l_index)] (when (Long.= jexc 0l) (set! l_partInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_weaponProperties (jm_getWeaponProperties_0 l_partInterface))
+                (let [jo2 (jm_getWeaponProperties_0 l_partInterface)] (when (Long.= jexc 0l) (set! l_weaponProperties jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_total (ji (Long.+ l_total (jm_getWeaponPropertiesCost_1__hO this l_weaponProperties))))
+                (let [jo3 (ji (Long.+ l_total (jm_getWeaponPropertiesCost_1__hO__xWeaponProperties this l_weaponProperties)))] (when (Long.= jexc 0l) (set! l_total jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -338,9 +339,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_getDowngradeCost_1__pO (Fn [Long Long] Long) "RTSLayerUtil__m_getDowngradeCost_1__pO")
-(defn RTSLayerUtil__m_getDowngradeCost_1__pO [this p_rtsLayer]
-  (let-do [l_rtsLayer 0l l_partInterfaceArray 0l l_size 0l l_downgradeCost 0l l_partInterface 0l l_weaponProperties 0l l_downgradeWeaponCost 0l l_currentWeaponCost 0l l_index 0l jfirst_N82592 false jret 0l jx 0l]
+(register RTSLayerUtil__m_getDowngradeCost_1__pO__xRTSLayer (Fn [Long Long] Long) "RTSLayerUtil__m_getDowngradeCost_1__pO__xRTSLayer")
+(defn RTSLayerUtil__m_getDowngradeCost_1__pO__xRTSLayer [this p_rtsLayer]
+  (let-do [l_rtsLayer 0l l_partInterfaceArray 0l l_size 0l l_downgradeCost 0l l_partInterface 0l l_weaponProperties 0l l_downgradeWeaponCost 0l l_currentWeaponCost 0l l_index 0l jfirst_N85279 false jret 0l jx 0l]
     (set! l_rtsLayer p_rtsLayer)
     (set! l_partInterfaceArray (jm_getPartInterfaceArray_0 l_rtsLayer))
     (when (not (Long.= jexc 0l))
@@ -356,32 +357,32 @@
         (set! l_downgradeWeaponCost 0l)
         (set! l_currentWeaponCost 0l)
         (set! l_index (ji (Long.- l_size 1l)))
-        (set! jfirst_N82592 true)
+        (set! jfirst_N85279 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N82592)
+            (when (not jfirst_N85279)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N82592 false)
+            (set! jfirst_N85279 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_partInterface (jr_aget l_partInterfaceArray l_index))
+                (let [jo1 (jr_aget l_partInterfaceArray l_index)] (when (Long.= jexc 0l) (set! l_partInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_weaponProperties (jm_getWeaponProperties_0 l_partInterface))
+                (let [jo2 (jm_getWeaponProperties_0 l_partInterface)] (when (Long.= jexc 0l) (set! l_weaponProperties jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_downgradeWeaponCost (jm_getWeaponPropertiesCost_1__hO this (jm_createWeaponProperties_3__hOII this l_weaponProperties (ji (Long.- (jm_getLevel_0 l_rtsLayer) 1l)) (jm_getLevel_0 l_rtsLayer))))
+                (let [jo3 (jm_getWeaponPropertiesCost_1__hO this (jm_createWeaponProperties_3__hOII__xWeaponProperties_int_int this l_weaponProperties (ji (Long.- (jm_getLevel_0 l_rtsLayer) 1l)) (jm_getLevel_0 l_rtsLayer)))] (when (Long.= jexc 0l) (set! l_downgradeWeaponCost jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_currentWeaponCost (jm_getWeaponPropertiesCost_1__hO this l_weaponProperties))
+                (let [jo4 (jm_getWeaponPropertiesCost_1__hO__xWeaponProperties this l_weaponProperties)] (when (Long.= jexc 0l) (set! l_currentWeaponCost jo4)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -393,7 +394,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_downgradeCost (jidiv (ji (Long.* l_downgradeCost 9l)) 10l))
+        (let [jo5 (jidiv (ji (Long.* l_downgradeCost 9l)) 10l)] (when (Long.= jexc 0l) (set! l_downgradeCost jo5)))
         (ignore (jm_putF_3__hSOS (RTSLayerUtil__uget_logUtil this) (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jr_str "Total Cost: ")) l_downgradeCost)) this (jr_str "getDowngradeCost")))
         (when (not (Long.= jexc 0l))
           (do
@@ -408,9 +409,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_getUpgradeCost_1__pO (Fn [Long Long] Long) "RTSLayerUtil__m_getUpgradeCost_1__pO")
-(defn RTSLayerUtil__m_getUpgradeCost_1__pO [this p_rtsLayer]
-  (let-do [l_rtsLayer 0l l_upgradeCost 0l l_partInterfaceArray 0l l_size 0l l_partInterface 0l l_weaponProperties 0l l_upgradedWeaponCost 0l l_currentWeaponCost 0l l_index 0l jfirst_N83355 false jret 0l jx 0l]
+(register RTSLayerUtil__m_getUpgradeCost_1__pO__xRTSLayer (Fn [Long Long] Long) "RTSLayerUtil__m_getUpgradeCost_1__pO__xRTSLayer")
+(defn RTSLayerUtil__m_getUpgradeCost_1__pO__xRTSLayer [this p_rtsLayer]
+  (let-do [l_rtsLayer 0l l_upgradeCost 0l l_partInterfaceArray 0l l_size 0l l_partInterface 0l l_weaponProperties 0l l_upgradedWeaponCost 0l l_currentWeaponCost 0l l_index 0l jfirst_N86042 false jret 0l jx 0l]
     (set! l_rtsLayer p_rtsLayer)
     (set! l_upgradeCost 0l)
     (set! l_partInterfaceArray (jm_getPartInterfaceArray_0 l_rtsLayer))
@@ -426,32 +427,32 @@
         (set! l_upgradedWeaponCost 0l)
         (set! l_currentWeaponCost 0l)
         (set! l_index (ji (Long.- l_size 1l)))
-        (set! jfirst_N83355 true)
+        (set! jfirst_N86042 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N83355)
+            (when (not jfirst_N86042)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N83355 false)
+            (set! jfirst_N86042 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_partInterface (jr_aget l_partInterfaceArray l_index))
+                (let [jo1 (jr_aget l_partInterfaceArray l_index)] (when (Long.= jexc 0l) (set! l_partInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_weaponProperties (jm_getWeaponProperties_0 l_partInterface))
+                (let [jo2 (jm_getWeaponProperties_0 l_partInterface)] (when (Long.= jexc 0l) (set! l_weaponProperties jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_upgradedWeaponCost (jm_getWeaponPropertiesCost_1__hO this (jm_createWeaponProperties_3__hOII this l_weaponProperties (ji (Long.+ (jm_getLevel_0 l_rtsLayer) 1l)) (jm_getLevel_0 l_rtsLayer))))
+                (let [jo3 (jm_getWeaponPropertiesCost_1__hO this (jm_createWeaponProperties_3__hOII__xWeaponProperties_int_int this l_weaponProperties (ji (Long.+ (jm_getLevel_0 l_rtsLayer) 1l)) (jm_getLevel_0 l_rtsLayer)))] (when (Long.= jexc 0l) (set! l_upgradedWeaponCost jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_currentWeaponCost (jm_getWeaponPropertiesCost_1__hO this l_weaponProperties))
+                (let [jo4 (jm_getWeaponPropertiesCost_1__hO__xWeaponProperties this l_weaponProperties)] (when (Long.= jexc 0l) (set! l_currentWeaponCost jo4)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -477,23 +478,23 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_destroyAndClear_1__pO (Fn [Long Long] Long) "RTSLayerUtil__m_destroyAndClear_1__pO")
-(defn RTSLayerUtil__m_destroyAndClear_1__pO [this p_list]
-  (let-do [l_list 0l l_rtsLayer 0l l_index 0l jfirst_N83874 false jret 0l jx 0l]
+(register RTSLayerUtil__m_destroyAndClear_1__pO__xBasicArrayList (Fn [Long Long] Long) "RTSLayerUtil__m_destroyAndClear_1__pO__xBasicArrayList")
+(defn RTSLayerUtil__m_destroyAndClear_1__pO__xBasicArrayList [this p_list]
+  (let-do [l_list 0l l_rtsLayer 0l l_index 0l jfirst_N86561 false jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_rtsLayer 0l)
     (set! l_index (ji (Long.- (jm_size_0 l_list) 1l)))
-    (set! jfirst_N83874 true)
+    (set! jfirst_N86561 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N83874)
+        (when (not jfirst_N86561)
           (set! l_index (ji (Long.- l_index 1l))))
-        (set! jfirst_N83874 false)
+        (set! jfirst_N86561 false)
         (when (not (jt (jb (not (Long.< l_index 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_rtsLayer (jm_get_1__hI l_list l_index))
+            (let [jo1 (jm_get_1__hI l_list l_index)] (when (Long.= jexc 0l) (set! l_rtsLayer jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -518,8 +519,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO (Fn [Long Long] Long) "RTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO")
-(defn RTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO [this p_baseRaceTrackGeographicMap]
+(register RTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap (Fn [Long Long] Long) "RTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap")
+(defn RTSLayerUtil__m_createFakeRTSLayerHashtable_1__pO__xBaseRaceTrackGeographicMap [this p_baseRaceTrackGeographicMap]
   (let-do [l_baseRaceTrackGeographicMap 0l l_hashtable 0l l_layerManager 0l jret 0l jx 0l]
     (set! l_baseRaceTrackGeographicMap p_baseRaceTrackGeographicMap)
     (set! l_hashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
@@ -536,7 +537,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setGeographicMapInterface_1__hA l_layerManager (let-do [ja1 (jr_newArray 1l)]
+        (ignore (jm_setGeographicMapInterface_1__hA__xBasicGeographicMapA l_layerManager (let-do [ja1 (jr_newArray 1l)]
           (ignore (jr_aput ja1 0l l_baseRaceTrackGeographicMap))
           ja1)))
         (when (not (Long.= jexc 0l))
@@ -559,7 +560,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hUU l_hashtable (jgetf_ID (RTSLayerUtil__uget_groupCommonFactory this)) (jgetf_NONE_ARRAY (BasicGroupFactory__s_getInstance_0))))
+        (ignore (jm_put_2__hUA l_hashtable (jgetf_ID (RTSLayerUtil__uget_groupCommonFactory this)) (jgetf_NONE_ARRAY (BasicGroupFactory__s_getInstance_0))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

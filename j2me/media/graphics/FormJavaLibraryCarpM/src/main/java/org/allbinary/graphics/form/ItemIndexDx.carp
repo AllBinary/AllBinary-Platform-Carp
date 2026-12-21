@@ -26,7 +26,8 @@
 (defn ItemIndexDx__sset_instance [v]
   (do
     (ignore (ItemIndexDx__clinit))
-    (set! ItemIndexDx__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ItemIndexDx__sv_instance v))
     v))
 (register ItemIndexDx__clinit (Fn [] Long) "ItemIndexDx__clinit")
 (defn ItemIndexDx__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ItemIndexDx__sinit 1l)
         (ignore (Object__clinit))
-        (set! ItemIndexDx__sv_instance (ItemIndexDx__new_0))
+        (let [jo1 (ItemIndexDx__new_0)] (when (Long.= jexc 0l) (set! ItemIndexDx__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ItemIndexDx__m_getDx_4__pIOII (Fn [Long Long Long Long Long] Long) "ItemIndexDx__m_getDx_4__pIOII")
-(defn ItemIndexDx__m_getDx_4__pIOII [this p_index p_item p_dx p_dy]
+(register ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int (Fn [Long Long Long Long Long] Long) "ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int")
+(defn ItemIndexDx__m_getDx_4__pIOII__xint_ABCustomItem_int_int [this p_index p_item p_dx p_dy]
   (let-do [l_index 0l l_item 0l l_dx 0l l_dy 0l jret 0l jx 0l]
     (set! l_index p_index)
     (set! l_item p_item)

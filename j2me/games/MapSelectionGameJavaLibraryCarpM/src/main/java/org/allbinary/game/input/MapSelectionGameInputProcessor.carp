@@ -115,9 +115,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MapSelectionGameInputProcessor__m_onInput_1__pO (Fn [Long Long] Long) "MapSelectionGameInputProcessor__m_onInput_1__pO")
-(defn MapSelectionGameInputProcessor__m_onInput_1__pO [this p_list]
-  (let-do [l_list 0l l_size 0l l_index 0l jfirst_N85961 false l_anyType 0l l_key 0l l_selectedIndex 0l jret 0l jx 0l]
+(register MapSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList (Fn [Long Long] Long) "MapSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList")
+(defn MapSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList [this p_list]
+  (let-do [l_list 0l l_size 0l l_index 0l jfirst_N88780 false l_anyType 0l l_key 0l l_selectedIndex 0l jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_size (jm_size_0 l_list))
     (when (not (Long.= jexc 0l))
@@ -127,12 +127,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N85961 true)
+        (set! jfirst_N88780 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N85961)
+            (when (not jfirst_N88780)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N85961 false)
+            (set! jfirst_N88780 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -142,7 +142,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_key (GameKeyEventUtil__s_getKey_1__hO l_anyType))
+                (set! l_key (GameKeyEventUtil__s_getKey_1__hO__xAny l_anyType))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -174,7 +174,7 @@
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
                                 (do
-                                  (ignore (jm_processThread_1__hO (ThreadObjectUtil__s_getInstance_0) (MapSelectionGameInputProcessor__uget_abRunnable this)))
+                                  (ignore (jm_processThread_1__hO__xABRunnable (ThreadObjectUtil__s_getInstance_0) (MapSelectionGameInputProcessor__uget_abRunnable this)))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))))
                           (when (Long.= jx 0l)
@@ -198,8 +198,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MapSelectionGameInputProcessor__m_processInput_1__pO (Fn [Long Long] Long) "MapSelectionGameInputProcessor__m_processInput_1__pO")
-(defn MapSelectionGameInputProcessor__m_processInput_1__pO [this p_layerManager]
+(register MapSelectionGameInputProcessor__m_processInput_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "MapSelectionGameInputProcessor__m_processInput_1__pO__xAllBinaryLayerManager")
+(defn MapSelectionGameInputProcessor__m_processInput_1__pO__xAllBinaryLayerManager [this p_layerManager]
   (let-do [l_layerManager 0l]
     (set! l_layerManager p_layerManager)
     0l))
@@ -226,7 +226,7 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-; jclass MapSelectionRunnable extends Processor
+; jclass MapSelectionRunnable extends ABRunnable
 ; jfield MapSelectionRunnable jouter inputProcessor
 ; jouter MapSelectionRunnable MapSelectionGameInputProcessor
 (def MapSelectionRunnable__sinit 0l)
@@ -240,35 +240,36 @@
     (when (Long.= jx 0l)
       (do
         (set! MapSelectionRunnable__sinit 1l)
-        (ignore (Processor__clinit))
+        (ignore (ABRunnable__clinit))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
 (register MapSelectionRunnable__initFields (Fn [Long] Long) "MapSelectionRunnable__initFields")
 (defn MapSelectionRunnable__initFields [this]
   0l)
-(register MapSelectionGameInputProcessor__init_1 (Fn [Long Long] Long) "MapSelectionGameInputProcessor__init_1")
-(defn MapSelectionGameInputProcessor__init_1 [this p_inputProcessor]
+(register MapSelectionRunnable__init_2 (Fn [Long Long Long] Long) "MapSelectionRunnable__init_2")
+(defn MapSelectionRunnable__init_2 [this p_jouter p_inputProcessor]
   (let-do [l_inputProcessor 0l jret 0l jx 0l]
+    (ignore (MapSelectionRunnable__uset_jouter this p_jouter))
     (set! l_inputProcessor p_inputProcessor)
-    (ignore (Processor__init_0 this))
+    (ignore (ABRunnable__init_0 this))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (MapSelectionGameInputProcessor__initFields this))
-        (ignore (MapSelectionGameInputProcessor__uset_inputProcessor this l_inputProcessor))
+        (ignore (MapSelectionRunnable__initFields this))
+        (ignore (MapSelectionRunnable__uset_inputProcessor this l_inputProcessor))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MapSelectionGameInputProcessor__new_1 (Fn [Long] Long) "MapSelectionGameInputProcessor__new_1")
-(defn MapSelectionGameInputProcessor__new_1 [p_inputProcessor]
+(register MapSelectionRunnable__new_2 (Fn [Long Long] Long) "MapSelectionRunnable__new_2")
+(defn MapSelectionRunnable__new_2 [p_jouter p_inputProcessor]
   (let-do [this 0l jret 0l jx 0l]
-    (ignore (MapSelectionGameInputProcessor__clinit))
-    (set! this (jnew jcid_MapSelectionGameInputProcessor jsize_MapSelectionGameInputProcessor))
-    (ignore (MapSelectionGameInputProcessor__init_1 this p_inputProcessor))
+    (ignore (MapSelectionRunnable__clinit))
+    (set! this (jnew jcid_MapSelectionRunnable jsize_MapSelectionRunnable))
+    (ignore (MapSelectionRunnable__init_2 this p_jouter p_inputProcessor))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -278,8 +279,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MapSelectionGameInputProcessor__m_run_0 (Fn [Long] Long) "MapSelectionGameInputProcessor__m_run_0")
-(defn MapSelectionGameInputProcessor__m_run_0 [this]
+(register MapSelectionRunnable__m_run_0 (Fn [Long] Long) "MapSelectionRunnable__m_run_0")
+(defn MapSelectionRunnable__m_run_0 [this]
   (let-do [l_track 0l l_wave 0l l_e 0l l_logUtil 0l l_commonStrings 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
@@ -293,27 +294,27 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_track (ji (Long.+ (jm_getSelectedIndex_0 (jm_getPreGameSelectionForm_0 (jgetf_preGameSelectorPaintable (MapSelectionGameInputProcessor__uget_inputProcessor this)))) 1l)))
+            (set! l_track (ji (Long.+ (jm_getSelectedIndex_0 (jm_getPreGameSelectionForm_0 (jgetf_preGameSelectorPaintable (MapSelectionRunnable__uget_inputProcessor this)))) 1l)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_wave (jm_getFirstWaveWithTrack_1__hI (jgetf_raceTrackGeographicMapInterfaceFactoryInterface (MapSelectionGameInputProcessor__uget_inputProcessor this)) l_track))
+            (set! l_wave (jm_getFirstWaveWithTrack_1__hI (jgetf_raceTrackGeographicMapInterfaceFactoryInterface (MapSelectionRunnable__uget_inputProcessor this)) l_track))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setCurrentLevel_1__hI (jm_getGameInfo_0 (jm_getLayerManager_0 (jgetf_gameCanvas (MapSelectionGameInputProcessor__uget_inputProcessor this)))) l_wave))
+            (ignore (jm_setCurrentLevel_1__hI (jm_getGameInfo_0 (jm_getLayerManager_0 (jgetf_gameCanvas (MapSelectionRunnable__uget_inputProcessor this)))) l_wave))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_buildGameInit_1__hZ (jgetf_gameCanvas (MapSelectionGameInputProcessor__uget_inputProcessor this)) 0l))
+            (ignore (jm_buildGameInit_1__hZ (jgetf_gameCanvas (MapSelectionRunnable__uget_inputProcessor this)) 0l))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_removeListener_1__hU (GameKeyEventHandler__s_getInstance_0) (jm_getPlayerGameInput_0 (MapSelectionGameInputProcessor__uget_inputProcessor this))))
+            (ignore (jm_removeListener_1__hU (GameKeyEventHandler__s_getInstance_0) (jm_getPlayerGameInput_0 (MapSelectionRunnable__uget_inputProcessor this))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

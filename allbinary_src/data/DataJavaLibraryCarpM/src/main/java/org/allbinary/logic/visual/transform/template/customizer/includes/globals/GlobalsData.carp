@@ -26,7 +26,8 @@
 (defn GlobalsData__sset_NAME [v]
   (do
     (ignore (GlobalsData__clinit))
-    (set! GlobalsData__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! GlobalsData__sv_NAME v))
     v))
 (register GlobalsData__clinit (Fn [] Long) "GlobalsData__clinit")
 (defn GlobalsData__clinit []

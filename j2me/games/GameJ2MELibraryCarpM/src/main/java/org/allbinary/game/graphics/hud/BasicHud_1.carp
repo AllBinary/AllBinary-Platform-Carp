@@ -143,7 +143,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setBasicColorP_1__hO this l_basicColor))
+        (ignore (jm_setBasicColorP_1__hO__xBasicColor this l_basicColor))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -175,8 +175,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_updateMeasurement_1__pO (Fn [Long Long] Long) "BasicHud_1__m_updateMeasurement_1__pO")
-(defn BasicHud_1__m_updateMeasurement_1__pO [this p_graphics]
+(register BasicHud_1__m_updateMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "BasicHud_1__m_updateMeasurement_1__pO__xGraphics")
+(defn BasicHud_1__m_updateMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (while (Long.= jx 0l)
@@ -191,7 +191,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setY_1__hU this (jm_getY_0 (jm_getPoint_0 (BasicHud_1__uget_hudGraphicsPosition this)))))
+            (ignore (jm_setY_1__hI this (jm_getY_0 (jm_getPoint_0 (BasicHud_1__uget_hudGraphicsPosition this)))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -269,34 +269,34 @@
       (do
         (if (jt (jb (Long.= (jgetf_BOTTOMLEFT l_basicHudFactory) (jm_getLocation_0 this))))
           (do
-            (set! l_x (ji (Long.+ (BasicHud_1__uget_bufferZone this) 2l)))
-            (set! l_y (ji (Long.- (ji (Long.- l_height l_maxHeight)) (BasicHud_1__uget_bufferZone this))))
-            (set! l_anchor (Long.bit-and (Graphics__sget_BOTTOM) (Graphics__sget_LEFT))))
+            (let [jo1 (ji (Long.+ (BasicHud_1__uget_bufferZone this) 2l))] (when (Long.= jexc 0l) (set! l_x jo1)))
+            (let [jo2 (ji (Long.- (ji (Long.- l_height l_maxHeight)) (BasicHud_1__uget_bufferZone this)))] (when (Long.= jexc 0l) (set! l_y jo2)))
+            (let [jo3 (Long.bit-and (Graphics__sget_BOTTOM) (Graphics__sget_LEFT))] (when (Long.= jexc 0l) (set! l_anchor jo3))))
           (if (jt (jb (Long.= (jgetf_BOTTOMRIGHT l_basicHudFactory) (jm_getLocation_0 this))))
             (do
               (set! l_x (ji (Long.- l_width l_maxWidth)))
-              (set! l_y (ji (Long.- (ji (Long.- l_height l_maxHeight)) (BasicHud_1__uget_bufferZone this))))
-              (set! l_anchor (Long.bit-and (Graphics__sget_BOTTOM) (Graphics__sget_RIGHT))))
+              (let [jo4 (ji (Long.- (ji (Long.- l_height l_maxHeight)) (BasicHud_1__uget_bufferZone this)))] (when (Long.= jexc 0l) (set! l_y jo4)))
+              (let [jo5 (Long.bit-and (Graphics__sget_BOTTOM) (Graphics__sget_RIGHT))] (when (Long.= jexc 0l) (set! l_anchor jo5))))
             (if (jt (jb (Long.= (jgetf_TOPLEFT l_basicHudFactory) (jm_getLocation_0 this))))
               (do
-                (set! l_x (ji (Long.+ (BasicHud_1__uget_bufferZone this) 2l)))
-                (set! l_y (ji (Long.+ (BasicHud_1__uget_bufferZone this) 5l)))
-                (set! l_anchor (Anchor__sget_TOP_LEFT)))
+                (let [jo6 (ji (Long.+ (BasicHud_1__uget_bufferZone this) 2l))] (when (Long.= jexc 0l) (set! l_x jo6)))
+                (let [jo7 (ji (Long.+ (BasicHud_1__uget_bufferZone this) 5l))] (when (Long.= jexc 0l) (set! l_y jo7)))
+                (let [jo8 (Anchor__sget_TOP_LEFT)] (when (Long.= jexc 0l) (set! l_anchor jo8))))
               (if (jt (jb (Long.= (jgetf_TOPRIGHT l_basicHudFactory) (jm_getLocation_0 this))))
                 (do
                   (set! l_x (ji (Long.- l_width l_maxWidth)))
-                  (set! l_y (ji (Long.+ (BasicHud_1__uget_bufferZone this) 5l)))
-                  (set! l_anchor (Long.bit-and (Graphics__sget_TOP) (Graphics__sget_RIGHT))))
+                  (let [jo9 (ji (Long.+ (BasicHud_1__uget_bufferZone this) 5l))] (when (Long.= jexc 0l) (set! l_y jo9)))
+                  (let [jo10 (Long.bit-and (Graphics__sget_TOP) (Graphics__sget_RIGHT))] (when (Long.= jexc 0l) (set! l_anchor jo10))))
                 (if (jt (jb (Long.= (jgetf_TOPCENTER l_basicHudFactory) (jm_getLocation_0 this))))
                   (do
-                    (set! l_x (jidiv (ji (Long.- l_width l_maxWidth)) 2l))
-                    (set! l_y (ji (Long.+ (BasicHud_1__uget_bufferZone this) 5l)))
-                    (set! l_anchor (Long.bit-and (Graphics__sget_TOP) (Graphics__sget_HCENTER))))
+                    (let [jo11 (jidiv (ji (Long.- l_width l_maxWidth)) 2l)] (when (Long.= jexc 0l) (set! l_x jo11)))
+                    (let [jo12 (ji (Long.+ (BasicHud_1__uget_bufferZone this) 5l))] (when (Long.= jexc 0l) (set! l_y jo12)))
+                    (let [jo13 (Long.bit-and (Graphics__sget_TOP) (Graphics__sget_HCENTER))] (when (Long.= jexc 0l) (set! l_anchor jo13))))
                   (if (jt (jb (Long.= (jgetf_BOTTOMCENTER l_basicHudFactory) (jm_getLocation_0 this))))
                     (do
-                      (set! l_x (jidiv (ji (Long.- l_width l_maxWidth)) 2l))
-                      (set! l_y (ji (Long.- (ji (Long.- l_height l_maxHeight)) (BasicHud_1__uget_bufferZone this))))
-                      (set! l_anchor (Long.bit-and (Graphics__sget_BOTTOM) (Graphics__sget_HCENTER))))
+                      (let [jo14 (jidiv (ji (Long.- l_width l_maxWidth)) 2l)] (when (Long.= jexc 0l) (set! l_x jo14)))
+                      (let [jo15 (ji (Long.- (ji (Long.- l_height l_maxHeight)) (BasicHud_1__uget_bufferZone this)))] (when (Long.= jexc 0l) (set! l_y jo15)))
+                      (let [jo16 (Long.bit-and (Graphics__sget_BOTTOM) (Graphics__sget_HCENTER))] (when (Long.= jexc 0l) (set! l_anchor jo16))))
                     (when (jt (jb (Long.= (jgetf_ABSOLUTE l_basicHudFactory) (jm_getLocation_0 this))))
                       (do
                         (set! l_x l_maxHeight)
@@ -309,8 +309,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_onEvent_1__pO (Fn [Long Long] Long) "BasicHud_1__m_onEvent_1__pO")
-(defn BasicHud_1__m_onEvent_1__pO [this p_eventObject]
+(register BasicHud_1__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "BasicHud_1__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn BasicHud_1__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -323,8 +323,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_onDisplayChangeEvent_1__pO (Fn [Long Long] Long) "BasicHud_1__m_onDisplayChangeEvent_1__pO")
-(defn BasicHud_1__m_onDisplayChangeEvent_1__pO [this p_displayChangeEvent]
+(register BasicHud_1__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent (Fn [Long Long] Long) "BasicHud_1__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent")
+(defn BasicHud_1__m_onDisplayChangeEvent_1__pO__xDisplayChangeEvent [this p_displayChangeEvent]
   (let-do [l_displayChangeEvent 0l]
     (set! l_displayChangeEvent p_displayChangeEvent)
     (ignore (BasicHud_1__uset_myFontProcessor this (BasicHud_1__uget_updateMyFontProcessor this)))
@@ -405,8 +405,8 @@
     (set! l_x p_x)
     (ignore (BasicHud_1__uset_x this l_x))
     0l))
-(register BasicHud_1__m_setBasicColorP_1__pO (Fn [Long Long] Long) "BasicHud_1__m_setBasicColorP_1__pO")
-(defn BasicHud_1__m_setBasicColorP_1__pO [this p_basicColor]
+(register BasicHud_1__m_setBasicColorP_1__pO__xBasicColor (Fn [Long Long] Long) "BasicHud_1__m_setBasicColorP_1__pO__xBasicColor")
+(defn BasicHud_1__m_setBasicColorP_1__pO__xBasicColor [this p_basicColor]
   (let-do [l_basicColor 0l]
     (set! l_basicColor p_basicColor)
     (ignore (BasicHud_1__uset_basicColor this l_basicColor))
@@ -437,14 +437,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_paintSSO_4__pOSSI (Fn [Long Long Long Long Long] Long) "BasicHud_1__m_paintSSO_4__pOSSI")
-(defn BasicHud_1__m_paintSSO_4__pOSSI [this p_graphics p_string p_string2 p_offset]
+(register BasicHud_1__m_paintSSO_4__pOSSI__xGraphics_String_String_int (Fn [Long Long Long Long Long] Long) "BasicHud_1__m_paintSSO_4__pOSSI__xGraphics_String_String_int")
+(defn BasicHud_1__m_paintSSO_4__pOSSI__xGraphics_String_String_int [this p_graphics p_string p_string2 p_offset]
   (let-do [l_graphics 0l l_string 0l l_string2 0l l_offset 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_string p_string)
     (set! l_string2 p_string2)
     (set! l_offset p_offset)
-    (ignore (jm_process_1__hO (BasicHud_1__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (BasicHud_1__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -475,15 +475,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_paintSSOO_5__pOSSII (Fn [Long Long Long Long Long Long] Long) "BasicHud_1__m_paintSSOO_5__pOSSII")
-(defn BasicHud_1__m_paintSSOO_5__pOSSII [this p_graphics p_string p_string2 p_offset p_offset2]
+(register BasicHud_1__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int (Fn [Long Long Long Long Long Long] Long) "BasicHud_1__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int")
+(defn BasicHud_1__m_paintSSOO_5__pOSSII__xGraphics_String_String_int_int [this p_graphics p_string p_string2 p_offset p_offset2]
   (let-do [l_graphics 0l l_string 0l l_string2 0l l_offset 0l l_offset2 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_string p_string)
     (set! l_string2 p_string2)
     (set! l_offset p_offset)
     (set! l_offset2 p_offset2)
-    (ignore (jm_process_1__hO (BasicHud_1__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (BasicHud_1__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -514,8 +514,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_paintDXY_9__pOAIIAIIII (Fn [Long Long Long Long Long Long Long Long Long Long] Long) "BasicHud_1__m_paintDXY_9__pOAIIAIIII")
-(defn BasicHud_1__m_paintDXY_9__pOAIIAIIII [this p_graphics p_charArray p_offset p_len p_charArray2 p_offset2 p_len2 p_xOffset p_xOffset2]
+(register BasicHud_1__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int (Fn [Long Long Long Long Long Long Long Long Long Long] Long) "BasicHud_1__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int")
+(defn BasicHud_1__m_paintDXY_9__pOAIIAIIII__xGraphics_charA_int_int_charA_int_int_int_int [this p_graphics p_charArray p_offset p_len p_charArray2 p_offset2 p_len2 p_xOffset p_xOffset2]
   (let-do [l_graphics 0l l_charArray 0l l_offset 0l l_len 0l l_charArray2 0l l_offset2 0l l_len2 0l l_xOffset 0l l_xOffset2 0l l_y 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_charArray p_charArray)
@@ -526,7 +526,7 @@
     (set! l_len2 p_len2)
     (set! l_xOffset p_xOffset)
     (set! l_xOffset2 p_xOffset2)
-    (ignore (jm_process_1__hO (BasicHud_1__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (BasicHud_1__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -547,14 +547,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawChars_6__hAIIIII l_graphics l_charArray l_offset l_len (ji (Long.+ (BasicHud_1__uget_x this) l_xOffset)) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
+        (ignore (jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int l_graphics l_charArray l_offset l_len (ji (Long.+ (BasicHud_1__uget_x this) l_xOffset)) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawChars_6__hAIIIII l_graphics l_charArray2 l_offset2 l_len2 (ji (Long.+ (BasicHud_1__uget_x this) l_xOffset2)) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
+        (ignore (jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int l_graphics l_charArray2 l_offset2 l_len2 (ji (Long.+ (BasicHud_1__uget_x this) l_xOffset2)) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -564,8 +564,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_paintDX_8__pOAIIAIII (Fn [Long Long Long Long Long Long Long Long Long] Long) "BasicHud_1__m_paintDX_8__pOAIIAIII")
-(defn BasicHud_1__m_paintDX_8__pOAIIAIII [this p_graphics p_charArray p_offset p_len p_charArray2 p_offset2 p_len2 p_xOffset]
+(register BasicHud_1__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int (Fn [Long Long Long Long Long Long Long Long Long] Long) "BasicHud_1__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int")
+(defn BasicHud_1__m_paintDX_8__pOAIIAIII__xGraphics_charA_int_int_charA_int_int_int [this p_graphics p_charArray p_offset p_len p_charArray2 p_offset2 p_len2 p_xOffset]
   (let-do [l_graphics 0l l_charArray 0l l_offset 0l l_len 0l l_charArray2 0l l_offset2 0l l_len2 0l l_xOffset 0l l_y 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_charArray p_charArray)
@@ -575,7 +575,7 @@
     (set! l_offset2 p_offset2)
     (set! l_len2 p_len2)
     (set! l_xOffset p_xOffset)
-    (ignore (jm_process_1__hO (BasicHud_1__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (BasicHud_1__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -596,14 +596,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawChars_6__hAIIIII l_graphics l_charArray l_offset l_len (BasicHud_1__uget_x this) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
+        (ignore (jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int l_graphics l_charArray l_offset l_len (BasicHud_1__uget_x this) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawChars_6__hAIIIII l_graphics l_charArray2 l_offset2 l_len2 (ji (Long.+ (BasicHud_1__uget_x this) l_xOffset)) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
+        (ignore (jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int l_graphics l_charArray2 l_offset2 l_len2 (ji (Long.+ (BasicHud_1__uget_x this) l_xOffset)) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -613,14 +613,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_paintOffsetAndLength_4__pOAII (Fn [Long Long Long Long Long] Long) "BasicHud_1__m_paintOffsetAndLength_4__pOAII")
-(defn BasicHud_1__m_paintOffsetAndLength_4__pOAII [this p_graphics p_charArray p_offset p_len]
+(register BasicHud_1__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int (Fn [Long Long Long Long Long] Long) "BasicHud_1__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int")
+(defn BasicHud_1__m_paintOffsetAndLength_4__pOAII__xGraphics_charA_int_int [this p_graphics p_charArray p_offset p_len]
   (let-do [l_graphics 0l l_charArray 0l l_offset 0l l_len 0l l_y 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_charArray p_charArray)
     (set! l_offset p_offset)
     (set! l_len p_len)
-    (ignore (jm_process_1__hO (BasicHud_1__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (BasicHud_1__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -641,7 +641,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawChars_6__hAIIIII l_graphics l_charArray l_offset l_len (BasicHud_1__uget_x this) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
+        (ignore (jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int l_graphics l_charArray l_offset l_len (BasicHud_1__uget_x this) l_y (jm_getAnchor_0 (BasicHud_1__uget_hudGraphicsPosition this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -651,12 +651,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicHud_1__m_paintString_2__pOS (Fn [Long Long Long] Long) "BasicHud_1__m_paintString_2__pOS")
-(defn BasicHud_1__m_paintString_2__pOS [this p_graphics p_string]
+(register BasicHud_1__m_paintString_2__pOS__xGraphics_String (Fn [Long Long Long] Long) "BasicHud_1__m_paintString_2__pOS__xGraphics_String")
+(defn BasicHud_1__m_paintString_2__pOS__xGraphics_String [this p_graphics p_string]
   (let-do [l_graphics 0l l_string 0l l_y 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_string p_string)
-    (ignore (jm_process_1__hO (BasicHud_1__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (BasicHud_1__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

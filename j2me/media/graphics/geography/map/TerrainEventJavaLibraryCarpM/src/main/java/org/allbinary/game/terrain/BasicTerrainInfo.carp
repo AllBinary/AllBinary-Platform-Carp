@@ -27,7 +27,8 @@
 (defn BasicTerrainInfo__sset_NULL_BASIC_TERRAIN_INFO [v]
   (do
     (ignore (BasicTerrainInfo__clinit))
-    (set! BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO v)
+    (when (Long.= jexc 0l)
+      (set! BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO v))
     v))
 (register BasicTerrainInfo__clinit (Fn [] Long) "BasicTerrainInfo__clinit")
 (defn BasicTerrainInfo__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicTerrainInfo__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO (BasicTerrainInfo__new_1 (jgetf_NOT_ANGLE (AngleFactory__s_getInstance_0))))
+        (let [jo1 (BasicTerrainInfo__new_1 (jgetf_NOT_ANGLE (AngleFactory__s_getInstance_0)))] (when (Long.= jexc 0l) (set! BasicTerrainInfo__sv_NULL_BASIC_TERRAIN_INFO jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -88,8 +89,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicTerrainInfo__m_setAngle_1__pO (Fn [Long Long] Long) "BasicTerrainInfo__m_setAngle_1__pO")
-(defn BasicTerrainInfo__m_setAngle_1__pO [this p_angle]
+(register BasicTerrainInfo__m_setAngle_1__pO__xAngle (Fn [Long Long] Long) "BasicTerrainInfo__m_setAngle_1__pO__xAngle")
+(defn BasicTerrainInfo__m_setAngle_1__pO__xAngle [this p_angle]
   (let-do [l_angle 0l]
     (set! l_angle p_angle)
     (ignore (BasicTerrainInfo__uset_angle this l_angle))

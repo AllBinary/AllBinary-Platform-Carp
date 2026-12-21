@@ -26,7 +26,8 @@
 (defn WaypointEventHandlerFactory__sset_eventHandlerArray [v]
   (do
     (ignore (WaypointEventHandlerFactory__clinit))
-    (set! WaypointEventHandlerFactory__sv_eventHandlerArray v)
+    (when (Long.= jexc 0l)
+      (set! WaypointEventHandlerFactory__sv_eventHandlerArray v))
     v))
 (register WaypointEventHandlerFactory__clinit (Fn [] Long) "WaypointEventHandlerFactory__clinit")
 (defn WaypointEventHandlerFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! WaypointEventHandlerFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! WaypointEventHandlerFactory__sv_eventHandlerArray (let-do [ja1 (jr_newArray 10l)]
+        (let [jo2 (let-do [ja1 (jr_newArray 10l)]
           (ignore (jr_aput ja1 0l (WaypointEventHandler__new_0)))
           (ignore (jr_aput ja1 1l (WaypointEventHandler__new_0)))
           (ignore (jr_aput ja1 2l (WaypointEventHandler__new_0)))
@@ -50,7 +51,7 @@
           (ignore (jr_aput ja1 7l (WaypointEventHandler__new_0)))
           (ignore (jr_aput ja1 8l (WaypointEventHandler__new_0)))
           (ignore (jr_aput ja1 9l (WaypointEventHandler__new_0)))
-          ja1))
+          ja1)] (when (Long.= jexc 0l) (set! WaypointEventHandlerFactory__sv_eventHandlerArray jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -106,15 +107,15 @@
     jret))
 (register WaypointEventHandlerFactory__s_removeAll_0 (Fn [] Long) "WaypointEventHandlerFactory__s_removeAll_0")
 (defn WaypointEventHandlerFactory__s_removeAll_0 []
-  (let-do [l_index 0l jfirst_N67895 false jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N69105 false jret 0l jx 0l]
     (ignore (WaypointEventHandlerFactory__clinit))
     (set! l_index (ji (Long.- (jr_alen (WaypointEventHandlerFactory__sget_eventHandlerArray)) 1l)))
-    (set! jfirst_N67895 true)
+    (set! jfirst_N69105 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N67895)
+        (when (not jfirst_N69105)
           (set! l_index (ji (Long.- l_index 1l))))
-        (set! jfirst_N67895 false)
+        (set! jfirst_N69105 false)
         (when (not (jt (jb (not (Long.< l_index 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)

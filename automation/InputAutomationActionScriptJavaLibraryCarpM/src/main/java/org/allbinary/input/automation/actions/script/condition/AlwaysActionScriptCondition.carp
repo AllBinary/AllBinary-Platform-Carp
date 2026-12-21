@@ -27,7 +27,8 @@
 (defn AlwaysActionScriptCondition__sset_NAME [v]
   (do
     (ignore (AlwaysActionScriptCondition__clinit))
-    (set! AlwaysActionScriptCondition__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! AlwaysActionScriptCondition__sv_NAME v))
     v))
 (register AlwaysActionScriptCondition__clinit (Fn [] Long) "AlwaysActionScriptCondition__clinit")
 (defn AlwaysActionScriptCondition__clinit []
@@ -59,7 +60,7 @@
     jret))
 (register AlwaysActionScriptCondition__init_1 (Fn [Long Long] Long) "AlwaysActionScriptCondition__init_1")
 (defn AlwaysActionScriptCondition__init_1 [this p_node]
-  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N70228 false l_childNode 0l l_booleanString 0l jret 0l jx 0l]
+  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N71540 false l_childNode 0l l_booleanString 0l jret 0l jx 0l]
     (set! l_node p_node)
     (ignore (BasicProfileActionScriptCondition__init_2 this (AlwaysActionScriptCondition__sget_NAME) l_node))
     (when (not (Long.= jexc 0l))
@@ -85,13 +86,13 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N70228 true)
+              (set! jfirst_N71540 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N70228)
+                  (when (not jfirst_N71540)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N70228 false)
-                  (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                  (set! jfirst_N71540 false)
+                  (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
@@ -101,7 +102,7 @@
                   (when (Long.= jx 0l)
                     (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (AlwaysActionScriptConditionData__sget_IS_ON)) 0l)))
                       (do
-                        (set! l_booleanString (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                        (set! l_booleanString (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -260,11 +261,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AlwaysActionScriptCondition__m_toXmlNode_1__pO (Fn [Long Long] Long) "AlwaysActionScriptCondition__m_toXmlNode_1__pO")
-(defn AlwaysActionScriptCondition__m_toXmlNode_1__pO [this p_document]
+(register AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument")
+(defn AlwaysActionScriptCondition__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_node 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_node (BasicProfileActionScriptCondition__m_toXmlNode_1__hO this l_document))
+    (set! l_node (BasicProfileActionScriptCondition__m_toXmlNode_1__hO__xDocument this l_document))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -285,13 +286,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AlwaysActionScriptCondition__m_shouldProcess_1__pO (Fn [Long Long] Long) "AlwaysActionScriptCondition__m_shouldProcess_1__pO")
-(defn AlwaysActionScriptCondition__m_shouldProcess_1__pO [this p_frame]
+(register AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong (Fn [Long Long] Long) "AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong")
+(defn AlwaysActionScriptCondition__m_shouldProcess_1__pO__xLong [this p_frame]
   (let-do [l_frame 0l jret 0l jx 0l]
     (set! l_frame p_frame)
     (when (jt (jm_isIsOn_0 this))
       (do
-        (set! jret (BasicProfileActionScriptCondition__m_shouldProcess_1__hO this l_frame))
+        (set! jret (BasicProfileActionScriptCondition__m_shouldProcess_1__hO__xLong this l_frame))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do

@@ -117,11 +117,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register HtmlRow__m_addCell_1__pO (Fn [Long Long] Long) "HtmlRow__m_addCell_1__pO")
-(defn HtmlRow__m_addCell_1__pO [this p_htmlCell]
+(register HtmlRow__m_addCell_1__pO__xHtmlCell (Fn [Long Long] Long) "HtmlRow__m_addCell_1__pO__xHtmlCell")
+(defn HtmlRow__m_addCell_1__pO__xHtmlCell [this p_htmlCell]
   (let-do [l_htmlCell 0l jret 0l jx 0l]
     (set! l_htmlCell p_htmlCell)
-    (ignore (jm_add_1__hO (HtmlRow__uget_htmlCellsVector this) l_htmlCell))
+    (ignore (jm_add_1__hO__xHtmlCell (HtmlRow__uget_htmlCellsVector this) l_htmlCell))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -144,7 +144,7 @@
     jret))
 (register HtmlRow__m_toString_0 (Fn [Long] Long) "HtmlRow__m_toString_0")
 (defn HtmlRow__m_toString_0 [this]
-  (let-do [l_stringUtil 0l l_result 0l l_attributeKeys 0l l_attributeSize 0l l_cellSize 0l l_i 0l jfirst_N68501 false l_key 0l l_value 0l jfirst_N68896 false jret 0l jx 0l]
+  (let-do [l_stringUtil 0l l_result 0l l_attributeKeys 0l l_attributeSize 0l l_cellSize 0l l_i 0l jfirst_N68668 false l_key 0l l_value 0l jfirst_N69063 false jret 0l jx 0l]
     (set! l_stringUtil (StringUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -168,16 +168,16 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_result (HtmlRow__uget_before this))
-        (set! l_result (jr_concat l_result (HtmlRow__uget_START this)))
+        (let [jo1 (HtmlRow__uget_before this)] (when (Long.= jexc 0l) (set! l_result jo1)))
+        (let [jo2 (jr_concat l_result (HtmlRow__uget_START this))] (when (Long.= jexc 0l) (set! l_result jo2)))
         (set! l_result (jr_concat l_result (jr_str " ")))
         (set! l_i 0l)
-        (set! jfirst_N68501 true)
+        (set! jfirst_N68668 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N68501)
+            (when (not jfirst_N68668)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N68501 false)
+            (set! jfirst_N68668 false)
             (when (not (jt (jb (Long.< l_i l_attributeSize))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -204,19 +204,19 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_result (jr_concat l_result (HtmlRow__uget_END this)))
+        (let [jo3 (jr_concat l_result (HtmlRow__uget_END this))] (when (Long.= jexc 0l) (set! l_result jo3)))
         (set! l_i 0l)
-        (set! jfirst_N68896 true)
+        (set! jfirst_N69063 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N68896)
+            (when (not jfirst_N69063)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N68896 false)
+            (set! jfirst_N69063 false)
             (when (not (jt (jb (Long.< l_i l_cellSize))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_result (jr_concat l_result (jm_toString_0 (jm_get_1__hI (HtmlRow__uget_htmlCellsVector this) l_i))))
+                (let [jo4 (jr_concat l_result (jm_toString_0 (jm_get_1__hI (HtmlRow__uget_htmlCellsVector this) l_i)))] (when (Long.= jexc 0l) (set! l_result jo4)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -228,8 +228,8 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_result (jr_concat l_result (HtmlRow__uget_ENDTAG this)))
-        (set! l_result (jr_concat l_result (HtmlRow__uget_after this)))
+        (let [jo5 (jr_concat l_result (HtmlRow__uget_ENDTAG this))] (when (Long.= jexc 0l) (set! l_result jo5)))
+        (let [jo6 (jr_concat l_result (HtmlRow__uget_after this))] (when (Long.= jexc 0l) (set! l_result jo6)))
         (set! jret l_result)
         (set! jx 1l)))
     (when (Long.= jx 0l)

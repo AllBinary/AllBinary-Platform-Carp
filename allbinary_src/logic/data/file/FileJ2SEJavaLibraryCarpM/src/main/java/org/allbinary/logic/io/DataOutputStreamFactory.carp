@@ -26,7 +26,8 @@
 (defn DataOutputStreamFactory__sset_instance [v]
   (do
     (ignore (DataOutputStreamFactory__clinit))
-    (set! DataOutputStreamFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DataOutputStreamFactory__sv_instance v))
     v))
 (register DataOutputStreamFactory__clinit (Fn [] Long) "DataOutputStreamFactory__clinit")
 (defn DataOutputStreamFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! DataOutputStreamFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! DataOutputStreamFactory__sv_instance (DataOutputStreamFactory__new_0))
+        (let [jo1 (DataOutputStreamFactory__new_0)] (when (Long.= jexc 0l) (set! DataOutputStreamFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,11 +86,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DataOutputStreamFactory__m_getInstanceForAbFile_1__pO (Fn [Long Long] Long) "DataOutputStreamFactory__m_getInstanceForAbFile_1__pO")
-(defn DataOutputStreamFactory__m_getInstanceForAbFile_1__pO [this p_file]
+(register DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile (Fn [Long Long] Long) "DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile")
+(defn DataOutputStreamFactory__m_getInstanceForAbFile_1__pO__xAbFile [this p_file]
   (let-do [l_file 0l l_idFileOutputStream 0l l_idOutData 0l jret 0l jx 0l]
     (set! l_file p_file)
-    (set! l_idFileOutputStream (AbFileOutputStream__s_createFromAbFile_1__hO l_file))
+    (set! l_idFileOutputStream (AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile l_file))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

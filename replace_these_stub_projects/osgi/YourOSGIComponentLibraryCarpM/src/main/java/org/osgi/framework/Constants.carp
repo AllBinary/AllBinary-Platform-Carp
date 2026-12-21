@@ -12,7 +12,8 @@
 (defn Constants__sset_BUNDLE_SYMBOLICNAME [v]
   (do
     (ignore (Constants__clinit))
-    (set! Constants__sv_BUNDLE_SYMBOLICNAME v)
+    (when (Long.= jexc 0l)
+      (set! Constants__sv_BUNDLE_SYMBOLICNAME v))
     v))
 (register Constants__clinit (Fn [] Long) "Constants__clinit")
 (defn Constants__clinit []
@@ -24,7 +25,7 @@
     (when (Long.= jx 0l)
       (do
         (set! Constants__sinit 1l)
-        (set! Constants__sv_BUNDLE_SYMBOLICNAME (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! Constants__sv_BUNDLE_SYMBOLICNAME jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

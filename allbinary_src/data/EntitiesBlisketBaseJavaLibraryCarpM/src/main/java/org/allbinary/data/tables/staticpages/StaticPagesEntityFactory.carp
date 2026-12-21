@@ -27,7 +27,8 @@
 (defn StaticPagesEntityFactory__sset_instance [v]
   (do
     (ignore (StaticPagesEntityFactory__clinit))
-    (set! StaticPagesEntityFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StaticPagesEntityFactory__sv_instance v))
     v))
 (register StaticPagesEntityFactory__clinit (Fn [] Long) "StaticPagesEntityFactory__clinit")
 (defn StaticPagesEntityFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StaticPagesEntityFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! StaticPagesEntityFactory__sv_instance (StaticPagesEntityFactory__new_0))
+        (let [jo1 (StaticPagesEntityFactory__new_0)] (when (Long.= jexc 0l) (set! StaticPagesEntityFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

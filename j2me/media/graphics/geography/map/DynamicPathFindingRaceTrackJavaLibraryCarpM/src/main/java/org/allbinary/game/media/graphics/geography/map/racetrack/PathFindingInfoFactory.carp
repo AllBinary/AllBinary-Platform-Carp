@@ -27,7 +27,8 @@
 (defn PathFindingInfoFactory__sset_instance [v]
   (do
     (ignore (PathFindingInfoFactory__clinit))
-    (set! PathFindingInfoFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PathFindingInfoFactory__sv_instance v))
     v))
 (register PathFindingInfoFactory__clinit (Fn [] Long) "PathFindingInfoFactory__clinit")
 (defn PathFindingInfoFactory__clinit []
@@ -149,8 +150,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA (Fn [Long Long Long] Long) "PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA")
-(defn PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA [this p_geographicMapInterface p_mapArray]
+(register PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA (Fn [Long Long Long] Long) "PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA")
+(defn PathFindingInfoFactory__m_getInstancePathFindingInfo_2__pOA__xBasicGeographicMap_intAA [this p_geographicMapInterface p_mapArray]
   (let-do [l_geographicMapInterface 0l l_mapArray 0l l_pathFindingInfo 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_mapArray p_mapArray)
@@ -168,14 +169,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_init_3__hOOA this l_geographicMapInterface l_pathFindingInfo l_mapArray))
+        (ignore (jm_init_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA this l_geographicMapInterface l_pathFindingInfo l_mapArray))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_init_3__hOOU (PathFindingInfoFactory__uget_basicGeographicMapPathFinder this) l_geographicMapInterface (PathFindingInfoFactory__uget_basicGeographicMapGraph this) (jm_getInstance_1__hO (PathFindingInfoFactory__uget_pathFinderGraphVisitorFactoryInterface this) l_geographicMapInterface)))
+        (ignore (jm_init_3__hOOU (PathFindingInfoFactory__uget_basicGeographicMapPathFinder this) l_geographicMapInterface (PathFindingInfoFactory__uget_basicGeographicMapGraph this) (jm_getInstance_1__hO__xBasicGeographicMap (PathFindingInfoFactory__uget_pathFinderGraphVisitorFactoryInterface this) l_geographicMapInterface)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -196,20 +197,20 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFindingInfoFactory__m_init_3__pOOA (Fn [Long Long Long Long] Long) "PathFindingInfoFactory__m_init_3__pOOA")
-(defn PathFindingInfoFactory__m_init_3__pOOA [this p_geographicMapInterface p_pathFindingInfo p_mapArray]
+(register PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA (Fn [Long Long Long Long] Long) "PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA")
+(defn PathFindingInfoFactory__m_init_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA [this p_geographicMapInterface p_pathFindingInfo p_mapArray]
   (let-do [l_geographicMapInterface 0l l_pathFindingInfo 0l l_mapArray 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_pathFindingInfo p_pathFindingInfo)
     (set! l_mapArray p_mapArray)
-    (ignore (BasePathFindingInfoFactory__m_init_3__hOOA this l_geographicMapInterface l_pathFindingInfo l_mapArray))
+    (ignore (BasePathFindingInfoFactory__m_init_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA this l_geographicMapInterface l_pathFindingInfo l_mapArray))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_buildPathFindingNodes_3__hOOA this l_geographicMapInterface l_pathFindingInfo l_mapArray))
+        (ignore (jm_buildPathFindingNodes_3__hOOA__xBasicGeographicMap_PathFindingInfo_intAA this l_geographicMapInterface l_pathFindingInfo l_mapArray))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -219,9 +220,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO (Fn [Long Long Long Long Long] Long) "PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO")
-(defn PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO [this p_geographicMapInterface p_pathFindingInfo p_mapArray p_cellPosition]
-  (let-do [l_geographicMapInterface 0l l_pathFindingInfo 0l l_mapArray 0l l_cellPosition 0l l_geographicMapCellPositionFactory 0l l_cellTypeId 0l l_geographicMapCellType 0l l_raceTrackGeographicMapCellType 0l l_allBinaryTiledLayer 0l l_pathFindingNodeCostInfoFactoryInterface 0l l_basicGeographicMapUtil 0l l_row 0l l_column 0l l_goingToGeographicMapCellPosition 0l l_costFromStart 0l l_costToEnd 0l l_index 0l jfirst_N72838 false jret 0l jx 0l]
+(register PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO__xBasicGeographicMap_PathFindingInfo_intAA_GeographicMapCellPosition (Fn [Long Long Long Long Long] Long) "PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO__xBasicGeographicMap_PathFindingInfo_intAA_GeographicMapCellPosition")
+(defn PathFindingInfoFactory__m_buildPathFindingNodesForCellPosition_4__pOOAO__xBasicGeographicMap_PathFindingInfo_intAA_GeographicMapCellPosition [this p_geographicMapInterface p_pathFindingInfo p_mapArray p_cellPosition]
+  (let-do [l_geographicMapInterface 0l l_pathFindingInfo 0l l_mapArray 0l l_cellPosition 0l l_geographicMapCellPositionFactory 0l l_cellTypeId 0l l_geographicMapCellType 0l l_raceTrackGeographicMapCellType 0l l_allBinaryTiledLayer 0l l_pathFindingNodeCostInfoFactoryInterface 0l l_basicGeographicMapUtil 0l l_row 0l l_column 0l l_goingToGeographicMapCellPosition 0l l_costFromStart 0l l_costToEnd 0l l_index 0l jfirst_N73151 false jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_pathFindingInfo p_pathFindingInfo)
     (set! l_mapArray p_mapArray)
@@ -275,39 +276,39 @@
         (set! l_costFromStart 0l)
         (set! l_costToEnd 0l)
         (set! l_index 0l)
-        (set! jfirst_N72838 true)
+        (set! jfirst_N73151 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72838)
+            (when (not jfirst_N73151)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72838 false)
+            (set! jfirst_N73151 false)
             (when (not (jt (jb (Long.< l_index (PathFindingInfoFactory__uget_MAX_DIRECTIONS this)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_row (jm_getBorderingRow_2__hIO l_basicGeographicMapUtil l_index l_cellPosition))
+                (let [jo1 (jm_getBorderingRow_2__hIO__xint_GeographicMapCellPosition l_basicGeographicMapUtil l_index l_cellPosition)] (when (Long.= jexc 0l) (set! l_row jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_column (jm_getBorderingColumn_2__hIO l_basicGeographicMapUtil l_index l_cellPosition))
+                (let [jo2 (jm_getBorderingColumn_2__hIO__xint_GeographicMapCellPosition l_basicGeographicMapUtil l_index l_cellPosition)] (when (Long.= jexc 0l) (set! l_column jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (when (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (Long.< l_row (jm_getRows_0 l_allBinaryTiledLayer)))) (jt (jb (Long.< l_column (jm_getColumns_0 l_allBinaryTiledLayer))))))) (jt (jb (not (Long.< l_row 0l))))))) (jt (jb (not (Long.< l_column 0l)))))))
                 (do
-                  (set! l_goingToGeographicMapCellPosition (jm_getAt_2__hII l_geographicMapCellPositionFactory l_column l_row))
+                  (let [jo3 (jm_getAt_2__hII l_geographicMapCellPositionFactory l_column l_row)] (when (Long.= jexc 0l) (set! l_goingToGeographicMapCellPosition jo3)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_costFromStart (jm_getTravelCost_0 l_raceTrackGeographicMapCellType))
+                      (let [jo4 (jm_getTravelCost_0 l_raceTrackGeographicMapCellType)] (when (Long.= jexc 0l) (set! l_costFromStart jo4)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
                       (set! l_costToEnd l_costFromStart)
-                      (ignore (jm_create_5__hOOOII l_pathFindingNodeCostInfoFactoryInterface l_geographicMapInterface l_goingToGeographicMapCellPosition l_cellPosition l_costFromStart l_costToEnd))
+                      (ignore (jm_create_5__hOOOII__xBasicGeographicMap_GeographicMapCellPosition_GeographicMapCellPosition_int_int l_pathFindingNodeCostInfoFactoryInterface l_geographicMapInterface l_goingToGeographicMapCellPosition l_cellPosition l_costFromStart l_costToEnd))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -320,9 +321,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA (Fn [Long Long Long Long] Long) "PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA")
-(defn PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA [this p_geographicMapInterface p_pathFindingInfo p_mapArray]
-  (let-do [l_geographicMapInterface 0l l_pathFindingInfo 0l l_mapArray 0l l_geographicMapCellPositionFactory 0l l_allBinaryTiledLayer 0l l_totalColumns 0l l_totalRows 0l l_column 0l jfirst_N73667 false l_row 0l jfirst_N73675 false jret 0l jx 0l]
+(register PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA (Fn [Long Long Long Long] Long) "PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA")
+(defn PathFindingInfoFactory__m_buildPathFindingNodes_3__pOOA__xBasicGeographicMap_PathFindingInfo_intAA [this p_geographicMapInterface p_pathFindingInfo p_mapArray]
+  (let-do [l_geographicMapInterface 0l l_pathFindingInfo 0l l_mapArray 0l l_geographicMapCellPositionFactory 0l l_allBinaryTiledLayer 0l l_totalColumns 0l l_totalRows 0l l_column 0l jfirst_N73980 false l_row 0l jfirst_N73988 false jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_pathFindingInfo p_pathFindingInfo)
     (set! l_mapArray p_mapArray)
@@ -355,23 +356,23 @@
     (when (Long.= jx 0l)
       (do
         (set! l_column 0l)
-        (set! jfirst_N73667 true)
+        (set! jfirst_N73980 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73667)
+            (when (not jfirst_N73980)
               (set! l_column (ji (Long.+ l_column 1l))))
-            (set! jfirst_N73667 false)
+            (set! jfirst_N73980 false)
             (when (not (jt (jb (Long.< l_column l_totalColumns))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
                 (set! l_row 0l)
-                (set! jfirst_N73675 true)
+                (set! jfirst_N73988 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N73675)
+                    (when (not jfirst_N73988)
                       (set! l_row (ji (Long.+ l_row 1l))))
-                    (set! jfirst_N73675 false)
+                    (set! jfirst_N73988 false)
                     (when (not (jt (jb (Long.< l_row l_totalRows))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)

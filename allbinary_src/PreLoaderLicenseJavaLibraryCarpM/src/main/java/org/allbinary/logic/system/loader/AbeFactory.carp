@@ -27,7 +27,8 @@
 (defn AbeFactory__sset_instance [v]
   (do
     (ignore (AbeFactory__clinit))
-    (set! AbeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbeFactory__sv_instance v))
     v))
 (register AbeFactory__clinit (Fn [] Long) "AbeFactory__clinit")
 (defn AbeFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbeFactory__sv_instance (AbeFactory__new_0))
+        (let [jo1 (AbeFactory__new_0)] (when (Long.= jexc 0l) (set! AbeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,14 +105,14 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register AbeFactory__m_getInstance_2__pOS (Fn [Long Long Long] Long) "AbeFactory__m_getInstance_2__pOS")
-(defn AbeFactory__m_getInstance_2__pOS [this p_abeClientInformation p_className]
+(register AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String (Fn [Long Long Long] Long) "AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String")
+(defn AbeFactory__m_getInstance_2__pOS__xAbeClientInformationInterface_String [this p_abeClientInformation p_className]
   (let-do [l_abeClientInformation 0l l_className 0l l_e 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_className p_className)
     (while (Long.= jx 0l)
       (do
-        (set! jret (jm_newInstance_0 (jm_getClass_2__hOS this l_abeClientInformation l_className)))
+        (set! jret (jm_newInstance_0 (jm_getClass_2__hOS__xAbeClientInformationInterface_String this l_abeClientInformation l_className)))
         (set! jx 1l)
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -160,8 +161,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbeFactory__m_getInstance_4__pOSAA (Fn [Long Long Long Long Long] Long) "AbeFactory__m_getInstance_4__pOSAA")
-(defn AbeFactory__m_getInstance_4__pOSAA [this p_abeClientInformation p_className p_classes p_params]
+(register AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA (Fn [Long Long Long Long Long] Long) "AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA")
+(defn AbeFactory__m_getInstance_4__pOSAA__xAbeClientInformationInterface_String_ClassA_AnyA [this p_abeClientInformation p_className p_classes p_params]
   (let-do [l_abeClientInformation 0l l_className 0l l_classes 0l l_params 0l l_constructor 0l l_parent 0l l_loader 0l l_myClass 0l l_e 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_className p_className)
@@ -176,7 +177,7 @@
         (when (Long.= jx 0l)
           (if (jt (AbeFactory__uget_useCustomLoader this))
             (do
-              (set! l_loader (AbeClassLoader__new_2 l_parent (jm_getKey_2__hOS (AbKeys__s_getInstance_0) l_abeClientInformation l_className)))
+              (set! l_loader (AbeClassLoader__new_2 l_parent (jm_getKey_2__hOS__xAbeClientInformationInterface_String (AbKeys__s_getInstance_0) l_abeClientInformation l_className)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l))
               (when (Long.= jx 0l)
@@ -186,12 +187,12 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_constructor (jm_getConstructor_1__hA l_myClass l_classes))
+                  (let [jo1 (jm_getConstructor_1__hA__xClassA l_myClass l_classes)] (when (Long.= jexc 0l) (set! l_constructor jo1)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! jret (jm_newInstance_1__hA l_constructor l_params))
+                  (set! jret (jm_newInstance_1__hA__xAnyA l_constructor l_params))
                   (set! jx 1l))))
             (do
               (set! l_myClass (jm_loadClass_1__hS l_parent l_className))
@@ -199,12 +200,12 @@
                 (set! jx 2l))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_constructor (jm_getConstructor_1__hA l_myClass l_classes))
+                  (let [jo2 (jm_getConstructor_1__hA__xClassA l_myClass l_classes)] (when (Long.= jexc 0l) (set! l_constructor jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! jret (jm_newInstance_1__hA l_constructor l_params))
+                  (set! jret (jm_newInstance_1__hA__xAnyA l_constructor l_params))
                   (set! jx 1l))))))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -244,7 +245,7 @@
                       (set! jx 1l)))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_append_1__hS l_stringBuffer (ConstructorUtil__s_view_2__hOS l_constructor (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)))))
+                  (ignore (jm_append_1__hS l_stringBuffer (ConstructorUtil__s_view_2__hOS__xConstructor_String l_constructor (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)))))
                   (when (not (Long.= jexc 0l))
                     (do
                       (set! jret 0l)
@@ -297,7 +298,7 @@
                         (set! jx 1l)))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_append_1__hS l_stringBuffer (ConstructorUtil__s_view_2__hOS l_constructor (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)))))
+                    (ignore (jm_append_1__hS l_stringBuffer (ConstructorUtil__s_view_2__hOS__xConstructor_String l_constructor (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)))))
                     (when (not (Long.= jexc 0l))
                       (do
                         (set! jret 0l)
@@ -323,8 +324,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbeFactory__m_getClass_2__pOS (Fn [Long Long Long] Long) "AbeFactory__m_getClass_2__pOS")
-(defn AbeFactory__m_getClass_2__pOS [this p_abeClientInformation p_className]
+(register AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String (Fn [Long Long Long] Long) "AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String")
+(defn AbeFactory__m_getClass_2__pOS__xAbeClientInformationInterface_String [this p_abeClientInformation p_className]
   (let-do [l_abeClientInformation 0l l_className 0l l_parent 0l l_loader 0l l_c 0l l_e 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_className p_className)
@@ -336,7 +337,7 @@
         (when (Long.= jx 0l)
           (if (jt (AbeFactory__uget_useCustomLoader this))
             (do
-              (set! l_loader (AbeClassLoader__new_2 l_parent (jm_getKey_2__hOS (AbKeys__s_getInstance_0) l_abeClientInformation l_className)))
+              (set! l_loader (AbeClassLoader__new_2 l_parent (jm_getKey_2__hOS__xAbeClientInformationInterface_String (AbKeys__s_getInstance_0) l_abeClientInformation l_className)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l))
               (when (Long.= jx 0l)

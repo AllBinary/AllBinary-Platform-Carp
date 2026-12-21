@@ -74,23 +74,23 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_tmpOut (BufferedWriter__new_1 (FileWriter__new_1 (AbFileNativeUtil__s_get_1__hO l_backupFileBak))))
+        (set! l_tmpOut (BufferedWriter__new_1 (FileWriter__new_1 (AbFileNativeUtil__s_get_1__hO__xAbFile l_backupFileBak))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_tmpIn (BufferedReader__new_1 (FileReader__new_1 (AbFileNativeUtil__s_get_1__hO l_backupFile))))
+        (set! l_tmpIn (BufferedReader__new_1 (FileReader__new_1 (AbFileNativeUtil__s_get_1__hO__xAbFile l_backupFile))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (while (and (Long.= jx 0l) (jt (jm_ready_0 l_tmpIn)))
+        (while (and (Long.= jx 0l) (jt (jm_ready_0 l_tmpIn)) (Long.= jexc 0l))
           (do
-            (set! l_line (jm_readLine_0 l_tmpIn))
+            (let [jo1 (jm_readLine_0 l_tmpIn)] (when (Long.= jexc 0l) (set! l_line jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)

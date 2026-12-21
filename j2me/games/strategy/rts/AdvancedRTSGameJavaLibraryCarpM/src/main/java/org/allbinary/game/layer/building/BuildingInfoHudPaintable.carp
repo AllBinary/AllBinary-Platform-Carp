@@ -27,7 +27,8 @@
 (defn BuildingInfoHudPaintable__sset_instance [v]
   (do
     (ignore (BuildingInfoHudPaintable__clinit))
-    (set! BuildingInfoHudPaintable__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BuildingInfoHudPaintable__sv_instance v))
     v))
 (register BuildingInfoHudPaintable__clinit (Fn [] Long) "BuildingInfoHudPaintable__clinit")
 (defn BuildingInfoHudPaintable__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BuildingInfoHudPaintable__sinit 1l)
         (ignore (SelectionHudPaintable__clinit))
-        (set! BuildingInfoHudPaintable__sv_instance (BuildingInfoHudPaintable__new_0))
+        (let [jo1 (BuildingInfoHudPaintable__new_0)] (when (Long.= jexc 0l) (set! BuildingInfoHudPaintable__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -125,22 +126,22 @@
               (do
                 (set! l_textX (BuildingInfoHudPaintable__uget_textX this))
                 (set! l_y (BuildingInfoHudPaintable__uget_y this))
-                (set! l_productivityHud (BuildingNumberHud__new_9 (jr_str "Productivity:") 999l l_basicHudFactory l_basicColor l_textX l_y 1l 0l 1l))
+                (let [jo1 (BuildingNumberHud__new_9 (jr_str "Productivity:") 999l l_basicHudFactory l_basicColor l_textX l_y 1l 0l 1l)] (when (Long.= jexc 0l) (set! l_productivityHud jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_efficiencyHud (BuildingNumberHud__new_9 (jr_str "Efficiency:") 999l l_basicHudFactory l_basicColor l_textX l_y 2l 0l 0l))
+                (let [jo2 (BuildingNumberHud__new_9 (jr_str "Efficiency:") 999l l_basicHudFactory l_basicColor l_textX l_y 2l 0l 0l)] (when (Long.= jexc 0l) (set! l_efficiencyHud jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_healthHud (BuildingNumberHud__new_9 (BuildingInfoHudPaintable__uget_HEALTH this) 99999l l_basicHudFactory l_basicColor l_textX l_y 3l 0l 1l))
+                (let [jo3 (BuildingNumberHud__new_9 (BuildingInfoHudPaintable__uget_HEALTH this) 99999l l_basicHudFactory l_basicColor l_textX l_y 3l 0l 1l)] (when (Long.= jexc 0l) (set! l_healthHud jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_maxHealthHud (BuildingNumberHud__new_9 (jr_str "/ ") 99999l l_basicHudFactory l_basicColor l_textX l_y 3l (ji (Long.+ (jm_length_0 (BuildingInfoHudPaintable__uget_HEALTH this)) 1l)) 0l))
+                (let [jo4 (BuildingNumberHud__new_9 (jr_str "/ ") 99999l l_basicHudFactory l_basicColor l_textX l_y 3l (ji (Long.+ (jm_length_0 (BuildingInfoHudPaintable__uget_HEALTH this)) 1l)) 0l)] (when (Long.= jexc 0l) (set! l_maxHealthHud jo4)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -191,8 +192,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BuildingInfoHudPaintable__m_updateMeasurement_1__pO (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_updateMeasurement_1__pO")
-(defn BuildingInfoHudPaintable__m_updateMeasurement_1__pO [this p_graphics]
+(register BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics")
+(defn BuildingInfoHudPaintable__m_updateMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_font 0l l_totalLength 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_font (jm_getFont_0 l_graphics))
@@ -209,7 +210,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setX_1__hU (BuildingInfoHudPaintable__uget_maxHealthHud this) (ji (Long.+ (BuildingInfoHudPaintable__uget_textX this) (MyFontProcessor__s_defaultStringWidth_2__hOI l_font l_totalLength)))))
+        (ignore (jm_setX_1__hI (BuildingInfoHudPaintable__uget_maxHealthHud this) (ji (Long.+ (BuildingInfoHudPaintable__uget_textX this) (MyFontProcessor__s_defaultStringWidth_2__hOI__xFont_int l_font l_totalLength)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -226,39 +227,39 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BuildingInfoHudPaintable__m_setBasicColorP_1__pO (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_setBasicColorP_1__pO")
-(defn BuildingInfoHudPaintable__m_setBasicColorP_1__pO [this p_basicColor]
+(register BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor")
+(defn BuildingInfoHudPaintable__m_setBasicColorP_1__pO__xBasicColor [this p_basicColor]
   (let-do [l_basicColor 0l jret 0l jx 0l]
     (set! l_basicColor p_basicColor)
-    (ignore (SelectionHudPaintable__m_setBasicColorP_1__hO this l_basicColor))
+    (ignore (SelectionHudPaintable__m_setBasicColorP_1__hO__xBasicColor this l_basicColor))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setBasicColorP_1__hO (BuildingInfoHudPaintable__uget_productivityHud this) l_basicColor))
+        (ignore (jm_setBasicColorP_1__hO__xBasicColor (BuildingInfoHudPaintable__uget_productivityHud this) l_basicColor))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setBasicColorP_1__hO (BuildingInfoHudPaintable__uget_efficiencyHud this) l_basicColor))
+        (ignore (jm_setBasicColorP_1__hO__xBasicColor (BuildingInfoHudPaintable__uget_efficiencyHud this) l_basicColor))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setBasicColorP_1__hO (BuildingInfoHudPaintable__uget_healthHud this) l_basicColor))
+        (ignore (jm_setBasicColorP_1__hO__xBasicColor (BuildingInfoHudPaintable__uget_healthHud this) l_basicColor))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setBasicColorP_1__hO (BuildingInfoHudPaintable__uget_maxHealthHud this) l_basicColor))
+        (ignore (jm_setBasicColorP_1__hO__xBasicColor (BuildingInfoHudPaintable__uget_maxHealthHud this) l_basicColor))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -268,53 +269,53 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BuildingInfoHudPaintable__m_paint_1__pO (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_paint_1__pO")
-(defn BuildingInfoHudPaintable__m_paint_1__pO [this p_graphics]
+(register BuildingInfoHudPaintable__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_paint_1__pO__xGraphics")
+(defn BuildingInfoHudPaintable__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (SelectionHudPaintable__m_paint_1__hO this l_graphics))
+    (ignore (SelectionHudPaintable__m_paint_1__hO__xGraphics this l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_process_1__hO (BuildingInfoHudPaintable__uget_myFontProcessor this) l_graphics))
+        (ignore (jm_process_1__hO__xGraphics (BuildingInfoHudPaintable__uget_myFontProcessor this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (BuildingInfoHudPaintable__uget_productivityHud this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (BuildingInfoHudPaintable__uget_productivityHud this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (BuildingInfoHudPaintable__uget_efficiencyHud this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (BuildingInfoHudPaintable__uget_efficiencyHud this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (BuildingInfoHudPaintable__uget_healthHud this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (BuildingInfoHudPaintable__uget_healthHud this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (BuildingInfoHudPaintable__uget_maxHealthHud this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (BuildingInfoHudPaintable__uget_maxHealthHud this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paintXY_3__hOUU (jm_getAnimationInterface_0 this) l_graphics (BuildingInfoHudPaintable__uget_imageX this) (BuildingInfoHudPaintable__uget_y this)))
+        (ignore (jm_paintXY_3__hOII__xGraphics_int_int (jm_getAnimationInterface_0 this) l_graphics (BuildingInfoHudPaintable__uget_imageX this) (BuildingInfoHudPaintable__uget_y this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -381,13 +382,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BuildingInfoHudPaintable__m_setRtsLayer_1__pO (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_setRtsLayer_1__pO")
-(defn BuildingInfoHudPaintable__m_setRtsLayer_1__pO [this p_rtsLayer]
+(register BuildingInfoHudPaintable__m_setRtsLayer_1__pO__xPathFindingLayerInterface (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_setRtsLayer_1__pO__xPathFindingLayerInterface")
+(defn BuildingInfoHudPaintable__m_setRtsLayer_1__pO__xPathFindingLayerInterface [this p_rtsLayer]
   (let-do [l_rtsLayer 0l]
     (set! l_rtsLayer p_rtsLayer)
     (ignore (BuildingInfoHudPaintable__uset_rtsLayer this l_rtsLayer))
     0l))
-; jclass BuildingNumberHud extends SelectionHudPaintable
+; jclass BuildingNumberHud extends NumberStringHud
 ; jfield BuildingNumberHud baseTextX baseY row prefixLength positionBeforeMeasurement
 ; jouter BuildingNumberHud BuildingInfoHudPaintable
 (def BuildingNumberHud__sinit 0l)
@@ -401,15 +402,15 @@
     (when (Long.= jx 0l)
       (do
         (set! BuildingNumberHud__sinit 1l)
-        (ignore (SelectionHudPaintable__clinit))
+        (ignore (NumberStringHud__clinit))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
 (register BuildingNumberHud__initFields (Fn [Long] Long) "BuildingNumberHud__initFields")
 (defn BuildingNumberHud__initFields [this]
   0l)
-(register BuildingInfoHudPaintable__init_9 (Fn [Long Long Long Long Long Long Long Long Long Long] Long) "BuildingInfoHudPaintable__init_9")
-(defn BuildingInfoHudPaintable__init_9 [this p_label p_maximum p_basicHudFactory p_basicColor p_baseTextX p_baseY p_row p_prefixLength p_positionBeforeMeasurement]
+(register BuildingNumberHud__init_9 (Fn [Long Long Long Long Long Long Long Long Long Long] Long) "BuildingNumberHud__init_9")
+(defn BuildingNumberHud__init_9 [this p_label p_maximum p_basicHudFactory p_basicColor p_baseTextX p_baseY p_row p_prefixLength p_positionBeforeMeasurement]
   (let-do [l_label 0l l_maximum 0l l_basicHudFactory 0l l_basicColor 0l l_baseTextX 0l l_baseY 0l l_row 0l l_prefixLength 0l l_positionBeforeMeasurement 0l jret 0l jx 0l]
     (set! l_label p_label)
     (set! l_maximum p_maximum)
@@ -420,28 +421,28 @@
     (set! l_row p_row)
     (set! l_prefixLength p_prefixLength)
     (set! l_positionBeforeMeasurement p_positionBeforeMeasurement)
-    (ignore (SelectionHudPaintable__init_6 this l_label l_maximum (jgetf_ABSOLUTE l_basicHudFactory) (jgetf_HORIZONTAL l_basicHudFactory) 0l l_basicColor))
+    (ignore (NumberStringHud__init_6 this l_label l_maximum (jgetf_ABSOLUTE l_basicHudFactory) (jgetf_HORIZONTAL l_basicHudFactory) 0l l_basicColor))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (BuildingInfoHudPaintable__initFields this))
-        (ignore (BuildingInfoHudPaintable__uset_baseTextX this l_baseTextX))
-        (ignore (BuildingInfoHudPaintable__uset_baseY this l_baseY))
-        (ignore (BuildingInfoHudPaintable__uset_row this l_row))
-        (ignore (BuildingInfoHudPaintable__uset_prefixLength this l_prefixLength))
-        (ignore (BuildingInfoHudPaintable__uset_positionBeforeMeasurement this l_positionBeforeMeasurement))
+        (ignore (BuildingNumberHud__initFields this))
+        (ignore (BuildingNumberHud__uset_baseTextX this l_baseTextX))
+        (ignore (BuildingNumberHud__uset_baseY this l_baseY))
+        (ignore (BuildingNumberHud__uset_row this l_row))
+        (ignore (BuildingNumberHud__uset_prefixLength this l_prefixLength))
+        (ignore (BuildingNumberHud__uset_positionBeforeMeasurement this l_positionBeforeMeasurement))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BuildingInfoHudPaintable__new_9 (Fn [Long Long Long Long Long Long Long Long Long] Long) "BuildingInfoHudPaintable__new_9")
-(defn BuildingInfoHudPaintable__new_9 [p_label p_maximum p_basicHudFactory p_basicColor p_baseTextX p_baseY p_row p_prefixLength p_positionBeforeMeasurement]
+(register BuildingNumberHud__new_9 (Fn [Long Long Long Long Long Long Long Long Long] Long) "BuildingNumberHud__new_9")
+(defn BuildingNumberHud__new_9 [p_label p_maximum p_basicHudFactory p_basicColor p_baseTextX p_baseY p_row p_prefixLength p_positionBeforeMeasurement]
   (let-do [this 0l jret 0l jx 0l]
-    (ignore (BuildingInfoHudPaintable__clinit))
-    (set! this (jnew jcid_BuildingInfoHudPaintable jsize_BuildingInfoHudPaintable))
-    (ignore (BuildingInfoHudPaintable__init_9 this p_label p_maximum p_basicHudFactory p_basicColor p_baseTextX p_baseY p_row p_prefixLength p_positionBeforeMeasurement))
+    (ignore (BuildingNumberHud__clinit))
+    (set! this (jnew jcid_BuildingNumberHud jsize_BuildingNumberHud))
+    (ignore (BuildingNumberHud__init_9 this p_label p_maximum p_basicHudFactory p_basicColor p_baseTextX p_baseY p_row p_prefixLength p_positionBeforeMeasurement))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -451,13 +452,13 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BuildingInfoHudPaintable__m_updateMeasurement_1__pO (Fn [Long Long] Long) "BuildingInfoHudPaintable__m_updateMeasurement_1__pO")
-(defn BuildingInfoHudPaintable__m_updateMeasurement_1__pO [this p_graphics]
+(register BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics")
+(defn BuildingNumberHud__m_updateMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_font 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (when (jt (jnot (BuildingInfoHudPaintable__uget_positionBeforeMeasurement this)))
+    (when (jt (jnot (BuildingNumberHud__uget_positionBeforeMeasurement this)))
       (do
-        (ignore (SelectionHudPaintable__m_updateMeasurement_1__hO this l_graphics))
+        (ignore (NumberStringHud__m_updateMeasurement_1__hO__xGraphics this l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -471,22 +472,22 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (BuildingInfoHudPaintable__uset_updateMaxWidth this (ji (Long.+ (BuildingInfoHudPaintable__uget_baseTextX this) (ji (Long.* (BuildingInfoHudPaintable__uget_prefixLength this) (jm_getHeight_0 l_font)))))))
+        (ignore (BuildingNumberHud__uset_updateMaxWidth this (ji (Long.+ (BuildingNumberHud__uget_baseTextX this) (ji (Long.* (BuildingNumberHud__uget_prefixLength this) (jm_getHeight_0 l_font)))))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (BuildingInfoHudPaintable__uset_updateMaxHeight this (ji (Long.+ (BuildingInfoHudPaintable__uget_baseY this) (ji (Long.* (BuildingInfoHudPaintable__uget_row this) (jm_getHeight_0 l_font)))))))
+        (ignore (BuildingNumberHud__uset_updateMaxHeight this (ji (Long.+ (BuildingNumberHud__uget_baseY this) (ji (Long.* (BuildingNumberHud__uget_row this) (jm_getHeight_0 l_font)))))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
-      (when (jt (BuildingInfoHudPaintable__uget_positionBeforeMeasurement this))
+      (when (jt (BuildingNumberHud__uget_positionBeforeMeasurement this))
         (do
-          (ignore (SelectionHudPaintable__m_updateMeasurement_1__hO this l_graphics))
+          (ignore (NumberStringHud__m_updateMeasurement_1__hO__xGraphics this l_graphics))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

@@ -1,32 +1,31 @@
 #!/usr/bin/env bash
 
-# Checks the Carp files the Carp converter generated and runs their static initializers. The Carp files are the Goose
-# converter's output translated to Carp functions, so a project is one program like Goose: the hand written runtime, the
-# Carp sources of the dependencies (META-INF/carp/src of their jars) and this project are copied to one tree and
-# CarpProgramGenerator -clinits writes jprogram.carp (the runtime's globals, class ids, top level defs, a register forward
-# declaration and a sig of every function, every file, method dispatchers, field accessors, stubs for classes of
-# dependencies Maven does not add, which are reported, and jr_main/main running every static initializer). The generator
-# reports missing classes, unresolved members, functions defined twice (Carp would quietly keep the last one; a later
-# definition equal up to its p_/l_ names is dropped with a note), registers without a definition and files the
-# translator could not translate. Then carp --check type checks the program: an undefined name, a wrong argument count or
-# a type error is reported as a line "file:line:col message".
-# carp --check exits 0 even when it reports errors, so the module fails on ANY output line other than the line
-# "Carp program loaded" the program prints at its end (macro-log), and also when that line is missing (carp stopped
-# before the end, for example on a parse error).
-# When the check passes, CarpRunProgramPruner writes jprogram_run.carp (only the functions main reaches), carp -b
-# --generate-only writes its C (out/main.c), gcc (MinGW, CARP_GCC or the
-# AIOGnuCOBOL one) builds allbinary_carp_<artifact>_clinits.exe and it runs (CARP_RUN_TIMEOUT seconds, default 120):
-# every static initializer of the program, in class name order. A static initializer that leaves a Java exception is
-# reported ("Carp static initializer X__clinit left exception E", every such line goes to the build log) and the
-# exception is reset, so it does not fail the module (Tier 3, as GNU Awk, Ring and Hare); the run ends with "Carp static
-# initializers run: N (K left an exception)". A failed C output, a failed gcc, a nonzero run exit or a missing count line
-# fails the module. carp runs with +RTS -N1 -RTS (its parallel runtime is several times slower on a busy machine), the C
-# output also with -A256m (a larger allocation area: less GC time); both capped with -M3500m and the generator with -Xmx2g
-# (every process under 4 GB: a 14000 function program peaks at ~3.5 GB in carp -b, ~1.1 GB in cc1).
+# Checks the Carp files the Carp converter generated (converter/carp, the converter's own XSL), builds them through C and runs
+# their static initializers. A project is one program like the other single program languages: the hand written runtime
+# (workcarp J2SEForCarpLibraryCarpM), the Carp sources of the dependencies (META-INF/carp/src of their jars) and this project
+# are copied to one tree and CarpProgramGenerator -clinits writes jprogram.carp (the runtime's globals, class ids, top level
+# defs, a register forward declaration and a sig of every function, every file, method dispatchers, field accessors, stubs
+# for classes of dependencies Maven does not add, which are reported, and jr_main/main running every static initializer).
+# Carp integration s1 (2026-12-21, Scopes newt2 / VHDL e1cc3df2 / FreeBASIC 10b72419 precedent): the generator's exit status
+# must be 0, its findings line "Carp generator findings: 0" (a missing class, an unresolved member, a function defined twice,
+# a register without a definition or an untranslated file is a finding), and it must print exactly one to-run and one key line
+# (a new random key per generation); the program must define as many static initializers as the to-run count.
+# CarpProgramChunks splits the program into files: carp type checks each one against the register lines of the others (an
+# undefined name, a wrong argument count or a type error fails it; any output line but "Carp program loaded" fails it too).
+# Every function is type checked. carp -b writes the C, all of it for a small program, else of the functions main reaches (all
+# others are in jcheck files, carp --check; the C output is slow), gcc (MinGW, CARP_GCC or the AIOGnuCOBOL one) compiles it,
+# CARP_JOBS (default 3) files at a time, and gcc links them (a name no file defines fails the link). The program runs
+# once (stdout and stderr apart, CR stripped, CARP_RUN_TIMEOUT seconds, default 300, no retry): every static initializer in
+# class name order. A Java exception one leaves is reported ("Carp static initializer X__clinit left exception E (reset)")
+# and reset. The run must exit 0 and its last two non-empty stdout lines must be exactly "Carp check key: <the key of this
+# generation>" and "Carp static initializers run: N (K left an exception)" with N = the to-run count and K = the number of
+# reset lines. Anything else (a carp error, a gcc error, a crash, System.exit in an initializer, a timeout, a missing or wrong
+# key/count line) fails the module.
+# Every process stays under 4 GB: the generator -Xmx3g, carp +RTS -M3500m (about 0.3 GB for a file of 400000 characters).
 # CARP_DIR (the folder with carp's core/) is taken from the environment, else it is the folder of the compiler's bin folder.
 # This project's sources are written to <output>/src.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
-# compiler: carp.exe; flags: carp's check options (--check)
+# compiler: carp.exe; flags: not used (the pom's --check)
 
 set -uo pipefail
 
@@ -43,7 +42,6 @@ read -r -a compiler_flags <<< "$7"
 artifact="$8"
 fail_on_error="${9:-true}"
 generator="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/main/java/org/allbinary/converter/carp/CarpProgramGenerator.java"
-pruner="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/main/java/org/allbinary/converter/carp/CarpRunProgramPruner.java"
 loaded="Carp program loaded"
 
 if [ -z "${CARP_DIR:-}" ]; then
@@ -125,82 +123,131 @@ short_tree="$(mktemp -d /tmp/carpXXXXXX)"
 trap 'rm -rf "$short_tree"' EXIT
 cp -R "$tree/." "$short_tree/"
 cd "$short_tree" || exit 1
-generated="$(java -Xmx2g "$generator" . jprogram.carp -clinits)" || { echo "$generated"; exit 1; }
-echo "$generated" | grep -v -E '^Carp program: (same name interface|a class of another package)' | head -60
-# The classes the program has, so an optional dependency adder adds only classes no file defines
-grep -h -o -E "^; j(class|interface) [A-Za-z0-9_\$]+" -r --include='*.carp' . | sed 's/^.* //' | sort -u > "$object_dir/defined.txt"
-cp jprogram.carp "$object_dir/"
 
-errors=0
+fail() {
+    echo "Carp errors: $1"
+    echo "Carp build failed: $artifact" >&2
+    if [ "$fail_on_error" = "true" ]; then
+        exit 1
+    fi
+    exit 0
+}
+
+java -Xmx3g "$generator" . jprogram.carp -clinits parts > generator.out 2>&1
+generator_status=$?
+tr -d '\r' < generator.out > generator.lf
+grep -v -E '^Carp program: (same name interface|a class of another package)' generator.lf | head -200
+[ "$generator_status" = "0" ] || fail "generator exit $generator_status"
+to_run_lines="$(grep -c -E '^Carp static initializers to run: [0-9]+$' generator.lf)"
+key_lines="$(grep -c -E '^Carp check key: [0-9a-f]{32}$' generator.lf)"
+findings_zero="$(grep -c -x 'Carp generator findings: 0' generator.lf)"
+[ "$to_run_lines" = "1" ] && [ "$key_lines" = "1" ] || fail "generator to-run lines $to_run_lines, key lines $key_lines (1 each expected)"
+to_run="$(grep -E '^Carp static initializers to run: [0-9]+$' generator.lf)"
+to_run="${to_run##* }"
+key_line="$(grep -E '^Carp check key: [0-9a-f]{32}$' generator.lf)"
 # A class no file of the program defines, a member or virtual method no class of the program has, a function two files
 # define, a register without a definition or an untranslated file: the module fails
-findings="$(echo "$generated" | grep -c -E '^Carp (missing class|unresolved|duplicate function|untranslated file):')"
-errors=$((errors + findings))
-# carp --check type checks every function (it exits 0 even on errors: every output line but the end marker is an error)
-output="$(timeout 3600 "$compiler" "${compiler_flags[@]}" jprogram.carp +RTS -N1 -M3500m -RTS < /dev/null 2>&1 | tr -d '\r')"
-status=$?
-diagnostics="$(echo "$output" | grep -v -x -F "$loaded" | grep -v -E '^[[:space:]]*$')"
-diagnostic_count=0
-if [ -n "$diagnostics" ]; then
-    diagnostic_count="$(echo "$diagnostics" | wc -l)"
-    echo "$diagnostics" | head -60
-fi
-errors=$((errors + diagnostic_count))
-if [ "$status" != "0" ]; then
-    echo "carp exit status $status"
-    errors=$((errors + 1))
-fi
-if ! echo "$output" | grep -q -x -F "$loaded"; then
-    echo "carp did not reach the end of the program (no \"$loaded\" line)"
-    errors=$((errors + 1))
-fi
-run_failed=0
-if [ "$errors" = "0" ]; then
-    # The C of the program, built and run: every static initializer
-    gcc_exe="${CARP_GCC:-C:/AIOGnuCOBOL/mingw64/bin/gcc.exe}"
-    exe="allbinary_carp_${artifact}_clinits.exe"
-    # Only the functions main reaches (CarpRunProgramPruner: the C output time grows faster than the program)
-    pruned="$(java -Xmx2g "$pruner" jprogram.carp jprogram_run.carp 2>&1)"
-    echo "$pruned"
-    cp jprogram_run.carp "$object_dir/" 2>/dev/null
-    generate_output="$(timeout 3600 "$compiler" -b --generate-only jprogram_run.carp +RTS -N1 -A256m -M3500m -RTS < /dev/null 2>&1 | tr -d '\r')"
-    generate_status=$?
-    if [ "$generate_status" != "0" ] || [ ! -s out/main.c ]; then
-        echo "$generate_output" | grep -v -x -F "$loaded" | head -40
-        echo "carp -b --generate-only failed (exit $generate_status)"
-        run_failed=1
-    else
-        gcc_output="$(PATH="$(dirname "$(cygpath -u "$gcc_exe")"):$PATH" timeout 1800 "$gcc_exe" -O0 -w -o "$exe" -I "$CARP_DIR/core/" -I . -D_CRT_SECURE_NO_WARNINGS out/main.c -lm 2>&1 | tr -d '\r')"
-        gcc_status=$?
-        if [ "$gcc_status" != "0" ] || [ ! -f "$exe" ]; then
-            echo "$gcc_output" | head -40
-            echo "gcc failed (exit $gcc_status)"
-            run_failed=1
-        else
-            run_output="$(timeout "${CARP_RUN_TIMEOUT:-120}" "./$exe" < /dev/null 2>&1 | tr -d '\r')"
-            run_status=$?
-            echo "$run_output" | grep -v -E '^Carp static initializer' | head -60
-            # Every reset static initializer exception and the count line reach the build log
-            echo "$run_output" | grep -E '^Carp static initializer'
-            if [ "$run_status" != "0" ]; then
-                echo "Carp run exit status $run_status"
-                run_failed=1
-            fi
-            if ! echo "$run_output" | grep -q -E '^Carp static initializers run: [0-9]+ \([0-9]+ left an exception\)$'; then
-                echo "Carp run did not reach its end (no \"Carp static initializers run:\" line)"
-                run_failed=1
-            fi
-        fi
+findings="$(grep -c -E '^Carp (missing class|unresolved|duplicate function|untranslated file):' generator.lf)"
+[ "$findings" = "0" ] && [ "$findings_zero" = "1" ] || fail "generator findings: $findings finding lines, findings-0 line $findings_zero"
+# The classes the program has, so an optional dependency adder adds only classes no file defines
+grep -h -o -E "^; j(class|interface) [A-Za-z0-9_\$]+" -r --include='*.carp' . | while IFS= read -r class_line; do echo "${class_line##* }"; done | sort -u > "$object_dir/defined.txt"
+cp jprogram.carp "$object_dir/"
+# Every static initializer the program defines is run: the generator's to-run count must equal the definitions
+defined_clinits="$(tr -d '\r' < jprogram.carp | grep -c -E '^\(defn [A-Za-z0-9_]+__clinit \[\]$|^\(defn [A-Za-z0-9_]+__clinit \[\] ')"
+[ "$defined_clinits" = "$to_run" ] || fail "program defines $defined_clinits static initializers, to-run $to_run"
+# Every function of the program is in the files carp type checks: jcore and jcheck_N, or jcore and jrun_N of a small program (a
+# jcheck or jrun file has an entry main of its own, jcore has the program's)
+checked="jrun_"
+[ -f parts/jcheck_1.carp ] && checked="jcheck_"
+program_functions="$(grep -c -E '^\(defn ' jprogram.carp)"
+part_functions="$(cat parts/jcore.carp parts/$checked*.carp | grep -E '^\(defn ' | grep -c -v -x -F '(defn main [] 0)')"
+[ "$program_functions" = "$part_functions" ] || fail "program defines $program_functions functions, its files $part_functions"
+
+# carp --check of a jcheck file, carp -b --generate-only and gcc -c of the others: <name>.done holds "ok" only when all passed
+gcc_exe="$(cygpath -u "${CARP_GCC:-C:/AIOGnuCOBOL/mingw64/bin/gcc.exe}")"
+export PATH="$(dirname "$gcc_exe"):$PATH"
+cp allbinary_carp.h parts/ || fail "no allbinary_carp.h"
+cd parts || fail "no program files"
+compile_part() {
+    local name="$1" options="--no-core -b --generate-only" check=0 status extra
+    [ "$name" = "jcore" ] && options="-b --generate-only"
+    case "$name" in jcheck_*) options="--no-core --check"; check=1 ;; esac
+    timeout 1800 "$compiler" $options --eval-preload "(Project.config \"output-directory\" \"w_$name\")" "$name.carp" +RTS -N1 -A64m -M3500m -RTS < /dev/null > "$name.out" 2>&1
+    status=$?
+    tr -d '\r' < "$name.out" > "$name.lf"
+    extra="$(grep -v -x -F "$loaded" "$name.lf" | grep -c -v -E '^[[:space:]]*$')"
+    if [ "$status" != "0" ] || [ "$extra" != "0" ] || [ "$(grep -c -x -F "$loaded" "$name.lf")" != "1" ] || { [ $check = 0 ] && [ ! -s "w_$name/main.c" ]; }; then
+        { echo "carp $name: exit $status, $extra other output lines"; grep -v -x -F "$loaded" "$name.lf" | head -30; } > "$name.done"
+        return
     fi
-    errors=$((errors + run_failed))
+    [ $check = 1 ] && { echo ok > "$name.done"; return; }
+    timeout 1800 "$gcc_exe" -O0 -Werror=implicit-function-declaration -fcommon -c -o "$name.o" -I "$CARP_DIR/core/" -I . "w_$name/main.c" < /dev/null > "$name.gcc" 2>&1
+    status=$?
+    if [ "$status" != "0" ] || [ ! -s "$name.o" ]; then
+        { echo "gcc $name: exit $status"; tr -d '\r' < "$name.gcc" | head -30; } > "$name.done"
+        return
+    fi
+    echo ok > "$name.done"
+}
+names="jcore"
+for part_file in jrun_*.carp jcheck_*.carp; do
+    [ -f "$part_file" ] && names="$names ${part_file%.carp}"
+done
+running=0
+for name in $names; do
+    compile_part "$name" &
+    running=$((running + 1))
+    if [ "$running" -ge "${CARP_JOBS:-3}" ]; then
+        wait -n
+        running=$((running - 1))
+    fi
+done
+wait
+compile_errors=0
+objects=""
+for name in $names; do
+    if [ "$(cat "$name.done" 2>/dev/null)" != "ok" ]; then
+        compile_errors=$((compile_errors + 1))
+        [ "$compile_errors" -le 5 ] && cat "$name.done" 2>/dev/null
+    fi
+    case "$name" in jcheck_*) ;; *) objects="$objects $name.o" ;; esac
+done
+[ "$compile_errors" = "0" ] || fail "$compile_errors of the program's files failed in carp or gcc"
+exe="allbinary_carp_${artifact}_clinits.exe"
+"$gcc_exe" -O0 -w -c -o jglobals.o jglobals.c > jglobals.gcc 2>&1 || { head -20 jglobals.gcc; fail "gcc jglobals"; }
+# The files repeat carp's own small functions (the same text): the first definition is taken
+echo $objects jglobals.o > objects.txt
+"$gcc_exe" -o "$exe" @objects.txt -Wl,--allow-multiple-definition -Wl,--stack,67108864 -lm > link.out 2>&1
+link_status=$?
+if [ "$link_status" != "0" ] || [ ! -f "$exe" ]; then
+    tr -d '\r' < link.out | grep -E 'undefined reference|error|cannot' | head -30
+    fail "link exit $link_status"
 fi
-if [ "$errors" = "0" ]; then
-    echo "Carp checked: $artifact"
-    exit 0
+
+run_timeout="${CARP_RUN_TIMEOUT:-300}"
+timeout -k 10 "$run_timeout" "./$exe" < /dev/null > run.out 2> run.err
+run_status=$?
+tr -d '\r' < run.out > run.lf
+tr -d '\r' < run.err > run.errlf
+cp run.lf "$object_dir/run.out"
+cp run.errlf "$object_dir/run.err"
+resets="$(grep -a -c -E '^Carp static initializer [^ ]+ left exception .* \(reset\)$' run.lf)"
+# Every line of the program and every reset report reach the build log
+grep -a -v -E '^Carp static initializer' run.lf | head -60
+grep -a -E '^Carp static initializer [^ ]+ left exception ' run.lf | head -400
+if [ -s run.errlf ]; then
+    echo "Carp run stderr ($(grep -a -c '' run.errlf) lines, first 20):"
+    head -20 run.errlf
 fi
-echo "Carp errors: $errors (generator findings $findings, carp diagnostics $diagnostic_count, carp exit $status, build/run failed $run_failed)"
-echo "Carp build failed: $artifact" >&2
-if [ "$fail_on_error" = "true" ]; then
-    exit 1
+last_two="$(grep -a -v -E '^[[:space:]]*$' run.lf | tail -2)"
+expected="$key_line
+Carp static initializers run: $to_run ($resets left an exception)"
+if [ "$run_status" != "0" ] || [ "$last_two" != "$expected" ]; then
+    echo "Carp run last lines:"
+    tail -20 run.lf
+    fail "run exit $run_status$([ "$run_status" = "124" ] && echo " (over $run_timeout s)"), last two lines $([ "$last_two" = "$expected" ] && echo ok || echo "not the key line + 'Carp static initializers run: $to_run ($resets left an exception)'")"
 fi
+echo "Carp static initializers run: $to_run ($resets left an exception)"
+echo "Carp run checked: $artifact ($to_run static initializers, $resets left an exception)"
+echo "Carp checked: $artifact"
 exit 0

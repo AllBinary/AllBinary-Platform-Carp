@@ -27,7 +27,8 @@
 (defn CanvasTrimUtil__sset_instance [v]
   (do
     (ignore (CanvasTrimUtil__clinit))
-    (set! CanvasTrimUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CanvasTrimUtil__sv_instance v))
     v))
 (register CanvasTrimUtil__clinit (Fn [] Long) "CanvasTrimUtil__clinit")
 (defn CanvasTrimUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CanvasTrimUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! CanvasTrimUtil__sv_instance (CanvasTrimUtil__new_0))
+        (let [jo1 (CanvasTrimUtil__new_0)] (when (Long.= jexc 0l) (set! CanvasTrimUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,8 +104,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasTrimUtil__m_process_6__pOIIIIO (Fn [Long Long Long Long Long Long Long] Long) "CanvasTrimUtil__m_process_6__pOIIIIO")
-(defn CanvasTrimUtil__m_process_6__pOIIIIO [this p_imageProcessorInput p_cutCanvasFromLeftReduction p_cutCanvasFromTopReduction p_cutCanvasFromRightReduction p_cutCanvasFromBottomReduction p_visitor]
+(register CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor (Fn [Long Long Long Long Long Long Long] Long) "CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor")
+(defn CanvasTrimUtil__m_process_6__pOIIIIO__xImageProcessorInput_int_int_int_int_ImageProcessedVisitor [this p_imageProcessorInput p_cutCanvasFromLeftReduction p_cutCanvasFromTopReduction p_cutCanvasFromRightReduction p_cutCanvasFromBottomReduction p_visitor]
   (let-do [l_imageProcessorInput 0l l_cutCanvasFromLeftReduction 0l l_cutCanvasFromTopReduction 0l l_cutCanvasFromRightReduction 0l l_cutCanvasFromBottomReduction 0l l_visitor 0l l_bufferedImageArray 0l l_subBufferedImageArray 0l l_size 0l l_bufferedImage 0l l_index 0l jfirst_N67711 false jret 0l jx 0l]
     (set! l_imageProcessorInput p_imageProcessorInput)
     (set! l_cutCanvasFromLeftReduction p_cutCanvasFromLeftReduction)
@@ -139,7 +140,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bufferedImage (jr_aget l_bufferedImageArray l_index))
+                (let [jo1 (jr_aget l_bufferedImageArray l_index)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

@@ -27,7 +27,8 @@
 (defn ResourceUtil__sset_instance [v]
   (do
     (ignore (ResourceUtil__clinit))
-    (set! ResourceUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ResourceUtil__sv_instance v))
     v))
 (register ResourceUtil__clinit (Fn [] Long) "ResourceUtil__clinit")
 (defn ResourceUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ResourceUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ResourceUtil__sv_instance (ResourceUtil__new_0))
+        (let [jo1 (ResourceUtil__new_0)] (when (Long.= jexc 0l) (set! ResourceUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -124,7 +125,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_inputStream 0l)))
         (do
-          (set! l_inputStream (jm_getResourceAsStreamAtStart_2__hSI this l_resource 2l))
+          (let [jo1 (jm_getResourceAsStreamAtStart_2__hSI this l_resource 2l)] (when (Long.= jexc 0l) (set! l_inputStream jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -132,7 +133,7 @@
           (when (Long.= jx 0l)
             (when (jt (jb (Long.= l_inputStream 0l)))
               (do
-                (set! l_inputStream (jm_getResourceAsStreamAtStart_2__hSI this l_resource 1l))
+                (let [jo2 (jm_getResourceAsStreamAtStart_2__hSI this l_resource 1l)] (when (Long.= jexc 0l) (set! l_inputStream jo2)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -161,7 +162,7 @@
                               (set! jx 1l)))))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_inputStream (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath))
+                          (let [jo3 (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo3)))
                           (when (not (Long.= jexc 0l))
                             (do
                               (set! jret 0l)
@@ -169,14 +170,14 @@
                       (when (Long.= jx 0l)
                         (when (jt (jb (Long.= l_inputStream 0l)))
                           (do
-                            (set! l_resourcePath (jm_substring_1__hI l_resource l_index))
+                            (let [jo4 (jm_substring_1__hI l_resource l_index)] (when (Long.= jexc 0l) (set! l_resourcePath jo4)))
                             (when (not (Long.= jexc 0l))
                               (do
                                 (set! jret 0l)
                                 (set! jx 1l)))
                             (when (Long.= jx 0l)
                               (do
-                                (set! l_inputStream (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath))
+                                (let [jo5 (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo5)))
                                 (when (not (Long.= jexc 0l))
                                   (do
                                     (set! jret 0l)
@@ -185,14 +186,14 @@
                               (when (jt (jb (Long.= l_inputStream 0l)))
                                 (do
                                   (set! l_RES (jr_str "res"))
-                                  (set! l_resourcePath (jm_toString_0 (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RES) (jm_substring_1__hI l_resource l_index))))
+                                  (let [jo6 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RES) (jm_substring_1__hI l_resource l_index)))] (when (Long.= jexc 0l) (set! l_resourcePath jo6)))
                                   (when (not (Long.= jexc 0l))
                                     (do
                                       (set! jret 0l)
                                       (set! jx 1l)))
                                   (when (Long.= jx 0l)
                                     (do
-                                      (set! l_inputStream (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath))
+                                      (let [jo7 (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo7)))
                                       (when (not (Long.= jexc 0l))
                                         (do
                                           (set! jret 0l)
@@ -207,14 +208,14 @@
                                             (set! jx 1l)))
                                         (when (Long.= jx 0l)
                                           (do
-                                            (set! l_resourcePath (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jr_str "/")) l_RES) (jm_substring_1__hI l_resource l_index))))
+                                            (let [jo8 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jr_str "/")) l_RES) (jm_substring_1__hI l_resource l_index)))] (when (Long.= jexc 0l) (set! l_resourcePath jo8)))
                                             (when (not (Long.= jexc 0l))
                                               (do
                                                 (set! jret 0l)
                                                 (set! jx 1l)))))
                                         (when (Long.= jx 0l)
                                           (do
-                                            (set! l_inputStream (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath))
+                                            (let [jo9 (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo9)))
                                             (when (not (Long.= jexc 0l))
                                               (do
                                                 (set! jret 0l)
@@ -236,14 +237,14 @@
                                                   (set! jx 1l)))
                                               (when (Long.= jx 0l)
                                                 (do
-                                                  (set! l_resourcePath (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RES) l_COLON) (jm_substring_1__hI l_resource l_index))))
+                                                  (let [jo10 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RES) l_COLON) (jm_substring_1__hI l_resource l_index)))] (when (Long.= jexc 0l) (set! l_resourcePath jo10)))
                                                   (when (not (Long.= jexc 0l))
                                                     (do
                                                       (set! jret 0l)
                                                       (set! jx 1l)))))
                                               (when (Long.= jx 0l)
                                                 (do
-                                                  (set! l_inputStream (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath))
+                                                  (let [jo11 (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo11)))
                                                   (when (not (Long.= jexc 0l))
                                                     (do
                                                       (set! jret 0l)
@@ -258,14 +259,14 @@
                                                         (set! jx 1l)))
                                                     (when (Long.= jx 0l)
                                                       (do
-                                                        (set! l_resourcePath (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RES) l_COLON) (jm_substring_1__hI l_resource (ji (Long.+ l_index 1l))))))
+                                                        (let [jo12 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RES) l_COLON) (jm_substring_1__hI l_resource (ji (Long.+ l_index 1l)))))] (when (Long.= jexc 0l) (set! l_resourcePath jo12)))
                                                         (when (not (Long.= jexc 0l))
                                                           (do
                                                             (set! jret 0l)
                                                             (set! jx 1l)))))
                                                     (when (Long.= jx 0l)
                                                       (do
-                                                        (set! l_inputStream (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath))
+                                                        (let [jo13 (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo13)))
                                                         (when (not (Long.= jexc 0l))
                                                           (do
                                                             (set! jret 0l)
@@ -281,14 +282,14 @@
                                                               (set! jx 1l)))
                                                           (when (Long.= jx 0l)
                                                             (do
-                                                              (set! l_resourcePath (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RESOURCE_STRING) l_COLON) (jm_substring_1__hI l_resource l_index))))
+                                                              (let [jo14 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RESOURCE_STRING) l_COLON) (jm_substring_1__hI l_resource l_index)))] (when (Long.= jexc 0l) (set! l_resourcePath jo14)))
                                                               (when (not (Long.= jexc 0l))
                                                                 (do
                                                                   (set! jret 0l)
                                                                   (set! jx 1l)))))
                                                           (when (Long.= jx 0l)
                                                             (do
-                                                              (set! l_inputStream (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath))
+                                                              (let [jo15 (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo15)))
                                                               (when (not (Long.= jexc 0l))
                                                                 (do
                                                                   (set! jret 0l)
@@ -303,14 +304,14 @@
                                                                     (set! jx 1l)))
                                                                 (when (Long.= jx 0l)
                                                                   (do
-                                                                    (set! l_resourcePath (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RESOURCE_STRING) l_COLON) (jm_substring_1__hI l_resource (ji (Long.+ l_index 1l))))))
+                                                                    (let [jo16 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker l_RESOURCE_STRING) l_COLON) (jm_substring_1__hI l_resource (ji (Long.+ l_index 1l)))))] (when (Long.= jexc 0l) (set! l_resourcePath jo16)))
                                                                     (when (not (Long.= jexc 0l))
                                                                       (do
                                                                         (set! jret 0l)
                                                                         (set! jx 1l)))))
                                                                 (when (Long.= jx 0l)
                                                                   (do
-                                                                    (set! l_inputStream (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath))
+                                                                    (let [jo17 (jm_getResourceAsStream_1__hS (jr_classNameOf l_resource) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo17)))
                                                                     (when (not (Long.= jexc 0l))
                                                                       (do
                                                                         (set! jret 0l)
@@ -384,8 +385,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ResourceUtil__m_addResource_2__pSO (Fn [Long Long Long] Long) "ResourceUtil__m_addResource_2__pSO")
-(defn ResourceUtil__m_addResource_2__pSO [this p_resource p_value]
+(register ResourceUtil__m_addResource_2__pSO__xString_Integer (Fn [Long Long Long] Long) "ResourceUtil__m_addResource_2__pSO__xString_Integer")
+(defn ResourceUtil__m_addResource_2__pSO__xString_Integer [this p_resource p_value]
   (let-do [l_resource 0l l_value 0l]
     (set! l_resource p_resource)
     (set! l_value p_value)

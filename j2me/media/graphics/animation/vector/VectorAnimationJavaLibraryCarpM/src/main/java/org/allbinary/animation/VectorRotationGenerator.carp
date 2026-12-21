@@ -27,7 +27,8 @@
 (defn VectorRotationGenerator__sset_instance [v]
   (do
     (ignore (VectorRotationGenerator__clinit))
-    (set! VectorRotationGenerator__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! VectorRotationGenerator__sv_instance v))
     v))
 (register VectorRotationGenerator__clinit (Fn [] Long) "VectorRotationGenerator__clinit")
 (defn VectorRotationGenerator__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! VectorRotationGenerator__sinit 1l)
         (ignore (Object__clinit))
-        (set! VectorRotationGenerator__sv_instance (VectorRotationGenerator__new_0))
+        (let [jo1 (VectorRotationGenerator__new_0)] (when (Long.= jexc 0l) (set! VectorRotationGenerator__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,19 +112,19 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register VectorRotationGenerator__m_getInstance_1__pO (Fn [Long Long] Long) "VectorRotationGenerator__m_getInstance_1__pO")
-(defn VectorRotationGenerator__m_getInstance_1__pO [this p_vectorRotationInfo]
+(register VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo (Fn [Long Long] Long) "VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo")
+(defn VectorRotationGenerator__m_getInstance_1__pO__xVectorInfo [this p_vectorRotationInfo]
   (let-do [l_vectorRotationInfo 0l jret 0l jx 0l]
     (set! l_vectorRotationInfo p_vectorRotationInfo)
-    (set! jret (jm_getInstanceFrames_4__hIIUI this (jm_getWidth_0 l_vectorRotationInfo) (jm_getHeight_0 l_vectorRotationInfo) (jm_getPoints_0 l_vectorRotationInfo) (jm_getTotalFrames_0 l_vectorRotationInfo)))
+    (set! jret (jm_getInstanceFrames_4__hIIAI this (jm_getWidth_0 l_vectorRotationInfo) (jm_getHeight_0 l_vectorRotationInfo) (jm_getPoints_0 l_vectorRotationInfo) (jm_getTotalFrames_0 l_vectorRotationInfo)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorRotationGenerator__m_getInstanceFrames_4__pIIAI (Fn [Long Long Long Long Long] Long) "VectorRotationGenerator__m_getInstanceFrames_4__pIIAI")
-(defn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI [this p_width p_height p_points p_frames]
+(register VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int (Fn [Long Long Long Long Long] Long) "VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int")
+(defn VectorRotationGenerator__m_getInstanceFrames_4__pIIAI__xint_int_intAA_int [this p_width p_height p_points p_frames]
   (let-do [l_width 0l l_height 0l l_points 0l l_frames 0l l_totalAngle 0l l_angleIncrement 0l l_pointsBasicArrayList 0l l_pointBasicArrayList 0l l_pointFactory 0l l_size 0l l_index 0l jfirst_N69311 false l_newPoints 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_width p_width)
     (set! l_height p_height)
@@ -160,7 +161,7 @@
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_add_1__hU l_pointBasicArrayList (jm_createXY_2__hUU l_pointFactory (jr_aget (jr_aget l_points l_index) 0l) (jr_aget (jr_aget l_points l_index) 1l))))
+                    (ignore (jm_add_1__hU l_pointBasicArrayList (jm_createXY_2__hII l_pointFactory (jr_aget (jr_aget l_points l_index) 0l) (jr_aget (jr_aget l_points l_index) 1l))))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))
             (when (Long.= jx 2l) (set! jx 0l))
@@ -181,7 +182,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_newPoints (jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI (VectorRotationGenerator__uget_vectorAnimationUtil this) l_pointsBasicArrayList (jm_size_0 l_pointBasicArrayList)))
+            (set! l_newPoints (jm_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__hOI__xBasicArrayList_int (VectorRotationGenerator__uget_vectorAnimationUtil this) l_pointsBasicArrayList (jm_size_0 l_pointBasicArrayList)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -222,8 +223,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorRotationGenerator__m_getListAtAngle_4__pIIOO (Fn [Long Long Long Long Long] Long) "VectorRotationGenerator__m_getListAtAngle_4__pIIOO")
-(defn VectorRotationGenerator__m_getListAtAngle_4__pIIOO [this p_width p_height p_pointBasicArrayList p_angle]
+(register VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle (Fn [Long Long Long Long Long] Long) "VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle")
+(defn VectorRotationGenerator__m_getListAtAngle_4__pIIOO__xint_int_BasicArrayList_Angle [this p_width p_height p_pointBasicArrayList p_angle]
   (let-do [l_width 0l l_height 0l l_pointBasicArrayList 0l l_angle 0l l_graphicsPipe 0l jret 0l jx 0l]
     (set! l_width p_width)
     (set! l_height p_height)
@@ -250,7 +251,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_rotateToAngle_1__hO l_graphicsPipe l_angle))
+        (ignore (jm_rotateToAngle_1__hO__xAngle l_graphicsPipe l_angle))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

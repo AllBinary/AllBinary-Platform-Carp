@@ -27,7 +27,8 @@
 (defn GameConfigurationTextInput__sset_hashtable [v]
   (do
     (ignore (GameConfigurationTextInput__clinit))
-    (set! GameConfigurationTextInput__sv_hashtable v)
+    (when (Long.= jexc 0l)
+      (set! GameConfigurationTextInput__sv_hashtable v))
     v))
 (def GameConfigurationTextInput__sv_SIMULATOR_IP 0l)
 (register GameConfigurationTextInput__sget_SIMULATOR_IP (Fn [] Long) "GameConfigurationTextInput__sget_SIMULATOR_IP")
@@ -39,7 +40,8 @@
 (defn GameConfigurationTextInput__sset_SIMULATOR_IP [v]
   (do
     (ignore (GameConfigurationTextInput__clinit))
-    (set! GameConfigurationTextInput__sv_SIMULATOR_IP v)
+    (when (Long.= jexc 0l)
+      (set! GameConfigurationTextInput__sv_SIMULATOR_IP v))
     v))
 (def GameConfigurationTextInput__sv_SIMULATOR_PORT 0l)
 (register GameConfigurationTextInput__sget_SIMULATOR_PORT (Fn [] Long) "GameConfigurationTextInput__sget_SIMULATOR_PORT")
@@ -51,7 +53,8 @@
 (defn GameConfigurationTextInput__sset_SIMULATOR_PORT [v]
   (do
     (ignore (GameConfigurationTextInput__clinit))
-    (set! GameConfigurationTextInput__sv_SIMULATOR_PORT v)
+    (when (Long.= jexc 0l)
+      (set! GameConfigurationTextInput__sv_SIMULATOR_PORT v))
     v))
 (register GameConfigurationTextInput__clinit (Fn [] Long) "GameConfigurationTextInput__clinit")
 (defn GameConfigurationTextInput__clinit []
@@ -64,9 +67,9 @@
       (do
         (set! GameConfigurationTextInput__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameConfigurationTextInput__sv_hashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
-        (set! GameConfigurationTextInput__sv_SIMULATOR_IP (GameConfigurationTextInput__new_2 (jr_str "IP: ") (jr_str "192.168.1.3")))
-        (set! GameConfigurationTextInput__sv_SIMULATOR_PORT (GameConfigurationTextInput__new_2 (jr_str "Port: ") (jr_str "8010")))
+        (let [jo1 (jm_createHashtable_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GameConfigurationTextInput__sv_hashtable jo1)))
+        (let [jo2 (GameConfigurationTextInput__new_2 (jr_str "IP: ") (jr_str "192.168.1.3"))] (when (Long.= jexc 0l) (set! GameConfigurationTextInput__sv_SIMULATOR_IP jo2)))
+        (let [jo3 (GameConfigurationTextInput__new_2 (jr_str "Port: ") (jr_str "8010"))] (when (Long.= jexc 0l) (set! GameConfigurationTextInput__sv_SIMULATOR_PORT jo3)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -117,7 +120,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hOO (GameConfigurationTextInput__sget_hashtable) (jm_getLabel_0 this) this))
+        (ignore (jm_put_2__hSO (GameConfigurationTextInput__sget_hashtable) (jm_getLabel_0 this) this))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -154,7 +157,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_gameConfigurationTextInput (jm_get_1__hO (GameConfigurationTextInput__sget_hashtable) l_anyType))
+        (set! l_gameConfigurationTextInput (jm_get_1__hO__xAny (GameConfigurationTextInput__sget_hashtable) l_anyType))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

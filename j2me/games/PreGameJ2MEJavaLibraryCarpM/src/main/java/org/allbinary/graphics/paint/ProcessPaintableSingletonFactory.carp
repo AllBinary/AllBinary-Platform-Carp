@@ -26,7 +26,8 @@
 (defn ProcessPaintableSingletonFactory__sset_SINGLETON [v]
   (do
     (ignore (ProcessPaintableSingletonFactory__clinit))
-    (set! ProcessPaintableSingletonFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! ProcessPaintableSingletonFactory__sv_SINGLETON v))
     v))
 (register ProcessPaintableSingletonFactory__clinit (Fn [] Long) "ProcessPaintableSingletonFactory__clinit")
 (defn ProcessPaintableSingletonFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ProcessPaintableSingletonFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ProcessPaintableSingletonFactory__sv_SINGLETON (ProcessPaintable__new_0))
+        (let [jo1 (ProcessPaintable__new_0)] (when (Long.= jexc 0l) (set! ProcessPaintableSingletonFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

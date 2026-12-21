@@ -27,7 +27,8 @@
 (defn BufferedWriterUtil__sset_instance [v]
   (do
     (ignore (BufferedWriterUtil__clinit))
-    (set! BufferedWriterUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BufferedWriterUtil__sv_instance v))
     v))
 (register BufferedWriterUtil__clinit (Fn [] Long) "BufferedWriterUtil__clinit")
 (defn BufferedWriterUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BufferedWriterUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! BufferedWriterUtil__sv_instance (BufferedWriterUtil__new_0))
+        (let [jo1 (BufferedWriterUtil__new_0)] (when (Long.= jexc 0l) (set! BufferedWriterUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -194,7 +195,7 @@
                         (set! jx 1l)))))))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_write_2__hOS this l_abFile l_data))
+        (ignore (jm_write_2__hOS__xAbFile_String this l_abFile l_data))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -204,8 +205,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BufferedWriterUtil__m_overwrite_2__pOS (Fn [Long Long Long] Long) "BufferedWriterUtil__m_overwrite_2__pOS")
-(defn BufferedWriterUtil__m_overwrite_2__pOS [this p_abFile p_data]
+(register BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String (Fn [Long Long Long] Long) "BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String")
+(defn BufferedWriterUtil__m_overwrite_2__pOS__xAbFile_String [this p_abFile p_data]
   (let-do [l_abFile 0l l_data 0l l_name 0l l_abFileDirectory 0l l_stringBuilder 0l l_result 0l jret 0l jx 0l]
     (set! l_abFile p_abFile)
     (set! l_data p_data)
@@ -275,7 +276,7 @@
                       (set! jx 1l))))))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_write_2__hOS this l_abFile l_data))
+        (ignore (jm_write_2__hOS__xAbFile_String this l_abFile l_data))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -285,12 +286,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BufferedWriterUtil__m_write_2__pOS (Fn [Long Long Long] Long) "BufferedWriterUtil__m_write_2__pOS")
-(defn BufferedWriterUtil__m_write_2__pOS [this p_abFile p_data]
+(register BufferedWriterUtil__m_write_2__pOS__xAbFile_String (Fn [Long Long Long] Long) "BufferedWriterUtil__m_write_2__pOS__xAbFile_String")
+(defn BufferedWriterUtil__m_write_2__pOS__xAbFile_String [this p_abFile p_data]
   (let-do [l_abFile 0l l_data 0l l_fileOut 0l jret 0l jx 0l]
     (set! l_abFile p_abFile)
     (set! l_data p_data)
-    (set! l_fileOut (BufferedWriter__new_1 (FileWriter__new_1 (AbFileNativeUtil__s_get_1__hO l_abFile))))
+    (set! l_fileOut (BufferedWriter__new_1 (FileWriter__new_1 (AbFileNativeUtil__s_get_1__hO__xAbFile l_abFile))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

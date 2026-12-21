@@ -27,7 +27,8 @@
 (defn NullTickable__sset_SINGLETON [v]
   (do
     (ignore (NullTickable__clinit))
-    (set! NullTickable__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NullTickable__sv_SINGLETON v))
     v))
 (register NullTickable__clinit (Fn [] Long) "NullTickable__clinit")
 (defn NullTickable__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! NullTickable__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullTickable__sv_SINGLETON (NullTickable__new_0))
+        (let [jo1 (NullTickable__new_0)] (when (Long.= jexc 0l) (set! NullTickable__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register NullTickable__m_processTick_1__pO (Fn [Long Long] Long) "NullTickable__m_processTick_1__pO")
-(defn NullTickable__m_processTick_1__pO [this p_allBinaryLayerManager]
+(register NullTickable__m_processTick_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "NullTickable__m_processTick_1__pO__xAllBinaryLayerManager")
+(defn NullTickable__m_processTick_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
   (let-do [l_allBinaryLayerManager 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     0l))

@@ -26,7 +26,8 @@
 (defn FeaturedAnimationInterfaceFactoryInterfaceFactory__sset_INSTANCE [v]
   (do
     (ignore (FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit))
-    (set! FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE v)
+    (when (Long.= jexc 0l)
+      (set! FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE v))
     v))
 (register FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit (Fn [] Long) "FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit")
 (defn FeaturedAnimationInterfaceFactoryInterfaceFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! FeaturedAnimationInterfaceFactoryInterfaceFactory__sinit 1l)
         (ignore (FeaturedResourceFactory__clinit))
-        (set! FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE (FeaturedAnimationInterfaceFactoryInterfaceFactory__new_0))
+        (let [jo1 (FeaturedAnimationInterfaceFactoryInterfaceFactory__new_0)] (when (Long.= jexc 0l) (set! FeaturedAnimationInterfaceFactoryInterfaceFactory__sv_INSTANCE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -99,7 +100,7 @@
     jret))
 (register FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII (Fn [Long Long Long Long] Long) "FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII")
 (defn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getRectangleXY_3__pSII [this p_resource p_x p_y]
-  (let-do [l_resource 0l l_x 0l l_y 0l l_pointFactory 0l l_list 0l l_scale 0l l_size 0l l_index 0l jfirst_N69182 false l_featureInterface 0l l_rectangle 0l jret 0l jx 0l]
+  (let-do [l_resource 0l l_x 0l l_y 0l l_pointFactory 0l l_list 0l l_scale 0l l_size 0l l_index 0l jfirst_N69337 false l_featureInterface 0l l_rectangle 0l jret 0l jx 0l]
     (set! l_resource p_resource)
     (set! l_x p_x)
     (set! l_y p_y)
@@ -132,12 +133,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69182 true)
+        (set! jfirst_N69337 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69182)
+            (when (not jfirst_N69337)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69182 false)
+            (set! jfirst_N69337 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -198,7 +199,7 @@
     jret))
 (register FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS (Fn [Long Long] Long) "FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS")
 (defn FeaturedAnimationInterfaceFactoryInterfaceFactory__m_getBasicAnimationInterfaceFactoryInstance_1__pS [this p_resource]
-  (let-do [l_resource 0l l_list 0l l_resourceTypeAvailableList 0l l_size 0l l_featureInterface 0l l_animationInterfaceFactoryInterface 0l l_index 0l jfirst_N70174 false l_NO_ANIMATION_AVAILABLE_FROM 0l l_FOR_FACTORIES 0l l_FOR_RESOURCE 0l l_HAS_KEY 0l l_RESOURCES_LABEL 0l l_stringBuffer 0l l_size2 0l jfirst_N71419 false jfirst_N71660 false jfirst_N70538 false l_result 0l jret 0l jx 0l]
+  (let-do [l_resource 0l l_list 0l l_resourceTypeAvailableList 0l l_size 0l l_featureInterface 0l l_animationInterfaceFactoryInterface 0l l_index 0l jfirst_N70329 false l_NO_ANIMATION_AVAILABLE_FROM 0l l_FOR_FACTORIES 0l l_FOR_RESOURCE 0l l_HAS_KEY 0l l_RESOURCES_LABEL 0l l_stringBuffer 0l l_size2 0l jfirst_N71574 false jfirst_N71815 false jfirst_N70693 false l_result 0l jret 0l jx 0l]
     (set! l_resource p_resource)
     (set! l_list (jm_getList_0 this))
     (when (not (Long.= jexc 0l))
@@ -224,28 +225,28 @@
         (set! l_featureInterface 0l)
         (set! l_animationInterfaceFactoryInterface 0l)
         (set! l_index 0l)
-        (set! jfirst_N70174 true)
+        (set! jfirst_N70329 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70174)
+            (when (not jfirst_N70329)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70174 false)
+            (set! jfirst_N70329 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_featureInterface (jr_aget (jgetf_objectArray l_list) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_featureInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (when (jt (jm_isFeature_0 l_featureInterface))
                 (do
-                  (ignore (jm_add_1__hO l_resourceTypeAvailableList l_featureInterface))
+                  (ignore (jm_add_1__hO__xFeatureResourceAnimationInterfaceFactoryInterface l_resourceTypeAvailableList l_featureInterface))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_animationInterfaceFactoryInterface (jm_getBasicAnimationInterfaceFactoryInstance_1__hS l_featureInterface l_resource))
+                      (let [jo2 (jm_getBasicAnimationInterfaceFactoryInstance_1__hS l_featureInterface l_resource)] (when (Long.= jexc 0l) (set! l_animationInterfaceFactoryInterface jo2)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
@@ -317,12 +318,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N71419 true)
+              (set! jfirst_N71574 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N71419)
+                  (when (not jfirst_N71574)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N71419 false)
+                  (set! jfirst_N71574 false)
                   (when (not (jt (jb (Long.< l_index l_size2))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -357,12 +358,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N71660 true)
+              (set! jfirst_N71815 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N71660)
+                  (when (not jfirst_N71815)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N71660 false)
+                  (set! jfirst_N71815 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -372,13 +373,13 @@
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_featureInterface (jr_aget (jgetf_objectArray l_list) l_index))
+                      (let [jo3 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_featureInterface jo3)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (when (jt (jm_isFeature_0 l_featureInterface))
                       (do
-                        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO (StringUtil__s_getInstance_0) l_featureInterface)))
+                        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO__xFeatureResourceAnimationInterfaceFactoryInterface (StringUtil__s_getInstance_0) l_featureInterface)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -417,17 +418,17 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N70538 true)
+              (set! jfirst_N70693 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N70538)
+                  (when (not jfirst_N70693)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N70538 false)
+                  (set! jfirst_N70693 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_featureInterface (jr_aget (jgetf_objectArray l_list) l_index))
+                      (let [jo4 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_featureInterface jo4)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)

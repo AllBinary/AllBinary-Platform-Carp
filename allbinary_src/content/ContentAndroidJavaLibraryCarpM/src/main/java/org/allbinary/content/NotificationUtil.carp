@@ -27,7 +27,8 @@
 (defn NotificationUtil__sset_SINGLETON [v]
   (do
     (ignore (NotificationUtil__clinit))
-    (set! NotificationUtil__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NotificationUtil__sv_SINGLETON v))
     v))
 (register NotificationUtil__clinit (Fn [] Long) "NotificationUtil__clinit")
 (defn NotificationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! NotificationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! NotificationUtil__sv_SINGLETON (NotificationUtil__new_0))
+        (let [jo1 (NotificationUtil__new_0)] (when (Long.= jexc 0l) (set! NotificationUtil__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -120,8 +121,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register NotificationUtil__m_notify_3__pOSS (Fn [Long Long Long Long] Long) "NotificationUtil__m_notify_3__pOSS")
-(defn NotificationUtil__m_notify_3__pOSS [this p_command p_resource p_message]
+(register NotificationUtil__m_notify_3__pOSS__xCommand_String_String (Fn [Long Long Long Long] Long) "NotificationUtil__m_notify_3__pOSS__xCommand_String_String")
+(defn NotificationUtil__m_notify_3__pOSS__xCommand_String_String [this p_command p_resource p_message]
   (let-do [l_command 0l l_resource 0l l_message 0l l_context 0l l_intent 0l l_integer 0l l_FLAG_IMMUTABLE 0l l_SDK_VERSION 0l l_pendingIntent 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_command p_command)
     (set! l_resource p_resource)
@@ -133,7 +134,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_intent (jm_getIntent_1__hO (CommandUriAction__s_getInstance_0) l_command))
+        (set! l_intent (jm_getIntent_1__hO__xCommand (CommandUriAction__s_getInstance_0) l_command))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -155,7 +156,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_pendingIntent (PendingIntent__s_getActivity_4__hOIOI l_context 0l l_intent (if (jt (jb (Long.> l_SDK_VERSION 22l))) l_FLAG_IMMUTABLE 0l)))
+        (set! l_pendingIntent (PendingIntent__s_getActivity_4__hOIOI__xContext_int_Intent_int l_context 0l l_intent (if (jt (jb (Long.> l_SDK_VERSION 22l))) l_FLAG_IMMUTABLE 0l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -181,7 +182,7 @@
               (set! jx 1l))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_build_5__hOOSOO (NotificationUtil__uget_notificationBuilder this) l_context l_command l_message l_integer l_pendingIntent))
+        (ignore (jm_build_5__hOOSOO__xContext_Command_String_Integer_PendingIntent (NotificationUtil__uget_notificationBuilder this) l_context l_command l_message l_integer l_pendingIntent))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

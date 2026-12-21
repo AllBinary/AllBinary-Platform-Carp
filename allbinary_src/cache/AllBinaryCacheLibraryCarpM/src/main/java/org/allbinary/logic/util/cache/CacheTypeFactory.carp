@@ -13,7 +13,8 @@
 (defn CacheTypeFactory__sset_instance [v]
   (do
     (ignore (CacheTypeFactory__clinit))
-    (set! CacheTypeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CacheTypeFactory__sv_instance v))
     v))
 (register CacheTypeFactory__clinit (Fn [] Long) "CacheTypeFactory__clinit")
 (defn CacheTypeFactory__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! CacheTypeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! CacheTypeFactory__sv_instance (CacheTypeFactory__new_0))
+        (let [jo1 (CacheTypeFactory__new_0)] (when (Long.= jexc 0l) (set! CacheTypeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

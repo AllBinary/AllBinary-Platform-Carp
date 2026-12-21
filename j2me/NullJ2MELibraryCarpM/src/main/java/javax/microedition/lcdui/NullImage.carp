@@ -26,7 +26,8 @@
 (defn NullImage__sset_NULL_IMAGE_ARRAY [v]
   (do
     (ignore (NullImage__clinit))
-    (set! NullImage__sv_NULL_IMAGE_ARRAY v)
+    (when (Long.= jexc 0l)
+      (set! NullImage__sv_NULL_IMAGE_ARRAY v))
     v))
 (def NullImage__sv_NULL_IMAGE 0l)
 (register NullImage__sget_NULL_IMAGE (Fn [] Long) "NullImage__sget_NULL_IMAGE")
@@ -38,7 +39,8 @@
 (defn NullImage__sset_NULL_IMAGE [v]
   (do
     (ignore (NullImage__clinit))
-    (set! NullImage__sv_NULL_IMAGE v)
+    (when (Long.= jexc 0l)
+      (set! NullImage__sv_NULL_IMAGE v))
     v))
 (register NullImage__clinit (Fn [] Long) "NullImage__clinit")
 (defn NullImage__clinit []
@@ -51,8 +53,8 @@
       (do
         (set! NullImage__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullImage__sv_NULL_IMAGE_ARRAY (jr_newArray 0l))
-        (set! NullImage__sv_NULL_IMAGE (Image__new_0))
+        (let [jo1 (jr_newArray 0l)] (when (Long.= jexc 0l) (set! NullImage__sv_NULL_IMAGE_ARRAY jo1)))
+        (let [jo2 (Image__new_0)] (when (Long.= jexc 0l) (set! NullImage__sv_NULL_IMAGE jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn SubDirectory__sset_instance [v]
   (do
     (ignore (SubDirectory__clinit))
-    (set! SubDirectory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SubDirectory__sv_instance v))
     v))
 (register SubDirectory__clinit (Fn [] Long) "SubDirectory__clinit")
 (defn SubDirectory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SubDirectory__sinit 1l)
         (ignore (Object__clinit))
-        (set! SubDirectory__sv_instance (SubDirectory__new_0))
+        (let [jo1 (SubDirectory__new_0)] (when (Long.= jexc 0l) (set! SubDirectory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,47 +98,47 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register SubDirectory__m_search_2__pOO (Fn [Long Long Long] Long) "SubDirectory__m_search_2__pOO")
-(defn SubDirectory__m_search_2__pOO [this p_fileFilter p_file]
+(register SubDirectory__m_search_2__pOO__xFileFilter_AbFile (Fn [Long Long Long] Long) "SubDirectory__m_search_2__pOO__xFileFilter_AbFile")
+(defn SubDirectory__m_search_2__pOO__xFileFilter_AbFile [this p_fileFilter p_file]
   (let-do [l_fileFilter 0l l_file 0l jret 0l jx 0l]
     (set! l_fileFilter p_fileFilter)
     (set! l_file p_file)
-    (set! jret (jm_search_3__hOOZ (SubDirectory__uget_directory this) l_fileFilter l_file 1l))
+    (set! jret (jm_search_3__hOOZ__xFileFilter_AbFile_boolean (SubDirectory__uget_directory this) l_fileFilter l_file 1l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SubDirectory__m_search_1__pO (Fn [Long Long] Long) "SubDirectory__m_search_1__pO")
-(defn SubDirectory__m_search_1__pO [this p_file]
+(register SubDirectory__m_search_1__pO__xAbFile (Fn [Long Long] Long) "SubDirectory__m_search_1__pO__xAbFile")
+(defn SubDirectory__m_search_1__pO__xAbFile [this p_file]
   (let-do [l_file 0l jret 0l jx 0l]
     (set! l_file p_file)
-    (set! jret (jm_search_2__hOZ (SubDirectory__uget_directory this) l_file 1l))
+    (set! jret (jm_search_2__hOZ__xAbFile_boolean (SubDirectory__uget_directory this) l_file 1l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SubDirectory__m_search_2__pSO (Fn [Long Long Long] Long) "SubDirectory__m_search_2__pSO")
-(defn SubDirectory__m_search_2__pSO [this p_searchValue p_file]
+(register SubDirectory__m_search_2__pSO__xString_AbFile (Fn [Long Long Long] Long) "SubDirectory__m_search_2__pSO__xString_AbFile")
+(defn SubDirectory__m_search_2__pSO__xString_AbFile [this p_searchValue p_file]
   (let-do [l_searchValue 0l l_file 0l jret 0l jx 0l]
     (set! l_searchValue p_searchValue)
     (set! l_file p_file)
-    (set! jret (jm_search_3__hSOZ (SubDirectory__uget_directory this) l_searchValue l_file 1l))
+    (set! jret (jm_search_3__hSOZ__xString_AbFile_boolean (SubDirectory__uget_directory this) l_searchValue l_file 1l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SubDirectory__m_search_2__pIO (Fn [Long Long Long] Long) "SubDirectory__m_search_2__pIO")
-(defn SubDirectory__m_search_2__pIO [this p_level p_file]
+(register SubDirectory__m_search_2__pIO__xint_AbFile (Fn [Long Long Long] Long) "SubDirectory__m_search_2__pIO__xint_AbFile")
+(defn SubDirectory__m_search_2__pIO__xint_AbFile [this p_level p_file]
   (let-do [l_level 0l l_file 0l jret 0l jx 0l]
     (set! l_level p_level)
     (set! l_file p_file)
-    (set! jret (jm_search_3__hIOZ (SubDirectory__uget_directory this) l_level l_file 1l))
+    (set! jret (jm_search_3__hIOZ__xint_AbFile_boolean (SubDirectory__uget_directory this) l_level l_file 1l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -146,7 +147,7 @@
     jret))
 (register SubDirectory__s_toString_1__pO (Fn [Long] Long) "SubDirectory__s_toString_1__pO")
 (defn SubDirectory__s_toString_1__pO [p_files]
-  (let-do [l_files 0l l_stringBuffer 0l l_NEW_LINE 0l l_size 0l l_index 0l jfirst_N68567 false l_file 0l jret 0l jx 0l]
+  (let-do [l_files 0l l_stringBuffer 0l l_NEW_LINE 0l l_size 0l l_index 0l jfirst_N68581 false l_file 0l jret 0l jx 0l]
     (ignore (SubDirectory__clinit))
     (set! l_files p_files)
     (set! l_stringBuffer (StringMaker__new_0))
@@ -171,12 +172,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N68567 true)
+        (set! jfirst_N68581 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N68567)
+            (when (not jfirst_N68581)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N68567 false)
+            (set! jfirst_N68581 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

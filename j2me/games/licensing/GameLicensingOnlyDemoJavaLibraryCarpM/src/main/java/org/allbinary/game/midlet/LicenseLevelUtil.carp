@@ -26,7 +26,8 @@
 (defn LicenseLevelUtil__sset_instance [v]
   (do
     (ignore (LicenseLevelUtil__clinit))
-    (set! LicenseLevelUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LicenseLevelUtil__sv_instance v))
     v))
 (register LicenseLevelUtil__clinit (Fn [] Long) "LicenseLevelUtil__clinit")
 (defn LicenseLevelUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LicenseLevelUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! LicenseLevelUtil__sv_instance (LicenseLevelUtil__new_0))
+        (let [jo1 (LicenseLevelUtil__new_0)] (when (Long.= jexc 0l) (set! LicenseLevelUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

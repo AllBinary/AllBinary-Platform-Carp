@@ -27,7 +27,8 @@
 (defn ImageScaleUtil__sset_instance [v]
   (do
     (ignore (ImageScaleUtil__clinit))
-    (set! ImageScaleUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageScaleUtil__sv_instance v))
     v))
 (register ImageScaleUtil__clinit (Fn [] Long) "ImageScaleUtil__clinit")
 (defn ImageScaleUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageScaleUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageScaleUtil__sv_instance (ImageScaleUtil__new_0))
+        (let [jo1 (ImageScaleUtil__new_0)] (when (Long.= jexc 0l) (set! ImageScaleUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,8 +112,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImageScaleUtil__m_createImage2_7__pOODDDDZ (Fn [Long Long Long Long Long Long Long Long] Long) "ImageScaleUtil__m_createImage2_7__pOODDDDZ")
-(defn ImageScaleUtil__m_createImage2_7__pOODDDDZ [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached]
+(register ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean (Fn [Long Long Long Long Long Long Long Long] Long) "ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean")
+(defn ImageScaleUtil__m_createImage2_7__pOODDDDZ__xImageCache_Image_float_float_float_float_boolean [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached]
   (let-do [l_imageCache 0l l_originalImage 0l l_scaleNominatorX 0l l_scaleDenominatorX 0l l_scaleNominatorY 0l l_scaleDenominatorY 0l l_cached 0l jret 0l jx 0l]
     (set! l_imageCache p_imageCache)
     (set! l_originalImage p_originalImage)
@@ -121,15 +122,15 @@
     (set! l_scaleNominatorY p_scaleNominatorY)
     (set! l_scaleDenominatorY p_scaleDenominatorY)
     (set! l_cached p_cached)
-    (set! jret (jm_createImage3_8__hOODDDDZZ this l_imageCache l_originalImage l_scaleNominatorX l_scaleDenominatorX l_scaleNominatorY l_scaleDenominatorY l_cached 1l))
+    (set! jret (jm_createImage3_8__hOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean this l_imageCache l_originalImage l_scaleNominatorX l_scaleDenominatorX l_scaleNominatorY l_scaleDenominatorY l_cached 1l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageScaleUtil__m_createImage3_8__pOODDDDZZ (Fn [Long Long Long Long Long Long Long Long Long] Long) "ImageScaleUtil__m_createImage3_8__pOODDDDZZ")
-(defn ImageScaleUtil__m_createImage3_8__pOODDDDZZ [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached p_mutable]
+(register ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean (Fn [Long Long Long Long Long Long Long Long Long] Long) "ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean")
+(defn ImageScaleUtil__m_createImage3_8__pOODDDDZZ__xImageCache_Image_float_float_float_float_boolean_boolean [this p_imageCache p_originalImage p_scaleNominatorX p_scaleDenominatorX p_scaleNominatorY p_scaleDenominatorY p_cached p_mutable]
   (let-do [l_imageCache 0l l_originalImage 0l l_scaleNominatorX 0l l_scaleDenominatorX 0l l_scaleNominatorY 0l l_scaleDenominatorY 0l l_cached 0l l_mutable 0l l_width 0l l_height 0l l_scaleX 0l l_scaleY 0l l_image 0l jret 0l jx 0l]
     (set! l_imageCache p_imageCache)
     (set! l_originalImage p_originalImage)
@@ -158,20 +159,20 @@
         (set! l_image 0l)
         (if (jt l_cached)
           (do
-            (set! l_image (jm_get_3__hSII l_imageCache (jr_classNameOf this) (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_width))) (jf l_scaleX))))) (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_height))) (jf l_scaleY)))))))
+            (let [jo1 (jm_get_3__hSII l_imageCache (jr_classNameOf this) (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_width))) (jf l_scaleX))))) (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_height))) (jf l_scaleY))))))] (when (Long.= jexc 0l) (set! l_image jo1)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l))))
           (do
-            (set! l_image (jm_get_3__hSII l_imageCache (jr_str "createImage") (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_width))) (jf l_scaleX))))) (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_height))) (jf l_scaleY)))))))
+            (let [jo2 (jm_get_3__hSII l_imageCache (jr_str "createImage") (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_width))) (jf l_scaleX))))) (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_height))) (jf l_scaleY))))))] (when (Long.= jexc 0l) (set! l_image jo2)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_scale_5__hOODDZ this l_originalImage l_image l_scaleX l_scaleY 1l))
+        (ignore (jm_scale_5__hOODDZ__xImage_Image_float_float_boolean this l_originalImage l_image l_scaleX l_scaleY 1l))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -185,8 +186,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageScaleUtil__m_scale2_8__pOAAIDDDD (Fn [Long Long Long Long Long Long Long Long Long] Long) "ImageScaleUtil__m_scale2_8__pOAAIDDDD")
-(defn ImageScaleUtil__m_scale2_8__pOAAIDDDD [this p_originalImage p_originalImageArray p_ximageToShowArray p_unused p_scaleX p_scaleY p_maxScaleX p_maxScaleY]
+(register ImageScaleUtil__m_scale2_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float (Fn [Long Long Long Long Long Long Long Long Long] Long) "ImageScaleUtil__m_scale2_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float")
+(defn ImageScaleUtil__m_scale2_8__pOAAIDDDD__xImage_ImageA_ImageA_int_float_float_float_float [this p_originalImage p_originalImageArray p_ximageToShowArray p_unused p_scaleX p_scaleY p_maxScaleX p_maxScaleY]
   (let-do [l_originalImage 0l l_originalImageArray 0l l_ximageToShowArray 0l l_unused 0l l_scaleX 0l l_scaleY 0l l_maxScaleX 0l l_maxScaleY 0l jret 0l jx 0l]
     (set! l_originalImage p_originalImage)
     (set! l_originalImageArray p_originalImageArray)
@@ -215,22 +216,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageScaleUtil__m_scale_5__pOODDZ (Fn [Long Long Long Long Long Long] Long) "ImageScaleUtil__m_scale_5__pOODDZ")
-(defn ImageScaleUtil__m_scale_5__pOODDZ [this p_originalImage p_newMaxSizeImage p_scaleX p_scaleY p_clear]
+(register ImageScaleUtil__m_scale_5__pOODDZ__xImage_Image_float_float_boolean (Fn [Long Long Long Long Long Long] Long) "ImageScaleUtil__m_scale_5__pOODDZ__xImage_Image_float_float_boolean")
+(defn ImageScaleUtil__m_scale_5__pOODDZ__xImage_Image_float_float_boolean [this p_originalImage p_newMaxSizeImage p_scaleX p_scaleY p_clear]
   (let-do [l_originalImage 0l l_newMaxSizeImage 0l l_scaleX 0l l_scaleY 0l l_clear 0l l_bufferedImage 0l l_newBufferedImage 0l l_at 0l l_g 0l jret 0l jx 0l]
     (set! l_originalImage p_originalImage)
     (set! l_newMaxSizeImage p_newMaxSizeImage)
     (set! l_scaleX p_scaleX)
     (set! l_scaleY p_scaleY)
     (set! l_clear p_clear)
-    (set! l_bufferedImage (jm_getBufferedImage_1__hO (ImageScaleUtil__uget_imageUtil this) l_originalImage))
+    (set! l_bufferedImage (jm_getBufferedImage_1__hO__xImage (ImageScaleUtil__uget_imageUtil this) l_originalImage))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_newBufferedImage (jm_getBufferedImage_1__hO (ImageScaleUtil__uget_imageUtil this) l_newMaxSizeImage))
+        (set! l_newBufferedImage (jm_getBufferedImage_1__hO__xImage (ImageScaleUtil__uget_imageUtil this) l_newMaxSizeImage))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -266,7 +267,7 @@
                   (set! jx 1l))))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawRenderedImage_2__hOO l_g l_bufferedImage l_at))
+        (ignore (jm_drawRenderedImage_2__hOO__xBufferedImage_AffineTransform l_g l_bufferedImage l_at))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

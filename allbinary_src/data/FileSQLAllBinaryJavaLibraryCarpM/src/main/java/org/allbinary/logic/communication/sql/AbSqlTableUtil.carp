@@ -27,7 +27,8 @@
 (defn AbSqlTableUtil__sset_instance [v]
   (do
     (ignore (AbSqlTableUtil__clinit))
-    (set! AbSqlTableUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbSqlTableUtil__sv_instance v))
     v))
 (register AbSqlTableUtil__clinit (Fn [] Long) "AbSqlTableUtil__clinit")
 (defn AbSqlTableUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbSqlTableUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbSqlTableUtil__sv_instance (AbSqlTableUtil__new_0))
+        (let [jo1 (AbSqlTableUtil__new_0)] (when (Long.= jexc 0l) (set! AbSqlTableUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -295,13 +296,13 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_backupFile (AbFile__s_createAbFile_1__hO l_backupFilePath))
+            (set! l_backupFile (AbFile__s_createAbFile_1__hO__xAbPath l_backupFilePath))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (when (jt (jm_exists_0 l_backupFile))
             (do
-              (ignore (jm_backupFile_3__hOSS this l_backupFilePath l_backupPath l_tableName))
+              (ignore (jm_backupFile_3__hOSS__xAbPath_String_String this l_backupFilePath l_backupPath l_tableName))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l))
               (when (Long.= jx 0l)
@@ -352,8 +353,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbSqlTableUtil__m_backupFile_3__pOSS (Fn [Long Long Long Long] Long) "AbSqlTableUtil__m_backupFile_3__pOSS")
-(defn AbSqlTableUtil__m_backupFile_3__pOSS [this p_path p_backupPath p_tableName]
+(register AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String (Fn [Long Long Long Long] Long) "AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String")
+(defn AbSqlTableUtil__m_backupFile_3__pOSS__xAbPath_String_String [this p_path p_backupPath p_tableName]
   (let-do [l_path 0l l_backupPath 0l l_tableName 0l l_calendar 0l l_timeLong 0l l_time 0l l_stringBuffer 0l l_fileName 0l l_backupAbPath 0l l_backupFileBak 0l l_e 0l jret 0l jx 0l]
     (set! l_path p_path)
     (set! l_backupPath p_backupPath)
@@ -432,7 +433,7 @@
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)
           (do
-            (ignore (Directory__s_create_1__hO l_backupAbPath))
+            (ignore (Directory__s_create_1__hO__xAbPath l_backupAbPath))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -447,7 +448,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_copy_2__hOO (FileUtil__s_getInstance_0) l_path l_backupAbPath))
+            (ignore (jm_copy_2__hOO__xAbPath_AbPath (FileUtil__s_getInstance_0) l_path l_backupAbPath))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -496,9 +497,9 @@
       (do
         (set! l_index 0l)
         (set! l_lastIndex 0l)
-        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_length_0 l_value)))))
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_length_0 l_value)))) (Long.= jexc 0l))
           (do
-            (set! l_index (String__m_indexOfChar_2 l_value (jr_aget (AbSqlTableUtil__uget_specialCharArray this) 0l) l_lastIndex))
+            (let [jo1 (String__m_indexOfChar_2 l_value (jr_aget (AbSqlTableUtil__uget_specialCharArray this) 0l) l_lastIndex)] (when (Long.= jexc 0l) (set! l_index jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -542,9 +543,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbSqlTableUtil__m_backupTable_1__pO (Fn [Long Long] Long) "AbSqlTableUtil__m_backupTable_1__pO")
-(defn AbSqlTableUtil__m_backupTable_1__pO [this p_abSqlTable]
-  (let-do [l_abSqlTable 0l l_tableName 0l l_count 0l l_sqlStatement 0l l_path 0l l_rset 0l l_rsmd 0l l_colNum 0l l_QUERY_START 0l l_stringBuffer 0l l_outputStream 0l l_i 0l jfirst_N78376 false l_value 0l l_sqlStatementLine 0l l_e 0l jret 0l jx 0l]
+(register AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable (Fn [Long Long] Long) "AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable")
+(defn AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable [this p_abSqlTable]
+  (let-do [l_abSqlTable 0l l_tableName 0l l_count 0l l_sqlStatement 0l l_path 0l l_rset 0l l_rsmd 0l l_colNum 0l l_QUERY_START 0l l_stringBuffer 0l l_outputStream 0l l_i 0l jfirst_N78390 false l_value 0l l_sqlStatementLine 0l l_e 0l jret 0l jx 0l]
     (set! l_abSqlTable p_abSqlTable)
     (set! l_tableName (jm_getTableName_0 l_abSqlTable))
     (when (not (Long.= jexc 0l))
@@ -561,7 +562,7 @@
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
-              (when (jt (jnot (Directory__s_create_1__hO (AbPath__new_1 l_path))))
+              (when (jt (jnot (Directory__s_create_1__hO__xAbPath (AbPath__new_1 l_path))))
                 (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
                   (do
                     (ignore (jm_putF_3__hSOS (AbSqlTableUtil__uget_logUtil this) (jr_concat (AbSqlTableUtil__uget_ERROR_CREATING this) l_path) this (AbSqlTableUtil__uget_METHOD_BACKUP_TABLE this)))
@@ -584,7 +585,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_QUERY_START (jm_toString_0 (jm_append_1__hU (jm_append_1__hS (jm_append_1__hS (StringBuilder__new_0) (jgetf_INSERT_INTO (AbSqlTableUtil__uget_sqlStrings this))) l_tableName) (jgetf_VALUES (AbSqlTableUtil__uget_sqlStrings this)))))
+                (set! l_QUERY_START (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringBuilder__new_0) (jgetf_INSERT_INTO (AbSqlTableUtil__uget_sqlStrings this))) l_tableName) (jgetf_VALUES (AbSqlTableUtil__uget_sqlStrings this)))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -599,7 +600,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)))
+                (while (and (Long.= jx 0l) (jt (jm_next_0 l_rset)) (Long.= jexc 0l))
                   (do
                     (ignore (jm_delete_2__hII l_stringBuffer 0l (jm_length_0 l_stringBuffer)))
                     (when (not (Long.= jexc 0l))
@@ -612,12 +613,12 @@
                     (when (Long.= jx 0l)
                       (do
                         (set! l_i 1l)
-                        (set! jfirst_N78376 true)
+                        (set! jfirst_N78390 true)
                         (while (Long.= jx 0l)
                           (do
-                            (when (not jfirst_N78376)
+                            (when (not jfirst_N78390)
                               (set! l_i (ji (Long.+ l_i 1l))))
-                            (set! jfirst_N78376 false)
+                            (set! jfirst_N78390 false)
                             (when (not (jt (jb (Long.< l_i l_colNum))))
                               (set! jx 2l))
                             (when (Long.= jx 0l)
@@ -627,7 +628,7 @@
                                   (set! jx 2l))))
                             (when (Long.= jx 0l)
                               (do
-                                (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_convertNewLines_1__hS this l_value))))
+                                (ignore (jm_append_1__hS l_stringBuffer (jm_convertNewLines_1__hS this l_value)))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l))))
                             (when (Long.= jx 0l)
@@ -661,7 +662,7 @@
                             (set! jx 2l)))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_write_1__hU l_outputStream (jm_getBytes_0 l_sqlStatementLine)))
+                        (ignore (jm_write_1__hA l_outputStream (jm_getBytes_0 l_sqlStatementLine)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -669,7 +670,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_outputStream))
+                (ignore (jm_close_1__hO__xOutputStream (StreamUtil__s_getInstance_0) l_outputStream))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -705,8 +706,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbSqlTableUtil__m_restoreTable_2__pOO (Fn [Long Long Long] Long) "AbSqlTableUtil__m_restoreTable_2__pOO")
-(defn AbSqlTableUtil__m_restoreTable_2__pOO [this p_abSqlTable p_portion]
+(register AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion (Fn [Long Long Long] Long) "AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion")
+(defn AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion [this p_abSqlTable p_portion]
   (let-do [l_abSqlTable 0l l_portion 0l l_tableName 0l l_path 0l l_current 0l l_backupFile 0l l_bufferedLineReader 0l l_size 0l l_section 0l l_start 0l l_end 0l l_stringBuffer 0l l_line 0l l_e 0l jret 0l jx 0l]
     (set! l_abSqlTable p_abSqlTable)
     (set! l_portion p_portion)
@@ -729,7 +730,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= l_current 0l)))
-                (when (jt (Directory__s_create_1__hO (AbPath__new_1 l_path)))
+                (when (jt (Directory__s_create_1__hO__xAbPath (AbPath__new_1 l_path)))
                   (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
                     (do
                       (ignore (jm_putF_3__hSOS (AbSqlTableUtil__uget_logUtil this) (jr_concat (AbSqlTableUtil__uget_ERROR_CREATING this) l_path) this (AbSqlTableUtil__uget_METHOD_RESTORE_TABLE this)))
@@ -808,9 +809,9 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_line (jgetf_EMPTY_STRING (AbSqlTableUtil__uget_stringUtil this)))
-                (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (Long.< (jm_getCurrent_0 l_bufferedLineReader) l_end))) (jt (jm_ready_0 l_bufferedLineReader))))))
+                (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (Long.< (jm_getCurrent_0 l_bufferedLineReader) l_end))) (jt (jm_ready_0 l_bufferedLineReader))))) (Long.= jexc 0l))
                   (do
-                    (set! l_line (jm_readLine_0 l_bufferedLineReader))
+                    (let [jo1 (jm_readLine_0 l_bufferedLineReader)] (when (Long.= jexc 0l) (set! l_line jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))
                     (when (Long.= jx 0l)

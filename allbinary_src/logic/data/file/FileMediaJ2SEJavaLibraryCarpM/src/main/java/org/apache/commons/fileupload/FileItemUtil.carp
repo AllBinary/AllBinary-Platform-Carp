@@ -13,7 +13,8 @@
 (defn FileItemUtil__sset_instance [v]
   (do
     (ignore (FileItemUtil__clinit))
-    (set! FileItemUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FileItemUtil__sv_instance v))
     v))
 (register FileItemUtil__clinit (Fn [] Long) "FileItemUtil__clinit")
 (defn FileItemUtil__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! FileItemUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileItemUtil__sv_instance (FileItemUtil__new_0))
+        (let [jo1 (FileItemUtil__new_0)] (when (Long.= jexc 0l) (set! FileItemUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -89,8 +90,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileItemUtil__m_getString_1__pA (Fn [Long Long] Long) "FileItemUtil__m_getString_1__pA")
-(defn FileItemUtil__m_getString_1__pA [this p_byteArray]
+(register FileItemUtil__m_getString_1__pA__xbyteA (Fn [Long Long] Long) "FileItemUtil__m_getString_1__pA__xbyteA")
+(defn FileItemUtil__m_getString_1__pA__xbyteA [this p_byteArray]
   (let-do [l_byteArray 0l jret 0l jx 0l]
     (set! l_byteArray p_byteArray)
     (set! jret (jr_newString1 l_byteArray))
@@ -100,20 +101,20 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileItemUtil__m_getString_1__pO (Fn [Long Long] Long) "FileItemUtil__m_getString_1__pO")
-(defn FileItemUtil__m_getString_1__pO [this p_fileItem]
+(register FileItemUtil__m_getString_1__pO__xFileItemStream (Fn [Long Long] Long) "FileItemUtil__m_getString_1__pO__xFileItemStream")
+(defn FileItemUtil__m_getString_1__pO__xFileItemStream [this p_fileItem]
   (let-do [l_fileItem 0l jret 0l jx 0l]
     (set! l_fileItem p_fileItem)
-    (set! jret (jr_newString1 (jm_getBytes_1__hO this l_fileItem)))
+    (set! jret (jr_newString1 (jm_getBytes_1__hO__xFileItemStream this l_fileItem)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileItemUtil__m_getBytes_1__pO (Fn [Long Long] Long) "FileItemUtil__m_getBytes_1__pO")
-(defn FileItemUtil__m_getBytes_1__pO [this p_fileItem]
-  (let-do [l_fileItem 0l l_streamUtil 0l l_inputStream 0l l_outputStream 0l l_stringBuffer 0l jsave_N70239 0l jret 0l jx 0l]
+(register FileItemUtil__m_getBytes_1__pO__xFileItemStream (Fn [Long Long] Long) "FileItemUtil__m_getBytes_1__pO__xFileItemStream")
+(defn FileItemUtil__m_getBytes_1__pO__xFileItemStream [this p_fileItem]
+  (let-do [l_fileItem 0l l_streamUtil 0l l_inputStream 0l l_outputStream 0l l_stringBuffer 0l jsave_N70253 0l jfx_4 0l jret 0l jx 0l]
     (set! l_fileItem p_fileItem)
     (set! l_streamUtil (StreamUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -126,12 +127,12 @@
         (set! l_outputStream 0l)
         (while (Long.= jx 0l)
           (do
-            (set! l_inputStream (jm_openStream_0 l_fileItem))
+            (let [jo1 (jm_openStream_0 l_fileItem)] (when (Long.= jexc 0l) (set! l_inputStream jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_outputStream (ByteArrayOutputStream__new_0))
+                (let [jo2 (ByteArrayOutputStream__new_0)] (when (Long.= jexc 0l) (set! l_outputStream jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -171,7 +172,7 @@
                         (set! jx 2l)))))))
             (when (Long.= jx 0l)
               (do
-                (set! l_outputStream (jm_get_3__hOOA l_streamUtil l_inputStream l_outputStream (jr_newArray 16384l)))
+                (let [jo3 (jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA l_streamUtil l_inputStream l_outputStream (jr_newArray 16384l))] (when (Long.= jexc 0l) (set! l_outputStream jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -181,25 +182,26 @@
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))))
+    (set! jfx_4 jx)
+    (set! jx 0l)
+    (set! jsave_N70253 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xByteArrayOutputStream l_streamUtil l_outputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N70239 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO l_streamUtil l_outputStream))
+        (ignore (jm_close_1__hO__xInputStream l_streamUtil l_inputStream))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (do
-            (ignore (jm_close_1__hO l_streamUtil l_inputStream))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N70239)))))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N70253)))
+    (when (Long.= jx 0l) (set! jx jfx_4))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -210,12 +212,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileItemUtil__m_write_2__pOO (Fn [Long Long Long] Long) "FileItemUtil__m_write_2__pOO")
-(defn FileItemUtil__m_write_2__pOO [this p_fileItem p_file]
+(register FileItemUtil__m_write_2__pOO__xFileItem_AbFile (Fn [Long Long Long] Long) "FileItemUtil__m_write_2__pOO__xFileItem_AbFile")
+(defn FileItemUtil__m_write_2__pOO__xFileItem_AbFile [this p_fileItem p_file]
   (let-do [l_fileItem 0l l_file 0l jret 0l jx 0l]
     (set! l_fileItem p_fileItem)
     (set! l_file p_file)
-    (ignore (jm_write_1__hU l_fileItem (AbFileNativeUtil__s_get_1__hO l_file)))
+    (ignore (jm_write_1__hU l_fileItem (AbFileNativeUtil__s_get_1__hO__xAbFile l_file)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

@@ -27,7 +27,8 @@
 (defn ThreadPoolStrings__sset_instance [v]
   (do
     (ignore (ThreadPoolStrings__clinit))
-    (set! ThreadPoolStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ThreadPoolStrings__sv_instance v))
     v))
 (register ThreadPoolStrings__clinit (Fn [] Long) "ThreadPoolStrings__clinit")
 (defn ThreadPoolStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ThreadPoolStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! ThreadPoolStrings__sv_instance (ThreadPoolStrings__new_0))
+        (let [jo1 (ThreadPoolStrings__new_0)] (when (Long.= jexc 0l) (set! ThreadPoolStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

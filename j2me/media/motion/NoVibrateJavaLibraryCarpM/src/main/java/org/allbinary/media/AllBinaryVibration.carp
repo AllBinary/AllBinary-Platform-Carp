@@ -26,7 +26,8 @@
 (defn AllBinaryVibration__sset_VIBRATION [v]
   (do
     (ignore (AllBinaryVibration__clinit))
-    (set! AllBinaryVibration__sv_VIBRATION v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryVibration__sv_VIBRATION v))
     v))
 (register AllBinaryVibration__clinit (Fn [] Long) "AllBinaryVibration__clinit")
 (defn AllBinaryVibration__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AllBinaryVibration__sinit 1l)
         (ignore (AllBinaryVibrationME__clinit))
-        (set! AllBinaryVibration__sv_VIBRATION (AllBinaryNoVibration__sget_NO_VIBRATION))
+        (let [jo1 (AllBinaryNoVibration__sget_NO_VIBRATION)] (when (Long.= jexc 0l) (set! AllBinaryVibration__sv_VIBRATION jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

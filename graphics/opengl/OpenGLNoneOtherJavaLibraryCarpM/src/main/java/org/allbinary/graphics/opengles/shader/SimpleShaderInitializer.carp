@@ -26,7 +26,8 @@
 (defn SimpleShaderInitializer__sset_instanceC [v]
   (do
     (ignore (SimpleShaderInitializer__clinit))
-    (set! SimpleShaderInitializer__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! SimpleShaderInitializer__sv_instanceC v))
     v))
 (register SimpleShaderInitializer__clinit (Fn [] Long) "SimpleShaderInitializer__clinit")
 (defn SimpleShaderInitializer__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! SimpleShaderInitializer__sinit 1l)
         (ignore (ShaderInitializer__clinit))
-        (set! SimpleShaderInitializer__sv_instanceC (SimpleShaderInitializer__new_0))
+        (let [jo1 (SimpleShaderInitializer__new_0)] (when (Long.= jexc 0l) (set! SimpleShaderInitializer__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

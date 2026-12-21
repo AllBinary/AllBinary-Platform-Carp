@@ -26,7 +26,8 @@
 (defn ViewPositionBase__sset_NULL_VIEW_POSITION [v]
   (do
     (ignore (ViewPositionBase__clinit))
-    (set! ViewPositionBase__sv_NULL_VIEW_POSITION v)
+    (when (Long.= jexc 0l)
+      (set! ViewPositionBase__sv_NULL_VIEW_POSITION v))
     v))
 (register ViewPositionBase__clinit (Fn [] Long) "ViewPositionBase__clinit")
 (defn ViewPositionBase__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ViewPositionBase__sinit 1l)
         (ignore (GPoint__clinit))
-        (set! ViewPositionBase__sv_NULL_VIEW_POSITION (ViewPositionBase__new_3 0l 0l 0l))
+        (let [jo1 (ViewPositionBase__new_3 0l 0l 0l)] (when (Long.= jexc 0l) (set! ViewPositionBase__sv_NULL_VIEW_POSITION jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -108,8 +109,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ViewPositionBase__m_setAllbinaryLayer_1__pO (Fn [Long Long] Long) "ViewPositionBase__m_setAllbinaryLayer_1__pO")
-(defn ViewPositionBase__m_setAllbinaryLayer_1__pO [this p_allbinaryLayer]
+(register ViewPositionBase__m_setAllbinaryLayer_1__pO__xAny (Fn [Long Long] Long) "ViewPositionBase__m_setAllbinaryLayer_1__pO__xAny")
+(defn ViewPositionBase__m_setAllbinaryLayer_1__pO__xAny [this p_allbinaryLayer]
   (let-do [l_allbinaryLayer 0l]
     (set! l_allbinaryLayer p_allbinaryLayer)
     0l))

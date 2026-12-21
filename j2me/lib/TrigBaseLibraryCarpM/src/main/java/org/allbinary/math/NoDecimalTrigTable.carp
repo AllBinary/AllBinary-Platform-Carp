@@ -27,7 +27,8 @@
 (defn NoDecimalTrigTable__sset_instance [v]
   (do
     (ignore (NoDecimalTrigTable__clinit))
-    (set! NoDecimalTrigTable__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NoDecimalTrigTable__sv_instance v))
     v))
 (register NoDecimalTrigTable__clinit (Fn [] Long) "NoDecimalTrigTable__clinit")
 (defn NoDecimalTrigTable__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! NoDecimalTrigTable__sinit 1l)
         (ignore (Object__clinit))
-        (set! NoDecimalTrigTable__sv_instance (NoDecimalTrigTable__new_0))
+        (let [jo1 (NoDecimalTrigTable__new_0)] (when (Long.= jexc 0l) (set! NoDecimalTrigTable__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -7744,10 +7745,10 @@
     (when (jt (jb (not (Long.= l_dy 0l))))
       (do
         (set! l_dxl l_dx)
-        (set! l_ratio (jldiv (jlmul (NoDecimalTrigTable__uget_SCALE this) l_dxl) l_dy))
+        (let [jo1 (jldiv (jlmul (NoDecimalTrigTable__uget_SCALE this) l_dxl) l_dy)] (when (Long.= jexc 0l) (set! l_ratio jo1)))
         (when (jt (jb (and (jt (jb (not (Long.> l_dx 0l)))) (jt (jb (Long.< l_dy 0l))))))
           (do
-            (set! l_ratio (jm_abslong_1__hL (NoDecimalTrigTable__uget_mathUtil this) l_ratio))
+            (let [jo2 (jm_abslong_1__hL (NoDecimalTrigTable__uget_mathUtil this) l_ratio)] (when (Long.= jexc 0l) (set! l_ratio jo2)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -8054,12 +8055,12 @@
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_angleOfTarget (jm_antiTan_2__hII this (jr_aget l_dx l_index) (jr_aget l_dy l_index2)))
+                        (let [jo1 (jm_antiTan_2__hII this (jr_aget l_dx l_index) (jr_aget l_dy l_index2))] (when (Long.= jexc 0l) (set! l_angleOfTarget jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_angle (jm_getAt_1__hI l_angleFactory l_angleOfTarget))
+                        (let [jo2 (jm_getAt_1__hI l_angleFactory l_angleOfTarget)] (when (Long.= jexc 0l) (set! l_angle jo2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -8082,7 +8083,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_angleOfTarget (jm_antiTan_2__hII this (jr_aget l_dx 0l) (jr_aget l_dy 0l)))
+        (let [jo3 (jm_antiTan_2__hII this (jr_aget l_dx 0l) (jr_aget l_dy 0l))] (when (Long.= jexc 0l) (set! l_angleOfTarget jo3)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

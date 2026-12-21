@@ -27,7 +27,8 @@
 (defn ShaderInitializer__sset_instance [v]
   (do
     (ignore (ShaderInitializer__clinit))
-    (set! ShaderInitializer__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ShaderInitializer__sv_instance v))
     v))
 (register ShaderInitializer__clinit (Fn [] Long) "ShaderInitializer__clinit")
 (defn ShaderInitializer__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ShaderInitializer__sinit 1l)
         (ignore (Object__clinit))
-        (set! ShaderInitializer__sv_instance (ShaderInitializer__new_0))
+        (let [jo1 (ShaderInitializer__new_0)] (when (Long.= jexc 0l) (set! ShaderInitializer__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ShaderInitializer__m_init_3__pOAA (Fn [Long Long Long Long] Long) "ShaderInitializer__m_init_3__pOAA")
-(defn ShaderInitializer__m_init_3__pOAA [this p_gl p_shader p_attributeArray]
+(register ShaderInitializer__m_init_3__pOAA__xGL10_ShaderA_StringA (Fn [Long Long Long Long] Long) "ShaderInitializer__m_init_3__pOAA__xGL10_ShaderA_StringA")
+(defn ShaderInitializer__m_init_3__pOAA__xGL10_ShaderA_StringA [this p_gl p_shader p_attributeArray]
   (let-do [l_gl 0l l_shader 0l l_attributeArray 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_shader p_shader)

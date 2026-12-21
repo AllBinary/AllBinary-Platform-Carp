@@ -27,7 +27,8 @@
 (defn SimpleFileUtil__sset_instance [v]
   (do
     (ignore (SimpleFileUtil__clinit))
-    (set! SimpleFileUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SimpleFileUtil__sv_instance v))
     v))
 (register SimpleFileUtil__clinit (Fn [] Long) "SimpleFileUtil__clinit")
 (defn SimpleFileUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SimpleFileUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! SimpleFileUtil__sv_instance (SimpleFileUtil__new_0))
+        (let [jo1 (SimpleFileUtil__new_0)] (when (Long.= jexc 0l) (set! SimpleFileUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -164,21 +165,21 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SimpleFileUtil__m_loadFileAsList_3__pOIA (Fn [Long Long Long Long] Long) "SimpleFileUtil__m_loadFileAsList_3__pOIA")
-(defn SimpleFileUtil__m_loadFileAsList_3__pOIA [this p_inputStream p_max p_byteArray1]
+(register SimpleFileUtil__m_loadFileAsList_3__pOIA__xInputStream_int_byteA (Fn [Long Long Long Long] Long) "SimpleFileUtil__m_loadFileAsList_3__pOIA__xInputStream_int_byteA")
+(defn SimpleFileUtil__m_loadFileAsList_3__pOIA__xInputStream_int_byteA [this p_inputStream p_max p_byteArray1]
   (let-do [l_inputStream 0l l_max 0l l_byteArray1 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_max p_max)
     (set! l_byteArray1 p_byteArray1)
-    (set! jret (jm_loadFileAsListReturnLine_4__hOIAI this l_inputStream l_max l_byteArray1 0l))
+    (set! jret (jm_loadFileAsListReturnLine_4__hOIAI__xInputStream_int_byteA_int this l_inputStream l_max l_byteArray1 0l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI (Fn [Long Long Long Long Long] Long) "SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI")
-(defn SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI [this p_inputStream p_max p_byteArray1 p_includeReturnLine]
+(register SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int (Fn [Long Long Long Long Long] Long) "SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int")
+(defn SimpleFileUtil__m_loadFileAsListReturnLine_4__pOIAI__xInputStream_int_byteA_int [this p_inputStream p_max p_byteArray1 p_includeReturnLine]
   (let-do [l_inputStream 0l l_max 0l l_byteArray1 0l l_includeReturnLine 0l l_stringList 0l l_byteArray 0l l_outputStream2 0l l_e 0l l_size 0l l_index 0l l_startIndex 0l l_returnLine 0l l_s 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_max p_max)
@@ -204,12 +205,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_byteArray (jm_getByteArray_3__hOOA (SimpleFileUtil__uget_streamUtil this) l_inputStream l_outputStream2 l_byteArray1))
+                (let [jo1 (jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA (SimpleFileUtil__uget_streamUtil this) l_inputStream l_outputStream2 l_byteArray1)] (when (Long.= jexc 0l) (set! l_byteArray jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_close_1__hO (SimpleFileUtil__uget_streamUtil this) l_inputStream))
+                (ignore (jm_close_1__hO__xInputStream (SimpleFileUtil__uget_streamUtil this) l_inputStream))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -219,7 +220,7 @@
           (do
             (set! l_e jexc)
             (set! jexc 0l)
-            (ignore (jm_close_1__hO (SimpleFileUtil__uget_streamUtil this) l_inputStream))
+            (ignore (jm_close_1__hO__xInputStream (SimpleFileUtil__uget_streamUtil this) l_inputStream))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -250,7 +251,7 @@
         (while (and (Long.= jx 0l) (jt (jb (Long.< l_index l_size))))
           (do
             (set! l_startIndex l_index)
-            (while (jt (jb (and (jt (jb (Long.< l_index (ji (Long.- l_size 1l))))) (jt (jb (not (Long.= (jr_aget l_byteArray l_index) (jr_i8 10l))))))))
+            (while (and (jt (jb (and (jt (jb (Long.< l_index (ji (Long.- l_size 1l))))) (jt (jb (not (Long.= (jr_aget l_byteArray l_index) (jr_i8 10l)))))))) (Long.= jexc 0l))
               (set! l_index (ji (Long.+ l_index 1l))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
@@ -284,9 +285,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA (Fn [Long Long] Long) "SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA")
-(defn SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA [this p_stringArray]
-  (let-do [l_stringArray 0l l_stringMaker 0l l_size 0l l_index 0l jfirst_N71858 false jret 0l jx 0l]
+(register SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA (Fn [Long Long] Long) "SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA")
+(defn SimpleFileUtil__m_createStringFromArrayOfStrings_1__pA__xStringA [this p_stringArray]
+  (let-do [l_stringArray 0l l_stringMaker 0l l_size 0l l_index 0l jfirst_N73413 false jret 0l jx 0l]
     (set! l_stringArray p_stringArray)
     (set! l_stringMaker (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
@@ -297,12 +298,12 @@
       (do
         (set! l_size (jr_alen l_stringArray))
         (set! l_index 0l)
-        (set! jfirst_N71858 true)
+        (set! jfirst_N73413 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71858)
+            (when (not jfirst_N73413)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71858 false)
+            (set! jfirst_N73413 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

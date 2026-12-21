@@ -27,7 +27,8 @@
 (defn GameFeatureFormUtil__sset_instance [v]
   (do
     (ignore (GameFeatureFormUtil__clinit))
-    (set! GameFeatureFormUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameFeatureFormUtil__sv_instance v))
     v))
 (register GameFeatureFormUtil__clinit (Fn [] Long) "GameFeatureFormUtil__clinit")
 (defn GameFeatureFormUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameFeatureFormUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameFeatureFormUtil__sv_instance (GameFeatureFormUtil__new_0))
+        (let [jo1 (GameFeatureFormUtil__new_0)] (when (Long.= jexc 0l) (set! GameFeatureFormUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,9 +104,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameFeatureFormUtil__m_getChoiceGroup_3__pOSI (Fn [Long Long Long Long] Long) "GameFeatureFormUtil__m_getChoiceGroup_3__pOSI")
-(defn GameFeatureFormUtil__m_getChoiceGroup_3__pOSI [this p_hashtable p_name p_option]
-  (let-do [l_hashtable 0l l_name 0l l_option 0l l_stringMaker 0l l_choiceGroup 0l l_list 0l l_features 0l l_ADD_CHOICE 0l l_GET_CHOICE_GROUP 0l l_size 0l l_index 0l jfirst_N80676 false l_gameFeature 0l jret 0l jx 0l]
+(register GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int (Fn [Long Long Long Long] Long) "GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int")
+(defn GameFeatureFormUtil__m_getChoiceGroup_3__pOSI__xABHashtable_String_int [this p_hashtable p_name p_option]
+  (let-do [l_hashtable 0l l_name 0l l_option 0l l_stringMaker 0l l_choiceGroup 0l l_list 0l l_features 0l l_ADD_CHOICE 0l l_GET_CHOICE_GROUP 0l l_size 0l l_index 0l jfirst_N81198 false l_gameFeature 0l jret 0l jx 0l]
     (set! l_hashtable p_hashtable)
     (set! l_name p_name)
     (set! l_option p_option)
@@ -123,7 +124,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_list (jm_get_1__hO l_hashtable l_name))
+        (set! l_list (jm_get_1__hO__xAny l_hashtable l_name))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -147,12 +148,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N80676 true)
+        (set! jfirst_N81198 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N80676)
+            (when (not jfirst_N81198)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N80676 false)
+            (set! jfirst_N81198 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -176,7 +177,7 @@
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (when (jt (jm_isFeature_1__hO l_features l_gameFeature))
+              (when (jt (jm_isFeature_1__hO__xFeature l_features l_gameFeature))
                 (do
                   (ignore (jm_setSelectedIndex_2__hIZ l_choiceGroup l_index 1l))
                   (when (not (Long.= jexc 0l))
@@ -195,9 +196,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameFeatureFormUtil__m_addChoiceGroup_3__pOOI (Fn [Long Long Long Long] Long) "GameFeatureFormUtil__m_addChoiceGroup_3__pOOI")
-(defn GameFeatureFormUtil__m_addChoiceGroup_3__pOOI [this p_form p_hashtable p_option]
-  (let-do [l_form 0l l_hashtable 0l l_option 0l l_stringMaker 0l l_ADDING_CHOICE_GROUP 0l l_ADD_CHOICE_GROUP 0l l_size 0l l_objectArray 0l l_name 0l l_index 0l jfirst_N81493 false jret 0l jx 0l]
+(register GameFeatureFormUtil__m_addChoiceGroup_3__pOOI__xCommandForm_ABHashtable_int (Fn [Long Long Long Long] Long) "GameFeatureFormUtil__m_addChoiceGroup_3__pOOI__xCommandForm_ABHashtable_int")
+(defn GameFeatureFormUtil__m_addChoiceGroup_3__pOOI__xCommandForm_ABHashtable_int [this p_form p_hashtable p_option]
+  (let-do [l_form 0l l_hashtable 0l l_option 0l l_stringMaker 0l l_ADDING_CHOICE_GROUP 0l l_ADD_CHOICE_GROUP 0l l_size 0l l_objectArray 0l l_name 0l l_index 0l jfirst_N82015 false jret 0l jx 0l]
     (set! l_form p_form)
     (set! l_hashtable p_hashtable)
     (set! l_option p_option)
@@ -217,7 +218,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_objectArray (jm_getKeysAsArray_1__hO (HashtableUtil__s_getInstance_0) l_hashtable))
+        (set! l_objectArray (jm_getKeysAsArray_1__hO__xABHashtable (HashtableUtil__s_getInstance_0) l_hashtable))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -226,17 +227,17 @@
       (do
         (set! l_name 0l)
         (set! l_index 0l)
-        (set! jfirst_N81493 true)
+        (set! jfirst_N82015 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N81493)
+            (when (not jfirst_N82015)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N81493 false)
+            (set! jfirst_N82015 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_name (jr_aget l_objectArray l_index))
+                (let [jo1 (jr_aget l_objectArray l_index)] (when (Long.= jexc 0l) (set! l_name jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -251,7 +252,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_appendItem_2__hOO (GameFeatureFormUtil__uget_meUtil this) l_form (jm_getChoiceGroup_3__hOSI this l_hashtable l_name l_option)))
+                (ignore (jm_appendItem_2__hOO (GameFeatureFormUtil__uget_meUtil this) l_form (jm_getChoiceGroup_3__hOSI__xABHashtable_String_int this l_hashtable l_name l_option)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -264,9 +265,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameFeatureFormUtil__m_setDefault_1__pO (Fn [Long Long] Long) "GameFeatureFormUtil__m_setDefault_1__pO")
-(defn GameFeatureFormUtil__m_setDefault_1__pO [this p_form]
-  (let-do [l_form 0l l_size 0l l_index 0l jfirst_N81983 false l_item 0l jret 0l jx 0l]
+(register GameFeatureFormUtil__m_setDefault_1__pO__xCommandForm (Fn [Long Long] Long) "GameFeatureFormUtil__m_setDefault_1__pO__xCommandForm")
+(defn GameFeatureFormUtil__m_setDefault_1__pO__xCommandForm [this p_form]
+  (let-do [l_form 0l l_size 0l l_index 0l jfirst_N82505 false l_item 0l jret 0l jx 0l]
     (set! l_form p_form)
     (set! l_size (jm_size_0 l_form))
     (when (not (Long.= jexc 0l))
@@ -276,12 +277,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N81983 true)
+        (set! jfirst_N82505 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N81983)
+            (when (not jfirst_N82505)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N81983 false)
+            (set! jfirst_N82505 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -292,12 +293,12 @@
             (when (Long.= jx 0l)
               (if (jt (jb (jisa (jclass l_item) jcid_GameConfigurationGauge)))
                 (do
-                  (ignore (jm_setDefault_1__hO (GameConfigurationUtil__s_getInstance_0) l_item))
+                  (ignore (jm_setDefault_1__hO__xGameConfigurationGauge (GameConfigurationUtil__s_getInstance_0) l_item))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 (when (jt (jb (jisa (jclass l_item) jcid_ChoiceGroup)))
                   (do
-                    (ignore (jm_setDefault_1__hO (GameFeatureUtil__s_getInstance_0) l_item))
+                    (ignore (jm_setDefault_1__hO__xChoiceGroup (GameFeatureUtil__s_getInstance_0) l_item))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))))
         (when (Long.= jx 2l) (set! jx 0l))

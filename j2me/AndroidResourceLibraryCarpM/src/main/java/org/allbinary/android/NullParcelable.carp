@@ -26,7 +26,8 @@
 (defn NullParcelable__sset_NULL_PARCELABLE [v]
   (do
     (ignore (NullParcelable__clinit))
-    (set! NullParcelable__sv_NULL_PARCELABLE v)
+    (when (Long.= jexc 0l)
+      (set! NullParcelable__sv_NULL_PARCELABLE v))
     v))
 (register NullParcelable__clinit (Fn [] Long) "NullParcelable__clinit")
 (defn NullParcelable__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullParcelable__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullParcelable__sv_NULL_PARCELABLE (NullParcelable__new_0))
+        (let [jo1 (NullParcelable__new_0)] (when (Long.= jexc 0l) (set! NullParcelable__sv_NULL_PARCELABLE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -87,8 +88,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register NullParcelable__m_writeToParcel_2__pOI (Fn [Long Long Long] Long) "NullParcelable__m_writeToParcel_2__pOI")
-(defn NullParcelable__m_writeToParcel_2__pOI [this p_dest p_flags]
+(register NullParcelable__m_writeToParcel_2__pOI__xParcel_int (Fn [Long Long Long] Long) "NullParcelable__m_writeToParcel_2__pOI__xParcel_int")
+(defn NullParcelable__m_writeToParcel_2__pOI__xParcel_int [this p_dest p_flags]
   (let-do [l_dest 0l l_flags 0l]
     (set! l_dest p_dest)
     (set! l_flags p_flags)

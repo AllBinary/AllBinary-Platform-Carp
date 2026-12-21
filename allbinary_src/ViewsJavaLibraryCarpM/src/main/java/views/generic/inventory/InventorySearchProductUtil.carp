@@ -27,7 +27,8 @@
 (defn InventorySearchProductUtil__sset_instance [v]
   (do
     (ignore (InventorySearchProductUtil__clinit))
-    (set! InventorySearchProductUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InventorySearchProductUtil__sv_instance v))
     v))
 (register InventorySearchProductUtil__clinit (Fn [] Long) "InventorySearchProductUtil__clinit")
 (defn InventorySearchProductUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InventorySearchProductUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! InventorySearchProductUtil__sv_instance (InventorySearchProductUtil__new_0))
+        (let [jo1 (InventorySearchProductUtil__new_0)] (when (Long.= jexc 0l) (set! InventorySearchProductUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +111,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InventorySearchProductUtil__m_getProduct_3__pOOS (Fn [Long Long Long Long] Long) "InventorySearchProductUtil__m_getProduct_3__pOOS")
-(defn InventorySearchProductUtil__m_getProduct_3__pOOS [this p_abeClientInformation p_searchRequest p_product]
+(register InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterface_SearchRequest_String (Fn [Long Long Long Long] Long) "InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterface_SearchRequest_String")
+(defn InventorySearchProductUtil__m_getProduct_3__pOOS__xAbeClientInformationInterface_SearchRequest_String [this p_abeClientInformation p_searchRequest p_product]
   (let-do [l_abeClientInformation 0l l_searchRequest 0l l_product 0l l_inventoryEntityInterface 0l l_itemInterface 0l l_viewDocumentInterface 0l l_success 0l l_outputStr 0l l_e 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_searchRequest p_searchRequest)
@@ -129,7 +130,7 @@
         (when (Long.= jx 0l)
           (if (jt (jb (not (Long.= l_itemInterface 0l))))
             (do
-              (set! l_viewDocumentInterface (TransformStoreDocumentFactory__s_getInstance_1__hO l_searchRequest))
+              (set! l_viewDocumentInterface (TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest l_searchRequest))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l))
               (when (Long.= jx 0l)

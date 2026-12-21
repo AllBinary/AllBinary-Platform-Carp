@@ -26,7 +26,8 @@
 (defn HighScoreCommandsFactory__sset_instance [v]
   (do
     (ignore (HighScoreCommandsFactory__clinit))
-    (set! HighScoreCommandsFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! HighScoreCommandsFactory__sv_instance v))
     v))
 (register HighScoreCommandsFactory__clinit (Fn [] Long) "HighScoreCommandsFactory__clinit")
 (defn HighScoreCommandsFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! HighScoreCommandsFactory__sinit 1l)
         (ignore (HighScoreCommandsBaseFactory__clinit))
-        (set! HighScoreCommandsFactory__sv_instance (HighScoreCommandsFactory__new_0))
+        (let [jo1 (HighScoreCommandsFactory__new_0)] (when (Long.= jexc 0l) (set! HighScoreCommandsFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

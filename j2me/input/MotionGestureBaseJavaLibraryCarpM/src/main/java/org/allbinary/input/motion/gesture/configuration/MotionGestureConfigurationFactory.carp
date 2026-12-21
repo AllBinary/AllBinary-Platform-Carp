@@ -26,7 +26,8 @@
 (defn MotionGestureConfigurationFactory__sset_config [v]
   (do
     (ignore (MotionGestureConfigurationFactory__clinit))
-    (set! MotionGestureConfigurationFactory__sv_config v)
+    (when (Long.= jexc 0l)
+      (set! MotionGestureConfigurationFactory__sv_config v))
     v))
 (register MotionGestureConfigurationFactory__clinit (Fn [] Long) "MotionGestureConfigurationFactory__clinit")
 (defn MotionGestureConfigurationFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! MotionGestureConfigurationFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! MotionGestureConfigurationFactory__sv_config (MotionGestureConfiguration__new_0))
+        (let [jo1 (MotionGestureConfiguration__new_0)] (when (Long.= jexc 0l) (set! MotionGestureConfigurationFactory__sv_config jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

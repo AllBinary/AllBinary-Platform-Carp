@@ -27,7 +27,8 @@
 (defn VectorMirrorGenerator__sset_instance [v]
   (do
     (ignore (VectorMirrorGenerator__clinit))
-    (set! VectorMirrorGenerator__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! VectorMirrorGenerator__sv_instance v))
     v))
 (register VectorMirrorGenerator__clinit (Fn [] Long) "VectorMirrorGenerator__clinit")
 (defn VectorMirrorGenerator__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! VectorMirrorGenerator__sinit 1l)
         (ignore (Object__clinit))
-        (set! VectorMirrorGenerator__sv_instance (VectorMirrorGenerator__new_0))
+        (let [jo1 (VectorMirrorGenerator__new_0)] (when (Long.= jexc 0l) (set! VectorMirrorGenerator__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,8 +105,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register VectorMirrorGenerator__m_getInstance_2__pAI (Fn [Long Long Long] Long) "VectorMirrorGenerator__m_getInstance_2__pAI")
-(defn VectorMirrorGenerator__m_getInstance_2__pAI [this p_points p_width]
+(register VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int (Fn [Long Long Long] Long) "VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int")
+(defn VectorMirrorGenerator__m_getInstance_2__pAI__xintAAA_int [this p_points p_width]
   (let-do [l_points 0l l_width 0l l_pointFactory 0l l_pointBasicArrayList 0l l_nextPoints 0l l_size2 0l l_size 0l l_pointsBasicArrayList 0l l_frame 0l jfirst_N68710 false l_index 0l jfirst_N68828 false jfirst_N69097 false l_newPoints 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_points p_points)
     (set! l_width p_width)
@@ -136,13 +137,13 @@
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_nextPoints (jr_aget l_points l_frame))
+                    (let [jo1 (jr_aget l_points l_frame)] (when (Long.= jexc 0l) (set! l_nextPoints jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_size2 (jr_alen l_nextPoints))
-                    (set! l_pointBasicArrayList (BasicArrayListS__new_1 l_size2))
+                    (let [jo2 (jr_alen l_nextPoints)] (when (Long.= jexc 0l) (set! l_size2 jo2)))
+                    (let [jo3 (BasicArrayListS__new_1 l_size2)] (when (Long.= jexc 0l) (set! l_pointBasicArrayList jo3)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -158,7 +159,7 @@
                           (set! jx 2l))
                         (when (Long.= jx 0l)
                           (do
-                            (ignore (jm_add_1__hU l_pointBasicArrayList (jm_createXY_2__hUU l_pointFactory (jr_aget (jr_aget l_nextPoints l_index) 0l) (jr_aget (jr_aget l_nextPoints l_index) 1l))))
+                            (ignore (jm_add_1__hU l_pointBasicArrayList (jm_createXY_2__hII l_pointFactory (jr_aget (jr_aget l_nextPoints l_index) 0l) (jr_aget (jr_aget l_nextPoints l_index) 1l))))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))))))
                     (when (Long.= jx 2l) (set! jx 0l))
@@ -166,7 +167,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_add_1__hO l_pointsBasicArrayList l_pointBasicArrayList))
+                    (ignore (jm_add_1__hO__xBasicArrayList l_pointsBasicArrayList l_pointBasicArrayList))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))
             (when (Long.= jx 2l) (set! jx 0l))
@@ -185,7 +186,7 @@
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_add_1__hU l_pointsBasicArrayList (jm_getInstance_2__hOI this (jr_aget (jgetf_objectArray l_pointsBasicArrayList) l_index) l_width)))
+                    (ignore (jm_add_1__hU l_pointsBasicArrayList (jm_getInstance_2__hOI__xBasicArrayList_int this (jr_aget (jgetf_objectArray l_pointsBasicArrayList) l_index) l_width)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))
             (when (Long.= jx 2l) (set! jx 0l))
@@ -193,7 +194,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_newPoints (jm_toAnimationArrayFromListOfPointList_1__hO (VectorMirrorGenerator__uget_vectorAnimationUtil this) l_pointsBasicArrayList))
+            (set! l_newPoints (jm_toAnimationArrayFromListOfPointList_1__hO__xBasicArrayList (VectorMirrorGenerator__uget_vectorAnimationUtil this) l_pointsBasicArrayList))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -234,8 +235,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorMirrorGenerator__m_getInstance_2__pOI (Fn [Long Long Long] Long) "VectorMirrorGenerator__m_getInstance_2__pOI")
-(defn VectorMirrorGenerator__m_getInstance_2__pOI [this p_pointBasicArrayList p_width]
+(register VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int (Fn [Long Long Long] Long) "VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int")
+(defn VectorMirrorGenerator__m_getInstance_2__pOI__xBasicArrayList_int [this p_pointBasicArrayList p_width]
   (let-do [l_pointBasicArrayList 0l l_width 0l l_graphicsPipe 0l jret 0l jx 0l]
     (set! l_pointBasicArrayList p_pointBasicArrayList)
     (set! l_width p_width)

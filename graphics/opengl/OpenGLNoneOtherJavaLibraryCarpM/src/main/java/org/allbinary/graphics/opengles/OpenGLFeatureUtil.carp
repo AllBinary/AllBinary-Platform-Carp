@@ -26,7 +26,8 @@
 (defn OpenGLFeatureUtil__sset_instance [v]
   (do
     (ignore (OpenGLFeatureUtil__clinit))
-    (set! OpenGLFeatureUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLFeatureUtil__sv_instance v))
     v))
 (register OpenGLFeatureUtil__clinit (Fn [] Long) "OpenGLFeatureUtil__clinit")
 (defn OpenGLFeatureUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! OpenGLFeatureUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLFeatureUtil__sv_instance (OpenGLFeatureUtil__new_0))
+        (let [jo1 (OpenGLFeatureUtil__new_0)] (when (Long.= jexc 0l) (set! OpenGLFeatureUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -12,7 +12,8 @@
 (defn ABCustomGaugeItem__sset_NULL_GAUGE_ITEM [v]
   (do
     (ignore (ABCustomGaugeItem__clinit))
-    (set! ABCustomGaugeItem__sv_NULL_GAUGE_ITEM v)
+    (when (Long.= jexc 0l)
+      (set! ABCustomGaugeItem__sv_NULL_GAUGE_ITEM v))
     v))
 (register ABCustomGaugeItem__clinit (Fn [] Long) "ABCustomGaugeItem__clinit")
 (defn ABCustomGaugeItem__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! ABCustomGaugeItem__sinit 1l)
         (ignore (ABCustomItem__clinit))
-        (set! ABCustomGaugeItem__sv_NULL_GAUGE_ITEM (ABCustomGaugeItem__new_5 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) 1l 0l (jgetf_BLACK (BasicColorFactory__s_getInstance_0)) (jgetf_WHITE (BasicColorFactory__s_getInstance_0))))
+        (let [jo1 (ABCustomGaugeItem__new_5 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) 1l 0l (jgetf_BLACK (BasicColorFactory__s_getInstance_0)) (jgetf_WHITE (BasicColorFactory__s_getInstance_0)))] (when (Long.= jexc 0l) (set! ABCustomGaugeItem__sv_NULL_GAUGE_ITEM jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn DirectionUtil__sset_instance [v]
   (do
     (ignore (DirectionUtil__clinit))
-    (set! DirectionUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DirectionUtil__sv_instance v))
     v))
 (register DirectionUtil__clinit (Fn [] Long) "DirectionUtil__clinit")
 (defn DirectionUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! DirectionUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! DirectionUtil__sv_instance (DirectionUtil__new_0))
+        (let [jo1 (DirectionUtil__new_0)] (when (Long.= jexc 0l) (set! DirectionUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -174,8 +175,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register DirectionUtil__m_getAngle_1__pO (Fn [Long Long] Long) "DirectionUtil__m_getAngle_1__pO")
-(defn DirectionUtil__m_getAngle_1__pO [this p_direction]
+(register DirectionUtil__m_getAngle_1__pO__xDirection (Fn [Long Long] Long) "DirectionUtil__m_getAngle_1__pO__xDirection")
+(defn DirectionUtil__m_getAngle_1__pO__xDirection [this p_direction]
   (let-do [l_direction 0l jret 0l jx 0l]
     (set! l_direction p_direction)
     (set! jret (jr_aget (DirectionUtil__uget_directionArray2 this) (jm_getValue_0 l_direction)))
@@ -185,8 +186,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DirectionUtil__m_getFrameAngle_1__pO (Fn [Long Long] Long) "DirectionUtil__m_getFrameAngle_1__pO")
-(defn DirectionUtil__m_getFrameAngle_1__pO [this p_direction]
+(register DirectionUtil__m_getFrameAngle_1__pO__xDirection (Fn [Long Long] Long) "DirectionUtil__m_getFrameAngle_1__pO__xDirection")
+(defn DirectionUtil__m_getFrameAngle_1__pO__xDirection [this p_direction]
   (let-do [l_direction 0l jret 0l jx 0l]
     (set! l_direction p_direction)
     (set! jret (jr_aget (DirectionUtil__uget_directionArray this) (jm_getValue_0 l_direction)))

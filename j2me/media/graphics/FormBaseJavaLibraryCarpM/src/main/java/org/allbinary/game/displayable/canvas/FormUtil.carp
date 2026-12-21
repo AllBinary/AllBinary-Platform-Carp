@@ -26,7 +26,8 @@
 (defn FormUtil__sset_instance [v]
   (do
     (ignore (FormUtil__clinit))
-    (set! FormUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FormUtil__sv_instance v))
     v))
 (register FormUtil__clinit (Fn [] Long) "FormUtil__clinit")
 (defn FormUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! FormUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! FormUtil__sv_instance (FormUtil__new_0))
+        (let [jo1 (FormUtil__new_0)] (when (Long.= jexc 0l) (set! FormUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

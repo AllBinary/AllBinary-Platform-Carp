@@ -27,7 +27,8 @@
 (defn SqlConnectionPool__sset_instance [v]
   (do
     (ignore (SqlConnectionPool__clinit))
-    (set! SqlConnectionPool__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SqlConnectionPool__sv_instance v))
     v))
 (register SqlConnectionPool__clinit (Fn [] Long) "SqlConnectionPool__clinit")
 (defn SqlConnectionPool__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SqlConnectionPool__sinit 1l)
         (ignore (Object__clinit))
-        (set! SqlConnectionPool__sv_instance (SqlConnectionPool__new_0))
+        (let [jo1 (SqlConnectionPool__new_0)] (when (Long.= jexc 0l) (set! SqlConnectionPool__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -183,7 +184,7 @@
     jret))
 (register SqlConnectionPool__m_get_1__pS (Fn [Long Long] Long) "SqlConnectionPool__m_get_1__pS")
 (defn SqlConnectionPool__m_get_1__pS [this p_url]
-  (let-do [l_url 0l l_connectionVector 0l l_stringBuffer 0l l_size 0l l_i 0l jfirst_N74146 false l_sqlConnection 0l jret 0l jx 0l]
+  (let-do [l_url 0l l_connectionVector 0l l_stringBuffer 0l l_size 0l l_i 0l jfirst_N74205 false l_sqlConnection 0l jret 0l jx 0l]
     (set! l_url p_url)
     (if (jt (jb (Long.= (SqlConnectionPool__uget_connectionHashMap this) 0l)))
       (do
@@ -213,7 +214,7 @@
         (when (Long.= jx 0l)
           (if (jt (jb (Long.= l_connectionVector 0l)))
             (do
-              (set! l_connectionVector (BasicArrayListD__new_0))
+              (let [jo1 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! l_connectionVector jo1)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -294,12 +295,12 @@
                 (when (Long.= jx 0l)
                   (do
                     (set! l_i 0l)
-                    (set! jfirst_N74146 true)
+                    (set! jfirst_N74205 true)
                     (while (Long.= jx 0l)
                       (do
-                        (when (not jfirst_N74146)
+                        (when (not jfirst_N74205)
                           (set! l_i (ji (Long.+ l_i 1l))))
-                        (set! jfirst_N74146 false)
+                        (set! jfirst_N74205 false)
                         (when (not (jt (jb (Long.< l_i l_size))))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -310,12 +311,12 @@
                         (when (Long.= jx 0l)
                           (when (jt (jnot (jm_isClosed_0 l_sqlConnection)))
                             (do
-                              (ignore (jm_remove_1__hO l_connectionVector l_sqlConnection))
+                              (ignore (jm_remove_1__hO__xConnection l_connectionVector l_sqlConnection))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
                                 (do
-                                  (ignore (jm_put_2__hSO (SqlConnectionPool__uget_connectionHashMap this) l_url l_connectionVector))
+                                  (ignore (jm_put_2__hSO__xString_BasicArrayList (SqlConnectionPool__uget_connectionHashMap this) l_url l_connectionVector))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
@@ -409,8 +410,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SqlConnectionPool__m_add_2__pSO (Fn [Long Long Long] Long) "SqlConnectionPool__m_add_2__pSO")
-(defn SqlConnectionPool__m_add_2__pSO [this p_url p_sqlConnection]
+(register SqlConnectionPool__m_add_2__pSO__xString_Connection (Fn [Long Long Long] Long) "SqlConnectionPool__m_add_2__pSO__xString_Connection")
+(defn SqlConnectionPool__m_add_2__pSO__xString_Connection [this p_url p_sqlConnection]
   (let-do [l_url 0l l_sqlConnection 0l l_connectionVector 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_url p_url)
     (set! l_sqlConnection p_sqlConnection)
@@ -426,20 +427,20 @@
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (do
-                (set! l_connectionVector (BasicArrayListD__new_0))
+                (let [jo1 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! l_connectionVector jo1)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO l_connectionVector l_sqlConnection))
+                (ignore (jm_add_1__hO__xConnection l_connectionVector l_sqlConnection))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l))))))
           (do
-            (set! l_connectionVector (jm_get_1__hS (SqlConnectionPool__uget_connectionHashMap this) l_url))
+            (let [jo2 (jm_get_1__hS (SqlConnectionPool__uget_connectionHashMap this) l_url)] (when (Long.= jexc 0l) (set! l_connectionVector jo2)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -447,21 +448,21 @@
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= l_connectionVector 0l)))
                 (do
-                  (set! l_connectionVector (BasicArrayListD__new_0))
+                  (let [jo3 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! l_connectionVector jo3)))
                   (when (not (Long.= jexc 0l))
                     (do
                       (set! jret 0l)
                       (set! jx 1l))))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO l_connectionVector l_sqlConnection))
+                (ignore (jm_add_1__hO__xConnection l_connectionVector l_sqlConnection))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_put_2__hSO (SqlConnectionPool__uget_connectionHashMap this) l_url l_connectionVector))
+                (ignore (jm_put_2__hSO__xString_BasicArrayList (SqlConnectionPool__uget_connectionHashMap this) l_url l_connectionVector))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)

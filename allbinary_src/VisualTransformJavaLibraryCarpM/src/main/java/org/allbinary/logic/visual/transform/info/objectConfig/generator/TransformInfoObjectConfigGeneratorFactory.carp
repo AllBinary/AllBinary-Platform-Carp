@@ -27,7 +27,8 @@
 (defn TransformInfoObjectConfigGeneratorFactory__sset_instance [v]
   (do
     (ignore (TransformInfoObjectConfigGeneratorFactory__clinit))
-    (set! TransformInfoObjectConfigGeneratorFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TransformInfoObjectConfigGeneratorFactory__sv_instance v))
     v))
 (register TransformInfoObjectConfigGeneratorFactory__clinit (Fn [] Long) "TransformInfoObjectConfigGeneratorFactory__clinit")
 (defn TransformInfoObjectConfigGeneratorFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TransformInfoObjectConfigGeneratorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! TransformInfoObjectConfigGeneratorFactory__sv_instance (TransformInfoObjectConfigGeneratorFactory__new_0))
+        (let [jo1 (TransformInfoObjectConfigGeneratorFactory__new_0)] (when (Long.= jexc 0l) (set! TransformInfoObjectConfigGeneratorFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO (Fn [Long Long] Long) "TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO")
-(defn TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO [this p_transformInfoInterface]
+(register TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface (Fn [Long Long] Long) "TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface")
+(defn TransformInfoObjectConfigGeneratorFactory__m_getInstance_1__pO__xTransformInfoInterface [this p_transformInfoInterface]
   (let-do [l_transformInfoInterface 0l l_type 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_transformInfoInterface p_transformInfoInterface)
     (set! l_type (jm_getOutputTypeName_0 (jm_getObjectConfigInterface_0 l_transformInfoInterface)))
@@ -126,7 +127,7 @@
         (do
           (set! jret (BasicGenerator__new_0))
           (set! jx 1l))
-        (if (jt (jb (Long.= (jm_compareTo_1__hU l_type (jgetf_FILE (InputOutputTypeData__s_getInstance_0))) 0l)))
+        (if (jt (jb (Long.= (jm_compareTo_1__hS l_type (jgetf_FILE (InputOutputTypeData__s_getInstance_0))) 0l)))
           (do
             (set! jret (StoreFileGenerator__new_1 l_transformInfoInterface))
             (set! jx 1l))

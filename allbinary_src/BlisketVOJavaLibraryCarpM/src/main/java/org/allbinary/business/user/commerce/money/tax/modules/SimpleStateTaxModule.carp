@@ -101,9 +101,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register SimpleStateTaxModule__m_getTaxRate_2__pOO (Fn [Long Long Long] Long) "SimpleStateTaxModule__m_getTaxRate_2__pOO")
-(defn SimpleStateTaxModule__m_getTaxRate_2__pOO [this p_streetAddress p_storeFrontInterface]
-  (let-do [l_streetAddress 0l l_storeFrontInterface 0l l_fileAbPath 0l l_data 0l l_state 0l l_country 0l l_nodeList 0l l_index 0l jfirst_N72908 false l_node 0l l_taxNodeChildren 0l l_streetAddressNode 0l l_taxableStreetAddress 0l l_stringValidationUtil 0l l_rateNode 0l l_taxRate 0l l_taxRateFloat 0l jret 0l jx 0l]
+(register SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface (Fn [Long Long Long] Long) "SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface")
+(defn SimpleStateTaxModule__m_getTaxRate_2__pOO__xStreetAddress_StoreFrontInterface [this p_streetAddress p_storeFrontInterface]
+  (let-do [l_streetAddress 0l l_storeFrontInterface 0l l_fileAbPath 0l l_data 0l l_state 0l l_country 0l l_nodeList 0l l_index 0l jfirst_N74138 false l_node 0l l_taxNodeChildren 0l l_streetAddressNode 0l l_taxableStreetAddress 0l l_stringValidationUtil 0l l_rateNode 0l l_taxRate 0l l_taxRateFloat 0l jret 0l jx 0l]
     (set! l_streetAddress p_streetAddress)
     (set! l_storeFrontInterface p_storeFrontInterface)
     (ignore (SimpleStateTaxModule__uset_streetAddress this l_streetAddress))
@@ -115,7 +115,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_data (jm_get_1__hO (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0))) l_fileAbPath))
+        (set! l_data (jm_get_1__hO__xAbPath (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0))) l_fileAbPath))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -151,7 +151,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_state (jm_toUpperCase_0 l_state))
+        (let [jo1 (jm_toUpperCase_0 l_state)] (when (Long.= jexc 0l) (set! l_state jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -166,13 +166,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N72908 true)
+        (set! jfirst_N74138 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72908)
+            (when (not jfirst_N74138)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72908 false)
-            (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+            (set! jfirst_N74138 false)
+            (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -186,7 +186,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_streetAddressNode (DomSearchHelper__s_getNode_2__hSO (StreetAddressData__sget_NAME) l_taxNodeChildren))
+                (set! l_streetAddressNode (DomSearchHelper__s_getNode_2__hSO__xString_NodeList (StreetAddressData__sget_NAME) l_taxNodeChildren))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -203,12 +203,12 @@
               (when (jt (jb (and (jt (jb (and (jt (jnot (jm_isEmpty_1__hS l_stringValidationUtil l_country))) (jt (jnot (jm_isEmpty_1__hS l_stringValidationUtil (jm_getCountry_0 l_taxableStreetAddress))))))) (jt (jb (Long.= (jm_compareTo_1__hS l_country (jm_getCountry_0 l_taxableStreetAddress)) 0l))))))
                 (when (jt (jb (and (jt (jb (and (jt (jb (not (Long.= l_state 0l)))) (jt (jb (not (Long.= (jm_getState_0 l_taxableStreetAddress) 0l))))))) (jt (jb (Long.= (jm_compareTo_1__hS l_state (jm_getState_0 l_taxableStreetAddress)) 0l))))))
                   (do
-                    (set! l_rateNode (DomSearchHelper__s_getNode_2__hSO (TaxData__sget_RATE) l_taxNodeChildren))
+                    (set! l_rateNode (DomSearchHelper__s_getNode_2__hSO__xString_NodeList (TaxData__sget_RATE) l_taxNodeChildren))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_taxRate (DomNodeHelper__s_getTextNodeValue_1__hO l_rateNode))
+                        (set! l_taxRate (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_rateNode))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -235,9 +235,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SimpleStateTaxModule__m_isValid_2__pOO (Fn [Long Long Long] Long) "SimpleStateTaxModule__m_isValid_2__pOO")
-(defn SimpleStateTaxModule__m_isValid_2__pOO [this p_streetAddress p_storeFrontInterface]
-  (let-do [l_streetAddress 0l l_storeFrontInterface 0l l_fileAbPath 0l l_data 0l l_country 0l l_rootNode 0l l_nodeList 0l l_index 0l jfirst_N74525 false l_node 0l l_taxNodeChildren 0l l_streetAddressNode 0l l_stringBuffer 0l l_taxableStreetAddress 0l l_stringValidationUtil 0l l_state 0l l_e 0l jret 0l jx 0l]
+(register SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface (Fn [Long Long Long] Long) "SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface")
+(defn SimpleStateTaxModule__m_isValid_2__pOO__xStreetAddress_StoreFrontInterface [this p_streetAddress p_storeFrontInterface]
+  (let-do [l_streetAddress 0l l_storeFrontInterface 0l l_fileAbPath 0l l_data 0l l_country 0l l_rootNode 0l l_nodeList 0l l_index 0l jfirst_N75755 false l_node 0l l_taxNodeChildren 0l l_streetAddressNode 0l l_stringBuffer 0l l_taxableStreetAddress 0l l_stringValidationUtil 0l l_state 0l l_e 0l jret 0l jx 0l]
     (set! l_streetAddress p_streetAddress)
     (set! l_storeFrontInterface p_storeFrontInterface)
     (while (Long.= jx 0l)
@@ -249,7 +249,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_data (jm_get_1__hO (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0))) l_fileAbPath))
+            (set! l_data (jm_get_1__hO__xAbPath (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0))) l_fileAbPath))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -281,13 +281,13 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N74525 true)
+            (set! jfirst_N75755 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N74525)
+                (when (not jfirst_N75755)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N74525 false)
-                (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                (set! jfirst_N75755 false)
+                (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
@@ -301,7 +301,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_streetAddressNode (DomSearchHelper__s_getNode_2__hSO (StreetAddressData__sget_NAME) l_taxNodeChildren))
+                    (set! l_streetAddressNode (DomSearchHelper__s_getNode_2__hSO__xString_NodeList (StreetAddressData__sget_NAME) l_taxNodeChildren))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)

@@ -27,7 +27,8 @@
 (defn AbFileSystem__sset_instance [v]
   (do
     (ignore (AbFileSystem__clinit))
-    (set! AbFileSystem__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbFileSystem__sv_instance v))
     v))
 (register AbFileSystem__clinit (Fn [] Long) "AbFileSystem__clinit")
 (defn AbFileSystem__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbFileSystem__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbFileSystem__sv_instance (AbFileSystem__new_0))
+        (let [jo1 (AbFileSystem__new_0)] (when (Long.= jexc 0l) (set! AbFileSystem__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -165,16 +166,16 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_readAsString_2__hSA this l_fileName l_bytes))
+        (set! jret (jm_readAsString_2__hSA__xString_byteA this l_fileName l_bytes))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFileSystem__m_readAsString_2__pSA (Fn [Long Long Long] Long) "AbFileSystem__m_readAsString_2__pSA")
-(defn AbFileSystem__m_readAsString_2__pSA [this p_fileName p_bytes]
-  (let-do [l_fileName 0l l_bytes 0l l_closeable 0l l_idFile 0l l_size 0l l_e 0l jsave_N70581 0l jret 0l jx 0l]
+(register AbFileSystem__m_readAsString_2__pSA__xString_byteA (Fn [Long Long Long] Long) "AbFileSystem__m_readAsString_2__pSA__xString_byteA")
+(defn AbFileSystem__m_readAsString_2__pSA__xString_byteA [this p_fileName p_bytes]
+  (let-do [l_fileName 0l l_bytes 0l l_closeable 0l l_idFile 0l l_size 0l l_e 0l jsave_N70595 0l jfx_1 0l jret 0l jx 0l]
     (set! l_fileName p_fileName)
     (set! l_bytes p_bytes)
     (set! l_closeable (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
@@ -192,7 +193,7 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_closeable l_idFile)
-                (set! l_size (jm_read_1__hA l_idFile l_bytes))
+                (set! l_size (jm_read_1__hA__xbyteA l_idFile l_bytes))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -213,18 +214,19 @@
             (do
               (set! jret 0l)
               (set! jx 1l))))))
-    (when (Long.= jx 0l)
+    (set! jfx_1 jx)
+    (set! jx 0l)
+    (set! jsave_N70595 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xAny this l_closeable))
+    (when (not (Long.= jexc 0l))
       (do
-        (set! jsave_N70581 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO this l_closeable))
-        (when (not (Long.= jexc 0l))
-          (do
-            (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N70581)))))
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N70595)))
+    (when (Long.= jx 0l) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -239,8 +241,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFileSystem__m_close_1__pO (Fn [Long Long] Long) "AbFileSystem__m_close_1__pO")
-(defn AbFileSystem__m_close_1__pO [this p_closeable]
+(register AbFileSystem__m_close_1__pO__xAny (Fn [Long Long] Long) "AbFileSystem__m_close_1__pO__xAny")
+(defn AbFileSystem__m_close_1__pO__xAny [this p_closeable]
   (let-do [l_closeable 0l l_inputStream 0l l_e 0l jret 0l jx 0l]
     (set! l_closeable p_closeable)
     (while (Long.= jx 0l)

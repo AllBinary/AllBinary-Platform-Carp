@@ -27,7 +27,8 @@
 (defn ImageRotationUtil__sset_instance [v]
   (do
     (ignore (ImageRotationUtil__clinit))
-    (set! ImageRotationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageRotationUtil__sv_instance v))
     v))
 (register ImageRotationUtil__clinit (Fn [] Long) "ImageRotationUtil__clinit")
 (defn ImageRotationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageRotationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageRotationUtil__sv_instance (ImageRotationUtil__new_0))
+        (let [jo1 (ImageRotationUtil__new_0)] (when (Long.= jexc 0l) (set! ImageRotationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImageRotationUtil__m_createRotatedImage_2__pOI (Fn [Long Long Long] Long) "ImageRotationUtil__m_createRotatedImage_2__pOI")
-(defn ImageRotationUtil__m_createRotatedImage_2__pOI [this p_originalImage p_rotationInDegrees]
+(register ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int (Fn [Long Long Long] Long) "ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int")
+(defn ImageRotationUtil__m_createRotatedImage_2__pOI__xImage_int [this p_originalImage p_rotationInDegrees]
   (let-do [l_originalImage 0l l_rotationInDegrees 0l jret 0l jx 0l]
     (set! l_originalImage p_originalImage)
     (set! l_rotationInDegrees p_rotationInDegrees)

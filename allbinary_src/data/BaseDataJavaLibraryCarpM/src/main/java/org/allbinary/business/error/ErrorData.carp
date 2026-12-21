@@ -27,7 +27,8 @@
 (defn ErrorData__sset_instance [v]
   (do
     (ignore (ErrorData__clinit))
-    (set! ErrorData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ErrorData__sv_instance v))
     v))
 (register ErrorData__clinit (Fn [] Long) "ErrorData__clinit")
 (defn ErrorData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ErrorData__sinit 1l)
         (ignore (Object__clinit))
-        (set! ErrorData__sv_instance (ErrorData__new_0))
+        (let [jo1 (ErrorData__new_0)] (when (Long.= jexc 0l) (set! ErrorData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

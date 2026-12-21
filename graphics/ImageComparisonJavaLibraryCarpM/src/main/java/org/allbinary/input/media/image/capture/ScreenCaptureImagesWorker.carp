@@ -27,7 +27,8 @@
 (defn ScreenCaptureImagesWorker__sset_index [v]
   (do
     (ignore (ScreenCaptureImagesWorker__clinit))
-    (set! ScreenCaptureImagesWorker__sv_index v)
+    (when (Long.= jexc 0l)
+      (set! ScreenCaptureImagesWorker__sv_index v))
     v))
 (register ScreenCaptureImagesWorker__clinit (Fn [] Long) "ScreenCaptureImagesWorker__clinit")
 (defn ScreenCaptureImagesWorker__clinit []
@@ -122,8 +123,8 @@
     (set! l_running p_running)
     (ignore (ScreenCaptureImagesWorker__uset_running this l_running))
     0l))
-(register ScreenCaptureImagesWorker__m_setThread_1__pO (Fn [Long Long] Long) "ScreenCaptureImagesWorker__m_setThread_1__pO")
-(defn ScreenCaptureImagesWorker__m_setThread_1__pO [this p_thread]
+(register ScreenCaptureImagesWorker__m_setThread_1__pO__xThread (Fn [Long Long] Long) "ScreenCaptureImagesWorker__m_setThread_1__pO__xThread")
+(defn ScreenCaptureImagesWorker__m_setThread_1__pO__xThread [this p_thread]
   (let-do [l_thread 0l]
     (set! l_thread p_thread)
     0l))
@@ -147,7 +148,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (while (and (Long.= jx 0l) (jt (ScreenCaptureImagesWorker__u_isRunning_0 this)))
+            (while (and (Long.= jx 0l) (jt (ScreenCaptureImagesWorker__u_isRunning_0 this)) (Long.= jexc 0l))
               (do
                 (ignore (jm_setStartTimeTNT_0 l_timeHelper))
                 (when (not (Long.= jexc 0l))
@@ -165,7 +166,7 @@
                 (when (Long.= jx 0l)
                   (do
                     (ignore (ScreenCaptureImagesWorker__sset_index (jladd (ScreenCaptureImagesWorker__sget_index) 1l)))
-                    (ignore (jm_add_1__hO (CapturedBufferedImagesCacheSingleton__s_getInstance_0) (BufferedImageFrameCacheable__new_2 l_bufferedImage l_frame)))
+                    (ignore (jm_add_1__hO__xBufferedImageFrameCacheable (CapturedBufferedImagesCacheSingleton__s_getInstance_0) (BufferedImageFrameCacheable__new_2 l_bufferedImage l_frame)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -175,7 +176,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (ScreenCaptureImagesWorker__u_fireEvent_1__hO this l_capturedImageEvent))
+                    (ignore (ScreenCaptureImagesWorker__u_fireEvent_1__hO__xCapturedImageWorkerResultsEvent this l_capturedImageEvent))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)

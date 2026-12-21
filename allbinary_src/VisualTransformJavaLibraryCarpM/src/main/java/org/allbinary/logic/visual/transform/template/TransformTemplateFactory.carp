@@ -27,7 +27,8 @@
 (defn TransformTemplateFactory__sset_instance [v]
   (do
     (ignore (TransformTemplateFactory__clinit))
-    (set! TransformTemplateFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TransformTemplateFactory__sv_instance v))
     v))
 (register TransformTemplateFactory__clinit (Fn [] Long) "TransformTemplateFactory__clinit")
 (defn TransformTemplateFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TransformTemplateFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! TransformTemplateFactory__sv_instance (TransformTemplateFactory__new_0))
+        (let [jo1 (TransformTemplateFactory__new_0)] (when (Long.= jexc 0l) (set! TransformTemplateFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TransformTemplateFactory__m_getInstance_4__pOSOO (Fn [Long Long Long Long Long] Long) "TransformTemplateFactory__m_getInstance_4__pOSOO")
-(defn TransformTemplateFactory__m_getInstance_4__pOSOO [this p_abeClientInformation p_templateName p_propertiesHashMap p_pageContext]
+(register TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterface_String_HashMap_PageContext (Fn [Long Long Long Long Long] Long) "TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterface_String_HashMap_PageContext")
+(defn TransformTemplateFactory__m_getInstance_4__pOSOO__xAbeClientInformationInterface_String_HashMap_PageContext [this p_abeClientInformation p_templateName p_propertiesHashMap p_pageContext]
   (let-do [l_abeClientInformation 0l l_templateName 0l l_propertiesHashMap 0l l_pageContext 0l l_transformInfoEntity 0l l_transformInfoInterface 0l l_e 0l l_error 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_templateName p_templateName)
@@ -111,12 +112,12 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_transformInfoInterface (jm_get_3__hSOO l_transformInfoEntity l_templateName l_propertiesHashMap l_pageContext))
+            (set! l_transformInfoInterface (jm_get_3__hSOO__xString_HashMap_PageContext l_transformInfoEntity l_templateName l_propertiesHashMap l_pageContext))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_getInstance_2__hOO (TransformInfoObjectFactory__s_getInstance_0) l_abeClientInformation l_transformInfoInterface))
+            (set! jret (jm_getInstance_2__hOO__xAbeClientInformationInterface_TransformInfoInterface (TransformInfoObjectFactory__s_getInstance_0) l_abeClientInformation l_transformInfoInterface))
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

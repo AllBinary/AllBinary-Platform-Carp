@@ -27,7 +27,8 @@
 (defn ColorData__sset_instance [v]
   (do
     (ignore (ColorData__clinit))
-    (set! ColorData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ColorData__sv_instance v))
     v))
 (register ColorData__clinit (Fn [] Long) "ColorData__clinit")
 (defn ColorData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ColorData__sinit 1l)
         (ignore (Object__clinit))
-        (set! ColorData__sv_instance (ColorData__new_0))
+        (let [jo1 (ColorData__new_0)] (when (Long.= jexc 0l) (set! ColorData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

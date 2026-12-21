@@ -27,7 +27,8 @@
 (defn ProfilingRefreshHelper__sset_instance [v]
   (do
     (ignore (ProfilingRefreshHelper__clinit))
-    (set! ProfilingRefreshHelper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ProfilingRefreshHelper__sv_instance v))
     v))
 (register ProfilingRefreshHelper__clinit (Fn [] Long) "ProfilingRefreshHelper__clinit")
 (defn ProfilingRefreshHelper__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ProfilingRefreshHelper__sinit 1l)
         (ignore (AndroidGameStatistics__clinit))
-        (set! ProfilingRefreshHelper__sv_instance (ProfilingRefreshHelper__new_0))
+        (let [jo1 (ProfilingRefreshHelper__new_0)] (when (Long.= jexc 0l) (set! ProfilingRefreshHelper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,11 +98,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ProfilingRefreshHelper__m_initView_1__pO (Fn [Long Long] Long) "ProfilingRefreshHelper__m_initView_1__pO")
-(defn ProfilingRefreshHelper__m_initView_1__pO [this p_view]
+(register ProfilingRefreshHelper__m_initView_1__pO__xView (Fn [Long Long] Long) "ProfilingRefreshHelper__m_initView_1__pO__xView")
+(defn ProfilingRefreshHelper__m_initView_1__pO__xView [this p_view]
   (let-do [l_view 0l jret 0l jx 0l]
     (set! l_view p_view)
-    (ignore (AndroidGameStatistics__m_initView_1__hO this l_view))
+    (ignore (AndroidGameStatistics__m_initView_1__hO__xView this l_view))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

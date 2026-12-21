@@ -95,9 +95,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO (Fn [Long Long Long Long Long Long] Long) "StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO")
-(defn StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO [this p_allbinaryLayerManager p_angle p_otherAngle p_weaponProperties p_scoreableInterface]
-  (let-do [l_allbinaryLayerManager 0l l_angle 0l l_otherAngle 0l l_weaponProperties 0l l_scoreableInterface 0l l_sourceLayerInterface 0l l_reducedWidth 0l l_halfWidth 0l l_x 0l l_y 0l l_sine 0l l_beamX 0l l_cosine 0l l_beamY 0l l_weaponLayer 0l l_increment 0l l_next 0l l_index 0l jfirst_N74354 false jret 0l jx 0l]
+(register StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface (Fn [Long Long Long Long Long Long] Long) "StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface")
+(defn StraightMultiProjectileWeaponPart__m_processScore_5__pOIIOO__xAllBinaryLayerManager_short_short_WeaponProperties_ScoreableInterface [this p_allbinaryLayerManager p_angle p_otherAngle p_weaponProperties p_scoreableInterface]
+  (let-do [l_allbinaryLayerManager 0l l_angle 0l l_otherAngle 0l l_weaponProperties 0l l_scoreableInterface 0l l_sourceLayerInterface 0l l_reducedWidth 0l l_halfWidth 0l l_x 0l l_y 0l l_sine 0l l_beamX 0l l_cosine 0l l_beamY 0l l_weaponLayer 0l l_increment 0l l_next 0l l_index 0l jfirst_N74688 false jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_angle p_angle)
     (set! l_otherAngle p_otherAngle)
@@ -140,29 +140,29 @@
         (set! l_increment (jidiv l_reducedWidth (ji (Long.- (StraightMultiProjectileWeaponPart__uget_total this) 1l))))
         (set! l_next (ji (Long.- 0l l_halfWidth)))
         (set! l_index 0l)
-        (set! jfirst_N74354 true)
+        (set! jfirst_N74688 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74354)
+            (when (not jfirst_N74688)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74354 false)
+            (set! jfirst_N74688 false)
             (when (not (jt (jb (Long.< l_index (StraightMultiProjectileWeaponPart__uget_total this)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_sine (jlmul l_next (jm_sin_1__hI (StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable this) l_angle)))
+                (let [jo1 (jlmul l_next (jm_sin_1__hI (StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable this) l_angle))] (when (Long.= jexc 0l) (set! l_sine jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_beamX (ji (jldiv l_sine (jgetf_SCALE (StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable this)))))
-                (set! l_cosine (jlmul l_next (jm_cos_1__hI (StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable this) l_angle)))
+                (let [jo2 (ji (jldiv l_sine (jgetf_SCALE (StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable this))))] (when (Long.= jexc 0l) (set! l_beamX jo2)))
+                (let [jo3 (jlmul l_next (jm_cos_1__hI (StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable this) l_angle))] (when (Long.= jexc 0l) (set! l_cosine jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_beamY (ji (Long.- 0l (ji (jldiv l_cosine (jgetf_SCALE (StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable this)))))))
-                (set! l_weaponLayer (jm_getInstanceWeaponLayer_8__hOIIIIIOO (StraightMultiProjectileWeaponPart__uget_weaponLayerCircularStaticPool this) l_sourceLayerInterface (ji (Long.+ l_x l_beamX)) (ji (Long.+ l_y l_beamY)) 0l l_angle l_otherAngle l_weaponProperties l_scoreableInterface))
+                (let [jo4 (ji (Long.- 0l (ji (jldiv l_cosine (jgetf_SCALE (StraightMultiProjectileWeaponPart__uget_noDecimalTrigTable this))))))] (when (Long.= jexc 0l) (set! l_beamY jo4)))
+                (let [jo5 (jm_getInstanceWeaponLayer_8__hOIIIIIOO__xAllBinaryLayer_int_int_int_int_int_WeaponProperties_ScoreableInterface (StraightMultiProjectileWeaponPart__uget_weaponLayerCircularStaticPool this) l_sourceLayerInterface (ji (Long.+ l_x l_beamX)) (ji (Long.+ l_y l_beamY)) 0l l_angle l_otherAngle l_weaponProperties l_scoreableInterface)] (when (Long.= jexc 0l) (set! l_weaponLayer jo5)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

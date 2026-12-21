@@ -26,7 +26,8 @@
 (defn SimpleGeographicMapCellPositionFactory__sset_NULL_GEOGRAPHIC_MAP_CELL_POSITION [v]
   (do
     (ignore (SimpleGeographicMapCellPositionFactory__clinit))
-    (set! SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION v)
+    (when (Long.= jexc 0l)
+      (set! SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION v))
     v))
 (register SimpleGeographicMapCellPositionFactory__clinit (Fn [] Long) "SimpleGeographicMapCellPositionFactory__clinit")
 (defn SimpleGeographicMapCellPositionFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! SimpleGeographicMapCellPositionFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION (GeographicMapCellPosition__new_6 -1l -1l -1l -1l -1l -1l))
+        (let [jo1 (GeographicMapCellPosition__new_6 -1l -1l -1l -1l -1l -1l)] (when (Long.= jexc 0l) (set! SimpleGeographicMapCellPositionFactory__sv_NULL_GEOGRAPHIC_MAP_CELL_POSITION jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -74,8 +75,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII (Fn [Long Long Long Long Long Long Long Long] Long) "SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII")
-(defn SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII [this p_geographicMapInterface p_i_column p_i_row p_columns p_rows p_width p_height]
+(register SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int (Fn [Long Long Long Long Long Long Long Long] Long) "SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int")
+(defn SimpleGeographicMapCellPositionFactory__m_getInstance_7__pOIIIIII__xBasicGeographicMap_int_int_int_int_int_int [this p_geographicMapInterface p_i_column p_i_row p_columns p_rows p_width p_height]
   (let-do [l_geographicMapInterface 0l l_i_column 0l l_i_row 0l l_columns 0l l_rows 0l l_width 0l l_height 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_i_column p_i_column)

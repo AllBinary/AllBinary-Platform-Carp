@@ -27,7 +27,8 @@
 (defn StylesValidationFactory__sset_instance [v]
   (do
     (ignore (StylesValidationFactory__clinit))
-    (set! StylesValidationFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StylesValidationFactory__sv_instance v))
     v))
 (register StylesValidationFactory__clinit (Fn [] Long) "StylesValidationFactory__clinit")
 (defn StylesValidationFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StylesValidationFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! StylesValidationFactory__sv_instance (StylesValidationFactory__new_0))
+        (let [jo1 (StylesValidationFactory__new_0)] (when (Long.= jexc 0l) (set! StylesValidationFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,9 +98,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register StylesValidationFactory__m_getInstance_1__pO (Fn [Long Long] Long) "StylesValidationFactory__m_getInstance_1__pO")
-(defn StylesValidationFactory__m_getInstance_1__pO [this p_document]
-  (let-do [l_document 0l l_commonStrings 0l l_nodeList 0l l_index 0l jfirst_N70095 false l_stylesNode 0l l_styleNodeList 0l l_styleNodesIndex 0l jfirst_N70379 false l_styleNode 0l l_cssElementStyleNodeList 0l jret 0l jx 0l]
+(register StylesValidationFactory__m_getInstance_1__pO__xDocument (Fn [Long Long] Long) "StylesValidationFactory__m_getInstance_1__pO__xDocument")
+(defn StylesValidationFactory__m_getInstance_1__pO__xDocument [this p_document]
+  (let-do [l_document 0l l_commonStrings 0l l_nodeList 0l l_index 0l jfirst_N71223 false l_stylesNode 0l l_styleNodeList 0l l_styleNodesIndex 0l jfirst_N71507 false l_styleNode 0l l_cssElementStyleNodeList 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! l_commonStrings (CommonStrings__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -116,7 +117,7 @@
     (when (Long.= jx 0l)
       (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
         (do
-          (ignore (jm_putF_3__hSOS (StylesValidationFactory__uget_logUtil this) (jr_concat (jr_str "Style Present: ") (XmlDocumentHelper__s_toString_1__hO l_document)) this (jgetf_GET_INSTANCE l_commonStrings)))
+          (ignore (jm_putF_3__hSOS (StylesValidationFactory__uget_logUtil this) (jr_concat (jr_str "Style Present: ") (XmlDocumentHelper__s_toString_1__hO__xDocument l_document)) this (jgetf_GET_INSTANCE l_commonStrings)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -132,13 +133,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70095 true)
+        (set! jfirst_N71223 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70095)
+            (when (not jfirst_N71223)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70095 false)
-            (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+            (set! jfirst_N71223 false)
+            (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -159,13 +160,13 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_styleNodesIndex 0l)
-                (set! jfirst_N70379 true)
+                (set! jfirst_N71507 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N70379)
+                    (when (not jfirst_N71507)
                       (set! l_styleNodesIndex (ji (Long.+ l_styleNodesIndex 1l))))
-                    (set! jfirst_N70379 false)
-                    (when (not (jt (jb (Long.< l_styleNodesIndex (jm_size_0 l_styleNodeList)))))
+                    (set! jfirst_N71507 false)
+                    (when (not (and (jt (jb (Long.< l_styleNodesIndex (jm_size_0 l_styleNodeList)))) (Long.= jexc 0l)))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
@@ -185,7 +186,7 @@
                             (set! jx 2l)))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! jret (CssElementsValidationFactory__s_getInstance_1__hO l_cssElementStyleNodeList))
+                        (set! jret (CssElementsValidationFactory__s_getInstance_1__hO__xBasicArrayList l_cssElementStyleNodeList))
                         (set! jx 1l)))))
                 (when (Long.= jx 2l) (set! jx 0l))))
             (when (Long.= jx 0l)
@@ -214,8 +215,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StylesValidationFactory__s_getInstance_1__pO (Fn [Long] Long) "StylesValidationFactory__s_getInstance_1__pO")
-(defn StylesValidationFactory__s_getInstance_1__pO [p_hashMap]
+(register StylesValidationFactory__s_getInstance_1__pO__xHashMap (Fn [Long] Long) "StylesValidationFactory__s_getInstance_1__pO__xHashMap")
+(defn StylesValidationFactory__s_getInstance_1__pO__xHashMap [p_hashMap]
   (let-do [l_hashMap 0l l_stylesDocument 0l jret 0l jx 0l]
     (ignore (StylesValidationFactory__clinit))
     (set! l_hashMap p_hashMap)
@@ -226,7 +227,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_getInstance_1__hO (StylesValidationFactory__s_getInstance_0) l_stylesDocument))
+        (set! jret (jm_getInstance_1__hO__xDocument (StylesValidationFactory__s_getInstance_0) l_stylesDocument))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do

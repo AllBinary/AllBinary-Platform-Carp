@@ -27,7 +27,8 @@
 (defn MediaTypeData__sset_instance [v]
   (do
     (ignore (MediaTypeData__clinit))
-    (set! MediaTypeData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MediaTypeData__sv_instance v))
     v))
 (register MediaTypeData__clinit (Fn [] Long) "MediaTypeData__clinit")
 (defn MediaTypeData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! MediaTypeData__sinit 1l)
         (ignore (Object__clinit))
-        (set! MediaTypeData__sv_instance (MediaTypeData__new_0))
+        (let [jo1 (MediaTypeData__new_0)] (when (Long.= jexc 0l) (set! MediaTypeData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

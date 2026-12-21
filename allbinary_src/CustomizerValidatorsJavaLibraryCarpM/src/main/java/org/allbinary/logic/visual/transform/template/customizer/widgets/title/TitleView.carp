@@ -27,7 +27,8 @@
 (defn TitleView__sset_NAME [v]
   (do
     (ignore (TitleView__clinit))
-    (set! TitleView__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! TitleView__sv_NAME v))
     v))
 (register TitleView__clinit (Fn [] Long) "TitleView__clinit")
 (defn TitleView__clinit []
@@ -120,7 +121,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (TitleView__uset_title this (DomNodeHelper__s_getTextNodeValue_1__hO l_valueNode)))
+        (ignore (TitleView__uset_title this (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_valueNode)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -131,7 +132,7 @@
           (ignore (TitleView__uset_title this (TitleView__sget_NAME))))
         (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
           (do
-            (ignore (jm_putF_3__hSOS (TitleView__uget_logUtil this) (jr_concat (jr_str "Title: ") (jr_strOf (jm_getTitle_0 this))) this (jr_str "Consructor()")))
+            (ignore (jm_putF_3__hSOS (TitleView__uget_logUtil this) (jr_concat (jr_str "Title: ") (jm_getTitle_0 this)) this (jr_str "Consructor()")))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -177,7 +178,7 @@
                 (set! jx 1l)))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_getFormData_1__hO this l_hashMap))
+        (ignore (jm_getFormData_1__hO__xHashMap this l_hashMap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -212,8 +213,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TitleView__m_getFormData_1__pO (Fn [Long Long] Long) "TitleView__m_getFormData_1__pO")
-(defn TitleView__m_getFormData_1__pO [this p_hashMap]
+(register TitleView__m_getFormData_1__pO__xHashMap (Fn [Long Long] Long) "TitleView__m_getFormData_1__pO__xHashMap")
+(defn TitleView__m_getFormData_1__pO__xHashMap [this p_hashMap]
   (let-do [l_hashMap 0l jret 0l jx 0l]
     (set! l_hashMap p_hashMap)
     (ignore (TitleView__uset_title this (jm_get_1__hS l_hashMap (jgetf_TEXT (TitleData__s_getInstance_0)))))
@@ -238,7 +239,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hSO l_hashMap (jgetf_TEXT (TitleData__s_getInstance_0)) (jm_getTitle_0 this)))
+        (ignore (jm_put_2__hSS l_hashMap (jgetf_TEXT (TitleData__s_getInstance_0)) (jm_getTitle_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -252,8 +253,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TitleView__m_toXmlNode_1__pO (Fn [Long Long] Long) "TitleView__m_toXmlNode_1__pO")
-(defn TitleView__m_toXmlNode_1__pO [this p_document]
+(register TitleView__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "TitleView__m_toXmlNode_1__pO__xDocument")
+(defn TitleView__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_hashMap 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! l_hashMap (jm_toHashMap_0 this))
@@ -271,7 +272,7 @@
               (set! jx 1l))))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSO l_document (jgetf_NAME (TitleData__s_getInstance_0)) l_hashMap))
+        (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSO__xDocument_String_HashMap l_document (jgetf_NAME (TitleData__s_getInstance_0)) l_hashMap))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do

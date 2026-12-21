@@ -27,7 +27,8 @@
 (defn GameConfigurationUtil__sset_instance [v]
   (do
     (ignore (GameConfigurationUtil__clinit))
-    (set! GameConfigurationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameConfigurationUtil__sv_instance v))
     v))
 (register GameConfigurationUtil__clinit (Fn [] Long) "GameConfigurationUtil__clinit")
 (defn GameConfigurationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameConfigurationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameConfigurationUtil__sv_instance (GameConfigurationUtil__new_0))
+        (let [jo1 (GameConfigurationUtil__new_0)] (when (Long.= jexc 0l) (set! GameConfigurationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -131,12 +132,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameConfigurationUtil__m_change_2__pOO (Fn [Long Long Long] Long) "GameConfigurationUtil__m_change_2__pOO")
-(defn GameConfigurationUtil__m_change_2__pOO [this p_gameOptionsForm p_gauge]
+(register GameConfigurationUtil__m_change_2__pOO__xGameOptionsForm_GameConfigurationGauge (Fn [Long Long Long] Long) "GameConfigurationUtil__m_change_2__pOO__xGameOptionsForm_GameConfigurationGauge")
+(defn GameConfigurationUtil__m_change_2__pOO__xGameOptionsForm_GameConfigurationGauge [this p_gameOptionsForm p_gauge]
   (let-do [l_gameOptionsForm 0l l_gauge 0l l_gameConfigurationSingleton 0l l_gameConfiguration 0l jret 0l jx 0l]
     (set! l_gameOptionsForm p_gameOptionsForm)
     (set! l_gauge p_gauge)
-    (ignore (jm_update_1__hO this l_gauge))
+    (ignore (jm_update_1__hO__xGameConfigurationGauge this l_gauge))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -157,7 +158,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_updateChallange_2__hOO this l_gameOptionsForm l_gameConfiguration))
+        (ignore (jm_updateChallange_2__hOO__xGameOptionsForm_GameConfiguration this l_gameOptionsForm l_gameConfiguration))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -167,8 +168,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameConfigurationUtil__m_update_1__pO (Fn [Long Long] Long) "GameConfigurationUtil__m_update_1__pO")
-(defn GameConfigurationUtil__m_update_1__pO [this p_gauge]
+(register GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge (Fn [Long Long] Long) "GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge")
+(defn GameConfigurationUtil__m_update_1__pO__xGameConfigurationGauge [this p_gauge]
   (let-do [l_gauge 0l l_gameConfigurationSingleton 0l l_gameConfiguration 0l l_smallIntegerSingletonFactory 0l l_value 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_gauge p_gauge)
     (set! l_gameConfigurationSingleton (GameConfigurationSingleton__s_getInstance_0))
@@ -192,7 +193,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_value (jm_getAt_1__hU l_smallIntegerSingletonFactory (ji (Long.+ (jm_getValue_0 l_gauge) (jm_intValue_0 (jm_getMinValue_0 l_gameConfiguration))))))
+        (set! l_value (jm_getAt_1__hI l_smallIntegerSingletonFactory (ji (Long.+ (jm_getValue_0 l_gauge) (jm_intValue_0 (jm_getMinValue_0 l_gameConfiguration))))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -255,7 +256,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setValue_1__hO l_gameConfiguration l_value))
+        (ignore (jm_setValue_1__hO__xInteger l_gameConfiguration l_value))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -265,8 +266,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameConfigurationUtil__m_setDefault_1__pO (Fn [Long Long] Long) "GameConfigurationUtil__m_setDefault_1__pO")
-(defn GameConfigurationUtil__m_setDefault_1__pO [this p_gauge]
+(register GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge (Fn [Long Long] Long) "GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge")
+(defn GameConfigurationUtil__m_setDefault_1__pO__xGameConfigurationGauge [this p_gauge]
   (let-do [l_gauge 0l l_gameConfigurationSingleton 0l l_gameConfiguration 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_gauge p_gauge)
     (set! l_gameConfigurationSingleton (GameConfigurationSingleton__s_getInstance_0))
@@ -342,9 +343,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameConfigurationUtil__m_updateChallange_2__pOO (Fn [Long Long Long] Long) "GameConfigurationUtil__m_updateChallange_2__pOO")
-(defn GameConfigurationUtil__m_updateChallange_2__pOO [this p_gameOptionsForm p_gameConfiguration]
-  (let-do [l_gameOptionsForm 0l l_gameConfiguration 0l l_gameConfigurationSingleton 0l l_gameConfigurationCentral 0l l_size 0l l_index 0l jfirst_N79827 false l_item 0l l_gauge 0l l_name 0l l_nextGameConfiguration 0l jret 0l jx 0l]
+(register GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration (Fn [Long Long Long] Long) "GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration")
+(defn GameConfigurationUtil__m_updateChallange_2__pOO__xGameOptionsForm_GameConfiguration [this p_gameOptionsForm p_gameConfiguration]
+  (let-do [l_gameOptionsForm 0l l_gameConfiguration 0l l_gameConfigurationSingleton 0l l_gameConfigurationCentral 0l l_size 0l l_index 0l jfirst_N81049 false l_item 0l l_gauge 0l l_name 0l l_nextGameConfiguration 0l jret 0l jx 0l]
     (set! l_gameOptionsForm p_gameOptionsForm)
     (set! l_gameConfiguration p_gameConfiguration)
     (set! l_gameConfigurationSingleton (GameConfigurationSingleton__s_getInstance_0))
@@ -405,12 +406,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N79827 true)
+              (set! jfirst_N81049 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N79827)
+                  (when (not jfirst_N81049)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N79827 false)
+                  (set! jfirst_N81049 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)

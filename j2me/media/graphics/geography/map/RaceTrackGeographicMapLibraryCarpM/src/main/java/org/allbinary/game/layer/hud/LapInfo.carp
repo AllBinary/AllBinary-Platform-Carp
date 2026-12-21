@@ -27,7 +27,8 @@
 (defn LapInfo__sset_NULL_LAP_INFO [v]
   (do
     (ignore (LapInfo__clinit))
-    (set! LapInfo__sv_NULL_LAP_INFO v)
+    (when (Long.= jexc 0l)
+      (set! LapInfo__sv_NULL_LAP_INFO v))
     v))
 (register LapInfo__clinit (Fn [] Long) "LapInfo__clinit")
 (defn LapInfo__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LapInfo__sinit 1l)
         (ignore (Object__clinit))
-        (set! LapInfo__sv_NULL_LAP_INFO (LapInfo__new_1 -1l))
+        (let [jo1 (LapInfo__new_1 -1l)] (when (Long.= jexc 0l) (set! LapInfo__sv_NULL_LAP_INFO jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

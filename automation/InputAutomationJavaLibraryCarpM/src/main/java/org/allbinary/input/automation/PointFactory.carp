@@ -26,7 +26,8 @@
 (defn PointFactory__sset_pointArray [v]
   (do
     (ignore (PointFactory__clinit))
-    (set! PointFactory__sv_pointArray v)
+    (when (Long.= jexc 0l)
+      (set! PointFactory__sv_pointArray v))
     v))
 (register PointFactory__clinit (Fn [] Long) "PointFactory__clinit")
 (defn PointFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! PointFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PointFactory__sv_pointArray (jr_newArray2 3000l 3000l))
+        (let [jo1 (jr_newArray2 3000l 3000l)] (when (Long.= jexc 0l) (set! PointFactory__sv_pointArray jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -89,8 +90,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_point 0l)))
         (do
-          (ignore (jr_aset (jr_aget (PointFactory__sget_pointArray) l_x) l_y (Point__new_2 l_x l_y)))
-          (set! l_point (jr_aget (jr_aget (PointFactory__sget_pointArray) l_x) l_y))
+          (let [jo1 (jr_aset (jr_aget (PointFactory__sget_pointArray) l_x) l_y (Point__new_2 l_x l_y))] (when (Long.= jexc 0l) (set! l_point jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

@@ -25,7 +25,8 @@
 (defn BuildingSound__sset_soundInterface [v]
   (do
     (ignore (BuildingSound__clinit))
-    (set! BuildingSound__sv_soundInterface v)
+    (when (Long.= jexc 0l)
+      (set! BuildingSound__sv_soundInterface v))
     v))
 (register BuildingSound__clinit (Fn [] Long) "BuildingSound__clinit")
 (defn BuildingSound__clinit []
@@ -38,7 +39,7 @@
       (do
         (set! BuildingSound__sinit 1l)
         (ignore (CompositeSound__clinit))
-        (set! BuildingSound__sv_soundInterface (BuildingSound__new_0))
+        (let [jo1 (BuildingSound__new_0)] (when (Long.= jexc 0l) (set! BuildingSound__sv_soundInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

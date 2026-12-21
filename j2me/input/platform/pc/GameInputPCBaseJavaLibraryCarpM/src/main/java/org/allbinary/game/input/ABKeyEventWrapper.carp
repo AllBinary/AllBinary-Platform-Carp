@@ -27,7 +27,8 @@
 (defn ABKeyEventWrapper__sset_instance [v]
   (do
     (ignore (ABKeyEventWrapper__clinit))
-    (set! ABKeyEventWrapper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ABKeyEventWrapper__sv_instance v))
     v))
 (register ABKeyEventWrapper__clinit (Fn [] Long) "ABKeyEventWrapper__clinit")
 (defn ABKeyEventWrapper__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ABKeyEventWrapper__sinit 1l)
         (ignore (Object__clinit))
-        (set! ABKeyEventWrapper__sv_instance (ABKeyEventWrapper__new_0))
+        (let [jo1 (ABKeyEventWrapper__new_0)] (when (Long.= jexc 0l) (set! ABKeyEventWrapper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

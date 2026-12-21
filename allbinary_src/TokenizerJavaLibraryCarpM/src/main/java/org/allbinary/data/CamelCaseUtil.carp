@@ -27,7 +27,8 @@
 (defn CamelCaseUtil__sset_instance [v]
   (do
     (ignore (CamelCaseUtil__clinit))
-    (set! CamelCaseUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CamelCaseUtil__sv_instance v))
     v))
 (register CamelCaseUtil__clinit (Fn [] Long) "CamelCaseUtil__clinit")
 (defn CamelCaseUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CamelCaseUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! CamelCaseUtil__sv_instance (CamelCaseUtil__new_0))
+        (let [jo1 (CamelCaseUtil__new_0)] (when (Long.= jexc 0l) (set! CamelCaseUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,9 +97,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CamelCaseUtil__m_getAsCamelCase_2__pSO (Fn [Long Long Long] Long) "CamelCaseUtil__m_getAsCamelCase_2__pSO")
-(defn CamelCaseUtil__m_getAsCamelCase_2__pSO [this p_string p_stringBuilder]
-  (let-do [l_string 0l l_stringBuilder 0l l_stringValidationUtil 0l l_list 0l l_tokenizer 0l l_size 0l l_word 0l l_i 0l jfirst_N68086 false jret 0l jx 0l]
+(register CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker (Fn [Long Long Long] Long) "CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker")
+(defn CamelCaseUtil__m_getAsCamelCase_2__pSO__xString_StringMaker [this p_string p_stringBuilder]
+  (let-do [l_string 0l l_stringBuilder 0l l_stringValidationUtil 0l l_list 0l l_tokenizer 0l l_size 0l l_word 0l l_i 0l jfirst_N69283 false jret 0l jx 0l]
     (set! l_string p_string)
     (set! l_stringBuilder p_stringBuilder)
     (set! l_stringValidationUtil (StringValidationUtil__s_getInstance_0))
@@ -129,7 +130,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_getTokensFromString_2__hSO l_tokenizer l_string l_list))
+        (ignore (jm_getTokensFromString_2__hSO__xString_BasicArrayList l_tokenizer l_string l_list))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -145,22 +146,22 @@
       (do
         (set! l_word 0l)
         (set! l_i 0l)
-        (set! jfirst_N68086 true)
+        (set! jfirst_N69283 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N68086)
+            (when (not jfirst_N69283)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N68086 false)
+            (set! jfirst_N69283 false)
             (when (not (jt (jb (Long.< l_i l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_word (jm_get_1__hI l_list l_i))
+                (let [jo1 (jm_get_1__hI l_list l_i)] (when (Long.= jexc 0l) (set! l_word jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_word (if (jt (jm_isEmpty_1__hS l_stringValidationUtil l_word)) l_word (jm_toString_0 (jm_append_1__hS (jm_appendchar_1__hS (StringMaker__new_0) (Character__s_toUpperCase_1__hC (jm_charAt_1__hI l_word 0l))) (jm_toLowerCase_0 (jm_substring_1__hI l_word 1l))))))
+                (let [jo2 (if (jt (jm_isEmpty_1__hS l_stringValidationUtil l_word)) l_word (jm_toString_0 (jm_append_1__hS (jm_appendchar_1__hS (StringMaker__new_0) (Character__s_toUpperCase_1__hC (jm_charAt_1__hI l_word 0l))) (jm_toLowerCase_0 (jm_substring_1__hI l_word 1l)))))] (when (Long.= jexc 0l) (set! l_word jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

@@ -27,7 +27,8 @@
 (defn ShaderManager__sset_instance [v]
   (do
     (ignore (ShaderManager__clinit))
-    (set! ShaderManager__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ShaderManager__sv_instance v))
     v))
 (register ShaderManager__clinit (Fn [] Long) "ShaderManager__clinit")
 (defn ShaderManager__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ShaderManager__sinit 1l)
         (ignore (Object__clinit))
-        (set! ShaderManager__sv_instance (ShaderManager__new_2 -1l -1l))
+        (let [jo1 (ShaderManager__new_2 -1l -1l)] (when (Long.= jexc 0l) (set! ShaderManager__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -108,8 +109,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ShaderManager__m_load_4__pOSAI (Fn [Long Long Long Long Long] Long) "ShaderManager__m_load_4__pOSAI")
-(defn ShaderManager__m_load_4__pOSAI [this p_gl p_resource p_shaderAsStringArray p_shaderType]
+(register ShaderManager__m_load_4__pOSAI__xGL10_String_StringA_int (Fn [Long Long Long Long Long] Long) "ShaderManager__m_load_4__pOSAI__xGL10_String_StringA_int")
+(defn ShaderManager__m_load_4__pOSAI__xGL10_String_StringA_int [this p_gl p_resource p_shaderAsStringArray p_shaderType]
   (let-do [l_gl 0l l_resource 0l l_shaderAsStringArray 0l l_shaderType 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_resource p_resource)
@@ -122,8 +123,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ShaderManager__m_loadShader_4__pOSOI (Fn [Long Long Long Long Long] Long) "ShaderManager__m_loadShader_4__pOSOI")
-(defn ShaderManager__m_loadShader_4__pOSOI [this p_gl p_resource p_stringList p_shaderType]
+(register ShaderManager__m_loadShader_4__pOSOI__xGL10_String_BasicArrayList_int (Fn [Long Long Long Long Long] Long) "ShaderManager__m_loadShader_4__pOSOI__xGL10_String_BasicArrayList_int")
+(defn ShaderManager__m_loadShader_4__pOSOI__xGL10_String_BasicArrayList_int [this p_gl p_resource p_stringList p_shaderType]
   (let-do [l_gl 0l l_resource 0l l_stringList 0l l_shaderType 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_resource p_resource)

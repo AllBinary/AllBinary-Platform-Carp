@@ -27,7 +27,8 @@
 (defn CombatBaseBehavior__sset_NULL_COMBAT_BEHAVIOR [v]
   (do
     (ignore (CombatBaseBehavior__clinit))
-    (set! CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR v)
+    (when (Long.= jexc 0l)
+      (set! CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR v))
     v))
 (register CombatBaseBehavior__clinit (Fn [] Long) "CombatBaseBehavior__clinit")
 (defn CombatBaseBehavior__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CombatBaseBehavior__sinit 1l)
         (ignore (Object__clinit))
-        (set! CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR (CombatBaseBehavior__new_2 (DamageableBaseBehavior__s_getInstance_0) (DestroyableBaseBehavior__s_getInstance_0)))
+        (let [jo1 (CombatBaseBehavior__new_2 (DamageableBaseBehavior__s_getInstance_0) (DestroyableBaseBehavior__s_getInstance_0))] (when (Long.= jexc 0l) (set! CombatBaseBehavior__sv_NULL_COMBAT_BEHAVIOR jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

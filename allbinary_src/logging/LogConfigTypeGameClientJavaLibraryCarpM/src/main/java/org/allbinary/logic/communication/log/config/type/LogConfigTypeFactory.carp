@@ -27,7 +27,8 @@
 (defn LogConfigTypeFactory__sset_instance [v]
   (do
     (ignore (LogConfigTypeFactory__clinit))
-    (set! LogConfigTypeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LogConfigTypeFactory__sv_instance v))
     v))
 (register LogConfigTypeFactory__clinit (Fn [] Long) "LogConfigTypeFactory__clinit")
 (defn LogConfigTypeFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LogConfigTypeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LogConfigTypeFactory__sv_instance (LogConfigTypeFactory__new_0))
+        (let [jo1 (LogConfigTypeFactory__new_0)] (when (Long.= jexc 0l) (set! LogConfigTypeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -93,7 +94,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (LogConfigTypeFactory__initFields this))
-        (ignore (jm_add_1__hO (LogConfigTypes__sget_LOGGING) (LogConfigTypeFactory__uget_OS this)))
+        (ignore (jm_add_1__hO__xLogConfigType (LogConfigTypes__sget_LOGGING) (LogConfigTypeFactory__uget_OS this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

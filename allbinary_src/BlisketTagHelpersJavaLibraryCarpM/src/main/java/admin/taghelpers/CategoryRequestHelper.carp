@@ -27,7 +27,8 @@
 (defn CategoryRequestHelper__sset_categoryRequest [v]
   (do
     (ignore (CategoryRequestHelper__clinit))
-    (set! CategoryRequestHelper__sv_categoryRequest v)
+    (when (Long.= jexc 0l)
+      (set! CategoryRequestHelper__sv_categoryRequest v))
     v))
 (register CategoryRequestHelper__clinit (Fn [] Long) "CategoryRequestHelper__clinit")
 (defn CategoryRequestHelper__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CategoryRequestHelper__sinit 1l)
         (ignore (ModifyTable__clinit))
-        (set! CategoryRequestHelper__sv_categoryRequest (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "<")) (jgetf_REQUEST (CategoryData__s_getInstance_0))) (jr_str ">"))))
+        (let [jo1 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "<")) (jgetf_REQUEST (CategoryData__s_getInstance_0))) (jr_str ">")))] (when (Long.= jexc 0l) (set! CategoryRequestHelper__sv_categoryRequest jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -155,9 +156,9 @@
                 (when (Long.= jx 0l)
                   (do
                     (set! l_index 1l)
-                    (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (Long.< l_index l_size))) (jt (jnot (jm_startsWith_1__hS l_xmlRequest (CategoryRequestHelper__sget_categoryRequest))))))))
+                    (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (Long.< l_index l_size))) (jt (jnot (jm_startsWith_1__hS l_xmlRequest (CategoryRequestHelper__sget_categoryRequest))))))) (Long.= jexc 0l))
                       (do
-                        (set! l_xmlRequest (jr_aget l_keyArray l_index))
+                        (let [jo1 (jr_aget l_keyArray l_index)] (when (Long.= jexc 0l) (set! l_xmlRequest jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -185,12 +186,12 @@
                 (when (Long.= jx 0l)
                   (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_TAGHELPER (LogConfigTypeFactory__s_getInstance_0))))
                     (do
-                      (ignore (jm_putF_3__hSOS (CategoryRequestHelper__uget_logUtil this) (XmlDocumentHelper__s_toString_1__hO l_document) this (jr_str "getXmlData()")))
+                      (ignore (jm_putF_3__hSOS (CategoryRequestHelper__uget_logUtil this) (XmlDocumentHelper__s_toString_1__hO__xDocument l_document) this (jr_str "getXmlData()")))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_setCategoryLoader_1__hO this l_requestNode))
+                    (ignore (jm_setCategoryLoader_1__hO__xNode this l_requestNode))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -205,7 +206,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (CategoryRequestHelper__uset_categoryInterface this (jm_getRootInstanceFromNode_1__hO (StoreCategoryFactory__new_1 (CategoryRequestHelper__uget_transformInfoInterface this)) l_categoryNode)))
+                    (ignore (CategoryRequestHelper__uset_categoryInterface this (jm_getRootInstanceFromNode_1__hO__xNode (StoreCategoryFactory__new_1 (CategoryRequestHelper__uget_transformInfoInterface this)) l_categoryNode)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -239,7 +240,7 @@
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
                         (do
-                          (ignore (CategoryRequestHelper__uset_childCategoryInterface this (jm_getInstance_1__hO (StoreCategoryFactory__new_1 (CategoryRequestHelper__uget_transformInfoInterface this)) l_childCategoryNode)))
+                          (ignore (CategoryRequestHelper__uset_childCategoryInterface this (jm_getInstance_1__hO__xNode (StoreCategoryFactory__new_1 (CategoryRequestHelper__uget_transformInfoInterface this)) l_childCategoryNode)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
@@ -278,8 +279,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CategoryRequestHelper__m_setCategoryLoader_1__pO (Fn [Long Long] Long) "CategoryRequestHelper__m_setCategoryLoader_1__pO")
-(defn CategoryRequestHelper__m_setCategoryLoader_1__pO [this p_requestNode]
+(register CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode (Fn [Long Long] Long) "CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode")
+(defn CategoryRequestHelper__m_setCategoryLoader_1__pO__xNode [this p_requestNode]
   (let-do [l_requestNode 0l l_storeNameNode 0l l_storeName 0l l_storeFrontInterface 0l l_storeCategoryFactory 0l jret 0l jx 0l]
     (set! l_requestNode p_requestNode)
     (set! l_storeNameNode (DomSearchHelper__s_getNode_2__hSU (jgetf_NAME (StoreFrontData__s_getInstance_0)) (jm_getChildNodes_0 l_requestNode)))
@@ -290,7 +291,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_storeNameNode 0l))))
         (do
-          (set! l_storeName (DomNodeHelper__s_getTextNodeValue_1__hO l_storeNameNode))
+          (set! l_storeName (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_storeNameNode))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -327,7 +328,7 @@
                         (set! jx 1l)))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (CategoryRequestHelper__uset_categoryLoaderInterface this (CategoryLoaderFactory__s_getInstance_1__hO l_storeCategoryFactory)))
+                    (ignore (CategoryRequestHelper__uset_categoryLoaderInterface this (CategoryLoaderFactory__s_getInstance_1__hO__xStoreCategoryFactory l_storeCategoryFactory)))
                     (when (not (Long.= jexc 0l))
                       (do
                         (set! jret 0l)
@@ -496,7 +497,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_xmlString (XmlDocumentHelper__s_toString_1__hO l_document))
+            (set! l_xmlString (XmlDocumentHelper__s_toString_1__hO__xDocument l_document))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

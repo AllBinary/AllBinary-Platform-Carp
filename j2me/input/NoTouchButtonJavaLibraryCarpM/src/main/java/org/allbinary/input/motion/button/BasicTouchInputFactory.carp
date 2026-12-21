@@ -27,7 +27,8 @@
 (defn BasicTouchInputFactory__sset_instance [v]
   (do
     (ignore (BasicTouchInputFactory__clinit))
-    (set! BasicTouchInputFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicTouchInputFactory__sv_instance v))
     v))
 (register BasicTouchInputFactory__clinit (Fn [] Long) "BasicTouchInputFactory__clinit")
 (defn BasicTouchInputFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicTouchInputFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicTouchInputFactory__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! BasicTouchInputFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -196,8 +197,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicTouchInputFactory__m_init_1__pO (Fn [Long Long] Long) "BasicTouchInputFactory__m_init_1__pO")
-(defn BasicTouchInputFactory__m_init_1__pO [this p_inputToGameKeyMapping]
+(register BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping (Fn [Long Long] Long) "BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping")
+(defn BasicTouchInputFactory__m_init_1__pO__xInputToGameKeyMapping [this p_inputToGameKeyMapping]
   (let-do [l_inputToGameKeyMapping 0l jret 0l jx 0l]
     (set! l_inputToGameKeyMapping p_inputToGameKeyMapping)
     (when (jt (jnot (BasicTouchInputFactory__uget_initialized this)))
@@ -231,42 +232,42 @@
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_TWO this)))
+            (ignore (jm_add_1__hO__xTouchButtonInput (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_TWO this)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_FOUR this)))
+            (ignore (jm_add_1__hO__xTouchButtonInput (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_FOUR this)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_THREE this)))
+            (ignore (jm_add_1__hO__xTouchButtonInput (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_THREE this)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_ONE this)))
+            (ignore (jm_add_1__hO__xTouchButtonInput (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_ONE this)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_FIVE this)))
+            (ignore (jm_add_1__hO__xTouchButtonInput (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_FIVE this)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_SIX this)))
+            (ignore (jm_add_1__hO__xTouchButtonInput (BasicTouchInputFactory__uget_list this) (BasicTouchInputFactory__uget_SPECIAL_BUTTON_SIX this)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -283,8 +284,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicTouchInputFactory__m_updateAll_1__pO (Fn [Long Long] Long) "BasicTouchInputFactory__m_updateAll_1__pO")
-(defn BasicTouchInputFactory__m_updateAll_1__pO [this p_inputToGameKeyMapping]
+(register BasicTouchInputFactory__m_updateAll_1__pO__xInputToGameKeyMapping (Fn [Long Long] Long) "BasicTouchInputFactory__m_updateAll_1__pO__xInputToGameKeyMapping")
+(defn BasicTouchInputFactory__m_updateAll_1__pO__xInputToGameKeyMapping [this p_inputToGameKeyMapping]
   (let-do [l_inputToGameKeyMapping 0l jret 0l jx 0l]
     (set! l_inputToGameKeyMapping p_inputToGameKeyMapping)
     (ignore (jm_updateAllList_2__hOO this (jm_getList_0 this) l_inputToGameKeyMapping))
@@ -297,9 +298,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicTouchInputFactory__m_updateAllList_2__pOO (Fn [Long Long Long] Long) "BasicTouchInputFactory__m_updateAllList_2__pOO")
-(defn BasicTouchInputFactory__m_updateAllList_2__pOO [this p_list p_inputToGameKeyMapping]
-  (let-do [l_list 0l l_inputToGameKeyMapping 0l l_index 0l jfirst_N71159 false l_touchButtonInput 0l jret 0l jx 0l]
+(register BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping (Fn [Long Long Long] Long) "BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping")
+(defn BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping [this p_list p_inputToGameKeyMapping]
+  (let-do [l_list 0l l_inputToGameKeyMapping 0l l_index 0l jfirst_N71173 false l_touchButtonInput 0l jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_inputToGameKeyMapping p_inputToGameKeyMapping)
     (ignore (jm_putF_3__hSOS (BasicTouchInputFactory__uget_logUtil this) (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jgetf_START (CommonLabels__s_getInstance_0))) (jm_size_0 l_list))) this (jr_str "updateAll")))
@@ -310,12 +311,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- (jm_size_0 l_list) 1l)))
-        (set! jfirst_N71159 true)
+        (set! jfirst_N71173 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71159)
+            (when (not jfirst_N71173)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N71159 false)
+            (set! jfirst_N71173 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -325,7 +326,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_update_1__hO l_touchButtonInput l_inputToGameKeyMapping))
+                (ignore (jm_update_1__hO__xInputToGameKeyMapping l_touchButtonInput l_inputToGameKeyMapping))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

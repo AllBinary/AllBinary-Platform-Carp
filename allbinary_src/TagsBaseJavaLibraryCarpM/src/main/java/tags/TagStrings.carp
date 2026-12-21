@@ -27,7 +27,8 @@
 (defn TagStrings__sset_instance [v]
   (do
     (ignore (TagStrings__clinit))
-    (set! TagStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TagStrings__sv_instance v))
     v))
 (register TagStrings__clinit (Fn [] Long) "TagStrings__clinit")
 (defn TagStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TagStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! TagStrings__sv_instance (TagStrings__new_0))
+        (let [jo1 (TagStrings__new_0)] (when (Long.= jexc 0l) (set! TagStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

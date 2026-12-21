@@ -27,7 +27,8 @@
 (defn AbeLicenseInterfaceFactory__sset_SINGLETON [v]
   (do
     (ignore (AbeLicenseInterfaceFactory__clinit))
-    (set! AbeLicenseInterfaceFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! AbeLicenseInterfaceFactory__sv_SINGLETON v))
     v))
 (register AbeLicenseInterfaceFactory__clinit (Fn [] Long) "AbeLicenseInterfaceFactory__clinit")
 (defn AbeLicenseInterfaceFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbeLicenseInterfaceFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbeLicenseInterfaceFactory__sv_SINGLETON (AbeLicenseInterfaceFactory__new_0))
+        (let [jo1 (AbeLicenseInterfaceFactory__new_0)] (when (Long.= jexc 0l) (set! AbeLicenseInterfaceFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -132,13 +133,13 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO (Fn [Long Long] Long) "AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO")
-(defn AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO [this p_abeClientInformation]
+(register AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface (Fn [Long Long] Long) "AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface")
+(defn AbeLicenseInterfaceFactory__m_getLicenseInstance_1__pO__xAbeClientInformationInterface [this p_abeClientInformation]
   (let-do [l_abeClientInformation 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (if (jt (AbeLicenseInterfaceFactory__u_isTimeToGetKey_0 this))
       (do
-        (set! jret (jm_get_1__hO this l_abeClientInformation))
+        (set! jret (jm_get_1__hO__xAbeClientInformationInterface this l_abeClientInformation))
         (set! jx 1l))
       (do
         (set! jret (AbeLicenseInterfaceFactory__uget_abeLicenseInterface this))
@@ -148,8 +149,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbeLicenseInterfaceFactory__m_get_1__pO (Fn [Long Long] Long) "AbeLicenseInterfaceFactory__m_get_1__pO")
-(defn AbeLicenseInterfaceFactory__m_get_1__pO [this p_abeClientInformation]
+(register AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface (Fn [Long Long] Long) "AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface")
+(defn AbeLicenseInterfaceFactory__m_get_1__pO__xAbeClientInformationInterface [this p_abeClientInformation]
   (let-do [l_abeClientInformation 0l l_licenseClient 0l l_e 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (while (Long.= jx 0l)
@@ -169,7 +170,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (AbeLicenseInterfaceFactory__uset_abeLicenseInterface this (jm_get_1__hO l_licenseClient l_abeClientInformation)))
+            (ignore (AbeLicenseInterfaceFactory__uset_abeLicenseInterface this (jm_get_1__hO__xAbeClientInformationInterface l_licenseClient l_abeClientInformation)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

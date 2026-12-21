@@ -27,7 +27,8 @@
 (defn BasicLayerProcessor__sset_NULL_LAYER_PROCESSOR [v]
   (do
     (ignore (BasicLayerProcessor__clinit))
-    (set! BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR v)
+    (when (Long.= jexc 0l)
+      (set! BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR v))
     v))
 (register BasicLayerProcessor__clinit (Fn [] Long) "BasicLayerProcessor__clinit")
 (defn BasicLayerProcessor__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicLayerProcessor__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR (BasicLayerProcessor__new_0))
+        (let [jo1 (BasicLayerProcessor__new_0)] (when (Long.= jexc 0l) (set! BasicLayerProcessor__sv_NULL_LAYER_PROCESSOR jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -93,13 +94,13 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BasicLayerProcessor__m_add_1__pO (Fn [Long Long] Long) "BasicLayerProcessor__m_add_1__pO")
-(defn BasicLayerProcessor__m_add_1__pO [this p_layerInterface]
+(register BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer (Fn [Long Long] Long) "BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer")
+(defn BasicLayerProcessor__m_add_1__pO__xAllBinaryLayer [this p_layerInterface]
   (let-do [l_layerInterface 0l jret 0l jx 0l]
     (set! l_layerInterface p_layerInterface)
-    (when (jt (jnot (jm_contains_1__hO (BasicLayerProcessor__uget_list this) l_layerInterface)))
+    (when (jt (jnot (jm_contains_1__hO__xAllBinaryLayer (BasicLayerProcessor__uget_list this) l_layerInterface)))
       (do
-        (ignore (jm_add_1__hO (BasicLayerProcessor__uget_list this) l_layerInterface))
+        (ignore (jm_add_1__hO__xAllBinaryLayer (BasicLayerProcessor__uget_list this) l_layerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -109,8 +110,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicLayerProcessor__m_process_1__pO (Fn [Long Long] Long) "BasicLayerProcessor__m_process_1__pO")
-(defn BasicLayerProcessor__m_process_1__pO [this p_allBinaryLayerManager]
+(register BasicLayerProcessor__m_process_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "BasicLayerProcessor__m_process_1__pO__xAllBinaryLayerManager")
+(defn BasicLayerProcessor__m_process_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
   (let-do [l_allBinaryLayerManager 0l jret 0l jx 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (ignore (jthrow (Exception__new_1 (jgetf_NOT_IMPLEMENTED (CommonStrings__s_getInstance_0)))))

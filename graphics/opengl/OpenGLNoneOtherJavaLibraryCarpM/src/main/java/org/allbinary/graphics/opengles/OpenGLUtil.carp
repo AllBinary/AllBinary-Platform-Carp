@@ -12,7 +12,8 @@
 (defn OpenGLUtil__sset_instance [v]
   (do
     (ignore (OpenGLUtil__clinit))
-    (set! OpenGLUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLUtil__sv_instance v))
     v))
 (register OpenGLUtil__clinit (Fn [] Long) "OpenGLUtil__clinit")
 (defn OpenGLUtil__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! OpenGLUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLUtil__sv_instance (OpenGLUtil__new_0))
+        (let [jo1 (OpenGLUtil__new_0)] (when (Long.= jexc 0l) (set! OpenGLUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -71,8 +72,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLUtil__m_addImage_1__pO (Fn [Long Long] Long) "OpenGLUtil__m_addImage_1__pO")
-(defn OpenGLUtil__m_addImage_1__pO [this p_image]
+(register OpenGLUtil__m_addImage_1__pO__xImage (Fn [Long Long] Long) "OpenGLUtil__m_addImage_1__pO__xImage")
+(defn OpenGLUtil__m_addImage_1__pO__xImage [this p_image]
   (let-do [l_image 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! jret l_image)
@@ -85,8 +86,8 @@
 (register OpenGLUtil__m_clear_0 (Fn [Long] Long) "OpenGLUtil__m_clear_0")
 (defn OpenGLUtil__m_clear_0 [this]
   0l)
-(register OpenGLUtil__m_addRunnable_1__pO (Fn [Long Long] Long) "OpenGLUtil__m_addRunnable_1__pO")
-(defn OpenGLUtil__m_addRunnable_1__pO [this p_runnable]
+(register OpenGLUtil__m_addRunnable_1__pO__xRunnable (Fn [Long Long] Long) "OpenGLUtil__m_addRunnable_1__pO__xRunnable")
+(defn OpenGLUtil__m_addRunnable_1__pO__xRunnable [this p_runnable]
   (let-do [l_runnable 0l]
     (set! l_runnable p_runnable)
     0l))

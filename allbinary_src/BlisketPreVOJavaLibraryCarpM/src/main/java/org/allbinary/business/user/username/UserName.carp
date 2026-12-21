@@ -27,7 +27,8 @@
 (defn UserName__sset_instance [v]
   (do
     (ignore (UserName__clinit))
-    (set! UserName__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! UserName__sv_instance v))
     v))
 (register UserName__clinit (Fn [] Long) "UserName__clinit")
 (defn UserName__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! UserName__sinit 1l)
         (ignore (Object__clinit))
-        (set! UserName__sv_instance (UserName__new_0))
+        (let [jo1 (UserName__new_0)] (when (Long.= jexc 0l) (set! UserName__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -213,7 +214,7 @@
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
-                    (set! l_valid (jgetf_FALSE l_booleanFactory))))))
+                    (let [jo1 (jgetf_FALSE l_booleanFactory)] (when (Long.= jexc 0l) (set! l_valid jo1)))))))
             (when (Long.= jx 0l)
               (do
                 (set! jret l_valid)

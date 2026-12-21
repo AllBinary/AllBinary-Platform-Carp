@@ -26,7 +26,8 @@
 (defn NullGL10__sset_NULL_GL10 [v]
   (do
     (ignore (NullGL10__clinit))
-    (set! NullGL10__sv_NULL_GL10 v)
+    (when (Long.= jexc 0l)
+      (set! NullGL10__sv_NULL_GL10 v))
     v))
 (register NullGL10__clinit (Fn [] Long) "NullGL10__clinit")
 (defn NullGL10__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullGL10__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullGL10__sv_NULL_GL10 (NullGL10__new_0))
+        (let [jo1 (NullGL10__new_0)] (when (Long.= jexc 0l) (set! NullGL10__sv_NULL_GL10 jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

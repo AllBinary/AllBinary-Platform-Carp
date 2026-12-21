@@ -27,7 +27,8 @@
 (defn FileListFetcher__sset_instance [v]
   (do
     (ignore (FileListFetcher__clinit))
-    (set! FileListFetcher__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FileListFetcher__sv_instance v))
     v))
 (register FileListFetcher__clinit (Fn [] Long) "FileListFetcher__clinit")
 (defn FileListFetcher__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FileListFetcher__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileListFetcher__sv_instance (FileListFetcher__new_0))
+        (let [jo1 (FileListFetcher__new_0)] (when (Long.= jexc 0l) (set! FileListFetcher__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -143,8 +144,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileListFetcher__m_getFiles_2__pSA (Fn [Long Long Long] Long) "FileListFetcher__m_getFiles_2__pSA")
-(defn FileListFetcher__m_getFiles_2__pSA [this p_path p_includeExtensions]
+(register FileListFetcher__m_getFiles_2__pSA__xString_StringA (Fn [Long Long Long] Long) "FileListFetcher__m_getFiles_2__pSA__xString_StringA")
+(defn FileListFetcher__m_getFiles_2__pSA__xString_StringA [this p_path p_includeExtensions]
   (let-do [l_path 0l l_includeExtensions 0l l_includeExtensionBasicArrayList 0l l_size 0l l_index 0l jfirst_N69323 false l_visitorFileFilter 0l l_files 0l l_e 0l jret 0l jx 0l]
     (set! l_path p_path)
     (set! l_includeExtensions p_includeExtensions)
@@ -348,8 +349,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileListFetcher__m_getTrackedFiles_2__pSA (Fn [Long Long Long] Long) "FileListFetcher__m_getTrackedFiles_2__pSA")
-(defn FileListFetcher__m_getTrackedFiles_2__pSA [this p_path p_includeExtensions]
+(register FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA (Fn [Long Long Long] Long) "FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA")
+(defn FileListFetcher__m_getTrackedFiles_2__pSA__xString_StringA [this p_path p_includeExtensions]
   (let-do [l_path 0l l_includeExtensions 0l l_includeExtensionBasicArrayList 0l l_size 0l l_index 0l jfirst_N70932 false l_visitorFileFilter 0l l_files 0l l_e 0l jret 0l jx 0l]
     (set! l_path p_path)
     (set! l_includeExtensions p_includeExtensions)

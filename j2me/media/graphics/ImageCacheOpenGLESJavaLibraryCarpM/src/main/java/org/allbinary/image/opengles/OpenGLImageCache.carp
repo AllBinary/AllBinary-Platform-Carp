@@ -108,24 +108,24 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register OpenGLImageCache__m_addListener_1__pO (Fn [Long Long] Long) "OpenGLImageCache__m_addListener_1__pO")
-(defn OpenGLImageCache__m_addListener_1__pO [this p_renderer]
+(register OpenGLImageCache__m_addListener_1__pO__xAny (Fn [Long Long] Long) "OpenGLImageCache__m_addListener_1__pO__xAny")
+(defn OpenGLImageCache__m_addListener_1__pO__xAny [this p_renderer]
   (let-do [l_renderer 0l]
     (set! l_renderer p_renderer)
     (ignore (OpenGLImageCache__uset_renderer this l_renderer))
     0l))
-(register OpenGLImageCache__m_update_1__pO (Fn [Long Long] Long) "OpenGLImageCache__m_update_1__pO")
-(defn OpenGLImageCache__m_update_1__pO [this p_gl]
-  (let-do [l_gl 0l l_index 0l jfirst_N77471 false l_openGLESImage 0l jret 0l jx 0l]
+(register OpenGLImageCache__m_update_1__pO__xGL10 (Fn [Long Long] Long) "OpenGLImageCache__m_update_1__pO__xGL10")
+(defn OpenGLImageCache__m_update_1__pO__xGL10 [this p_gl]
+  (let-do [l_gl 0l l_index 0l jfirst_N77631 false l_openGLESImage 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (ignore (OpenGLImageCache__uset_gl this l_gl))
     (set! l_index (ji (Long.- (jm_size_0 (OpenGLImageCache__uget_list this)) 1l)))
-    (set! jfirst_N77471 true)
+    (set! jfirst_N77631 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N77471)
+        (when (not jfirst_N77631)
           (set! l_index (ji (Long.- l_index 1l))))
-        (set! jfirst_N77471 false)
+        (set! jfirst_N77631 false)
         (when (not (jt (jb (not (Long.< l_index 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -136,7 +136,7 @@
         (when (Long.= jx 0l)
           (when (jt (jb (not (Long.= l_openGLESImage (OpenGLESImage__sget_NULL_OPENGL_IMAGE)))))
             (do
-              (ignore (jm_set_1__hO l_openGLESImage l_gl))
+              (ignore (jm_set_1__hO__xGL10 l_openGLESImage l_gl))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -158,7 +158,7 @@
     (set! l_textureSize l_width)
     (when (jt (jb (Long.> l_height l_width)))
       (set! l_textureSize l_height))
-    (while (jt (jb (not (Long.= (jirem l_textureSize 4l) 0l))))
+    (while (and (jt (jb (not (Long.= (jirem l_textureSize 4l) 0l)))) (Long.= jexc 0l))
       (set! l_textureSize (ji (Long.+ l_textureSize 1l))))
     (set! l_width l_textureSize)
     (set! l_height l_textureSize)
@@ -169,7 +169,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_image (jm_encapsulate_1__hO (OpenGLImageCache__uget_preResourceImageUtil this) l_image2))
+        (set! l_image (jm_encapsulate_1__hO__xImage (OpenGLImageCache__uget_preResourceImageUtil this) l_image2))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -177,7 +177,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_image (NullImage__sget_NULL_IMAGE)))))
         (do
-          (ignore (jm_add_1__hO (OpenGLImageCache__uget_list this) l_image))
+          (ignore (jm_add_1__hO__xImage (OpenGLImageCache__uget_list this) l_image))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -191,19 +191,19 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLImageCache__m_createImageFromInputStream_2__pOO (Fn [Long Long Long] Long) "OpenGLImageCache__m_createImageFromInputStream_2__pOO")
-(defn OpenGLImageCache__m_createImageFromInputStream_2__pOO [this p_key p_inputStream]
+(register OpenGLImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream (Fn [Long Long Long] Long) "OpenGLImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream")
+(defn OpenGLImageCache__m_createImageFromInputStream_2__pOO__xAny_InputStream [this p_key p_inputStream]
   (let-do [l_key 0l l_inputStream 0l l_cachedImage 0l l_image 0l jret 0l jx 0l]
     (set! l_key p_key)
     (set! l_inputStream p_inputStream)
-    (set! l_cachedImage (jm_getWithKey_1__hO (OpenGLImageCache__uget_imageCache this) l_key))
+    (set! l_cachedImage (jm_getWithKey_1__hO__xAny (OpenGLImageCache__uget_imageCache this) l_key))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_image (jm_encapsulate_1__hO (OpenGLImageCache__uget_preResourceImageUtil this) l_cachedImage))
+        (set! l_image (jm_encapsulate_1__hO__xImage (OpenGLImageCache__uget_preResourceImageUtil this) l_cachedImage))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -211,7 +211,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_image (NullImage__sget_NULL_IMAGE)))))
         (do
-          (ignore (jm_add_1__hO (OpenGLImageCache__uget_list this) l_image))
+          (ignore (jm_add_1__hO__xImage (OpenGLImageCache__uget_list this) l_image))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -235,25 +235,25 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLImageCache__m_init_1__pO (Fn [Long Long] Long) "OpenGLImageCache__m_init_1__pO")
-(defn OpenGLImageCache__m_init_1__pO [this p_image]
+(register OpenGLImageCache__m_init_1__pO__xImage (Fn [Long Long] Long) "OpenGLImageCache__m_init_1__pO__xImage")
+(defn OpenGLImageCache__m_init_1__pO__xImage [this p_image]
   (let-do [l_image 0l l_e 0l jret 0l jx 0l]
     (set! l_image p_image)
     (while (Long.= jx 0l)
       (do
-        (when (jt (jm_contains_1__hO (OpenGLImageCache__uget_list this) l_image))
+        (when (jt (jm_contains_1__hO__xImage (OpenGLImageCache__uget_list this) l_image))
           (do
             (ignore (jthrow (RuntimeException__new_0)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (OpenGLImageCache__uget_list this) l_image))
+            (ignore (jm_add_1__hO__xImage (OpenGLImageCache__uget_list this) l_image))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (OpenGLImageCache__uget_renderer this) l_image))
+            (ignore (jm_add_1__hO__xImage (OpenGLImageCache__uget_renderer this) l_image))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

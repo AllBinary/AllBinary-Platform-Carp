@@ -97,14 +97,14 @@
     (set! l_value p_value)
     (ignore (FileAuthenticationTag__uset_newPassword this l_value))
     0l))
-(register FileAuthenticationTag__m_setRoles_1__pO (Fn [Long Long] Long) "FileAuthenticationTag__m_setRoles_1__pO")
-(defn FileAuthenticationTag__m_setRoles_1__pO [this p_values]
+(register FileAuthenticationTag__m_setRoles_1__pO__xBasicArrayList (Fn [Long Long] Long) "FileAuthenticationTag__m_setRoles_1__pO__xBasicArrayList")
+(defn FileAuthenticationTag__m_setRoles_1__pO__xBasicArrayList [this p_values]
   (let-do [l_values 0l]
     (set! l_values p_values)
     (ignore (FileAuthenticationTag__uset_roles this l_values))
     0l))
-(register FileAuthenticationTag__m_makeSessionValid_2__pOS (Fn [Long Long Long] Long) "FileAuthenticationTag__m_makeSessionValid_2__pOS")
-(defn FileAuthenticationTag__m_makeSessionValid_2__pOS [this p_storedRole p_userName]
+(register FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String (Fn [Long Long Long] Long) "FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String")
+(defn FileAuthenticationTag__m_makeSessionValid_2__pOS__xBasicUserRole_String [this p_storedRole p_userName]
   (let-do [l_storedRole 0l l_userName 0l jret 0l jx 0l]
     (set! l_storedRole p_storedRole)
     (set! l_userName p_userName)
@@ -115,7 +115,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setRole_1__hO (FileAuthenticationTag__uget_weblisketSession this) l_storedRole))
+        (ignore (jm_setRole_1__hO__xBasicUserRole (FileAuthenticationTag__uget_weblisketSession this) l_storedRole))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -192,13 +192,13 @@
   (let-do [jret 0l jx 0l]
     (if (jt (jb (and (jt (jb (not (Long.= (FileAuthenticationTag__uget_attemptsInteger this) 0l)))) (jt (jb (Long.> (jm_intValue_0 (FileAuthenticationTag__uget_attemptsInteger this)) 0l))))))
       (do
-        (ignore (jm_setAttempts_1__hO (FileAuthenticationTag__uget_weblisketSession this) (Integer__new_1 (ji (Long.+ (jm_intValue_0 (FileAuthenticationTag__uget_attemptsInteger this)) 1l)))))
+        (ignore (jm_setAttempts_1__hO__xInteger (FileAuthenticationTag__uget_weblisketSession this) (Integer__new_1 (ji (Long.+ (jm_intValue_0 (FileAuthenticationTag__uget_attemptsInteger this)) 1l)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (ignore (jm_setAttempts_1__hO (FileAuthenticationTag__uget_weblisketSession this) (Integer__new_1 1l)))
+        (ignore (jm_setAttempts_1__hO__xInteger (FileAuthenticationTag__uget_weblisketSession this) (Integer__new_1 1l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -742,7 +742,7 @@
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
-                      (when (jt (jb (and (jt (jb (not (Long.= (FileAuthenticationTag__uget_sessionUserName this) 0l)))) (jt (jm_equals_1__hO (FileAuthenticationTag__uget_role this) l_mustBeOfRole)))))
+                      (when (jt (jb (and (jt (jb (not (Long.= (FileAuthenticationTag__uget_sessionUserName this) 0l)))) (jt (jm_equals_1__hO__xBasicUserRole (FileAuthenticationTag__uget_role this) l_mustBeOfRole)))))
                         (do
                           (set! jret (jm_booleanValue_0 1l))
                           (set! jx 1l))))))
@@ -807,11 +807,11 @@
               (when (Long.= jx 0l)
                 (do
                   (if (jt (jm_isValid_2__hSS l_installerInfo (FileAuthenticationTag__uget_userName this) (FileAuthenticationTag__uget_password this)))
-                    (set! l_login (GLOBALS2__sget_LOGINSUCCESS))
-                    (set! l_login (GLOBALS2__sget_LOGINFAILED)))
+                    (let [jo1 (GLOBALS2__sget_LOGINSUCCESS)] (when (Long.= jexc 0l) (set! l_login jo1)))
+                    (let [jo2 (GLOBALS2__sget_LOGINFAILED)] (when (Long.= jexc 0l) (set! l_login jo2))))
                   (when (jt (jb (Long.= (jm_compareTo_1__hS l_login (GLOBALS2__sget_LOGINSUCCESS)) 0l)))
                     (do
-                      (ignore (jm_setAttempts_1__hO (FileAuthenticationTag__uget_weblisketSession this) (Integer__new_1 0l)))
+                      (ignore (jm_setAttempts_1__hO__xInteger (FileAuthenticationTag__uget_weblisketSession this) (Integer__new_1 0l)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
@@ -1054,7 +1054,7 @@
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
                                 (do
-                                  (ignore (jm_print_1 (jm_getOut_0 (FileAuthenticationTag__uget_pageContext this)) (jr_strOf (FileAuthenticationTag__u_validRole_0 this))))
+                                  (ignore (jm_print_1__hS (jm_getOut_0 (FileAuthenticationTag__uget_pageContext this)) (FileAuthenticationTag__u_validRole_0 this)))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
@@ -1073,7 +1073,7 @@
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
                                 (do
-                                  (ignore (jm_print_1 (jm_getOut_0 (FileAuthenticationTag__uget_pageContext this)) (jr_strOf (FileAuthenticationTag__u_invalidRole_0 this))))
+                                  (ignore (jm_print_1__hS (jm_getOut_0 (FileAuthenticationTag__uget_pageContext this)) (FileAuthenticationTag__u_invalidRole_0 this)))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)

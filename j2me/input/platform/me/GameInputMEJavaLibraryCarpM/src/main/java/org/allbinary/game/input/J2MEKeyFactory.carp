@@ -27,7 +27,8 @@
 (defn J2MEKeyFactory__sset_instance [v]
   (do
     (ignore (J2MEKeyFactory__clinit))
-    (set! J2MEKeyFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! J2MEKeyFactory__sv_instance v))
     v))
 (register J2MEKeyFactory__clinit (Fn [] Long) "J2MEKeyFactory__clinit")
 (defn J2MEKeyFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! J2MEKeyFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! J2MEKeyFactory__sv_instance (J2MEKeyFactory__new_0))
+        (let [jo1 (J2MEKeyFactory__new_0)] (when (Long.= jexc 0l) (set! J2MEKeyFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -155,8 +156,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register J2MEKeyFactory__m_isSubmission_1__pO (Fn [Long Long] Long) "J2MEKeyFactory__m_isSubmission_1__pO")
-(defn J2MEKeyFactory__m_isSubmission_1__pO [this p_input]
+(register J2MEKeyFactory__m_isSubmission_1__pO__xInput (Fn [Long Long] Long) "J2MEKeyFactory__m_isSubmission_1__pO__xInput")
+(defn J2MEKeyFactory__m_isSubmission_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (jgetf_FIRE (J2MEKeyFactory__uget_gameKeyFactory this)))))
@@ -172,8 +173,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register J2MEKeyFactory__m_isDelete_1__pO (Fn [Long Long] Long) "J2MEKeyFactory__m_isDelete_1__pO")
-(defn J2MEKeyFactory__m_isDelete_1__pO [this p_input]
+(register J2MEKeyFactory__m_isDelete_1__pO__xInput (Fn [Long Long] Long) "J2MEKeyFactory__m_isDelete_1__pO__xInput")
+(defn J2MEKeyFactory__m_isDelete_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (jgetf_GAME_D (J2MEKeyFactory__uget_gameKeyFactory this)))))
@@ -189,8 +190,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register J2MEKeyFactory__m_isBackSpace_1__pO (Fn [Long Long] Long) "J2MEKeyFactory__m_isBackSpace_1__pO")
-(defn J2MEKeyFactory__m_isBackSpace_1__pO [this p_input]
+(register J2MEKeyFactory__m_isBackSpace_1__pO__xInput (Fn [Long Long] Long) "J2MEKeyFactory__m_isBackSpace_1__pO__xInput")
+(defn J2MEKeyFactory__m_isBackSpace_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (set! jret 0l)
@@ -200,8 +201,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register J2MEKeyFactory__m_isUp_1__pO (Fn [Long Long] Long) "J2MEKeyFactory__m_isUp_1__pO")
-(defn J2MEKeyFactory__m_isUp_1__pO [this p_input]
+(register J2MEKeyFactory__m_isUp_1__pO__xInput (Fn [Long Long] Long) "J2MEKeyFactory__m_isUp_1__pO__xInput")
+(defn J2MEKeyFactory__m_isUp_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (jgetf_UP (J2MEKeyFactory__uget_gameKeyFactory this)))))
@@ -217,8 +218,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register J2MEKeyFactory__m_isDown_1__pO (Fn [Long Long] Long) "J2MEKeyFactory__m_isDown_1__pO")
-(defn J2MEKeyFactory__m_isDown_1__pO [this p_input]
+(register J2MEKeyFactory__m_isDown_1__pO__xInput (Fn [Long Long] Long) "J2MEKeyFactory__m_isDown_1__pO__xInput")
+(defn J2MEKeyFactory__m_isDown_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (jgetf_DOWN (J2MEKeyFactory__uget_gameKeyFactory this)))))
@@ -234,8 +235,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register J2MEKeyFactory__m_isLeft_1__pO (Fn [Long Long] Long) "J2MEKeyFactory__m_isLeft_1__pO")
-(defn J2MEKeyFactory__m_isLeft_1__pO [this p_input]
+(register J2MEKeyFactory__m_isLeft_1__pO__xInput (Fn [Long Long] Long) "J2MEKeyFactory__m_isLeft_1__pO__xInput")
+(defn J2MEKeyFactory__m_isLeft_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (jgetf_LEFT (J2MEKeyFactory__uget_gameKeyFactory this)))))
@@ -251,8 +252,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register J2MEKeyFactory__m_isRight_1__pO (Fn [Long Long] Long) "J2MEKeyFactory__m_isRight_1__pO")
-(defn J2MEKeyFactory__m_isRight_1__pO [this p_input]
+(register J2MEKeyFactory__m_isRight_1__pO__xInput (Fn [Long Long] Long) "J2MEKeyFactory__m_isRight_1__pO__xInput")
+(defn J2MEKeyFactory__m_isRight_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (jgetf_RIGHT (J2MEKeyFactory__uget_gameKeyFactory this)))))
@@ -268,8 +269,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register J2MEKeyFactory__m_isEnter_1__pO (Fn [Long Long] Long) "J2MEKeyFactory__m_isEnter_1__pO")
-(defn J2MEKeyFactory__m_isEnter_1__pO [this p_input]
+(register J2MEKeyFactory__m_isEnter_1__pO__xInput (Fn [Long Long] Long) "J2MEKeyFactory__m_isEnter_1__pO__xInput")
+(defn J2MEKeyFactory__m_isEnter_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (jgetf_FIRE (J2MEKeyFactory__uget_gameKeyFactory this)))))

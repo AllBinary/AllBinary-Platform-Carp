@@ -26,7 +26,8 @@
 (defn NullLayer__sset_instance [v]
   (do
     (ignore (NullLayer__clinit))
-    (set! NullLayer__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NullLayer__sv_instance v))
     v))
 (register NullLayer__clinit (Fn [] Long) "NullLayer__clinit")
 (defn NullLayer__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullLayer__sinit 1l)
         (ignore (Layer__clinit))
-        (set! NullLayer__sv_instance (NullLayer__new_0))
+        (let [jo1 (NullLayer__new_0)] (when (Long.= jexc 0l) (set! NullLayer__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,8 +87,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register NullLayer__m_paint_1__pO (Fn [Long Long] Long) "NullLayer__m_paint_1__pO")
-(defn NullLayer__m_paint_1__pO [this p_graphics]
+(register NullLayer__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "NullLayer__m_paint_1__pO__xGraphics")
+(defn NullLayer__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l]
     (set! l_graphics p_graphics)
     0l))

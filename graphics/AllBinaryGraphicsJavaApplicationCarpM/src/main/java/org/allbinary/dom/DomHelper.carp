@@ -27,7 +27,8 @@
 (defn DomHelper__sset_instance [v]
   (do
     (ignore (DomHelper__clinit))
-    (set! DomHelper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DomHelper__sv_instance v))
     v))
 (register DomHelper__clinit (Fn [] Long) "DomHelper__clinit")
 (defn DomHelper__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! DomHelper__sinit 1l)
         (ignore (Object__clinit))
-        (set! DomHelper__sv_instance (DomHelper__new_0))
+        (let [jo1 (DomHelper__new_0)] (when (Long.= jexc 0l) (set! DomHelper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -139,8 +140,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DomHelper__m_createDocument_1__pO (Fn [Long Long] Long) "DomHelper__m_createDocument_1__pO")
-(defn DomHelper__m_createDocument_1__pO [this p_xmlFile]
+(register DomHelper__m_createDocument_1__pO__xFile (Fn [Long Long] Long) "DomHelper__m_createDocument_1__pO__xFile")
+(defn DomHelper__m_createDocument_1__pO__xFile [this p_xmlFile]
   (let-do [l_xmlFile 0l l_factory 0l l_builder 0l l_document 0l l_e 0l jret 0l jx 0l]
     (set! l_xmlFile p_xmlFile)
     (while (Long.= jx 0l)
@@ -155,7 +156,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_document (jm_parse_1__hO l_builder l_xmlFile))
+            (set! l_document (jm_parse_1__hO__xFile l_builder l_xmlFile))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -185,8 +186,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DomHelper__m_toString_1__pO (Fn [Long Long] Long) "DomHelper__m_toString_1__pO")
-(defn DomHelper__m_toString_1__pO [this p_document]
+(register DomHelper__m_toString_1__pO__xDocument (Fn [Long Long] Long) "DomHelper__m_toString_1__pO__xDocument")
+(defn DomHelper__m_toString_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_domSource 0l l_byteArrayOutputStream 0l l_streamResult 0l l_copyTransformerFactory 0l l_copyTransformer 0l l_e 0l jret 0l jx 0l]
     (set! l_document p_document)
     (while (Long.= jx 0l)
@@ -216,7 +217,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_transform_2__hOO l_copyTransformer l_domSource l_streamResult))
+            (ignore (jm_transform_2__hOO__xDOMSource_StreamResult l_copyTransformer l_domSource l_streamResult))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -246,8 +247,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DomHelper__m_save_2__pOO (Fn [Long Long Long] Long) "DomHelper__m_save_2__pOO")
-(defn DomHelper__m_save_2__pOO [this p_file p_document]
+(register DomHelper__m_save_2__pOO__xFile_Document (Fn [Long Long Long] Long) "DomHelper__m_save_2__pOO__xFile_Document")
+(defn DomHelper__m_save_2__pOO__xFile_Document [this p_file p_document]
   (let-do [l_file 0l l_document 0l l_copyTransformerFactory 0l l_copyTransformer 0l l_domSource 0l l_streamResult 0l l_e 0l jret 0l jx 0l]
     (set! l_file p_file)
     (set! l_document p_document)
@@ -278,7 +279,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_transform_2__hOO l_copyTransformer l_domSource l_streamResult))
+            (ignore (jm_transform_2__hOO__xDOMSource_StreamResult l_copyTransformer l_domSource l_streamResult))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -303,9 +304,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DomHelper__m_getChildNodeList_2__pSO (Fn [Long Long Long] Long) "DomHelper__m_getChildNodeList_2__pSO")
-(defn DomHelper__m_getChildNodeList_2__pSO [this p_nodeName p_nodeList]
-  (let-do [l_nodeName 0l l_nodeList 0l l_numberOfNodes 0l l_index 0l jfirst_N70216 false l_node 0l jret 0l jx 0l]
+(register DomHelper__m_getChildNodeList_2__pSO__xString_NodeList (Fn [Long Long Long] Long) "DomHelper__m_getChildNodeList_2__pSO__xString_NodeList")
+(defn DomHelper__m_getChildNodeList_2__pSO__xString_NodeList [this p_nodeName p_nodeList]
+  (let-do [l_nodeName 0l l_nodeList 0l l_numberOfNodes 0l l_index 0l jfirst_N71528 false l_node 0l jret 0l jx 0l]
     (set! l_nodeName p_nodeName)
     (set! l_nodeList p_nodeList)
     (set! l_numberOfNodes (jm_getLength_0 l_nodeList))
@@ -316,12 +317,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70216 true)
+        (set! jfirst_N71528 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70216)
+            (when (not jfirst_N71528)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70216 false)
+            (set! jfirst_N71528 false)
             (when (not (jt (jb (Long.< l_index l_numberOfNodes))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -352,9 +353,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DomHelper__m_getChildrenWithoutTextNodes_2__pSO (Fn [Long Long Long] Long) "DomHelper__m_getChildrenWithoutTextNodes_2__pSO")
-(defn DomHelper__m_getChildrenWithoutTextNodes_2__pSO [this p_nodeName p_nodeList]
-  (let-do [l_nodeName 0l l_nodeList 0l l_list 0l l_childNodeList 0l l_numberOfChildren 0l l_index 0l jfirst_N70668 false l_node 0l jret 0l jx 0l]
+(register DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList (Fn [Long Long Long] Long) "DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList")
+(defn DomHelper__m_getChildrenWithoutTextNodes_2__pSO__xString_NodeList [this p_nodeName p_nodeList]
+  (let-do [l_nodeName 0l l_nodeList 0l l_list 0l l_childNodeList 0l l_numberOfChildren 0l l_index 0l jfirst_N71980 false l_node 0l jret 0l jx 0l]
     (set! l_nodeName p_nodeName)
     (set! l_nodeList p_nodeList)
     (set! l_list (BasicArrayListD__new_0))
@@ -364,7 +365,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_childNodeList (jm_getChildNodeList_2__hSO this l_nodeName l_nodeList))
+        (set! l_childNodeList (jm_getChildNodeList_2__hSO__xString_NodeList this l_nodeName l_nodeList))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -379,12 +380,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70668 true)
+        (set! jfirst_N71980 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70668)
+            (when (not jfirst_N71980)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70668 false)
+            (set! jfirst_N71980 false)
             (when (not (jt (jb (Long.< l_index l_numberOfChildren))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -395,7 +396,7 @@
             (when (Long.= jx 0l)
               (when (jt (jb (not (Long.= (jm_getNodeType_0 l_node) (Node__sget_TEXT_NODE)))))
                 (do
-                  (ignore (jm_add_1__hO l_list l_node))
+                  (ignore (jm_add_1__hO__xNode l_list l_node))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -412,9 +413,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DomHelper__m_getWithoutTextNodes_1__pO (Fn [Long Long] Long) "DomHelper__m_getWithoutTextNodes_1__pO")
-(defn DomHelper__m_getWithoutTextNodes_1__pO [this p_nodeList]
-  (let-do [l_nodeList 0l l_list 0l l_numberOfChildren 0l l_index 0l jfirst_N71043 false l_node 0l jret 0l jx 0l]
+(register DomHelper__m_getWithoutTextNodes_1__pO__xNodeList (Fn [Long Long] Long) "DomHelper__m_getWithoutTextNodes_1__pO__xNodeList")
+(defn DomHelper__m_getWithoutTextNodes_1__pO__xNodeList [this p_nodeList]
+  (let-do [l_nodeList 0l l_list 0l l_numberOfChildren 0l l_index 0l jfirst_N72355 false l_node 0l jret 0l jx 0l]
     (set! l_nodeList p_nodeList)
     (set! l_list (BasicArrayListD__new_0))
     (when (not (Long.= jexc 0l))
@@ -431,12 +432,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71043 true)
+        (set! jfirst_N72355 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71043)
+            (when (not jfirst_N72355)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71043 false)
+            (set! jfirst_N72355 false)
             (when (not (jt (jb (Long.< l_index l_numberOfChildren))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -447,7 +448,7 @@
             (when (Long.= jx 0l)
               (when (jt (jb (not (Long.= (jm_getNodeType_0 l_node) (Node__sget_TEXT_NODE)))))
                 (do
-                  (ignore (jm_add_1__hO l_list l_node))
+                  (ignore (jm_add_1__hO__xNode l_list l_node))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -464,9 +465,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DomHelper__m_searchNodeList_2__pSO (Fn [Long Long Long] Long) "DomHelper__m_searchNodeList_2__pSO")
-(defn DomHelper__m_searchNodeList_2__pSO [this p_nodeName p_nodeList]
-  (let-do [l_nodeName 0l l_nodeList 0l l_numberOfNodes 0l l_index 0l jfirst_N71362 false l_node 0l jret 0l jx 0l]
+(register DomHelper__m_searchNodeList_2__pSO__xString_NodeList (Fn [Long Long Long] Long) "DomHelper__m_searchNodeList_2__pSO__xString_NodeList")
+(defn DomHelper__m_searchNodeList_2__pSO__xString_NodeList [this p_nodeName p_nodeList]
+  (let-do [l_nodeName 0l l_nodeList 0l l_numberOfNodes 0l l_index 0l jfirst_N72674 false l_node 0l jret 0l jx 0l]
     (set! l_nodeName p_nodeName)
     (set! l_nodeList p_nodeList)
     (set! l_numberOfNodes (jm_getLength_0 l_nodeList))
@@ -477,12 +478,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71362 true)
+        (set! jfirst_N72674 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71362)
+            (when (not jfirst_N72674)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71362 false)
+            (set! jfirst_N72674 false)
             (when (not (jt (jb (Long.< l_index l_numberOfNodes))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -518,9 +519,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DomHelper__m_searchNodeList_2__pSO (Fn [Long Long Long] Long) "DomHelper__m_searchNodeList_2__pSO")
-(defn DomHelper__m_searchNodeList_2__pSO [this p_nodeName p_nodeList]
-  (let-do [l_nodeName 0l l_nodeList 0l l_numberOfNodes 0l l_index 0l jfirst_N71768 false l_node 0l jret 0l jx 0l]
+(register DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList (Fn [Long Long Long] Long) "DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList")
+(defn DomHelper__m_searchNodeList_2__pSO__xString_BasicArrayList [this p_nodeName p_nodeList]
+  (let-do [l_nodeName 0l l_nodeList 0l l_numberOfNodes 0l l_index 0l jfirst_N73080 false l_node 0l jret 0l jx 0l]
     (set! l_nodeName p_nodeName)
     (set! l_nodeList p_nodeList)
     (set! l_numberOfNodes (jm_size_0 l_nodeList))
@@ -531,12 +532,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71768 true)
+        (set! jfirst_N73080 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71768)
+            (when (not jfirst_N73080)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71768 false)
+            (set! jfirst_N73080 false)
             (when (not (jt (jb (Long.< l_index l_numberOfNodes))))
               (set! jx 2l))
             (when (Long.= jx 0l)

@@ -27,7 +27,8 @@
 (defn NumberStringHudFactory__sset_instance [v]
   (do
     (ignore (NumberStringHudFactory__clinit))
-    (set! NumberStringHudFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NumberStringHudFactory__sv_instance v))
     v))
 (register NumberStringHudFactory__clinit (Fn [] Long) "NumberStringHudFactory__clinit")
 (defn NumberStringHudFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! NumberStringHudFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! NumberStringHudFactory__sv_instance (NullUtil__s_getInstance_0))
+        (let [jo1 (NullUtil__s_getInstance_0)] (when (Long.= jexc 0l) (set! NumberStringHudFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

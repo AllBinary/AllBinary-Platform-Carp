@@ -26,7 +26,8 @@
 (defn AlphaProcessor__sset_instanceC [v]
   (do
     (ignore (AlphaProcessor__clinit))
-    (set! AlphaProcessor__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! AlphaProcessor__sv_instanceC v))
     v))
 (register AlphaProcessor__clinit (Fn [] Long) "AlphaProcessor__clinit")
 (defn AlphaProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AlphaProcessor__sinit 1l)
         (ignore (AlphaBaseProcessor__clinit))
-        (set! AlphaProcessor__sv_instanceC (AlphaProcessor__new_0))
+        (let [jo1 (AlphaProcessor__new_0)] (when (Long.= jexc 0l) (set! AlphaProcessor__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,14 +86,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AlphaProcessor__m_setAlpha_4__pOOOI (Fn [Long Long Long Long Long] Long) "AlphaProcessor__m_setAlpha_4__pOOOI")
-(defn AlphaProcessor__m_setAlpha_4__pOOOI [this p_imageModifierUtil p_originalImage p_imageToShow p_alpha]
+(register AlphaProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int (Fn [Long Long Long Long Long] Long) "AlphaProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int")
+(defn AlphaProcessor__m_setAlpha_4__pOOOI__xImageModifierUtil_Image_Image_int [this p_imageModifierUtil p_originalImage p_imageToShow p_alpha]
   (let-do [l_imageModifierUtil 0l l_originalImage 0l l_imageToShow 0l l_alpha 0l jret 0l jx 0l]
     (set! l_imageModifierUtil p_imageModifierUtil)
     (set! l_originalImage p_originalImage)
     (set! l_imageToShow p_imageToShow)
     (set! l_alpha p_alpha)
-    (ignore (jm_setAlpha3_2__hOI l_imageModifierUtil l_imageToShow l_alpha))
+    (ignore (jm_setAlpha3_2__hOI__xImage_int l_imageModifierUtil l_imageToShow l_alpha))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

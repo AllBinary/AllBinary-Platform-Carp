@@ -27,7 +27,8 @@
 (defn AxisMathVectorUtil__sset_instance [v]
   (do
     (ignore (AxisMathVectorUtil__clinit))
-    (set! AxisMathVectorUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AxisMathVectorUtil__sv_instance v))
     v))
 (register AxisMathVectorUtil__clinit (Fn [] Long) "AxisMathVectorUtil__clinit")
 (defn AxisMathVectorUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AxisMathVectorUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! AxisMathVectorUtil__sv_instance (AxisMathVectorUtil__new_0))
+        (let [jo1 (AxisMathVectorUtil__new_0)] (when (Long.= jexc 0l) (set! AxisMathVectorUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn InputOutputTypeData__sset_instance [v]
   (do
     (ignore (InputOutputTypeData__clinit))
-    (set! InputOutputTypeData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InputOutputTypeData__sv_instance v))
     v))
 (register InputOutputTypeData__clinit (Fn [] Long) "InputOutputTypeData__clinit")
 (defn InputOutputTypeData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InputOutputTypeData__sinit 1l)
         (ignore (Object__clinit))
-        (set! InputOutputTypeData__sv_instance (InputOutputTypeData__new_0))
+        (let [jo1 (InputOutputTypeData__new_0)] (when (Long.= jexc 0l) (set! InputOutputTypeData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

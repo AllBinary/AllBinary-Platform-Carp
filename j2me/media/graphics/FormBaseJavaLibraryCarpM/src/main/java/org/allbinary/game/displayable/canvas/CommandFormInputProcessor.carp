@@ -215,7 +215,7 @@
               (set! jret 0l)
               (set! jx 1l))))
         (do
-          (ignore (jm_runTask_1__hO (PrimaryThreadPool__s_getInstance_0) (CommandRunnable__new_2 this l_command)))
+          (ignore (jm_runTask_1__hO__xCommandRunnable (PrimaryThreadPool__s_getInstance_0) (CommandRunnable__new_2 this l_command)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -235,7 +235,7 @@
     jret))
 (register CommandFormInputProcessor__m_processInputList_0 (Fn [Long] Long) "CommandFormInputProcessor__m_processInputList_0")
 (defn CommandFormInputProcessor__m_processInputList_0 [this]
-  (let-do [l_motionInputsIndex 0l l_list 0l l_size 0l l_key 0l l_gameKeyEvent 0l l_index 0l jfirst_N83522 false l_e 0l jret 0l jx 0l]
+  (let-do [l_motionInputsIndex 0l l_list 0l l_size 0l l_key 0l l_gameKeyEvent 0l l_index 0l jfirst_N83840 false l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_motionInputsIndex (jm_processMotionInputs_0 this))
@@ -256,22 +256,22 @@
             (set! l_key 0l)
             (set! l_gameKeyEvent 0l)
             (set! l_index 0l)
-            (set! jfirst_N83522 true)
+            (set! jfirst_N83840 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N83522)
+                (when (not jfirst_N83840)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N83522 false)
+                (set! jfirst_N83840 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_gameKeyEvent (jr_aget (jgetf_objectArray l_list) l_index))
+                    (let [jo1 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_gameKeyEvent jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_key (jm_getKey_0 l_gameKeyEvent))
+                    (let [jo2 (jm_getKey_0 l_gameKeyEvent)] (when (Long.= jexc 0l) (set! l_key jo2)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -339,7 +339,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_processMotionInput_1__hO this l_motionGestureEvent))
+              (ignore (jm_processMotionInput_1__hO__xMotionGestureEvent this l_motionGestureEvent))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -360,8 +360,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CommandFormInputProcessor__m_processMotionInput_1__pO (Fn [Long Long] Long) "CommandFormInputProcessor__m_processMotionInput_1__pO")
-(defn CommandFormInputProcessor__m_processMotionInput_1__pO [this p_motionGestureEvent]
+(register CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent (Fn [Long Long] Long) "CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent")
+(defn CommandFormInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent [this p_motionGestureEvent]
   (let-do [l_motionGestureEvent 0l l_touchMotionGestureFactory 0l l_motionGestureInput 0l l_point 0l l_index 0l jret 0l jx 0l]
     (set! l_motionGestureEvent p_motionGestureEvent)
     (set! l_touchMotionGestureFactory (TouchMotionGestureFactory__s_getInstance_0))
@@ -385,9 +385,9 @@
               (set! jret 0l)
               (set! jx 1l)))
           (when (Long.= jx 0l)
-            (when (jt (jm_isInForm_1__hO (CommandFormInputProcessor__uget_form this) l_point))
+            (when (jt (jm_isInForm_1__hO__xGPoint (CommandFormInputProcessor__uget_form this) l_point))
               (do
-                (set! l_index (jm_getSelectedIndexForPoint_1__hO (CommandFormInputProcessor__uget_form this) l_point))
+                (set! l_index (jm_getSelectedIndexForPoint_1__hO__xGPoint (CommandFormInputProcessor__uget_form this) l_point))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)

@@ -27,7 +27,8 @@
 (defn AboutPaintableFactory__sset_instance [v]
   (do
     (ignore (AboutPaintableFactory__clinit))
-    (set! AboutPaintableFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AboutPaintableFactory__sv_instance v))
     v))
 (register AboutPaintableFactory__clinit (Fn [] Long) "AboutPaintableFactory__clinit")
 (defn AboutPaintableFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AboutPaintableFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AboutPaintableFactory__sv_instance (AboutPaintableFactory__new_0))
+        (let [jo1 (AboutPaintableFactory__new_0)] (when (Long.= jexc 0l) (set! AboutPaintableFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -118,13 +118,13 @@
             (set! l_task2 (jgetf_NULL_PRIORITY_RUNNABLE (PooledThread__uget_threadObjectUtil this)))
             (while (Long.= jx 0l)
               (do
-                (set! l_task2 (jm_getTask_0 (PooledThread__uget_threadPool this)))
+                (let [jo1 (jm_getTask_0 (PooledThread__uget_threadPool this))] (when (Long.= jexc 0l) (set! l_task2 jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
                     (ignore (jsetf_runningTask (PooledThread__uget_threadPool this) 1l))
-                    (ignore (jm_startTask_1__hO (PooledThread__uget_threadPool this) l_task2))
+                    (ignore (jm_startTask_1__hO__xRunnable (PooledThread__uget_threadPool this) l_task2))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -159,7 +159,7 @@
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_completedTask_1__hO (PooledThread__uget_threadPool this) l_task2))
+                        (ignore (jm_completedTask_1__hO__xRunnable (PooledThread__uget_threadPool this) l_task2))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -176,7 +176,7 @@
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_put_4__hSOSU l_logUtil (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_EXCEPTION_LABEL (PooledThread__uget_commonStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_task2))) this (jgetf_RUN (PooledThread__uget_commonStrings this)) l_e))
+                        (ignore (jm_put_4__hSOSU l_logUtil (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_EXCEPTION_LABEL (PooledThread__uget_commonStrings this))) (jm_toString_1__hO__xRunnable (StringUtil__s_getInstance_0) l_task2))) this (jgetf_RUN (PooledThread__uget_commonStrings this)) l_e))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))))
             (when (Long.= jx 0l)

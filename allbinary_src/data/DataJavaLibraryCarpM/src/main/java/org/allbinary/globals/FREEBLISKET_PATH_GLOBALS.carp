@@ -27,7 +27,8 @@
 (defn FREEBLISKET_PATH_GLOBALS__sset_instance [v]
   (do
     (ignore (FREEBLISKET_PATH_GLOBALS__clinit))
-    (set! FREEBLISKET_PATH_GLOBALS__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FREEBLISKET_PATH_GLOBALS__sv_instance v))
     v))
 (register FREEBLISKET_PATH_GLOBALS__clinit (Fn [] Long) "FREEBLISKET_PATH_GLOBALS__clinit")
 (defn FREEBLISKET_PATH_GLOBALS__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FREEBLISKET_PATH_GLOBALS__sinit 1l)
         (ignore (Object__clinit))
-        (set! FREEBLISKET_PATH_GLOBALS__sv_instance (FREEBLISKET_PATH_GLOBALS__new_0))
+        (let [jo1 (FREEBLISKET_PATH_GLOBALS__new_0)] (when (Long.= jexc 0l) (set! FREEBLISKET_PATH_GLOBALS__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

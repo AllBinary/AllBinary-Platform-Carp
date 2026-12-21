@@ -27,7 +27,8 @@
 (defn LockedResources__sset_instance [v]
   (do
     (ignore (LockedResources__clinit))
-    (set! LockedResources__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LockedResources__sv_instance v))
     v))
 (register LockedResources__clinit (Fn [] Long) "LockedResources__clinit")
 (defn LockedResources__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LockedResources__sinit 1l)
         (ignore (Object__clinit))
-        (set! LockedResources__sv_instance (LockedResources__new_0))
+        (let [jo1 (LockedResources__new_0)] (when (Long.= jexc 0l) (set! LockedResources__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

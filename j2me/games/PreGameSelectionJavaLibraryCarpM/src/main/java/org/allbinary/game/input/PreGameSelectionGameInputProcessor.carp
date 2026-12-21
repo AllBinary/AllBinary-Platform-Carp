@@ -115,9 +115,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PreGameSelectionGameInputProcessor__m_onInput_1__pO (Fn [Long Long] Long) "PreGameSelectionGameInputProcessor__m_onInput_1__pO")
-(defn PreGameSelectionGameInputProcessor__m_onInput_1__pO [this p_list]
-  (let-do [l_list 0l l_size 0l l_index 0l jfirst_N85179 false l_anyType 0l l_key 0l l_selectedIndex 0l jret 0l jx 0l]
+(register PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList (Fn [Long Long] Long) "PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList")
+(defn PreGameSelectionGameInputProcessor__m_onInput_1__pO__xBasicArrayList [this p_list]
+  (let-do [l_list 0l l_size 0l l_index 0l jfirst_N87545 false l_anyType 0l l_key 0l l_selectedIndex 0l jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_size (jm_size_0 l_list))
     (when (not (Long.= jexc 0l))
@@ -127,12 +127,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N85179 true)
+        (set! jfirst_N87545 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N85179)
+            (when (not jfirst_N87545)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N85179 false)
+            (set! jfirst_N87545 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -142,7 +142,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_key (GameKeyEventUtil__s_getKey_1__hO l_anyType))
+                (set! l_key (GameKeyEventUtil__s_getKey_1__hO__xAny l_anyType))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -174,7 +174,7 @@
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
                                 (do
-                                  (ignore (jm_processThread_1__hO (ThreadObjectUtil__s_getInstance_0) (PreGameSelectionGameInputProcessor__uget_abRunnable this)))
+                                  (ignore (jm_processThread_1__hO__xABRunnable (ThreadObjectUtil__s_getInstance_0) (PreGameSelectionGameInputProcessor__uget_abRunnable this)))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))))
                           (when (Long.= jx 0l)
@@ -210,8 +210,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PreGameSelectionGameInputProcessor__m_processInput_1__pO (Fn [Long Long] Long) "PreGameSelectionGameInputProcessor__m_processInput_1__pO")
-(defn PreGameSelectionGameInputProcessor__m_processInput_1__pO [this p_layerManager]
+(register PreGameSelectionGameInputProcessor__m_processInput_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "PreGameSelectionGameInputProcessor__m_processInput_1__pO__xAllBinaryLayerManager")
+(defn PreGameSelectionGameInputProcessor__m_processInput_1__pO__xAllBinaryLayerManager [this p_layerManager]
   (let-do [l_layerManager 0l]
     (set! l_layerManager p_layerManager)
     0l))
@@ -238,7 +238,7 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-; jclass PreGameSelectionRunnable extends Processor
+; jclass PreGameSelectionRunnable extends ABRunnable
 ; jfield PreGameSelectionRunnable jouter inputProcessor
 ; jouter PreGameSelectionRunnable PreGameSelectionGameInputProcessor
 (def PreGameSelectionRunnable__sinit 0l)
@@ -252,35 +252,36 @@
     (when (Long.= jx 0l)
       (do
         (set! PreGameSelectionRunnable__sinit 1l)
-        (ignore (Processor__clinit))
+        (ignore (ABRunnable__clinit))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
 (register PreGameSelectionRunnable__initFields (Fn [Long] Long) "PreGameSelectionRunnable__initFields")
 (defn PreGameSelectionRunnable__initFields [this]
   0l)
-(register PreGameSelectionGameInputProcessor__init_1 (Fn [Long Long] Long) "PreGameSelectionGameInputProcessor__init_1")
-(defn PreGameSelectionGameInputProcessor__init_1 [this p_inputProcessor]
+(register PreGameSelectionRunnable__init_2 (Fn [Long Long Long] Long) "PreGameSelectionRunnable__init_2")
+(defn PreGameSelectionRunnable__init_2 [this p_jouter p_inputProcessor]
   (let-do [l_inputProcessor 0l jret 0l jx 0l]
+    (ignore (PreGameSelectionRunnable__uset_jouter this p_jouter))
     (set! l_inputProcessor p_inputProcessor)
-    (ignore (Processor__init_0 this))
+    (ignore (ABRunnable__init_0 this))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (PreGameSelectionGameInputProcessor__initFields this))
-        (ignore (PreGameSelectionGameInputProcessor__uset_inputProcessor this l_inputProcessor))
+        (ignore (PreGameSelectionRunnable__initFields this))
+        (ignore (PreGameSelectionRunnable__uset_inputProcessor this l_inputProcessor))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PreGameSelectionGameInputProcessor__new_1 (Fn [Long] Long) "PreGameSelectionGameInputProcessor__new_1")
-(defn PreGameSelectionGameInputProcessor__new_1 [p_inputProcessor]
+(register PreGameSelectionRunnable__new_2 (Fn [Long Long] Long) "PreGameSelectionRunnable__new_2")
+(defn PreGameSelectionRunnable__new_2 [p_jouter p_inputProcessor]
   (let-do [this 0l jret 0l jx 0l]
-    (ignore (PreGameSelectionGameInputProcessor__clinit))
-    (set! this (jnew jcid_PreGameSelectionGameInputProcessor jsize_PreGameSelectionGameInputProcessor))
-    (ignore (PreGameSelectionGameInputProcessor__init_1 this p_inputProcessor))
+    (ignore (PreGameSelectionRunnable__clinit))
+    (set! this (jnew jcid_PreGameSelectionRunnable jsize_PreGameSelectionRunnable))
+    (ignore (PreGameSelectionRunnable__init_2 this p_jouter p_inputProcessor))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -290,8 +291,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PreGameSelectionGameInputProcessor__m_run_0 (Fn [Long] Long) "PreGameSelectionGameInputProcessor__m_run_0")
-(defn PreGameSelectionGameInputProcessor__m_run_0 [this]
+(register PreGameSelectionRunnable__m_run_0 (Fn [Long] Long) "PreGameSelectionRunnable__m_run_0")
+(defn PreGameSelectionRunnable__m_run_0 [this]
   (let-do [l_e 0l l_logUtil 0l l_commonStrings 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
@@ -305,12 +306,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setGameState_1__hU (jgetf_gameCanvas (PreGameSelectionGameInputProcessor__uget_inputProcessor this)) (jgetf_nextGameState (PreGameSelectionGameInputProcessor__uget_inputProcessor this))))
+            (ignore (jm_setGameState_1__hU (jgetf_gameCanvas (PreGameSelectionRunnable__uget_inputProcessor this)) (jgetf_nextGameState (PreGameSelectionRunnable__uget_inputProcessor this))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_removeListener_1__hU (GameKeyEventHandler__s_getInstance_0) (jm_getPlayerGameInput_0 (PreGameSelectionGameInputProcessor__uget_inputProcessor this))))
+            (ignore (jm_removeListener_1__hU (GameKeyEventHandler__s_getInstance_0) (jm_getPlayerGameInput_0 (PreGameSelectionRunnable__uget_inputProcessor this))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

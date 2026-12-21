@@ -26,7 +26,8 @@
 (defn FileStreamFactory__sset_SINGLETON [v]
   (do
     (ignore (FileStreamFactory__clinit))
-    (set! FileStreamFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! FileStreamFactory__sv_SINGLETON v))
     v))
 (register FileStreamFactory__clinit (Fn [] Long) "FileStreamFactory__clinit")
 (defn FileStreamFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! FileStreamFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileStreamFactory__sv_SINGLETON (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! FileStreamFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -107,14 +108,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_FILEABPATH))
+        (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_FILEABPATH))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+        (set! jret (AbFileInputStream__s_createFromAbFile_1__hO__xAbFile l_file))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
@@ -133,7 +134,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_FILEABPATH))
+        (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_FILEABPATH))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -155,7 +156,7 @@
                   (set! jx 1l))))))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (AbFileOutputStream__s_createFromAbFile_1__hO l_file))
+        (set! jret (AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile l_file))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
@@ -174,7 +175,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_FILEABPATH))
+        (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_FILEABPATH))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

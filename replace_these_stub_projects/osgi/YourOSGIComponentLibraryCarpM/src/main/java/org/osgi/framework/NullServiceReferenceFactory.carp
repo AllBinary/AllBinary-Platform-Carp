@@ -27,7 +27,8 @@
 (defn NullServiceReferenceFactory__sset_instance [v]
   (do
     (ignore (NullServiceReferenceFactory__clinit))
-    (set! NullServiceReferenceFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NullServiceReferenceFactory__sv_instance v))
     v))
 (register NullServiceReferenceFactory__clinit (Fn [] Long) "NullServiceReferenceFactory__clinit")
 (defn NullServiceReferenceFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! NullServiceReferenceFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullServiceReferenceFactory__sv_instance (NullServiceReferenceFactory__new_0))
+        (let [jo1 (NullServiceReferenceFactory__new_0)] (when (Long.= jexc 0l) (set! NullServiceReferenceFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -26,7 +26,8 @@
 (defn DamageableBaseBehavior__sset_instance [v]
   (do
     (ignore (DamageableBaseBehavior__clinit))
-    (set! DamageableBaseBehavior__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DamageableBaseBehavior__sv_instance v))
     v))
 (register DamageableBaseBehavior__clinit (Fn [] Long) "DamageableBaseBehavior__clinit")
 (defn DamageableBaseBehavior__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! DamageableBaseBehavior__sinit 1l)
         (ignore (Object__clinit))
-        (set! DamageableBaseBehavior__sv_instance (DamageableBaseBehavior__new_0))
+        (let [jo1 (DamageableBaseBehavior__new_0)] (when (Long.= jexc 0l) (set! DamageableBaseBehavior__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

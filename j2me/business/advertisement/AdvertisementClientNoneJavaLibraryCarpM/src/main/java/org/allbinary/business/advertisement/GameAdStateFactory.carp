@@ -13,7 +13,8 @@
 (defn GameAdStateFactory__sset_instance [v]
   (do
     (ignore (GameAdStateFactory__clinit))
-    (set! GameAdStateFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameAdStateFactory__sv_instance v))
     v))
 (register GameAdStateFactory__clinit (Fn [] Long) "GameAdStateFactory__clinit")
 (defn GameAdStateFactory__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! GameAdStateFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameAdStateFactory__sv_instance (GameAdStateFactory__new_0))
+        (let [jo1 (GameAdStateFactory__new_0)] (when (Long.= jexc 0l) (set! GameAdStateFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -101,8 +102,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameAdStateFactory__m_getInstanceForApp_1__pO (Fn [Long Long] Long) "GameAdStateFactory__m_getInstanceForApp_1__pO")
-(defn GameAdStateFactory__m_getInstanceForApp_1__pO [this p_softwareInformation]
+(register GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation (Fn [Long Long] Long) "GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation")
+(defn GameAdStateFactory__m_getInstanceForApp_1__pO__xSoftwareInformation [this p_softwareInformation]
   (let-do [l_softwareInformation 0l jret 0l jx 0l]
     (set! l_softwareInformation p_softwareInformation)
     (ignore (GameAdStateFactory__uset_gameAdState this (jr_aget (GameAdStateFactory__uget_gameAdStateArray this) 0l)))

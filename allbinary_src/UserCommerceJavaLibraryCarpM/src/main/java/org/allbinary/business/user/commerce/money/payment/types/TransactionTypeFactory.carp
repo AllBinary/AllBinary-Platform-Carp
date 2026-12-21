@@ -27,7 +27,8 @@
 (defn TransactionTypeFactory__sset_instance [v]
   (do
     (ignore (TransactionTypeFactory__clinit))
-    (set! TransactionTypeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TransactionTypeFactory__sv_instance v))
     v))
 (register TransactionTypeFactory__clinit (Fn [] Long) "TransactionTypeFactory__clinit")
 (defn TransactionTypeFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TransactionTypeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! TransactionTypeFactory__sv_instance (TransactionTypeFactory__new_0))
+        (let [jo1 (TransactionTypeFactory__new_0)] (when (Long.= jexc 0l) (set! TransactionTypeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -26,7 +26,8 @@
 (defn ItemPaintableFactory__sset_instance [v]
   (do
     (ignore (ItemPaintableFactory__clinit))
-    (set! ItemPaintableFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ItemPaintableFactory__sv_instance v))
     v))
 (register ItemPaintableFactory__clinit (Fn [] Long) "ItemPaintableFactory__clinit")
 (defn ItemPaintableFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ItemPaintableFactory__sinit 1l)
         (ignore (ItemPaintable__clinit))
-        (set! ItemPaintableFactory__sv_instance (ItemPaintableFactory__new_0))
+        (let [jo1 (ItemPaintableFactory__new_0)] (when (Long.= jexc 0l) (set! ItemPaintableFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ItemPaintableFactory__m_getInstanceItemPaintable_1__pO (Fn [Long Long] Long) "ItemPaintableFactory__m_getInstanceItemPaintable_1__pO")
-(defn ItemPaintableFactory__m_getInstanceItemPaintable_1__pO [this p_paintableForm]
+(register ItemPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm (Fn [Long Long] Long) "ItemPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm")
+(defn ItemPaintableFactory__m_getInstanceItemPaintable_1__pO__xPaintableForm [this p_paintableForm]
   (let-do [l_paintableForm 0l jret 0l jx 0l]
     (set! l_paintableForm p_paintableForm)
     (set! jret (ItemPaintableFactory__sget_instance))

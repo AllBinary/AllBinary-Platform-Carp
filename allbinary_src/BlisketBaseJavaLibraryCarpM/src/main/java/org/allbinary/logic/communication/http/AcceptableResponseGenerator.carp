@@ -27,7 +27,8 @@
 (defn AcceptableResponseGenerator__sset_instance [v]
   (do
     (ignore (AcceptableResponseGenerator__clinit))
-    (set! AcceptableResponseGenerator__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AcceptableResponseGenerator__sv_instance v))
     v))
 (register AcceptableResponseGenerator__clinit (Fn [] Long) "AcceptableResponseGenerator__clinit")
 (defn AcceptableResponseGenerator__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AcceptableResponseGenerator__sinit 1l)
         (ignore (Object__clinit))
-        (set! AcceptableResponseGenerator__sv_instance (AcceptableResponseGenerator__new_0))
+        (let [jo1 (AcceptableResponseGenerator__new_0)] (when (Long.= jexc 0l) (set! AcceptableResponseGenerator__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,9 +98,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register AcceptableResponseGenerator__m_get_1__pO (Fn [Long Long] Long) "AcceptableResponseGenerator__m_get_1__pO")
-(defn AcceptableResponseGenerator__m_get_1__pO [this p_httpServletRequest]
-  (let-do [l_httpServletRequest 0l l_commonStrings 0l l_acceptableResponseUtil 0l l_acceptable 0l l_result 0l l_size 0l l_index 0l jfirst_N68742 false l_e 0l jret 0l jx 0l]
+(register AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest (Fn [Long Long] Long) "AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest")
+(defn AcceptableResponseGenerator__m_get_1__pO__xHttpServletRequest [this p_httpServletRequest]
+  (let-do [l_httpServletRequest 0l l_commonStrings 0l l_acceptableResponseUtil 0l l_acceptable 0l l_result 0l l_size 0l l_index 0l jfirst_N68804 false l_e 0l jret 0l jx 0l]
     (set! l_httpServletRequest p_httpServletRequest)
     (set! l_commonStrings (CommonStrings__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -138,18 +139,18 @@
                   (when (Long.= jx 0l)
                     (do
                       (set! l_index 0l)
-                      (set! jfirst_N68742 true)
+                      (set! jfirst_N68804 true)
                       (while (Long.= jx 0l)
                         (do
-                          (when (not jfirst_N68742)
+                          (when (not jfirst_N68804)
                             (set! l_index (ji (Long.+ l_index 1l))))
-                          (set! jfirst_N68742 false)
+                          (set! jfirst_N68804 false)
                           (when (not (jt (jb (Long.< l_index l_size))))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
-                            (when (jt (jb (Long.= (jm_compareTo_1__hU l_acceptable (jm_get_1__hI l_acceptableResponseUtil l_index)) 0l)))
+                            (when (jt (jb (Long.= (jm_compareTo_1__hS l_acceptable (jm_get_1__hI l_acceptableResponseUtil l_index)) 0l)))
                               (do
-                                (set! l_result (jm_getTagName_1__hI l_acceptableResponseUtil l_index))
+                                (let [jo1 (jm_getTagName_1__hI l_acceptableResponseUtil l_index)] (when (Long.= jexc 0l) (set! l_result jo1)))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l)))))))
                       (when (Long.= jx 2l) (set! jx 0l))

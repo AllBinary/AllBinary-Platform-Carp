@@ -27,7 +27,8 @@
 (defn GDLazyResources__sset_instance [v]
   (do
     (ignore (GDLazyResources__clinit))
-    (set! GDLazyResources__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GDLazyResources__sv_instance v))
     v))
 (register GDLazyResources__clinit (Fn [] Long) "GDLazyResources__clinit")
 (defn GDLazyResources__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GDLazyResources__sinit 1l)
         (ignore (Object__clinit))
-        (set! GDLazyResources__sv_instance (GDLazyResources__new_0))
+        (let [jo1 (GDLazyResources__new_0)] (when (Long.= jexc 0l) (set! GDLazyResources__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -26,7 +26,8 @@
 (defn TestRemoteLogUtil__sset_PATH [v]
   (do
     (ignore (TestRemoteLogUtil__clinit))
-    (set! TestRemoteLogUtil__sv_PATH v)
+    (when (Long.= jexc 0l)
+      (set! TestRemoteLogUtil__sv_PATH v))
     v))
 (register TestRemoteLogUtil__clinit (Fn [] Long) "TestRemoteLogUtil__clinit")
 (defn TestRemoteLogUtil__clinit []
@@ -78,7 +79,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_4__hSSSO l_logUtil (jgetf_EXCEPTION l_commonStrings) (jr_str "Test") (jr_str "TestClass") (Exception__new_1 (jr_str "Pretend Exception"))))
+        (ignore (jm_put_4__hSSSO__xString_String_String_Exception l_logUtil (jgetf_EXCEPTION l_commonStrings) (jr_str "Test") (jr_str "TestClass") (Exception__new_1 (jr_str "Pretend Exception"))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

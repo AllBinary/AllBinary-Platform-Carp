@@ -26,7 +26,8 @@
 (defn EmailQueueFactory__sset_emailQueueInterface [v]
   (do
     (ignore (EmailQueueFactory__clinit))
-    (set! EmailQueueFactory__sv_emailQueueInterface v)
+    (when (Long.= jexc 0l)
+      (set! EmailQueueFactory__sv_emailQueueInterface v))
     v))
 (register EmailQueueFactory__clinit (Fn [] Long) "EmailQueueFactory__clinit")
 (defn EmailQueueFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! EmailQueueFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! EmailQueueFactory__sv_emailQueueInterface (BasicEmailQueue__s_getInstance_0))
+        (let [jo1 (BasicEmailQueue__s_getInstance_0)] (when (Long.= jexc 0l) (set! EmailQueueFactory__sv_emailQueueInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

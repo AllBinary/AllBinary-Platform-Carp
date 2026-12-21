@@ -27,7 +27,8 @@
 (defn ThreadFactoryUtil__sset_instance [v]
   (do
     (ignore (ThreadFactoryUtil__clinit))
-    (set! ThreadFactoryUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ThreadFactoryUtil__sv_instance v))
     v))
 (register ThreadFactoryUtil__clinit (Fn [] Long) "ThreadFactoryUtil__clinit")
 (defn ThreadFactoryUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ThreadFactoryUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ThreadFactoryUtil__sv_instance (ThreadFactoryUtil__new_0))
+        (let [jo1 (ThreadFactoryUtil__new_0)] (when (Long.= jexc 0l) (set! ThreadFactoryUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,30 +97,30 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO (Fn [Long Long] Long) "ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO")
-(defn ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO [this p_runnable]
+(register ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO__xGameCanvasRunnableInterface (Fn [Long Long] Long) "ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO__xGameCanvasRunnableInterface")
+(defn ThreadFactoryUtil__m_getInstanceGameCanvasRunnable_1__pO__xGameCanvasRunnableInterface [this p_runnable]
   (let-do [l_runnable 0l jret 0l jx 0l]
     (set! l_runnable p_runnable)
-    (set! jret (jm_getInstanceType_2__hOI this l_runnable (jm_getType_0 l_runnable)))
+    (set! jret (jm_getInstanceType_2__hOI__xGameCanvasRunnableInterface_int this l_runnable (jm_getType_0 l_runnable)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadFactoryUtil__m_getInstanceForRunnable_1__pO (Fn [Long Long] Long) "ThreadFactoryUtil__m_getInstanceForRunnable_1__pO")
-(defn ThreadFactoryUtil__m_getInstanceForRunnable_1__pO [this p_runnable]
+(register ThreadFactoryUtil__m_getInstanceForRunnable_1__pO__xABRunnable (Fn [Long Long] Long) "ThreadFactoryUtil__m_getInstanceForRunnable_1__pO__xABRunnable")
+(defn ThreadFactoryUtil__m_getInstanceForRunnable_1__pO__xABRunnable [this p_runnable]
   (let-do [l_runnable 0l jret 0l jx 0l]
     (set! l_runnable p_runnable)
-    (set! jret (jm_getInstanceType_2__hOI this l_runnable (jm_getType_0 l_runnable)))
+    (set! jret (jm_getInstanceType_2__hOI__xABRunnable_int this l_runnable (jm_getType_0 l_runnable)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadFactoryUtil__m_getInstanceType_2__pOI (Fn [Long Long Long] Long) "ThreadFactoryUtil__m_getInstanceType_2__pOI")
-(defn ThreadFactoryUtil__m_getInstanceType_2__pOI [this p_runnable p_type]
+(register ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int (Fn [Long Long Long] Long) "ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int")
+(defn ThreadFactoryUtil__m_getInstanceType_2__pOI__xRunnable_int [this p_runnable p_type]
   (let-do [l_runnable 0l l_type 0l l_commonStrings 0l l_demoGameSingleThreadStartRunnable 0l l_primaryThreadPool 0l l_thread 0l jret 0l jx 0l]
     (set! l_runnable p_runnable)
     (set! l_type p_type)
@@ -139,7 +140,7 @@
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (do
-                (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_runnable))) this (jgetf_CONSTRUCTOR l_commonStrings)))
+                (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ")) (jm_toString_1__hO__xRunnable (StringUtil__s_getInstance_0) l_runnable))) this (jgetf_CONSTRUCTOR l_commonStrings)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -153,13 +154,13 @@
                     (set! jx 1l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_runTask_1__hO l_primaryThreadPool l_demoGameSingleThreadStartRunnable))
+                (ignore (jm_runTask_1__hO__xRunnableCanvasSingleThreadStartRunnable l_primaryThreadPool l_demoGameSingleThreadStartRunnable))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l))))))
           (do
-            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Using Pseudo Thread for Runnable under PlayN/HTML5: ")) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_runnable))) this (jgetf_CONSTRUCTOR l_commonStrings)))
+            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Using Pseudo Thread for Runnable under PlayN/HTML5: ")) (jm_toString_1__hO__xRunnable (StringUtil__s_getInstance_0) l_runnable))) this (jgetf_CONSTRUCTOR l_commonStrings)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -173,7 +174,7 @@
                     (set! jx 1l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_runTask_1__hO l_primaryThreadPool l_runnable))
+                (ignore (jm_runTask_1__hO__xRunnable l_primaryThreadPool l_runnable))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -201,8 +202,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadFactoryUtil__m_start_1__pO (Fn [Long Long] Long) "ThreadFactoryUtil__m_start_1__pO")
-(defn ThreadFactoryUtil__m_start_1__pO [this p_thread]
+(register ThreadFactoryUtil__m_start_1__pO__xThread (Fn [Long Long] Long) "ThreadFactoryUtil__m_start_1__pO__xThread")
+(defn ThreadFactoryUtil__m_start_1__pO__xThread [this p_thread]
   (let-do [l_thread 0l jret 0l jx 0l]
     (set! l_thread p_thread)
     (ignore (jm_start_0 l_thread))

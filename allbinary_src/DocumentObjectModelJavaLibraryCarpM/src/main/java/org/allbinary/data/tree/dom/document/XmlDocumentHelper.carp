@@ -27,7 +27,8 @@
 (defn XmlDocumentHelper__sset_instance [v]
   (do
     (ignore (XmlDocumentHelper__clinit))
-    (set! XmlDocumentHelper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! XmlDocumentHelper__sv_instance v))
     v))
 (register XmlDocumentHelper__clinit (Fn [] Long) "XmlDocumentHelper__clinit")
 (defn XmlDocumentHelper__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! XmlDocumentHelper__sinit 1l)
         (ignore (Object__clinit))
-        (set! XmlDocumentHelper__sv_instance (XmlDocumentHelper__new_0))
+        (let [jo1 (XmlDocumentHelper__new_0)] (when (Long.= jexc 0l) (set! XmlDocumentHelper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -121,7 +122,7 @@
     0l))
 (register XmlDocumentHelper__m_createTransformer_2__pIZ (Fn [Long Long Long] Long) "XmlDocumentHelper__m_createTransformer_2__pIZ")
 (defn XmlDocumentHelper__m_createTransformer_2__pIZ [this p_indent p_ignoreDeclaration]
-  (let-do [l_indent 0l l_ignoreDeclaration 0l l_booleanFactory 0l l_transformerFactory 0l l_transformer 0l jret 0l jx 0l]
+  (let-do [l_indent 0l l_ignoreDeclaration 0l l_booleanFactory 0l l_transformerFactory 0l l_e 0l l_transformer 0l jret 0l jx 0l]
     (set! l_indent p_indent)
     (set! l_ignoreDeclaration p_ignoreDeclaration)
     (set! l_booleanFactory (BooleanFactory__s_getInstance_0))
@@ -131,14 +132,25 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_transformerFactory (TransformerFactory__s_newInstance_0))
+        (set! l_transformerFactory (jm_newTransformerFactory_0 (XslHelper__s_getInstance_0)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setAttribute_2__hSI l_transformerFactory (XmlDocumentHelper__uget_INDENT_NUMBER this) l_indent))
+        (while (Long.= jx 0l)
+          (do
+            (ignore (jm_setAttribute_2__hSI l_transformerFactory (XmlDocumentHelper__uget_INDENT_NUMBER this) l_indent))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (set! jx 2l))))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_IllegalArgumentException))
+          (do
+            (set! l_e jexc)
+            (set! jexc 0l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -159,7 +171,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setOutputProperty_2__hUU l_transformer (OutputKeys__sget_OMIT_XML_DECLARATION) (if (jt l_ignoreDeclaration) (jgetf_YES l_booleanFactory) (jgetf_NO l_booleanFactory))))
+        (ignore (jm_setOutputProperty_2__hUS l_transformer (OutputKeys__sget_OMIT_XML_DECLARATION) (if (jt l_ignoreDeclaration) (jgetf_YES l_booleanFactory) (jgetf_NO l_booleanFactory))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -185,8 +197,8 @@
   (let-do [l_currentIndent 0l l_currentIgnoreDeclaration 0l jret 0l jx 0l]
     (set! l_currentIndent 0l)
     (set! l_currentIgnoreDeclaration 0l)
-    (set! l_currentIndent (XmlDocumentHelper__uget_indent this))
-    (set! l_currentIgnoreDeclaration (XmlDocumentHelper__uget_ignoreDeclaration this))
+    (let [jo1 (XmlDocumentHelper__uget_indent this)] (when (Long.= jexc 0l) (set! l_currentIndent jo1)))
+    (let [jo2 (XmlDocumentHelper__uget_ignoreDeclaration this)] (when (Long.= jexc 0l) (set! l_currentIgnoreDeclaration jo2)))
     (set! jret (jm_createTransformer_2__hIZ this l_currentIndent l_currentIgnoreDeclaration))
     (set! jx 1l)
     (when (Long.= jx 0l)
@@ -205,8 +217,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XmlDocumentHelper__m_formatWithTransformer_2__pSO (Fn [Long Long Long] Long) "XmlDocumentHelper__m_formatWithTransformer_2__pSO")
-(defn XmlDocumentHelper__m_formatWithTransformer_2__pSO [this p_xmlString p_transformer]
+(register XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer (Fn [Long Long Long] Long) "XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer")
+(defn XmlDocumentHelper__m_formatWithTransformer_2__pSO__xString_Transformer [this p_xmlString p_transformer]
   (let-do [l_xmlString 0l l_transformer 0l l_src 0l l_document 0l l_out 0l jret 0l jx 0l]
     (set! l_xmlString p_xmlString)
     (set! l_transformer p_transformer)
@@ -217,7 +229,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_document (jm_parse_1__hO (jm_newDocumentBuilder_0 (DocumentBuilderFactory__s_newInstance_0)) l_src))
+        (set! l_document (jm_parse_1__hO__xInputSource (jm_newDocumentBuilder_0 (DocumentBuilderFactory__s_newInstance_0)) l_src))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -231,7 +243,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_transform_2__hOO l_transformer (DOMSource__new_1 l_document) (StreamResult__new_1 l_out)))
+        (ignore (jm_transform_2__hOO__xDOMSource_StreamResult l_transformer (DOMSource__new_1 l_document) (StreamResult__new_1 l_out)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -267,7 +279,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_copyTransformerFactory (TransformerFactory__s_newInstance_0))
+            (set! l_copyTransformerFactory (jm_newTransformerFactory_0 (XslHelper__s_getInstance_0)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -277,7 +289,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_transform_2__hOO l_copyTransformer l_domSource l_streamResult))
+            (ignore (jm_transform_2__hOO__xDOMSource_StreamResult l_copyTransformer l_domSource l_streamResult))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

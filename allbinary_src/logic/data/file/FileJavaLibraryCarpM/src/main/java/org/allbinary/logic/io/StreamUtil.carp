@@ -27,7 +27,8 @@
 (defn StreamUtil__sset_instance [v]
   (do
     (ignore (StreamUtil__clinit))
-    (set! StreamUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StreamUtil__sv_instance v))
     v))
 (register StreamUtil__clinit (Fn [] Long) "StreamUtil__clinit")
 (defn StreamUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StreamUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! StreamUtil__sv_instance (StreamUtil__new_0))
+        (let [jo1 (StreamUtil__new_0)] (when (Long.= jexc 0l) (set! StreamUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register StreamUtil__m_get_3__pOOA (Fn [Long Long Long Long] Long) "StreamUtil__m_get_3__pOOA")
-(defn StreamUtil__m_get_3__pOOA [this p_inputStream p_outputStream p_buffer]
+(register StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA (Fn [Long Long Long Long] Long) "StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA")
+(defn StreamUtil__m_get_3__pOOA__xInputStream_OutputStream_byteA [this p_inputStream p_outputStream p_buffer]
   (let-do [l_inputStream 0l l_outputStream 0l l_buffer 0l l_len 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_outputStream p_outputStream)
@@ -106,7 +107,7 @@
     (set! l_len 0l)
     (while (and (Long.= jx 0l) (jt 1l))
       (do
-        (set! l_len (jm_read_3__hAII l_inputStream l_buffer 0l (jr_alen l_buffer)))
+        (let [jo1 (jm_read_3__hAII__xbyteA_int_int l_inputStream l_buffer 0l (jr_alen l_buffer))] (when (Long.= jexc 0l) (set! l_len jo1)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -115,7 +116,7 @@
             (set! jx 2l)))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_write_3__hAII l_outputStream l_buffer 0l l_len))
+            (ignore (jm_write_3__hAII__xbyteA_int_int l_outputStream l_buffer 0l l_len))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -132,16 +133,16 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StreamUtil__m_getByteArray_3__pOOA (Fn [Long Long Long Long] Long) "StreamUtil__m_getByteArray_3__pOOA")
-(defn StreamUtil__m_getByteArray_3__pOOA [this p_inputStream p_outputStream2 p_byteArray]
-  (let-do [l_inputStream 0l l_outputStream2 0l l_byteArray 0l l_outputStream 0l l_e 0l jsave_N69233 0l jret 0l jx 0l]
+(register StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA (Fn [Long Long Long Long] Long) "StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA")
+(defn StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA [this p_inputStream p_outputStream2 p_byteArray]
+  (let-do [l_inputStream 0l l_outputStream2 0l l_byteArray 0l l_outputStream 0l l_e 0l jsave_N69233 0l jfx_1 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_outputStream2 p_outputStream2)
     (set! l_byteArray p_byteArray)
     (set! l_outputStream l_outputStream2)
     (while (Long.= jx 0l)
       (do
-        (ignore (jm_get_3__hOOA this l_inputStream l_outputStream l_byteArray))
+        (ignore (jm_get_3__hOOA__xInputStream_ByteArrayOutputStream_byteA this l_inputStream l_outputStream l_byteArray))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -161,18 +162,19 @@
             (do
               (set! jret 0l)
               (set! jx 1l))))))
-    (when (Long.= jx 0l)
+    (set! jfx_1 jx)
+    (set! jx 0l)
+    (set! jsave_N69233 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xByteArrayOutputStream this l_outputStream))
+    (when (not (Long.= jexc 0l))
       (do
-        (set! jsave_N69233 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO this l_outputStream))
-        (when (not (Long.= jexc 0l))
-          (do
-            (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N69233)))))
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N69233)))
+    (when (Long.= jx 0l) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -183,8 +185,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StreamUtil__m_close_1__pO (Fn [Long Long] Long) "StreamUtil__m_close_1__pO")
-(defn StreamUtil__m_close_1__pO [this p_closeable]
+(register StreamUtil__m_close_1__pO__xCloseable (Fn [Long Long] Long) "StreamUtil__m_close_1__pO__xCloseable")
+(defn StreamUtil__m_close_1__pO__xCloseable [this p_closeable]
   (let-do [l_closeable 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_closeable p_closeable)
     (while (Long.= jx 0l)

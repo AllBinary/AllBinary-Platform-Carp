@@ -15,6 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.data.tree.dom
 ; jclass XslHelper extends Object
+; jfield XslHelper processor
 (def XslHelper__sinit 0l)
 (def XslHelper__sv_instance 0l)
 (register XslHelper__sget_instance (Fn [] Long) "XslHelper__sget_instance")
@@ -26,7 +27,8 @@
 (defn XslHelper__sset_instance [v]
   (do
     (ignore (XslHelper__clinit))
-    (set! XslHelper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! XslHelper__sv_instance v))
     v))
 (register XslHelper__clinit (Fn [] Long) "XslHelper__clinit")
 (defn XslHelper__clinit []
@@ -39,13 +41,57 @@
       (do
         (set! XslHelper__sinit 1l)
         (ignore (Object__clinit))
-        (set! XslHelper__sv_instance (XslHelper__new_0))
+        (let [jo1 (XslHelper__new_0)] (when (Long.= jexc 0l) (set! XslHelper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
 (register XslHelper__initFields (Fn [Long] Long) "XslHelper__initFields")
 (defn XslHelper__initFields [this]
-  0l)
+  (let-do [jret 0l jx 0l]
+    (ignore (XslHelper__uset_processor this (XslHelper_Processor__sget_JAXP)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper__m_getProcessor_0 (Fn [Long] Long) "XslHelper__m_getProcessor_0")
+(defn XslHelper__m_getProcessor_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (XslHelper__uget_processor this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper__m_setProcessor_1__pO__xXslHelper_Processor (Fn [Long Long] Long) "XslHelper__m_setProcessor_1__pO__xXslHelper_Processor")
+(defn XslHelper__m_setProcessor_1__pO__xXslHelper_Processor [this p_processor]
+  (let-do [l_processor 0l jret 0l jx 0l]
+    (set! l_processor p_processor)
+    (ignore (XslHelper__uset_processor this (Objects__s_requireNonNull_1__hO__xXslHelper_Processor l_processor)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper__m_newTransformerFactory_0 (Fn [Long] Long) "XslHelper__m_newTransformerFactory_0")
+(defn XslHelper__m_newTransformerFactory_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jm_newTransformerFactory_0 (XslHelper__uget_processor this)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
 (register XslHelper__s_getInstance_0 (Fn [] Long) "XslHelper__s_getInstance_0")
 (defn XslHelper__s_getInstance_0 []
   (let-do [jret 0l jx 0l]
@@ -86,25 +132,25 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register XslHelper__m_translate_3__pOOO (Fn [Long Long Long Long] Long) "XslHelper__m_translate_3__pOOO")
-(defn XslHelper__m_translate_3__pOOO [this p_xsltStreamSource p_xmlStreamSource p_streamResult]
+(register XslHelper__m_translate_3__pOOO__xStreamSource_StreamSource_StreamResult (Fn [Long Long Long Long] Long) "XslHelper__m_translate_3__pOOO__xStreamSource_StreamSource_StreamResult")
+(defn XslHelper__m_translate_3__pOOO__xStreamSource_StreamSource_StreamResult [this p_xsltStreamSource p_xmlStreamSource p_streamResult]
   (let-do [l_xsltStreamSource 0l l_xmlStreamSource 0l l_streamResult 0l l_transformerFactory 0l l_transformer 0l l_e 0l jret 0l jx 0l]
     (set! l_xsltStreamSource p_xsltStreamSource)
     (set! l_xmlStreamSource p_xmlStreamSource)
     (set! l_streamResult p_streamResult)
     (while (Long.= jx 0l)
       (do
-        (set! l_transformerFactory (TransformerFactory__s_newInstance_0))
+        (set! l_transformerFactory (jm_newTransformerFactory_0 this))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_transformer (jm_newTransformer_1__hO l_transformerFactory l_xsltStreamSource))
+            (set! l_transformer (jm_newTransformer_1__hO__xStreamSource l_transformerFactory l_xsltStreamSource))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_transform_2__hOO l_transformer l_xmlStreamSource l_streamResult))
+            (ignore (jm_transform_2__hOO__xStreamSource_StreamResult l_transformer l_xmlStreamSource l_streamResult))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -134,8 +180,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XslHelper__m_translate_4__pOOOO (Fn [Long Long Long Long Long] Long) "XslHelper__m_translate_4__pOOOO")
-(defn XslHelper__m_translate_4__pOOOO [this p_resolver p_xsltStreamSource p_xmlStreamSource p_streamResult]
+(register XslHelper__m_translate_4__pOOOO__xURIResolver_StreamSource_StreamSource_StreamResult (Fn [Long Long Long Long Long] Long) "XslHelper__m_translate_4__pOOOO__xURIResolver_StreamSource_StreamSource_StreamResult")
+(defn XslHelper__m_translate_4__pOOOO__xURIResolver_StreamSource_StreamSource_StreamResult [this p_resolver p_xsltStreamSource p_xmlStreamSource p_streamResult]
   (let-do [l_resolver 0l l_xsltStreamSource 0l l_xmlStreamSource 0l l_streamResult 0l l_tFactory 0l l_transformer 0l l_e 0l jret 0l jx 0l]
     (set! l_resolver p_resolver)
     (set! l_xsltStreamSource p_xsltStreamSource)
@@ -143,22 +189,22 @@
     (set! l_streamResult p_streamResult)
     (while (Long.= jx 0l)
       (do
-        (set! l_tFactory (TransformerFactory__s_newInstance_0))
+        (set! l_tFactory (jm_newTransformerFactory_0 this))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setURIResolver_1__hO l_tFactory l_resolver))
+            (ignore (jm_setURIResolver_1__hO__xURIResolver l_tFactory l_resolver))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_transformer (jm_newTransformer_1__hO l_tFactory l_xsltStreamSource))
+            (set! l_transformer (jm_newTransformer_1__hO__xStreamSource l_tFactory l_xsltStreamSource))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_transform_2__hOO l_transformer l_xmlStreamSource l_streamResult))
+            (ignore (jm_transform_2__hOO__xStreamSource_StreamResult l_transformer l_xmlStreamSource l_streamResult))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -188,8 +234,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XslHelper__m_translateTemplate_2__pOO (Fn [Long Long Long] Long) "XslHelper__m_translateTemplate_2__pOO")
-(defn XslHelper__m_translateTemplate_2__pOO [this p_templates p_xmlStreamSource]
+(register XslHelper__m_translateTemplate_2__pOO__xTemplates_StreamSource (Fn [Long Long Long] Long) "XslHelper__m_translateTemplate_2__pOO__xTemplates_StreamSource")
+(defn XslHelper__m_translateTemplate_2__pOO__xTemplates_StreamSource [this p_templates p_xmlStreamSource]
   (let-do [l_templates 0l l_xmlStreamSource 0l l_outputStream 0l l_streamResult 0l l_e 0l jret 0l jx 0l]
     (set! l_templates p_templates)
     (set! l_xmlStreamSource p_xmlStreamSource)
@@ -205,7 +251,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_transform_2__hOO (jm_newTransformer_0 l_templates) l_xmlStreamSource l_streamResult))
+            (ignore (jm_transform_2__hOO__xStreamSource_StreamResult (jm_newTransformer_0 l_templates) l_xmlStreamSource l_streamResult))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -235,8 +281,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XslHelper__m_translate_2__pOO (Fn [Long Long Long] Long) "XslHelper__m_translate_2__pOO")
-(defn XslHelper__m_translate_2__pOO [this p_xsltStreamSource p_xmlDocument]
+(register XslHelper__m_translate_2__pOO__xStreamSource_Document (Fn [Long Long Long] Long) "XslHelper__m_translate_2__pOO__xStreamSource_Document")
+(defn XslHelper__m_translate_2__pOO__xStreamSource_Document [this p_xsltStreamSource p_xmlDocument]
   (let-do [l_xsltStreamSource 0l l_xmlDocument 0l l_outputStream 0l l_e 0l jret 0l jx 0l]
     (set! l_xsltStreamSource p_xsltStreamSource)
     (set! l_xmlDocument p_xmlDocument)
@@ -247,7 +293,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_toString_0 (jm_translate_3__hOOO this l_xsltStreamSource (StreamSource__new_1 (StringBufferInputStream__new_1 (XmlDocumentHelper__s_toString_1__hO l_xmlDocument))) (StreamResult__new_1 l_outputStream))))
+            (set! jret (jm_toString_0 (jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult this l_xsltStreamSource (StreamSource__new_1 (StringBufferInputStream__new_1 (XmlDocumentHelper__s_toString_1__hO__xDocument l_xmlDocument))) (StreamResult__new_1 l_outputStream))))
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -272,8 +318,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XslHelper__m_translate_2__pOO (Fn [Long Long Long] Long) "XslHelper__m_translate_2__pOO")
-(defn XslHelper__m_translate_2__pOO [this p_xsltStreamSource p_xmlStreamSource]
+(register XslHelper__m_translate_2__pOO__xStreamSource_StreamSource (Fn [Long Long Long] Long) "XslHelper__m_translate_2__pOO__xStreamSource_StreamSource")
+(defn XslHelper__m_translate_2__pOO__xStreamSource_StreamSource [this p_xsltStreamSource p_xmlStreamSource]
   (let-do [l_xsltStreamSource 0l l_xmlStreamSource 0l l_outputStream 0l l_e 0l jret 0l jx 0l]
     (set! l_xsltStreamSource p_xsltStreamSource)
     (set! l_xmlStreamSource p_xmlStreamSource)
@@ -284,7 +330,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_toString_0 (jm_translate_3__hOOO this l_xsltStreamSource l_xmlStreamSource (StreamResult__new_1 l_outputStream))))
+            (set! jret (jm_toString_0 (jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult this l_xsltStreamSource l_xmlStreamSource (StreamResult__new_1 l_outputStream))))
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -309,8 +355,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XslHelper__m_translate_3__pOOO (Fn [Long Long Long Long] Long) "XslHelper__m_translate_3__pOOO")
-(defn XslHelper__m_translate_3__pOOO [this p_resolver p_xsltStreamSource p_xmlStreamSource]
+(register XslHelper__m_translate_3__pOOO__xURIResolver_StreamSource_StreamSource (Fn [Long Long Long Long] Long) "XslHelper__m_translate_3__pOOO__xURIResolver_StreamSource_StreamSource")
+(defn XslHelper__m_translate_3__pOOO__xURIResolver_StreamSource_StreamSource [this p_resolver p_xsltStreamSource p_xmlStreamSource]
   (let-do [l_resolver 0l l_xsltStreamSource 0l l_xmlStreamSource 0l l_outputStream 0l l_e 0l jret 0l jx 0l]
     (set! l_resolver p_resolver)
     (set! l_xsltStreamSource p_xsltStreamSource)
@@ -322,7 +368,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_toString_0 (jm_translate_4__hOOOO this l_resolver l_xsltStreamSource l_xmlStreamSource (StreamResult__new_1 l_outputStream))))
+            (set! jret (jm_toString_0 (jm_translate_4__hOOOO__xURIResolver_StreamSource_StreamSource_StreamResult this l_resolver l_xsltStreamSource l_xmlStreamSource (StreamResult__new_1 l_outputStream))))
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -347,8 +393,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register XslHelper__m_export_3__pOSO (Fn [Long Long Long Long] Long) "XslHelper__m_export_3__pOSO")
-(defn XslHelper__m_export_3__pOSO [this p_outputFile p_xsltFilePath p_xmlDocument]
+(register XslHelper__m_export_3__pOSO__xFile_String_Document (Fn [Long Long Long Long] Long) "XslHelper__m_export_3__pOSO__xFile_String_Document")
+(defn XslHelper__m_export_3__pOSO__xFile_String_Document [this p_outputFile p_xsltFilePath p_xmlDocument]
   (let-do [l_outputFile 0l l_xsltFilePath 0l l_xmlDocument 0l l_e 0l jret 0l jx 0l]
     (set! l_outputFile p_outputFile)
     (set! l_xsltFilePath p_xsltFilePath)
@@ -360,7 +406,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_translate_3__hOOO this (StreamSource__new_1 l_xsltFilePath) (StreamSource__new_1 (StringBufferInputStream__new_1 (XmlDocumentHelper__s_toString_1__hO l_xmlDocument))) (StreamResult__new_1 l_outputFile)))
+            (ignore (jm_translate_3__hOOO__xStreamSource_StreamSource_StreamResult this (StreamSource__new_1 l_xsltFilePath) (StreamSource__new_1 (StringBufferInputStream__new_1 (XmlDocumentHelper__s_toString_1__hO__xDocument l_xmlDocument))) (StreamResult__new_1 l_outputFile)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -380,6 +426,323 @@
         (do
           (set! jret 0l)
           (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass XslHelper_Processor extends Object
+; jfield XslHelper_Processor name factory
+; jouter XslHelper_Processor XslHelper
+(def XslHelper_Processor__sinit 0l)
+(def XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY 0l)
+(register XslHelper_Processor__sget_QUIXSLT_FACTORY_PROPERTY (Fn [] Long) "XslHelper_Processor__sget_QUIXSLT_FACTORY_PROPERTY")
+(defn XslHelper_Processor__sget_QUIXSLT_FACTORY_PROPERTY []
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY))
+(register XslHelper_Processor__sset_QUIXSLT_FACTORY_PROPERTY (Fn [Long] Long) "XslHelper_Processor__sset_QUIXSLT_FACTORY_PROPERTY")
+(defn XslHelper_Processor__sset_QUIXSLT_FACTORY_PROPERTY [v]
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    (when (Long.= jexc 0l)
+      (set! XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY v))
+    v))
+(def XslHelper_Processor__sv_GAE 0l)
+(register XslHelper_Processor__sget_GAE (Fn [] Long) "XslHelper_Processor__sget_GAE")
+(defn XslHelper_Processor__sget_GAE []
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    XslHelper_Processor__sv_GAE))
+(register XslHelper_Processor__sset_GAE (Fn [Long] Long) "XslHelper_Processor__sset_GAE")
+(defn XslHelper_Processor__sset_GAE [v]
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    (when (Long.= jexc 0l)
+      (set! XslHelper_Processor__sv_GAE v))
+    v))
+(def XslHelper_Processor__sv_JAXP 0l)
+(register XslHelper_Processor__sget_JAXP (Fn [] Long) "XslHelper_Processor__sget_JAXP")
+(defn XslHelper_Processor__sget_JAXP []
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    XslHelper_Processor__sv_JAXP))
+(register XslHelper_Processor__sset_JAXP (Fn [Long] Long) "XslHelper_Processor__sset_JAXP")
+(defn XslHelper_Processor__sset_JAXP [v]
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    (when (Long.= jexc 0l)
+      (set! XslHelper_Processor__sv_JAXP v))
+    v))
+(def XslHelper_Processor__sv_JDK_XSLTC 0l)
+(register XslHelper_Processor__sget_JDK_XSLTC (Fn [] Long) "XslHelper_Processor__sget_JDK_XSLTC")
+(defn XslHelper_Processor__sget_JDK_XSLTC []
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    XslHelper_Processor__sv_JDK_XSLTC))
+(register XslHelper_Processor__sset_JDK_XSLTC (Fn [Long] Long) "XslHelper_Processor__sset_JDK_XSLTC")
+(defn XslHelper_Processor__sset_JDK_XSLTC [v]
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    (when (Long.= jexc 0l)
+      (set! XslHelper_Processor__sv_JDK_XSLTC v))
+    v))
+(def XslHelper_Processor__sv_SAXON 0l)
+(register XslHelper_Processor__sget_SAXON (Fn [] Long) "XslHelper_Processor__sget_SAXON")
+(defn XslHelper_Processor__sget_SAXON []
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    XslHelper_Processor__sv_SAXON))
+(register XslHelper_Processor__sset_SAXON (Fn [Long] Long) "XslHelper_Processor__sset_SAXON")
+(defn XslHelper_Processor__sset_SAXON [v]
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    (when (Long.= jexc 0l)
+      (set! XslHelper_Processor__sv_SAXON v))
+    v))
+(def XslHelper_Processor__sv_XALAN 0l)
+(register XslHelper_Processor__sget_XALAN (Fn [] Long) "XslHelper_Processor__sget_XALAN")
+(defn XslHelper_Processor__sget_XALAN []
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    XslHelper_Processor__sv_XALAN))
+(register XslHelper_Processor__sset_XALAN (Fn [Long] Long) "XslHelper_Processor__sset_XALAN")
+(defn XslHelper_Processor__sset_XALAN [v]
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    (when (Long.= jexc 0l)
+      (set! XslHelper_Processor__sv_XALAN v))
+    v))
+(def XslHelper_Processor__sv_QUIXSLT 0l)
+(register XslHelper_Processor__sget_QUIXSLT (Fn [] Long) "XslHelper_Processor__sget_QUIXSLT")
+(defn XslHelper_Processor__sget_QUIXSLT []
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    XslHelper_Processor__sv_QUIXSLT))
+(register XslHelper_Processor__sset_QUIXSLT (Fn [Long] Long) "XslHelper_Processor__sset_QUIXSLT")
+(defn XslHelper_Processor__sset_QUIXSLT [v]
+  (do
+    (ignore (XslHelper_Processor__clinit))
+    (when (Long.= jexc 0l)
+      (set! XslHelper_Processor__sv_QUIXSLT v))
+    v))
+(register XslHelper_Processor__clinit (Fn [] Long) "XslHelper_Processor__clinit")
+(defn XslHelper_Processor__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= XslHelper_Processor__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! XslHelper_Processor__sinit 1l)
+        (ignore (Object__clinit))
+        (set! XslHelper_Processor__sv_QUIXSLT_FACTORY_PROPERTY (jr_str "allbinary.xslt.quixslt.factory"))
+        (let [jo1 (XslHelper_Processor__s_named_2__hSS (jr_str "GAE") (jr_str "org.apache.xalan.processor.TransformerFactoryImpl"))] (when (Long.= jexc 0l) (set! XslHelper_Processor__sv_GAE jo1)))
+        (let [jo2 (XslHelper_Processor__new_2 (jr_str "JAXP") /* Otherwise - expression - MethodReferenceExpr */)] (when (Long.= jexc 0l) (set! XslHelper_Processor__sv_JAXP jo2)))
+        (let [jo3 (XslHelper_Processor__s_named_2__hSS (jr_str "JDK_XSLTC") (jr_str "com.sun.org.apache.xalan.internal.xsltc.trax.TransformerFactoryImpl"))] (when (Long.= jexc 0l) (set! XslHelper_Processor__sv_JDK_XSLTC jo3)))
+        (let [jo4 (XslHelper_Processor__s_named_2__hSS (jr_str "SAXON") (jr_str "net.sf.saxon.TransformerFactoryImpl"))] (when (Long.= jexc 0l) (set! XslHelper_Processor__sv_SAXON jo4)))
+        (let [jo5 (XslHelper_Processor__s_named_2__hSS (jr_str "XALAN") (jr_str "org.apache.xalan.xsltc.trax.TransformerFactoryImpl"))] (when (Long.= jexc 0l) (set! XslHelper_Processor__sv_XALAN jo5)))
+        (let [jo6 (XslHelper_Processor__new_2 (jr_str "QUIXSLT") /* Otherwise - expression - MethodReferenceExpr */)] (when (Long.= jexc 0l) (set! XslHelper_Processor__sv_QUIXSLT jo6)))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper_Processor__initFields (Fn [Long] Long) "XslHelper_Processor__initFields")
+(defn XslHelper_Processor__initFields [this]
+  0l)
+(register XslHelper_Processor__init_2 (Fn [Long Long Long] Long) "XslHelper_Processor__init_2")
+(defn XslHelper_Processor__init_2 [this p_name p_factory]
+  (let-do [l_name 0l l_factory 0l jret 0l jx 0l]
+    (set! l_name p_name)
+    (set! l_factory p_factory)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (XslHelper_Processor__initFields this))
+        (ignore (XslHelper_Processor__uset_name this l_name))
+        (ignore (XslHelper_Processor__uset_factory this l_factory))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper_Processor__new_2 (Fn [Long Long] Long) "XslHelper_Processor__new_2")
+(defn XslHelper_Processor__new_2 [p_name p_factory]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (XslHelper_Processor__clinit))
+    (set! this (jnew jcid_XslHelper_Processor jsize_XslHelper_Processor))
+    (ignore (XslHelper_Processor__init_2 this p_name p_factory))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register XslHelper_Processor__s_named_2__pSS (Fn [Long Long] Long) "XslHelper_Processor__s_named_2__pSS")
+(defn XslHelper_Processor__s_named_2__pSS [p_name p_factoryClass]
+  (let-do [l_name 0l l_factoryClass 0l jret 0l jx 0l]
+    (ignore (XslHelper_Processor__clinit))
+    (set! l_name p_name)
+    (set! l_factoryClass p_factoryClass)
+    (set! jret (XslHelper_Processor__new_2 l_name /* Otherwise - expression - LambdaExpr */))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper_Processor__s_loadFactory_1__pS (Fn [Long] Long) "XslHelper_Processor__s_loadFactory_1__pS")
+(defn XslHelper_Processor__s_loadFactory_1__pS [p_factoryClass]
+  (let-do [l_factoryClass 0l jret 0l jx 0l]
+    (ignore (XslHelper_Processor__clinit))
+    (set! l_factoryClass p_factoryClass)
+    (set! jret (TransformerFactory__s_newInstance_2__hSU l_factoryClass (jm_getContextClassLoader_0 (Thread__s_currentThread_0))))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper_Processor__s_newQuiXsltFactory_0 (Fn [] Long) "XslHelper_Processor__s_newQuiXsltFactory_0")
+(defn XslHelper_Processor__s_newQuiXsltFactory_0 []
+  (let-do [l_factoryClass 0l jret 0l jx 0l]
+    (ignore (XslHelper_Processor__clinit))
+    (set! l_factoryClass (jm_trim_0 (System__s_getProperty_2__hSS (XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY 0l) (jr_str ""))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jm_isEmpty_0 l_factoryClass))
+        (do
+          (ignore (jthrow (TransformerFactoryConfigurationError__new_1 (jr_concat (jr_concat (jr_str "QuiXSLT requires a JAXP adapter on the classpath. Set ") (XslHelper_Processor__uget_QUIXSLT_FACTORY_PROPERTY 0l)) (jr_str " to its TransformerFactory class name.")))))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (XslHelper_Processor__s_loadFactory_1__hS l_factoryClass))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper_Processor__m_newTransformerFactory_0 (Fn [Long] Long) "XslHelper_Processor__m_newTransformerFactory_0")
+(defn XslHelper_Processor__m_newTransformerFactory_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (jm_get_0 (XslHelper_Processor__uget_factory this)))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register XslHelper_Processor__m_toString_0 (Fn [Long] Long) "XslHelper_Processor__m_toString_0")
+(defn XslHelper_Processor__m_toString_0 [this]
+  (let-do [jret 0l jx 0l]
+    (set! jret (XslHelper_Processor__uget_name this))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+; jclass TemplatesCache extends Object
+; jfield TemplatesCache resolver processor templates
+; jouter TemplatesCache XslHelper
+(def TemplatesCache__sinit 0l)
+(register TemplatesCache__clinit (Fn [] Long) "TemplatesCache__clinit")
+(defn TemplatesCache__clinit []
+  (let-do [jret 0l jx 0l]
+    (when (not (Long.= TemplatesCache__sinit 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! TemplatesCache__sinit 1l)
+        (ignore (Object__clinit))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TemplatesCache__initFields (Fn [Long] Long) "TemplatesCache__initFields")
+(defn TemplatesCache__initFields [this]
+  0l)
+(register TemplatesCache__init_1 (Fn [Long Long] Long) "TemplatesCache__init_1")
+(defn TemplatesCache__init_1 [this p_resolver]
+  (let-do [l_resolver 0l jret 0l jx 0l]
+    (set! l_resolver p_resolver)
+    (ignore (Object__init_0 this))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TemplatesCache__initFields this))
+        (ignore (TemplatesCache__uset_resolver this l_resolver))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TemplatesCache__new_1 (Fn [Long] Long) "TemplatesCache__new_1")
+(defn TemplatesCache__new_1 [p_resolver]
+  (let-do [this 0l jret 0l jx 0l]
+    (ignore (TemplatesCache__clinit))
+    (set! this (jnew jcid_TemplatesCache jsize_TemplatesCache))
+    (ignore (TemplatesCache__init_1 this p_resolver))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret this)
+        (set! jx 1l)))
+    jret))
+(register TemplatesCache__m_get_1__pO__xCallable (Fn [Long Long] Long) "TemplatesCache__m_get_1__pO__xCallable")
+(defn TemplatesCache__m_get_1__pO__xCallable [this p_stylesheet]
+  (let-do [l_stylesheet 0l l_selected 0l l_factory 0l jret 0l jx 0l]
+    (set! l_stylesheet p_stylesheet)
+    (set! l_selected (jm_getProcessor_0 (XslHelper__s_getInstance_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (jt (jb (or (jt (jb (Long.= (TemplatesCache__uget_templates this) 0l))) (jt (jb (not (Long.= (TemplatesCache__uget_processor this) l_selected)))))))
+        (do
+          (set! l_factory (jm_newTransformerFactory_0 l_selected))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (jm_setURIResolver_1__hO l_factory (TemplatesCache__uget_resolver this)))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (do
+              (ignore (TemplatesCache__uset_templates this (jm_newTemplates_1__hU l_factory (jm_call_0 l_stylesheet))))
+              (when (not (Long.= jexc 0l))
+                (do
+                  (set! jret 0l)
+                  (set! jx 1l)))))
+          (when (Long.= jx 0l)
+            (ignore (TemplatesCache__uset_processor this l_selected))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (TemplatesCache__uget_templates this))
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

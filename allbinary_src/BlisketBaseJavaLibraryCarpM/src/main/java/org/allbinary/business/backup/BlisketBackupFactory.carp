@@ -27,7 +27,8 @@
 (defn BlisketBackupFactory__sset_instance [v]
   (do
     (ignore (BlisketBackupFactory__clinit))
-    (set! BlisketBackupFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BlisketBackupFactory__sv_instance v))
     v))
 (register BlisketBackupFactory__clinit (Fn [] Long) "BlisketBackupFactory__clinit")
 (defn BlisketBackupFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BlisketBackupFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! BlisketBackupFactory__sv_instance (BlisketBackupFactory__new_0))
+        (let [jo1 (BlisketBackupFactory__new_0)] (when (Long.= jexc 0l) (set! BlisketBackupFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -128,14 +129,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_path))
+        (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_path))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_search_2__hOZ (BlisketBackupFactory__uget_directory this) l_file 1l))
+        (set! jret (jm_search_2__hOZ__xAbFile_boolean (BlisketBackupFactory__uget_directory this) l_file 1l))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
@@ -182,7 +183,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_backup_2__hOS this l_fileBasicArrayList (jr_concat (jm_toFileSystemString_0 l_path) (jr_str "backup.zip"))))
+            (ignore (jm_backup_2__hOS__xBasicArrayList_String this l_fileBasicArrayList (jr_concat (jm_toFileSystemString_0 l_path) (jr_str "backup.zip"))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -209,7 +210,7 @@
     jret))
 (register BlisketBackupFactory__m_backupViews_0 (Fn [Long] Long) "BlisketBackupFactory__m_backupViews_0")
 (defn BlisketBackupFactory__m_backupViews_0 [this]
-  (let-do [l_stringBuffer 0l l_backupPath 0l l_path 0l l_fileBasicArrayList 0l l_storeFrontsEntity 0l l_storeFrontNamesBasicArrayList 0l l_size 0l l_nextStore 0l l_viewsPath 0l l_index 0l jfirst_N75444 false l_e 0l jret 0l jx 0l]
+  (let-do [l_stringBuffer 0l l_backupPath 0l l_path 0l l_fileBasicArrayList 0l l_storeFrontsEntity 0l l_storeFrontNamesBasicArrayList 0l l_size 0l l_nextStore 0l l_viewsPath 0l l_index 0l jfirst_N76641 false l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (ignore (jm_putF_3__hSOS (BlisketBackupFactory__uget_logUtil this) (jgetf_START (BlisketBackupFactory__uget_commonStrings this)) this (jr_str "backupViews()")))
@@ -265,17 +266,17 @@
             (set! l_nextStore 0l)
             (set! l_viewsPath 0l)
             (set! l_index 0l)
-            (set! jfirst_N75444 true)
+            (set! jfirst_N76641 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N75444)
+                (when (not jfirst_N76641)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N75444 false)
+                (set! jfirst_N76641 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_nextStore (jm_get_1__hI l_storeFrontNamesBasicArrayList l_index))
+                    (let [jo1 (jm_get_1__hI l_storeFrontNamesBasicArrayList l_index)] (when (Long.= jexc 0l) (set! l_nextStore jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -300,7 +301,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_viewsPath (jm_toString_0 l_stringBuffer))
+                    (let [jo2 (jm_toString_0 l_stringBuffer)] (when (Long.= jexc 0l) (set! l_viewsPath jo2)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -343,7 +344,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_backup_2__hOS this l_fileBasicArrayList (jr_concat (jm_toFileSystemString_0 l_path) (jr_str "backupViews.zip"))))
+            (ignore (jm_backup_2__hOS__xBasicArrayList_String this l_fileBasicArrayList (jr_concat (jm_toFileSystemString_0 l_path) (jr_str "backupViews.zip"))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -370,7 +371,7 @@
     jret))
 (register BlisketBackupFactory__m_backupResources_0 (Fn [Long] Long) "BlisketBackupFactory__m_backupResources_0")
 (defn BlisketBackupFactory__m_backupResources_0 [this]
-  (let-do [l_stringBuffer 0l l_backupPath 0l l_path 0l l_fileBasicArrayList 0l l_storeFrontsEntity 0l l_storeFrontNamesBasicArrayList 0l l_size 0l l_nextStore 0l l_storeFrontInterface 0l l_resourcesPath 0l l_index 0l jfirst_N76794 false l_e 0l jret 0l jx 0l]
+  (let-do [l_stringBuffer 0l l_backupPath 0l l_path 0l l_fileBasicArrayList 0l l_storeFrontsEntity 0l l_storeFrontNamesBasicArrayList 0l l_size 0l l_nextStore 0l l_storeFrontInterface 0l l_resourcesPath 0l l_index 0l jfirst_N77991 false l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (ignore (jm_putF_3__hSOS (BlisketBackupFactory__uget_logUtil this) (jgetf_START (BlisketBackupFactory__uget_commonStrings this)) this (jr_str "backupResources()")))
@@ -427,22 +428,22 @@
             (set! l_storeFrontInterface 0l)
             (set! l_resourcesPath 0l)
             (set! l_index 0l)
-            (set! jfirst_N76794 true)
+            (set! jfirst_N77991 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N76794)
+                (when (not jfirst_N77991)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N76794 false)
+                (set! jfirst_N77991 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_nextStore (jm_get_1__hI l_storeFrontNamesBasicArrayList l_index))
+                    (let [jo1 (jm_get_1__hI l_storeFrontNamesBasicArrayList l_index)] (when (Long.= jexc 0l) (set! l_nextStore jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_storeFrontInterface (jm_getStoreFrontInterface_1__hS l_storeFrontsEntity l_nextStore))
+                    (let [jo2 (jm_getStoreFrontInterface_1__hS l_storeFrontsEntity l_nextStore)] (when (Long.= jexc 0l) (set! l_storeFrontInterface jo2)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -467,7 +468,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_resourcesPath (jm_toString_0 l_stringBuffer))
+                    (let [jo3 (jm_toString_0 l_stringBuffer)] (when (Long.= jexc 0l) (set! l_resourcesPath jo3)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -510,7 +511,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_backup_2__hOS this l_fileBasicArrayList (jr_concat (jm_toFileSystemString_0 l_path) (jr_str "backupResources.zip"))))
+            (ignore (jm_backup_2__hOS__xBasicArrayList_String this l_fileBasicArrayList (jr_concat (jm_toFileSystemString_0 l_path) (jr_str "backupResources.zip"))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -537,7 +538,7 @@
     jret))
 (register BlisketBackupFactory__m_backupJsps_0 (Fn [Long] Long) "BlisketBackupFactory__m_backupJsps_0")
 (defn BlisketBackupFactory__m_backupJsps_0 [this]
-  (let-do [l_stringBuffer 0l l_backupPath 0l l_path 0l l_fileBasicArrayList 0l l_storeFrontsEntity 0l l_storeFrontNamesBasicArrayList 0l l_size 0l l_nextStore 0l l_index 0l jfirst_N78134 false l_e 0l jret 0l jx 0l]
+  (let-do [l_stringBuffer 0l l_backupPath 0l l_path 0l l_fileBasicArrayList 0l l_storeFrontsEntity 0l l_storeFrontNamesBasicArrayList 0l l_size 0l l_nextStore 0l l_index 0l jfirst_N79331 false l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (ignore (jm_putF_3__hSOS (BlisketBackupFactory__uget_logUtil this) (jgetf_START (BlisketBackupFactory__uget_commonStrings this)) this (jr_str "backupJsps()")))
@@ -592,17 +593,17 @@
           (do
             (set! l_nextStore 0l)
             (set! l_index 0l)
-            (set! jfirst_N78134 true)
+            (set! jfirst_N79331 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N78134)
+                (when (not jfirst_N79331)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N78134 false)
+                (set! jfirst_N79331 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_nextStore (jm_get_1__hI l_storeFrontNamesBasicArrayList l_index))
+                    (let [jo1 (jm_get_1__hI l_storeFrontNamesBasicArrayList l_index)] (when (Long.= jexc 0l) (set! l_nextStore jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -635,7 +636,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_backup_2__hOS this l_fileBasicArrayList (jr_concat (jm_toFileSystemString_0 l_path) (jr_str "backupJsps.zip"))))
+            (ignore (jm_backup_2__hOS__xBasicArrayList_String this l_fileBasicArrayList (jr_concat (jm_toFileSystemString_0 l_path) (jr_str "backupJsps.zip"))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -660,8 +661,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BlisketBackupFactory__m_backup_2__pOS (Fn [Long Long Long] Long) "BlisketBackupFactory__m_backup_2__pOS")
-(defn BlisketBackupFactory__m_backup_2__pOS [this p_fileBasicArrayList p_zipFile]
+(register BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String (Fn [Long Long Long] Long) "BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String")
+(defn BlisketBackupFactory__m_backup_2__pOS__xBasicArrayList_String [this p_fileBasicArrayList p_zipFile]
   (let-do [l_fileBasicArrayList 0l l_zipFile 0l l_stringBuffer 0l l_e 0l jret 0l jx 0l]
     (set! l_fileBasicArrayList p_fileBasicArrayList)
     (set! l_zipFile p_zipFile)
@@ -702,7 +703,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_create_2__hSO (ZipFileUtil__s_getInstance_0) l_zipFile l_fileBasicArrayList))
+            (ignore (jm_create_2__hSO__xString_BasicArrayList (ZipFileUtil__s_getInstance_0) l_zipFile l_fileBasicArrayList))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

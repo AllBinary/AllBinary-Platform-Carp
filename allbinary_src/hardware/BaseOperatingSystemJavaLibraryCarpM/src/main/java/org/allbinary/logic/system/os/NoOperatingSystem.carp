@@ -26,7 +26,8 @@
 (defn NoOperatingSystem__sset_NO_OPERATING_SYSTEM [v]
   (do
     (ignore (NoOperatingSystem__clinit))
-    (set! NoOperatingSystem__sv_NO_OPERATING_SYSTEM v)
+    (when (Long.= jexc 0l)
+      (set! NoOperatingSystem__sv_NO_OPERATING_SYSTEM v))
     v))
 (register NoOperatingSystem__clinit (Fn [] Long) "NoOperatingSystem__clinit")
 (defn NoOperatingSystem__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NoOperatingSystem__sinit 1l)
         (ignore (GenericOperatingSystem__clinit))
-        (set! NoOperatingSystem__sv_NO_OPERATING_SYSTEM (GenericOperatingSystem__new_0))
+        (let [jo1 (GenericOperatingSystem__new_0)] (when (Long.= jexc 0l) (set! NoOperatingSystem__sv_NO_OPERATING_SYSTEM jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

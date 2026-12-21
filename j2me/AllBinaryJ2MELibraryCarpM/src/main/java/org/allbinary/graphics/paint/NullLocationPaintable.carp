@@ -26,7 +26,8 @@
 (defn NullLocationPaintable__sset_instanceC [v]
   (do
     (ignore (NullLocationPaintable__clinit))
-    (set! NullLocationPaintable__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! NullLocationPaintable__sv_instanceC v))
     v))
 (register NullLocationPaintable__clinit (Fn [] Long) "NullLocationPaintable__clinit")
 (defn NullLocationPaintable__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullLocationPaintable__sinit 1l)
         (ignore (LocationPaintable__clinit))
-        (set! NullLocationPaintable__sv_instanceC (NullLocationPaintable__new_0))
+        (let [jo1 (NullLocationPaintable__new_0)] (when (Long.= jexc 0l) (set! NullLocationPaintable__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn UnitWaypointStrings__sset_instance [v]
   (do
     (ignore (UnitWaypointStrings__clinit))
-    (set! UnitWaypointStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! UnitWaypointStrings__sv_instance v))
     v))
 (register UnitWaypointStrings__clinit (Fn [] Long) "UnitWaypointStrings__clinit")
 (defn UnitWaypointStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! UnitWaypointStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! UnitWaypointStrings__sv_instance (UnitWaypointStrings__new_0))
+        (let [jo1 (UnitWaypointStrings__new_0)] (when (Long.= jexc 0l) (set! UnitWaypointStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

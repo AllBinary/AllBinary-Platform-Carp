@@ -26,7 +26,8 @@
 (defn FileLog__sset_stringUtil [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_stringUtil v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_stringUtil v))
     v))
 (def FileLog__sv_logLength 0l)
 (register FileLog__sget_logLength (Fn [] Long) "FileLog__sget_logLength")
@@ -38,7 +39,8 @@
 (defn FileLog__sset_logLength [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_logLength v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_logLength v))
     v))
 (def FileLog__sv_logPath 0l)
 (register FileLog__sget_logPath (Fn [] Long) "FileLog__sget_logPath")
@@ -50,7 +52,8 @@
 (defn FileLog__sset_logPath [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_logPath v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_logPath v))
     v))
 (def FileLog__sv_extension 0l)
 (register FileLog__sget_extension (Fn [] Long) "FileLog__sget_extension")
@@ -62,7 +65,8 @@
 (defn FileLog__sset_extension [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_extension v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_extension v))
     v))
 (def FileLog__sv_fileName 0l)
 (register FileLog__sget_fileName (Fn [] Long) "FileLog__sget_fileName")
@@ -74,7 +78,8 @@
 (defn FileLog__sset_fileName [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_fileName v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_fileName v))
     v))
 (def FileLog__sv_backupFileName 0l)
 (register FileLog__sget_backupFileName (Fn [] Long) "FileLog__sget_backupFileName")
@@ -86,7 +91,8 @@
 (defn FileLog__sset_backupFileName [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_backupFileName v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_backupFileName v))
     v))
 (def FileLog__sv_ORG_ALLBINARY 0l)
 (register FileLog__sget_ORG_ALLBINARY (Fn [] Long) "FileLog__sget_ORG_ALLBINARY")
@@ -98,7 +104,8 @@
 (defn FileLog__sset_ORG_ALLBINARY [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_ORG_ALLBINARY v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_ORG_ALLBINARY v))
     v))
 (def FileLog__sv_firstTime 0l)
 (register FileLog__sget_firstTime (Fn [] Long) "FileLog__sget_firstTime")
@@ -110,7 +117,8 @@
 (defn FileLog__sset_firstTime [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_firstTime v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_firstTime v))
     v))
 (def FileLog__sv_logFile 0l)
 (register FileLog__sget_logFile (Fn [] Long) "FileLog__sget_logFile")
@@ -122,7 +130,8 @@
 (defn FileLog__sset_logFile [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_logFile v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_logFile v))
     v))
 (def FileLog__sv_logFileBak 0l)
 (register FileLog__sget_logFileBak (Fn [] Long) "FileLog__sget_logFileBak")
@@ -134,7 +143,8 @@
 (defn FileLog__sset_logFileBak [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_logFileBak v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_logFileBak v))
     v))
 (def FileLog__sv_fileOut 0l)
 (register FileLog__sget_fileOut (Fn [] Long) "FileLog__sget_fileOut")
@@ -146,7 +156,8 @@
 (defn FileLog__sset_fileOut [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_fileOut v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_fileOut v))
     v))
 (def FileLog__sv_backupIndex 0l)
 (register FileLog__sget_backupIndex (Fn [] Long) "FileLog__sget_backupIndex")
@@ -158,7 +169,8 @@
 (defn FileLog__sset_backupIndex [v]
   (do
     (ignore (FileLog__clinit))
-    (set! FileLog__sv_backupIndex v)
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_backupIndex v))
     v))
 (register FileLog__clinit (Fn [] Long) "FileLog__clinit")
 (defn FileLog__clinit []
@@ -171,15 +183,15 @@
       (do
         (set! FileLog__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileLog__sv_stringUtil (StringUtil__s_getInstance_0))
+        (let [jo1 (StringUtil__s_getInstance_0)] (when (Long.= jexc 0l) (set! FileLog__sv_stringUtil jo1)))
         (set! FileLog__sv_logLength 33000000l)
         (set! FileLog__sv_logPath (jr_str "g:\\log\\"))
-        (set! FileLog__sv_extension (jr_newString1 (jr_str "dat")))
-        (set! FileLog__sv_fileName (jr_newString1 (jr_concat (jr_str "log.") (FileLog__sget_extension))))
-        (set! FileLog__sv_backupFileName (jm_concat_1__hS (FileLog__sget_fileName) (jr_str ".bak")))
+        (let [jo2 (jr_newString1 (jr_str "dat"))] (when (Long.= jexc 0l) (set! FileLog__sv_extension jo2)))
+        (let [jo3 (jr_newString1 (jr_concat (jr_str "log.") (FileLog__sget_extension)))] (when (Long.= jexc 0l) (set! FileLog__sv_fileName jo3)))
+        (let [jo4 (jm_concat_1__hS (FileLog__sget_fileName) (jr_str ".bak"))] (when (Long.= jexc 0l) (set! FileLog__sv_backupFileName jo4)))
         (set! FileLog__sv_ORG_ALLBINARY (jr_str "org.allbinary: "))
         (set! FileLog__sv_firstTime 1l)
-        (set! FileLog__sv_logFile (File__new_2 (FileLog__sget_logPath) (FileLog__sget_fileName)))
+        (let [jo5 (File__new_2 (FileLog__sget_logPath) (FileLog__sget_fileName))] (when (Long.= jexc 0l) (set! FileLog__sv_logFile jo5)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -297,7 +309,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (while (and (Long.= jx 0l) (jt (jm_isFile_0 (FileLog__sget_logFileBak))))
+            (while (and (Long.= jx 0l) (jt (jm_isFile_0 (FileLog__sget_logFileBak))) (Long.= jexc 0l))
               (do
                 (ignore (FileLog__sset_backupIndex (ji (Long.+ (FileLog__sget_backupIndex) 1l))))
                 (ignore (jm_delete_2__hII l_stringMaker 0l (jm_length_0 l_stringMaker)))
@@ -328,9 +340,9 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (while (and (Long.= jx 0l) (jt (jm_ready_0 l_tmpIn)))
+            (while (and (Long.= jx 0l) (jt (jm_ready_0 l_tmpIn)) (Long.= jexc 0l))
               (do
-                (set! l_line (jm_readLine_0 l_tmpIn))
+                (let [jo1 (jm_readLine_0 l_tmpIn)] (when (Long.= jexc 0l) (set! l_line jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -450,24 +462,24 @@
         (when (Long.= jx 0l)
           (when (jt (jb (Long.= l_functionName 0l)))
             (do
-              (set! l_functionName (jr_newString1 (jgetf_NULL_STRING (FileLog__sget_stringUtil))))
+              (let [jo1 (jr_newString1 (jgetf_NULL_STRING (FileLog__sget_stringUtil)))] (when (Long.= jexc 0l) (set! l_functionName jo1)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
           (when (jt (jb (Long.= l_specialMessage 0l)))
             (do
-              (set! l_specialMessage (jr_newString1 (jgetf_NULL_STRING (FileLog__sget_stringUtil))))
+              (let [jo2 (jr_newString1 (jgetf_NULL_STRING (FileLog__sget_stringUtil)))] (when (Long.= jexc 0l) (set! l_specialMessage jo2)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
           (when (jt (jb (not (Long.= (jr_classNameOf l_anyType) 0l))))
             (do
-              (set! l_className (jr_newString1 (jr_classNameOf l_anyType)))
+              (let [jo3 (jr_newString1 (jr_classNameOf l_anyType))] (when (Long.= jexc 0l) (set! l_className jo3)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
           (do
-            (set! l_message (jm_get_4__hSSSO (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
+            (set! l_message (jm_get_4__hSSSO__xString_String_String_Throwable (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -557,18 +569,18 @@
         (when (Long.= jx 0l)
           (when (jt (jb (Long.= l_functionName 0l)))
             (do
-              (set! l_functionName (jr_newString1 (jgetf_NULL_STRING (FileLog__sget_stringUtil))))
+              (let [jo1 (jr_newString1 (jgetf_NULL_STRING (FileLog__sget_stringUtil)))] (when (Long.= jexc 0l) (set! l_functionName jo1)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
           (when (jt (jb (Long.= l_specialMessage 0l)))
             (do
-              (set! l_specialMessage (jr_newString1 (jgetf_NULL_STRING (FileLog__sget_stringUtil))))
+              (let [jo2 (jr_newString1 (jgetf_NULL_STRING (FileLog__sget_stringUtil)))] (when (Long.= jexc 0l) (set! l_specialMessage jo2)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
           (do
-            (set! l_message (jm_get_4__hSSSO (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
+            (set! l_message (jm_get_4__hSSSO__xString_String_String_Exception (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

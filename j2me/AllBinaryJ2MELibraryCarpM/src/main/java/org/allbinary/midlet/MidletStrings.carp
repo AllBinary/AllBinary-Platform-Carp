@@ -27,7 +27,8 @@
 (defn MidletStrings__sset_instance [v]
   (do
     (ignore (MidletStrings__clinit))
-    (set! MidletStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MidletStrings__sv_instance v))
     v))
 (register MidletStrings__clinit (Fn [] Long) "MidletStrings__clinit")
 (defn MidletStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! MidletStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! MidletStrings__sv_instance (MidletStrings__new_0))
+        (let [jo1 (MidletStrings__new_0)] (when (Long.= jexc 0l) (set! MidletStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

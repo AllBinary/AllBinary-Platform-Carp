@@ -26,7 +26,8 @@
 (defn LogConfigTypes__sset_LOGGING [v]
   (do
     (ignore (LogConfigTypes__clinit))
-    (set! LogConfigTypes__sv_LOGGING v)
+    (when (Long.= jexc 0l)
+      (set! LogConfigTypes__sv_LOGGING v))
     v))
 (register LogConfigTypes__clinit (Fn [] Long) "LogConfigTypes__clinit")
 (defn LogConfigTypes__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LogConfigTypes__sinit 1l)
         (ignore (Object__clinit))
-        (set! LogConfigTypes__sv_LOGGING (BasicArrayListD__new_0))
+        (let [jo1 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! LogConfigTypes__sv_LOGGING jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

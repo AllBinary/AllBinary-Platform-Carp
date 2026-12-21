@@ -27,7 +27,8 @@
 (defn GroupFactory__sset_instance [v]
   (do
     (ignore (GroupFactory__clinit))
-    (set! GroupFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GroupFactory__sv_instance v))
     v))
 (register GroupFactory__clinit (Fn [] Long) "GroupFactory__clinit")
 (defn GroupFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GroupFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GroupFactory__sv_instance (GroupFactory__new_0))
+        (let [jo1 (GroupFactory__new_0)] (when (Long.= jexc 0l) (set! GroupFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -160,8 +161,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupFactory__m_init_2__pIA (Fn [Long Long Long] Long) "GroupFactory__m_init_2__pIA")
-(defn GroupFactory__m_init_2__pIA [this p_groups p_nameArray]
+(register GroupFactory__m_init_2__pIA__xshort_StringA (Fn [Long Long Long] Long) "GroupFactory__m_init_2__pIA__xshort_StringA")
+(defn GroupFactory__m_init_2__pIA__xshort_StringA [this p_groups p_nameArray]
   (let-do [l_groups 0l l_nameArray 0l l_stringMaker 0l l_stringUtil 0l l_TEAM 0l l_size 0l l_name 0l jret 0l jx 0l]
     (set! l_groups p_groups)
     (set! l_nameArray p_nameArray)
@@ -198,10 +199,10 @@
         (set! l_name 0l)
         (while (and (Long.= jx 0l) (jt (jb (Long.< l_size l_groups))))
           (do
-            (set! l_name (jgetf_EMPTY_STRING l_stringUtil))
+            (let [jo1 (jgetf_EMPTY_STRING l_stringUtil)] (when (Long.= jexc 0l) (set! l_name jo1)))
             (if (jt (jb (Long.< l_size (jr_alen l_nameArray))))
               (do
-                (set! l_name (jr_aget l_nameArray l_size))
+                (let [jo2 (jr_aget l_nameArray l_size)] (when (Long.= jexc 0l) (set! l_name jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l)))
               (do
@@ -210,12 +211,12 @@
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_name (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS l_stringMaker l_TEAM) l_size)))
+                    (let [jo3 (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS l_stringMaker l_TEAM) l_size))] (when (Long.= jexc 0l) (set! l_name jo3)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (GroupFactory__uget_list this) (Group__new_2 l_name (jr_i16 (ji (Long.+ l_size 3l))))))
+                (ignore (jm_add_1__hO__xGroup (GroupFactory__uget_list this) (Group__new_2 l_name (jr_i16 (ji (Long.+ l_size 3l))))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

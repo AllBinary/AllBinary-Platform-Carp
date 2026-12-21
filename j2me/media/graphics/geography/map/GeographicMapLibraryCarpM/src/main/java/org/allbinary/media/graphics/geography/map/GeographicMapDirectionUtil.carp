@@ -27,7 +27,8 @@
 (defn GeographicMapDirectionUtil__sset_instance [v]
   (do
     (ignore (GeographicMapDirectionUtil__clinit))
-    (set! GeographicMapDirectionUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GeographicMapDirectionUtil__sv_instance v))
     v))
 (register GeographicMapDirectionUtil__clinit (Fn [] Long) "GeographicMapDirectionUtil__clinit")
 (defn GeographicMapDirectionUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GeographicMapDirectionUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! GeographicMapDirectionUtil__sv_instance (GeographicMapDirectionUtil__new_0))
+        (let [jo1 (GeographicMapDirectionUtil__new_0)] (when (Long.= jexc 0l) (set! GeographicMapDirectionUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,8 +112,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO (Fn [Long Long Long] Long) "GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO")
-(defn GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
+(register GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition (Fn [Long Long Long] Long) "GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition")
+(defn GeographicMapDirectionUtil__m_getDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
   (let-do [l_fromGeographicMapCellPosition 0l l_toGeographicMapCellPosition 0l l_fromColumn 0l l_fromRow 0l l_goColumn 0l l_goRow 0l l_directionFactory 0l jret 0l jx 0l]
     (set! l_fromGeographicMapCellPosition p_fromGeographicMapCellPosition)
     (set! l_toGeographicMapCellPosition p_toGeographicMapCellPosition)
@@ -186,8 +187,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO (Fn [Long Long Long] Long) "GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO")
-(defn GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
+(register GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition (Fn [Long Long Long] Long) "GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition")
+(defn GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToAdjacentCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
   (let-do [l_fromGeographicMapCellPosition 0l l_toGeographicMapCellPosition 0l l_fromColumn 0l l_fromRow 0l l_goColumn 0l l_goRow 0l l_directionFactory 0l jret 0l jx 0l]
     (set! l_fromGeographicMapCellPosition p_fromGeographicMapCellPosition)
     (set! l_toGeographicMapCellPosition p_toGeographicMapCellPosition)
@@ -284,8 +285,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO (Fn [Long Long Long] Long) "GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO")
-(defn GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
+(register GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition (Fn [Long Long Long] Long) "GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition")
+(defn GeographicMapDirectionUtil__m_getDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
   (let-do [l_fromGeographicMapCellPosition 0l l_toGeographicMapCellPosition 0l l_fromColumn 0l l_fromRow 0l l_goColumn 0l l_goRow 0l l_directionFactory 0l l_stringMaker 0l l_string 0l jret 0l jx 0l]
     (set! l_fromGeographicMapCellPosition p_fromGeographicMapCellPosition)
     (set! l_toGeographicMapCellPosition p_toGeographicMapCellPosition)
@@ -348,7 +349,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_string (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (CellPosition__s_toStringCellPosition_1__hO l_fromGeographicMapCellPosition)) (jr_str " == ")) (CellPosition__s_toStringCellPosition_1__hO l_toGeographicMapCellPosition))))
+        (set! l_string (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition l_fromGeographicMapCellPosition)) (jr_str " == ")) (CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition l_toGeographicMapCellPosition))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -372,8 +373,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO (Fn [Long Long Long] Long) "GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO")
-(defn GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
+(register GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition (Fn [Long Long Long] Long) "GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition")
+(defn GeographicMapDirectionUtil__m_getEightDirectionFromCellPositionToCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
   (let-do [l_fromGeographicMapCellPosition 0l l_toGeographicMapCellPosition 0l l_fromColumn 0l l_fromRow 0l l_goColumn 0l l_goRow 0l l_directionFactory 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_fromGeographicMapCellPosition p_fromGeographicMapCellPosition)
     (set! l_toGeographicMapCellPosition p_toGeographicMapCellPosition)
@@ -466,7 +467,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hS l_stringBuffer (CellPosition__s_toStringCellPosition_1__hO l_fromGeographicMapCellPosition)))
+        (ignore (jm_append_1__hS l_stringBuffer (CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition l_fromGeographicMapCellPosition)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -480,7 +481,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hS l_stringBuffer (CellPosition__s_toStringCellPosition_1__hO l_toGeographicMapCellPosition)))
+        (ignore (jm_append_1__hS l_stringBuffer (CellPosition__s_toStringCellPosition_1__hO__xGeographicMapCellPosition l_toGeographicMapCellPosition)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

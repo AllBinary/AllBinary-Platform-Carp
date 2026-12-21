@@ -27,7 +27,8 @@
 (defn NoGameNotificationHudSingleton__sset_instance [v]
   (do
     (ignore (NoGameNotificationHudSingleton__clinit))
-    (set! NoGameNotificationHudSingleton__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NoGameNotificationHudSingleton__sv_instance v))
     v))
 (register NoGameNotificationHudSingleton__clinit (Fn [] Long) "NoGameNotificationHudSingleton__clinit")
 (defn NoGameNotificationHudSingleton__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! NoGameNotificationHudSingleton__sinit 1l)
         (ignore (Object__clinit))
-        (set! NoGameNotificationHudSingleton__sv_instance (NoGameNotificationHudSingleton__new_0))
+        (let [jo1 (NoGameNotificationHudSingleton__new_0)] (when (Long.= jexc 0l) (set! NoGameNotificationHudSingleton__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

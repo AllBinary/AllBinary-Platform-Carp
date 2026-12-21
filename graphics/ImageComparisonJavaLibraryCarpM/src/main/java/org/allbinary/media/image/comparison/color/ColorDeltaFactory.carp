@@ -27,7 +27,8 @@
 (defn ColorDeltaFactory__sset_cacheInterface [v]
   (do
     (ignore (ColorDeltaFactory__clinit))
-    (set! ColorDeltaFactory__sv_cacheInterface v)
+    (when (Long.= jexc 0l)
+      (set! ColorDeltaFactory__sv_cacheInterface v))
     v))
 (register ColorDeltaFactory__clinit (Fn [] Long) "ColorDeltaFactory__clinit")
 (defn ColorDeltaFactory__clinit []
@@ -150,7 +151,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_colorDelta 0l)))
         (do
-          (set! l_colorDelta (ColorDelta__new_2 l_rgb1 l_rgb2))
+          (let [jo1 (ColorDelta__new_2 l_rgb1 l_rgb2)] (when (Long.= jexc 0l) (set! l_colorDelta jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

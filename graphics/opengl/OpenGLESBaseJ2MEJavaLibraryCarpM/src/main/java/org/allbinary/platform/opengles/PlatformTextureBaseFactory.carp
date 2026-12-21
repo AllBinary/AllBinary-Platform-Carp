@@ -27,7 +27,8 @@
 (defn PlatformTextureBaseFactory__sset_NULL_PLATFORM_TEXTURE_BASE_FACTORY [v]
   (do
     (ignore (PlatformTextureBaseFactory__clinit))
-    (set! PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY v)
+    (when (Long.= jexc 0l)
+      (set! PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY v))
     v))
 (register PlatformTextureBaseFactory__clinit (Fn [] Long) "PlatformTextureBaseFactory__clinit")
 (defn PlatformTextureBaseFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PlatformTextureBaseFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY (PlatformTextureBaseFactory__new_0))
+        (let [jo1 (PlatformTextureBaseFactory__new_0)] (when (Long.= jexc 0l) (set! PlatformTextureBaseFactory__sv_NULL_PLATFORM_TEXTURE_BASE_FACTORY jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PlatformTextureBaseFactory__m_load_6__pOIIOIZ (Fn [Long Long Long Long Long Long Long] Long) "PlatformTextureBaseFactory__m_load_6__pOIIOIZ")
-(defn PlatformTextureBaseFactory__m_load_6__pOIIOIZ [this p_gl p_target p_level p_image p_border p_flip]
+(register PlatformTextureBaseFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolean (Fn [Long Long Long Long Long Long Long] Long) "PlatformTextureBaseFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolean")
+(defn PlatformTextureBaseFactory__m_load_6__pOIIOIZ__xGL10_int_int_Image_int_boolean [this p_gl p_target p_level p_image p_border p_flip]
   (let-do [l_gl 0l l_target 0l l_level 0l l_image 0l l_border 0l l_flip 0l]
     (set! l_gl p_gl)
     (set! l_target p_target)

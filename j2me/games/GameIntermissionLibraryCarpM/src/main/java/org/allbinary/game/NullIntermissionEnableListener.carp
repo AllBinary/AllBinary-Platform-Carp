@@ -26,7 +26,8 @@
 (defn NullIntermissionEnableListener__sset_SINGLETON [v]
   (do
     (ignore (NullIntermissionEnableListener__clinit))
-    (set! NullIntermissionEnableListener__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NullIntermissionEnableListener__sv_SINGLETON v))
     v))
 (register NullIntermissionEnableListener__clinit (Fn [] Long) "NullIntermissionEnableListener__clinit")
 (defn NullIntermissionEnableListener__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullIntermissionEnableListener__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullIntermissionEnableListener__sv_SINGLETON (NullIntermissionEnableListener__new_0))
+        (let [jo1 (NullIntermissionEnableListener__new_0)] (when (Long.= jexc 0l) (set! NullIntermissionEnableListener__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

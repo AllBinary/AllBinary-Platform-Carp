@@ -27,7 +27,8 @@
 (defn PointsResources__sset_SINGLETON [v]
   (do
     (ignore (PointsResources__clinit))
-    (set! PointsResources__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! PointsResources__sv_SINGLETON v))
     v))
 (register PointsResources__clinit (Fn [] Long) "PointsResources__clinit")
 (defn PointsResources__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PointsResources__sinit 1l)
         (ignore (Object__clinit))
-        (set! PointsResources__sv_SINGLETON (PointsResources__new_0))
+        (let [jo1 (PointsResources__new_0)] (when (Long.= jexc 0l) (set! PointsResources__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

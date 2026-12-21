@@ -27,7 +27,8 @@
 (defn BufferedGameCanvasPaintHelper__sset_MAX_IMAGES [v]
   (do
     (ignore (BufferedGameCanvasPaintHelper__clinit))
-    (set! BufferedGameCanvasPaintHelper__sv_MAX_IMAGES v)
+    (when (Long.= jexc 0l)
+      (set! BufferedGameCanvasPaintHelper__sv_MAX_IMAGES v))
     v))
 (register BufferedGameCanvasPaintHelper__clinit (Fn [] Long) "BufferedGameCanvasPaintHelper__clinit")
 (defn BufferedGameCanvasPaintHelper__clinit []
@@ -157,8 +158,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BufferedGameCanvasPaintHelper__m_paint_1__pO (Fn [Long Long] Long) "BufferedGameCanvasPaintHelper__m_paint_1__pO")
-(defn BufferedGameCanvasPaintHelper__m_paint_1__pO [this p_graphics]
+(register BufferedGameCanvasPaintHelper__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "BufferedGameCanvasPaintHelper__m_paint_1__pO__xGraphics")
+(defn BufferedGameCanvasPaintHelper__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (ignore (BufferedGameCanvasPaintHelper__uset_previousImage this (jr_aget (BufferedGameCanvasPaintHelper__uget_offScreenImage this) (jm_getIndex_0 (BufferedGameCanvasPaintHelper__uget_drawCircularIndexUtil this)))))

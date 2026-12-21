@@ -114,8 +114,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BaseMusicService__m_onBind_1__pO (Fn [Long Long] Long) "BaseMusicService__m_onBind_1__pO")
-(defn BaseMusicService__m_onBind_1__pO [this p_intent]
+(register BaseMusicService__m_onBind_1__pO__xIntent (Fn [Long Long] Long) "BaseMusicService__m_onBind_1__pO__xIntent")
+(defn BaseMusicService__m_onBind_1__pO__xIntent [this p_intent]
   (let-do [l_intent 0l jret 0l jx 0l]
     (set! l_intent p_intent)
     (ignore (jm_putF_3__hSOS (BaseMusicService__uget_logUtil this) (jgetf_START (BaseMusicService__uget_commonStrings this)) this (jgetf_BIND (BaseMusicService__uget_commonStateStrings this))))
@@ -265,12 +265,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BaseMusicService__m_onStart_2__pOI (Fn [Long Long Long] Long) "BaseMusicService__m_onStart_2__pOI")
-(defn BaseMusicService__m_onStart_2__pOI [this p_intent p_startid]
+(register BaseMusicService__m_onStart_2__pOI__xIntent_int (Fn [Long Long Long] Long) "BaseMusicService__m_onStart_2__pOI__xIntent_int")
+(defn BaseMusicService__m_onStart_2__pOI__xIntent_int [this p_intent p_startid]
   (let-do [l_intent 0l l_startid 0l jret 0l jx 0l]
     (set! l_intent p_intent)
     (set! l_startid p_startid)
-    (ignore (jm_onStartCommandIntent_1__hO this l_intent))
+    (ignore (jm_onStartCommandIntent_1__hO__xIntent this l_intent))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -287,13 +287,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BaseMusicService__m_onStartCommand_3__pOII (Fn [Long Long Long Long] Long) "BaseMusicService__m_onStartCommand_3__pOII")
-(defn BaseMusicService__m_onStartCommand_3__pOII [this p_intent p_flags p_startId]
+(register BaseMusicService__m_onStartCommand_3__pOII__xIntent_int_int (Fn [Long Long Long Long] Long) "BaseMusicService__m_onStartCommand_3__pOII__xIntent_int_int")
+(defn BaseMusicService__m_onStartCommand_3__pOII__xIntent_int_int [this p_intent p_flags p_startId]
   (let-do [l_intent 0l l_flags 0l l_startId 0l jret 0l jx 0l]
     (set! l_intent p_intent)
     (set! l_flags p_flags)
     (set! l_startId p_startId)
-    (ignore (jm_onStartCommandIntent_1__hO this l_intent))
+    (ignore (jm_onStartCommandIntent_1__hO__xIntent this l_intent))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -307,8 +307,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BaseMusicService__m_onStartCommandIntent_1__pO (Fn [Long Long] Long) "BaseMusicService__m_onStartCommandIntent_1__pO")
-(defn BaseMusicService__m_onStartCommandIntent_1__pO [this p_intent]
+(register BaseMusicService__m_onStartCommandIntent_1__pO__xIntent (Fn [Long Long] Long) "BaseMusicService__m_onStartCommandIntent_1__pO__xIntent")
+(defn BaseMusicService__m_onStartCommandIntent_1__pO__xIntent [this p_intent]
   (let-do [l_intent 0l l_musicStrings 0l l_command 0l l_player 0l l_runnable 0l l_thread 0l jret 0l jx 0l]
     (set! l_intent p_intent)
     (ignore (jm_putF_3__hSOS (BaseMusicService__uget_logUtil this) (jgetf_START (BaseMusicService__uget_commonStrings this)) this (jgetf_ON_START_COMMAND (BaseMusicService__uget_commonStateStrings this))))
@@ -441,7 +441,7 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-; jclass MusicRunnable extends Service
+; jclass MusicRunnable extends ARunnable
 ; jfield MusicRunnable baseMusicService player intent
 ; jouter MusicRunnable BaseMusicService
 (def MusicRunnable__sinit 0l)
@@ -455,39 +455,39 @@
     (when (Long.= jx 0l)
       (do
         (set! MusicRunnable__sinit 1l)
-        (ignore (Service__clinit))
+        (ignore (ARunnable__clinit))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
 (register MusicRunnable__initFields (Fn [Long] Long) "MusicRunnable__initFields")
 (defn MusicRunnable__initFields [this]
   0l)
-(register BaseMusicService__init_3 (Fn [Long Long Long Long] Long) "BaseMusicService__init_3")
-(defn BaseMusicService__init_3 [this p_baseMusicService p_player p_intent]
+(register MusicRunnable__init_3 (Fn [Long Long Long Long] Long) "MusicRunnable__init_3")
+(defn MusicRunnable__init_3 [this p_baseMusicService p_player p_intent]
   (let-do [l_baseMusicService 0l l_player 0l l_intent 0l jret 0l jx 0l]
     (set! l_baseMusicService p_baseMusicService)
     (set! l_player p_player)
     (set! l_intent p_intent)
-    (ignore (Service__init_0 this))
+    (ignore (ARunnable__init_0 this))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (BaseMusicService__initFields this))
-        (ignore (BaseMusicService__uset_baseMusicService this l_baseMusicService))
-        (ignore (BaseMusicService__uset_player this l_player))
-        (ignore (BaseMusicService__uset_intent this l_intent))
+        (ignore (MusicRunnable__initFields this))
+        (ignore (MusicRunnable__uset_baseMusicService this l_baseMusicService))
+        (ignore (MusicRunnable__uset_player this l_player))
+        (ignore (MusicRunnable__uset_intent this l_intent))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BaseMusicService__new_3 (Fn [Long Long Long] Long) "BaseMusicService__new_3")
-(defn BaseMusicService__new_3 [p_baseMusicService p_player p_intent]
+(register MusicRunnable__new_3 (Fn [Long Long Long] Long) "MusicRunnable__new_3")
+(defn MusicRunnable__new_3 [p_baseMusicService p_player p_intent]
   (let-do [this 0l jret 0l jx 0l]
-    (ignore (BaseMusicService__clinit))
-    (set! this (jnew jcid_BaseMusicService jsize_BaseMusicService))
-    (ignore (BaseMusicService__init_3 this p_baseMusicService p_player p_intent))
+    (ignore (MusicRunnable__clinit))
+    (set! this (jnew jcid_MusicRunnable jsize_MusicRunnable))
+    (ignore (MusicRunnable__init_3 this p_baseMusicService p_player p_intent))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -497,8 +497,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BaseMusicService__m_run_0 (Fn [Long] Long) "BaseMusicService__m_run_0")
-(defn BaseMusicService__m_run_0 [this]
+(register MusicRunnable__m_run_0 (Fn [Long] Long) "MusicRunnable__m_run_0")
+(defn MusicRunnable__m_run_0 [this]
   (let-do [l_logUtil 0l l_commonStrings 0l l_commonStateStrings 0l l_e 0l jret 0l jx 0l]
     (set! l_logUtil (LogUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -523,9 +523,9 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (while (and (Long.= jx 0l) (jt (jm_isPlaying_0 (BaseMusicService__uget_player this))))
+            (while (and (Long.= jx 0l) (jt (jm_isPlaying_0 (MusicRunnable__uget_player this))) (Long.= jexc 0l))
               (do
-                (ignore (jm_putF_3__hSOS l_logUtil (jgetf_WAITING_FOR_MUSIC_TO_END (BaseMusicService__uget_baseMusicService this)) this (jgetf_ON_START_COMMAND l_commonStateStrings)))
+                (ignore (jm_putF_3__hSOS l_logUtil (jgetf_WAITING_FOR_MUSIC_TO_END (MusicRunnable__uget_baseMusicService this)) this (jgetf_ON_START_COMMAND l_commonStateStrings)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -538,7 +538,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_onStartCommandIntent_1__hO (BaseMusicService__uget_baseMusicService this) (BaseMusicService__uget_intent this)))
+                (ignore (jm_onStartCommandIntent_1__hO (MusicRunnable__uget_baseMusicService this) (MusicRunnable__uget_intent this)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

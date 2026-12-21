@@ -26,7 +26,8 @@
 (defn PartInterfaceUtil__sset_SINGLETON [v]
   (do
     (ignore (PartInterfaceUtil__clinit))
-    (set! PartInterfaceUtil__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! PartInterfaceUtil__sv_SINGLETON v))
     v))
 (register PartInterfaceUtil__clinit (Fn [] Long) "PartInterfaceUtil__clinit")
 (defn PartInterfaceUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! PartInterfaceUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! PartInterfaceUtil__sv_SINGLETON (jr_newArray 0l))
+        (let [jo1 (jr_newArray 0l)] (when (Long.= jexc 0l) (set! PartInterfaceUtil__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -26,7 +26,8 @@
 (defn PreLogUtil__sset_LABEL [v]
   (do
     (ignore (PreLogUtil__clinit))
-    (set! PreLogUtil__sv_LABEL v)
+    (when (Long.= jexc 0l)
+      (set! PreLogUtil__sv_LABEL v))
     v))
 (register PreLogUtil__clinit (Fn [] Long) "PreLogUtil__clinit")
 (defn PreLogUtil__clinit []
@@ -110,7 +111,7 @@
       (do
         (when (jt (jb (not (Long.= l_actualClassName 0l))))
           (set! l_className l_actualClassName))
-        (set! l_message (jm_get_4__hSSSO (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
+        (set! l_message (jm_get_4__hSSSO__xString_String_String_Any (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -152,7 +153,7 @@
     (set! l_className p_className)
     (set! l_functionName p_functionName)
     (set! l_exception p_exception)
-    (set! l_message (jm_get_4__hSSSO (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
+    (set! l_message (jm_get_4__hSSSO__xString_String_String_Any (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

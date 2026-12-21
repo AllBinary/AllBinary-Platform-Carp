@@ -27,7 +27,8 @@
 (defn ResourceUtil__sset_instance [v]
   (do
     (ignore (ResourceUtil__clinit))
-    (set! ResourceUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ResourceUtil__sv_instance v))
     v))
 (register ResourceUtil__clinit (Fn [] Long) "ResourceUtil__clinit")
 (defn ResourceUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ResourceUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ResourceUtil__sv_instance (ResourceUtil__new_0))
+        (let [jo1 (ResourceUtil__new_0)] (when (Long.= jexc 0l) (set! ResourceUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -119,8 +120,8 @@
     (ignore (ResourceUtil__uset_path this l_path))
     (ignore (ResourceUtil__uset_ext this l_ext))
     0l))
-(register ResourceUtil__m_setClassLoader_1__pO (Fn [Long Long] Long) "ResourceUtil__m_setClassLoader_1__pO")
-(defn ResourceUtil__m_setClassLoader_1__pO [this p_classLoader]
+(register ResourceUtil__m_setClassLoader_1__pO__xClassLoader (Fn [Long Long] Long) "ResourceUtil__m_setClassLoader_1__pO__xClassLoader")
+(defn ResourceUtil__m_setClassLoader_1__pO__xClassLoader [this p_classLoader]
   (let-do [l_classLoader 0l]
     (set! l_classLoader p_classLoader)
     0l))
@@ -136,7 +137,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_inputStream 0l)))
         (do
-          (set! l_inputStream (jm_getResourceAsStreamAtStart_2__hSI this l_resource 1l))
+          (let [jo1 (jm_getResourceAsStreamAtStart_2__hSI this l_resource 1l)] (when (Long.= jexc 0l) (set! l_inputStream jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -178,7 +179,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_getByteArray_3__hOOA (StreamUtil__s_getInstance_0) l_inputStream (ByteArrayOutputStream__new_0) l_byteArray))
+              (ignore (jm_getByteArray_3__hOOA__xInputStream_ByteArrayOutputStream_byteA (StreamUtil__s_getInstance_0) l_inputStream (ByteArrayOutputStream__new_0) l_byteArray))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -196,8 +197,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ResourceUtil__m_addResource_2__pSO (Fn [Long Long Long] Long) "ResourceUtil__m_addResource_2__pSO")
-(defn ResourceUtil__m_addResource_2__pSO [this p_resource p_value]
+(register ResourceUtil__m_addResource_2__pSO__xString_Integer (Fn [Long Long Long] Long) "ResourceUtil__m_addResource_2__pSO__xString_Integer")
+(defn ResourceUtil__m_addResource_2__pSO__xString_Integer [this p_resource p_value]
   (let-do [l_resource 0l l_value 0l]
     (set! l_resource p_resource)
     (set! l_value p_value)

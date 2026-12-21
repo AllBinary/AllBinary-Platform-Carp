@@ -27,7 +27,8 @@
 (defn BasicColorUtil__sset_instance [v]
   (do
     (ignore (BasicColorUtil__clinit))
-    (set! BasicColorUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicColorUtil__sv_instance v))
     v))
 (register BasicColorUtil__clinit (Fn [] Long) "BasicColorUtil__clinit")
 (defn BasicColorUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicColorUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicColorUtil__sv_instance (BasicColorUtil__new_0))
+        (let [jo1 (BasicColorUtil__new_0)] (when (Long.= jexc 0l) (set! BasicColorUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -126,7 +127,7 @@
     (set! l_value 0l)
     (when (jt (BasicColorUtil__uget_isAlpha this))
       (when (jt (BasicColorUtil__uget_ffOpaque this))
-        (set! l_value (BasicColorUtil__uget_ALPHA this))))
+        (let [jo1 (BasicColorUtil__uget_ALPHA this)] (when (Long.= jexc 0l) (set! l_value jo1)))))
     (set! l_value (Long.bit-or (jishl l_red 16l) l_value))
     (set! l_value (Long.bit-or (jishl l_green 8l) l_value))
     (set! l_value (Long.bit-or l_blue l_value))

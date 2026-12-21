@@ -26,7 +26,8 @@
 (defn PreLogUtil__sset_LOG_SUCCESS [v]
   (do
     (ignore (PreLogUtil__clinit))
-    (set! PreLogUtil__sv_LOG_SUCCESS v)
+    (when (Long.= jexc 0l)
+      (set! PreLogUtil__sv_LOG_SUCCESS v))
     v))
 (register PreLogUtil__clinit (Fn [] Long) "PreLogUtil__clinit")
 (defn PreLogUtil__clinit []
@@ -108,14 +109,14 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= (jr_classNameOf l_anyType) 0l))))
         (do
-          (set! l_className (jr_newString1 (jr_classNameOf l_anyType)))
+          (let [jo1 (jr_newString1 (jr_classNameOf l_anyType))] (when (Long.= jexc 0l) (set! l_className jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))))
     (when (Long.= jx 0l)
       (do
-        (set! l_message (jm_get_4__hSSSO (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
+        (set! l_message (jm_get_4__hSSSO__xString_String_String_Any (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -164,7 +165,7 @@
     (set! l_className p_className)
     (set! l_functionName p_functionName)
     (set! l_exception p_exception)
-    (set! l_message (jm_get_4__hSSSO (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
+    (set! l_message (jm_get_4__hSSSO__xString_String_String_Any (LogFormatUtil__s_getInstance_0) l_className l_functionName l_specialMessage l_exception))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

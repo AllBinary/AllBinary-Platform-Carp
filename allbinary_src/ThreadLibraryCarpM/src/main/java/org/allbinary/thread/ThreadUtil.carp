@@ -27,7 +27,8 @@
 (defn ThreadUtil__sset_instance [v]
   (do
     (ignore (ThreadUtil__clinit))
-    (set! ThreadUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ThreadUtil__sv_instance v))
     v))
 (register ThreadUtil__clinit (Fn [] Long) "ThreadUtil__clinit")
 (defn ThreadUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ThreadUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ThreadUtil__sv_instance (ThreadUtil__new_0))
+        (let [jo1 (ThreadUtil__new_0)] (when (Long.= jexc 0l) (set! ThreadUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,8 +104,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadUtil__m_isRunning_1__pO (Fn [Long Long] Long) "ThreadUtil__m_isRunning_1__pO")
-(defn ThreadUtil__m_isRunning_1__pO [this p_thread]
+(register ThreadUtil__m_isRunning_1__pO__xThread (Fn [Long Long] Long) "ThreadUtil__m_isRunning_1__pO__xThread")
+(defn ThreadUtil__m_isRunning_1__pO__xThread [this p_thread]
   (let-do [l_thread 0l jret 0l jx 0l]
     (set! l_thread p_thread)
     (if (jt (jb (and (jt (jb (not (Long.= l_thread 0l)))) (jt (jm_isAlive_0 l_thread)))))
@@ -119,11 +120,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadUtil__m_join_1__pO (Fn [Long Long] Long) "ThreadUtil__m_join_1__pO")
-(defn ThreadUtil__m_join_1__pO [this p_thread]
+(register ThreadUtil__m_join_1__pO__xThread (Fn [Long Long] Long) "ThreadUtil__m_join_1__pO__xThread")
+(defn ThreadUtil__m_join_1__pO__xThread [this p_thread]
   (let-do [l_thread 0l jret 0l jx 0l]
     (set! l_thread p_thread)
-    (when (jt (jm_isRunning_1__hO (ThreadUtil__s_getInstance_0) l_thread))
+    (when (jt (jm_isRunning_1__hO__xThread (ThreadUtil__s_getInstance_0) l_thread))
       (do
         (ignore (jm_putF_3__hSOS (ThreadUtil__uget_logUtil this) (jr_str "Waiting for Thread To Join/End") this (ThreadUtil__uget_JOIN this)))
         (when (not (Long.= jexc 0l))

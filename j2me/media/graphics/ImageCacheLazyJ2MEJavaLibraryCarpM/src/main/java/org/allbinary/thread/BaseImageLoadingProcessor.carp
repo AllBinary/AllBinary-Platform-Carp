@@ -26,7 +26,8 @@
 (defn BaseImageLoadingProcessor__sset_instance [v]
   (do
     (ignore (BaseImageLoadingProcessor__clinit))
-    (set! BaseImageLoadingProcessor__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BaseImageLoadingProcessor__sv_instance v))
     v))
 (register BaseImageLoadingProcessor__clinit (Fn [] Long) "BaseImageLoadingProcessor__clinit")
 (defn BaseImageLoadingProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! BaseImageLoadingProcessor__sinit 1l)
         (ignore (Object__clinit))
-        (set! BaseImageLoadingProcessor__sv_instance (BaseImageLoadingProcessor__new_0))
+        (let [jo1 (BaseImageLoadingProcessor__new_0)] (when (Long.= jexc 0l) (set! BaseImageLoadingProcessor__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

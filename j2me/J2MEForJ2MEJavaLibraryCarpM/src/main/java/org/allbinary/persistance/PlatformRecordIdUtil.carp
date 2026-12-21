@@ -27,7 +27,8 @@
 (defn PlatformRecordIdUtil__sset_instance [v]
   (do
     (ignore (PlatformRecordIdUtil__clinit))
-    (set! PlatformRecordIdUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PlatformRecordIdUtil__sv_instance v))
     v))
 (register PlatformRecordIdUtil__clinit (Fn [] Long) "PlatformRecordIdUtil__clinit")
 (defn PlatformRecordIdUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PlatformRecordIdUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! PlatformRecordIdUtil__sv_instance (PlatformRecordIdUtil__new_0))
+        (let [jo1 (PlatformRecordIdUtil__new_0)] (when (Long.= jexc 0l) (set! PlatformRecordIdUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PlatformRecordIdUtil__m_getRecordId_2__pOS (Fn [Long Long Long] Long) "PlatformRecordIdUtil__m_getRecordId_2__pOS")
-(defn PlatformRecordIdUtil__m_getRecordId_2__pOS [this p_abeClientInformation p_baseRecordId]
+(register PlatformRecordIdUtil__m_getRecordId_2__pOS__xAbeClientInformationInterface_String (Fn [Long Long Long] Long) "PlatformRecordIdUtil__m_getRecordId_2__pOS__xAbeClientInformationInterface_String")
+(defn PlatformRecordIdUtil__m_getRecordId_2__pOS__xAbeClientInformationInterface_String [this p_abeClientInformation p_baseRecordId]
   (let-do [l_abeClientInformation 0l l_baseRecordId 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_baseRecordId p_baseRecordId)

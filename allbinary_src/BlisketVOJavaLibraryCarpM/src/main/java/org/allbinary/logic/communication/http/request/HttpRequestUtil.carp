@@ -26,7 +26,8 @@
 (defn HttpRequestUtil__sset_instance [v]
   (do
     (ignore (HttpRequestUtil__clinit))
-    (set! HttpRequestUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! HttpRequestUtil__sv_instance v))
     v))
 (register HttpRequestUtil__clinit (Fn [] Long) "HttpRequestUtil__clinit")
 (defn HttpRequestUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! HttpRequestUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! HttpRequestUtil__sv_instance (HttpRequestUtil__new_0))
+        (let [jo1 (HttpRequestUtil__new_0)] (when (Long.= jexc 0l) (set! HttpRequestUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -98,7 +99,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.< l_beginIndex 0l)))
         (do
-          (set! l_beginIndex (jm_lastIndexOf_1__hS l_requestPath (jr_str "\\")))
+          (let [jo1 (jm_lastIndexOf_1__hS l_requestPath (jr_str "\\"))] (when (Long.= jexc 0l) (set! l_beginIndex jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

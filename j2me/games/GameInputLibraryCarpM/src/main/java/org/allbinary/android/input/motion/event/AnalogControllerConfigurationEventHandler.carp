@@ -27,7 +27,8 @@
 (defn AnalogControllerConfigurationEventHandler__sset_instance [v]
   (do
     (ignore (AnalogControllerConfigurationEventHandler__clinit))
-    (set! AnalogControllerConfigurationEventHandler__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AnalogControllerConfigurationEventHandler__sv_instance v))
     v))
 (register AnalogControllerConfigurationEventHandler__clinit (Fn [] Long) "AnalogControllerConfigurationEventHandler__clinit")
 (defn AnalogControllerConfigurationEventHandler__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AnalogControllerConfigurationEventHandler__sinit 1l)
         (ignore (BasicEventHandler__clinit))
-        (set! AnalogControllerConfigurationEventHandler__sv_instance (AnalogControllerConfigurationEventHandler__new_0))
+        (let [jo1 (AnalogControllerConfigurationEventHandler__new_0)] (when (Long.= jexc 0l) (set! AnalogControllerConfigurationEventHandler__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,13 +98,13 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register AnalogControllerConfigurationEventHandler__m_addListener_1__pO (Fn [Long Long] Long) "AnalogControllerConfigurationEventHandler__m_addListener_1__pO")
-(defn AnalogControllerConfigurationEventHandler__m_addListener_1__pO [this p_analogControllerConfigurationEventListenerInterface]
+(register AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface (Fn [Long Long] Long) "AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface")
+(defn AnalogControllerConfigurationEventHandler__m_addListener_1__pO__xAnalogControllerConfigurationEventListenerInterface [this p_analogControllerConfigurationEventListenerInterface]
   (let-do [l_analogControllerConfigurationEventListenerInterface 0l jret 0l jx 0l]
     (set! l_analogControllerConfigurationEventListenerInterface p_analogControllerConfigurationEventListenerInterface)
-    (when (jt (jnot (jm_contains_1__hO (AnalogControllerConfigurationEventHandler__uget_list this) l_analogControllerConfigurationEventListenerInterface)))
+    (when (jt (jnot (jm_contains_1__hO__xAnalogControllerConfigurationEventListenerInterface (AnalogControllerConfigurationEventHandler__uget_list this) l_analogControllerConfigurationEventListenerInterface)))
       (do
-        (ignore (jm_add_1__hO (AnalogControllerConfigurationEventHandler__uget_list this) l_analogControllerConfigurationEventListenerInterface))
+        (ignore (jm_add_1__hO__xAnalogControllerConfigurationEventListenerInterface (AnalogControllerConfigurationEventHandler__uget_list this) l_analogControllerConfigurationEventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -133,18 +134,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AnalogControllerConfigurationEventHandler__m_removeListener_1__pO (Fn [Long Long] Long) "AnalogControllerConfigurationEventHandler__m_removeListener_1__pO")
-(defn AnalogControllerConfigurationEventHandler__m_removeListener_1__pO [this p_eventListenerInterface]
+(register AnalogControllerConfigurationEventHandler__m_removeListener_1__pO__xEventListenerInterface (Fn [Long Long] Long) "AnalogControllerConfigurationEventHandler__m_removeListener_1__pO__xEventListenerInterface")
+(defn AnalogControllerConfigurationEventHandler__m_removeListener_1__pO__xEventListenerInterface [this p_eventListenerInterface]
   (let-do [l_eventListenerInterface 0l jret 0l jx 0l]
     (set! l_eventListenerInterface p_eventListenerInterface)
-    (ignore (jm_remove_1__hO (AnalogControllerConfigurationEventHandler__uget_list this) l_eventListenerInterface))
+    (ignore (jm_remove_1__hO__xEventListenerInterface (AnalogControllerConfigurationEventHandler__uget_list this) l_eventListenerInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (BasicEventHandler__m_removeListener_1__hO this l_eventListenerInterface))
+        (ignore (BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface this l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -154,8 +155,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO (Fn [Long Long] Long) "AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO")
-(defn AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO [this p_eventObject]
+(register AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject")
+(defn AnalogControllerConfigurationEventHandler__m_fireEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l l_index 0l jfirst_N67668 false l_playerGameInput 0l l_e 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (set! l_index (jm_size_0 (AnalogControllerConfigurationEventHandler__uget_list this)))
@@ -174,7 +175,7 @@
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_onAnalogControllerConfigurationEvent_1__hO l_playerGameInput l_eventObject))
+                    (ignore (jm_onAnalogControllerConfigurationEvent_1__hO__xAnalogControllerConfigurationEvent l_playerGameInput l_eventObject))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -197,7 +198,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (BasicEventHandler__m_fireEvent_1__hO this l_eventObject))
+        (ignore (BasicEventHandler__m_fireEvent_1__hO__xAllBinaryEventObject this l_eventObject))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -207,13 +208,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AnalogControllerConfigurationEventHandler__m_process_2__pOO (Fn [Long Long Long] Long) "AnalogControllerConfigurationEventHandler__m_process_2__pOO")
-(defn AnalogControllerConfigurationEventHandler__m_process_2__pOO [this p_eventObject p_eventListenerInterface]
+(register AnalogControllerConfigurationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface (Fn [Long Long Long] Long) "AnalogControllerConfigurationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface")
+(defn AnalogControllerConfigurationEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface [this p_eventObject p_eventListenerInterface]
   (let-do [l_eventObject 0l l_eventListenerInterface 0l l_analogControllerConfigurationEventListenerInterface 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (set! l_eventListenerInterface p_eventListenerInterface)
     (set! l_analogControllerConfigurationEventListenerInterface l_eventListenerInterface)
-    (ignore (jm_onAnalogControllerConfigurationEvent_1__hO l_analogControllerConfigurationEventListenerInterface l_eventObject))
+    (ignore (jm_onAnalogControllerConfigurationEvent_1__hO__xAnalogControllerConfigurationEvent l_analogControllerConfigurationEventListenerInterface l_eventObject))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

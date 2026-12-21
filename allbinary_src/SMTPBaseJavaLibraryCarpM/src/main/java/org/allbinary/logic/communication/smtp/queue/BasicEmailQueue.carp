@@ -27,7 +27,8 @@
 (defn BasicEmailQueue__sset_instance [v]
   (do
     (ignore (BasicEmailQueue__clinit))
-    (set! BasicEmailQueue__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicEmailQueue__sv_instance v))
     v))
 (def BasicEmailQueue__sv_basicEmailQueue 0l)
 (register BasicEmailQueue__sget_basicEmailQueue (Fn [] Long) "BasicEmailQueue__sget_basicEmailQueue")
@@ -39,7 +40,8 @@
 (defn BasicEmailQueue__sset_basicEmailQueue [v]
   (do
     (ignore (BasicEmailQueue__clinit))
-    (set! BasicEmailQueue__sv_basicEmailQueue v)
+    (when (Long.= jexc 0l)
+      (set! BasicEmailQueue__sv_basicEmailQueue v))
     v))
 (register BasicEmailQueue__clinit (Fn [] Long) "BasicEmailQueue__clinit")
 (defn BasicEmailQueue__clinit []
@@ -52,7 +54,7 @@
       (do
         (set! BasicEmailQueue__sinit 1l)
         (ignore (BasicQueue__clinit))
-        (set! BasicEmailQueue__sv_instance (BasicEmailQueue__new_0))
+        (let [jo1 (BasicEmailQueue__new_0)] (when (Long.= jexc 0l) (set! BasicEmailQueue__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -118,18 +120,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicEmailQueue__m_offer_1__pO (Fn [Long Long] Long) "BasicEmailQueue__m_offer_1__pO")
-(defn BasicEmailQueue__m_offer_1__pO [this p_emailInterface]
+(register BasicEmailQueue__m_offer_1__pO__xEmailInterface (Fn [Long Long] Long) "BasicEmailQueue__m_offer_1__pO__xEmailInterface")
+(defn BasicEmailQueue__m_offer_1__pO__xEmailInterface [this p_emailInterface]
   (let-do [l_emailInterface 0l jret 0l jx 0l]
     (set! l_emailInterface p_emailInterface)
-    (ignore (jm_offer_1__hO this l_emailInterface))
+    (ignore (jm_offer_1__hO__xAny this l_emailInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_post_1__hO this l_emailInterface))
+        (ignore (jm_post_1__hO__xEmailInterface this l_emailInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -143,11 +145,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicEmailQueue__m_remove_1__pO (Fn [Long Long] Long) "BasicEmailQueue__m_remove_1__pO")
-(defn BasicEmailQueue__m_remove_1__pO [this p_emailInterface]
+(register BasicEmailQueue__m_remove_1__pO__xEmailInterface (Fn [Long Long] Long) "BasicEmailQueue__m_remove_1__pO__xEmailInterface")
+(defn BasicEmailQueue__m_remove_1__pO__xEmailInterface [this p_emailInterface]
   (let-do [l_emailInterface 0l jret 0l jx 0l]
     (set! l_emailInterface p_emailInterface)
-    (ignore (jm_remove_1__hO this l_emailInterface))
+    (ignore (jm_remove_1__hO__xAny this l_emailInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -167,13 +169,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicEmailQueue__m_post_1__pO (Fn [Long Long] Long) "BasicEmailQueue__m_post_1__pO")
-(defn BasicEmailQueue__m_post_1__pO [this p_emailInterface]
+(register BasicEmailQueue__m_post_1__pO__xEmailInterface (Fn [Long Long] Long) "BasicEmailQueue__m_post_1__pO__xEmailInterface")
+(defn BasicEmailQueue__m_post_1__pO__xEmailInterface [this p_emailInterface]
   (let-do [l_emailInterface 0l jret 0l jx 0l]
     (set! l_emailInterface p_emailInterface)
-    (when (jt (jm_send_1__hO this l_emailInterface))
+    (when (jt (jm_send_1__hO__xEmailInterface this l_emailInterface))
       (do
-        (ignore (jm_remove_1__hO this l_emailInterface))
+        (ignore (jm_remove_1__hO__xEmailInterface this l_emailInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -192,7 +194,7 @@
     jret))
 (register BasicEmailQueue__m_processAllUnsent_0 (Fn [Long] Long) "BasicEmailQueue__m_processAllUnsent_0")
 (defn BasicEmailQueue__m_processAllUnsent_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N69105 false l_emailInterface 0l jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N69207 false l_emailInterface 0l jret 0l jx 0l]
     (set! l_size (jm_size_0 (BasicEmailQueue__uget_queueVector this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -201,12 +203,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69105 true)
+        (set! jfirst_N69207 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69105)
+            (when (not jfirst_N69207)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69105 false)
+            (set! jfirst_N69207 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -215,9 +217,9 @@
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (when (jt (jm_send_1__hO this l_emailInterface))
+              (when (jt (jm_send_1__hO__xEmailInterface this l_emailInterface))
                 (do
-                  (ignore (jm_remove_1__hO this l_emailInterface))
+                  (ignore (jm_remove_1__hO__xEmailInterface this l_emailInterface))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -235,8 +237,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicEmailQueue__m_send_1__pO (Fn [Long Long] Long) "BasicEmailQueue__m_send_1__pO")
-(defn BasicEmailQueue__m_send_1__pO [this p_emailInterface]
+(register BasicEmailQueue__m_send_1__pO__xEmailInterface (Fn [Long Long] Long) "BasicEmailQueue__m_send_1__pO__xEmailInterface")
+(defn BasicEmailQueue__m_send_1__pO__xEmailInterface [this p_emailInterface]
   (let-do [l_emailInterface 0l l_e 0l jret 0l jx 0l]
     (set! l_emailInterface p_emailInterface)
     (while (Long.= jx 0l)

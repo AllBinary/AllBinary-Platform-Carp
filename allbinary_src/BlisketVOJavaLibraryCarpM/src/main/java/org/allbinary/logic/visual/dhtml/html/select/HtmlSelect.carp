@@ -176,7 +176,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (while (and (Long.= jx 0l) (jt (jm_hasNext_0 l_lineReader)))
+            (while (and (Long.= jx 0l) (jt (jm_hasNext_0 l_lineReader)) (Long.= jexc 0l))
               (do
                 (set! l_option (jm_next_0 l_lineReader))
                 (when (not (Long.= jexc 0l))
@@ -235,7 +235,7 @@
     0l))
 (register HtmlSelect__m_getOptions_0 (Fn [Long] Long) "HtmlSelect__m_getOptions_0")
 (defn HtmlSelect__m_getOptions_0 [this]
-  (let-do [l_stringUtil 0l l_result 0l l_optionsArray 0l l_optionsSize 0l l_i 0l jfirst_N70350 false l_value 0l jret 0l jx 0l]
+  (let-do [l_stringUtil 0l l_result 0l l_optionsArray 0l l_optionsSize 0l l_i 0l jfirst_N70364 false l_value 0l jret 0l jx 0l]
     (set! l_stringUtil (StringUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -253,12 +253,12 @@
       (do
         (set! l_optionsSize (jr_alen l_optionsArray))
         (set! l_i 0l)
-        (set! jfirst_N70350 true)
+        (set! jfirst_N70364 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70350)
+            (when (not jfirst_N70364)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N70350 false)
+            (set! jfirst_N70364 false)
             (when (not (jt (jb (Long.< l_i l_optionsSize))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -269,10 +269,10 @@
             (when (Long.= jx 0l)
               (when (jt (jb (and (jt (jb (not (Long.= l_value 0l)))) (jt (jb (not (Long.= (jm_compareTo_1__hS l_value (jgetf_EMPTY_STRING l_stringUtil)) 0l)))))))
                 (do
-                  (set! l_result (jr_concat l_result (HtmlSelect__uget_STARTOPTION this)))
-                  (set! l_result (jr_concat l_result (HtmlSelect__uget_END this)))
+                  (let [jo1 (jr_concat l_result (HtmlSelect__uget_STARTOPTION this))] (when (Long.= jexc 0l) (set! l_result jo1)))
+                  (let [jo2 (jr_concat l_result (HtmlSelect__uget_END this))] (when (Long.= jexc 0l) (set! l_result jo2)))
                   (set! l_result (jr_concat l_result l_value))
-                  (set! l_result (jr_concat l_result (HtmlSelect__uget_ENDOPTION this))))))))
+                  (let [jo3 (jr_concat l_result (HtmlSelect__uget_ENDOPTION this))] (when (Long.= jexc 0l) (set! l_result jo3))))))))
         (when (Long.= jx 2l) (set! jx 0l))
         (when (not (Long.= jexc 0l))
           (do
@@ -289,7 +289,7 @@
     jret))
 (register HtmlSelect__m_toString_0 (Fn [Long] Long) "HtmlSelect__m_toString_0")
 (defn HtmlSelect__m_toString_0 [this]
-  (let-do [l_stringUtil 0l l_result 0l l_attributeKeys 0l l_attributeSize 0l l_i 0l jfirst_N71111 false l_key 0l l_value 0l jret 0l jx 0l]
+  (let-do [l_stringUtil 0l l_result 0l l_attributeKeys 0l l_attributeSize 0l l_i 0l jfirst_N71125 false l_key 0l l_value 0l jret 0l jx 0l]
     (set! l_stringUtil (StringUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -306,21 +306,21 @@
     (when (Long.= jx 0l)
       (do
         (set! l_attributeSize (jr_alen l_attributeKeys))
-        (set! l_result (HtmlSelect__uget_before this))
-        (set! l_result (jr_concat l_result (HtmlSelect__uget_STARTSELECT this)))
-        (set! l_result (jr_concat l_result (HtmlSelect__uget_NAME this)))
-        (set! l_result (jr_concat l_result (HtmlSelect__uget_name this)))
+        (let [jo1 (HtmlSelect__uget_before this)] (when (Long.= jexc 0l) (set! l_result jo1)))
+        (let [jo2 (jr_concat l_result (HtmlSelect__uget_STARTSELECT this))] (when (Long.= jexc 0l) (set! l_result jo2)))
+        (let [jo3 (jr_concat l_result (HtmlSelect__uget_NAME this))] (when (Long.= jexc 0l) (set! l_result jo3)))
+        (let [jo4 (jr_concat l_result (HtmlSelect__uget_name this))] (when (Long.= jexc 0l) (set! l_result jo4)))
         (set! l_result (jr_concat l_result (jr_str "\" ")))
-        (set! l_result (jr_concat l_result (HtmlSelect__uget_SIZE this)))
-        (set! l_result (jr_concat l_result (HtmlSelect__uget_size this)))
+        (let [jo5 (jr_concat l_result (HtmlSelect__uget_SIZE this))] (when (Long.= jexc 0l) (set! l_result jo5)))
+        (let [jo6 (jr_concat l_result (HtmlSelect__uget_size this))] (when (Long.= jexc 0l) (set! l_result jo6)))
         (set! l_result (jr_concat l_result (jr_str "\" ")))
         (set! l_i 0l)
-        (set! jfirst_N71111 true)
+        (set! jfirst_N71125 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71111)
+            (when (not jfirst_N71125)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N71111 false)
+            (set! jfirst_N71125 false)
             (when (not (jt (jb (Long.< l_i l_attributeSize))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -348,17 +348,17 @@
     (when (Long.= jx 0l)
       (do
         (when (jt (jm_isMultiple_0 this))
-          (set! l_result (jr_concat l_result (jr_concat (jr_concat (jr_str " ") (HtmlSelect__uget_multiple this)) (jr_str " ")))))
-        (set! l_result (jr_concat l_result (HtmlSelect__uget_END this)))
-        (set! l_result (jr_concat l_result (jr_strOf (jm_getOptions_0 this))))
+          (let [jo7 (jr_concat l_result (jr_concat (jr_concat (jr_str " ") (HtmlSelect__uget_multiple this)) (jr_str " ")))] (when (Long.= jexc 0l) (set! l_result jo7))))
+        (let [jo8 (jr_concat l_result (HtmlSelect__uget_END this))] (when (Long.= jexc 0l) (set! l_result jo8)))
+        (let [jo9 (jr_concat l_result (jm_getOptions_0 this))] (when (Long.= jexc 0l) (set! l_result jo9)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_result (jr_concat l_result (HtmlSelect__uget_ENDSELECT this)))
-        (set! l_result (jr_concat l_result (HtmlSelect__uget_after this)))
+        (let [jo10 (jr_concat l_result (HtmlSelect__uget_ENDSELECT this))] (when (Long.= jexc 0l) (set! l_result jo10)))
+        (let [jo11 (jr_concat l_result (HtmlSelect__uget_after this))] (when (Long.= jexc 0l) (set! l_result jo11)))
         (set! jret l_result)
         (set! jx 1l)))
     (when (Long.= jx 0l)

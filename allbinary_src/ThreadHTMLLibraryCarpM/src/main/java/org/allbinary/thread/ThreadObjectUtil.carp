@@ -13,7 +13,8 @@
 (defn ThreadObjectUtil__sset_instance [v]
   (do
     (ignore (ThreadObjectUtil__clinit))
-    (set! ThreadObjectUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ThreadObjectUtil__sv_instance v))
     v))
 (register ThreadObjectUtil__clinit (Fn [] Long) "ThreadObjectUtil__clinit")
 (defn ThreadObjectUtil__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! ThreadObjectUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ThreadObjectUtil__sv_instance (ThreadObjectUtil__new_0))
+        (let [jo1 (ThreadObjectUtil__new_0)] (when (Long.= jexc 0l) (set! ThreadObjectUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -82,24 +83,24 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ThreadObjectUtil__m_notifyObject_1__pO (Fn [Long Long] Long) "ThreadObjectUtil__m_notifyObject_1__pO")
-(defn ThreadObjectUtil__m_notifyObject_1__pO [this p_anyType]
+(register ThreadObjectUtil__m_notifyObject_1__pO__xAny (Fn [Long Long] Long) "ThreadObjectUtil__m_notifyObject_1__pO__xAny")
+(defn ThreadObjectUtil__m_notifyObject_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l]
     (set! l_anyType p_anyType)
     0l))
-(register ThreadObjectUtil__m_waitObject_1__pO (Fn [Long Long] Long) "ThreadObjectUtil__m_waitObject_1__pO")
-(defn ThreadObjectUtil__m_waitObject_1__pO [this p_anyType]
+(register ThreadObjectUtil__m_waitObject_1__pO__xAny (Fn [Long Long] Long) "ThreadObjectUtil__m_waitObject_1__pO__xAny")
+(defn ThreadObjectUtil__m_waitObject_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l]
     (set! l_anyType p_anyType)
     0l))
-(register ThreadObjectUtil__m_waitObjectFor_2__pOL (Fn [Long Long Long] Long) "ThreadObjectUtil__m_waitObjectFor_2__pOL")
-(defn ThreadObjectUtil__m_waitObjectFor_2__pOL [this p_anyType p_delay]
+(register ThreadObjectUtil__m_waitObjectFor_2__pOL__xAny_long (Fn [Long Long Long] Long) "ThreadObjectUtil__m_waitObjectFor_2__pOL__xAny_long")
+(defn ThreadObjectUtil__m_waitObjectFor_2__pOL__xAny_long [this p_anyType p_delay]
   (let-do [l_anyType 0l l_delay 0l]
     (set! l_anyType p_anyType)
     (set! l_delay p_delay)
     0l))
-(register ThreadObjectUtil__m_processThread_1__pO (Fn [Long Long] Long) "ThreadObjectUtil__m_processThread_1__pO")
-(defn ThreadObjectUtil__m_processThread_1__pO [this p_runnable]
+(register ThreadObjectUtil__m_processThread_1__pO__xRunnable (Fn [Long Long] Long) "ThreadObjectUtil__m_processThread_1__pO__xRunnable")
+(defn ThreadObjectUtil__m_processThread_1__pO__xRunnable [this p_runnable]
   (let-do [l_runnable 0l jret 0l jx 0l]
     (set! l_runnable p_runnable)
     (ignore (jm_run_0 l_runnable))

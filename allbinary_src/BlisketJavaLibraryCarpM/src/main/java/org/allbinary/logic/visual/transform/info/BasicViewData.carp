@@ -27,7 +27,8 @@
 (defn BasicViewData__sset_instance [v]
   (do
     (ignore (BasicViewData__clinit))
-    (set! BasicViewData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicViewData__sv_instance v))
     v))
 (register BasicViewData__clinit (Fn [] Long) "BasicViewData__clinit")
 (defn BasicViewData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicViewData__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicViewData__sv_instance (BasicViewData__new_0))
+        (let [jo1 (BasicViewData__new_0)] (when (Long.= jexc 0l) (set! BasicViewData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

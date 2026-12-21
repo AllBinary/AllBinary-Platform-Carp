@@ -122,8 +122,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register AndroidGameStatistics__m_initView_1__pO (Fn [Long Long] Long) "AndroidGameStatistics__m_initView_1__pO")
-(defn AndroidGameStatistics__m_initView_1__pO [this p_view]
+(register AndroidGameStatistics__m_initView_1__pO__xView (Fn [Long Long] Long) "AndroidGameStatistics__m_initView_1__pO__xView")
+(defn AndroidGameStatistics__m_initView_1__pO__xView [this p_view]
   (let-do [l_view 0l jret 0l jx 0l]
     (set! l_view p_view)
     (ignore (BaseGameStatistics__m_init_0 this))
@@ -200,7 +200,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_totalTime (jldiv l_totalTime 10000l))
+        (let [jo1 (jldiv l_totalTime 10000l)] (when (Long.= jexc 0l) (set! l_totalTime jo1)))
         (ignore (jr_aset (AndroidGameStatistics__uget_ANDROID_STRING_ARRAY this) 10l (AndroidGameStatistics__uget_TOTAL_ONDRAWS this)))
         (when (not (Long.= jexc 0l))
           (do
@@ -246,7 +246,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_totalTime (jldiv l_totalTime 1000l))
+        (let [jo1 (jldiv l_totalTime 1000l)] (when (Long.= jexc 0l) (set! l_totalTime jo1)))
         (if (jt (jb (Long.> l_totalTime 0l)))
           (do
             (set! l_stringBuffer (StringMaker__new_0))

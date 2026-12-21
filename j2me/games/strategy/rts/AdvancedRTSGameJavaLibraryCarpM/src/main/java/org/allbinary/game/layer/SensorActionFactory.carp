@@ -27,7 +27,8 @@
 (defn SensorActionFactory__sset_instance [v]
   (do
     (ignore (SensorActionFactory__clinit))
-    (set! SensorActionFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SensorActionFactory__sv_instance v))
     v))
 (register SensorActionFactory__clinit (Fn [] Long) "SensorActionFactory__clinit")
 (defn SensorActionFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SensorActionFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! SensorActionFactory__sv_instance (SensorActionFactory__new_0))
+        (let [jo1 (SensorActionFactory__new_0)] (when (Long.= jexc 0l) (set! SensorActionFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -26,7 +26,8 @@
 (defn LogConfigTypes__sset_JSP_ERROR_NO_FUNCTION [v]
   (do
     (ignore (LogConfigTypes__clinit))
-    (set! LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION v)
+    (when (Long.= jexc 0l)
+      (set! LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION v))
     v))
 (def LogConfigTypes__sv_LOGGING 0l)
 (register LogConfigTypes__sget_LOGGING (Fn [] Long) "LogConfigTypes__sget_LOGGING")
@@ -38,7 +39,8 @@
 (defn LogConfigTypes__sset_LOGGING [v]
   (do
     (ignore (LogConfigTypes__clinit))
-    (set! LogConfigTypes__sv_LOGGING v)
+    (when (Long.= jexc 0l)
+      (set! LogConfigTypes__sv_LOGGING v))
     v))
 (register LogConfigTypes__clinit (Fn [] Long) "LogConfigTypes__clinit")
 (defn LogConfigTypes__clinit []
@@ -52,7 +54,7 @@
         (set! LogConfigTypes__sinit 1l)
         (ignore (Object__clinit))
         (set! LogConfigTypes__sv_JSP_ERROR_NO_FUNCTION (jr_str "in JSP Not In Function"))
-        (set! LogConfigTypes__sv_LOGGING (BasicArrayListD__new_0))
+        (let [jo1 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! LogConfigTypes__sv_LOGGING jo1)))
         (ignore (LogConfigTypes__s_init_0))
         (when (not (Long.= jexc 0l))
           (do
@@ -131,7 +133,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_addAllList_1__hO (LogConfigTypes__sget_LOGGING) l_logConfigTypeVector))
+            (ignore (jm_addAllList_1__hO__xBasicArrayList (LogConfigTypes__sget_LOGGING) l_logConfigTypeVector))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -163,7 +165,7 @@
     jret))
 (register LogConfigTypes__s_getInstance_1__pO (Fn [Long] Long) "LogConfigTypes__s_getInstance_1__pO")
 (defn LogConfigTypes__s_getInstance_1__pO [p_node]
-  (let-do [l_node 0l l_nameValueNode 0l l_name 0l l_descriptionValueNode 0l l_description 0l l_availableLogConfigTypes 0l l_size 0l l_logConfigType 0l l_index 0l jfirst_N69269 false jret 0l jx 0l]
+  (let-do [l_node 0l l_nameValueNode 0l l_name 0l l_descriptionValueNode 0l l_description 0l l_availableLogConfigTypes 0l l_size 0l l_logConfigType 0l l_index 0l jfirst_N70397 false jret 0l jx 0l]
     (ignore (LogConfigTypes__clinit))
     (set! l_node p_node)
     (set! l_nameValueNode (DomSearchHelper__s_getNode_2__hSU (jgetf_NAME (LogConfigTypeData__s_getInstance_0)) (jm_getChildNodes_0 l_node)))
@@ -173,7 +175,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_name (DomNodeHelper__s_getTextNodeValue_1__hO l_nameValueNode))
+        (set! l_name (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_nameValueNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -188,7 +190,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_descriptionValueNode 0l))))
         (do
-          (set! l_description (DomNodeHelper__s_getTextNodeValue_1__hO l_descriptionValueNode))
+          (set! l_description (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_descriptionValueNode))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -205,17 +207,17 @@
       (do
         (set! l_logConfigType 0l)
         (set! l_index 0l)
-        (set! jfirst_N69269 true)
+        (set! jfirst_N70397 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69269)
+            (when (not jfirst_N70397)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69269 false)
+            (set! jfirst_N70397 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_logConfigType (jm_get_1__hI l_availableLogConfigTypes l_index))
+                (let [jo1 (jm_get_1__hI l_availableLogConfigTypes l_index)] (when (Long.= jexc 0l) (set! l_logConfigType jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

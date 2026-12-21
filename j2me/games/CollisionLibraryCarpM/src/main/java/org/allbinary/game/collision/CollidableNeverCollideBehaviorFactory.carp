@@ -27,7 +27,8 @@
 (defn CollidableNeverCollideBehaviorFactory__sset_instanceC [v]
   (do
     (ignore (CollidableNeverCollideBehaviorFactory__clinit))
-    (set! CollidableNeverCollideBehaviorFactory__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! CollidableNeverCollideBehaviorFactory__sv_instanceC v))
     v))
 (register CollidableNeverCollideBehaviorFactory__clinit (Fn [] Long) "CollidableNeverCollideBehaviorFactory__clinit")
 (defn CollidableNeverCollideBehaviorFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CollidableNeverCollideBehaviorFactory__sinit 1l)
         (ignore (CollidableBaseBehaviorFactory__clinit))
-        (set! CollidableNeverCollideBehaviorFactory__sv_instanceC (CollidableNeverCollideBehaviorFactory__new_0))
+        (let [jo1 (CollidableNeverCollideBehaviorFactory__new_0)] (when (Long.= jexc 0l) (set! CollidableNeverCollideBehaviorFactory__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

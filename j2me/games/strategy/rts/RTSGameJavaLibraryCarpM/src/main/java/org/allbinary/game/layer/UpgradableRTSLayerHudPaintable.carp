@@ -27,7 +27,8 @@
 (defn UpgradableRTSLayerHudPaintable__sset_instance [v]
   (do
     (ignore (UpgradableRTSLayerHudPaintable__clinit))
-    (set! UpgradableRTSLayerHudPaintable__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! UpgradableRTSLayerHudPaintable__sv_instance v))
     v))
 (register UpgradableRTSLayerHudPaintable__clinit (Fn [] Long) "UpgradableRTSLayerHudPaintable__clinit")
 (defn UpgradableRTSLayerHudPaintable__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! UpgradableRTSLayerHudPaintable__sinit 1l)
         (ignore (SelectionHudPaintable__clinit))
-        (set! UpgradableRTSLayerHudPaintable__sv_instance (UpgradableRTSLayerHudPaintable__new_0))
+        (let [jo1 (UpgradableRTSLayerHudPaintable__new_0)] (when (Long.= jexc 0l) (set! UpgradableRTSLayerHudPaintable__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,11 +112,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register UpgradableRTSLayerHudPaintable__m_updateMeasurement_1__pO (Fn [Long Long] Long) "UpgradableRTSLayerHudPaintable__m_updateMeasurement_1__pO")
-(defn UpgradableRTSLayerHudPaintable__m_updateMeasurement_1__pO [this p_graphics]
+(register UpgradableRTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "UpgradableRTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics")
+(defn UpgradableRTSLayerHudPaintable__m_updateMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_font 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (SelectionHudPaintable__m_updateMeasurement_1__hO this l_graphics))
+    (ignore (SelectionHudPaintable__m_updateMeasurement_1__hO__xGraphics this l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -136,7 +137,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (UpgradableRTSLayerHudPaintable__uset_charWidth this (MyFontProcessor__s_defaultCharWidth_1__hO l_font)))
+        (ignore (UpgradableRTSLayerHudPaintable__uset_charWidth this (MyFontProcessor__s_defaultCharWidth_1__hO__xFont l_font)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -200,7 +201,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_update_1__hO (UpgradableRTSLayerHudPaintable__uget_rtsLayerCompositePaintableLateInit this) l_rtsLayer))
+        (ignore (jm_update_1__hO__xRTSLayer (UpgradableRTSLayerHudPaintable__uget_rtsLayerCompositePaintableLateInit this) l_rtsLayer))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -263,25 +264,25 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UpgradableRTSLayerHudPaintable__m_paint_1__pO (Fn [Long Long] Long) "UpgradableRTSLayerHudPaintable__m_paint_1__pO")
-(defn UpgradableRTSLayerHudPaintable__m_paint_1__pO [this p_graphics]
+(register UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics")
+(defn UpgradableRTSLayerHudPaintable__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (SelectionHudPaintable__m_paint_1__hO this l_graphics))
+    (ignore (SelectionHudPaintable__m_paint_1__hO__xGraphics this l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (UpgradableRTSLayerHudPaintable__uget_rtsLayerCompositePaintableLateInit this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (UpgradableRTSLayerHudPaintable__uget_rtsLayerCompositePaintableLateInit this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawChars_6__hAIIUII l_graphics (UpgradableRTSLayerHudPaintable__uget_percentCompleteArray this) 0l (UpgradableRTSLayerHudPaintable__uget_currentTotalDigits this) (ji (Long.+ (UpgradableRTSLayerHudPaintable__uget_imageX this) (UpgradableRTSLayerHudPaintable__uget_percentCompleteX this))) (UpgradableRTSLayerHudPaintable__uget_costY this) 0l))
+        (ignore (jm_drawChars_6__hAIIIII l_graphics (UpgradableRTSLayerHudPaintable__uget_percentCompleteArray this) 0l (UpgradableRTSLayerHudPaintable__uget_currentTotalDigits this) (ji (Long.+ (UpgradableRTSLayerHudPaintable__uget_imageX this) (UpgradableRTSLayerHudPaintable__uget_percentCompleteX this))) (UpgradableRTSLayerHudPaintable__uget_costY this) 0l))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -295,7 +296,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paintXY_3__hOUU (jm_getAnimationInterface_0 this) l_graphics (UpgradableRTSLayerHudPaintable__uget_imageX this) (UpgradableRTSLayerHudPaintable__uget_y this)))
+        (ignore (jm_paintXY_3__hOII__xGraphics_int_int (jm_getAnimationInterface_0 this) l_graphics (UpgradableRTSLayerHudPaintable__uget_imageX this) (UpgradableRTSLayerHudPaintable__uget_y this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -305,8 +306,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UpgradableRTSLayerHudPaintable__m_setRtsLayer_1__pO (Fn [Long Long] Long) "UpgradableRTSLayerHudPaintable__m_setRtsLayer_1__pO")
-(defn UpgradableRTSLayerHudPaintable__m_setRtsLayer_1__pO [this p_rtsLayer]
+(register UpgradableRTSLayerHudPaintable__m_setRtsLayer_1__pO__xRTSLayer (Fn [Long Long] Long) "UpgradableRTSLayerHudPaintable__m_setRtsLayer_1__pO__xRTSLayer")
+(defn UpgradableRTSLayerHudPaintable__m_setRtsLayer_1__pO__xRTSLayer [this p_rtsLayer]
   (let-do [l_rtsLayer 0l]
     (set! l_rtsLayer p_rtsLayer)
     (ignore (UpgradableRTSLayerHudPaintable__uset_rtsLayer this l_rtsLayer))

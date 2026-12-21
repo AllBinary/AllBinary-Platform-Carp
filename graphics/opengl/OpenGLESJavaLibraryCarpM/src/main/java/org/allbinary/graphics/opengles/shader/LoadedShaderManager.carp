@@ -26,7 +26,8 @@
 (defn LoadedShaderManager__sset_instance [v]
   (do
     (ignore (LoadedShaderManager__clinit))
-    (set! LoadedShaderManager__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LoadedShaderManager__sv_instance v))
     v))
 (register LoadedShaderManager__clinit (Fn [] Long) "LoadedShaderManager__clinit")
 (defn LoadedShaderManager__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LoadedShaderManager__sinit 1l)
         (ignore (Object__clinit))
-        (set! LoadedShaderManager__sv_instance (ShaderManager__new_2 -1l -1l))
+        (let [jo1 (ShaderManager__new_2 -1l -1l)] (when (Long.= jexc 0l) (set! LoadedShaderManager__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

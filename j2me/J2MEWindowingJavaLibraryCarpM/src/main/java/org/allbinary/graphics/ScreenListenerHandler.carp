@@ -27,7 +27,8 @@
 (defn ScreenListenerHandler__sset_instance [v]
   (do
     (ignore (ScreenListenerHandler__clinit))
-    (set! ScreenListenerHandler__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ScreenListenerHandler__sv_instance v))
     v))
 (register ScreenListenerHandler__clinit (Fn [] Long) "ScreenListenerHandler__clinit")
 (defn ScreenListenerHandler__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ScreenListenerHandler__sinit 1l)
         (ignore (Object__clinit))
-        (set! ScreenListenerHandler__sv_instance (ScreenListenerHandler__new_0))
+        (let [jo1 (ScreenListenerHandler__new_0)] (when (Long.= jexc 0l) (set! ScreenListenerHandler__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ScreenListenerHandler__m_setListener_1__pO (Fn [Long Long] Long) "ScreenListenerHandler__m_setListener_1__pO")
-(defn ScreenListenerHandler__m_setListener_1__pO [this p_screenListenerInterface]
+(register ScreenListenerHandler__m_setListener_1__pO__xScreenListenerInterface (Fn [Long Long] Long) "ScreenListenerHandler__m_setListener_1__pO__xScreenListenerInterface")
+(defn ScreenListenerHandler__m_setListener_1__pO__xScreenListenerInterface [this p_screenListenerInterface]
   (let-do [l_screenListenerInterface 0l]
     (set! l_screenListenerInterface p_screenListenerInterface)
     (ignore (ScreenListenerHandler__uset_screenListenerInterface this l_screenListenerInterface))

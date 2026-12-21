@@ -27,7 +27,8 @@
 (defn CommandForm__sset_NULL_COMMAND_FORM [v]
   (do
     (ignore (CommandForm__clinit))
-    (set! CommandForm__sv_NULL_COMMAND_FORM v)
+    (when (Long.= jexc 0l)
+      (set! CommandForm__sv_NULL_COMMAND_FORM v))
     v))
 (register CommandForm__clinit (Fn [] Long) "CommandForm__clinit")
 (defn CommandForm__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CommandForm__sinit 1l)
         (ignore (Form__clinit))
-        (set! CommandForm__sv_NULL_COMMAND_FORM (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! CommandForm__sv_NULL_COMMAND_FORM jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -155,8 +156,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register CommandForm__m_initCommands_1__pO (Fn [Long Long] Long) "CommandForm__m_initCommands_1__pO")
-(defn CommandForm__m_initCommands_1__pO [this p_cmdListener]
+(register CommandForm__m_initCommands_1__pO__xCommandListener (Fn [Long Long] Long) "CommandForm__m_initCommands_1__pO__xCommandListener")
+(defn CommandForm__m_initCommands_1__pO__xCommandListener [this p_cmdListener]
   (let-do [l_cmdListener 0l]
     (set! l_cmdListener p_cmdListener)
     0l))
@@ -209,18 +210,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CommandForm__m_addCommand_1__pO (Fn [Long Long] Long) "CommandForm__m_addCommand_1__pO")
-(defn CommandForm__m_addCommand_1__pO [this p_command]
+(register CommandForm__m_addCommand_1__pO__xCommand (Fn [Long Long] Long) "CommandForm__m_addCommand_1__pO__xCommand")
+(defn CommandForm__m_addCommand_1__pO__xCommand [this p_command]
   (let-do [l_command 0l jret 0l jx 0l]
     (set! l_command p_command)
-    (ignore (jm_push_1__hO (CommandForm__uget_commandStack this) l_command))
+    (ignore (jm_push_1__hO__xCommand (CommandForm__uget_commandStack this) l_command))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (Form__m_addCommand_1__hO this l_command))
+        (ignore (Form__m_addCommand_1__hO__xCommand this l_command))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -232,7 +233,7 @@
     jret))
 (register CommandForm__m_removeAllCommands_0 (Fn [Long] Long) "CommandForm__m_removeAllCommands_0")
 (defn CommandForm__m_removeAllCommands_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N77903 false jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N79141 false jret 0l jx 0l]
     (set! l_size (jm_size_0 (CommandForm__uget_commandStack this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -241,17 +242,17 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N77903 true)
+        (set! jfirst_N79141 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N77903)
+            (when (not jfirst_N79141)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77903 false)
+            (set! jfirst_N79141 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (Form__m_removeCommand_1__hO this (jm_pop_0 (CommandForm__uget_commandStack this))))
+                (ignore (Form__m_removeCommand_1__hO__xCommand this (jm_pop_0 (CommandForm__uget_commandStack this))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

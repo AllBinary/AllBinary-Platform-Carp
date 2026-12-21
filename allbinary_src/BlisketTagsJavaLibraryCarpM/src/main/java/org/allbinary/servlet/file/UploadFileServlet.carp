@@ -79,16 +79,16 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register UploadFileServlet__m_processRequest_2__pOO (Fn [Long Long Long] Long) "UploadFileServlet__m_processRequest_2__pOO")
-(defn UploadFileServlet__m_processRequest_2__pOO [this p_request p_response]
-  (let-do [l_request 0l l_response 0l l_isError 0l l_inputStream 0l l_filePath 0l l_hashMap 0l l_authenticationHelper 0l l_e 0l jsave_N73397 0l jret 0l jx 0l]
+(register UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse (Fn [Long Long Long] Long) "UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse")
+(defn UploadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse [this p_request p_response]
+  (let-do [l_request 0l l_response 0l l_isError 0l l_inputStream 0l l_filePath 0l l_hashMap 0l l_authenticationHelper 0l l_e 0l jsave_N73513 0l jfx_1 0l jret 0l jx 0l]
     (set! l_request p_request)
     (set! l_response p_response)
     (set! l_isError 0l)
     (set! l_inputStream 0l)
     (while (Long.= jx 0l)
       (do
-        (ignore (jm_init_1__hO (BlisketServletUtil__s_getInstance_0) l_request))
+        (ignore (jm_init_1__hO__xHttpServletRequest (BlisketServletUtil__s_getInstance_0) l_request))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -119,12 +119,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_authenticationHelper (jm_getInstance_2__hOO (AuthenticationHelperFactory__new_0) l_hashMap l_request))
+            (set! l_authenticationHelper (jm_getInstance_2__hOO__xHashMap_HttpServletRequest (AuthenticationHelperFactory__new_0) l_hashMap l_request))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (if (jt (jm_isAuthenticated_0 l_authenticationHelper))
-            (if (jt (jm_isAuthorized_2__hOS (AuthenticationHelperUtil__s_getInstance_0) l_authenticationHelper l_filePath))
+            (if (jt (jm_isAuthorized_2__hOS__xAuthenticationHelper_String (AuthenticationHelperUtil__s_getInstance_0) l_authenticationHelper l_filePath))
               (do
                 (ignore (jm_saveFile_1__hS this l_filePath))
                 (when (not (Long.= jexc 0l))
@@ -136,7 +136,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_write_1__hU (jm_getOutputStream_0 l_response) (jm_getBytes_0 (jr_str "OK!"))))
+                    (ignore (jm_write_1__hA (jm_getOutputStream_0 l_response) (jm_getBytes_0 (jr_str "OK!"))))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l)))))
               (do
@@ -172,23 +172,24 @@
                 (do
                   (set! jret 0l)
                   (set! jx 1l))))))))
+    (set! jfx_1 jx)
+    (set! jx 0l)
+    (set! jsave_N73513 jexc)
+    (set! jexc 0l)
+    (when (jt (jnot l_isError))
+      (do
+        (ignore (jm_close_1__hU (StreamUtil__s_getInstance_0) (jm_getOutputStream_0 l_response)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N73397 jexc)
-        (set! jexc 0l)
-        (when (jt (jnot l_isError))
-          (do
-            (ignore (jm_close_1__hU (StreamUtil__s_getInstance_0) (jm_getOutputStream_0 l_response)))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (do
-            (when (jt (jnot (jm_close_1__hO (StreamUtil__s_getInstance_0) l_inputStream)))
-              ())
-            (when (Long.= jexc 0l)
-              (set! jexc jsave_N73397))))))
+        (when (jt (jnot (jm_close_1__hO__xInputStream (StreamUtil__s_getInstance_0) l_inputStream)))
+          ())
+        (when (Long.= jexc 0l)
+          (set! jexc jsave_N73513))))
+    (when (Long.= jx 0l) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -201,7 +202,7 @@
     jret))
 (register UploadFileServlet__m_saveFile_1__pS (Fn [Long Long] Long) "UploadFileServlet__m_saveFile_1__pS")
 (defn UploadFileServlet__m_saveFile_1__pS [this p_filePath]
-  (let-do [l_filePath 0l l_fileOutputStream 0l l_fileItem 0l l_file 0l l_stringBuffer 0l l_byteArray 0l jsave_N74590 0l jret 0l jx 0l]
+  (let-do [l_filePath 0l l_fileOutputStream 0l l_fileItem 0l l_file 0l l_stringBuffer 0l l_byteArray 0l jsave_N74706 0l jfx_3 0l jret 0l jx 0l]
     (set! l_filePath p_filePath)
     (set! l_fileOutputStream 0l)
     (while (Long.= jx 0l)
@@ -218,7 +219,7 @@
               (when (Long.= jx 0l)
                 (do
                   (when (jt (jb (or (jt (jm_endsWith_1__hS l_filePath (jr_str "/"))) (jt (jm_endsWith_1__hS l_filePath (jr_str "\\"))))))
-                    (set! l_filePath (jr_concat l_filePath (UploadFileServlet__uget_fileName this))))
+                    (let [jo1 (jr_concat l_filePath (UploadFileServlet__uget_fileName this))] (when (Long.= jexc 0l) (set! l_filePath jo1))))
                   (set! l_file (AbFile__s_createAbFile_1__hS (jr_concat (URLGLOBALS__s_getWebappPath_0) l_filePath)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
@@ -255,7 +256,7 @@
                           (set! jx 2l)))))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (HttpFileUploadUtil__s_log_1__hO l_fileItem))
+                  (ignore (HttpFileUploadUtil__s_log_1__hO__xFileItem l_fileItem))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -276,18 +277,20 @@
                           (set! jx 2l)))))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_fileOutputStream (AbFileOutputStream__s_createFromAbFile_1__hO l_file))
+                  (let [jo2 (AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile l_file)] (when (Long.= jexc 0l) (set! l_fileOutputStream jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_write_1__hA l_fileOutputStream l_byteArray))
+                  (ignore (jm_write_1__hA__xbyteA l_fileOutputStream l_byteArray))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))
-    (set! jsave_N74590 jexc)
+    (set! jfx_3 jx)
+    (set! jx 0l)
+    (set! jsave_N74706 jexc)
     (set! jexc 0l)
     (when (jt (jb (not (Long.= l_fileOutputStream 0l))))
       (do
@@ -298,7 +301,8 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
-        (set! jexc jsave_N74590)))
+        (set! jexc jsave_N74706)))
+    (when (Long.= jx 0l) (set! jx jfx_3))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -309,12 +313,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UploadFileServlet__m_doGet_2__pOO (Fn [Long Long Long] Long) "UploadFileServlet__m_doGet_2__pOO")
-(defn UploadFileServlet__m_doGet_2__pOO [this p_request p_response]
+(register UploadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse (Fn [Long Long Long] Long) "UploadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse")
+(defn UploadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse [this p_request p_response]
   (let-do [l_request 0l l_response 0l jret 0l jx 0l]
     (set! l_request p_request)
     (set! l_response p_response)
-    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (ignore (jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse this l_request l_response))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -324,12 +328,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UploadFileServlet__m_doPost_2__pOO (Fn [Long Long Long] Long) "UploadFileServlet__m_doPost_2__pOO")
-(defn UploadFileServlet__m_doPost_2__pOO [this p_request p_response]
+(register UploadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse (Fn [Long Long Long] Long) "UploadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse")
+(defn UploadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse [this p_request p_response]
   (let-do [l_request 0l l_response 0l jret 0l jx 0l]
     (set! l_request p_request)
     (set! l_response p_response)
-    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (ignore (jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse this l_request l_response))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

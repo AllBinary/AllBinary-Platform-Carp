@@ -27,7 +27,8 @@
 (defn UnitGameResources__sset_ICON [v]
   (do
     (ignore (UnitGameResources__clinit))
-    (set! UnitGameResources__sv_ICON v)
+    (when (Long.= jexc 0l)
+      (set! UnitGameResources__sv_ICON v))
     v))
 (def UnitGameResources__sv_BUILD 0l)
 (register UnitGameResources__sget_BUILD (Fn [] Long) "UnitGameResources__sget_BUILD")
@@ -39,7 +40,8 @@
 (defn UnitGameResources__sset_BUILD [v]
   (do
     (ignore (UnitGameResources__clinit))
-    (set! UnitGameResources__sv_BUILD v)
+    (when (Long.= jexc 0l)
+      (set! UnitGameResources__sv_BUILD v))
     v))
 (def UnitGameResources__sv_DESTROY 0l)
 (register UnitGameResources__sget_DESTROY (Fn [] Long) "UnitGameResources__sget_DESTROY")
@@ -51,7 +53,8 @@
 (defn UnitGameResources__sset_DESTROY [v]
   (do
     (ignore (UnitGameResources__clinit))
-    (set! UnitGameResources__sv_DESTROY v)
+    (when (Long.= jexc 0l)
+      (set! UnitGameResources__sv_DESTROY v))
     v))
 (def UnitGameResources__sv_ICON_BUILD 0l)
 (register UnitGameResources__sget_ICON_BUILD (Fn [] Long) "UnitGameResources__sget_ICON_BUILD")
@@ -63,7 +66,8 @@
 (defn UnitGameResources__sset_ICON_BUILD [v]
   (do
     (ignore (UnitGameResources__clinit))
-    (set! UnitGameResources__sv_ICON_BUILD v)
+    (when (Long.= jexc 0l)
+      (set! UnitGameResources__sv_ICON_BUILD v))
     v))
 (register UnitGameResources__clinit (Fn [] Long) "UnitGameResources__clinit")
 (defn UnitGameResources__clinit []
@@ -79,7 +83,7 @@
         (set! UnitGameResources__sv_ICON (jr_str "_icon"))
         (set! UnitGameResources__sv_BUILD (jr_str "_build"))
         (set! UnitGameResources__sv_DESTROY (jr_str "_destroy"))
-        (set! UnitGameResources__sv_ICON_BUILD (jr_concat (jr_str "_icon") (UnitGameResources__sget_BUILD)))
+        (let [jo1 (jr_concat (jr_str "_icon") (UnitGameResources__sget_BUILD))] (when (Long.= jexc 0l) (set! UnitGameResources__sv_ICON_BUILD jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

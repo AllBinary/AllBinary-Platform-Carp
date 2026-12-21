@@ -117,8 +117,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register QuoteHelper__m_emailUser_1__pO (Fn [Long Long] Long) "QuoteHelper__m_emailUser_1__pO")
-(defn QuoteHelper__m_emailUser_1__pO [this p_quoteRequest]
+(register QuoteHelper__m_emailUser_1__pO__xQuoteRequest (Fn [Long Long] Long) "QuoteHelper__m_emailUser_1__pO__xQuoteRequest")
+(defn QuoteHelper__m_emailUser_1__pO__xQuoteRequest [this p_quoteRequest]
   (let-do [l_quoteRequest 0l l_user 0l l_userEmailSubject 0l l_stringBuffer 0l l_userEmailTextBody 0l l_basicEmailInfo 0l l_emailInfo 0l l_userEmailEventHandler 0l jret 0l jx 0l]
     (set! l_quoteRequest p_quoteRequest)
     (set! l_user (jm_getUser_1__hS (UserEntityFactory__s_getInstance_0) (jm_getUserName_0 l_quoteRequest)))
@@ -195,8 +195,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register QuoteHelper__m_emailAdmins_1__pO (Fn [Long Long] Long) "QuoteHelper__m_emailAdmins_1__pO")
-(defn QuoteHelper__m_emailAdmins_1__pO [this p_quoteRequest]
+(register QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest (Fn [Long Long] Long) "QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest")
+(defn QuoteHelper__m_emailAdmins_1__pO__xQuoteRequest [this p_quoteRequest]
   (let-do [l_quoteRequest 0l l_adminEmailSubject 0l l_stringBuffer 0l l_adminEmailTextBody 0l l_basicEmailInfo 0l l_emailInfo 0l l_storeAdminUserEmailEventHandler 0l l_adminUserEmailEventHandler 0l jret 0l jx 0l]
     (set! l_quoteRequest p_quoteRequest)
     (set! l_adminEmailSubject (jr_str "Quote Request"))
@@ -345,7 +345,7 @@
     jret))
 (register QuoteHelper__m_email_0 (Fn [Long] Long) "QuoteHelper__m_email_0")
 (defn QuoteHelper__m_email_0 [this]
-  (let-do [l_quoteRequestEntity 0l l_userName 0l l_vector 0l l_id 0l l_size 0l l_index 0l jfirst_N79497 false l_nextId 0l l_quoteRequest 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_quoteRequestEntity 0l l_userName 0l l_vector 0l l_id 0l l_size 0l l_index 0l jfirst_N80796 false l_nextId 0l l_quoteRequest 0l l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_quoteRequestEntity (jm_getQuoteRequestEntityInstance_0 (QuoteRequestEntityFactory__s_getInstance_0)))
@@ -370,12 +370,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N79497 true)
+            (set! jfirst_N80796 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N79497)
+                (when (not jfirst_N80796)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N79497 false)
+                (set! jfirst_N80796 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -397,12 +397,12 @@
         (when (Long.= jx 0l)
           (if (jt (jb (not (Long.= l_quoteRequest 0l))))
             (do
-              (ignore (jm_emailUser_1__hO this l_quoteRequest))
+              (ignore (jm_emailUser_1__hO__xQuoteRequest this l_quoteRequest))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_emailAdmins_1__hO this l_quoteRequest))
+                  (ignore (jm_emailAdmins_1__hO__xQuoteRequest this l_quoteRequest))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -471,7 +471,7 @@
           (set! l_error (jr_str "Failed to drop QuoteRequest table"))
           (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
             (do
-              (ignore (jm_put_4__hUOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jgetf_DROP (QuoteHelper__uget_commonStrings this)) l_e))
+              (ignore (jm_put_4__hSOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jgetf_DROP (QuoteHelper__uget_commonStrings this)) l_e))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -519,7 +519,7 @@
           (set! l_error (jr_str "Failed to create new QuoteRequest table"))
           (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
             (do
-              (ignore (jm_put_4__hUOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "create()") l_e))
+              (ignore (jm_put_4__hSOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "create()") l_e))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -568,7 +568,7 @@
           (set! l_error (jr_str "Failed to restore backup"))
           (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
             (do
-              (ignore (jm_put_4__hUOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "restore()") l_e))
+              (ignore (jm_put_4__hSOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "restore()") l_e))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -617,7 +617,7 @@
           (set! l_error (jr_str "Failed to make backup"))
           (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGSERROR (LogConfigTypeFactory__s_getInstance_0))))
             (do
-              (ignore (jm_put_4__hUOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "backup()") l_e))
+              (ignore (jm_put_4__hSOSU (QuoteHelper__uget_logUtil this) (jgetf_EXCEPTION (QuoteHelper__uget_commonStrings this)) this (jr_str "backup()") l_e))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

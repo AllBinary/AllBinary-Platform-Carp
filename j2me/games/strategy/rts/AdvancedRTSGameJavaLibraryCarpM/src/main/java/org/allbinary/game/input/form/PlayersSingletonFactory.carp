@@ -26,7 +26,8 @@
 (defn PlayersSingletonFactory__sset_total [v]
   (do
     (ignore (PlayersSingletonFactory__clinit))
-    (set! PlayersSingletonFactory__sv_total v)
+    (when (Long.= jexc 0l)
+      (set! PlayersSingletonFactory__sv_total v))
     v))
 (register PlayersSingletonFactory__clinit (Fn [] Long) "PlayersSingletonFactory__clinit")
 (defn PlayersSingletonFactory__clinit []

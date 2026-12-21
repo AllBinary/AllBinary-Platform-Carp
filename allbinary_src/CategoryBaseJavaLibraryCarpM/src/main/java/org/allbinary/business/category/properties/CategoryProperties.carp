@@ -27,7 +27,8 @@
 (defn CategoryProperties__sset_MAXDEPTH [v]
   (do
     (ignore (CategoryProperties__clinit))
-    (set! CategoryProperties__sv_MAXDEPTH v)
+    (when (Long.= jexc 0l)
+      (set! CategoryProperties__sv_MAXDEPTH v))
     v))
 (register CategoryProperties__clinit (Fn [] Long) "CategoryProperties__clinit")
 (defn CategoryProperties__clinit []
@@ -100,7 +101,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (CategoryProperties__initFields this))
-        (ignore (CategoryProperties__uset_category this (CategoryUtil__s_getNameFromNode_1__hO l_node)))
+        (ignore (CategoryProperties__uset_category this (CategoryUtil__s_getNameFromNode_1__hO__xNode l_node)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -202,9 +203,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CategoryProperties__m_getPath_1__pO (Fn [Long Long] Long) "CategoryProperties__m_getPath_1__pO")
-(defn CategoryProperties__m_getPath_1__pO [this p_categoryHierarchyInterface]
-  (let-do [l_categoryHierarchyInterface 0l l_abPathData 0l l_pathStringBuffer 0l l_list 0l l_nextParentCategoryInterface 0l l_depthIndex 0l l_size 0l l_index 0l jfirst_N72457 false jret 0l jx 0l]
+(register CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface (Fn [Long Long] Long) "CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface")
+(defn CategoryProperties__m_getPath_1__pO__xCategoryHierarchyInterface [this p_categoryHierarchyInterface]
+  (let-do [l_categoryHierarchyInterface 0l l_abPathData 0l l_pathStringBuffer 0l l_list 0l l_nextParentCategoryInterface 0l l_depthIndex 0l l_size 0l l_index 0l jfirst_N73769 false jret 0l jx 0l]
     (set! l_categoryHierarchyInterface p_categoryHierarchyInterface)
     (set! l_abPathData (AbPathData__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -252,7 +253,7 @@
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_addAt_2__hIS l_list 0l (jm_toString_0 (jm_append_1__hU (jm_append_1__hS l_pathStringBuffer (jgetf_SEPARATOR l_abPathData)) (jm_getValue_0 (jm_getProperties_0 l_nextParentCategoryInterface))))))
+                        (ignore (jm_addAt_2__hIS l_list 0l (jm_toString_0 (jm_append_1__hS (jm_append_1__hS l_pathStringBuffer (jgetf_SEPARATOR l_abPathData)) (jm_getValue_0 (jm_getProperties_0 l_nextParentCategoryInterface))))))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l)))))))
               (when (Long.= jx 0l)
@@ -260,7 +261,7 @@
                   (set! jx 2l)))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_nextParentCategoryInterface (jm_getParent_0 (jm_getHierarchy_0 l_nextParentCategoryInterface)))
+                  (let [jo1 (jm_getParent_0 (jm_getHierarchy_0 l_nextParentCategoryInterface))] (when (Long.= jexc 0l) (set! l_nextParentCategoryInterface jo1)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -285,7 +286,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 (jm_append_1__hS l_pathStringBuffer (jgetf_SEPARATOR l_abPathData)) (jr_strOf (jm_getValue_0 this))))
+        (ignore (jm_append_1__hS (jm_append_1__hS l_pathStringBuffer (jgetf_SEPARATOR l_abPathData)) (jm_getValue_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -300,17 +301,17 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N72457 true)
+        (set! jfirst_N73769 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72457)
+            (when (not jfirst_N73769)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72457 false)
+            (set! jfirst_N73769 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_append_1 l_pathStringBuffer (jr_strOf (jm_get_1__hI l_list l_index))))
+                (ignore (jm_append_1__hS l_pathStringBuffer (jm_get_1__hI l_list l_index)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -345,7 +346,7 @@
 (register CategoryProperties__m_getFileName_0 (Fn [Long] Long) "CategoryProperties__m_getFileName_0")
 (defn CategoryProperties__m_getFileName_0 [this]
   (let-do [jret 0l jx 0l]
-    (set! jret (jr_concat (jr_concat (jr_strOf (jm_getValue_0 this)) (jgetf_EXTENSION_SEP (AbPathData__s_getInstance_0))) (jgetf_UNCRYPTED_EXTENSION (CategoryData__s_getInstance_0))))
+    (set! jret (jr_concat (jr_concat (jm_getValue_0 this) (jgetf_EXTENSION_SEP (AbPathData__s_getInstance_0))) (jgetf_UNCRYPTED_EXTENSION (CategoryData__s_getInstance_0))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -442,8 +443,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CategoryProperties__m_toValidationInfoNode_1__pO (Fn [Long Long] Long) "CategoryProperties__m_toValidationInfoNode_1__pO")
-(defn CategoryProperties__m_toValidationInfoNode_1__pO [this p_document]
+(register CategoryProperties__m_toValidationInfoNode_1__pO__xDocument (Fn [Long Long] Long) "CategoryProperties__m_toValidationInfoNode_1__pO__xDocument")
+(defn CategoryProperties__m_toValidationInfoNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! jret 0l)

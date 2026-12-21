@@ -26,7 +26,8 @@
 (defn LongData__sset_MAX_LONG_LENGTH [v]
   (do
     (ignore (LongData__clinit))
-    (set! LongData__sv_MAX_LONG_LENGTH v)
+    (when (Long.= jexc 0l)
+      (set! LongData__sv_MAX_LONG_LENGTH v))
     v))
 (register LongData__clinit (Fn [] Long) "LongData__clinit")
 (defn LongData__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LongData__sinit 1l)
         (ignore (Object__clinit))
-        (set! LongData__sv_MAX_LONG_LENGTH (jm_length_0 (jm_toString_0 (Long__new_1 (Long__sget_MAX_VALUE)))))
+        (let [jo1 (jm_length_0 (jm_toString_0 (Long__new_1 (Long__sget_MAX_VALUE))))] (when (Long.= jexc 0l) (set! LongData__sv_MAX_LONG_LENGTH jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

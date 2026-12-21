@@ -27,7 +27,8 @@
 (defn BasicUserRoleFactory__sset_instance [v]
   (do
     (ignore (BasicUserRoleFactory__clinit))
-    (set! BasicUserRoleFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicUserRoleFactory__sv_instance v))
     v))
 (register BasicUserRoleFactory__clinit (Fn [] Long) "BasicUserRoleFactory__clinit")
 (defn BasicUserRoleFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicUserRoleFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicUserRoleFactory__sv_instance (BasicUserRoleFactory__new_0))
+        (let [jo1 (BasicUserRoleFactory__new_0)] (when (Long.= jexc 0l) (set! BasicUserRoleFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

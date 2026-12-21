@@ -27,7 +27,8 @@
 (defn StoreFront__sset_RESOURCES [v]
   (do
     (ignore (StoreFront__clinit))
-    (set! StoreFront__sv_RESOURCES v)
+    (when (Long.= jexc 0l)
+      (set! StoreFront__sv_RESOURCES v))
     v))
 (register StoreFront__clinit (Fn [] Long) "StoreFront__clinit")
 (defn StoreFront__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StoreFront__sinit 1l)
         (ignore (Object__clinit))
-        (set! StoreFront__sv_RESOURCES (jr_concat (jr_str " Resources") (jgetf_SEPARATOR (AbPathData__s_getInstance_0))))
+        (let [jo1 (jr_concat (jr_str " Resources") (jgetf_SEPARATOR (AbPathData__s_getInstance_0)))] (when (Long.= jexc 0l) (set! StoreFront__sv_RESOURCES jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -409,7 +410,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (StoreFront__initFields this))
-        (ignore (jm_getFormData_1__hO this l_hashMap))
+        (ignore (jm_getFormData_1__hO__xHashMap this l_hashMap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -431,7 +432,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_setContextConfigurationInterface_1__hU this (jm_getInstance_1__hO (ContextConfigurationInterfaceFactory__s_getInstance_0) l_document)))
+              (ignore (jm_setContextConfigurationInterface_1__hU this (jm_getInstance_1__hO__xDocument (ContextConfigurationInterfaceFactory__s_getInstance_0) l_document)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -472,45 +473,45 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_createPath_2__pSO (Fn [Long Long Long] Long) "StoreFront__m_createPath_2__pSO")
-(defn StoreFront__m_createPath_2__pSO [this p_key p_hashMap]
+(register StoreFront__m_createPath_2__pSO__xString_HashMap (Fn [Long Long Long] Long) "StoreFront__m_createPath_2__pSO__xString_HashMap")
+(defn StoreFront__m_createPath_2__pSO__xString_HashMap [this p_key p_hashMap]
   (let-do [l_key 0l l_hashMap 0l jret 0l jx 0l]
     (set! l_key p_key)
     (set! l_hashMap p_hashMap)
-    (set! jret (AbPath__new_2 (jm_create_3__hSSO this (StoreFront__uget_EMPTY_STRING this) l_key l_hashMap) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+    (set! jret (AbPath__new_2 (jm_create_3__hSSO__xString_String_HashMap this (StoreFront__uget_EMPTY_STRING this) l_key l_hashMap) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_createPath_3__pSSO (Fn [Long Long Long Long] Long) "StoreFront__m_createPath_3__pSSO")
-(defn StoreFront__m_createPath_3__pSSO [this p_append p_key p_hashMap]
+(register StoreFront__m_createPath_3__pSSO__xString_String_HashMap (Fn [Long Long Long Long] Long) "StoreFront__m_createPath_3__pSSO__xString_String_HashMap")
+(defn StoreFront__m_createPath_3__pSSO__xString_String_HashMap [this p_append p_key p_hashMap]
   (let-do [l_append 0l l_key 0l l_hashMap 0l jret 0l jx 0l]
     (set! l_append p_append)
     (set! l_key p_key)
     (set! l_hashMap p_hashMap)
-    (set! jret (AbPath__new_2 (jm_create_3__hSSO this l_append l_key l_hashMap) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+    (set! jret (AbPath__new_2 (jm_create_3__hSSO__xString_String_HashMap this l_append l_key l_hashMap) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_get_2__pSO (Fn [Long Long Long] Long) "StoreFront__m_get_2__pSO")
-(defn StoreFront__m_get_2__pSO [this p_key p_hashMap]
+(register StoreFront__m_get_2__pSO__xString_HashMap (Fn [Long Long Long] Long) "StoreFront__m_get_2__pSO__xString_HashMap")
+(defn StoreFront__m_get_2__pSO__xString_HashMap [this p_key p_hashMap]
   (let-do [l_key 0l l_hashMap 0l jret 0l jx 0l]
     (set! l_key p_key)
     (set! l_hashMap p_hashMap)
-    (set! jret (jm_create_3__hSSO this (StoreFront__uget_EMPTY_STRING this) l_key l_hashMap))
+    (set! jret (jm_create_3__hSSO__xString_String_HashMap this (StoreFront__uget_EMPTY_STRING this) l_key l_hashMap))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_create_3__pSSO (Fn [Long Long Long Long] Long) "StoreFront__m_create_3__pSSO")
-(defn StoreFront__m_create_3__pSSO [this p_append p_key p_hashMap]
+(register StoreFront__m_create_3__pSSO__xString_String_HashMap (Fn [Long Long Long Long] Long) "StoreFront__m_create_3__pSSO__xString_String_HashMap")
+(defn StoreFront__m_create_3__pSSO__xString_String_HashMap [this p_append p_key p_hashMap]
   (let-do [l_append 0l l_key 0l l_hashMap 0l l_path 0l jret 0l jx 0l]
     (set! l_append p_append)
     (set! l_key p_key)
@@ -527,7 +528,7 @@
           (set! jx 1l))
         (if (jt (jm_isColumn_1__hS this l_path))
           (do
-            (set! jret (jr_concat (jr_strOf (jm_get_1__hS l_hashMap l_path)) l_append))
+            (set! jret (jr_concat (jm_get_1__hS l_hashMap l_path) l_append))
             (set! jx 1l))
           (do
             (set! jret l_path)
@@ -537,8 +538,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_getFormData_1__pO (Fn [Long Long] Long) "StoreFront__m_getFormData_1__pO")
-(defn StoreFront__m_getFormData_1__pO [this p_storeHashMap]
+(register StoreFront__m_getFormData_1__pO__xHashMap (Fn [Long Long] Long) "StoreFront__m_getFormData_1__pO__xHashMap")
+(defn StoreFront__m_getFormData_1__pO__xHashMap [this p_storeHashMap]
   (let-do [l_storeHashMap 0l l_storeFrontData 0l jret 0l jx 0l]
     (set! l_storeHashMap p_storeHashMap)
     (set! l_storeFrontData (StoreFrontData__s_getInstance_0))
@@ -569,7 +570,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_homeHostNamePath this (jm_createPath_2__hSO this (jgetf_HOMEHOSTNAMEPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_homeHostNamePath this (jm_createPath_2__hSO__xString_HashMap this (jgetf_HOMEHOSTNAMEPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -583,7 +584,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_hostNamePath this (jm_createPath_2__hSO this (jgetf_HOSTNAMEPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_hostNamePath this (jm_createPath_2__hSO__xString_HashMap this (jgetf_HOSTNAMEPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -597,7 +598,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_testHomeHostNamePath this (jm_createPath_2__hSO this (jgetf_TESTHOMEHOSTNAMEPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_testHomeHostNamePath this (jm_createPath_2__hSO__xString_HashMap this (jgetf_TESTHOMEHOSTNAMEPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -611,28 +612,28 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_testHostNamePath this (jm_createPath_2__hSO this (jgetf_TESTHOSTNAMEPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_testHostNamePath this (jm_createPath_2__hSO__xString_HashMap this (jgetf_TESTHOSTNAMEPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_imagePath this (jm_createPath_3__hSSO this (StoreFront__sget_RESOURCES) (jgetf_IMAGEPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_imagePath this (jm_createPath_3__hSSO__xString_String_HashMap this (StoreFront__sget_RESOURCES) (jgetf_IMAGEPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_staticPath this (jm_createPath_3__hSSO this (jr_concat (jr_str " Products") (jgetf_SEPARATOR (AbPathData__s_getInstance_0))) (jgetf_STATICPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_staticPath this (jm_createPath_3__hSSO__xString_String_HashMap this (jr_concat (jr_str " Products") (jgetf_SEPARATOR (AbPathData__s_getInstance_0))) (jgetf_STATICPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_categoryPath this (jm_createPath_3__hSSO this (StoreFront__sget_RESOURCES) (jgetf_CATEGORYPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_categoryPath this (jm_createPath_3__hSSO__xString_String_HashMap this (StoreFront__sget_RESOURCES) (jgetf_CATEGORYPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -674,7 +675,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_ftpPath this (jm_createPath_2__hSO this (jgetf_FTPPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_ftpPath this (jm_createPath_2__hSO__xString_HashMap this (jgetf_FTPPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -702,7 +703,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (StoreFront__uset_testFtpPath this (jm_createPath_2__hSO this (jgetf_TESTFTPPATH l_storeFrontData) l_storeHashMap)))
+        (ignore (StoreFront__uset_testFtpPath this (jm_createPath_2__hSO__xString_HashMap this (jgetf_TESTFTPPATH l_storeFrontData) l_storeHashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -804,7 +805,7 @@
 (defn StoreFront__m_isValid_0 [this]
   (let-do [l_valid 0l l_stringValidationUtil 0l jret 0l jx 0l]
     (set! l_valid 1l)
-    (set! l_valid (jm_isNameValid_0 this))
+    (let [jo1 (jm_isNameValid_0 this)] (when (Long.= jexc 0l) (set! l_valid jo1)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -943,7 +944,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_nameValidationInfo_0 this))))
+            (ignore (jm_append_1__hS l_stringBuffer (jm_nameValidationInfo_0 this)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -1176,7 +1177,7 @@
 (register StoreFront__m_getTestHtmlPath_0 (Fn [Long] Long) "StoreFront__m_getTestHtmlPath_0")
 (defn StoreFront__m_getTestHtmlPath_0 [this]
   (let-do [jret 0l jx 0l]
-    (set! jret (jladd (URLGLOBALS__s_getTestHtmlPath_0) (jm_getCurrentHostNamePath_0 this)))
+    (set! jret (jr_concat (URLGLOBALS__s_getTestHtmlPath_0) (jm_getCurrentHostNamePath_0 this)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -1189,13 +1190,13 @@
     (set! l_location (StoreFront__uget_EMPTY_STRING this))
     (if (jt (URLGLOBALS__s_isTestingMode_0))
       (do
-        (set! l_location (jm_getTestHostName_0 this))
+        (let [jo1 (jm_getTestHostName_0 this)] (when (Long.= jexc 0l) (set! l_location jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_location (jm_getHostName_0 this))
+        (let [jo2 (jm_getHostName_0 this)] (when (Long.= jexc 0l) (set! l_location jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1215,13 +1216,13 @@
     (set! l_location (StoreFront__uget_EMPTY_STRING this))
     (if (jt (URLGLOBALS__s_isTestingMode_0))
       (do
-        (set! l_location (jm_getTestHostNamePath_0 this))
+        (let [jo1 (jm_getTestHostNamePath_0 this)] (when (Long.= jexc 0l) (set! l_location jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_location (jm_getHostNamePath_0 this))
+        (let [jo2 (jm_getHostNamePath_0 this)] (when (Long.= jexc 0l) (set! l_location jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1241,13 +1242,13 @@
     (set! l_location (StoreFront__uget_EMPTY_STRING this))
     (if (jt (URLGLOBALS__s_isTestingMode_0))
       (do
-        (set! l_location (jm_getTestHomeHostName_0 this))
+        (let [jo1 (jm_getTestHomeHostName_0 this)] (when (Long.= jexc 0l) (set! l_location jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_location (jm_getHomeHostName_0 this))
+        (let [jo2 (jm_getHomeHostName_0 this)] (when (Long.= jexc 0l) (set! l_location jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1267,13 +1268,13 @@
     (set! l_location (StoreFront__uget_EMPTY_STRING this))
     (if (jt (URLGLOBALS__s_isTestingMode_0))
       (do
-        (set! l_location (jm_getTestHomeHostNamePath_0 this))
+        (let [jo1 (jm_getTestHomeHostNamePath_0 this)] (when (Long.= jexc 0l) (set! l_location jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_location (jm_getHomeHostNamePath_0 this))
+        (let [jo2 (jm_getHomeHostNamePath_0 this)] (when (Long.= jexc 0l) (set! l_location jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1427,7 +1428,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_subStoreVector (jm_getTokensFromString_2__hSO l_tokenizer (StoreFront__uget_subStores this) (BasicArrayListD__new_0)))
+            (set! l_subStoreVector (jm_getTokensFromString_2__hSO__xString_BasicArrayListD l_tokenizer (StoreFront__uget_subStores this) (BasicArrayListD__new_0)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -1820,23 +1821,23 @@
 (register StoreFront__m_createDirectories_0 (Fn [Long] Long) "StoreFront__m_createDirectories_0")
 (defn StoreFront__m_createDirectories_0 [this]
   (let-do [l_storeAbPath 0l jret 0l jx 0l]
-    (set! l_storeAbPath (AbPath__new_2 (jr_concat (URLGLOBALS__s_getWebappPath_0) (jr_strOf (jm_getCurrentHomeHostNamePath_0 this))) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+    (set! l_storeAbPath (AbPath__new_2 (jr_concat (URLGLOBALS__s_getWebappPath_0) (jm_getCurrentHomeHostNamePath_0 this)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
-      (when (jt (jnot (jm_create_1__hO (StoreFront__uget_directory this) l_storeAbPath)))
+      (when (jt (jnot (jm_create_1__hO__xAbPath (StoreFront__uget_directory this) l_storeAbPath)))
         (do
           (set! jret 0l)
           (set! jx 1l))))
     (when (Long.= jx 0l)
-      (when (jt (jnot (jm_create_1__hO (StoreFront__uget_directory this) (AbPath__new_2 (jladd l_storeAbPath (jm_getCategoryPath_0 this)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))))
+      (when (jt (jnot (jm_create_1__hO__xAbPath (StoreFront__uget_directory this) (AbPath__new_2 (jr_concat (jr_strOf l_storeAbPath) (jm_getCategoryPath_0 this)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))))
         (do
           (set! jret 0l)
           (set! jx 1l))))
     (when (Long.= jx 0l)
-      (when (jt (jnot (jm_create_1__hO (StoreFront__uget_directory this) (AbPath__new_2 (jladd l_storeAbPath (jm_getStaticPath_0 this)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))))
+      (when (jt (jnot (jm_create_1__hO__xAbPath (StoreFront__uget_directory this) (AbPath__new_2 (jr_concat (jr_strOf l_storeAbPath) (jm_getStaticPath_0 this)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))))
         (do
           (set! jret 0l)
           (set! jx 1l))))
@@ -1958,7 +1959,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (when (jt (jb (Long.= l_current 0l)))
-            (when (jt (jnot (jm_create_1__hO (StoreFront__uget_directory this) l_toDirectoryAbPath)))
+            (when (jt (jnot (jm_create_1__hO__xAbPath (StoreFront__uget_directory this) l_toDirectoryAbPath)))
               (do
                 (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Unable to create store view directory: ") (jm_toString_0 l_toDirectoryAbPath)))))
                 (when (not (Long.= jexc 0l))
@@ -1969,7 +1970,7 @@
             (set! l_installTotal (jidiv (ji (Long.* l_total 93l)) 100l))
             (if (jt (jb (Long.< l_current l_viewTotal)))
               (do
-                (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_fromSpecialDirectoryAbPath))
+                (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_fromSpecialDirectoryAbPath))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -1978,25 +1979,25 @@
                       (set! l_halfViewTotal (jidiv l_viewTotal 2l))
                       (if (jt (jb (Long.< l_current l_halfViewTotal)))
                         (do
-                          (ignore (jm_installViews_4__hOOII this l_fromSpecialDirectoryAbPath l_toDirectoryAbPath l_current l_halfViewTotal))
+                          (ignore (jm_installViews_4__hOOII__xAbPath_AbPath_int_int this l_fromSpecialDirectoryAbPath l_toDirectoryAbPath l_current l_halfViewTotal))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l)))
                         (when (jt (jb (Long.< l_current l_viewTotal)))
                           (do
-                            (ignore (jm_installViews_4__hOOII this l_fromDirectoryAbPath l_toDirectoryAbPath (ji (Long.- l_current l_halfViewTotal)) (ji (Long.- l_viewTotal l_halfViewTotal))))
+                            (ignore (jm_installViews_4__hOOII__xAbPath_AbPath_int_int this l_fromDirectoryAbPath l_toDirectoryAbPath (ji (Long.- l_current l_halfViewTotal)) (ji (Long.- l_viewTotal l_halfViewTotal))))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))))))
                     (do
-                      (ignore (jm_installViews_4__hOOII this l_fromDirectoryAbPath l_toDirectoryAbPath l_current l_viewTotal))
+                      (ignore (jm_installViews_4__hOOII__xAbPath_AbPath_int_int this l_fromDirectoryAbPath l_toDirectoryAbPath l_current l_viewTotal))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))))
               (if (jt (jb (Long.< l_current l_installTotal)))
                 (do
-                  (ignore (jm_installResources_3__hOII this l_fromDirectoryAbPath (ji (Long.- l_current l_viewTotal)) (ji (Long.- l_installTotal l_viewTotal))))
+                  (ignore (jm_installResources_3__hOII__xAbPath_int_int this l_fromDirectoryAbPath (ji (Long.- l_current l_viewTotal)) (ji (Long.- l_installTotal l_viewTotal))))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 (do
-                  (ignore (jm_installMedia_3__hOII this l_fromDirectoryAbPath (ji (Long.- l_current l_installTotal)) (ji (Long.- l_total l_installTotal))))
+                  (ignore (jm_installMedia_3__hOII__xAbPath_int_int this l_fromDirectoryAbPath (ji (Long.- l_current l_installTotal)) (ji (Long.- l_total l_installTotal))))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)
@@ -2030,14 +2031,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_installViews_4__pOOII (Fn [Long Long Long Long Long] Long) "StoreFront__m_installViews_4__pOOII")
-(defn StoreFront__m_installViews_4__pOOII [this p_fromDirectoryAbPath p_toDirectoryAbPath p_current p_total]
+(register StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int (Fn [Long Long Long Long Long] Long) "StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int")
+(defn StoreFront__m_installViews_4__pOOII__xAbPath_AbPath_int_int [this p_fromDirectoryAbPath p_toDirectoryAbPath p_current p_total]
   (let-do [l_fromDirectoryAbPath 0l l_toDirectoryAbPath 0l l_current 0l l_total 0l jret 0l jx 0l]
     (set! l_fromDirectoryAbPath p_fromDirectoryAbPath)
     (set! l_toDirectoryAbPath p_toDirectoryAbPath)
     (set! l_current p_current)
     (set! l_total p_total)
-    (ignore (jm_copyDirectoryPortion_6__hOOZZII (FileUtil__s_getInstance_0) l_fromDirectoryAbPath l_toDirectoryAbPath 1l 0l l_current l_total))
+    (ignore (jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int (FileUtil__s_getInstance_0) l_fromDirectoryAbPath l_toDirectoryAbPath 1l 0l l_current l_total))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2047,8 +2048,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_installResources_3__pOII (Fn [Long Long Long Long] Long) "StoreFront__m_installResources_3__pOII")
-(defn StoreFront__m_installResources_3__pOII [this p_fromDirectoryAbPath p_current p_total]
+(register StoreFront__m_installResources_3__pOII__xAbPath_int_int (Fn [Long Long Long Long] Long) "StoreFront__m_installResources_3__pOII__xAbPath_int_int")
+(defn StoreFront__m_installResources_3__pOII__xAbPath_int_int [this p_fromDirectoryAbPath p_current p_total]
   (let-do [l_fromDirectoryAbPath 0l l_current 0l l_total 0l l_stringBuffer 0l l_installCategoryAbPath 0l l_categoryAbPath 0l jret 0l jx 0l]
     (set! l_fromDirectoryAbPath p_fromDirectoryAbPath)
     (set! l_current p_current)
@@ -2109,7 +2110,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getCurrentHomeHostNamePath_0 this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getCurrentHomeHostNamePath_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -2123,7 +2124,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getCategoryPath_0 this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getCategoryPath_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -2137,7 +2138,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_copyDirectoryPortion_6__hOOZZII (FileUtil__s_getInstance_0) l_installCategoryAbPath l_categoryAbPath 1l 0l l_current l_total))
+        (ignore (jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int (FileUtil__s_getInstance_0) l_installCategoryAbPath l_categoryAbPath 1l 0l l_current l_total))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -2147,8 +2148,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_installMedia_3__pOII (Fn [Long Long Long Long] Long) "StoreFront__m_installMedia_3__pOII")
-(defn StoreFront__m_installMedia_3__pOII [this p_fromDirectoryAbPath p_current p_total]
+(register StoreFront__m_installMedia_3__pOII__xAbPath_int_int (Fn [Long Long Long Long] Long) "StoreFront__m_installMedia_3__pOII__xAbPath_int_int")
+(defn StoreFront__m_installMedia_3__pOII__xAbPath_int_int [this p_fromDirectoryAbPath p_current p_total]
   (let-do [l_fromDirectoryAbPath 0l l_current 0l l_total 0l l_stringBuffer 0l l_viewStoreImagesDirectoryAbPath 0l l_storeAbPath 0l jret 0l jx 0l]
     (set! l_fromDirectoryAbPath p_fromDirectoryAbPath)
     (set! l_current p_current)
@@ -2202,14 +2203,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_storeAbPath (AbPath__new_2 (jr_concat (URLGLOBALS__s_getWebappPath_0) (jr_strOf (jm_getCurrentHomeHostNamePath_0 this))) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (set! l_storeAbPath (AbPath__new_2 (jr_concat (URLGLOBALS__s_getWebappPath_0) (jm_getCurrentHomeHostNamePath_0 this)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_copyDirectoryPortion_6__hOOZZII (FileUtil__s_getInstance_0) l_viewStoreImagesDirectoryAbPath l_storeAbPath 1l 0l l_current l_total))
+        (ignore (jm_copyDirectoryPortion_6__hOOZZII__xAbPath_AbPath_boolean_boolean_int_int (FileUtil__s_getInstance_0) l_viewStoreImagesDirectoryAbPath l_storeAbPath 1l 0l l_current l_total))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -2693,8 +2694,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreFront__m_setContextConfigurationInterface_1__pO (Fn [Long Long] Long) "StoreFront__m_setContextConfigurationInterface_1__pO")
-(defn StoreFront__m_setContextConfigurationInterface_1__pO [this p_contextConfigurationInterface]
+(register StoreFront__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface (Fn [Long Long] Long) "StoreFront__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface")
+(defn StoreFront__m_setContextConfigurationInterface_1__pO__xContextConfigurationInterface [this p_contextConfigurationInterface]
   (let-do [l_contextConfigurationInterface 0l]
     (set! l_contextConfigurationInterface p_contextConfigurationInterface)
     (ignore (StoreFront__uset_contextConfigurationInterface this l_contextConfigurationInterface))

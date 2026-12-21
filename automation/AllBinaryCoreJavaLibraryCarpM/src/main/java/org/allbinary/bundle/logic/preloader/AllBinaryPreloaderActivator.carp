@@ -27,7 +27,8 @@
 (defn AllBinaryPreloaderActivator__sset_context [v]
   (do
     (ignore (AllBinaryPreloaderActivator__clinit))
-    (set! AllBinaryPreloaderActivator__sv_context v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryPreloaderActivator__sv_context v))
     v))
 (def AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME 0l)
 (register AllBinaryPreloaderActivator__sget_CRYPT_REGISTRY_NAME (Fn [] Long) "AllBinaryPreloaderActivator__sget_CRYPT_REGISTRY_NAME")
@@ -39,7 +40,8 @@
 (defn AllBinaryPreloaderActivator__sset_CRYPT_REGISTRY_NAME [v]
   (do
     (ignore (AllBinaryPreloaderActivator__clinit))
-    (set! AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryPreloaderActivator__sv_CRYPT_REGISTRY_NAME v))
     v))
 (register AllBinaryPreloaderActivator__clinit (Fn [] Long) "AllBinaryPreloaderActivator__clinit")
 (defn AllBinaryPreloaderActivator__clinit []
@@ -116,8 +118,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AllBinaryPreloaderActivator__m_start_1__pO (Fn [Long Long] Long) "AllBinaryPreloaderActivator__m_start_1__pO")
-(defn AllBinaryPreloaderActivator__m_start_1__pO [this p_context]
+(register AllBinaryPreloaderActivator__m_start_1__pO__xBundleContext (Fn [Long Long] Long) "AllBinaryPreloaderActivator__m_start_1__pO__xBundleContext")
+(defn AllBinaryPreloaderActivator__m_start_1__pO__xBundleContext [this p_context]
   (let-do [l_context 0l l_e 0l jret 0l jx 0l]
     (set! l_context p_context)
     (while (Long.= jx 0l)
@@ -170,7 +172,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_serviceRegistration (jm_registerService_3__hSOO (AllBinaryPreloaderActivator__sget_context) (AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME this) (CryptServiceFactory__new_0) l_properties))
+        (set! l_serviceRegistration (jm_registerService_3__hSOO__xString_CryptServiceFactory_ABHashtable (AllBinaryPreloaderActivator__sget_context) (AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME this) (CryptServiceFactory__new_0) l_properties))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -184,7 +186,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_serviceReference (jm_getServiceReference_1__hS (AllBinaryPreloaderActivator__sget_context) (AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME this)))
+        (let [jo1 (jm_getServiceReference_1__hS (AllBinaryPreloaderActivator__sget_context) (AllBinaryPreloaderActivator__uget_CRYPT_REGISTRY_NAME this))] (when (Long.= jexc 0l) (set! l_serviceReference jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -202,8 +204,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AllBinaryPreloaderActivator__m_stop_1__pO (Fn [Long Long] Long) "AllBinaryPreloaderActivator__m_stop_1__pO")
-(defn AllBinaryPreloaderActivator__m_stop_1__pO [this p_context]
+(register AllBinaryPreloaderActivator__m_stop_1__pO__xBundleContext (Fn [Long Long] Long) "AllBinaryPreloaderActivator__m_stop_1__pO__xBundleContext")
+(defn AllBinaryPreloaderActivator__m_stop_1__pO__xBundleContext [this p_context]
   (let-do [l_context 0l jret 0l jx 0l]
     (set! l_context p_context)
     (ignore (jm_putF_3__hSOS (AllBinaryPreloaderActivator__uget_logUtil this) (jgetf_START (AllBinaryPreloaderActivator__uget_commonStrings this)) this (jr_str "stop")))

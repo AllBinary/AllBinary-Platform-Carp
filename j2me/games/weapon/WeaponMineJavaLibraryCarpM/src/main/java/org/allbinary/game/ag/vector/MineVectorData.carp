@@ -26,7 +26,8 @@
 (defn MineVectorData__sset_points [v]
   (do
     (ignore (MineVectorData__clinit))
-    (set! MineVectorData__sv_points v)
+    (when (Long.= jexc 0l)
+      (set! MineVectorData__sv_points v))
     v))
 (register MineVectorData__clinit (Fn [] Long) "MineVectorData__clinit")
 (defn MineVectorData__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! MineVectorData__sinit 1l)
         (ignore (Object__clinit))
-        (set! MineVectorData__sv_points (let-do [ja20 (jr_newArray 1l)]
+        (let [jo21 (let-do [ja20 (jr_newArray 1l)]
           (ignore (jr_aput ja20 0l (let-do [ja19 (jr_newArray 18l)]
           (ignore (jr_aput ja19 0l (let-do [ja1 (jr_newArray 2l)]
           (ignore (jr_aput ja1 0l 10l))
@@ -114,7 +115,7 @@
           (ignore (jr_aput ja18 1l 1000l))
           ja18)))
           ja19)))
-          ja20))
+          ja20)] (when (Long.= jexc 0l) (set! MineVectorData__sv_points jo21)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

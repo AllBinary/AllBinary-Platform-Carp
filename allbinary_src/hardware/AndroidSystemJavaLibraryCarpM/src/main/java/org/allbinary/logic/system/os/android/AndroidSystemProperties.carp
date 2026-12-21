@@ -27,7 +27,8 @@
 (defn AndroidSystemProperties__sset_SINGLETON [v]
   (do
     (ignore (AndroidSystemProperties__clinit))
-    (set! AndroidSystemProperties__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! AndroidSystemProperties__sv_SINGLETON v))
     v))
 (register AndroidSystemProperties__clinit (Fn [] Long) "AndroidSystemProperties__clinit")
 (defn AndroidSystemProperties__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AndroidSystemProperties__sinit 1l)
         (ignore (Object__clinit))
-        (set! AndroidSystemProperties__sv_SINGLETON (AndroidSystemProperties__new_1 (jm_getContext_0 (ResourceUtil__s_getInstance_0))))
+        (let [jo1 (AndroidSystemProperties__new_1 (jm_getContext_0 (ResourceUtil__s_getInstance_0)))] (when (Long.= jexc 0l) (set! AndroidSystemProperties__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

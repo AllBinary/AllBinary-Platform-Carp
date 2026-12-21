@@ -27,7 +27,8 @@
 (defn ImageTypeUtil__sset_SINGLETON [v]
   (do
     (ignore (ImageTypeUtil__clinit))
-    (set! ImageTypeUtil__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! ImageTypeUtil__sv_SINGLETON v))
     v))
 (register ImageTypeUtil__clinit (Fn [] Long) "ImageTypeUtil__clinit")
 (defn ImageTypeUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageTypeUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageTypeUtil__sv_SINGLETON (ImageTypeUtil__new_0))
+        (let [jo1 (ImageTypeUtil__new_0)] (when (Long.= jexc 0l) (set! ImageTypeUtil__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -132,7 +133,7 @@
 (defn ImageTypeUtil__m_isSupported_1__pS [this p_mediaFileType]
   (let-do [l_mediaFileType 0l l_index 0l jfirst_N66647 false l_name 0l jret 0l jx 0l]
     (set! l_mediaFileType p_mediaFileType)
-    (set! l_mediaFileType (jm_toLowerCase_0 l_mediaFileType))
+    (let [jo1 (jm_toLowerCase_0 l_mediaFileType)] (when (Long.= jexc 0l) (set! l_mediaFileType jo1)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

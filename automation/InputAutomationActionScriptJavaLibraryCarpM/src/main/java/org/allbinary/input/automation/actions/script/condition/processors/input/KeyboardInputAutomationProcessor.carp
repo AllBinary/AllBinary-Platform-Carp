@@ -64,7 +64,7 @@
     jret))
 (register KeyboardInputAutomationProcessor__s_process_1__pO (Fn [Long] Long) "KeyboardInputAutomationProcessor__s_process_1__pO")
 (defn KeyboardInputAutomationProcessor__s_process_1__pO [p_keyActionScriptInputInterface]
-  (let-do [l_keyActionScriptInputInterface 0l l_logUtil 0l l_commonStrings 0l l_inputRobotInterface 0l l_integer 0l l_index 0l jfirst_N70549 false jfirst_N70748 false jfirst_N70090 false l_timeHelper 0l l_toLong 0l jret 0l jx 0l]
+  (let-do [l_keyActionScriptInputInterface 0l l_logUtil 0l l_commonStrings 0l l_inputRobotInterface 0l l_integer 0l l_index 0l jfirst_N70651 false jfirst_N70850 false jfirst_N70192 false l_timeHelper 0l l_toLong 0l jret 0l jx 0l]
     (ignore (KeyboardInputAutomationProcessor__clinit))
     (set! l_keyActionScriptInputInterface p_keyActionScriptInputInterface)
     (set! l_logUtil (LogUtil__s_getInstance_0))
@@ -104,13 +104,13 @@
       (if (jt (jb (Long.= (jm_getDelayBetweenKeys_0 l_keyActionScriptInputInterface) 0l)))
         (do
           (set! l_index 0l)
-          (set! jfirst_N70549 true)
+          (set! jfirst_N70651 true)
           (while (Long.= jx 0l)
             (do
-              (when (not jfirst_N70549)
+              (when (not jfirst_N70651)
                 (set! l_index (ji (Long.+ l_index 1l))))
-              (set! jfirst_N70549 false)
-              (when (not (jt (jb (Long.< l_index (jr_alen (jm_getKeyArray_0 l_keyActionScriptInputInterface))))))
+              (set! jfirst_N70651 false)
+              (when (not (and (jt (jb (Long.< l_index (jr_alen (jm_getKeyArray_0 l_keyActionScriptInputInterface))))) (Long.= jexc 0l)))
                 (set! jx 2l))
               (when (Long.= jx 0l)
                 (when (jt (jm_isPress_0 l_keyActionScriptInputInterface))
@@ -133,12 +133,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index (ji (Long.- (jr_alen (jm_getKeyArray_0 l_keyActionScriptInputInterface)) 1l)))
-              (set! jfirst_N70748 true)
+              (set! jfirst_N70850 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N70748)
+                  (when (not jfirst_N70850)
                     (set! l_index (ji (Long.- l_index 1l))))
-                  (set! jfirst_N70748 false)
+                  (set! jfirst_N70850 false)
                   (when (not (jt (jb (not (Long.< l_index 0l)))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -154,13 +154,13 @@
                   (set! jx 1l))))))
         (do
           (set! l_index 0l)
-          (set! jfirst_N70090 true)
+          (set! jfirst_N70192 true)
           (while (Long.= jx 0l)
             (do
-              (when (not jfirst_N70090)
+              (when (not jfirst_N70192)
                 (set! l_index (ji (Long.+ l_index 1l))))
-              (set! jfirst_N70090 false)
-              (when (not (jt (jb (Long.< l_index (jr_alen (jm_getKeyArray_0 l_keyActionScriptInputInterface))))))
+              (set! jfirst_N70192 false)
+              (when (not (and (jt (jb (Long.< l_index (jr_alen (jm_getKeyArray_0 l_keyActionScriptInputInterface))))) (Long.= jexc 0l)))
                 (set! jx 2l))
               (when (Long.= jx 0l)
                 (when (jt (jm_isPress_0 l_keyActionScriptInputInterface))
@@ -187,7 +187,7 @@
               (when (Long.= jx 0l)
                 (do
                   (set! l_toLong 0l)
-                  (while (and (Long.= jx 0l) (jt (jb (or (jt (jnot (jm_isTimeTNT_0 l_timeHelper))) (jt (jb (Long.> l_toLong 6000l)))))))
+                  (while (and (Long.= jx 0l) (jt (jb (or (jt (jnot (jm_isTimeTNT_0 l_timeHelper))) (jt (jb (Long.> l_toLong 6000l)))))) (Long.= jexc 0l))
                     (do
                       (set! l_toLong (ji (Long.+ l_toLong 1l)))
                       (ignore (Thread__s_sleep_1__hI 50l))

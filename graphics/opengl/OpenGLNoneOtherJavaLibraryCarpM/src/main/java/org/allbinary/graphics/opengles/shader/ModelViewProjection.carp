@@ -26,7 +26,8 @@
 (defn ModelViewProjection__sset_instance [v]
   (do
     (ignore (ModelViewProjection__clinit))
-    (set! ModelViewProjection__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ModelViewProjection__sv_instance v))
     v))
 (register ModelViewProjection__clinit (Fn [] Long) "ModelViewProjection__clinit")
 (defn ModelViewProjection__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ModelViewProjection__sinit 1l)
         (ignore (Object__clinit))
-        (set! ModelViewProjection__sv_instance (ModelViewProjection__new_0))
+        (let [jo1 (ModelViewProjection__new_0)] (when (Long.= jexc 0l) (set! ModelViewProjection__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

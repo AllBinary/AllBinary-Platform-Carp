@@ -27,7 +27,8 @@
 (defn BasicPlayer__sset_CONTROL_TYPE [v]
   (do
     (ignore (BasicPlayer__clinit))
-    (set! BasicPlayer__sv_CONTROL_TYPE v)
+    (when (Long.= jexc 0l)
+      (set! BasicPlayer__sv_CONTROL_TYPE v))
     v))
 (register BasicPlayer__clinit (Fn [] Long) "BasicPlayer__clinit")
 (defn BasicPlayer__clinit []
@@ -134,13 +135,13 @@
 (register BasicPlayer__m_close_0 (Fn [Long] Long) "BasicPlayer__m_close_0")
 (defn BasicPlayer__m_close_0 [this]
   0l)
-(register BasicPlayer__m_addPlayerListener_1__pO (Fn [Long Long] Long) "BasicPlayer__m_addPlayerListener_1__pO")
-(defn BasicPlayer__m_addPlayerListener_1__pO [this p_playerListener]
+(register BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener (Fn [Long Long] Long) "BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener")
+(defn BasicPlayer__m_addPlayerListener_1__pO__xPlayerListener [this p_playerListener]
   (let-do [l_playerListener 0l jret 0l jx 0l]
     (set! l_playerListener p_playerListener)
-    (when (jt (jnot (jm_contains_1__hO (BasicPlayer__uget_listenersList this) l_playerListener)))
+    (when (jt (jnot (jm_contains_1__hO__xPlayerListener (BasicPlayer__uget_listenersList this) l_playerListener)))
       (do
-        (ignore (jm_add_1__hO (BasicPlayer__uget_listenersList this) l_playerListener))
+        (ignore (jm_add_1__hO__xPlayerListener (BasicPlayer__uget_listenersList this) l_playerListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -150,11 +151,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicPlayer__m_removePlayerListener_1__pO (Fn [Long Long] Long) "BasicPlayer__m_removePlayerListener_1__pO")
-(defn BasicPlayer__m_removePlayerListener_1__pO [this p_playerListener]
+(register BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener (Fn [Long Long] Long) "BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener")
+(defn BasicPlayer__m_removePlayerListener_1__pO__xPlayerListener [this p_playerListener]
   (let-do [l_playerListener 0l jret 0l jx 0l]
     (set! l_playerListener p_playerListener)
-    (ignore (jm_remove_1__hO (BasicPlayer__uget_listenersList this) l_playerListener))
+    (ignore (jm_remove_1__hO__xPlayerListener (BasicPlayer__uget_listenersList this) l_playerListener))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -210,8 +211,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicPlayer__m_setTimeBase_1__pO (Fn [Long Long] Long) "BasicPlayer__m_setTimeBase_1__pO")
-(defn BasicPlayer__m_setTimeBase_1__pO [this p_timeBase]
+(register BasicPlayer__m_setTimeBase_1__pO__xTimeBase (Fn [Long Long] Long) "BasicPlayer__m_setTimeBase_1__pO__xTimeBase")
+(defn BasicPlayer__m_setTimeBase_1__pO__xTimeBase [this p_timeBase]
   (let-do [l_timeBase 0l]
     (set! l_timeBase p_timeBase)
     (ignore (BasicPlayer__uset_timeBase this l_timeBase))
@@ -255,7 +256,7 @@
 (register BasicPlayer__m_start_0 (Fn [Long] Long) "BasicPlayer__m_start_0")
 (defn BasicPlayer__m_start_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_setState_1__hU this (Player__sget_STARTED)))
+    (ignore (jm_setState_1__hI this (Player__sget_STARTED)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

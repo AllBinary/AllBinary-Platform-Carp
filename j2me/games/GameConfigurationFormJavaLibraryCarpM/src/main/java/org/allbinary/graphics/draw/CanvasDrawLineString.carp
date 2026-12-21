@@ -27,7 +27,8 @@
 (defn CanvasDrawLineString__sset_NULL_CANVAS_DRAW_LINE_STRING [v]
   (do
     (ignore (CanvasDrawLineString__clinit))
-    (set! CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING v)
+    (when (Long.= jexc 0l)
+      (set! CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING v))
     v))
 (register CanvasDrawLineString__clinit (Fn [] Long) "CanvasDrawLineString__clinit")
 (defn CanvasDrawLineString__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CanvasDrawLineString__sinit 1l)
         (ignore (Object__clinit))
-        (set! CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING (CanvasDrawLineString__new_2 0l 0l))
+        (let [jo1 (CanvasDrawLineString__new_2 0l 0l)] (when (Long.= jexc 0l) (set! CanvasDrawLineString__sv_NULL_CANVAS_DRAW_LINE_STRING jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,8 +105,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register CanvasDrawLineString__m_updateMeasurement_1__pO (Fn [Long Long] Long) "CanvasDrawLineString__m_updateMeasurement_1__pO")
-(defn CanvasDrawLineString__m_updateMeasurement_1__pO [this p_graphics]
+(register CanvasDrawLineString__m_updateMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "CanvasDrawLineString__m_updateMeasurement_1__pO__xGraphics")
+(defn CanvasDrawLineString__m_updateMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_font 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_font (jm_getFont_0 l_graphics))
@@ -132,20 +133,20 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasDrawLineString__m_paint_3__pOSI (Fn [Long Long Long Long] Long) "CanvasDrawLineString__m_paint_3__pOSI")
-(defn CanvasDrawLineString__m_paint_3__pOSI [this p_graphics p_string p_line]
+(register CanvasDrawLineString__m_paint_3__pOSI__xGraphics_String_int (Fn [Long Long Long Long] Long) "CanvasDrawLineString__m_paint_3__pOSI__xGraphics_String_int")
+(defn CanvasDrawLineString__m_paint_3__pOSI__xGraphics_String_int [this p_graphics p_string p_line]
   (let-do [l_graphics 0l l_string 0l l_line 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_string p_string)
     (set! l_line p_line)
-    (ignore (jm_process_1__hO (CanvasDrawLineString__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (CanvasDrawLineString__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawCenterString_6__hOSIIII (CanvasDrawLineString__uget_drawStringUtil this) l_graphics l_string 0l (jm_length_0 l_string) (CanvasDrawLineString__uget_x this) (ji (Long.+ (CanvasDrawLineString__uget_y this) (ji (Long.* l_line (CanvasDrawLineString__uget_fontHeight this)))))))
+        (ignore (jm_drawCenterString_6__hOSIIII__xGraphics_String_int_int_int_int (CanvasDrawLineString__uget_drawStringUtil this) l_graphics l_string 0l (jm_length_0 l_string) (CanvasDrawLineString__uget_x this) (ji (Long.+ (CanvasDrawLineString__uget_y this) (ji (Long.* l_line (CanvasDrawLineString__uget_fontHeight this)))))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

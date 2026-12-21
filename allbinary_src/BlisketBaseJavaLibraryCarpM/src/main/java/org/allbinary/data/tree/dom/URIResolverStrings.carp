@@ -27,7 +27,8 @@
 (defn URIResolverStrings__sset_instance [v]
   (do
     (ignore (URIResolverStrings__clinit))
-    (set! URIResolverStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! URIResolverStrings__sv_instance v))
     v))
 (register URIResolverStrings__clinit (Fn [] Long) "URIResolverStrings__clinit")
 (defn URIResolverStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! URIResolverStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! URIResolverStrings__sv_instance (URIResolverStrings__new_0))
+        (let [jo1 (URIResolverStrings__new_0)] (when (Long.= jexc 0l) (set! URIResolverStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

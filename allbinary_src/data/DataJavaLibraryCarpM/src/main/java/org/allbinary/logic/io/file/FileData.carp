@@ -27,7 +27,8 @@
 (defn FileData__sset_instance [v]
   (do
     (ignore (FileData__clinit))
-    (set! FileData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FileData__sv_instance v))
     v))
 (register FileData__clinit (Fn [] Long) "FileData__clinit")
 (defn FileData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FileData__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileData__sv_instance (FileData__new_0))
+        (let [jo1 (FileData__new_0)] (when (Long.= jexc 0l) (set! FileData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

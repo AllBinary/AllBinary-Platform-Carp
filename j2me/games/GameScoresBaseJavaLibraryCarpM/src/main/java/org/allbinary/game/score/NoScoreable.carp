@@ -26,7 +26,8 @@
 (defn NoScoreable__sset_SINGLETON [v]
   (do
     (ignore (NoScoreable__clinit))
-    (set! NoScoreable__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NoScoreable__sv_SINGLETON v))
     v))
 (register NoScoreable__clinit (Fn [] Long) "NoScoreable__clinit")
 (defn NoScoreable__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NoScoreable__sinit 1l)
         (ignore (Scoreable__clinit))
-        (set! NoScoreable__sv_SINGLETON (NoScoreable__new_0))
+        (let [jo1 (NoScoreable__new_0)] (when (Long.= jexc 0l) (set! NoScoreable__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

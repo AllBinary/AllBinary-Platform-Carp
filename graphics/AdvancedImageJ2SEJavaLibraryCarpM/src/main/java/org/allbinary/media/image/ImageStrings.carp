@@ -27,7 +27,8 @@
 (defn ImageStrings__sset_instance [v]
   (do
     (ignore (ImageStrings__clinit))
-    (set! ImageStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageStrings__sv_instance v))
     v))
 (register ImageStrings__clinit (Fn [] Long) "ImageStrings__clinit")
 (defn ImageStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageStrings__sv_instance (ImageStrings__new_0))
+        (let [jo1 (ImageStrings__new_0)] (when (Long.= jexc 0l) (set! ImageStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

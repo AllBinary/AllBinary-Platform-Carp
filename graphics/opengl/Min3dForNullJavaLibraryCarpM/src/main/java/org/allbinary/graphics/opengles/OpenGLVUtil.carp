@@ -26,7 +26,8 @@
 (defn OpenGLVUtil__sset_instance [v]
   (do
     (ignore (OpenGLVUtil__clinit))
-    (set! OpenGLVUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLVUtil__sv_instance v))
     v))
 (register OpenGLVUtil__clinit (Fn [] Long) "OpenGLVUtil__clinit")
 (defn OpenGLVUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! OpenGLVUtil__sinit 1l)
         (ignore (OpenGLVUtilBase__clinit))
-        (set! OpenGLVUtil__sv_instance (OpenGLVUtil__new_0))
+        (let [jo1 (OpenGLVUtil__new_0)] (when (Long.= jexc 0l) (set! OpenGLVUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

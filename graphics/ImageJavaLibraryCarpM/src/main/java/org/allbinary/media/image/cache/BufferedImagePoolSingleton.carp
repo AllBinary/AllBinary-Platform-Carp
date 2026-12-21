@@ -26,7 +26,8 @@
 (defn BufferedImagePoolSingleton__sset_poolInterface [v]
   (do
     (ignore (BufferedImagePoolSingleton__clinit))
-    (set! BufferedImagePoolSingleton__sv_poolInterface v)
+    (when (Long.= jexc 0l)
+      (set! BufferedImagePoolSingleton__sv_poolInterface v))
     v))
 (register BufferedImagePoolSingleton__clinit (Fn [] Long) "BufferedImagePoolSingleton__clinit")
 (defn BufferedImagePoolSingleton__clinit []

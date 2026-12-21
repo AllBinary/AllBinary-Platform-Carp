@@ -27,7 +27,8 @@
 (defn GameStatisticsFactory__sset_SINGLETON [v]
   (do
     (ignore (GameStatisticsFactory__clinit))
-    (set! GameStatisticsFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! GameStatisticsFactory__sv_SINGLETON v))
     v))
 (register GameStatisticsFactory__clinit (Fn [] Long) "GameStatisticsFactory__clinit")
 (defn GameStatisticsFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameStatisticsFactory__sinit 1l)
         (ignore (AndroidGameStatistics__clinit))
-        (set! GameStatisticsFactory__sv_SINGLETON (GameStatisticsFactory__new_0))
+        (let [jo1 (GameStatisticsFactory__new_0)] (when (Long.= jexc 0l) (set! GameStatisticsFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

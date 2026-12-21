@@ -27,7 +27,8 @@
 (defn PlatformBitmapBase__sset_NULL_PLATFORM_BITMAP_BASE [v]
   (do
     (ignore (PlatformBitmapBase__clinit))
-    (set! PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE v)
+    (when (Long.= jexc 0l)
+      (set! PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE v))
     v))
 (register PlatformBitmapBase__clinit (Fn [] Long) "PlatformBitmapBase__clinit")
 (defn PlatformBitmapBase__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PlatformBitmapBase__sinit 1l)
         (ignore (Object__clinit))
-        (set! PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE (PlatformBitmapBase__new_0))
+        (let [jo1 (PlatformBitmapBase__new_0)] (when (Long.= jexc 0l) (set! PlatformBitmapBase__sv_NULL_PLATFORM_BITMAP_BASE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

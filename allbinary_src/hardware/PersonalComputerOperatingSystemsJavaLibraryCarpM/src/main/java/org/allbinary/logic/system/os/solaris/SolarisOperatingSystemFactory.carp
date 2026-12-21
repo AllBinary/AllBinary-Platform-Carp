@@ -27,7 +27,8 @@
 (defn SolarisOperatingSystemFactory__sset_instance [v]
   (do
     (ignore (SolarisOperatingSystemFactory__clinit))
-    (set! SolarisOperatingSystemFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SolarisOperatingSystemFactory__sv_instance v))
     v))
 (register SolarisOperatingSystemFactory__clinit (Fn [] Long) "SolarisOperatingSystemFactory__clinit")
 (defn SolarisOperatingSystemFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SolarisOperatingSystemFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! SolarisOperatingSystemFactory__sv_instance (SolarisOperatingSystemFactory__new_0))
+        (let [jo1 (SolarisOperatingSystemFactory__new_0)] (when (Long.= jexc 0l) (set! SolarisOperatingSystemFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -115,12 +116,12 @@
             (set! l_operatingSystemInterface 0l)
             (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_SOLARIS l_operatingSystems)) 0l)))
               (do
-                (set! l_operatingSystemInterface (SolarisOS__new_0))
+                (let [jo1 (SolarisOS__new_0)] (when (Long.= jexc 0l) (set! l_operatingSystemInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l)))
               (if (jt (jm_isUnknownSpecificOSAllowed_0 l_operatingSystems))
                 (do
-                  (set! l_operatingSystemInterface (SolarisOS__new_0))
+                  (let [jo2 (SolarisOS__new_0)] (when (Long.= jexc 0l) (set! l_operatingSystemInterface jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 (do

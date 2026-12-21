@@ -13,7 +13,8 @@
 (defn PoolTypeFactory__sset_instance [v]
   (do
     (ignore (PoolTypeFactory__clinit))
-    (set! PoolTypeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PoolTypeFactory__sv_instance v))
     v))
 (register PoolTypeFactory__clinit (Fn [] Long) "PoolTypeFactory__clinit")
 (defn PoolTypeFactory__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! PoolTypeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PoolTypeFactory__sv_instance (PoolTypeFactory__new_0))
+        (let [jo1 (PoolTypeFactory__new_0)] (when (Long.= jexc 0l) (set! PoolTypeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

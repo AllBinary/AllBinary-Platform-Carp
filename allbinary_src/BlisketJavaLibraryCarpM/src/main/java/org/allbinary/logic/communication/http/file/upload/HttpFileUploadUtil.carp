@@ -27,7 +27,8 @@
 (defn HttpFileUploadUtil__sset_instance [v]
   (do
     (ignore (HttpFileUploadUtil__clinit))
-    (set! HttpFileUploadUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! HttpFileUploadUtil__sv_instance v))
     v))
 (register HttpFileUploadUtil__clinit (Fn [] Long) "HttpFileUploadUtil__clinit")
 (defn HttpFileUploadUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HttpFileUploadUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! HttpFileUploadUtil__sv_instance (HttpFileUploadUtil__new_0))
+        (let [jo1 (HttpFileUploadUtil__new_0)] (when (Long.= jexc 0l) (set! HttpFileUploadUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register HttpFileUploadUtil__m_isValid_1__pO (Fn [Long Long] Long) "HttpFileUploadUtil__m_isValid_1__pO")
-(defn HttpFileUploadUtil__m_isValid_1__pO [this p_anyType]
+(register HttpFileUploadUtil__m_isValid_1__pO__xAny (Fn [Long Long] Long) "HttpFileUploadUtil__m_isValid_1__pO__xAny")
+(defn HttpFileUploadUtil__m_isValid_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (when (jt (jb (and (jt (jb (not (Long.= l_anyType 0l)))) (jt (jnot (jb (jisa (jclass l_anyType) jcid_String)))))))
@@ -107,7 +108,7 @@
           (set! jret 1l)
           (set! jx 1l))
         (do
-          (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Object Not Instance Of FileItem but is: ") (ClassUtil__s_viewAll_2__hOS l_anyType (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)))))))
+          (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Object Not Instance Of FileItem but is: ") (ClassUtil__s_viewAll_2__hOS__xAny_String l_anyType (jgetf_NEW_LINE (CommonSeps__s_getInstance_0)))))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -121,8 +122,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HttpFileUploadUtil__s_log_1__pO (Fn [Long] Long) "HttpFileUploadUtil__s_log_1__pO")
-(defn HttpFileUploadUtil__s_log_1__pO [p_fileItem]
+(register HttpFileUploadUtil__s_log_1__pO__xFileItemStream (Fn [Long] Long) "HttpFileUploadUtil__s_log_1__pO__xFileItemStream")
+(defn HttpFileUploadUtil__s_log_1__pO__xFileItemStream [p_fileItem]
   (let-do [l_fileItem 0l l_logUtil 0l l_stringBuffer 0l l_commonSeps 0l jret 0l jx 0l]
     (ignore (HttpFileUploadUtil__clinit))
     (set! l_fileItem p_fileItem)
@@ -249,8 +250,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HttpFileUploadUtil__s_log_1__pO (Fn [Long] Long) "HttpFileUploadUtil__s_log_1__pO")
-(defn HttpFileUploadUtil__s_log_1__pO [p_fileItem]
+(register HttpFileUploadUtil__s_log_1__pO__xFileItem (Fn [Long] Long) "HttpFileUploadUtil__s_log_1__pO__xFileItem")
+(defn HttpFileUploadUtil__s_log_1__pO__xFileItem [p_fileItem]
   (let-do [l_fileItem 0l l_logUtil 0l l_stringBuffer 0l l_commonSeps 0l jret 0l jx 0l]
     (ignore (HttpFileUploadUtil__clinit))
     (set! l_fileItem p_fileItem)

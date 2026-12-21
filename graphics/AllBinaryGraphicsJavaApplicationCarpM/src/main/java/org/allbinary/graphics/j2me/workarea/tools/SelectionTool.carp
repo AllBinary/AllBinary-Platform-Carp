@@ -27,7 +27,8 @@
 (defn SelectionTool__sset_NAME [v]
   (do
     (ignore (SelectionTool__clinit))
-    (set! SelectionTool__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! SelectionTool__sv_NAME v))
     v))
 (register SelectionTool__clinit (Fn [] Long) "SelectionTool__clinit")
 (defn SelectionTool__clinit []
@@ -123,8 +124,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_setColor_1__pO (Fn [Long Long] Long) "SelectionTool__m_setColor_1__pO")
-(defn SelectionTool__m_setColor_1__pO [this p_color]
+(register SelectionTool__m_setColor_1__pO__xColor (Fn [Long Long] Long) "SelectionTool__m_setColor_1__pO__xColor")
+(defn SelectionTool__m_setColor_1__pO__xColor [this p_color]
   (let-do [l_color 0l]
     (set! l_color p_color)
     0l))
@@ -148,8 +149,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_setPointsInterface_1__pO (Fn [Long Long] Long) "SelectionTool__m_setPointsInterface_1__pO")
-(defn SelectionTool__m_setPointsInterface_1__pO [this p_points]
+(register SelectionTool__m_setPointsInterface_1__pO__xPoints (Fn [Long Long] Long) "SelectionTool__m_setPointsInterface_1__pO__xPoints")
+(defn SelectionTool__m_setPointsInterface_1__pO__xPoints [this p_points]
   (let-do [l_points 0l]
     (set! l_points p_points)
     0l))
@@ -179,8 +180,8 @@
 (register SelectionTool__m_activate_0 (Fn [Long] Long) "SelectionTool__m_activate_0")
 (defn SelectionTool__m_activate_0 [this]
   0l)
-(register SelectionTool__m_setFulcrumPoint_1__pO (Fn [Long Long] Long) "SelectionTool__m_setFulcrumPoint_1__pO")
-(defn SelectionTool__m_setFulcrumPoint_1__pO [this p_point]
+(register SelectionTool__m_setFulcrumPoint_1__pO__xGPoint (Fn [Long Long] Long) "SelectionTool__m_setFulcrumPoint_1__pO__xGPoint")
+(defn SelectionTool__m_setFulcrumPoint_1__pO__xGPoint [this p_point]
   (let-do [l_point 0l]
     (set! l_point p_point)
     0l))
@@ -222,7 +223,7 @@
     jret))
 (register SelectionTool__m_makeSelection_0 (Fn [Long] Long) "SelectionTool__m_makeSelection_0")
 (defn SelectionTool__m_makeSelection_0 [this]
-  (let-do [l_xRect 0l l_xRect2 0l l_yRect 0l l_yRect2 0l l_hashMap 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N77172 false l_item 0l jret 0l jx 0l]
+  (let-do [l_xRect 0l l_xRect2 0l l_yRect 0l l_yRect2 0l l_hashMap 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N78300 false l_item 0l jret 0l jx 0l]
     (set! l_xRect (jm_getXRect_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -267,12 +268,12 @@
       (do
         (set! l_size (jr_alen l_graphicItemArray))
         (set! l_index 0l)
-        (set! jfirst_N77172 true)
+        (set! jfirst_N78300 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N77172)
+            (when (not jfirst_N78300)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77172 false)
+            (set! jfirst_N78300 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -330,7 +331,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.< l_xDiff 0l)))
         (do
-          (set! l_xRect (jm_getX_0 (SelectionTool__uget_endPoint this)))
+          (let [jo1 (jm_getX_0 (SelectionTool__uget_endPoint this))] (when (Long.= jexc 0l) (set! l_xRect jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -362,7 +363,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.< l_yDiff 0l)))
         (do
-          (set! l_yRect (jm_getY_0 (SelectionTool__uget_endPoint this)))
+          (let [jo1 (jm_getY_0 (SelectionTool__uget_endPoint this))] (when (Long.= jexc 0l) (set! l_yRect jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -376,8 +377,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_paint_5__pOOOII (Fn [Long Long Long Long Long Long] Long) "SelectionTool__m_paint_5__pOOOII")
-(defn SelectionTool__m_paint_5__pOOOII [this p_g p_canvasAngle p_dimension p_x p_y]
+(register SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int (Fn [Long Long Long Long Long Long] Long) "SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int")
+(defn SelectionTool__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int [this p_g p_canvasAngle p_dimension p_x p_y]
   (let-do [l_g 0l l_canvasAngle 0l l_dimension 0l l_x 0l l_y 0l l_xRect 0l l_width 0l l_yRect 0l l_height 0l jret 0l jx 0l]
     (set! l_g p_g)
     (set! l_canvasAngle p_canvasAngle)
@@ -429,8 +430,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_toDom_1__pO (Fn [Long Long] Long) "SelectionTool__m_toDom_1__pO")
-(defn SelectionTool__m_toDom_1__pO [this p_canvasDom]
+(register SelectionTool__m_toDom_1__pO__xCanvasDom (Fn [Long Long] Long) "SelectionTool__m_toDom_1__pO__xCanvasDom")
+(defn SelectionTool__m_toDom_1__pO__xCanvasDom [this p_canvasDom]
   (let-do [l_canvasDom 0l jret 0l jx 0l]
     (set! l_canvasDom p_canvasDom)
     (set! jret 0l)
@@ -450,8 +451,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_addPoint_1__pO (Fn [Long Long] Long) "SelectionTool__m_addPoint_1__pO")
-(defn SelectionTool__m_addPoint_1__pO [this p_point]
+(register SelectionTool__m_addPoint_1__pO__xGPoint (Fn [Long Long] Long) "SelectionTool__m_addPoint_1__pO__xGPoint")
+(defn SelectionTool__m_addPoint_1__pO__xGPoint [this p_point]
   (let-do [l_point 0l]
     (set! l_point p_point)
     0l))
@@ -476,32 +477,32 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_mouseClicked_3__pOII (Fn [Long Long Long Long] Long) "SelectionTool__m_mouseClicked_3__pOII")
-(defn SelectionTool__m_mouseClicked_3__pOII [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
+(register SelectionTool__m_mouseClicked_3__pOII__xMouseEvent_int_int (Fn [Long Long Long Long] Long) "SelectionTool__m_mouseClicked_3__pOII__xMouseEvent_int_int")
+(defn SelectionTool__m_mouseClicked_3__pOII__xMouseEvent_int_int [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
   (let-do [l_mouseEvent 0l l_xPixelsPerCell 0l l_yPixelsPerCell 0l]
     (set! l_mouseEvent p_mouseEvent)
     (set! l_xPixelsPerCell p_xPixelsPerCell)
     (set! l_yPixelsPerCell p_yPixelsPerCell)
     0l))
-(register SelectionTool__m_mouseMoved_3__pOII (Fn [Long Long Long Long] Long) "SelectionTool__m_mouseMoved_3__pOII")
-(defn SelectionTool__m_mouseMoved_3__pOII [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
+(register SelectionTool__m_mouseMoved_3__pOII__xMouseEvent_int_int (Fn [Long Long Long Long] Long) "SelectionTool__m_mouseMoved_3__pOII__xMouseEvent_int_int")
+(defn SelectionTool__m_mouseMoved_3__pOII__xMouseEvent_int_int [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
   (let-do [l_mouseEvent 0l l_xPixelsPerCell 0l l_yPixelsPerCell 0l]
     (set! l_mouseEvent p_mouseEvent)
     (set! l_xPixelsPerCell p_xPixelsPerCell)
     (set! l_yPixelsPerCell p_yPixelsPerCell)
     0l))
-(register SelectionTool__m_mouseEntered_1__pO (Fn [Long Long] Long) "SelectionTool__m_mouseEntered_1__pO")
-(defn SelectionTool__m_mouseEntered_1__pO [this p_mouseEvent]
+(register SelectionTool__m_mouseEntered_1__pO__xMouseEvent (Fn [Long Long] Long) "SelectionTool__m_mouseEntered_1__pO__xMouseEvent")
+(defn SelectionTool__m_mouseEntered_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l]
     (set! l_mouseEvent p_mouseEvent)
     0l))
-(register SelectionTool__m_mouseExited_1__pO (Fn [Long Long] Long) "SelectionTool__m_mouseExited_1__pO")
-(defn SelectionTool__m_mouseExited_1__pO [this p_mouseEvent]
+(register SelectionTool__m_mouseExited_1__pO__xMouseEvent (Fn [Long Long] Long) "SelectionTool__m_mouseExited_1__pO__xMouseEvent")
+(defn SelectionTool__m_mouseExited_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l]
     (set! l_mouseEvent p_mouseEvent)
     0l))
-(register SelectionTool__m_mousePressed_3__pOII (Fn [Long Long Long Long] Long) "SelectionTool__m_mousePressed_3__pOII")
-(defn SelectionTool__m_mousePressed_3__pOII [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
+(register SelectionTool__m_mousePressed_3__pOII__xMouseEvent_int_int (Fn [Long Long Long Long] Long) "SelectionTool__m_mousePressed_3__pOII__xMouseEvent_int_int")
+(defn SelectionTool__m_mousePressed_3__pOII__xMouseEvent_int_int [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
   (let-do [l_mouseEvent 0l l_xPixelsPerCell 0l l_yPixelsPerCell 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
     (set! l_xPixelsPerCell p_xPixelsPerCell)
@@ -524,8 +525,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_mouseReleased_3__pOII (Fn [Long Long Long Long] Long) "SelectionTool__m_mouseReleased_3__pOII")
-(defn SelectionTool__m_mouseReleased_3__pOII [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
+(register SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int (Fn [Long Long Long Long] Long) "SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int")
+(defn SelectionTool__m_mouseReleased_3__pOII__xMouseEvent_int_int [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
   (let-do [l_mouseEvent 0l l_xPixelsPerCell 0l l_yPixelsPerCell 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
     (set! l_xPixelsPerCell p_xPixelsPerCell)
@@ -555,8 +556,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_mouseDragged_3__pOII (Fn [Long Long Long Long] Long) "SelectionTool__m_mouseDragged_3__pOII")
-(defn SelectionTool__m_mouseDragged_3__pOII [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
+(register SelectionTool__m_mouseDragged_3__pOII__xMouseEvent_int_int (Fn [Long Long Long Long] Long) "SelectionTool__m_mouseDragged_3__pOII__xMouseEvent_int_int")
+(defn SelectionTool__m_mouseDragged_3__pOII__xMouseEvent_int_int [this p_mouseEvent p_xPixelsPerCell p_yPixelsPerCell]
   (let-do [l_mouseEvent 0l l_xPixelsPerCell 0l l_yPixelsPerCell 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
     (set! l_xPixelsPerCell p_xPixelsPerCell)
@@ -571,22 +572,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SelectionTool__m_keyPressed_1__pO (Fn [Long Long] Long) "SelectionTool__m_keyPressed_1__pO")
-(defn SelectionTool__m_keyPressed_1__pO [this p_keyEvent]
+(register SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent")
+(defn SelectionTool__m_keyPressed_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     (when (jt (jb (Long.= (jm_getKeyCode_0 l_keyEvent) (jgetf_VK_CONTROL l_keyEvent))))
       (ignore (SelectionTool__uset_controlIdDown this 1l)))
     0l))
-(register SelectionTool__m_keyReleased_1__pO (Fn [Long Long] Long) "SelectionTool__m_keyReleased_1__pO")
-(defn SelectionTool__m_keyReleased_1__pO [this p_keyEvent]
+(register SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent")
+(defn SelectionTool__m_keyReleased_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     (when (jt (jb (Long.= (jm_getKeyCode_0 l_keyEvent) (jgetf_VK_CONTROL l_keyEvent))))
       (ignore (SelectionTool__uset_controlIdDown this 0l)))
     0l))
-(register SelectionTool__m_keyTyped_1__pO (Fn [Long Long] Long) "SelectionTool__m_keyTyped_1__pO")
-(defn SelectionTool__m_keyTyped_1__pO [this p_keyEvent]
+(register SelectionTool__m_keyTyped_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "SelectionTool__m_keyTyped_1__pO__xAwtKeyEvent")
+(defn SelectionTool__m_keyTyped_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     0l))

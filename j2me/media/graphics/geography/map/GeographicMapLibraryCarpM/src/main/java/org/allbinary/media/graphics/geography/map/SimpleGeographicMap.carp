@@ -86,14 +86,14 @@
         (ignore (SimpleGeographicMap__uset_name this l_name))
         (ignore (SimpleGeographicMap__uset_cellTypeIdToGeographicMapCellType this l_cellTypeIdToGeographicMapCellType))
         (ignore (SimpleGeographicMap__uset_tiledLayer this l_tiledLayer))
-        (ignore (jm_setBackgroundBasicColor_1__hO this l_backgroundBasicColor))
+        (ignore (jm_setBackgroundBasicColor_1__hO__xBasicColor this l_backgroundBasicColor))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setForegroundBasicColor_1__hO this l_foregroundBasicColor))
+        (ignore (jm_setForegroundBasicColor_1__hO__xBasicColor this l_foregroundBasicColor))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -151,8 +151,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SimpleGeographicMap__m_getCellTypeAt_1__pO (Fn [Long Long] Long) "SimpleGeographicMap__m_getCellTypeAt_1__pO")
-(defn SimpleGeographicMap__m_getCellTypeAt_1__pO [this p_cellPosition]
+(register SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition")
+(defn SimpleGeographicMap__m_getCellTypeAt_1__pO__xGeographicMapCellPosition [this p_cellPosition]
   (let-do [l_cellPosition 0l l_i_column 0l l_i_row 0l l_cellTypeId 0l jret 0l jx 0l]
     (set! l_cellPosition p_cellPosition)
     (set! l_i_column (jm_getColumn_0 l_cellPosition))
@@ -177,7 +177,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.< l_cellTypeId 0l)))
         (do
-          (set! l_cellTypeId (jm_getAnimatedTile_1__hI (SimpleGeographicMap__uget_tiledLayer this) l_cellTypeId))
+          (let [jo1 (jm_getAnimatedTile_1__hI (SimpleGeographicMap__uget_tiledLayer this) l_cellTypeId)] (when (Long.= jexc 0l) (set! l_cellTypeId jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -212,8 +212,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SimpleGeographicMap__m_setForegroundBasicColor_1__pO (Fn [Long Long] Long) "SimpleGeographicMap__m_setForegroundBasicColor_1__pO")
-(defn SimpleGeographicMap__m_setForegroundBasicColor_1__pO [this p_foregroundBasicColor]
+(register SimpleGeographicMap__m_setForegroundBasicColor_1__pO__xBasicColor (Fn [Long Long] Long) "SimpleGeographicMap__m_setForegroundBasicColor_1__pO__xBasicColor")
+(defn SimpleGeographicMap__m_setForegroundBasicColor_1__pO__xBasicColor [this p_foregroundBasicColor]
   (let-do [l_foregroundBasicColor 0l]
     (set! l_foregroundBasicColor p_foregroundBasicColor)
     (ignore (SimpleGeographicMap__uset_foregroundBasicColor this l_foregroundBasicColor))
@@ -228,8 +228,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SimpleGeographicMap__m_setBackgroundBasicColor_1__pO (Fn [Long Long] Long) "SimpleGeographicMap__m_setBackgroundBasicColor_1__pO")
-(defn SimpleGeographicMap__m_setBackgroundBasicColor_1__pO [this p_backgroundBasicColor]
+(register SimpleGeographicMap__m_setBackgroundBasicColor_1__pO__xBasicColor (Fn [Long Long] Long) "SimpleGeographicMap__m_setBackgroundBasicColor_1__pO__xBasicColor")
+(defn SimpleGeographicMap__m_setBackgroundBasicColor_1__pO__xBasicColor [this p_backgroundBasicColor]
   (let-do [l_backgroundBasicColor 0l]
     (set! l_backgroundBasicColor p_backgroundBasicColor)
     (ignore (SimpleGeographicMap__uset_backgroundBasicColor this l_backgroundBasicColor))

@@ -27,7 +27,8 @@
 (defn AndroidMediaPlayerWrapper__sset_NULL_ANDROID_MEDIA_PLAYER_WRAPPER [v]
   (do
     (ignore (AndroidMediaPlayerWrapper__clinit))
-    (set! AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER v)
+    (when (Long.= jexc 0l)
+      (set! AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER v))
     v))
 (register AndroidMediaPlayerWrapper__clinit (Fn [] Long) "AndroidMediaPlayerWrapper__clinit")
 (defn AndroidMediaPlayerWrapper__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AndroidMediaPlayerWrapper__sinit 1l)
         (ignore (BasicPlayer__clinit))
-        (set! AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER (AndroidMediaPlayerWrapper__s_createPlayerWrapper_0))
+        (let [jo1 (AndroidMediaPlayerWrapper__s_createPlayerWrapper_0)] (when (Long.= jexc 0l) (set! AndroidMediaPlayerWrapper__sv_NULL_ANDROID_MEDIA_PLAYER_WRAPPER jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -128,7 +129,7 @@
                         (set! jx 2l)))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_setMediaPlayer_1__hO this l_mediaPlayer))
+                    (ignore (jm_setMediaPlayer_1__hO__xMediaPlayer this l_mediaPlayer))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -204,11 +205,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO (Fn [Long Long] Long) "AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO")
-(defn AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO [this p_playerListener]
+(register AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO__xPlayerListener (Fn [Long Long] Long) "AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO__xPlayerListener")
+(defn AndroidMediaPlayerWrapper__m_addPlayerListener_1__pO__xPlayerListener [this p_playerListener]
   (let-do [l_playerListener 0l jret 0l jx 0l]
     (set! l_playerListener p_playerListener)
-    (ignore (BasicPlayer__m_addPlayerListener_1__hO this l_playerListener))
+    (ignore (BasicPlayer__m_addPlayerListener_1__hO__xPlayerListener this l_playerListener))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -218,11 +219,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO (Fn [Long Long] Long) "AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO")
-(defn AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO [this p_playerListener]
+(register AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO__xPlayerListener (Fn [Long Long] Long) "AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO__xPlayerListener")
+(defn AndroidMediaPlayerWrapper__m_removePlayerListener_1__pO__xPlayerListener [this p_playerListener]
   (let-do [l_playerListener 0l jret 0l jx 0l]
     (set! l_playerListener p_playerListener)
-    (ignore (BasicPlayer__m_removePlayerListener_1__hO this l_playerListener))
+    (ignore (BasicPlayer__m_removePlayerListener_1__hO__xPlayerListener this l_playerListener))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -368,7 +369,7 @@
     jret))
 (register AndroidMediaPlayerWrapper__m_update_1__pS (Fn [Long Long] Long) "AndroidMediaPlayerWrapper__m_update_1__pS")
 (defn AndroidMediaPlayerWrapper__m_update_1__pS [this p_event]
-  (let-do [l_event 0l l_size 0l l_index 0l jfirst_N75437 false l_listener 0l jret 0l jx 0l]
+  (let-do [l_event 0l l_size 0l l_index 0l jfirst_N75596 false l_listener 0l jret 0l jx 0l]
     (set! l_event p_event)
     (ignore (jm_putF_3__hSOS (AndroidMediaPlayerWrapper__uget_logUtil this) (jr_concat (jr_str "LineEvent: ") l_event) this (jgetf_UPDATE (AndroidMediaPlayerWrapper__uget_commonStrings this))))
     (when (not (Long.= jexc 0l))
@@ -385,12 +386,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N75437 true)
+        (set! jfirst_N75596 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N75437)
+            (when (not jfirst_N75596)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N75437 false)
+            (set! jfirst_N75596 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -438,8 +439,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO (Fn [Long Long] Long) "AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO")
-(defn AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO [this p_mediaPlayer]
+(register AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO__xMediaPlayer (Fn [Long Long] Long) "AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO__xMediaPlayer")
+(defn AndroidMediaPlayerWrapper__m_setMediaPlayer_1__pO__xMediaPlayer [this p_mediaPlayer]
   (let-do [l_mediaPlayer 0l]
     (set! l_mediaPlayer p_mediaPlayer)
     (ignore (AndroidMediaPlayerWrapper__uset_mediaPlayer this l_mediaPlayer))

@@ -26,7 +26,8 @@
 (defn VirtualKeyboard__sset_NULL_VIRTUAL_KEYBOARD [v]
   (do
     (ignore (VirtualKeyboard__clinit))
-    (set! VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD v)
+    (when (Long.= jexc 0l)
+      (set! VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD v))
     v))
 (register VirtualKeyboard__clinit (Fn [] Long) "VirtualKeyboard__clinit")
 (defn VirtualKeyboard__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! VirtualKeyboard__sinit 1l)
         (ignore (Object__clinit))
-        (set! VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD (VirtualKeyboard__new_0))
+        (let [jo1 (VirtualKeyboard__new_0)] (when (Long.= jexc 0l) (set! VirtualKeyboard__sv_NULL_VIRTUAL_KEYBOARD jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -74,8 +75,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register VirtualKeyboard__m_onEvent_1__pO (Fn [Long Long] Long) "VirtualKeyboard__m_onEvent_1__pO")
-(defn VirtualKeyboard__m_onEvent_1__pO [this p_eventObject]
+(register VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn VirtualKeyboard__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -88,8 +89,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO (Fn [Long Long] Long) "VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO")
-(defn VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO [this p_virtualKeyboardEvent]
+(register VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent (Fn [Long Long] Long) "VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent")
+(defn VirtualKeyboard__m_onVirtualKeyboardEvent_1__pO__xVirtualKeyboardEvent [this p_virtualKeyboardEvent]
   (let-do [l_virtualKeyboardEvent 0l]
     (set! l_virtualKeyboardEvent p_virtualKeyboardEvent)
     0l))

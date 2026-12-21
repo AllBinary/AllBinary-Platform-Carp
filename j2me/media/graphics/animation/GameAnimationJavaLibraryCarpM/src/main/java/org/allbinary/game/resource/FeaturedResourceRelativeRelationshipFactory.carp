@@ -27,7 +27,8 @@
 (defn FeaturedResourceRelativeRelationshipFactory__sset_INSTANCE [v]
   (do
     (ignore (FeaturedResourceRelativeRelationshipFactory__clinit))
-    (set! FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE v)
+    (when (Long.= jexc 0l)
+      (set! FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE v))
     v))
 (register FeaturedResourceRelativeRelationshipFactory__clinit (Fn [] Long) "FeaturedResourceRelativeRelationshipFactory__clinit")
 (defn FeaturedResourceRelativeRelationshipFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FeaturedResourceRelativeRelationshipFactory__sinit 1l)
         (ignore (FeaturedResourceFactory__clinit))
-        (set! FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE (FeaturedResourceRelativeRelationshipFactory__new_0))
+        (let [jo1 (FeaturedResourceRelativeRelationshipFactory__new_0)] (when (Long.= jexc 0l) (set! FeaturedResourceRelativeRelationshipFactory__sv_INSTANCE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,9 +98,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO (Fn [Long Long Long] Long) "FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO")
-(defn FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO [this p_resource p_layer]
-  (let-do [l_resource 0l l_layer 0l l_featureReleaseList 0l l_size 0l l_index 0l jfirst_N69844 false l_featureInterface 0l l_list 0l jret 0l jx 0l]
+(register FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer (Fn [Long Long Long] Long) "FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer")
+(defn FeaturedResourceRelativeRelationshipFactory__m_getRelativeRelationshipList_2__pSO__xString_AllBinaryLayer [this p_resource p_layer]
+  (let-do [l_resource 0l l_layer 0l l_featureReleaseList 0l l_size 0l l_index 0l jfirst_N70178 false l_featureInterface 0l l_list 0l jret 0l jx 0l]
     (set! l_resource p_resource)
     (set! l_layer p_layer)
     (set! l_featureReleaseList (jm_getList_0 this))
@@ -117,12 +118,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69844 true)
+        (set! jfirst_N70178 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69844)
+            (when (not jfirst_N70178)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69844 false)
+            (set! jfirst_N70178 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -139,7 +140,7 @@
                   (when (Long.= jx 0l)
                     (when (jt (jb (not (Long.= l_list (jm_getImmutableInstance_0 (FeaturedResourceRelativeRelationshipFactory__uget_basicArrayListUtil this))))))
                       (do
-                        (set! jret (jm_duplicate_2__hOO this l_list l_layer))
+                        (set! jret (jm_duplicate_2__hOO__xBasicArrayList_AllBinaryLayer this l_list l_layer))
                         (set! jx 1l)))))))))
         (when (Long.= jx 2l) (set! jx 0l))))
     (when (Long.= jx 0l)
@@ -159,9 +160,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO (Fn [Long Long Long] Long) "FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO")
-(defn FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO [this p_list p_layer]
-  (let-do [l_list 0l l_layer 0l l_pointFactory 0l l_newList 0l l_size 0l l_index 0l jfirst_N70436 false l_relativeRelationship 0l jret 0l jx 0l]
+(register FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer (Fn [Long Long Long] Long) "FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer")
+(defn FeaturedResourceRelativeRelationshipFactory__m_duplicate_2__pOO__xBasicArrayList_AllBinaryLayer [this p_list p_layer]
+  (let-do [l_list 0l l_layer 0l l_pointFactory 0l l_newList 0l l_size 0l l_index 0l jfirst_N70770 false l_relativeRelationship 0l jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_layer p_layer)
     (set! l_pointFactory (PointFactory__s_getInstance_0))
@@ -186,12 +187,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70436 true)
+        (set! jfirst_N70770 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70436)
+            (when (not jfirst_N70770)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70436 false)
+            (set! jfirst_N70770 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -201,7 +202,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO l_newList (RelativeLayerRelationship__new_3 l_layer (jm_createXY_2__hII l_pointFactory (jm_getX_0 l_relativeRelationship) (jm_getY_0 l_relativeRelationship)) (jm_getImmutableInstance_0 (BasicArrayListUtil__s_getInstance_0)))))
+                (ignore (jm_add_1__hO__xRelativeLayerRelationship l_newList (RelativeLayerRelationship__new_3 l_layer (jm_createXY_2__hII l_pointFactory (jm_getX_0 l_relativeRelationship) (jm_getY_0 l_relativeRelationship)) (jm_getImmutableInstance_0 (BasicArrayListUtil__s_getInstance_0)))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

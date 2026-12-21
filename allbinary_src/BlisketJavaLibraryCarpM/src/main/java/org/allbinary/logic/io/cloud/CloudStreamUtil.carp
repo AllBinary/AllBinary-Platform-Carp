@@ -27,7 +27,8 @@
 (defn CloudStreamUtil__sset_instance [v]
   (do
     (ignore (CloudStreamUtil__clinit))
-    (set! CloudStreamUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CloudStreamUtil__sv_instance v))
     v))
 (register CloudStreamUtil__clinit (Fn [] Long) "CloudStreamUtil__clinit")
 (defn CloudStreamUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CloudStreamUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! CloudStreamUtil__sv_instance (CloudStreamUtil__new_0))
+        (let [jo1 (CloudStreamUtil__new_0)] (when (Long.= jexc 0l) (set! CloudStreamUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,11 +97,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CloudStreamUtil__m_getFile_1__pO (Fn [Long Long] Long) "CloudStreamUtil__m_getFile_1__pO")
-(defn CloudStreamUtil__m_getFile_1__pO [this p_file]
+(register CloudStreamUtil__m_getFile_1__pO__xAbFile (Fn [Long Long] Long) "CloudStreamUtil__m_getFile_1__pO__xAbFile")
+(defn CloudStreamUtil__m_getFile_1__pO__xAbFile [this p_file]
   (let-do [l_file 0l l_inputStream 0l l_available 0l jret 0l jx 0l]
     (set! l_file p_file)
-    (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+    (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO__xAbFile l_file))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -130,8 +131,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CloudStreamUtil__m_getFileAnyWhere_1__pO (Fn [Long Long] Long) "CloudStreamUtil__m_getFileAnyWhere_1__pO")
-(defn CloudStreamUtil__m_getFileAnyWhere_1__pO [this p_file]
+(register CloudStreamUtil__m_getFileAnyWhere_1__pO__xAbFile (Fn [Long Long] Long) "CloudStreamUtil__m_getFileAnyWhere_1__pO__xAbFile")
+(defn CloudStreamUtil__m_getFileAnyWhere_1__pO__xAbFile [this p_file]
   (let-do [l_file 0l l_inputStream 0l l_available 0l jret 0l jx 0l]
     (set! l_file p_file)
     (set! l_inputStream (AbFileLocalInputStream__new_1 l_file))
@@ -156,14 +157,14 @@
                 (set! jret 0l)
                 (set! jx 1l)))))
         (do
-          (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+          (let [jo1 (AbFileInputStream__s_createFromAbFile_1__hO__xAbFile l_file)] (when (Long.= jexc 0l) (set! l_inputStream jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (set! l_available (jm_available_0 l_inputStream))
+              (let [jo2 (jm_available_0 l_inputStream)] (when (Long.= jexc 0l) (set! l_available jo2)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -186,8 +187,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CloudStreamUtil__m_getFileLocal_1__pO (Fn [Long Long] Long) "CloudStreamUtil__m_getFileLocal_1__pO")
-(defn CloudStreamUtil__m_getFileLocal_1__pO [this p_file]
+(register CloudStreamUtil__m_getFileLocal_1__pO__xAbFile (Fn [Long Long] Long) "CloudStreamUtil__m_getFileLocal_1__pO__xAbFile")
+(defn CloudStreamUtil__m_getFileLocal_1__pO__xAbFile [this p_file]
   (let-do [l_file 0l l_inputStream 0l l_available 0l jret 0l jx 0l]
     (set! l_file p_file)
     (set! l_inputStream (AbFileLocalInputStream__new_1 l_file))

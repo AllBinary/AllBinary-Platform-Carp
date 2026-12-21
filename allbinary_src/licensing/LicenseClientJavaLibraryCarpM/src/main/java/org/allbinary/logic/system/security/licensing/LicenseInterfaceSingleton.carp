@@ -26,7 +26,8 @@
 (defn LicenseInterfaceSingleton__sset_licenseInterface [v]
   (do
     (ignore (LicenseInterfaceSingleton__clinit))
-    (set! LicenseInterfaceSingleton__sv_licenseInterface v)
+    (when (Long.= jexc 0l)
+      (set! LicenseInterfaceSingleton__sv_licenseInterface v))
     v))
 (register LicenseInterfaceSingleton__clinit (Fn [] Long) "LicenseInterfaceSingleton__clinit")
 (defn LicenseInterfaceSingleton__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LicenseInterfaceSingleton__sinit 1l)
         (ignore (Object__clinit))
-        (set! LicenseInterfaceSingleton__sv_licenseInterface (AbeNoLicense__s_getInstance_0))
+        (let [jo1 (AbeNoLicense__s_getInstance_0)] (when (Long.= jexc 0l) (set! LicenseInterfaceSingleton__sv_licenseInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

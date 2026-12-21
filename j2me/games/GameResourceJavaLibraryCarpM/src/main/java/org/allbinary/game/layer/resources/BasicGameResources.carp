@@ -27,7 +27,8 @@
 (defn BasicGameResources__sset_stringBuffer [v]
   (do
     (ignore (BasicGameResources__clinit))
-    (set! BasicGameResources__sv_stringBuffer v)
+    (when (Long.= jexc 0l)
+      (set! BasicGameResources__sv_stringBuffer v))
     v))
 (register BasicGameResources__clinit (Fn [] Long) "BasicGameResources__clinit")
 (defn BasicGameResources__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicGameResources__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicGameResources__sv_stringBuffer (StringMaker__new_0))
+        (let [jo1 (StringMaker__new_0)] (when (Long.= jexc 0l) (set! BasicGameResources__sv_stringBuffer jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -100,8 +101,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BasicGameResources__m_init_2__pSA (Fn [Long Long Long] Long) "BasicGameResources__m_init_2__pSA")
-(defn BasicGameResources__m_init_2__pSA [this p_ROOT p_SIZE]
+(register BasicGameResources__m_init_2__pSA__xString_StringA (Fn [Long Long Long] Long) "BasicGameResources__m_init_2__pSA__xString_StringA")
+(defn BasicGameResources__m_init_2__pSA__xString_StringA [this p_ROOT p_SIZE]
   (let-do [l_ROOT 0l l_SIZE 0l l_scale 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_ROOT p_ROOT)
     (set! l_SIZE p_SIZE)

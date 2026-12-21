@@ -124,17 +124,17 @@
         (when (Long.= jx 0l)
           (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_LINUX l_operatingSystems)) 0l)))
             (do
-              (set! l_process (jm_exec_1__hS (Runtime__s_getRuntime_0) l_linuxCommand))
+              (let [jo1 (jm_exec_1__hS (Runtime__s_getRuntime_0) l_linuxCommand)] (when (Long.= jexc 0l) (set! l_process jo1)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))
             (if (jt (jb (not (Long.< (jm_indexOf_1__hS l_osName (jgetf_WINDOWS l_operatingSystems)) 0l))))
               (do
-                (set! l_process (jm_exec_1__hS (Runtime__s_getRuntime_0) l_windowsCommand))
+                (let [jo2 (jm_exec_1__hS (Runtime__s_getRuntime_0) l_windowsCommand)] (when (Long.= jexc 0l) (set! l_process jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l)))
               (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_SOLARIS l_operatingSystems)) 0l)))
                 (do
-                  (set! l_process (jm_exec_1__hS (Runtime__s_getRuntime_0) l_solarisCommand))
+                  (let [jo3 (jm_exec_1__hS (Runtime__s_getRuntime_0) l_solarisCommand)] (when (Long.= jexc 0l) (set! l_process jo3)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 (do
@@ -154,7 +154,7 @@
         (when (Long.= jx 0l)
           (do
             (set! l_keyValuePair 0l)
-            (while (and (Long.= jx 0l) (jt (jb (not (Long.= (do (set! l_keyValuePair (jm_readLine_0 l_bufferedReader)) l_keyValuePair) 0l)))))
+            (while (and (Long.= jx 0l) (jt (jb (not (Long.= (let [jo4 (jm_readLine_0 l_bufferedReader)] (do (when (Long.= jexc 0l) (set! l_keyValuePair jo4)) l_keyValuePair)) 0l)))) (Long.= jexc 0l))
               (do
                 (set! l_index (String__m_indexOfChar_1 l_keyValuePair 61l))
                 (when (not (Long.= jexc 0l))
@@ -486,7 +486,7 @@
                   (set! jx 2l)))
               (if (jt (jb (not (Long.< (jm_indexOf_1__hS l_osName (jgetf_WINDOWS l_operatingSystems)) 0l))))
                 (do
-                  (set! l_process (jm_exec_1__hS (Runtime__s_getRuntime_0) l_windowsCommand))
+                  (let [jo1 (jm_exec_1__hS (Runtime__s_getRuntime_0) l_windowsCommand)] (when (Long.= jexc 0l) (set! l_process jo1)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_SOLARIS l_operatingSystems)) 0l)))

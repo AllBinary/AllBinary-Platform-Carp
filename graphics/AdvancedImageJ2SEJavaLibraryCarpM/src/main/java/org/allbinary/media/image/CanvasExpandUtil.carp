@@ -27,7 +27,8 @@
 (defn CanvasExpandUtil__sset_instance [v]
   (do
     (ignore (CanvasExpandUtil__clinit))
-    (set! CanvasExpandUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CanvasExpandUtil__sv_instance v))
     v))
 (register CanvasExpandUtil__clinit (Fn [] Long) "CanvasExpandUtil__clinit")
 (defn CanvasExpandUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CanvasExpandUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! CanvasExpandUtil__sv_instance (CanvasExpandUtil__new_0))
+        (let [jo1 (CanvasExpandUtil__new_0)] (when (Long.= jexc 0l) (set! CanvasExpandUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,8 +104,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasExpandUtil__m_process_4__pOIIO (Fn [Long Long Long Long Long] Long) "CanvasExpandUtil__m_process_4__pOIIO")
-(defn CanvasExpandUtil__m_process_4__pOIIO [this p_imageProcessorInput p_increaseX p_increaseY p_visitor]
+(register CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor (Fn [Long Long Long Long Long] Long) "CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor")
+(defn CanvasExpandUtil__m_process_4__pOIIO__xImageProcessorInput_int_int_ImageProcessedVisitor [this p_imageProcessorInput p_increaseX p_increaseY p_visitor]
   (let-do [l_imageProcessorInput 0l l_increaseX 0l l_increaseY 0l l_visitor 0l l_imageUtil 0l l_bufferedImageArray 0l l_subBufferedImageArray 0l l_size 0l l_bufferedImage 0l l_index 0l jfirst_N69664 false jret 0l jx 0l]
     (set! l_imageProcessorInput p_imageProcessorInput)
     (set! l_increaseX p_increaseX)
@@ -144,12 +145,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bufferedImage (jr_aget l_bufferedImageArray l_index))
+                (let [jo1 (jr_aget l_bufferedImageArray l_index)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jr_aset l_subBufferedImageArray l_index (jm_createBufferedImage_4__hOIIZ l_imageUtil l_bufferedImage (ji (Long.+ (jm_getWidth_0 l_bufferedImage) l_increaseX)) (ji (Long.+ (jm_getHeight_0 l_bufferedImage) l_increaseY)) 0l)))
+                (ignore (jr_aset l_subBufferedImageArray l_index (jm_createBufferedImage_4__hOIIZ__xBufferedImage_int_int_boolean l_imageUtil l_bufferedImage (ji (Long.+ (jm_getWidth_0 l_bufferedImage) l_increaseX)) (ji (Long.+ (jm_getHeight_0 l_bufferedImage) l_increaseY)) 0l)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

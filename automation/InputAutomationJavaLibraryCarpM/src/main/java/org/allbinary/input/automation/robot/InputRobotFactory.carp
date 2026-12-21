@@ -27,7 +27,8 @@
 (defn InputRobotFactory__sset_inputRobotFactory [v]
   (do
     (ignore (InputRobotFactory__clinit))
-    (set! InputRobotFactory__sv_inputRobotFactory v)
+    (when (Long.= jexc 0l)
+      (set! InputRobotFactory__sv_inputRobotFactory v))
     v))
 (register InputRobotFactory__clinit (Fn [] Long) "InputRobotFactory__clinit")
 (defn InputRobotFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InputRobotFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! InputRobotFactory__sv_inputRobotFactory (InputRobotFactory__new_0))
+        (let [jo1 (InputRobotFactory__new_0)] (when (Long.= jexc 0l) (set! InputRobotFactory__sv_inputRobotFactory jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -84,7 +85,7 @@
     jret))
 (register InputRobotFactory__init_0 (Fn [Long] Long) "InputRobotFactory__init_0")
 (defn InputRobotFactory__init_0 [this]
-  (let-do [l_graphenv 0l l_screens 0l l_inputRobotInterface 0l l_i 0l jfirst_N70404 false l_e 0l jret 0l jx 0l]
+  (let-do [l_graphenv 0l l_screens 0l l_inputRobotInterface 0l l_i 0l jfirst_N70487 false l_e 0l jret 0l jx 0l]
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -107,17 +108,17 @@
               (do
                 (set! l_inputRobotInterface 0l)
                 (set! l_i 0l)
-                (set! jfirst_N70404 true)
+                (set! jfirst_N70487 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N70404)
+                    (when (not jfirst_N70487)
                       (set! l_i (ji (Long.+ l_i 1l))))
-                    (set! jfirst_N70404 false)
+                    (set! jfirst_N70487 false)
                     (when (not (jt (jb (Long.< l_i (jr_alen l_screens)))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_inputRobotInterface (InputRobot__new_1 (jr_aget l_screens l_i)))
+                        (let [jo1 (InputRobot__new_1 (jr_aget l_screens l_i))] (when (Long.= jexc 0l) (set! l_inputRobotInterface jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -127,7 +128,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_put_2__hSO (jm_get_0 this) (jm_getName_0 l_inputRobotInterface) l_inputRobotInterface))
+                        (ignore (jm_put_2__hSO__xString_InputRobotInterface (jm_get_0 this) (jm_getName_0 l_inputRobotInterface) l_inputRobotInterface))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -175,14 +176,14 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register InputRobotFactory__m_addListener_1__pO (Fn [Long Long] Long) "InputRobotFactory__m_addListener_1__pO")
-(defn InputRobotFactory__m_addListener_1__pO [this p_helpSetListenerInterface]
+(register InputRobotFactory__m_addListener_1__pO__xHelpSetListener (Fn [Long Long] Long) "InputRobotFactory__m_addListener_1__pO__xHelpSetListener")
+(defn InputRobotFactory__m_addListener_1__pO__xHelpSetListener [this p_helpSetListenerInterface]
   (let-do [l_helpSetListenerInterface 0l]
     (set! l_helpSetListenerInterface p_helpSetListenerInterface)
     (ignore (InputRobotFactory__uset_helpSetListenerInterface this l_helpSetListenerInterface))
     0l))
-(register InputRobotFactory__m_add_1__pO (Fn [Long Long] Long) "InputRobotFactory__m_add_1__pO")
-(defn InputRobotFactory__m_add_1__pO [this p_inputRobotInterface]
+(register InputRobotFactory__m_add_1__pO__xInputRobotInterface (Fn [Long Long] Long) "InputRobotFactory__m_add_1__pO__xInputRobotInterface")
+(defn InputRobotFactory__m_add_1__pO__xInputRobotInterface [this p_inputRobotInterface]
   (let-do [l_inputRobotInterface 0l l_helpSet 0l l_helpSetEvent 0l jret 0l jx 0l]
     (set! l_inputRobotInterface p_inputRobotInterface)
     (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_concat (jr_str "Adding InputRobotInterface: ") (jm_getName_0 l_inputRobotInterface)) this (jr_str "add")))
@@ -192,7 +193,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hSO (jm_get_0 this) (jm_getName_0 l_inputRobotInterface) l_inputRobotInterface))
+        (ignore (jm_put_2__hSO__xString_InputRobotInterface (jm_get_0 this) (jm_getName_0 l_inputRobotInterface) l_inputRobotInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -207,7 +208,7 @@
     (when (Long.= jx 0l)
       (if (jt (jb (not (Long.= (InputRobotFactory__uget_helpSetListenerInterface this) 0l))))
         (if (jt (jb (not (Long.= l_helpSet 0l))))
-          (when (jt (jnot (JavaHelpSetNotifier__s_isNotified_1__hO l_helpSet)))
+          (when (jt (jnot (JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet l_helpSet)))
             (do
               (set! l_helpSetEvent (HelpSetEvent__new_3 this l_helpSet (HelpSetEvent__sget_HELPSET_ADDED)))
               (when (not (Long.= jexc 0l))
@@ -216,7 +217,7 @@
                   (set! jx 1l)))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_helpSetAdded_1__hO (InputRobotFactory__uget_helpSetListenerInterface this) l_helpSetEvent))
+                  (ignore (jm_helpSetAdded_1__hO__xHelpSetEvent (InputRobotFactory__uget_helpSetListenerInterface this) l_helpSetEvent))
                   (when (not (Long.= jexc 0l))
                     (do
                       (set! jret 0l)
@@ -240,7 +241,7 @@
     jret))
 (register InputRobotFactory__m_loadLibraries_0 (Fn [Long] Long) "InputRobotFactory__m_loadLibraries_0")
 (defn InputRobotFactory__m_loadLibraries_0 [this]
-  (let-do [l_set 0l l_nameArray 0l l_size 0l l_index 0l jfirst_N71653 false l_inputRobotInterface 0l jret 0l jx 0l]
+  (let-do [l_set 0l l_nameArray 0l l_size 0l l_index 0l jfirst_N71736 false l_inputRobotInterface 0l jret 0l jx 0l]
     (set! l_set (jm_keySet_0 (jm_get_0 this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -264,22 +265,22 @@
       (do
         (set! l_size (jr_alen l_nameArray))
         (set! l_index 0l)
-        (set! jfirst_N71653 true)
+        (set! jfirst_N71736 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71653)
+            (when (not jfirst_N71736)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71653 false)
+            (set! jfirst_N71736 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_inputRobotInterface (jm_get_1__hO (InputRobotFactory__s_getInstance_0) (jr_aget l_nameArray l_index)))
+                (set! l_inputRobotInterface (jm_get_1__hS (InputRobotFactory__s_getInstance_0) (jr_aget l_nameArray l_index)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (InputRobotFactory__s_loadLibrary_1__hO l_inputRobotInterface))
+                (ignore (InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface l_inputRobotInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -318,9 +319,9 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (while (and (Long.= jx 0l) (jt (jm_hasNext_0 l_iterator)))
+        (while (and (Long.= jx 0l) (jt (jm_hasNext_0 l_iterator)) (Long.= jexc 0l))
           (do
-            (ignore (InputRobotFactory__s_loadLibrary_1__hO (jm_next_0 l_iterator)))
+            (ignore (InputRobotFactory__s_loadLibrary_1__hO__xInputRobotInterface (jm_next_0 l_iterator)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -344,7 +345,7 @@
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
-      (when (jt (InterfaceUtil__s_isImplemented_2__hUO (jr_str "SecuredNativeLibraryInterface") l_inputRobotInterface))
+      (when (jt (InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface (jr_str "SecuredNativeLibraryInterface") l_inputRobotInterface))
         (do
           (ignore (jm_putF_3__hSSS l_logUtil (jr_concat (jr_str "Loading Library: ") (jm_getName_0 l_inputRobotInterface)) (jr_str "InputRobotFactory") (jr_str "loadLibraries")))
           (when (not (Long.= jexc 0l))
@@ -366,7 +367,7 @@
     jret))
 (register InputRobotFactory__m_unloadLibraries_0 (Fn [Long] Long) "InputRobotFactory__m_unloadLibraries_0")
 (defn InputRobotFactory__m_unloadLibraries_0 [this]
-  (let-do [l_set 0l l_inputRobotInterface 0l l_inputRobotArray 0l l_size 0l l_index 0l jfirst_N72668 false l_securedNativeLibraryInterface 0l jret 0l jx 0l]
+  (let-do [l_set 0l l_inputRobotInterface 0l l_inputRobotArray 0l l_size 0l l_index 0l jfirst_N72751 false l_securedNativeLibraryInterface 0l jret 0l jx 0l]
     (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_str "Unloading Libraries") this (jr_str "unloadLibraries")))
     (when (not (Long.= jexc 0l))
       (do
@@ -391,21 +392,21 @@
       (do
         (set! l_size (jr_alen l_inputRobotArray))
         (set! l_index 0l)
-        (set! jfirst_N72668 true)
+        (set! jfirst_N72751 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72668)
+            (when (not jfirst_N72751)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72668 false)
+            (set! jfirst_N72751 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_inputRobotInterface (jm_get_1__hO this (jr_aget l_inputRobotArray l_index)))
+                (let [jo1 (jm_get_1__hS this (jr_aget l_inputRobotArray l_index))] (when (Long.= jexc 0l) (set! l_inputRobotInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (when (jt (InterfaceUtil__s_isImplemented_2__hUO (jr_str "SecuredNativeLibraryInterface") l_inputRobotInterface))
+              (when (jt (InterfaceUtil__s_isImplemented_2__hUO__xClass_InputRobotInterface (jr_str "SecuredNativeLibraryInterface") l_inputRobotInterface))
                 (do
                   (ignore (jm_putF_3__hSOS (InputRobotFactory__uget_logUtil this) (jr_concat (jr_str "Unloading Library: ") (jm_getName_0 l_inputRobotInterface)) this (jr_str "unloadLibraries")))
                   (when (not (Long.= jexc 0l))

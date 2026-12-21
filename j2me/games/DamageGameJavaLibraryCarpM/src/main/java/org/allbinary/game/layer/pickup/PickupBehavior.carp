@@ -27,7 +27,8 @@
 (defn PickupBehavior__sset_NULL_PICKUP_BEHAVIOR [v]
   (do
     (ignore (PickupBehavior__clinit))
-    (set! PickupBehavior__sv_NULL_PICKUP_BEHAVIOR v)
+    (when (Long.= jexc 0l)
+      (set! PickupBehavior__sv_NULL_PICKUP_BEHAVIOR v))
     v))
 (register PickupBehavior__clinit (Fn [] Long) "PickupBehavior__clinit")
 (defn PickupBehavior__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PickupBehavior__sinit 1l)
         (ignore (Object__clinit))
-        (set! PickupBehavior__sv_NULL_PICKUP_BEHAVIOR (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! PickupBehavior__sv_NULL_PICKUP_BEHAVIOR jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +111,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PickupBehavior__m_doPickup_1__pO (Fn [Long Long] Long) "PickupBehavior__m_doPickup_1__pO")
-(defn PickupBehavior__m_doPickup_1__pO [this p_pickupProcessorInterface]
+(register PickupBehavior__m_doPickup_1__pO__xPickupProcessorInterface (Fn [Long Long] Long) "PickupBehavior__m_doPickup_1__pO__xPickupProcessorInterface")
+(defn PickupBehavior__m_doPickup_1__pO__xPickupProcessorInterface [this p_pickupProcessorInterface]
   (let-do [l_pickupProcessorInterface 0l l_healthInterfaceCompositeInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_pickupProcessorInterface p_pickupProcessorInterface)
     (while (Long.= jx 0l)
@@ -151,8 +152,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PickupBehavior__m_doPickupLayer_1__pO (Fn [Long Long] Long) "PickupBehavior__m_doPickupLayer_1__pO")
-(defn PickupBehavior__m_doPickupLayer_1__pO [this p_pickupLayerInterface]
+(register PickupBehavior__m_doPickupLayer_1__pO__xPickedUpLayerInterface (Fn [Long Long] Long) "PickupBehavior__m_doPickupLayer_1__pO__xPickedUpLayerInterface")
+(defn PickupBehavior__m_doPickupLayer_1__pO__xPickedUpLayerInterface [this p_pickupLayerInterface]
   (let-do [l_pickupLayerInterface 0l l_pickedUpLayerInterfaceFactoryInterface 0l l_pickedUpLayerType 0l l_pickedUpLayerTypeFactory 0l l_collidableDestroyableDamageableLayer 0l l_pickupProcessorInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_pickupLayerInterface p_pickupLayerInterface)
     (while (Long.= jx 0l)
@@ -173,20 +174,20 @@
         (when (Long.= jx 0l)
           (if (jt (jb (or (jt (jb (or (jt (jb (or (jt (jb (Long.= l_pickedUpLayerType (jgetf_BEAM l_pickedUpLayerTypeFactory)))) (jt (jb (Long.= l_pickedUpLayerType (jgetf_MINE l_pickedUpLayerTypeFactory))))))) (jt (jb (Long.= l_pickedUpLayerType (jgetf_PROJECTILE l_pickedUpLayerTypeFactory))))))) (jt (jb (Long.= l_pickedUpLayerType (jgetf_ENHANCEMENT l_pickedUpLayerTypeFactory)))))))
             (do
-              (ignore (jm_add_1__hO this l_pickedUpLayerInterfaceFactoryInterface))
+              (ignore (jm_add_1__hO__xCountedPickedUpLayerInterfaceFactoryInterface this l_pickedUpLayerInterfaceFactoryInterface))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))
             (if (jt (jb (Long.= (jm_getPickedUpLayerType_0 l_pickedUpLayerInterfaceFactoryInterface) (jgetf_PART l_pickedUpLayerTypeFactory))))
               (do
                 (set! l_collidableDestroyableDamageableLayer (PickupBehavior__uget_ownerLayerInterface this))
-                (ignore (jm_addPart_1__hO l_collidableDestroyableDamageableLayer l_pickedUpLayerInterfaceFactoryInterface))
+                (ignore (jm_addPart_1__hO__xPickedUpLayerInterfaceFactoryInterface l_collidableDestroyableDamageableLayer l_pickedUpLayerInterfaceFactoryInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l)))
               (if (jt (jb (Long.= l_pickedUpLayerType (jgetf_NONE l_pickedUpLayerTypeFactory))))
                 ()
                 (do
                   (set! l_pickupProcessorInterface l_pickedUpLayerInterfaceFactoryInterface)
-                  (ignore (jm_doPickup_1__hO this l_pickupProcessorInterface))
+                  (ignore (jm_doPickup_1__hO__xPickupProcessorInterface this l_pickupProcessorInterface))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)
@@ -223,8 +224,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PickupBehavior__m_add_1__pO (Fn [Long Long] Long) "PickupBehavior__m_add_1__pO")
-(defn PickupBehavior__m_add_1__pO [this p_countedPickedUpLayerInterfaceFactoryInterface]
+(register PickupBehavior__m_add_1__pO__xCountedPickedUpLayerInterfaceFactoryInterface (Fn [Long Long] Long) "PickupBehavior__m_add_1__pO__xCountedPickedUpLayerInterfaceFactoryInterface")
+(defn PickupBehavior__m_add_1__pO__xCountedPickedUpLayerInterfaceFactoryInterface [this p_countedPickedUpLayerInterfaceFactoryInterface]
   (let-do [l_countedPickedUpLayerInterfaceFactoryInterface 0l l_partIndex 0l jret 0l jx 0l]
     (set! l_countedPickedUpLayerInterfaceFactoryInterface p_countedPickedUpLayerInterfaceFactoryInterface)
     (set! l_partIndex (ji (Long.+ (jm_getId_0 l_countedPickedUpLayerInterfaceFactoryInterface) (PickupBehavior__uget_countedIndex this))))
@@ -234,7 +235,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addAt_2__hOI this l_countedPickedUpLayerInterfaceFactoryInterface l_partIndex))
+        (ignore (jm_addAt_2__hOI__xCountedPickedUpLayerInterfaceFactoryInterface_int this l_countedPickedUpLayerInterfaceFactoryInterface l_partIndex))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -244,8 +245,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PickupBehavior__m_addAt_2__pOI (Fn [Long Long Long] Long) "PickupBehavior__m_addAt_2__pOI")
-(defn PickupBehavior__m_addAt_2__pOI [this p_countedPickedUpLayerInterfaceFactoryInterface p_partIndex]
+(register PickupBehavior__m_addAt_2__pOI__xCountedPickedUpLayerInterfaceFactoryInterface_int (Fn [Long Long Long] Long) "PickupBehavior__m_addAt_2__pOI__xCountedPickedUpLayerInterfaceFactoryInterface_int")
+(defn PickupBehavior__m_addAt_2__pOI__xCountedPickedUpLayerInterfaceFactoryInterface_int [this p_countedPickedUpLayerInterfaceFactoryInterface p_partIndex]
   (let-do [l_countedPickedUpLayerInterfaceFactoryInterface 0l l_partIndex 0l l_collidableDestroyableDamageableLayer 0l l_countedLayerInterfaceFactory 0l jret 0l jx 0l]
     (set! l_countedPickedUpLayerInterfaceFactoryInterface p_countedPickedUpLayerInterfaceFactoryInterface)
     (set! l_partIndex p_partIndex)
@@ -267,9 +268,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA (Fn [Long Long] Long) "PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA")
-(defn PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA [this p_pickedUpLayerTypeArray]
-  (let-do [l_pickedUpLayerTypeArray 0l l_collidableDestroyableDamageableLayer 0l l_partInterfaceArray 0l l_size 0l l_nextCountedLayerInterfaceFactory 0l l_countedPickedUpLayerInterfaceFactory 0l l_index 0l jfirst_N74677 false l_index2 0l jfirst_N74775 false jret 0l jx 0l]
+(register PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__xPickedUpLayerTypeA (Fn [Long Long] Long) "PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__xPickedUpLayerTypeA")
+(defn PickupBehavior__m_getFirstAvailableCountedLayerInterfaceFactory_1__pA__xPickedUpLayerTypeA [this p_pickedUpLayerTypeArray]
+  (let-do [l_pickedUpLayerTypeArray 0l l_collidableDestroyableDamageableLayer 0l l_partInterfaceArray 0l l_size 0l l_nextCountedLayerInterfaceFactory 0l l_countedPickedUpLayerInterfaceFactory 0l l_index 0l jfirst_N74698 false l_index2 0l jfirst_N74796 false jret 0l jx 0l]
     (set! l_pickedUpLayerTypeArray p_pickedUpLayerTypeArray)
     (set! l_collidableDestroyableDamageableLayer (PickupBehavior__uget_ownerLayerInterface this))
     (set! l_partInterfaceArray (jm_getPartInterfaceArray_0 l_collidableDestroyableDamageableLayer))
@@ -283,31 +284,31 @@
         (set! l_nextCountedLayerInterfaceFactory 0l)
         (set! l_countedPickedUpLayerInterfaceFactory 0l)
         (set! l_index (PickupBehavior__uget_countedIndex this))
-        (set! jfirst_N74677 true)
+        (set! jfirst_N74698 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74677)
+            (when (not jfirst_N74698)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74677 false)
+            (set! jfirst_N74698 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextCountedLayerInterfaceFactory (jr_aget (jm_getPartInterfaceArray_0 l_collidableDestroyableDamageableLayer) l_index))
+                (let [jo1 (jr_aget (jm_getPartInterfaceArray_0 l_collidableDestroyableDamageableLayer) l_index)] (when (Long.= jexc 0l) (set! l_nextCountedLayerInterfaceFactory jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_countedPickedUpLayerInterfaceFactory (jm_getCountedPickedUpLayerInterfaceFactory_0 l_nextCountedLayerInterfaceFactory))
+                (let [jo2 (jm_getCountedPickedUpLayerInterfaceFactory_0 l_nextCountedLayerInterfaceFactory)] (when (Long.= jexc 0l) (set! l_countedPickedUpLayerInterfaceFactory jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
                 (set! l_index2 (jr_alen l_pickedUpLayerTypeArray))
-                (set! jfirst_N74775 true)
+                (set! jfirst_N74796 true)
                 (while (Long.= jx 0l)
                   (do
-                    (set! jfirst_N74775 false)
+                    (set! jfirst_N74796 false)
                     (when (not (jt (jb (not (Long.< (do (set! l_index2 (ji (Long.- l_index2 1l))) l_index2) 0l)))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -337,7 +338,7 @@
     jret))
 (register PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI (Fn [Long Long] Long) "PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI")
 (defn PickupBehavior__m_getCountedLayerInterfaceFactoryForSlot_1__pI [this p_slotIndex]
-  (let-do [l_slotIndex 0l l_currentSlot 0l l_collidableDestroyableDamageableLayer 0l l_partInterfaceArray 0l l_size 0l l_nextCountedLayerInterfaceFactory 0l l_index 0l jfirst_N75310 false jret 0l jx 0l]
+  (let-do [l_slotIndex 0l l_currentSlot 0l l_collidableDestroyableDamageableLayer 0l l_partInterfaceArray 0l l_size 0l l_nextCountedLayerInterfaceFactory 0l l_index 0l jfirst_N75331 false jret 0l jx 0l]
     (set! l_slotIndex p_slotIndex)
     (set! l_currentSlot 0l)
     (set! l_collidableDestroyableDamageableLayer (PickupBehavior__uget_ownerLayerInterface this))
@@ -351,17 +352,17 @@
         (set! l_size (jr_alen l_partInterfaceArray))
         (set! l_nextCountedLayerInterfaceFactory 0l)
         (set! l_index (PickupBehavior__uget_countedIndex this))
-        (set! jfirst_N75310 true)
+        (set! jfirst_N75331 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N75310)
+            (when (not jfirst_N75331)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N75310 false)
+            (set! jfirst_N75331 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextCountedLayerInterfaceFactory (jr_aget (jm_getPartInterfaceArray_0 l_collidableDestroyableDamageableLayer) l_index))
+                (let [jo1 (jr_aget (jm_getPartInterfaceArray_0 l_collidableDestroyableDamageableLayer) l_index)] (when (Long.= jexc 0l) (set! l_nextCountedLayerInterfaceFactory jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

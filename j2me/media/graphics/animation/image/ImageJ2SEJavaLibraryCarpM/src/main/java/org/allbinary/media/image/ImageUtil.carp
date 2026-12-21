@@ -27,7 +27,8 @@
 (defn ImageUtil__sset_instance [v]
   (do
     (ignore (ImageUtil__clinit))
-    (set! ImageUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageUtil__sv_instance v))
     v))
 (register ImageUtil__clinit (Fn [] Long) "ImageUtil__clinit")
 (defn ImageUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageUtil__sv_instance (ImageUtil__new_0))
+        (let [jo1 (ImageUtil__new_0)] (when (Long.= jexc 0l) (set! ImageUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -161,9 +162,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImageForResize_3__pAIZ (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImageForResize_3__pAIZ")
-(defn ImageUtil__m_createBufferedImageForResize_3__pAIZ [this p_bufferedImageArray p_percent p_scale]
-  (let-do [l_bufferedImageArray 0l l_percent 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_bufferedImage 0l l_index 0l jfirst_N72239 false l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
+(register ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean")
+(defn ImageUtil__m_createBufferedImageForResize_3__pAIZ__xBufferedImageA_int_boolean [this p_bufferedImageArray p_percent p_scale]
+  (let-do [l_bufferedImageArray 0l l_percent 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_bufferedImage 0l l_index 0l jfirst_N72307 false l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_percent p_percent)
     (set! l_scale p_scale)
@@ -177,17 +178,17 @@
       (do
         (set! l_bufferedImage 0l)
         (set! l_index 0l)
-        (set! jfirst_N72239 true)
+        (set! jfirst_N72307 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72239)
+            (when (not jfirst_N72307)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72239 false)
+            (set! jfirst_N72307 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bufferedImage (jr_aget l_bufferedImageArray l_index))
+                (let [jo1 (jr_aget l_bufferedImageArray l_index)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -202,7 +203,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jr_aset l_scaledBufferedImageArray l_index (jm_createBufferedImage_4__hOIIZ this l_bufferedImage l_newWidth l_newHeight l_scale)))
+                (ignore (jr_aset l_scaledBufferedImageArray l_index (jm_createBufferedImage_4__hOIIZ__xBufferedImage_int_int_boolean this l_bufferedImage l_newWidth l_newHeight l_scale)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -219,9 +220,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage2_3__pADZ (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImage2_3__pADZ")
-(defn ImageUtil__m_createBufferedImage2_3__pADZ [this p_bufferedImageArray p_percent p_scale]
-  (let-do [l_bufferedImageArray 0l l_percent 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_bufferedImage 0l l_index 0l jfirst_N72854 false l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
+(register ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean")
+(defn ImageUtil__m_createBufferedImage2_3__pADZ__xBufferedImageA_float_boolean [this p_bufferedImageArray p_percent p_scale]
+  (let-do [l_bufferedImageArray 0l l_percent 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_bufferedImage 0l l_index 0l jfirst_N72922 false l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_percent p_percent)
     (set! l_scale p_scale)
@@ -235,17 +236,17 @@
       (do
         (set! l_bufferedImage 0l)
         (set! l_index 0l)
-        (set! jfirst_N72854 true)
+        (set! jfirst_N72922 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72854)
+            (when (not jfirst_N72922)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72854 false)
+            (set! jfirst_N72922 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bufferedImage (jr_aget l_bufferedImageArray l_index))
+                (let [jo1 (jr_aget l_bufferedImageArray l_index)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -260,7 +261,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jr_aset l_scaledBufferedImageArray l_index (jm_createBufferedImage_4__hOIIZ this l_bufferedImage l_newWidth l_newHeight l_scale)))
+                (ignore (jr_aset l_scaledBufferedImageArray l_index (jm_createBufferedImage_4__hOIIZ__xBufferedImage_int_int_boolean this l_bufferedImage l_newWidth l_newHeight l_scale)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -277,9 +278,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage3_4__pAIIZ (Fn [Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage3_4__pAIIZ")
-(defn ImageUtil__m_createBufferedImage3_4__pAIIZ [this p_bufferedImageArray p_width p_height p_scale]
-  (let-do [l_bufferedImageArray 0l l_width 0l l_height 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_index 0l jfirst_N73424 false jret 0l jx 0l]
+(register ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean (Fn [Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean")
+(defn ImageUtil__m_createBufferedImage3_4__pAIIZ__xBufferedImageA_int_int_boolean [this p_bufferedImageArray p_width p_height p_scale]
+  (let-do [l_bufferedImageArray 0l l_width 0l l_height 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_index 0l jfirst_N73492 false jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_width p_width)
     (set! l_height p_height)
@@ -293,12 +294,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N73424 true)
+        (set! jfirst_N73492 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73424)
+            (when (not jfirst_N73492)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73424 false)
+            (set! jfirst_N73492 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -320,35 +321,35 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImageForSave_3__pOII (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImageForSave_3__pOII")
-(defn ImageUtil__m_createBufferedImageForSave_3__pOII [this p_bufferedImage p_newWidth p_newHeight]
+(register ImageUtil__m_createBufferedImageForSave_3__pOII__xBufferedImage_int_int (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImageForSave_3__pOII__xBufferedImage_int_int")
+(defn ImageUtil__m_createBufferedImageForSave_3__pOII__xBufferedImage_int_int [this p_bufferedImage p_newWidth p_newHeight]
   (let-do [l_bufferedImage 0l l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newWidth p_newWidth)
     (set! l_newHeight p_newHeight)
-    (set! jret (jm_createBufferedImage_4__hOIIZ this l_bufferedImage l_newWidth l_newHeight 1l))
+    (set! jret (jm_createBufferedImage_4__hOIIZ__xBufferedImage_int_int_boolean this l_bufferedImage l_newWidth l_newHeight 1l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage_4__pOIIZ (Fn [Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage_4__pOIIZ")
-(defn ImageUtil__m_createBufferedImage_4__pOIIZ [this p_bufferedImage p_newWidth p_newHeight p_scale]
+(register ImageUtil__m_createBufferedImage_4__pOIIZ__xBufferedImage_int_int_boolean (Fn [Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage_4__pOIIZ__xBufferedImage_int_int_boolean")
+(defn ImageUtil__m_createBufferedImage_4__pOIIZ__xBufferedImage_int_int_boolean [this p_bufferedImage p_newWidth p_newHeight p_scale]
   (let-do [l_bufferedImage 0l l_newWidth 0l l_newHeight 0l l_scale 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newWidth p_newWidth)
     (set! l_newHeight p_newHeight)
     (set! l_scale p_scale)
-    (set! jret (jm_createBufferedImageAllowTranslate_5__hOIIZZ this l_bufferedImage l_newWidth l_newHeight l_scale 0l))
+    (set! jret (jm_createBufferedImageAllowTranslate_5__hOIIZZ__xBufferedImage_int_int_boolean_boolean this l_bufferedImage l_newWidth l_newHeight l_scale 0l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ (Fn [Long Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ")
-(defn ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ [this p_bufferedImage p_newWidth p_newHeight p_scale p_allowTranslate]
+(register ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean (Fn [Long Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean")
+(defn ImageUtil__m_createBufferedImageAllowTranslate_5__pOIIZZ__xBufferedImage_int_int_boolean_boolean [this p_bufferedImage p_newWidth p_newHeight p_scale p_allowTranslate]
   (let-do [l_bufferedImage 0l l_newWidth 0l l_newHeight 0l l_scale 0l l_allowTranslate 0l l_width 0l l_height 0l l_d_newWidth 0l l_d_newHeight 0l l_widthRatio 0l l_heightRatio 0l l_ratioX 0l l_ratioY 0l l_affineTransform 0l l_dx 0l l_dy 0l l_newBufferedImage 0l l_graphics 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newWidth p_newWidth)
@@ -410,7 +411,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawRenderedImage_2__hOO l_graphics l_bufferedImage l_affineTransform))
+        (ignore (jm_drawRenderedImage_2__hOO__xBufferedImage_AffineTransform l_graphics l_bufferedImage l_affineTransform))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -424,8 +425,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII")
-(defn ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII [this p_bufferedImage p_newWidth p_newHeight]
+(register ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int")
+(defn ImageUtil__m_createBufferedImageWithLargerCanvas_3__pOII__xBufferedImage_int_int [this p_bufferedImage p_newWidth p_newHeight]
   (let-do [l_bufferedImage 0l l_newWidth 0l l_newHeight 0l l_width 0l l_height 0l l_d_newWidth 0l l_d_newHeight 0l l_widthRatio 0l l_heightRatio 0l l_dx2 0l l_dy2 0l l_dx 0l l_dy 0l l_dx4 0l l_dy4 0l l_newBufferedImage 0l l_graphics 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newWidth p_newWidth)
@@ -482,8 +483,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_convertToBufferedImage_1__pO (Fn [Long Long] Long) "ImageUtil__m_convertToBufferedImage_1__pO")
-(defn ImageUtil__m_convertToBufferedImage_1__pO [this p_toolkitImage]
+(register ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image (Fn [Long Long] Long) "ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image")
+(defn ImageUtil__m_convertToBufferedImage_1__pO__xjava_awt_Image [this p_toolkitImage]
   (let-do [l_toolkitImage 0l l_bufferedImage 0l l_g2d 0l jret 0l jx 0l]
     (set! l_toolkitImage p_toolkitImage)
     (when (jt (jb (Long.= l_toolkitImage 0l)))
@@ -527,22 +528,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_getBufferedImage_1__pO (Fn [Long Long] Long) "ImageUtil__m_getBufferedImage_1__pO")
-(defn ImageUtil__m_getBufferedImage_1__pO [this p_image]
+(register ImageUtil__m_getBufferedImage_1__pO__xImage (Fn [Long Long] Long) "ImageUtil__m_getBufferedImage_1__pO__xImage")
+(defn ImageUtil__m_getBufferedImage_1__pO__xImage [this p_image]
   (let-do [l_image 0l l_bufferedImage 0l l_j2seImage 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_bufferedImage 0l)
     (if (jt (jm_isMutable_0 l_image))
       (do
         (set! l_j2seImage l_image)
-        (set! l_bufferedImage (jm_getImage_0 l_j2seImage))
+        (let [jo1 (jm_getImage_0 l_j2seImage)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
         (set! l_j2seImage l_image)
-        (set! l_bufferedImage (jm_getImage_0 l_j2seImage))
+        (let [jo2 (jm_getImage_0 l_j2seImage)] (when (Long.= jexc 0l) (set! l_bufferedImage jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -556,8 +557,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_toString_1__pO (Fn [Long Long] Long) "ImageUtil__m_toString_1__pO")
-(defn ImageUtil__m_toString_1__pO [this p_bufferedImage]
+(register ImageUtil__m_toString_1__pO__xBufferedImage (Fn [Long Long] Long) "ImageUtil__m_toString_1__pO__xBufferedImage")
+(defn ImageUtil__m_toString_1__pO__xBufferedImage [this p_bufferedImage]
   (let-do [l_bufferedImage 0l l_commonLabels 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_commonLabels (CommonLabels__s_getInstance_0))

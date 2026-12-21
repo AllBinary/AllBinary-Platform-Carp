@@ -26,7 +26,8 @@
 (defn AllBinaryMediaManagerShutdown__sset_instance [v]
   (do
     (ignore (AllBinaryMediaManagerShutdown__clinit))
-    (set! AllBinaryMediaManagerShutdown__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMediaManagerShutdown__sv_instance v))
     v))
 (register AllBinaryMediaManagerShutdown__clinit (Fn [] Long) "AllBinaryMediaManagerShutdown__clinit")
 (defn AllBinaryMediaManagerShutdown__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AllBinaryMediaManagerShutdown__sinit 1l)
         (ignore (Object__clinit))
-        (set! AllBinaryMediaManagerShutdown__sv_instance (AllBinaryMediaManagerShutdown__new_0))
+        (let [jo1 (AllBinaryMediaManagerShutdown__new_0)] (when (Long.= jexc 0l) (set! AllBinaryMediaManagerShutdown__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

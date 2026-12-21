@@ -26,7 +26,8 @@
 (defn AllBinaryMediaManager__sset_THIS [v]
   (do
     (ignore (AllBinaryMediaManager__clinit))
-    (set! AllBinaryMediaManager__sv_THIS v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMediaManager__sv_THIS v))
     v))
 (register AllBinaryMediaManager__clinit (Fn [] Long) "AllBinaryMediaManager__clinit")
 (defn AllBinaryMediaManager__clinit []
@@ -193,7 +194,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (set! jret (jm_createPlayerFromInputStream_2__hOS (MIDPUtil__s_getInstance_0) l_inputStream (jm_getName_0 (jgetf_MIME_AUDIO_WAV (AudioContentTypeDataFactory__s_getInstance_0)))))
+              (set! jret (jm_createPlayerFromInputStream_2__hOS__xInputStream_String (MIDPUtil__s_getInstance_0) l_inputStream (jm_getName_0 (jgetf_MIME_AUDIO_WAV (AudioContentTypeDataFactory__s_getInstance_0)))))
               (set! jx 1l)))))
       (do
         (set! jret (NoPlayer__sget_NO_PLAYER))

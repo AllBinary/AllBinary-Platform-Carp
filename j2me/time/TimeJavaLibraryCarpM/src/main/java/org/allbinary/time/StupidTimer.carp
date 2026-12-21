@@ -79,8 +79,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register StupidTimer__m_visitBool_1__pO (Fn [Long Long] Long) "StupidTimer__m_visitBool_1__pO")
-(defn StupidTimer__m_visitBool_1__pO [this p_visitorInterface]
+(register StupidTimer__m_visitBool_1__pO__xVisitor (Fn [Long Long] Long) "StupidTimer__m_visitBool_1__pO__xVisitor")
+(defn StupidTimer__m_visitBool_1__pO__xVisitor [this p_visitorInterface]
   (let-do [l_visitorInterface 0l l_result 0l l_result2 0l jret 0l jx 0l]
     (set! l_visitorInterface p_visitorInterface)
     (set! l_result (jm_visit_1__hU l_visitorInterface (jgetf_NULL_OBJECT (StupidTimer__uget_nullUtil this))))
@@ -104,14 +104,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StupidTimer__m_visit_2__pOO (Fn [Long Long Long] Long) "StupidTimer__m_visit_2__pOO")
-(defn StupidTimer__m_visit_2__pOO [this p_visitorInterface p_timeDelayHelper]
+(register StupidTimer__m_visit_2__pOO__xVisitor_TimeDelayHelper (Fn [Long Long Long] Long) "StupidTimer__m_visit_2__pOO__xVisitor_TimeDelayHelper")
+(defn StupidTimer__m_visit_2__pOO__xVisitor_TimeDelayHelper [this p_visitorInterface p_timeDelayHelper]
   (let-do [l_visitorInterface 0l l_timeDelayHelper 0l l_tookTooLong 0l l_WAITING_FOR 0l l_index 0l jret 0l jx 0l]
     (set! l_visitorInterface p_visitorInterface)
     (set! l_timeDelayHelper p_timeDelayHelper)
     (set! l_tookTooLong 0l)
     (set! l_WAITING_FOR (jr_str "Waiting for: "))
-    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) l_WAITING_FOR) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_visitorInterface))) this (jgetf_VISIT (StupidTimer__uget_commonStrings this))))
+    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) l_WAITING_FOR) (jm_toString_1__hO__xVisitor (StringUtil__s_getInstance_0) l_visitorInterface))) this (jgetf_VISIT (StupidTimer__uget_commonStrings this))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -119,7 +119,7 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (while (and (Long.= jx 0l) (jt (jm_visitBool_1__hO this l_visitorInterface)))
+        (while (and (Long.= jx 0l) (jt (jm_visitBool_1__hO__xVisitor this l_visitorInterface)) (Long.= jexc 0l))
           (do
             (when (jt (jb (Long.= (jirem l_index 10l) 0l)))
               (do
@@ -145,7 +145,7 @@
     (when (Long.= jx 0l)
       (if (jt l_tookTooLong)
         (do
-          (ignore (jm_put_4__hSOSO (StupidTimer__uget_logUtil this) (jgetf_EXCEPTION (StupidTimer__uget_commonStrings this)) this (jgetf_VISIT (StupidTimer__uget_commonStrings this)) (Exception__new_1 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Took Too Long: ")) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_visitorInterface))))))
+          (ignore (jm_put_4__hSOSO (StupidTimer__uget_logUtil this) (jgetf_EXCEPTION (StupidTimer__uget_commonStrings this)) this (jgetf_VISIT (StupidTimer__uget_commonStrings this)) (Exception__new_1 (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Took Too Long: ")) (jm_toString_1__hO__xVisitor (StringUtil__s_getInstance_0) l_visitorInterface))))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

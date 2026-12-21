@@ -27,7 +27,8 @@
 (defn UniqueIdGenerator__sset_EXT [v]
   (do
     (ignore (UniqueIdGenerator__clinit))
-    (set! UniqueIdGenerator__sv_EXT v)
+    (when (Long.= jexc 0l)
+      (set! UniqueIdGenerator__sv_EXT v))
     v))
 (register UniqueIdGenerator__clinit (Fn [] Long) "UniqueIdGenerator__clinit")
 (defn UniqueIdGenerator__clinit []
@@ -114,7 +115,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_insert_1__hO (UniqueIdGenerator__uget_idGeneratorEntity this) l_vector))
+            (ignore (jm_insert_1__hO__xBasicArrayList (UniqueIdGenerator__uget_idGeneratorEntity this) l_vector))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -170,7 +171,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_update_2__hSO (UniqueIdGenerator__uget_idGeneratorEntity this) (UniqueIdGenerator__uget_name this) l_newValue))
+            (ignore (jm_update_2__hSO__xString_Long (UniqueIdGenerator__uget_idGeneratorEntity this) (UniqueIdGenerator__uget_name this) l_newValue))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

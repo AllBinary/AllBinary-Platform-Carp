@@ -27,7 +27,8 @@
 (defn InputFactory__sset_instance [v]
   (do
     (ignore (InputFactory__clinit))
-    (set! InputFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InputFactory__sv_instance v))
     v))
 (register InputFactory__clinit (Fn [] Long) "InputFactory__clinit")
 (defn InputFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InputFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! InputFactory__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InputFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -170,8 +171,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register InputFactory__m_add_2__pIO (Fn [Long Long Long] Long) "InputFactory__m_add_2__pIO")
-(defn InputFactory__m_add_2__pIO [this p_id p_input]
+(register InputFactory__m_add_2__pIO__xint_Input (Fn [Long Long Long] Long) "InputFactory__m_add_2__pIO__xint_Input")
+(defn InputFactory__m_add_2__pIO__xint_Input [this p_id p_input]
   (let-do [l_id 0l l_input 0l jret 0l jx 0l]
     (set! l_id p_id)
     (set! l_input p_input)

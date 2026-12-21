@@ -27,7 +27,8 @@
 (defn GameDifficultyFactory__sset_instance [v]
   (do
     (ignore (GameDifficultyFactory__clinit))
-    (set! GameDifficultyFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameDifficultyFactory__sv_instance v))
     v))
 (register GameDifficultyFactory__clinit (Fn [] Long) "GameDifficultyFactory__clinit")
 (defn GameDifficultyFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameDifficultyFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameDifficultyFactory__sv_instance (GameDifficultyFactory__new_0))
+        (let [jo1 (GameDifficultyFactory__new_0)] (when (Long.= jexc 0l) (set! GameDifficultyFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

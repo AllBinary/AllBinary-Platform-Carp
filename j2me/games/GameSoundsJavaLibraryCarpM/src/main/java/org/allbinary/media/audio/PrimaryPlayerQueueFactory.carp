@@ -26,7 +26,8 @@
 (defn PrimaryPlayerQueueFactory__sset_SINGLETON [v]
   (do
     (ignore (PrimaryPlayerQueueFactory__clinit))
-    (set! PrimaryPlayerQueueFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! PrimaryPlayerQueueFactory__sv_SINGLETON v))
     v))
 (register PrimaryPlayerQueueFactory__clinit (Fn [] Long) "PrimaryPlayerQueueFactory__clinit")
 (defn PrimaryPlayerQueueFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! PrimaryPlayerQueueFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PrimaryPlayerQueueFactory__sv_SINGLETON (PlayerQueue__new_1 4l))
+        (let [jo1 (PlayerQueue__new_1 4l)] (when (Long.= jexc 0l) (set! PrimaryPlayerQueueFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

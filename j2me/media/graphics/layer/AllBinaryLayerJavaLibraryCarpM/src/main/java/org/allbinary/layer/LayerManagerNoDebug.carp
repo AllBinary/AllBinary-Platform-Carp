@@ -26,7 +26,8 @@
 (defn LayerManagerNoDebug__sset_instance [v]
   (do
     (ignore (LayerManagerNoDebug__clinit))
-    (set! LayerManagerNoDebug__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LayerManagerNoDebug__sv_instance v))
     v))
 (register LayerManagerNoDebug__clinit (Fn [] Long) "LayerManagerNoDebug__clinit")
 (defn LayerManagerNoDebug__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LayerManagerNoDebug__sinit 1l)
         (ignore (LayerManagerLoggingBase__clinit))
-        (set! LayerManagerNoDebug__sv_instance (LayerManagerNoDebug__new_0))
+        (let [jo1 (LayerManagerNoDebug__new_0)] (when (Long.= jexc 0l) (set! LayerManagerNoDebug__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

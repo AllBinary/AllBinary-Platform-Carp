@@ -27,7 +27,8 @@
 (defn TransactionResultEntityFactory__sset_instance [v]
   (do
     (ignore (TransactionResultEntityFactory__clinit))
-    (set! TransactionResultEntityFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TransactionResultEntityFactory__sv_instance v))
     v))
 (register TransactionResultEntityFactory__clinit (Fn [] Long) "TransactionResultEntityFactory__clinit")
 (defn TransactionResultEntityFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TransactionResultEntityFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! TransactionResultEntityFactory__sv_instance (TransactionResultEntityFactory__new_0))
+        (let [jo1 (TransactionResultEntityFactory__new_0)] (when (Long.= jexc 0l) (set! TransactionResultEntityFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

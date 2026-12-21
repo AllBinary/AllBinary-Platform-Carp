@@ -27,7 +27,8 @@
 (defn LocalPlayerInputIdFactory__sset_instance [v]
   (do
     (ignore (LocalPlayerInputIdFactory__clinit))
-    (set! LocalPlayerInputIdFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LocalPlayerInputIdFactory__sv_instance v))
     v))
 (register LocalPlayerInputIdFactory__clinit (Fn [] Long) "LocalPlayerInputIdFactory__clinit")
 (defn LocalPlayerInputIdFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LocalPlayerInputIdFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LocalPlayerInputIdFactory__sv_instance (LocalPlayerInputIdFactory__new_0))
+        (let [jo1 (LocalPlayerInputIdFactory__new_0)] (when (Long.= jexc 0l) (set! LocalPlayerInputIdFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -189,7 +190,7 @@
               (set! jret l_playerInputId)
               (set! jx 1l)))))
       (do
-        (set! l_index (ji (Long.- (LocalPlayerInputIdFactory__uget_totalDevicesMapped this) 1l)))
+        (let [jo1 (ji (Long.- (LocalPlayerInputIdFactory__uget_totalDevicesMapped this) 1l))] (when (Long.= jexc 0l) (set! l_index jo1)))
         (set! jfirst_N68032 true)
         (while (Long.= jx 0l)
           (do
@@ -211,7 +212,7 @@
               (set! jx 1l))))))
     (when (Long.= jx 0l)
       (do
-        (set! l_index (LocalPlayerInputIdFactory__uget_totalDevicesMapped this))
+        (let [jo2 (LocalPlayerInputIdFactory__uget_totalDevicesMapped this)] (when (Long.= jexc 0l) (set! l_index jo2)))
         (if (jt (jb (Long.< l_deviceId (LocalPlayerInputIdFactory__uget_MAX_FAST_DEVICEID this))))
           (do
             (ignore (jr_aset (LocalPlayerInputIdFactory__uget_deviceIdToplayerId this) l_deviceId l_index))

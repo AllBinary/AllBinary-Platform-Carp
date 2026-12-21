@@ -13,7 +13,8 @@
 (defn ToastUtil__sset_instance [v]
   (do
     (ignore (ToastUtil__clinit))
-    (set! ToastUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ToastUtil__sv_instance v))
     v))
 (register ToastUtil__clinit (Fn [] Long) "ToastUtil__clinit")
 (defn ToastUtil__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! ToastUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ToastUtil__sv_instance (ToastUtil__new_0))
+        (let [jo1 (ToastUtil__new_0)] (when (Long.= jexc 0l) (set! ToastUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -82,14 +83,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ToastUtil__m_makeToast_4__pOOSI (Fn [Long Long Long Long Long] Long) "ToastUtil__m_makeToast_4__pOOSI")
-(defn ToastUtil__m_makeToast_4__pOOSI [this p_view p_context p_message p_time]
+(register ToastUtil__m_makeToast_4__pOOSI__xView_Context_String_int (Fn [Long Long Long Long Long] Long) "ToastUtil__m_makeToast_4__pOOSI__xView_Context_String_int")
+(defn ToastUtil__m_makeToast_4__pOOSI__xView_Context_String_int [this p_view p_context p_message p_time]
   (let-do [l_view 0l l_context 0l l_message 0l l_time 0l jret 0l jx 0l]
     (set! l_view p_view)
     (set! l_context p_context)
     (set! l_message p_message)
     (set! l_time p_time)
-    (ignore (jm_post_1__hO l_view (MakeToast__new_3 l_context l_message l_time)))
+    (ignore (jm_post_1__hO__xMakeToast l_view (MakeToast__new_3 l_context l_message l_time)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -120,8 +121,8 @@
 (register MakeToast__initFields (Fn [Long] Long) "MakeToast__initFields")
 (defn MakeToast__initFields [this]
   0l)
-(register ToastUtil__init_3 (Fn [Long Long Long Long] Long) "ToastUtil__init_3")
-(defn ToastUtil__init_3 [this p_context p_string p_time]
+(register MakeToast__init_3 (Fn [Long Long Long Long] Long) "MakeToast__init_3")
+(defn MakeToast__init_3 [this p_context p_string p_time]
   (let-do [l_context 0l l_string 0l l_time 0l jret 0l jx 0l]
     (set! l_context p_context)
     (set! l_string p_string)
@@ -133,19 +134,19 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (ToastUtil__initFields this))
-        (ignore (ToastUtil__uset_context this l_context))
-        (ignore (ToastUtil__uset_string this l_string))
-        (ignore (ToastUtil__uset_time this l_time))
+        (ignore (MakeToast__initFields this))
+        (ignore (MakeToast__uset_context this l_context))
+        (ignore (MakeToast__uset_string this l_string))
+        (ignore (MakeToast__uset_time this l_time))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ToastUtil__new_3 (Fn [Long Long Long] Long) "ToastUtil__new_3")
-(defn ToastUtil__new_3 [p_context p_string p_time]
+(register MakeToast__new_3 (Fn [Long Long Long] Long) "MakeToast__new_3")
+(defn MakeToast__new_3 [p_context p_string p_time]
   (let-do [this 0l jret 0l jx 0l]
-    (ignore (ToastUtil__clinit))
-    (set! this (jnew jcid_ToastUtil jsize_ToastUtil))
-    (ignore (ToastUtil__init_3 this p_context p_string p_time))
+    (ignore (MakeToast__clinit))
+    (set! this (jnew jcid_MakeToast jsize_MakeToast))
+    (ignore (MakeToast__init_3 this p_context p_string p_time))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -155,8 +156,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ToastUtil__m_run_0 (Fn [Long] Long) "ToastUtil__m_run_0")
-(defn ToastUtil__m_run_0 [this]
+(register MakeToast__m_run_0 (Fn [Long] Long) "MakeToast__m_run_0")
+(defn MakeToast__m_run_0 [this]
   (let-do [l_logUtil 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_logUtil (LogUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -167,7 +168,7 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (ignore (jm_show_0 (Toast__s_makeText_3__hOSI (ToastUtil__uget_context this) (ToastUtil__uget_string this) (ToastUtil__uget_time this))))
+            (ignore (jm_show_0 (Toast__s_makeText_3__hOSI (MakeToast__uget_context this) (MakeToast__uget_string this) (MakeToast__uget_time this))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)

@@ -26,7 +26,8 @@
 (defn BoundsChangeEventHandler__sset_SINGLETON [v]
   (do
     (ignore (BoundsChangeEventHandler__clinit))
-    (set! BoundsChangeEventHandler__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! BoundsChangeEventHandler__sv_SINGLETON v))
     v))
 (register BoundsChangeEventHandler__clinit (Fn [] Long) "BoundsChangeEventHandler__clinit")
 (defn BoundsChangeEventHandler__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! BoundsChangeEventHandler__sinit 1l)
         (ignore (BasicEventHandler__clinit))
-        (set! BoundsChangeEventHandler__sv_SINGLETON (BoundsChangeEventHandler__new_0))
+        (let [jo1 (BoundsChangeEventHandler__new_0)] (when (Long.= jexc 0l) (set! BoundsChangeEventHandler__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,13 +87,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BoundsChangeEventHandler__m_process_2__pOO (Fn [Long Long Long] Long) "BoundsChangeEventHandler__m_process_2__pOO")
-(defn BoundsChangeEventHandler__m_process_2__pOO [this p_eventObject p_eventListenerInterface]
+(register BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface (Fn [Long Long Long] Long) "BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface")
+(defn BoundsChangeEventHandler__m_process_2__pOO__xAllBinaryEventObject_EventListenerInterface [this p_eventObject p_eventListenerInterface]
   (let-do [l_eventObject 0l l_eventListenerInterface 0l l_boundsChangeEventListener 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (set! l_eventListenerInterface p_eventListenerInterface)
     (set! l_boundsChangeEventListener l_eventListenerInterface)
-    (ignore (jm_onBoundsChangeEvent_1__hO l_boundsChangeEventListener l_eventObject))
+    (ignore (jm_onBoundsChangeEvent_1__hO__xBoundsChangeEvent l_boundsChangeEventListener l_eventObject))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

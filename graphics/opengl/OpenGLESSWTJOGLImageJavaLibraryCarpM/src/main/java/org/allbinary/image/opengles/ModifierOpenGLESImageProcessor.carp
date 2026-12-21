@@ -26,7 +26,8 @@
 (defn ModifierOpenGLESImageProcessor__sset_instanceC [v]
   (do
     (ignore (ModifierOpenGLESImageProcessor__clinit))
-    (set! ModifierOpenGLESImageProcessor__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! ModifierOpenGLESImageProcessor__sv_instanceC v))
     v))
 (register ModifierOpenGLESImageProcessor__clinit (Fn [] Long) "ModifierOpenGLESImageProcessor__clinit")
 (defn ModifierOpenGLESImageProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ModifierOpenGLESImageProcessor__sinit 1l)
         (ignore (OpenGLESImageProcessor__clinit))
-        (set! ModifierOpenGLESImageProcessor__sv_instanceC (ModifierOpenGLESImageProcessor__new_0))
+        (let [jo1 (ModifierOpenGLESImageProcessor__new_0)] (when (Long.= jexc 0l) (set! ModifierOpenGLESImageProcessor__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD (Fn [Long Long Long Long Long Long] Long) "ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD")
-(defn ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD [this p_gl p_red p_green p_blue p_alpha]
+(register ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float (Fn [Long Long Long Long Long Long] Long) "ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float")
+(defn ModifierOpenGLESImageProcessor__m_colorMask_5__pODDDD__xGL10_float_float_float_float [this p_gl p_red p_green p_blue p_alpha]
   (let-do [l_gl 0l l_red 0l l_green 0l l_blue 0l l_alpha 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_red p_red)

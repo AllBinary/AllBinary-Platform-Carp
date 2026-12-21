@@ -114,9 +114,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_init_1__pO (Fn [Long Long] Long) "PathFinder__m_init_1__pO")
-(defn PathFinder__m_init_1__pO [this p_geographicMapInterface]
-  (let-do [l_geographicMapInterface 0l l_tiledLayer 0l l_basicGeographicMapCellPositionFactory 0l l_node 0l l_sizeX 0l l_sizeY 0l l_column 0l jfirst_N71817 false l_row 0l jfirst_N71825 false l_geographicMapCellType 0l l_raceTrackGeographicMapCellType 0l jret 0l jx 0l]
+(register PathFinder__m_init_1__pO__xBasicGeographicMap (Fn [Long Long] Long) "PathFinder__m_init_1__pO__xBasicGeographicMap")
+(defn PathFinder__m_init_1__pO__xBasicGeographicMap [this p_geographicMapInterface]
+  (let-do [l_geographicMapInterface 0l l_tiledLayer 0l l_basicGeographicMapCellPositionFactory 0l l_node 0l l_sizeX 0l l_sizeY 0l l_column 0l jfirst_N72130 false l_row 0l jfirst_N72138 false l_geographicMapCellType 0l l_raceTrackGeographicMapCellType 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (ignore (PathFinder__uset_geographicMapInterface this l_geographicMapInterface))
     (set! l_tiledLayer (jm_getAllBinaryTiledLayer_0 l_geographicMapInterface))
@@ -150,23 +150,23 @@
     (when (Long.= jx 0l)
       (do
         (set! l_column 0l)
-        (set! jfirst_N71817 true)
+        (set! jfirst_N72130 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71817)
+            (when (not jfirst_N72130)
               (set! l_column (ji (Long.+ l_column 1l))))
-            (set! jfirst_N71817 false)
+            (set! jfirst_N72130 false)
             (when (not (jt (jb (Long.< l_column l_sizeX))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
                 (set! l_row 0l)
-                (set! jfirst_N71825 true)
+                (set! jfirst_N72138 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N71825)
+                    (when (not jfirst_N72138)
                       (set! l_row (ji (Long.+ l_row 1l))))
-                    (set! jfirst_N71825 false)
+                    (set! jfirst_N72138 false)
                     (when (not (jt (jb (Long.< l_row l_sizeY))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -177,7 +177,7 @@
                     (when (Long.= jx 0l)
                       (do
                         (set! l_raceTrackGeographicMapCellType l_geographicMapCellType)
-                        (set! l_node (PathFindingNodeCost__new_3 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)) (jm_getAt_2__hII l_basicGeographicMapCellPositionFactory l_column l_row) (PathFindingNodeCostInfo__new_2 (jm_getTravelCost_0 l_raceTrackGeographicMapCellType) -1l)))
+                        (let [jo1 (PathFindingNodeCost__new_3 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)) (jm_getAt_2__hII l_basicGeographicMapCellPositionFactory l_column l_row) (PathFindingNodeCostInfo__new_2 (jm_getTravelCost_0 l_raceTrackGeographicMapCellType) -1l))] (when (Long.= jexc 0l) (set! l_node jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -198,15 +198,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_searchTotalPath_3__pOOI (Fn [Long Long Long Long] Long) "PathFinder__m_searchTotalPath_3__pOOI")
-(defn PathFinder__m_searchTotalPath_3__pOOI [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths]
+(register PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int (Fn [Long Long Long Long] Long) "PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int")
+(defn PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths]
   (let-do [l_startPathFindingNodeList 0l l_endPathFindingNodeList 0l l_totalPaths 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_startPathFindingNodeList p_startPathFindingNodeList)
     (set! l_endPathFindingNodeList p_endPathFindingNodeList)
     (set! l_totalPaths p_totalPaths)
     (while (Long.= jx 0l)
       (do
-        (set! jret (jm_search_2__hOO this (jm_get_1__hI l_startPathFindingNodeList 0l) (jm_get_1__hI l_endPathFindingNodeList 0l)))
+        (set! jret (jm_search_2__hOO__xPathFindingNode_PathFindingNode this (jm_get_1__hI l_startPathFindingNodeList 0l) (jm_get_1__hI l_endPathFindingNodeList 0l)))
         (set! jx 1l)
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -242,8 +242,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_searchTotalPathN_4__pOOIO (Fn [Long Long Long Long Long] Long) "PathFinder__m_searchTotalPathN_4__pOOIO")
-(defn PathFinder__m_searchTotalPathN_4__pOOIO [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths p_multipassState]
+(register PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState (Fn [Long Long Long Long Long] Long) "PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState")
+(defn PathFinder__m_searchTotalPathN_4__pOOIO__xBasicArrayList_BasicArrayList_int_MultipassState [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths p_multipassState]
   (let-do [l_startPathFindingNodeList 0l l_endPathFindingNodeList 0l l_totalPaths 0l l_multipassState 0l jret 0l jx 0l]
     (set! l_startPathFindingNodeList p_startPathFindingNodeList)
     (set! l_endPathFindingNodeList p_endPathFindingNodeList)
@@ -253,14 +253,14 @@
       (ignore (jsetf_step l_multipassState (ji (Long.+ (jgetf_step l_multipassState) 1l))))
       (if (jt (jb (Long.= (jgetf_step l_multipassState) 1l)))
         (do
-          (ignore (jm_searchStart_3__hOOO this (jm_get_1__hI l_startPathFindingNodeList 0l) (jm_get_1__hI l_endPathFindingNodeList 0l) l_multipassState))
+          (ignore (jm_searchStart_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState this (jm_get_1__hI l_startPathFindingNodeList 0l) (jm_get_1__hI l_endPathFindingNodeList 0l) l_multipassState))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))
         (when (jt (jb (Long.= (jgetf_step l_multipassState) 2l)))
           (do
-            (set! jret (jm_searchN_3__hOOO this (jm_get_1__hI l_startPathFindingNodeList 0l) (jm_get_1__hI l_endPathFindingNodeList 0l) l_multipassState))
+            (set! jret (jm_searchN_3__hOOO__xPathFindingNode_PathFindingNode_MultipassState this (jm_get_1__hI l_startPathFindingNodeList 0l) (jm_get_1__hI l_endPathFindingNodeList 0l) l_multipassState))
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
@@ -271,8 +271,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_search_2__pOO (Fn [Long Long Long] Long) "PathFinder__m_search_2__pOO")
-(defn PathFinder__m_search_2__pOO [this p_startPathFindingNode p_endPathFindingNode]
+(register PathFinder__m_search_2__pOO__xPathFindingNode_PathFindingNode (Fn [Long Long Long] Long) "PathFinder__m_search_2__pOO__xPathFindingNode_PathFindingNode")
+(defn PathFinder__m_search_2__pOO__xPathFindingNode_PathFindingNode [this p_startPathFindingNode p_endPathFindingNode]
   (let-do [l_startPathFindingNode 0l l_endPathFindingNode 0l l_list 0l l_pathList 0l jret 0l jx 0l]
     (set! l_startPathFindingNode p_startPathFindingNode)
     (set! l_endPathFindingNode p_endPathFindingNode)
@@ -290,7 +290,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO l_pathList l_list))
+        (ignore (jm_add_1__hO__xBasicArrayList l_pathList l_list))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -304,8 +304,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_searchStart_3__pOOO (Fn [Long Long Long Long] Long) "PathFinder__m_searchStart_3__pOOO")
-(defn PathFinder__m_searchStart_3__pOOO [this p_startPathFindingNode p_endPathFindingNode p_multipassState]
+(register PathFinder__m_searchStart_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState (Fn [Long Long Long Long] Long) "PathFinder__m_searchStart_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState")
+(defn PathFinder__m_searchStart_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState [this p_startPathFindingNode p_endPathFindingNode p_multipassState]
   (let-do [l_startPathFindingNode 0l l_endPathFindingNode 0l l_multipassState 0l jret 0l jx 0l]
     (set! l_startPathFindingNode p_startPathFindingNode)
     (set! l_endPathFindingNode p_endPathFindingNode)
@@ -320,8 +320,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_searchN_3__pOOO (Fn [Long Long Long Long] Long) "PathFinder__m_searchN_3__pOOO")
-(defn PathFinder__m_searchN_3__pOOO [this p_startPathFindingNode p_endPathFindingNode p_multipassState]
+(register PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState (Fn [Long Long Long Long] Long) "PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState")
+(defn PathFinder__m_searchN_3__pOOO__xPathFindingNode_PathFindingNode_MultipassState [this p_startPathFindingNode p_endPathFindingNode p_multipassState]
   (let-do [l_startPathFindingNode 0l l_endPathFindingNode 0l l_multipassState 0l l_list 0l l_pathList 0l jret 0l jx 0l]
     (set! l_startPathFindingNode p_startPathFindingNode)
     (set! l_endPathFindingNode p_endPathFindingNode)
@@ -345,7 +345,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO l_pathList l_list))
+        (ignore (jm_add_1__hO__xBasicArrayList l_pathList l_list))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -361,9 +361,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_findPath_2__pOO (Fn [Long Long Long] Long) "PathFinder__m_findPath_2__pOO")
-(defn PathFinder__m_findPath_2__pOO [this p_start p_target]
-  (let-do [l_start 0l l_target 0l l_discoveryCalculation 0l l_node 0l l_targetColumn 0l l_targetRow 0l l_sizeX 0l l_sizeY 0l l_column 0l jfirst_N74381 false l_row 0l jfirst_N74389 false l_startNode 0l l_geographicMapInterface 0l l_basicGeographicMapCellPositionFactory 0l l_allBinaryTiledLayer 0l l_targetNode 0l l_current 0l jfirst_N75163 false l_neighbor 0l l_neighborInfo 0l l_calculatedCost 0l jfirst_N75390 false jfirst_N75398 false jret 0l jx 0l]
+(register PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition (Fn [Long Long Long] Long) "PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition")
+(defn PathFinder__m_findPath_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition [this p_start p_target]
+  (let-do [l_start 0l l_target 0l l_discoveryCalculation 0l l_node 0l l_targetColumn 0l l_targetRow 0l l_sizeX 0l l_sizeY 0l l_column 0l jfirst_N74694 false l_row 0l jfirst_N74702 false l_startNode 0l l_geographicMapInterface 0l l_basicGeographicMapCellPositionFactory 0l l_allBinaryTiledLayer 0l l_targetNode 0l l_current 0l jfirst_N75476 false l_neighbor 0l l_neighborInfo 0l l_calculatedCost 0l jfirst_N75703 false jfirst_N75711 false jret 0l jx 0l]
     (set! l_start p_start)
     (set! l_target p_target)
     (ignore (jm_clear_0 (PathFinder__uget_openPriorityQueue this)))
@@ -405,33 +405,33 @@
     (when (Long.= jx 0l)
       (do
         (set! l_column 0l)
-        (set! jfirst_N74381 true)
+        (set! jfirst_N74694 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74381)
+            (when (not jfirst_N74694)
               (set! l_column (ji (Long.+ l_column 1l))))
-            (set! jfirst_N74381 false)
+            (set! jfirst_N74694 false)
             (when (not (jt (jb (Long.< l_column l_sizeX))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
                 (set! l_row 0l)
-                (set! jfirst_N74389 true)
+                (set! jfirst_N74702 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N74389)
+                    (when (not jfirst_N74702)
                       (set! l_row (ji (Long.+ l_row 1l))))
-                    (set! jfirst_N74389 false)
+                    (set! jfirst_N74702 false)
                     (when (not (jt (jb (Long.< l_row l_sizeY))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_discoveryCalculation (jladd (jm_abs_1__hI (PathFinder__uget_mathUtil this) (ji (Long.- l_column l_targetColumn))) (jm_abs_1__hI (PathFinder__uget_mathUtil this) (ji (Long.- l_row l_targetRow)))))
+                        (let [jo1 (jladd (jm_abs_1__hI (PathFinder__uget_mathUtil this) (ji (Long.- l_column l_targetColumn))) (jm_abs_1__hI (PathFinder__uget_mathUtil this) (ji (Long.- l_row l_targetRow))))] (when (Long.= jexc 0l) (set! l_discoveryCalculation jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_node (jr_aget (jr_aget (PathFinder__uget_costArray this) l_column) l_row))
+                        (let [jo2 (jr_aget (jr_aget (PathFinder__uget_costArray this) l_column) l_row)] (when (Long.= jexc 0l) (set! l_node jo2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -455,7 +455,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO (PathFinder__uget_openPriorityQueue this) l_startNode))
+        (ignore (jm_add_1__hO__xPathFindingNodeCost (PathFinder__uget_openPriorityQueue this) l_startNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -485,26 +485,26 @@
     (when (Long.= jx 0l)
       (do
         (set! l_current 0l)
-        (set! jfirst_N75163 true)
+        (set! jfirst_N75476 true)
         (while (Long.= jx 0l)
           (do
-            (when (and (not jfirst_N75163) (not (jt (jnot (jm_isEmpty_0 (PathFinder__uget_openPriorityQueue this))))))
+            (when (and (not jfirst_N75476) (not (and (jt (jnot (jm_isEmpty_0 (PathFinder__uget_openPriorityQueue this)))) (Long.= jexc 0l))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! jfirst_N75163 false)
-                (set! l_current (jm_poll_0 (PathFinder__uget_openPriorityQueue this)))
+                (set! jfirst_N75476 false)
+                (let [jo3 (jm_poll_0 (PathFinder__uget_openPriorityQueue this))] (when (Long.= jexc 0l) (set! l_current jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (PathFinder__uget_closedSet this) l_current))
+                (ignore (jm_add_1__hO__xPathFindingNodeCost (PathFinder__uget_closedSet this) l_current))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (when (jt (jm_equals_1__hO l_current l_targetNode))
+              (when (jt (jm_equals_1__hO__xPathFindingNodeCost l_current l_targetNode))
                 (do
-                  (set! jret (jm_extractPath_2__hOO this l_start l_current))
+                  (set! jret (jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost this l_start l_current))
                   (set! jx 1l))))
             (when (Long.= jx 0l)
               (do
@@ -512,46 +512,46 @@
                 (set! l_neighborInfo 0l)
                 (set! l_calculatedCost 0l)
                 (set! l_column (ji (Long.- (jm_getColumn_0 (jgetf_geographicMapCellPosition l_current)) 1l)))
-                (set! jfirst_N75390 true)
+                (set! jfirst_N75703 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N75390)
+                    (when (not jfirst_N75703)
                       (set! l_column (ji (Long.+ l_column 1l))))
-                    (set! jfirst_N75390 false)
-                    (when (not (jt (jb (Long.< l_column (ji (Long.+ (jm_getColumn_0 (jgetf_geographicMapCellPosition l_current)) 2l))))))
+                    (set! jfirst_N75703 false)
+                    (when (not (and (jt (jb (Long.< l_column (ji (Long.+ (jm_getColumn_0 (jgetf_geographicMapCellPosition l_current)) 2l))))) (Long.= jexc 0l)))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
                         (set! l_row (ji (Long.- (jm_getRow_0 (jgetf_geographicMapCellPosition l_current)) 1l)))
-                        (set! jfirst_N75398 true)
+                        (set! jfirst_N75711 true)
                         (while (Long.= jx 0l)
                           (do
-                            (when (not jfirst_N75398)
+                            (when (not jfirst_N75711)
                               (set! l_row (ji (Long.+ l_row 1l))))
-                            (set! jfirst_N75398 false)
-                            (when (not (jt (jb (Long.< l_row (ji (Long.+ (jm_getRow_0 (jgetf_geographicMapCellPosition l_current)) 2l))))))
+                            (set! jfirst_N75711 false)
+                            (when (not (and (jt (jb (Long.< l_row (ji (Long.+ (jm_getRow_0 (jgetf_geographicMapCellPosition l_current)) 2l))))) (Long.= jexc 0l)))
                               (set! jx 2l))
                             (when (Long.= jx 0l)
                               (when (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (Long.> l_column 0l))) (jt (jb (Long.> l_row 0l)))))) (jt (jb (Long.< l_column (jm_getColumns_0 l_allBinaryTiledLayer))))))) (jt (jb (Long.< l_row (jm_getRows_0 l_allBinaryTiledLayer))))))) (jt (jm_isOnMap_1__hU l_geographicMapInterface (jm_getAt_2__hII l_basicGeographicMapCellPositionFactory l_column l_row))))))
                                 (do
-                                  (set! l_neighbor (jr_aget (jr_aget (PathFinder__uget_costArray this) l_column) l_row))
+                                  (let [jo4 (jr_aget (jr_aget (PathFinder__uget_costArray this) l_column) l_row)] (when (Long.= jexc 0l) (set! l_neighbor jo4)))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))
                                   (when (Long.= jx 0l)
-                                    (when (jt (jm_contains_1__hO (PathFinder__uget_closedSet this) l_neighbor))
+                                    (when (jt (jm_contains_1__hO__xPathFindingNodeCost (PathFinder__uget_closedSet this) l_neighbor))
                                       (set! jx 3l)))
                                   (when (Long.= jx 0l)
                                     (do
-                                      (set! l_neighborInfo (jgetf_pathFindingNodeCostInfoP l_neighbor))
-                                      (set! l_calculatedCost (jladd (jladd (jgetf_costToEndP l_neighborInfo) (jgetf_costFromStartP l_neighborInfo)) (jgetf_totalCostP (jgetf_pathFindingNodeCostInfoP l_current))))
-                                      (when (jt (jb (or (jt (jb (Long.< l_calculatedCost (jgetf_totalCostP l_neighborInfo)))) (jt (jnot (jm_contains_1__hO (PathFinder__uget_openPriorityQueue this) l_neighbor))))))
+                                      (let [jo5 (jgetf_pathFindingNodeCostInfoP l_neighbor)] (when (Long.= jexc 0l) (set! l_neighborInfo jo5)))
+                                      (let [jo6 (jladd (jladd (jgetf_costToEndP l_neighborInfo) (jgetf_costFromStartP l_neighborInfo)) (jgetf_totalCostP (jgetf_pathFindingNodeCostInfoP l_current)))] (when (Long.= jexc 0l) (set! l_calculatedCost jo6)))
+                                      (when (jt (jb (or (jt (jb (Long.< l_calculatedCost (jgetf_totalCostP l_neighborInfo)))) (jt (jnot (jm_contains_1__hO__xPathFindingNodeCost (PathFinder__uget_openPriorityQueue this) l_neighbor))))))
                                         (do
                                           (ignore (jsetf_totalCostP l_neighborInfo l_calculatedCost))
                                           (ignore (jsetf_parent l_neighbor l_current))
-                                          (when (jt (jnot (jm_contains_1__hO (PathFinder__uget_openPriorityQueue this) l_neighbor)))
+                                          (when (jt (jnot (jm_contains_1__hO__xPathFindingNodeCost (PathFinder__uget_openPriorityQueue this) l_neighbor)))
                                             (when (jt (jm_isOfFourDirections_2__hUU l_geographicMapInterface (jgetf_geographicMapCellPosition l_current) (jgetf_geographicMapCellPosition l_neighbor)))
                                               (do
-                                                (ignore (jm_add_1__hO (PathFinder__uget_openPriorityQueue this) l_neighbor))
+                                                (ignore (jm_add_1__hO__xPathFindingNodeCost (PathFinder__uget_openPriorityQueue this) l_neighbor))
                                                 (when (not (Long.= jexc 0l))
                                                   (set! jx 2l))))))))))))
                             (when (Long.= jx 3l) (set! jx 0l))))
@@ -579,9 +579,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_findPathStart_3__pOOO (Fn [Long Long Long Long] Long) "PathFinder__m_findPathStart_3__pOOO")
-(defn PathFinder__m_findPathStart_3__pOOO [this p_start p_target p_multipassState]
-  (let-do [l_start 0l l_target 0l l_multipassState 0l l_discoveryCalculation 0l l_node 0l l_targetColumn 0l l_targetRow 0l l_sizeX 0l l_sizeY 0l l_column 0l jfirst_N76756 false l_row 0l jfirst_N76764 false l_startNode 0l jret 0l jx 0l]
+(register PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState (Fn [Long Long Long Long] Long) "PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState")
+(defn PathFinder__m_findPathStart_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState [this p_start p_target p_multipassState]
+  (let-do [l_start 0l l_target 0l l_multipassState 0l l_discoveryCalculation 0l l_node 0l l_targetColumn 0l l_targetRow 0l l_sizeX 0l l_sizeY 0l l_column 0l jfirst_N77069 false l_row 0l jfirst_N77077 false l_startNode 0l jret 0l jx 0l]
     (set! l_start p_start)
     (set! l_target p_target)
     (set! l_multipassState p_multipassState)
@@ -624,33 +624,33 @@
     (when (Long.= jx 0l)
       (do
         (set! l_column 0l)
-        (set! jfirst_N76756 true)
+        (set! jfirst_N77069 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N76756)
+            (when (not jfirst_N77069)
               (set! l_column (ji (Long.+ l_column 1l))))
-            (set! jfirst_N76756 false)
+            (set! jfirst_N77069 false)
             (when (not (jt (jb (Long.< l_column l_sizeX))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
                 (set! l_row 0l)
-                (set! jfirst_N76764 true)
+                (set! jfirst_N77077 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N76764)
+                    (when (not jfirst_N77077)
                       (set! l_row (ji (Long.+ l_row 1l))))
-                    (set! jfirst_N76764 false)
+                    (set! jfirst_N77077 false)
                     (when (not (jt (jb (Long.< l_row l_sizeY))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_discoveryCalculation (jladd (jm_abs_1__hI (PathFinder__uget_mathUtil this) (ji (Long.- l_column l_targetColumn))) (jm_abs_1__hI (PathFinder__uget_mathUtil this) (ji (Long.- l_row l_targetRow)))))
+                        (let [jo1 (jladd (jm_abs_1__hI (PathFinder__uget_mathUtil this) (ji (Long.- l_column l_targetColumn))) (jm_abs_1__hI (PathFinder__uget_mathUtil this) (ji (Long.- l_row l_targetRow))))] (when (Long.= jexc 0l) (set! l_discoveryCalculation jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_node (jr_aget (jr_aget (PathFinder__uget_costArray this) l_column) l_row))
+                        (let [jo2 (jr_aget (jr_aget (PathFinder__uget_costArray this) l_column) l_row)] (when (Long.= jexc 0l) (set! l_node jo2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -674,7 +674,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO (PathFinder__uget_openPriorityQueue this) l_startNode))
+        (ignore (jm_add_1__hO__xPathFindingNodeCost (PathFinder__uget_openPriorityQueue this) l_startNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -685,9 +685,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_findPathEnd_3__pOOO (Fn [Long Long Long Long] Long) "PathFinder__m_findPathEnd_3__pOOO")
-(defn PathFinder__m_findPathEnd_3__pOOO [this p_start p_target p_multipassState]
-  (let-do [l_start 0l l_target 0l l_multipassState 0l l_geographicMapInterface 0l l_basicGeographicMapCellPositionFactory 0l l_allBinaryTiledLayer 0l l_targetNode 0l l_current 0l l_total 0l jfirst_N77709 false l_neighbor 0l l_neighborInfo 0l l_calculatedCost 0l l_column 0l jfirst_N77936 false l_row 0l jfirst_N77944 false jret 0l jx 0l]
+(register PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState (Fn [Long Long Long Long] Long) "PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState")
+(defn PathFinder__m_findPathEnd_3__pOOO__xGeographicMapCellPosition_GeographicMapCellPosition_MultipassState [this p_start p_target p_multipassState]
+  (let-do [l_start 0l l_target 0l l_multipassState 0l l_geographicMapInterface 0l l_basicGeographicMapCellPositionFactory 0l l_allBinaryTiledLayer 0l l_targetNode 0l l_current 0l l_total 0l jfirst_N78022 false l_neighbor 0l l_neighborInfo 0l l_calculatedCost 0l l_column 0l jfirst_N78249 false l_row 0l jfirst_N78257 false jret 0l jx 0l]
     (set! l_start p_start)
     (set! l_target p_target)
     (set! l_multipassState p_multipassState)
@@ -715,26 +715,26 @@
       (do
         (set! l_current 0l)
         (set! l_total 0l)
-        (set! jfirst_N77709 true)
+        (set! jfirst_N78022 true)
         (while (Long.= jx 0l)
           (do
-            (when (and (not jfirst_N77709) (not (jt (jnot (jm_isEmpty_0 (PathFinder__uget_openPriorityQueue this))))))
+            (when (and (not jfirst_N78022) (not (and (jt (jnot (jm_isEmpty_0 (PathFinder__uget_openPriorityQueue this)))) (Long.= jexc 0l))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! jfirst_N77709 false)
-                (set! l_current (jm_poll_0 (PathFinder__uget_openPriorityQueue this)))
+                (set! jfirst_N78022 false)
+                (let [jo1 (jm_poll_0 (PathFinder__uget_openPriorityQueue this))] (when (Long.= jexc 0l) (set! l_current jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (PathFinder__uget_closedSet this) l_current))
+                (ignore (jm_add_1__hO__xPathFindingNodeCost (PathFinder__uget_closedSet this) l_current))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (when (jt (jm_equals_1__hO l_current l_targetNode))
+              (when (jt (jm_equals_1__hO__xPathFindingNodeCost l_current l_targetNode))
                 (do
-                  (set! jret (jm_extractPath_2__hOO this l_start l_current))
+                  (set! jret (jm_extractPath_2__hOO__xGeographicMapCellPosition_PathFindingNodeCost this l_start l_current))
                   (set! jx 1l))))
             (when (Long.= jx 0l)
               (do
@@ -742,46 +742,46 @@
                 (set! l_neighborInfo 0l)
                 (set! l_calculatedCost 0l)
                 (set! l_column (ji (Long.- (jm_getColumn_0 (jgetf_geographicMapCellPosition l_current)) 1l)))
-                (set! jfirst_N77936 true)
+                (set! jfirst_N78249 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N77936)
+                    (when (not jfirst_N78249)
                       (set! l_column (ji (Long.+ l_column 1l))))
-                    (set! jfirst_N77936 false)
-                    (when (not (jt (jb (Long.< l_column (ji (Long.+ (jm_getColumn_0 (jgetf_geographicMapCellPosition l_current)) 2l))))))
+                    (set! jfirst_N78249 false)
+                    (when (not (and (jt (jb (Long.< l_column (ji (Long.+ (jm_getColumn_0 (jgetf_geographicMapCellPosition l_current)) 2l))))) (Long.= jexc 0l)))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
                         (set! l_row (ji (Long.- (jm_getRow_0 (jgetf_geographicMapCellPosition l_current)) 1l)))
-                        (set! jfirst_N77944 true)
+                        (set! jfirst_N78257 true)
                         (while (Long.= jx 0l)
                           (do
-                            (when (not jfirst_N77944)
+                            (when (not jfirst_N78257)
                               (set! l_row (ji (Long.+ l_row 1l))))
-                            (set! jfirst_N77944 false)
-                            (when (not (jt (jb (Long.< l_row (ji (Long.+ (jm_getRow_0 (jgetf_geographicMapCellPosition l_current)) 2l))))))
+                            (set! jfirst_N78257 false)
+                            (when (not (and (jt (jb (Long.< l_row (ji (Long.+ (jm_getRow_0 (jgetf_geographicMapCellPosition l_current)) 2l))))) (Long.= jexc 0l)))
                               (set! jx 2l))
                             (when (Long.= jx 0l)
                               (when (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (and (jt (jb (Long.> l_column 0l))) (jt (jb (Long.> l_row 0l)))))) (jt (jb (Long.< l_column (jm_getColumns_0 l_allBinaryTiledLayer))))))) (jt (jb (Long.< l_row (jm_getRows_0 l_allBinaryTiledLayer))))))) (jt (jm_isOnMap_1__hU l_geographicMapInterface (jm_getAt_2__hII l_basicGeographicMapCellPositionFactory l_column l_row))))))
                                 (do
-                                  (set! l_neighbor (jr_aget (jr_aget (PathFinder__uget_costArray this) l_column) l_row))
+                                  (let [jo2 (jr_aget (jr_aget (PathFinder__uget_costArray this) l_column) l_row)] (when (Long.= jexc 0l) (set! l_neighbor jo2)))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))
                                   (when (Long.= jx 0l)
-                                    (when (jt (jm_contains_1__hO (PathFinder__uget_closedSet this) l_neighbor))
+                                    (when (jt (jm_contains_1__hO__xPathFindingNodeCost (PathFinder__uget_closedSet this) l_neighbor))
                                       (set! jx 3l)))
                                   (when (Long.= jx 0l)
                                     (do
-                                      (set! l_neighborInfo (jgetf_pathFindingNodeCostInfoP l_neighbor))
-                                      (set! l_calculatedCost (jladd (jladd (jgetf_costToEndP l_neighborInfo) (jgetf_costFromStartP l_neighborInfo)) (jgetf_totalCostP (jgetf_pathFindingNodeCostInfoP l_current))))
-                                      (when (jt (jb (or (jt (jb (Long.< l_calculatedCost (jgetf_totalCostP l_neighborInfo)))) (jt (jnot (jm_contains_1__hO (PathFinder__uget_openPriorityQueue this) l_neighbor))))))
+                                      (let [jo3 (jgetf_pathFindingNodeCostInfoP l_neighbor)] (when (Long.= jexc 0l) (set! l_neighborInfo jo3)))
+                                      (let [jo4 (jladd (jladd (jgetf_costToEndP l_neighborInfo) (jgetf_costFromStartP l_neighborInfo)) (jgetf_totalCostP (jgetf_pathFindingNodeCostInfoP l_current)))] (when (Long.= jexc 0l) (set! l_calculatedCost jo4)))
+                                      (when (jt (jb (or (jt (jb (Long.< l_calculatedCost (jgetf_totalCostP l_neighborInfo)))) (jt (jnot (jm_contains_1__hO__xPathFindingNodeCost (PathFinder__uget_openPriorityQueue this) l_neighbor))))))
                                         (do
                                           (ignore (jsetf_totalCostP l_neighborInfo l_calculatedCost))
                                           (ignore (jsetf_parent l_neighbor l_current))
-                                          (when (jt (jnot (jm_contains_1__hO (PathFinder__uget_openPriorityQueue this) l_neighbor)))
+                                          (when (jt (jnot (jm_contains_1__hO__xPathFindingNodeCost (PathFinder__uget_openPriorityQueue this) l_neighbor)))
                                             (when (jt (jm_isOfFourDirections_2__hUU l_geographicMapInterface (jgetf_geographicMapCellPosition l_current) (jgetf_geographicMapCellPosition l_neighbor)))
                                               (do
-                                                (ignore (jm_add_1__hO (PathFinder__uget_openPriorityQueue this) l_neighbor))
+                                                (ignore (jm_add_1__hO__xPathFindingNodeCost (PathFinder__uget_openPriorityQueue this) l_neighbor))
                                                 (when (not (Long.= jexc 0l))
                                                   (set! jx 2l))))))))))))
                             (when (Long.= jx 3l) (set! jx 0l))))
@@ -816,8 +816,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFinder__m_extractPath_2__pOO (Fn [Long Long Long] Long) "PathFinder__m_extractPath_2__pOO")
-(defn PathFinder__m_extractPath_2__pOO [this p_start p_current]
+(register PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindingNodeCost (Fn [Long Long Long] Long) "PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindingNodeCost")
+(defn PathFinder__m_extractPath_2__pOO__xGeographicMapCellPosition_PathFindingNodeCost [this p_start p_current]
   (let-do [l_start 0l l_current 0l l_path 0l jret 0l jx 0l]
     (set! l_start p_start)
     (set! l_current p_current)
@@ -828,13 +828,13 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (while (and (Long.= jx 0l) (jt (jb (not (Long.= (jgetf_parent l_current) (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))))))
+        (while (and (Long.= jx 0l) (jt (jb (not (Long.= (jgetf_parent l_current) (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))))) (Long.= jexc 0l))
           (do
             (ignore (jm_add_1__hU l_path (jgetf_geographicMapCellPosition l_current)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
-              (set! l_current (jgetf_parent l_current)))))
+              (let [jo1 (jgetf_parent l_current)] (when (Long.= jexc 0l) (set! l_current jo1))))))
         (when (Long.= jx 2l) (set! jx 0l))
         (when (not (Long.= jexc 0l))
           (do
@@ -842,14 +842,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO l_path l_start))
+        (ignore (jm_add_1__hO__xGeographicMapCellPosition l_path l_start))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_reverse_1__hO (PathFinder__uget_basicArrayListUtil this) l_path))
+        (ignore (jm_reverse_1__hO__xBasicArrayList (PathFinder__uget_basicArrayListUtil this) l_path))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

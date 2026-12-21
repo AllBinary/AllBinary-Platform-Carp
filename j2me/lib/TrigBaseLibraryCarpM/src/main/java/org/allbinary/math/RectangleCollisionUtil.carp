@@ -26,7 +26,8 @@
 (defn RectangleCollisionUtil__sset_instance [v]
   (do
     (ignore (RectangleCollisionUtil__clinit))
-    (set! RectangleCollisionUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! RectangleCollisionUtil__sv_instance v))
     v))
 (register RectangleCollisionUtil__clinit (Fn [] Long) "RectangleCollisionUtil__clinit")
 (defn RectangleCollisionUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! RectangleCollisionUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! RectangleCollisionUtil__sv_instance (RectangleCollisionUtil__new_0))
+        (let [jo1 (RectangleCollisionUtil__new_0)] (when (Long.= jexc 0l) (set! RectangleCollisionUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

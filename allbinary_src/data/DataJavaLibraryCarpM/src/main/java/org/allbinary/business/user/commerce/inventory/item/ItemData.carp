@@ -26,7 +26,8 @@
 (defn ItemData__sset_ITEM [v]
   (do
     (ignore (ItemData__clinit))
-    (set! ItemData__sv_ITEM v)
+    (when (Long.= jexc 0l)
+      (set! ItemData__sv_ITEM v))
     v))
 (register ItemData__clinit (Fn [] Long) "ItemData__clinit")
 (defn ItemData__clinit []

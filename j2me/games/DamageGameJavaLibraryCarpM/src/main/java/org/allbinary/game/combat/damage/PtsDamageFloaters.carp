@@ -27,7 +27,8 @@
 (defn PtsDamageFloaters__sset_basicColorArrayIndexer [v]
   (do
     (ignore (PtsDamageFloaters__clinit))
-    (set! PtsDamageFloaters__sv_basicColorArrayIndexer v)
+    (when (Long.= jexc 0l)
+      (set! PtsDamageFloaters__sv_basicColorArrayIndexer v))
     v))
 (register PtsDamageFloaters__clinit (Fn [] Long) "PtsDamageFloaters__clinit")
 (defn PtsDamageFloaters__clinit []
@@ -40,12 +41,12 @@
       (do
         (set! PtsDamageFloaters__sinit 1l)
         (ignore (DamageFloaters__clinit))
-        (set! PtsDamageFloaters__sv_basicColorArrayIndexer (BasicColorArrayIndexer__new_1 (let-do [ja1 (jr_newArray 4l)]
+        (let [jo2 (BasicColorArrayIndexer__new_1 (let-do [ja1 (jr_newArray 4l)]
           (ignore (jr_aput ja1 0l (jgetf_WHITE (BasicColorFactory__s_getInstance_0))))
           (ignore (jr_aput ja1 1l (jgetf_RED (BasicColorFactory__s_getInstance_0))))
           (ignore (jr_aput ja1 2l (jgetf_YELLOW (BasicColorFactory__s_getInstance_0))))
           (ignore (jr_aput ja1 3l (jgetf_BLUE (BasicColorFactory__s_getInstance_0))))
-          ja1)))
+          ja1))] (when (Long.= jexc 0l) (set! PtsDamageFloaters__sv_basicColorArrayIndexer jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -99,7 +100,7 @@
     jret))
 (register PtsDamageFloaters__init_1 (Fn [Long Long] Long) "PtsDamageFloaters__init_1")
 (defn PtsDamageFloaters__init_1 [this p_layerInterface]
-  (let-do [l_layerInterface 0l l_CHAR_ARRAY 0l l_index 0l jfirst_N70656 false jret 0l jx 0l]
+  (let-do [l_layerInterface 0l l_CHAR_ARRAY 0l l_index 0l jfirst_N70677 false jret 0l jx 0l]
     (set! l_layerInterface p_layerInterface)
     (ignore (DamageFloaters__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -125,12 +126,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- (jr_alen (PtsDamageFloaters__uget_lastDamageString this)) 1l)))
-        (set! jfirst_N70656 true)
+        (set! jfirst_N70677 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70656)
+            (when (not jfirst_N70677)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N70656 false)
+            (set! jfirst_N70677 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -205,9 +206,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PtsDamageFloaters__m_paint_1__pO (Fn [Long Long] Long) "PtsDamageFloaters__m_paint_1__pO")
-(defn PtsDamageFloaters__m_paint_1__pO [this p_graphics]
-  (let-do [l_graphics 0l l_viewPosition 0l l_x 0l l_y 0l l_index 0l jfirst_N71316 false l_delta 0l jret 0l jx 0l]
+(register PtsDamageFloaters__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "PtsDamageFloaters__m_paint_1__pO__xGraphics")
+(defn PtsDamageFloaters__m_paint_1__pO__xGraphics [this p_graphics]
+  (let-do [l_graphics 0l l_viewPosition 0l l_x 0l l_y 0l l_index 0l jfirst_N71337 false l_delta 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_viewPosition (jm_getViewPosition_0 (PtsDamageFloaters__uget_layerInterface this)))
     (when (not (Long.= jexc 0l))
@@ -231,12 +232,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- (jr_alen (PtsDamageFloaters__uget_lastDamage this)) 1l)))
-        (set! jfirst_N71316 true)
+        (set! jfirst_N71337 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71316)
+            (when (not jfirst_N71337)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N71316 false)
+            (set! jfirst_N71337 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

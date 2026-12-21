@@ -26,7 +26,8 @@
 (defn ByteUtil__sset_instance [v]
   (do
     (ignore (ByteUtil__clinit))
-    (set! ByteUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ByteUtil__sv_instance v))
     v))
 (register ByteUtil__clinit (Fn [] Long) "ByteUtil__clinit")
 (defn ByteUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ByteUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ByteUtil__sv_instance (ByteUtil__new_0))
+        (let [jo1 (ByteUtil__new_0)] (when (Long.= jexc 0l) (set! ByteUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,8 +87,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ByteUtil__m_xor_2__pAI (Fn [Long Long Long] Long) "ByteUtil__m_xor_2__pAI")
-(defn ByteUtil__m_xor_2__pAI [this p_array p_mask]
+(register ByteUtil__m_xor_2__pAI__xbyteA_byte (Fn [Long Long Long] Long) "ByteUtil__m_xor_2__pAI__xbyteA_byte")
+(defn ByteUtil__m_xor_2__pAI__xbyteA_byte [this p_array p_mask]
   (let-do [l_array 0l l_mask 0l l_bytes 0l l_size 0l l_index 0l l_currentByte 0l jret 0l jx 0l]
     (set! l_array p_array)
     (set! l_mask p_mask)
@@ -103,7 +104,7 @@
         (set! l_currentByte 0l)
         (while (and (Long.= jx 0l) (jt (jb (Long.< l_index l_size))))
           (do
-            (set! l_currentByte (jr_aget l_array l_index))
+            (let [jo1 (jr_aget l_array l_index)] (when (Long.= jexc 0l) (set! l_currentByte jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -127,8 +128,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ByteUtil__m_not_1__pA (Fn [Long Long] Long) "ByteUtil__m_not_1__pA")
-(defn ByteUtil__m_not_1__pA [this p_array]
+(register ByteUtil__m_not_1__pA__xbyteA (Fn [Long Long] Long) "ByteUtil__m_not_1__pA__xbyteA")
+(defn ByteUtil__m_not_1__pA__xbyteA [this p_array]
   (let-do [l_array 0l l_bytes 0l l_size 0l l_index 0l jret 0l jx 0l]
     (set! l_array p_array)
     (set! l_bytes (jr_newArray (jr_alen l_array)))
@@ -161,8 +162,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ByteUtil__m_xorByte_2__pAI (Fn [Long Long Long] Long) "ByteUtil__m_xorByte_2__pAI")
-(defn ByteUtil__m_xorByte_2__pAI [this p_array p_index]
+(register ByteUtil__m_xorByte_2__pAI__xbyteA_int (Fn [Long Long Long] Long) "ByteUtil__m_xorByte_2__pAI__xbyteA_int")
+(defn ByteUtil__m_xorByte_2__pAI__xbyteA_int [this p_array p_index]
   (let-do [l_array 0l l_index 0l l_mask 0l jret 0l jx 0l]
     (set! l_array p_array)
     (set! l_index p_index)
@@ -183,15 +184,15 @@
       (set! l_mask 64l))
     (when (jt (jb (Long.= l_index 7l)))
       (set! l_mask (jr_i8 -127l)))
-    (set! jret (jm_xor_2__hAI this l_array l_mask))
+    (set! jret (jm_xor_2__hAI__xbyteA_byte this l_array l_mask))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ByteUtil__m_compare_2__pAA (Fn [Long Long Long] Long) "ByteUtil__m_compare_2__pAA")
-(defn ByteUtil__m_compare_2__pAA [this p_newByteArray p_oldByteArray]
+(register ByteUtil__m_compare_2__pAA__xbyteA_byteA (Fn [Long Long Long] Long) "ByteUtil__m_compare_2__pAA__xbyteA_byteA")
+(defn ByteUtil__m_compare_2__pAA__xbyteA_byteA [this p_newByteArray p_oldByteArray]
   (let-do [l_newByteArray 0l l_oldByteArray 0l l_size 0l l_index 0l jfirst_N67088 false jret 0l jx 0l]
     (set! l_newByteArray p_newByteArray)
     (set! l_oldByteArray p_oldByteArray)
@@ -232,8 +233,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ByteUtil__m_compareWithStats_4__pAIAA (Fn [Long Long Long Long Long] Long) "ByteUtil__m_compareWithStats_4__pAIAA")
-(defn ByteUtil__m_compareWithStats_4__pAIAA [this p_newByteArray p_newSize p_oldByteArray p_stats]
+(register ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA (Fn [Long Long Long Long Long] Long) "ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA")
+(defn ByteUtil__m_compareWithStats_4__pAIAA__xbyteA_int_byteA_intA [this p_newByteArray p_newSize p_oldByteArray p_stats]
   (let-do [l_newByteArray 0l l_newSize 0l l_oldByteArray 0l l_stats 0l l_size 0l l_index 0l jfirst_N67576 false jret 0l jx 0l]
     (set! l_newByteArray p_newByteArray)
     (set! l_newSize p_newSize)

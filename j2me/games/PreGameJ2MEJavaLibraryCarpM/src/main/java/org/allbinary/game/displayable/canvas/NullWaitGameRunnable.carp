@@ -26,7 +26,8 @@
 (defn NullWaitGameRunnable__sset_instance [v]
   (do
     (ignore (NullWaitGameRunnable__clinit))
-    (set! NullWaitGameRunnable__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NullWaitGameRunnable__sv_instance v))
     v))
 (register NullWaitGameRunnable__clinit (Fn [] Long) "NullWaitGameRunnable__clinit")
 (defn NullWaitGameRunnable__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullWaitGameRunnable__sinit 1l)
         (ignore (GameRunnable__clinit))
-        (set! NullWaitGameRunnable__sv_instance (NullWaitGameRunnable__new_0))
+        (let [jo1 (NullWaitGameRunnable__new_0)] (when (Long.= jexc 0l) (set! NullWaitGameRunnable__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

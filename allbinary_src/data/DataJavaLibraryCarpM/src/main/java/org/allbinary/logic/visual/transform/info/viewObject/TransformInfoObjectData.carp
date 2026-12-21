@@ -27,7 +27,8 @@
 (defn TransformInfoObjectData__sset_instance [v]
   (do
     (ignore (TransformInfoObjectData__clinit))
-    (set! TransformInfoObjectData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TransformInfoObjectData__sv_instance v))
     v))
 (register TransformInfoObjectData__clinit (Fn [] Long) "TransformInfoObjectData__clinit")
 (defn TransformInfoObjectData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TransformInfoObjectData__sinit 1l)
         (ignore (Object__clinit))
-        (set! TransformInfoObjectData__sv_instance (TransformInfoObjectData__new_0))
+        (let [jo1 (TransformInfoObjectData__new_0)] (when (Long.= jexc 0l) (set! TransformInfoObjectData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

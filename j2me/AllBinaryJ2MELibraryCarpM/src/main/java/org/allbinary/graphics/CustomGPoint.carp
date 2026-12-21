@@ -27,7 +27,8 @@
 (defn CustomGPoint__sset_NULL_CUSTOM_POINT [v]
   (do
     (ignore (CustomGPoint__clinit))
-    (set! CustomGPoint__sv_NULL_CUSTOM_POINT v)
+    (when (Long.= jexc 0l)
+      (set! CustomGPoint__sv_NULL_CUSTOM_POINT v))
     v))
 (register CustomGPoint__clinit (Fn [] Long) "CustomGPoint__clinit")
 (defn CustomGPoint__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CustomGPoint__sinit 1l)
         (ignore (GPoint__clinit))
-        (set! CustomGPoint__sv_NULL_CUSTOM_POINT (CustomGPoint__new_3 0l 0l 0l))
+        (let [jo1 (CustomGPoint__new_3 0l 0l 0l)] (when (Long.= jexc 0l) (set! CustomGPoint__sv_NULL_CUSTOM_POINT jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn BasicDecimal__sset_ZERO_BIGDECIMAL [v]
   (do
     (ignore (BasicDecimal__clinit))
-    (set! BasicDecimal__sv_ZERO_BIGDECIMAL v)
+    (when (Long.= jexc 0l)
+      (set! BasicDecimal__sv_ZERO_BIGDECIMAL v))
     v))
 (register BasicDecimal__clinit (Fn [] Long) "BasicDecimal__clinit")
 (defn BasicDecimal__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicDecimal__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicDecimal__sv_ZERO_BIGDECIMAL (BasicDecimal__new_1 0l))
+        (let [jo1 (BasicDecimal__new_1 0l)] (when (Long.= jexc 0l) (set! BasicDecimal__sv_ZERO_BIGDECIMAL jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -144,8 +145,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicDecimal__m_set_1__pO (Fn [Long Long] Long) "BasicDecimal__m_set_1__pO")
-(defn BasicDecimal__m_set_1__pO [this p_bigDecimal]
+(register BasicDecimal__m_set_1__pO__xBasicDecimal (Fn [Long Long] Long) "BasicDecimal__m_set_1__pO__xBasicDecimal")
+(defn BasicDecimal__m_set_1__pO__xBasicDecimal [this p_bigDecimal]
   (let-do [l_bigDecimal 0l jret 0l jx 0l]
     (set! l_bigDecimal p_bigDecimal)
     (ignore (BasicDecimal__uset_units this (jm_getUnscaled_0 l_bigDecimal)))
@@ -195,8 +196,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicDecimal__m_add_1__pO (Fn [Long Long] Long) "BasicDecimal__m_add_1__pO")
-(defn BasicDecimal__m_add_1__pO [this p_bigDecimal]
+(register BasicDecimal__m_add_1__pO__xBasicDecimal (Fn [Long Long] Long) "BasicDecimal__m_add_1__pO__xBasicDecimal")
+(defn BasicDecimal__m_add_1__pO__xBasicDecimal [this p_bigDecimal]
   (let-do [l_bigDecimal 0l jret 0l jx 0l]
     (set! l_bigDecimal p_bigDecimal)
     (ignore (BasicDecimal__uset_units this (jladd (BasicDecimal__uget_units this) (jm_getUnscaled_0 l_bigDecimal))))
@@ -246,8 +247,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicDecimal__m_subtract_1__pO (Fn [Long Long] Long) "BasicDecimal__m_subtract_1__pO")
-(defn BasicDecimal__m_subtract_1__pO [this p_bigDecimal]
+(register BasicDecimal__m_subtract_1__pO__xBasicDecimal (Fn [Long Long] Long) "BasicDecimal__m_subtract_1__pO__xBasicDecimal")
+(defn BasicDecimal__m_subtract_1__pO__xBasicDecimal [this p_bigDecimal]
   (let-do [l_bigDecimal 0l jret 0l jx 0l]
     (set! l_bigDecimal p_bigDecimal)
     (ignore (BasicDecimal__uset_units this (jlsub (BasicDecimal__uget_units this) (jm_getUnscaled_0 l_bigDecimal))))
@@ -297,8 +298,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicDecimal__m_multiply_1__pO (Fn [Long Long] Long) "BasicDecimal__m_multiply_1__pO")
-(defn BasicDecimal__m_multiply_1__pO [this p_bigDecimal]
+(register BasicDecimal__m_multiply_1__pO__xBasicDecimal (Fn [Long Long] Long) "BasicDecimal__m_multiply_1__pO__xBasicDecimal")
+(defn BasicDecimal__m_multiply_1__pO__xBasicDecimal [this p_bigDecimal]
   (let-do [l_bigDecimal 0l jret 0l jx 0l]
     (set! l_bigDecimal p_bigDecimal)
     (ignore (BasicDecimal__uset_units this (jlmul (BasicDecimal__uget_units this) (jm_getUnscaled_0 l_bigDecimal))))
@@ -348,8 +349,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicDecimal__m_divide_1__pO (Fn [Long Long] Long) "BasicDecimal__m_divide_1__pO")
-(defn BasicDecimal__m_divide_1__pO [this p_bigDecimal]
+(register BasicDecimal__m_divide_1__pO__xBasicDecimal (Fn [Long Long] Long) "BasicDecimal__m_divide_1__pO__xBasicDecimal")
+(defn BasicDecimal__m_divide_1__pO__xBasicDecimal [this p_bigDecimal]
   (let-do [l_bigDecimal 0l jret 0l jx 0l]
     (set! l_bigDecimal p_bigDecimal)
     (ignore (BasicDecimal__uset_units this (jldiv (BasicDecimal__uget_units this) (jm_getUnscaled_0 l_bigDecimal))))

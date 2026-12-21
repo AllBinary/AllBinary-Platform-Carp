@@ -27,7 +27,8 @@
 (defn LayerPlacementTypeFactory__sset_instance [v]
   (do
     (ignore (LayerPlacementTypeFactory__clinit))
-    (set! LayerPlacementTypeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LayerPlacementTypeFactory__sv_instance v))
     v))
 (register LayerPlacementTypeFactory__clinit (Fn [] Long) "LayerPlacementTypeFactory__clinit")
 (defn LayerPlacementTypeFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LayerPlacementTypeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LayerPlacementTypeFactory__sv_instance (LayerPlacementTypeFactory__new_0))
+        (let [jo1 (LayerPlacementTypeFactory__new_0)] (when (Long.= jexc 0l) (set! LayerPlacementTypeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

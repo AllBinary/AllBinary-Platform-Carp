@@ -27,7 +27,8 @@
 (defn ImageJ2SEUtil__sset_instance [v]
   (do
     (ignore (ImageJ2SEUtil__clinit))
-    (set! ImageJ2SEUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageJ2SEUtil__sv_instance v))
     v))
 (register ImageJ2SEUtil__clinit (Fn [] Long) "ImageJ2SEUtil__clinit")
 (defn ImageJ2SEUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageJ2SEUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageJ2SEUtil__sv_instance (ImageJ2SEUtil__new_0))
+        (let [jo1 (ImageJ2SEUtil__new_0)] (when (Long.= jexc 0l) (set! ImageJ2SEUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

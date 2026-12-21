@@ -27,7 +27,8 @@
 (defn UpKeyEventHandler__sset_instance [v]
   (do
     (ignore (UpKeyEventHandler__clinit))
-    (set! UpKeyEventHandler__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! UpKeyEventHandler__sv_instance v))
     v))
 (def UpKeyEventHandler__sv_instanceArray 0l)
 (register UpKeyEventHandler__sget_instanceArray (Fn [] Long) "UpKeyEventHandler__sget_instanceArray")
@@ -39,7 +40,8 @@
 (defn UpKeyEventHandler__sset_instanceArray [v]
   (do
     (ignore (UpKeyEventHandler__clinit))
-    (set! UpKeyEventHandler__sv_instanceArray v)
+    (when (Long.= jexc 0l)
+      (set! UpKeyEventHandler__sv_instanceArray v))
     v))
 (register UpKeyEventHandler__clinit (Fn [] Long) "UpKeyEventHandler__clinit")
 (defn UpKeyEventHandler__clinit []
@@ -52,15 +54,15 @@
       (do
         (set! UpKeyEventHandler__sinit 1l)
         (ignore (UpKeyEventHandlerBase__clinit))
-        (set! UpKeyEventHandler__sv_instance (UpKeyEventHandler__new_0))
-        (set! UpKeyEventHandler__sv_instanceArray (let-do [ja1 (jr_newArray 6l)]
-          (ignore (jr_aput ja1 0l (UpKeyEventHandlerBase__new_0)))
-          (ignore (jr_aput ja1 1l (UpKeyEventHandlerBase__new_0)))
-          (ignore (jr_aput ja1 2l (UpKeyEventHandlerBase__new_0)))
-          (ignore (jr_aput ja1 3l (UpKeyEventHandlerBase__new_0)))
-          (ignore (jr_aput ja1 4l (UpKeyEventHandlerBase__new_0)))
-          (ignore (jr_aput ja1 5l (UpKeyEventHandlerBase__new_0)))
-          ja1))
+        (let [jo1 (UpKeyEventHandler__new_0)] (when (Long.= jexc 0l) (set! UpKeyEventHandler__sv_instance jo1)))
+        (let [jo3 (let-do [ja2 (jr_newArray 6l)]
+          (ignore (jr_aput ja2 0l (UpKeyEventHandlerBase__new_0)))
+          (ignore (jr_aput ja2 1l (UpKeyEventHandlerBase__new_0)))
+          (ignore (jr_aput ja2 2l (UpKeyEventHandlerBase__new_0)))
+          (ignore (jr_aput ja2 3l (UpKeyEventHandlerBase__new_0)))
+          (ignore (jr_aput ja2 4l (UpKeyEventHandlerBase__new_0)))
+          (ignore (jr_aput ja2 5l (UpKeyEventHandlerBase__new_0)))
+          ja2)] (when (Long.= jexc 0l) (set! UpKeyEventHandler__sv_instanceArray jo3)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -180,11 +182,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO (Fn [Long Long] Long) "UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO")
-(defn UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO [this p_eventListenerInterface]
+(register UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface (Fn [Long Long] Long) "UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface")
+(defn UpKeyEventHandler__m_removeListenerSingleThreaded_1__pO__xEventListenerInterface [this p_eventListenerInterface]
   (let-do [l_eventListenerInterface 0l l_index 0l jfirst_N67640 false jret 0l jx 0l]
     (set! l_eventListenerInterface p_eventListenerInterface)
-    (ignore (UpKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO this l_eventListenerInterface))
+    (ignore (UpKeyEventHandlerBase__m_removeListenerSingleThreaded_1__hO__xEventListenerInterface this l_eventListenerInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -202,7 +204,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_removeListenerSingleThreaded_1__hO (jr_aget (UpKeyEventHandler__sget_instanceArray) l_index) l_eventListenerInterface))
+                (ignore (jm_removeListenerSingleThreaded_1__hO__xEventListenerInterface (jr_aget (UpKeyEventHandler__sget_instanceArray) l_index) l_eventListenerInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -215,11 +217,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UpKeyEventHandler__m_removeListener_1__pO (Fn [Long Long] Long) "UpKeyEventHandler__m_removeListener_1__pO")
-(defn UpKeyEventHandler__m_removeListener_1__pO [this p_eventListenerInterface]
+(register UpKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface (Fn [Long Long] Long) "UpKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface")
+(defn UpKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface [this p_eventListenerInterface]
   (let-do [l_eventListenerInterface 0l l_index 0l jfirst_N67872 false jret 0l jx 0l]
     (set! l_eventListenerInterface p_eventListenerInterface)
-    (ignore (UpKeyEventHandlerBase__m_removeListener_1__hO this l_eventListenerInterface))
+    (ignore (UpKeyEventHandlerBase__m_removeListener_1__hO__xEventListenerInterface this l_eventListenerInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -237,7 +239,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_removeListener_1__hO (jr_aget (UpKeyEventHandler__sget_instanceArray) l_index) l_eventListenerInterface))
+                (ignore (jm_removeListener_1__hO__xEventListenerInterface (jr_aget (UpKeyEventHandler__sget_instanceArray) l_index) l_eventListenerInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

@@ -27,7 +27,8 @@
 (defn HudResources__sset_instance [v]
   (do
     (ignore (HudResources__clinit))
-    (set! HudResources__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! HudResources__sv_instance v))
     v))
 (register HudResources__clinit (Fn [] Long) "HudResources__clinit")
 (defn HudResources__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HudResources__sinit 1l)
         (ignore (Object__clinit))
-        (set! HudResources__sv_instance (HudResources__new_0))
+        (let [jo1 (HudResources__new_0)] (when (Long.= jexc 0l) (set! HudResources__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

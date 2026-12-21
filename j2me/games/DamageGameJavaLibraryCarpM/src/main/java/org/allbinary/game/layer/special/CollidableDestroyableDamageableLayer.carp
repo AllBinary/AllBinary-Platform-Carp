@@ -27,7 +27,8 @@
 (defn CollidableDestroyableDamageableLayer__sset_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER [v]
   (do
     (ignore (CollidableDestroyableDamageableLayer__clinit))
-    (set! CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER v)
+    (when (Long.= jexc 0l)
+      (set! CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER v))
     v))
 (def CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION 0l)
 (register CollidableDestroyableDamageableLayer__sget_READYFOREXPLOSION (Fn [] Long) "CollidableDestroyableDamageableLayer__sget_READYFOREXPLOSION")
@@ -39,7 +40,8 @@
 (defn CollidableDestroyableDamageableLayer__sset_READYFOREXPLOSION [v]
   (do
     (ignore (CollidableDestroyableDamageableLayer__clinit))
-    (set! CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION v)
+    (when (Long.= jexc 0l)
+      (set! CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION v))
     v))
 (register CollidableDestroyableDamageableLayer__clinit (Fn [] Long) "CollidableDestroyableDamageableLayer__clinit")
 (defn CollidableDestroyableDamageableLayer__clinit []
@@ -52,7 +54,7 @@
       (do
         (set! CollidableDestroyableDamageableLayer__sinit 1l)
         (ignore (CollidableCompositeLayer__clinit))
-        (set! CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! CollidableDestroyableDamageableLayer__sv_NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER jo1)))
         (set! CollidableDestroyableDamageableLayer__sv_READYFOREXPLOSION (jr_str "ReadyForExplosion: "))
         (set! jret 0l)
         (set! jx 1l)))
@@ -196,11 +198,11 @@
     (ignore (CollidableDestroyableDamageableLayer__uset_initY this l_y))
     (ignore (CollidableDestroyableDamageableLayer__uset_initZ this l_z))
     0l))
-(register CollidableDestroyableDamageableLayer__m_paint_1__pO (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_paint_1__pO")
-(defn CollidableDestroyableDamageableLayer__m_paint_1__pO [this p_graphics]
+(register CollidableDestroyableDamageableLayer__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_paint_1__pO__xGraphics")
+(defn CollidableDestroyableDamageableLayer__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (CollidableCompositeLayer__m_paint_1__hO this l_graphics))
+    (ignore (CollidableCompositeLayer__m_paint_1__hO__xGraphics this l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -262,14 +264,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA")
-(defn CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA [this p_teamInterface]
+(register CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA__xGroupA (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA__xGroupA")
+(defn CollidableDestroyableDamageableLayer__m_setGroupInterface_1__pA__xGroupA [this p_teamInterface]
   (let-do [l_teamInterface 0l]
     (set! l_teamInterface p_teamInterface)
     (ignore (CollidableDestroyableDamageableLayer__uset_groupInterface this l_teamInterface))
     0l))
-(register CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO")
-(defn CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO [this p_allBinaryGameLayerManager]
+(register CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager")
+(defn CollidableDestroyableDamageableLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager [this p_allBinaryGameLayerManager]
   (let-do [l_allBinaryGameLayerManager 0l jret 0l jx 0l]
     (set! l_allBinaryGameLayerManager p_allBinaryGameLayerManager)
     (ignore (CollidableDestroyableDamageableLayer__uset_allBinaryGameLayerManagerP this l_allBinaryGameLayerManager))
@@ -359,38 +361,38 @@
 (register CollidableDestroyableDamageableLayer__m_strafeRight_0 (Fn [Long] Long) "CollidableDestroyableDamageableLayer__m_strafeRight_0")
 (defn CollidableDestroyableDamageableLayer__m_strafeRight_0 [this]
   0l)
-(register CollidableDestroyableDamageableLayer__m_fire_2__pOO (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_fire_2__pOO")
-(defn CollidableDestroyableDamageableLayer__m_fire_2__pOO [this p_layerManager p_gameKeyEvent]
+(register CollidableDestroyableDamageableLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn CollidableDestroyableDamageableLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_layerManager p_gameKeyEvent]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
     0l))
-(register CollidableDestroyableDamageableLayer__m_special1_2__pOO (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special1_2__pOO")
-(defn CollidableDestroyableDamageableLayer__m_special1_2__pOO [this p_layerManager p_gameKeyEvent]
+(register CollidableDestroyableDamageableLayer__m_special1_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special1_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn CollidableDestroyableDamageableLayer__m_special1_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_layerManager p_gameKeyEvent]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
     0l))
-(register CollidableDestroyableDamageableLayer__m_special2_2__pOO (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special2_2__pOO")
-(defn CollidableDestroyableDamageableLayer__m_special2_2__pOO [this p_layerManager p_gameKeyEvent]
+(register CollidableDestroyableDamageableLayer__m_special2_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special2_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn CollidableDestroyableDamageableLayer__m_special2_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_layerManager p_gameKeyEvent]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
     0l))
-(register CollidableDestroyableDamageableLayer__m_special3_2__pOO (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special3_2__pOO")
-(defn CollidableDestroyableDamageableLayer__m_special3_2__pOO [this p_layerManager p_gameKeyEvent]
+(register CollidableDestroyableDamageableLayer__m_special3_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special3_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn CollidableDestroyableDamageableLayer__m_special3_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_layerManager p_gameKeyEvent]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
     0l))
-(register CollidableDestroyableDamageableLayer__m_special4_2__pOO (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special4_2__pOO")
-(defn CollidableDestroyableDamageableLayer__m_special4_2__pOO [this p_layerManager p_gameKeyEvent]
+(register CollidableDestroyableDamageableLayer__m_special4_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special4_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn CollidableDestroyableDamageableLayer__m_special4_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_layerManager p_gameKeyEvent]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
     0l))
-(register CollidableDestroyableDamageableLayer__m_special5_2__pOO (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special5_2__pOO")
-(defn CollidableDestroyableDamageableLayer__m_special5_2__pOO [this p_layerManager p_gameKeyEvent]
+(register CollidableDestroyableDamageableLayer__m_special5_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_special5_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn CollidableDestroyableDamageableLayer__m_special5_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_layerManager p_gameKeyEvent]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
@@ -415,22 +417,22 @@
   (let-do [l_xAnalogValue 0l]
     (set! l_xAnalogValue p_xAnalogValue)
     0l))
-(register CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI (Fn [Long Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI")
-(defn CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI [this p_layerManager p_gameKeyEvent p_xAnalogValue]
+(register CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int (Fn [Long Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int")
+(defn CollidableDestroyableDamageableLayer__m_rightTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int [this p_layerManager p_gameKeyEvent p_xAnalogValue]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l l_xAnalogValue 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
     (set! l_xAnalogValue p_xAnalogValue)
     0l))
-(register CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI (Fn [Long Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI")
-(defn CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI [this p_layerManager p_gameKeyEvent p_xAnalogValue]
+(register CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int (Fn [Long Long Long Long] Long) "CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int")
+(defn CollidableDestroyableDamageableLayer__m_leftTrigger_3__pOOI__xAllBinaryLayerManager_GameKeyEvent_int [this p_layerManager p_gameKeyEvent p_xAnalogValue]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l l_xAnalogValue 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
     (set! l_xAnalogValue p_xAnalogValue)
     0l))
-(register CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO")
-(defn CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO [this p_destroyedEvent]
+(register CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO__xDestroyedEvent (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO__xDestroyedEvent")
+(defn CollidableDestroyableDamageableLayer__m_onDestroyed_1__pO__xDestroyedEvent [this p_destroyedEvent]
   (let-do [l_destroyedEvent 0l]
     (set! l_destroyedEvent p_destroyedEvent)
     0l))
@@ -444,19 +446,19 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO")
-(defn CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO [this p_pickupBehavior]
+(register CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO__xPickupBehavior (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO__xPickupBehavior")
+(defn CollidableDestroyableDamageableLayer__m_setPickupBehavior_1__pO__xPickupBehavior [this p_pickupBehavior]
   (let-do [l_pickupBehavior 0l]
     (set! l_pickupBehavior p_pickupBehavior)
     (ignore (CollidableDestroyableDamageableLayer__uset_pickupBehavior this l_pickupBehavior))
     0l))
-(register CollidableDestroyableDamageableLayer__m_addPart_1__pO (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_addPart_1__pO")
-(defn CollidableDestroyableDamageableLayer__m_addPart_1__pO [this p_pickedUpLayerInterfaceFactoryInterface]
+(register CollidableDestroyableDamageableLayer__m_addPart_1__pO__xPickedUpLayerInterfaceFactoryInterface (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_addPart_1__pO__xPickedUpLayerInterfaceFactoryInterface")
+(defn CollidableDestroyableDamageableLayer__m_addPart_1__pO__xPickedUpLayerInterfaceFactoryInterface [this p_pickedUpLayerInterfaceFactoryInterface]
   (let-do [l_pickedUpLayerInterfaceFactoryInterface 0l]
     (set! l_pickedUpLayerInterfaceFactoryInterface p_pickedUpLayerInterfaceFactoryInterface)
     0l))
-(register CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA")
-(defn CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA [this p_partInterfaceArray]
+(register CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA__xPartInterfaceA (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA__xPartInterfaceA")
+(defn CollidableDestroyableDamageableLayer__m_setPartInterfaceArray_1__pA__xPartInterfaceA [this p_partInterfaceArray]
   (let-do [l_partInterfaceArray 0l]
     (set! l_partInterfaceArray p_partInterfaceArray)
     (ignore (CollidableDestroyableDamageableLayer__uset_partInterfaceArrayP this l_partInterfaceArray))
@@ -471,9 +473,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO")
-(defn CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO [this p_stringBuffer]
-  (let-do [l_stringBuffer 0l l_commonSeps 0l l_positionStrings 0l l_groupInterfaceArray 0l l_size 0l l_index 0l jfirst_N81261 false l_pickupBehavior 0l jret 0l jx 0l]
+(register CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker (Fn [Long Long] Long) "CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker")
+(defn CollidableDestroyableDamageableLayer__m_toStringAppend_1__pO__xStringMaker [this p_stringBuffer]
+  (let-do [l_stringBuffer 0l l_commonSeps 0l l_positionStrings 0l l_groupInterfaceArray 0l l_size 0l l_index 0l jfirst_N82088 false l_pickupBehavior 0l jret 0l jx 0l]
     (set! l_stringBuffer p_stringBuffer)
     (set! l_commonSeps (CommonSeps__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -489,7 +491,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (CollidableCompositeLayer__m_toStringAppend_1__hO this l_stringBuffer))
+        (ignore (CollidableCompositeLayer__m_toStringAppend_1__hO__xStringMaker this l_stringBuffer))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -512,12 +514,12 @@
       (do
         (set! l_size (jr_alen l_groupInterfaceArray))
         (set! l_index 0l)
-        (set! jfirst_N81261 true)
+        (set! jfirst_N82088 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N81261)
+            (when (not jfirst_N82088)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N81261 false)
+            (set! jfirst_N82088 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -656,7 +658,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_toStringAppend_1__hO this l_stringBuffer))
+        (ignore (jm_toStringAppend_1__hO__xStringMaker this l_stringBuffer))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

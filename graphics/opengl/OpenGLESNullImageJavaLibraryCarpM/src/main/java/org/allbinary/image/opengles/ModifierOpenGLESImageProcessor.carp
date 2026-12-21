@@ -26,7 +26,8 @@
 (defn ModifierOpenGLESImageProcessor__sset_instanceC [v]
   (do
     (ignore (ModifierOpenGLESImageProcessor__clinit))
-    (set! ModifierOpenGLESImageProcessor__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! ModifierOpenGLESImageProcessor__sv_instanceC v))
     v))
 (register ModifierOpenGLESImageProcessor__clinit (Fn [] Long) "ModifierOpenGLESImageProcessor__clinit")
 (defn ModifierOpenGLESImageProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ModifierOpenGLESImageProcessor__sinit 1l)
         (ignore (OpenGLESImageProcessor__clinit))
-        (set! ModifierOpenGLESImageProcessor__sv_instanceC (ModifierOpenGLESImageProcessor__new_0))
+        (let [jo1 (ModifierOpenGLESImageProcessor__new_0)] (when (Long.= jexc 0l) (set! ModifierOpenGLESImageProcessor__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

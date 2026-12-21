@@ -26,7 +26,8 @@
 (defn HttpFilePermissionsUtil__sset_instance [v]
   (do
     (ignore (HttpFilePermissionsUtil__clinit))
-    (set! HttpFilePermissionsUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! HttpFilePermissionsUtil__sv_instance v))
     v))
 (register HttpFilePermissionsUtil__clinit (Fn [] Long) "HttpFilePermissionsUtil__clinit")
 (defn HttpFilePermissionsUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! HttpFilePermissionsUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! HttpFilePermissionsUtil__sv_instance (HttpFilePermissionsUtil__new_0))
+        (let [jo1 (HttpFilePermissionsUtil__new_0)] (when (Long.= jexc 0l) (set! HttpFilePermissionsUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,11 +86,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HttpFilePermissionsUtil__m_create_1__pO (Fn [Long Long] Long) "HttpFilePermissionsUtil__m_create_1__pO")
-(defn HttpFilePermissionsUtil__m_create_1__pO [this p_path]
+(register HttpFilePermissionsUtil__m_create_1__pO__xAbPath (Fn [Long Long] Long) "HttpFilePermissionsUtil__m_create_1__pO__xAbPath")
+(defn HttpFilePermissionsUtil__m_create_1__pO__xAbPath [this p_path]
   (let-do [l_path 0l l_file 0l jret 0l jx 0l]
     (set! l_path p_path)
-    (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO l_path))
+    (set! l_file (AbFile__s_createAbFileFromAbPath_1__hO__xAbPath l_path))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

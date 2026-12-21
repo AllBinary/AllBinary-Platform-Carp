@@ -27,7 +27,8 @@
 (defn ResourceUtil__sset_classLoader [v]
   (do
     (ignore (ResourceUtil__clinit))
-    (set! ResourceUtil__sv_classLoader v)
+    (when (Long.= jexc 0l)
+      (set! ResourceUtil__sv_classLoader v))
     v))
 (def ResourceUtil__sv_instance 0l)
 (register ResourceUtil__sget_instance (Fn [] Long) "ResourceUtil__sget_instance")
@@ -39,7 +40,8 @@
 (defn ResourceUtil__sset_instance [v]
   (do
     (ignore (ResourceUtil__clinit))
-    (set! ResourceUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ResourceUtil__sv_instance v))
     v))
 (register ResourceUtil__clinit (Fn [] Long) "ResourceUtil__clinit")
 (defn ResourceUtil__clinit []
@@ -52,8 +54,8 @@
       (do
         (set! ResourceUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ResourceUtil__sv_classLoader (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
-        (set! ResourceUtil__sv_instance (ResourceUtil__new_0))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! ResourceUtil__sv_classLoader jo1)))
+        (let [jo2 (ResourceUtil__new_0)] (when (Long.= jexc 0l) (set! ResourceUtil__sv_instance jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -125,8 +127,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ResourceUtil__m_setClassLoader_1__pO (Fn [Long Long] Long) "ResourceUtil__m_setClassLoader_1__pO")
-(defn ResourceUtil__m_setClassLoader_1__pO [this p_classLoader]
+(register ResourceUtil__m_setClassLoader_1__pO__xClassLoader (Fn [Long Long] Long) "ResourceUtil__m_setClassLoader_1__pO__xClassLoader")
+(defn ResourceUtil__m_setClassLoader_1__pO__xClassLoader [this p_classLoader]
   (let-do [l_classLoader 0l jret 0l jx 0l]
     (set! l_classLoader p_classLoader)
     (ignore (jm_putF_3__hSOS (ResourceUtil__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Resource Loader: ")) (jr_classNameOf l_classLoader))) this (jr_str "setClassLoader")))
@@ -152,7 +154,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_inputStream 0l)))
         (do
-          (set! l_inputStream (jm_getResourceAsStreamAtStart_2__hSI this l_resource 1l))
+          (let [jo1 (jm_getResourceAsStreamAtStart_2__hSI this l_resource 1l)] (when (Long.= jexc 0l) (set! l_inputStream jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -213,7 +215,7 @@
     (when (Long.= jx 0l)
       (do
         (set! l_classLoader (ResourceUtil__sget_classLoader))
-        (set! l_inputStream (jm_getResourceAsStream_1__hS l_classLoader l_resourcePath))
+        (let [jo1 (jm_getResourceAsStream_1__hS l_classLoader l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -225,7 +227,7 @@
           (set! jx 1l))))
     (when (Long.= jx 0l)
       (do
-        (set! l_inputStream (jm_getResourceAsStream_1__hS (jm_getContextClassLoader_0 (Thread__s_currentThread_0)) l_resourcePath))
+        (let [jo2 (jm_getResourceAsStream_1__hS (jm_getContextClassLoader_0 (Thread__s_currentThread_0)) l_resourcePath)] (when (Long.= jexc 0l) (set! l_inputStream jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -244,8 +246,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ResourceUtil__m_addResource_2__pSO (Fn [Long Long Long] Long) "ResourceUtil__m_addResource_2__pSO")
-(defn ResourceUtil__m_addResource_2__pSO [this p_resource p_value]
+(register ResourceUtil__m_addResource_2__pSO__xString_Integer (Fn [Long Long Long] Long) "ResourceUtil__m_addResource_2__pSO__xString_Integer")
+(defn ResourceUtil__m_addResource_2__pSO__xString_Integer [this p_resource p_value]
   (let-do [l_resource 0l l_value 0l]
     (set! l_resource p_resource)
     (set! l_value p_value)

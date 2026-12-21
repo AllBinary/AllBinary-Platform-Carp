@@ -13,7 +13,8 @@
 (defn AnalogLocationInput__sset_NULL_ANALOG_LOCATION_INPUT [v]
   (do
     (ignore (AnalogLocationInput__clinit))
-    (set! AnalogLocationInput__sv_NULL_ANALOG_LOCATION_INPUT v)
+    (when (Long.= jexc 0l)
+      (set! AnalogLocationInput__sv_NULL_ANALOG_LOCATION_INPUT v))
     v))
 (register AnalogLocationInput__clinit (Fn [] Long) "AnalogLocationInput__clinit")
 (defn AnalogLocationInput__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! AnalogLocationInput__sinit 1l)
         (ignore (Object__clinit))
-        (set! AnalogLocationInput__sv_NULL_ANALOG_LOCATION_INPUT (AnalogLocationInput__new_1 -1l))
+        (let [jo1 (AnalogLocationInput__new_1 -1l)] (when (Long.= jexc 0l) (set! AnalogLocationInput__sv_NULL_ANALOG_LOCATION_INPUT jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

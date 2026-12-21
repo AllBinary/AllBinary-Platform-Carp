@@ -26,7 +26,8 @@
 (defn ResizableListenerHandler__sset_instance [v]
   (do
     (ignore (ResizableListenerHandler__clinit))
-    (set! ResizableListenerHandler__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ResizableListenerHandler__sv_instance v))
     v))
 (register ResizableListenerHandler__clinit (Fn [] Long) "ResizableListenerHandler__clinit")
 (defn ResizableListenerHandler__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ResizableListenerHandler__sinit 1l)
         (ignore (Object__clinit))
-        (set! ResizableListenerHandler__sv_instance (ResizableListenerHandler__new_0))
+        (let [jo1 (ResizableListenerHandler__new_0)] (when (Long.= jexc 0l) (set! ResizableListenerHandler__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ResizableListenerHandler__m_setListener_1__pO (Fn [Long Long] Long) "ResizableListenerHandler__m_setListener_1__pO")
-(defn ResizableListenerHandler__m_setListener_1__pO [this p_resizableListenerInterface]
+(register ResizableListenerHandler__m_setListener_1__pO__xResizableListenerInterface (Fn [Long Long] Long) "ResizableListenerHandler__m_setListener_1__pO__xResizableListenerInterface")
+(defn ResizableListenerHandler__m_setListener_1__pO__xResizableListenerInterface [this p_resizableListenerInterface]
   (let-do [l_resizableListenerInterface 0l]
     (set! l_resizableListenerInterface p_resizableListenerInterface)
     0l))

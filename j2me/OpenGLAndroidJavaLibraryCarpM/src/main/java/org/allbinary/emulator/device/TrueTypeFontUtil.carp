@@ -27,7 +27,8 @@
 (defn TrueTypeFontUtil__sset_instance [v]
   (do
     (ignore (TrueTypeFontUtil__clinit))
-    (set! TrueTypeFontUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TrueTypeFontUtil__sv_instance v))
     v))
 (register TrueTypeFontUtil__clinit (Fn [] Long) "TrueTypeFontUtil__clinit")
 (defn TrueTypeFontUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TrueTypeFontUtil__sinit 1l)
         (ignore (TrueTypeFontUtilBase__clinit))
-        (set! TrueTypeFontUtil__sv_instance (TrueTypeFontUtil__new_0))
+        (let [jo1 (TrueTypeFontUtil__new_0)] (when (Long.= jexc 0l) (set! TrueTypeFontUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -185,9 +186,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO (Fn [Long Long Long Long Long] Long) "TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO")
-(defn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO [this p_gl p_filename p_cellSize p_basicColor]
-  (let-do [l_gl 0l l_filename 0l l_cellSize 0l l_basicColor 0l l_cellsPerRow2 0l l_cellsPerRow3 0l l_cellsPerRow4 0l l_cellsPerRow5 0l l_cellsPerRow6 0l l_cellsPerRow7 0l l_typeface 0l l_textureSize 0l l_bitmap 0l l_canvas 0l l_paint 0l l_biggestHeight 0l l_bounds 0l l_x 0l l_y 0l l_index 0l jfirst_N84472 false l_image 0l jret 0l jx 0l]
+(register TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor (Fn [Long Long Long Long Long] Long) "TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor")
+(defn TrueTypeFontUtil__m_getFontBitmapGL_4__pOSIO__xGL10_String_int_BasicColor [this p_gl p_filename p_cellSize p_basicColor]
+  (let-do [l_gl 0l l_filename 0l l_cellSize 0l l_basicColor 0l l_cellsPerRow2 0l l_cellsPerRow3 0l l_cellsPerRow4 0l l_cellsPerRow5 0l l_cellsPerRow6 0l l_cellsPerRow7 0l l_typeface 0l l_textureSize 0l l_bitmap 0l l_canvas 0l l_paint 0l l_biggestHeight 0l l_bounds 0l l_x 0l l_y 0l l_index 0l jfirst_N84983 false l_image 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_filename p_filename)
     (set! l_cellSize p_cellSize)
@@ -201,7 +202,7 @@
         (set! l_cellsPerRow6 (ji (Long.* (TrueTypeFontUtil__uget_CELLS_PER_ROW this) 6l)))
         (set! l_cellsPerRow7 (ji (Long.* (TrueTypeFontUtil__uget_CELLS_PER_ROW this) 7l)))
         (set! l_typeface (Typeface__sget_DEFAULT))
-        (set! l_textureSize (jm_getAsTextureSize_1__hU this (ji (Long.* (TrueTypeFontUtil__uget_CELLS_PER_ROW this) l_cellSize))))
+        (set! l_textureSize (jm_getAsTextureSize_1__hI this (ji (Long.* (TrueTypeFontUtil__uget_CELLS_PER_ROW this) l_cellSize))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -229,7 +230,7 @@
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setTypeface_1__hO l_paint l_typeface))
+            (ignore (jm_setTypeface_1__hO__xTypeface l_paint l_typeface))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -268,12 +269,12 @@
             (set! l_x 0l)
             (set! l_y 0l)
             (set! l_index 0l)
-            (set! jfirst_N84472 true)
+            (set! jfirst_N84983 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N84472)
+                (when (not jfirst_N84983)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N84472 false)
+                (set! jfirst_N84983 false)
                 (when (not (jt (jb (Long.< l_index (TrueTypeFontUtil__uget_size this)))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -283,7 +284,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_getTextBounds_4__hUIIO l_paint (TrueTypeFontUtil__uget_characterArray this) 0l 1l l_bounds))
+                    (ignore (jm_getTextBounds_4__hAIIO l_paint (TrueTypeFontUtil__uget_characterArray this) 0l 1l l_bounds))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -293,11 +294,11 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (when (jt (jb (Long.> (jlsub (jgetf_bottom l_bounds) (jgetf_top l_bounds)) l_biggestHeight)))
-                      (set! l_biggestHeight (jlsub (jgetf_bottom l_bounds) (jgetf_top l_bounds))))
-                    (set! l_x (ji (Long.* (jirem l_index (TrueTypeFontUtil__uget_CELLS_PER_ROW this)) l_cellSize)))
+                    (when (jt (jb (Long.> (jnsub (jgetf_bottom l_bounds) (jgetf_top l_bounds)) l_biggestHeight)))
+                      (let [jo1 (jnsub (jgetf_bottom l_bounds) (jgetf_top l_bounds))] (when (Long.= jexc 0l) (set! l_biggestHeight jo1))))
+                    (let [jo2 (ji (Long.* (jirem l_index (TrueTypeFontUtil__uget_CELLS_PER_ROW this)) l_cellSize))] (when (Long.= jexc 0l) (set! l_x jo2)))
                     (set! l_x (ji (Long.+ l_x (jishr l_cellSize 1l))))
-                    (set! l_x (ji (Long.- l_x (jishr (jr_aget (TrueTypeFontUtil__uget__characterWidth this) l_index) 1l))))
+                    (let [jo3 (ji (Long.- l_x (jishr (jr_aget (TrueTypeFontUtil__uget__characterWidth this) l_index) 1l)))] (when (Long.= jexc 0l) (set! l_x jo3)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -319,7 +320,7 @@
                       (set! l_y (ji (Long.+ l_y l_cellSize))))
                     (set! l_y (ji (Long.+ l_y l_cellSize)))
                     (set! l_y (ji (Long.- l_y (jishr l_cellSize 2l))))
-                    (ignore (jm_drawText_6__hUIIDDO l_canvas (TrueTypeFontUtil__uget_characterArray this) 0l 1l (jd2f (jd (Double.- (jf (jd2f (jl2d l_x))) (jf (jd 3.0))))) (jd2f (jd (Double.- (jf (jd2f (jl2d l_y))) (jf (jd 6.0))))) l_paint))
+                    (ignore (jm_drawText_6__hAIIDDO l_canvas (TrueTypeFontUtil__uget_characterArray this) 0l 1l (jd2f (jd (Double.- (jf (jd2f (jl2d l_x))) (jf (jd 3.0))))) (jd2f (jd (Double.- (jf (jd2f (jl2d l_y))) (jf (jd 6.0))))) l_paint))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))
             (when (Long.= jx 2l) (set! jx 0l))
@@ -336,14 +337,14 @@
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (set! l_image (AndroidImmutableImage__s_create_1__hO l_bitmap))
+            (set! l_image (AndroidImmutableImage__s_create_1__hO__xBitmap l_bitmap))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (TrueTypeFontUtil__uset_fontImage this (jm_encapsulate_1__hO (TrueTypeFontUtil__uget_preResourceImageUtil this) l_image)))
+            (ignore (TrueTypeFontUtil__uset_fontImage this (jm_encapsulate_1__hO__xImage (TrueTypeFontUtil__uget_preResourceImageUtil this) l_image)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -362,7 +363,7 @@
     jret))
 (register TrueTypeFontUtil__m_getFontWidths_2__pSI (Fn [Long Long Long] Long) "TrueTypeFontUtil__m_getFontWidths_2__pSI")
 (defn TrueTypeFontUtil__m_getFontWidths_2__pSI [this p_filename p_fontSize]
-  (let-do [l_filename 0l l_fontSize 0l l_typeface 0l l_paint 0l l_bounds 0l l_index 0l jfirst_N86100 false jret 0l jx 0l]
+  (let-do [l_filename 0l l_fontSize 0l l_typeface 0l l_paint 0l l_bounds 0l l_index 0l jfirst_N86611 false jret 0l jx 0l]
     (set! l_filename p_filename)
     (set! l_fontSize p_fontSize)
     (set! l_typeface (Typeface__sget_DEFAULT))
@@ -373,7 +374,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setTypeface_1__hO l_paint l_typeface))
+        (ignore (jm_setTypeface_1__hO__xTypeface l_paint l_typeface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -402,12 +403,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N86100 true)
+        (set! jfirst_N86611 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N86100)
+            (when (not jfirst_N86611)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N86100 false)
+            (set! jfirst_N86611 false)
             (when (not (jt (jb (Long.< l_index (TrueTypeFontUtil__uget_size this)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -417,7 +418,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_getTextBounds_4__hUIIO l_paint (TrueTypeFontUtil__uget_characterArray this) 0l 1l l_bounds))
+                (ignore (jm_getTextBounds_4__hAIIO l_paint (TrueTypeFontUtil__uget_characterArray this) 0l 1l l_bounds))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

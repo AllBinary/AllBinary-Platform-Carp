@@ -27,7 +27,8 @@
 (defn ZipFileUtil__sset_instance [v]
   (do
     (ignore (ZipFileUtil__clinit))
-    (set! ZipFileUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ZipFileUtil__sv_instance v))
     v))
 (register ZipFileUtil__clinit (Fn [] Long) "ZipFileUtil__clinit")
 (defn ZipFileUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ZipFileUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ZipFileUtil__sv_instance (ZipFileUtil__new_0))
+        (let [jo1 (ZipFileUtil__new_0)] (when (Long.= jexc 0l) (set! ZipFileUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,9 +104,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ZipFileUtil__m_create_2__pSO (Fn [Long Long Long] Long) "ZipFileUtil__m_create_2__pSO")
-(defn ZipFileUtil__m_create_2__pSO [this p_outFilename p_fileBasicArrayList]
-  (let-do [l_outFilename 0l l_fileBasicArrayList 0l l_zipFile 0l l_outputStream 0l l_streamUtil 0l l_stringBuffer 0l l_byteArray 0l l_fileInputStream 0l l_size 0l l_current 0l l_i 0l jfirst_N72468 false l_file 0l l_e 0l jret 0l jx 0l]
+(register ZipFileUtil__m_create_2__pSO__xString_BasicArrayList (Fn [Long Long Long] Long) "ZipFileUtil__m_create_2__pSO__xString_BasicArrayList")
+(defn ZipFileUtil__m_create_2__pSO__xString_BasicArrayList [this p_outFilename p_fileBasicArrayList]
+  (let-do [l_outFilename 0l l_fileBasicArrayList 0l l_zipFile 0l l_outputStream 0l l_streamUtil 0l l_stringBuffer 0l l_byteArray 0l l_fileInputStream 0l l_size 0l l_current 0l l_i 0l jfirst_N72482 false l_file 0l l_e 0l jret 0l jx 0l]
     (set! l_outFilename p_outFilename)
     (set! l_fileBasicArrayList p_fileBasicArrayList)
     (while (Long.= jx 0l)
@@ -126,7 +127,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_outputStream (ZipOutputStream__new_1 (AbFileOutputStream__s_createFromAbFile_1__hO l_zipFile)))
+            (set! l_outputStream (ZipOutputStream__new_1 (AbFileOutputStream__s_createFromAbFile_1__hO__xAbFile l_zipFile)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -154,12 +155,12 @@
           (do
             (set! l_current 0l)
             (set! l_i 0l)
-            (set! jfirst_N72468 true)
+            (set! jfirst_N72482 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N72468)
+                (when (not jfirst_N72482)
                   (set! l_i (ji (Long.+ l_i 1l))))
-                (set! jfirst_N72468 false)
+                (set! jfirst_N72482 false)
                 (when (not (jt (jb (Long.< l_i l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -199,17 +200,17 @@
                           (do
                             (while (Long.= jx 0l)
                               (do
-                                (set! l_fileInputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+                                (let [jo1 (AbFileInputStream__s_createFromAbFile_1__hO__xAbFile l_file)] (when (Long.= jexc 0l) (set! l_fileInputStream jo1)))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l))
                                 (when (Long.= jx 0l)
                                   (do
-                                    (ignore (jm_putNextEntry_1__hO l_outputStream (ZipEntry__new_1 (jm_getPath_0 l_file))))
+                                    (ignore (jm_putNextEntry_1__hO__xZipEntry l_outputStream (ZipEntry__new_1 (jm_getPath_0 l_file))))
                                     (when (not (Long.= jexc 0l))
                                       (set! jx 2l))))
                                 (when (Long.= jx 0l)
                                   (do
-                                    (ignore (jm_get_3__hOOA l_streamUtil l_fileInputStream l_outputStream l_byteArray))
+                                    (ignore (jm_get_3__hOOA__xAbFileInputStream_ZipOutputStream_byteA l_streamUtil l_fileInputStream l_outputStream l_byteArray))
                                     (when (not (Long.= jexc 0l))
                                       (set! jx 2l))))
                                 (when (Long.= jx 0l)
@@ -219,7 +220,7 @@
                                       (set! jx 2l))))
                                 (when (Long.= jx 0l)
                                   (do
-                                    (ignore (jm_close_1__hO l_streamUtil l_fileInputStream))
+                                    (ignore (jm_close_1__hO__xAbFileInputStream l_streamUtil l_fileInputStream))
                                     (when (not (Long.= jexc 0l))
                                       (set! jx 2l))))
                                 (when (Long.= jx 0l)
@@ -242,7 +243,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_close_1__hO l_streamUtil l_outputStream))
+            (ignore (jm_close_1__hO__xZipOutputStream l_streamUtil l_outputStream))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -267,9 +268,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ZipFileUtil__m_unzip_3__pSOS (Fn [Long Long Long Long] Long) "ZipFileUtil__m_unzip_3__pSOS")
-(defn ZipFileUtil__m_unzip_3__pSOS [this p_path p_zipFile p_fileName]
-  (let-do [l_path 0l l_zipFile 0l l_fileName 0l l_buffer 0l l_inputStream 0l l_zipEntry 0l l_stringBuffer 0l l_fileUtil 0l l_entryName 0l l_entryFile 0l l_dataOutputStream 0l jsave_N73424 0l jret 0l jx 0l]
+(register ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String (Fn [Long Long Long Long] Long) "ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String")
+(defn ZipFileUtil__m_unzip_3__pSOS__xString_AbFile_String [this p_path p_zipFile p_fileName]
+  (let-do [l_path 0l l_zipFile 0l l_fileName 0l l_buffer 0l l_inputStream 0l l_zipEntry 0l l_stringBuffer 0l l_fileUtil 0l l_entryName 0l l_entryFile 0l l_dataOutputStream 0l jsave_N73438 0l jfx_3 0l jret 0l jx 0l]
     (set! l_path p_path)
     (set! l_zipFile p_zipFile)
     (set! l_fileName p_fileName)
@@ -283,7 +284,7 @@
         (set! l_inputStream 0l)
         (while (Long.= jx 0l)
           (do
-            (set! l_inputStream (ZipInputStream__new_1 (AbFileInputStream__s_createFromAbFile_1__hO l_zipFile)))
+            (let [jo1 (ZipInputStream__new_1 (AbFileInputStream__s_createFromAbFile_1__hO__xAbFile l_zipFile))] (when (Long.= jexc 0l) (set! l_inputStream jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -299,7 +300,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (while (and (Long.= jx 0l) (jt (jb (not (Long.= (do (set! l_zipEntry (jm_getNextEntry_0 l_inputStream)) l_zipEntry) 0l)))))
+                (while (and (Long.= jx 0l) (jt (jb (not (Long.= (let [jo2 (jm_getNextEntry_0 l_inputStream)] (do (when (Long.= jexc 0l) (set! l_zipEntry jo2)) l_zipEntry)) 0l)))) (Long.= jexc 0l))
                   (do
                     (set! l_entryName (jm_getName_0 l_zipEntry))
                     (when (not (Long.= jexc 0l))
@@ -363,12 +364,12 @@
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
                             (do
-                              (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO (DataOutputStreamFactory__s_getInstance_0) l_entryFile))
+                              (set! l_dataOutputStream (jm_getInstanceForAbFile_1__hO__xAbFile (DataOutputStreamFactory__s_getInstance_0) l_entryFile))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
                             (do
-                              (ignore (jm_write_3__hOOA l_fileUtil l_inputStream l_dataOutputStream l_buffer))
+                              (ignore (jm_write_3__hOOA__xZipInputStream_AbDataOutputStream_byteA l_fileUtil l_inputStream l_dataOutputStream l_buffer))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))))))
                     (when (Long.= jx 0l)
@@ -381,17 +382,20 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (set! jx 2l))))
-        (when (Long.= jx 2l) (set! jx 0l))
-        (set! jsave_N73424 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_inputStream))
-        (when (not (Long.= jexc 0l))
-          (do
-            (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N73424)))))
+        (when (Long.= jx 2l) (set! jx 0l))))
+    (set! jfx_3 jx)
+    (set! jx 0l)
+    (set! jsave_N73438 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xZipInputStream (StreamUtil__s_getInstance_0) l_inputStream))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73438)))
+    (when (Long.= jx 0l) (set! jx jfx_3))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

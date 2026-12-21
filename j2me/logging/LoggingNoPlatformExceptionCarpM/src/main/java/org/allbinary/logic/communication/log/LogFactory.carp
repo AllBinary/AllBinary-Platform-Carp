@@ -26,7 +26,8 @@
 (defn LogFactory__sset_LOG [v]
   (do
     (ignore (LogFactory__clinit))
-    (set! LogFactory__sv_LOG v)
+    (when (Long.= jexc 0l)
+      (set! LogFactory__sv_LOG v))
     v))
 (register LogFactory__clinit (Fn [] Long) "LogFactory__clinit")
 (defn LogFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LogFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LogFactory__sv_LOG (Log__new_4 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))))
+        (let [jo1 (Log__new_4 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))] (when (Long.= jexc 0l) (set! LogFactory__sv_LOG jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

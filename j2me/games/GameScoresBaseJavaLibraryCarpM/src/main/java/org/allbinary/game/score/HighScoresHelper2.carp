@@ -79,8 +79,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register HighScoresHelper2__m_setSelectedHighScores_1__pO (Fn [Long Long] Long) "HighScoresHelper2__m_setSelectedHighScores_1__pO")
-(defn HighScoresHelper2__m_setSelectedHighScores_1__pO [this p_selectedHighScores]
+(register HighScoresHelper2__m_setSelectedHighScores_1__pO__xHighScores (Fn [Long Long] Long) "HighScoresHelper2__m_setSelectedHighScores_1__pO__xHighScores")
+(defn HighScoresHelper2__m_setSelectedHighScores_1__pO__xHighScores [this p_selectedHighScores]
   (let-do [l_selectedHighScores 0l]
     (set! l_selectedHighScores p_selectedHighScores)
     (ignore (HighScoresHelper2__uset_selectedHighScores this l_selectedHighScores))
@@ -95,11 +95,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HighScoresHelper2__m_setHighScoresArray_1__pA (Fn [Long Long] Long) "HighScoresHelper2__m_setHighScoresArray_1__pA")
-(defn HighScoresHelper2__m_setHighScoresArray_1__pA [this p_highScoresArrayP]
+(register HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA (Fn [Long Long] Long) "HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA")
+(defn HighScoresHelper2__m_setHighScoresArray_1__pA__xHighScoresA [this p_highScoresArrayP]
   (let-do [l_highScoresArrayP 0l jret 0l jx 0l]
     (set! l_highScoresArrayP p_highScoresArrayP)
-    (ignore (HighScoresHelperBase__m_setHighScoresArray_1__hA this l_highScoresArrayP))
+    (ignore (HighScoresHelperBase__m_setHighScoresArray_1__hA__xHighScoresA this l_highScoresArrayP))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -154,9 +154,9 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (Long.< (jm_getTotal_0 l_highScores) 1l))) (jt (jb (Long.< l_index (jr_alen (HighScoresHelper2__uget_highScoresArrayP this)))))))))
+        (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (Long.< (jm_getTotal_0 l_highScores) 1l))) (jt (jb (Long.< l_index (jr_alen (HighScoresHelper2__uget_highScoresArrayP this)))))))) (Long.= jexc 0l))
           (do
-            (set! l_highScores (jr_aget (HighScoresHelper2__uget_highScoresArrayP this) (jm_next_0 (HighScoresHelper2__uget_circularIndexUtil this))))
+            (let [jo1 (jr_aget (HighScoresHelper2__uget_highScoresArrayP this) (jm_next_0 (HighScoresHelper2__uget_circularIndexUtil this)))] (when (Long.= jexc 0l) (set! l_highScores jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -168,7 +168,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setSelectedHighScores_1__hO this l_highScores))
+        (ignore (jm_setSelectedHighScores_1__hO__xHighScores this l_highScores))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

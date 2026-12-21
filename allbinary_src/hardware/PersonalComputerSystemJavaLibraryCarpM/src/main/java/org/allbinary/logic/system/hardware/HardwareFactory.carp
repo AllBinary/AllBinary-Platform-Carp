@@ -26,7 +26,8 @@
 (defn HardwareFactory__sset_instance [v]
   (do
     (ignore (HardwareFactory__clinit))
-    (set! HardwareFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! HardwareFactory__sv_instance v))
     v))
 (register HardwareFactory__clinit (Fn [] Long) "HardwareFactory__clinit")
 (defn HardwareFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! HardwareFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! HardwareFactory__sv_instance (HardwareFactory__new_0))
+        (let [jo1 (HardwareFactory__new_0)] (when (Long.= jexc 0l) (set! HardwareFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

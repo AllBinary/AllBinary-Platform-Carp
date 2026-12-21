@@ -12,7 +12,8 @@
 (defn AndroidAPI12KeyFactory__sset_instance12 [v]
   (do
     (ignore (AndroidAPI12KeyFactory__clinit))
-    (set! AndroidAPI12KeyFactory__sv_instance12 v)
+    (when (Long.= jexc 0l)
+      (set! AndroidAPI12KeyFactory__sv_instance12 v))
     v))
 (register AndroidAPI12KeyFactory__clinit (Fn [] Long) "AndroidAPI12KeyFactory__clinit")
 (defn AndroidAPI12KeyFactory__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! AndroidAPI12KeyFactory__sinit 1l)
         (ignore (AndroidAPI9KeyFactory__clinit))
-        (set! AndroidAPI12KeyFactory__sv_instance12 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! AndroidAPI12KeyFactory__sv_instance12 jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

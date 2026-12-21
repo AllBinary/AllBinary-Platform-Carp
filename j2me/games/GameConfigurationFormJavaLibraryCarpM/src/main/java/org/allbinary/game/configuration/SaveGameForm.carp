@@ -27,7 +27,8 @@
 (defn SaveGameForm__sset_FORM [v]
   (do
     (ignore (SaveGameForm__clinit))
-    (set! SaveGameForm__sv_FORM v)
+    (when (Long.= jexc 0l)
+      (set! SaveGameForm__sv_FORM v))
     v))
 (register SaveGameForm__clinit (Fn [] Long) "SaveGameForm__clinit")
 (defn SaveGameForm__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SaveGameForm__sinit 1l)
         (ignore (CommandForm__clinit))
-        (set! SaveGameForm__sv_FORM (CommandForm__s_getNullCommandForm_0))
+        (let [jo1 (CommandForm__s_getNullCommandForm_0)] (when (Long.= jexc 0l) (set! SaveGameForm__sv_FORM jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -126,7 +127,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_initCommands_1__hO this l_commandListener))
+        (ignore (jm_initCommands_1__hO__xCommandListener this l_commandListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -151,8 +152,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register SaveGameForm__m_initCommands_1__pO (Fn [Long Long] Long) "SaveGameForm__m_initCommands_1__pO")
-(defn SaveGameForm__m_initCommands_1__pO [this p_cmdListener]
+(register SaveGameForm__m_initCommands_1__pO__xCommandListener (Fn [Long Long] Long) "SaveGameForm__m_initCommands_1__pO__xCommandListener")
+(defn SaveGameForm__m_initCommands_1__pO__xCommandListener [this p_cmdListener]
   (let-do [l_cmdListener 0l l_gameCommandsFactory 0l jret 0l jx 0l]
     (set! l_cmdListener p_cmdListener)
     (set! l_gameCommandsFactory (GameCommandsFactory__s_getInstance_0))
@@ -183,7 +184,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setCommandListener_1__hO this l_cmdListener))
+        (ignore (jm_setCommandListener_1__hO__xCommandListener this l_cmdListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

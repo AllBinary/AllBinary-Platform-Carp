@@ -26,7 +26,8 @@
 (defn NullOutputStream__sset_NULL_OUTPUT_STREAM [v]
   (do
     (ignore (NullOutputStream__clinit))
-    (set! NullOutputStream__sv_NULL_OUTPUT_STREAM v)
+    (when (Long.= jexc 0l)
+      (set! NullOutputStream__sv_NULL_OUTPUT_STREAM v))
     v))
 (register NullOutputStream__clinit (Fn [] Long) "NullOutputStream__clinit")
 (defn NullOutputStream__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullOutputStream__sinit 1l)
         (ignore (OutputStream__clinit))
-        (set! NullOutputStream__sv_NULL_OUTPUT_STREAM (NullOutputStream__new_0))
+        (let [jo1 (NullOutputStream__new_0)] (when (Long.= jexc 0l) (set! NullOutputStream__sv_NULL_OUTPUT_STREAM jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -79,8 +80,8 @@
   (let-do [l_b 0l]
     (set! l_b p_b)
     0l))
-(register NullOutputStream__m_write_3__pAII (Fn [Long Long Long Long] Long) "NullOutputStream__m_write_3__pAII")
-(defn NullOutputStream__m_write_3__pAII [this p_b p_off p_len]
+(register NullOutputStream__m_write_3__pAII__xbyteA_int_int (Fn [Long Long Long Long] Long) "NullOutputStream__m_write_3__pAII__xbyteA_int_int")
+(defn NullOutputStream__m_write_3__pAII__xbyteA_int_int [this p_b p_off p_len]
   (let-do [l_b 0l l_off 0l l_len 0l]
     (set! l_b p_b)
     (set! l_off p_off)

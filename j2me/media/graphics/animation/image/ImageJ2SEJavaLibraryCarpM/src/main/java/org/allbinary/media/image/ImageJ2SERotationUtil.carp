@@ -27,7 +27,8 @@
 (defn ImageJ2SERotationUtil__sset_instance [v]
   (do
     (ignore (ImageJ2SERotationUtil__clinit))
-    (set! ImageJ2SERotationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageJ2SERotationUtil__sv_instance v))
     v))
 (register ImageJ2SERotationUtil__clinit (Fn [] Long) "ImageJ2SERotationUtil__clinit")
 (defn ImageJ2SERotationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageJ2SERotationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageJ2SERotationUtil__sv_instance (ImageJ2SERotationUtil__new_0))
+        (let [jo1 (ImageJ2SERotationUtil__new_0)] (when (Long.= jexc 0l) (set! ImageJ2SERotationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,20 +112,20 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImageJ2SERotationUtil__m_getRotatedImage_2__pOI (Fn [Long Long Long] Long) "ImageJ2SERotationUtil__m_getRotatedImage_2__pOI")
-(defn ImageJ2SERotationUtil__m_getRotatedImage_2__pOI [this p_bufferedImage p_totalAngle]
+(register ImageJ2SERotationUtil__m_getRotatedImage_2__pOI__xImage_int (Fn [Long Long Long] Long) "ImageJ2SERotationUtil__m_getRotatedImage_2__pOI__xImage_int")
+(defn ImageJ2SERotationUtil__m_getRotatedImage_2__pOI__xImage_int [this p_bufferedImage p_totalAngle]
   (let-do [l_bufferedImage 0l l_totalAngle 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_totalAngle p_totalAngle)
-    (set! jret (jm_getRotatedImageRadians_2__hOD this l_bufferedImage (jd (Double./ (jf (jd (Double.* (jf (ImageJ2SERotationUtil__uget_TWO_PIE this)) (jf (jl2d l_totalAngle))))) (jf (jd 360.0))))))
+    (set! jret (jm_getRotatedImageRadians_2__hOD__xImage_double this l_bufferedImage (jd (Double./ (jf (jd (Double.* (jf (ImageJ2SERotationUtil__uget_TWO_PIE this)) (jf (jl2d l_totalAngle))))) (jf (jd 360.0))))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD (Fn [Long Long Long] Long) "ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD")
-(defn ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD [this p_bufferedImage p_radians]
+(register ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD__xImage_double (Fn [Long Long Long] Long) "ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD__xImage_double")
+(defn ImageJ2SERotationUtil__m_getRotatedImageRadians_2__pOD__xImage_double [this p_bufferedImage p_radians]
   (let-do [l_bufferedImage 0l l_radians 0l l_newBufferedImage 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_radians p_radians)
@@ -142,8 +143,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD (Fn [Long Long Long Long Long] Long) "ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD")
-(defn ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD [this p_bufferedImage p_newBufferedImage p_g p_radians]
+(register ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double (Fn [Long Long Long Long Long] Long) "ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double")
+(defn ImageJ2SERotationUtil__m_drawRotatedImageRadians_4__pOOOD__xImage_BufferedImage_Graphics2D_double [this p_bufferedImage p_newBufferedImage p_g p_radians]
   (let-do [l_bufferedImage 0l l_newBufferedImage 0l l_g 0l l_radians 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newBufferedImage p_newBufferedImage)
@@ -177,8 +178,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageJ2SERotationUtil__m_rotateImage_3__pOOI (Fn [Long Long Long Long] Long) "ImageJ2SERotationUtil__m_rotateImage_3__pOOI")
-(defn ImageJ2SERotationUtil__m_rotateImage_3__pOOI [this p_bufferedImage p_newBufferedImage p_totalAngle]
+(register ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int (Fn [Long Long Long Long] Long) "ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int")
+(defn ImageJ2SERotationUtil__m_rotateImage_3__pOOI__xImage_BufferedImage_int [this p_bufferedImage p_newBufferedImage p_totalAngle]
   (let-do [l_bufferedImage 0l l_newBufferedImage 0l l_totalAngle 0l l_g 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newBufferedImage p_newBufferedImage)
@@ -204,15 +205,15 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_drawRotatedImageRadians_4__hOOOD this l_bufferedImage l_newBufferedImage l_g (jd (Double./ (jf (jd (Double.* (jf (ImageJ2SERotationUtil__uget_TWO_PIE this)) (jf (jl2d l_totalAngle))))) (jf (jd 360.0))))))
+        (set! jret (jm_drawRotatedImageRadians_4__hOOOD__xImage_BufferedImage_Graphics2D_double this l_bufferedImage l_newBufferedImage l_g (jd (Double./ (jf (jd (Double.* (jf (ImageJ2SERotationUtil__uget_TWO_PIE this)) (jf (jl2d l_totalAngle))))) (jf (jd 360.0))))))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI (Fn [Long Long Long Long] Long) "ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI")
-(defn ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI [this p_bufferedImage p_newBufferedImage p_totalAngle]
+(register ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI__xImage_BufferedImage_int (Fn [Long Long Long Long] Long) "ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI__xImage_BufferedImage_int")
+(defn ImageJ2SERotationUtil__m_createRotatedImage_3__pOOI__xImage_BufferedImage_int [this p_bufferedImage p_newBufferedImage p_totalAngle]
   (let-do [l_bufferedImage 0l l_newBufferedImage 0l l_totalAngle 0l l_g 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newBufferedImage p_newBufferedImage)
@@ -224,16 +225,16 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_drawRotatedImageRadians_4__hOOOD this l_bufferedImage l_newBufferedImage l_g (jd (Double./ (jf (jd (Double.* (jf (ImageJ2SERotationUtil__uget_TWO_PIE this)) (jf (jl2d l_totalAngle))))) (jf (jd 360.0))))))
+        (set! jret (jm_drawRotatedImageRadians_4__hOOOD__xImage_BufferedImage_Graphics2D_double this l_bufferedImage l_newBufferedImage l_g (jd (Double./ (jf (jd (Double.* (jf (ImageJ2SERotationUtil__uget_TWO_PIE this)) (jf (jl2d l_totalAngle))))) (jf (jd 360.0))))))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageJ2SERotationUtil__m_getRotatedImages_3__pOII (Fn [Long Long Long Long] Long) "ImageJ2SERotationUtil__m_getRotatedImages_3__pOII")
-(defn ImageJ2SERotationUtil__m_getRotatedImages_3__pOII [this p_bufferedImage p_numberOfFrames p_totalAngle]
-  (let-do [l_bufferedImage 0l l_numberOfFrames 0l l_totalAngle 0l l_bufferedImageArray 0l l_arc 0l l_size 0l l_index 0l jfirst_N72905 false l_radians 0l jret 0l jx 0l]
+(register ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int (Fn [Long Long Long Long] Long) "ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int")
+(defn ImageJ2SERotationUtil__m_getRotatedImages_3__pOII__xImage_int_int [this p_bufferedImage p_numberOfFrames p_totalAngle]
+  (let-do [l_bufferedImage 0l l_numberOfFrames 0l l_totalAngle 0l l_bufferedImageArray 0l l_arc 0l l_size 0l l_index 0l jfirst_N72973 false l_radians 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_numberOfFrames p_numberOfFrames)
     (set! l_totalAngle p_totalAngle)
@@ -247,18 +248,18 @@
         (set! l_arc (jd (Double./ (jf (jd (Double.* (jf (ImageJ2SERotationUtil__uget_TWO_PIE this)) (jf (jl2d l_totalAngle))))) (jf (jd 360.0)))))
         (set! l_size (jr_alen l_bufferedImageArray))
         (set! l_index 0l)
-        (set! jfirst_N72905 true)
+        (set! jfirst_N72973 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72905)
+            (when (not jfirst_N72973)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72905 false)
+            (set! jfirst_N72973 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
                 (set! l_radians (jd (Double.* (jf (jd (Double./ (jf l_arc) (jf (jl2d l_size))))) (jf (jl2d l_index)))))
-                (ignore (jr_aset l_bufferedImageArray l_index (jm_getRotatedImageRadians_2__hOD this l_bufferedImage l_radians)))
+                (ignore (jr_aset l_bufferedImageArray l_index (jm_getRotatedImageRadians_2__hOD__xImage_double this l_bufferedImage l_radians)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -275,16 +276,16 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageJ2SERotationUtil__m_createSpriteImage_1__pA (Fn [Long Long] Long) "ImageJ2SERotationUtil__m_createSpriteImage_1__pA")
-(defn ImageJ2SERotationUtil__m_createSpriteImage_1__pA [this p_bufferedImageArray]
-  (let-do [l_bufferedImageArray 0l l_columns 0l l_rows 0l l_size 0l l_firstBufferedImage 0l l_bufferedImage 0l l_g 0l l_columnIndex 0l l_rowIndex 0l l_nextBufferedImage 0l l_index 0l jfirst_N73792 false jret 0l jx 0l]
+(register ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA (Fn [Long Long] Long) "ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA")
+(defn ImageJ2SERotationUtil__m_createSpriteImage_1__pA__xBufferedImageA [this p_bufferedImageArray]
+  (let-do [l_bufferedImageArray 0l l_columns 0l l_rows 0l l_size 0l l_firstBufferedImage 0l l_bufferedImage 0l l_g 0l l_columnIndex 0l l_rowIndex 0l l_nextBufferedImage 0l l_index 0l jfirst_N73860 false jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_columns 9l)
     (set! l_rows 0l)
     (set! l_size (jr_alen l_bufferedImageArray))
     (when (jt (jb (Long.< l_size l_columns)))
       (set! l_columns l_size))
-    (set! l_rows (jidiv l_size l_columns))
+    (let [jo1 (jidiv l_size l_columns)] (when (Long.= jexc 0l) (set! l_rows jo1)))
     (when (jt (jb (not (Long.= (jirem l_size l_columns) 0l))))
       (set! l_rows (ji (Long.+ l_rows 1l))))
     (set! l_firstBufferedImage (jr_aget l_bufferedImageArray 0l))
@@ -312,12 +313,12 @@
         (set! l_rowIndex 0l)
         (set! l_nextBufferedImage 0l)
         (set! l_index 0l)
-        (set! jfirst_N73792 true)
+        (set! jfirst_N73860 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73792)
+            (when (not jfirst_N73860)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73792 false)
+            (set! jfirst_N73860 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -326,7 +327,7 @@
                   (do
                     (set! l_rowIndex (ji (Long.+ l_rowIndex 1l)))
                     (set! l_columnIndex 0l)))
-                (set! l_nextBufferedImage (jr_aget l_bufferedImageArray l_index))
+                (let [jo2 (jr_aget l_bufferedImageArray l_index)] (when (Long.= jexc 0l) (set! l_nextBufferedImage jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

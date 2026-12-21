@@ -27,7 +27,8 @@
 (defn AbIOSystem__sset_instance [v]
   (do
     (ignore (AbIOSystem__clinit))
-    (set! AbIOSystem__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbIOSystem__sv_instance v))
     v))
 (register AbIOSystem__clinit (Fn [] Long) "AbIOSystem__clinit")
 (defn AbIOSystem__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbIOSystem__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbIOSystem__sv_instance (AbIOSystem__new_0))
+        (let [jo1 (AbIOSystem__new_0)] (when (Long.= jexc 0l) (set! AbIOSystem__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

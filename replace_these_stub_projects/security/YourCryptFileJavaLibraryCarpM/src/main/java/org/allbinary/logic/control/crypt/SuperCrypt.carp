@@ -12,7 +12,8 @@
 (defn SuperCrypt__sset_KEYMAX [v]
   (do
     (ignore (SuperCrypt__clinit))
-    (set! SuperCrypt__sv_KEYMAX v)
+    (when (Long.= jexc 0l)
+      (set! SuperCrypt__sv_KEYMAX v))
     v))
 (register SuperCrypt__clinit (Fn [] Long) "SuperCrypt__clinit")
 (defn SuperCrypt__clinit []

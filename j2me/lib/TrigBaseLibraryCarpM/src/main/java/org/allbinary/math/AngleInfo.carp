@@ -27,7 +27,8 @@
 (defn AngleInfo__sset_ANGLE [v]
   (do
     (ignore (AngleInfo__clinit))
-    (set! AngleInfo__sv_ANGLE v)
+    (when (Long.= jexc 0l)
+      (set! AngleInfo__sv_ANGLE v))
     v))
 (register AngleInfo__clinit (Fn [] Long) "AngleInfo__clinit")
 (defn AngleInfo__clinit []

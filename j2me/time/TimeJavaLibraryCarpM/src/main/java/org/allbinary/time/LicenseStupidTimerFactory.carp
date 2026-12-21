@@ -26,7 +26,8 @@
 (defn LicenseStupidTimerFactory__sset_instance [v]
   (do
     (ignore (LicenseStupidTimerFactory__clinit))
-    (set! LicenseStupidTimerFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LicenseStupidTimerFactory__sv_instance v))
     v))
 (register LicenseStupidTimerFactory__clinit (Fn [] Long) "LicenseStupidTimerFactory__clinit")
 (defn LicenseStupidTimerFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LicenseStupidTimerFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LicenseStupidTimerFactory__sv_instance (StupidTimer__new_0))
+        (let [jo1 (StupidTimer__new_0)] (when (Long.= jexc 0l) (set! LicenseStupidTimerFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

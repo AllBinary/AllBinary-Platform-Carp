@@ -26,7 +26,8 @@
 (defn AllBinaryMediaManager__sset_THIS [v]
   (do
     (ignore (AllBinaryMediaManager__clinit))
-    (set! AllBinaryMediaManager__sv_THIS v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMediaManager__sv_THIS v))
     v))
 (def AllBinaryMediaManager__sv_CREATE_PLAYER 0l)
 (register AllBinaryMediaManager__sget_CREATE_PLAYER (Fn [] Long) "AllBinaryMediaManager__sget_CREATE_PLAYER")
@@ -38,7 +39,8 @@
 (defn AllBinaryMediaManager__sset_CREATE_PLAYER [v]
   (do
     (ignore (AllBinaryMediaManager__clinit))
-    (set! AllBinaryMediaManager__sv_CREATE_PLAYER v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMediaManager__sv_CREATE_PLAYER v))
     v))
 (register AllBinaryMediaManager__clinit (Fn [] Long) "AllBinaryMediaManager__clinit")
 (defn AllBinaryMediaManager__clinit []
@@ -193,9 +195,9 @@
   (let-do [l_resource 0l l_inputStream 0l l_bufferedInputStream 0l l_e 0l l_logUtil 0l l_commonString 0l jret 0l jx 0l]
     (ignore (AllBinaryMediaManager__clinit))
     (set! l_resource p_resource)
-    (if (jt (jm_startsWith_1__hS l_resource (Manager__sget_TONE_DEVICE_LOCATOR)))
+    (if (jt (jb (and (jt (jb (and (jt (jb (not (Long.= l_resource 0l)))) (jt (jb (not (Long.= (Manager__sget_TONE_DEVICE_LOCATOR) 0l))))))) (jt (jm_startsWith_1__hS l_resource (Manager__sget_TONE_DEVICE_LOCATOR))))))
       (do
-        (set! jret (AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS (ByteArrayInputStream__new_1 (jgetf_NULL_BYTE_ARRAY (NullUtil__s_getInstance_0))) (jm_getName_0 (jgetf_MIME_AUDIO_TONE (AudioContentTypeDataFactory__s_getInstance_0)))))
+        (set! jret (AllBinaryMediaManager__s_createPlayerFromInputStream_2__hOS__xByteArrayInputStream_String (ByteArrayInputStream__new_1 (jgetf_NULL_BYTE_ARRAY (NullUtil__s_getInstance_0))) (jm_getName_0 (jgetf_MIME_AUDIO_TONE (AudioContentTypeDataFactory__s_getInstance_0)))))
         (set! jx 1l))
       (if (jt (jm_isFeature_1__hU (Features__s_getInstance_0) (jgetf_SOUND (GameFeatureFactory__s_getInstance_0))))
         (do

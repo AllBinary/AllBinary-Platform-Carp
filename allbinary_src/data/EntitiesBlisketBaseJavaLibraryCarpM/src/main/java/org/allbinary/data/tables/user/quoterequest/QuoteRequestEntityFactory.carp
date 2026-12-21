@@ -27,7 +27,8 @@
 (defn QuoteRequestEntityFactory__sset_instance [v]
   (do
     (ignore (QuoteRequestEntityFactory__clinit))
-    (set! QuoteRequestEntityFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! QuoteRequestEntityFactory__sv_instance v))
     v))
 (register QuoteRequestEntityFactory__clinit (Fn [] Long) "QuoteRequestEntityFactory__clinit")
 (defn QuoteRequestEntityFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! QuoteRequestEntityFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! QuoteRequestEntityFactory__sv_instance (QuoteRequestEntityFactory__new_0))
+        (let [jo1 (QuoteRequestEntityFactory__new_0)] (when (Long.= jexc 0l) (set! QuoteRequestEntityFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

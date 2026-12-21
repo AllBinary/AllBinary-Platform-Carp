@@ -27,7 +27,8 @@
 (defn GitProcessHelper__sset_instance [v]
   (do
     (ignore (GitProcessHelper__clinit))
-    (set! GitProcessHelper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GitProcessHelper__sv_instance v))
     v))
 (register GitProcessHelper__clinit (Fn [] Long) "GitProcessHelper__clinit")
 (defn GitProcessHelper__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GitProcessHelper__sinit 1l)
         (ignore (Object__clinit))
-        (set! GitProcessHelper__sv_instance (GitProcessHelper__new_0))
+        (let [jo1 (GitProcessHelper__new_0)] (when (Long.= jexc 0l) (set! GitProcessHelper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -133,7 +134,7 @@
     jret))
 (register GitProcessHelper__m_trackedFiles_3__pSSS (Fn [Long Long Long Long] Long) "GitProcessHelper__m_trackedFiles_3__pSSS")
 (defn GitProcessHelper__m_trackedFiles_3__pSSS [this p_rootAsString p_pathspec p_suffix]
-  (let-do [l_rootAsString 0l l_pathspec 0l l_suffix 0l l_process 0l l_output 0l l_exitCode 0l l_files 0l l_start 0l l_relativePath 0l l_index 0l jfirst_N78428 false jret 0l jx 0l]
+  (let-do [l_rootAsString 0l l_pathspec 0l l_suffix 0l l_process 0l l_output 0l l_exitCode 0l l_files 0l l_start 0l l_relativePath 0l l_index 0l jfirst_N78450 false jret 0l jx 0l]
     (set! l_rootAsString p_rootAsString)
     (set! l_pathspec p_pathspec)
     (set! l_suffix p_suffix)
@@ -176,18 +177,18 @@
         (set! l_start 0l)
         (set! l_relativePath 0l)
         (set! l_index 0l)
-        (set! jfirst_N78428 true)
+        (set! jfirst_N78450 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N78428)
+            (when (not jfirst_N78450)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N78428 false)
+            (set! jfirst_N78450 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_output)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= (jr_aget l_output l_index) 0l)))
                 (do
-                  (set! l_relativePath (jr_newString1 l_output))
+                  (let [jo1 (jr_newString1 l_output)] (when (Long.= jexc 0l) (set! l_relativePath jo1)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -212,13 +213,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GitProcessHelper__m_isTracked_1__pO (Fn [Long Long] Long) "GitProcessHelper__m_isTracked_1__pO")
-(defn GitProcessHelper__m_isTracked_1__pO [this p_file]
+(register GitProcessHelper__m_isTracked_1__pO__xAbFile (Fn [Long Long] Long) "GitProcessHelper__m_isTracked_1__pO__xAbFile")
+(defn GitProcessHelper__m_isTracked_1__pO__xAbFile [this p_file]
   (let-do [l_file 0l l_nativeFile 0l l_parentFile 0l l_process 0l l_e 0l jret 0l jx 0l]
     (set! l_file p_file)
     (while (Long.= jx 0l)
       (do
-        (set! l_nativeFile (AbFileNativeUtil__s_get_1__hO l_file))
+        (set! l_nativeFile (AbFileNativeUtil__s_get_1__hO__xAbFile l_file))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)

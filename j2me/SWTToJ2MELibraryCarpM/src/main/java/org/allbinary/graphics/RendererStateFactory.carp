@@ -27,7 +27,8 @@
 (defn RendererStateFactory__sset_instance [v]
   (do
     (ignore (RendererStateFactory__clinit))
-    (set! RendererStateFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! RendererStateFactory__sv_instance v))
     v))
 (register RendererStateFactory__clinit (Fn [] Long) "RendererStateFactory__clinit")
 (defn RendererStateFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! RendererStateFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! RendererStateFactory__sv_instance (RendererStateFactory__new_0))
+        (let [jo1 (RendererStateFactory__new_0)] (when (Long.= jexc 0l) (set! RendererStateFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

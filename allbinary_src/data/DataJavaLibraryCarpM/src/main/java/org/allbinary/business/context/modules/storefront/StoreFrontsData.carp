@@ -27,7 +27,8 @@
 (defn StoreFrontsData__sset_instance [v]
   (do
     (ignore (StoreFrontsData__clinit))
-    (set! StoreFrontsData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StoreFrontsData__sv_instance v))
     v))
 (register StoreFrontsData__clinit (Fn [] Long) "StoreFrontsData__clinit")
 (defn StoreFrontsData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StoreFrontsData__sinit 1l)
         (ignore (Object__clinit))
-        (set! StoreFrontsData__sv_instance (StoreFrontsData__new_0))
+        (let [jo1 (StoreFrontsData__new_0)] (when (Long.= jexc 0l) (set! StoreFrontsData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -117,7 +117,7 @@
 (register Order__m_isIdValid_0 (Fn [Long] Long) "Order__m_isIdValid_0")
 (defn Order__m_isIdValid_0 [this]
   (let-do [jret 0l jx 0l]
-    (when (jt (jb (or (jt (jb (or (jt (jb (or (jt (jb (Long.= (jm_getId_0 this) 0l))) (jt (jb (Long.= (jm_compareTo_1__hS (jm_getId_0 this) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))) 0l)))))) (jt (jb (Long.> (jm_length_0 (jm_getId_0 this)) (OrderHistoryData__sget_MAXIDLEN))))))) (jt (jnot (jm_isNumber_1__hO (StringValidationUtil__s_getInstance_0) (jm_getId_0 this)))))))
+    (when (jt (jb (or (jt (jb (or (jt (jb (or (jt (jb (Long.= (jm_getId_0 this) 0l))) (jt (jb (Long.= (jm_compareTo_1__hS (jm_getId_0 this) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))) 0l)))))) (jt (jb (Long.> (jm_length_0 (jm_getId_0 this)) (OrderHistoryData__sget_MAXIDLEN))))))) (jt (jnot (jm_isNumber_1__hS (StringValidationUtil__s_getInstance_0) (jm_getId_0 this)))))))
       (do
         (set! jret 0l)
         (set! jx 1l)))
@@ -149,7 +149,7 @@
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
-      (when (jt (jb (or (jt (jb (or (jt (jb (or (jt (jb (Long.= (jm_getId_0 this) 0l))) (jt (jb (Long.= (jm_compareTo_1__hS (jm_getId_0 this) l_EMPTY_STRING) 0l)))))) (jt (jb (Long.> (jm_length_0 (jm_getId_0 this)) (OrderHistoryData__sget_MAXIDLEN))))))) (jt (jnot (jm_isNumber_1__hO (StringValidationUtil__s_getInstance_0) (jm_getId_0 this)))))))
+      (when (jt (jb (or (jt (jb (or (jt (jb (or (jt (jb (Long.= (jm_getId_0 this) 0l))) (jt (jb (Long.= (jm_compareTo_1__hS (jm_getId_0 this) l_EMPTY_STRING) 0l)))))) (jt (jb (Long.> (jm_length_0 (jm_getId_0 this)) (OrderHistoryData__sget_MAXIDLEN))))))) (jt (jnot (jm_isNumber_1__hS (StringValidationUtil__s_getInstance_0) (jm_getId_0 this)))))))
         (do
           (set! jret (jr_concat (jr_concat (jr_str "Please enter a valid order Id < ") (jr_strOfLong (OrderHistoryData__sget_MAXIDLEN))) (jr_str " digits in length.<br>")))
           (set! jx 1l))))
@@ -338,8 +338,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Order__m_emailOrder_3__pSSO (Fn [Long Long Long Long] Long) "Order__m_emailOrder_3__pSSO")
-(defn Order__m_emailOrder_3__pSSO [this p_userName p_paymentMethod p_storeFrontInterface]
+(register Order__m_emailOrder_3__pSSO__xString_String_StoreFrontInterface (Fn [Long Long Long Long] Long) "Order__m_emailOrder_3__pSSO__xString_String_StoreFrontInterface")
+(defn Order__m_emailOrder_3__pSSO__xString_String_StoreFrontInterface [this p_userName p_paymentMethod p_storeFrontInterface]
   (let-do [l_userName 0l l_paymentMethod 0l l_storeFrontInterface 0l jret 0l jx 0l]
     (set! l_userName p_userName)
     (set! l_paymentMethod p_paymentMethod)
@@ -431,9 +431,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Order__m_toXmlNode_1__pO (Fn [Long Long] Long) "Order__m_toXmlNode_1__pO")
-(defn Order__m_toXmlNode_1__pO [this p_document]
-  (let-do [l_document 0l l_hashMap 0l l_keySet 0l l_keyArray 0l l_size 0l l_node 0l l_i 0l jfirst_N73811 false l_name 0l l_value 0l jret 0l jx 0l]
+(register Order__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "Order__m_toXmlNode_1__pO__xDocument")
+(defn Order__m_toXmlNode_1__pO__xDocument [this p_document]
+  (let-do [l_document 0l l_hashMap 0l l_keySet 0l l_keyArray 0l l_size 0l l_node 0l l_i 0l jfirst_N75123 false l_name 0l l_value 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! l_hashMap (jm_toHashMapOrder_0 this))
     (when (not (Long.= jexc 0l))
@@ -465,12 +465,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_i 0l)
-        (set! jfirst_N73811 true)
+        (set! jfirst_N75123 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73811)
+            (when (not jfirst_N75123)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N73811 false)
+            (set! jfirst_N75123 false)
             (when (not (jt (jb (Long.< l_i l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -485,12 +485,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_value (jm_getNonNull_1__hS (StringUtil__s_getInstance_0) l_value))
+                (let [jo1 (jm_getNonNull_1__hS (StringUtil__s_getInstance_0) l_value)] (when (Long.= jexc 0l) (set! l_value jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_appendChild_1__hU l_node (ModDomHelper__s_createNameValueNodes_3__hOSS l_document l_name l_value)))
+                (ignore (jm_appendChild_1__hU l_node (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document l_name l_value)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

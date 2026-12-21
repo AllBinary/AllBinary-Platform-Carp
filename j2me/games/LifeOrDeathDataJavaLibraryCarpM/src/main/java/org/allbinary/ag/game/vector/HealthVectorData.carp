@@ -26,7 +26,8 @@
 (defn HealthVectorData__sset_points [v]
   (do
     (ignore (HealthVectorData__clinit))
-    (set! HealthVectorData__sv_points v)
+    (when (Long.= jexc 0l)
+      (set! HealthVectorData__sv_points v))
     v))
 (register HealthVectorData__clinit (Fn [] Long) "HealthVectorData__clinit")
 (defn HealthVectorData__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! HealthVectorData__sinit 1l)
         (ignore (Object__clinit))
-        (set! HealthVectorData__sv_points (let-do [ja23 (jr_newArray 1l)]
+        (let [jo24 (let-do [ja23 (jr_newArray 1l)]
           (ignore (jr_aput ja23 0l (let-do [ja22 (jr_newArray 21l)]
           (ignore (jr_aput ja22 0l (let-do [ja1 (jr_newArray 2l)]
           (ignore (jr_aput ja1 0l 2l))
@@ -126,7 +127,7 @@
           (ignore (jr_aput ja21 1l 1000l))
           ja21)))
           ja22)))
-          ja23))
+          ja23)] (when (Long.= jexc 0l) (set! HealthVectorData__sv_points jo24)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

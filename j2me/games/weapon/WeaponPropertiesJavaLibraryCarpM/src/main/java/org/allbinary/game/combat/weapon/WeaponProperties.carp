@@ -27,7 +27,8 @@
 (defn WeaponProperties__sset_NULL_WEAPON_PROPERTIES [v]
   (do
     (ignore (WeaponProperties__clinit))
-    (set! WeaponProperties__sv_NULL_WEAPON_PROPERTIES v)
+    (when (Long.= jexc 0l)
+      (set! WeaponProperties__sv_NULL_WEAPON_PROPERTIES v))
     v))
 (def WeaponProperties__sv_messageSent 0l)
 (register WeaponProperties__sget_messageSent (Fn [] Long) "WeaponProperties__sget_messageSent")
@@ -39,7 +40,8 @@
 (defn WeaponProperties__sset_messageSent [v]
   (do
     (ignore (WeaponProperties__clinit))
-    (set! WeaponProperties__sv_messageSent v)
+    (when (Long.= jexc 0l)
+      (set! WeaponProperties__sv_messageSent v))
     v))
 (def WeaponProperties__sv_DAMAGE 0l)
 (register WeaponProperties__sget_DAMAGE (Fn [] Long) "WeaponProperties__sget_DAMAGE")
@@ -51,7 +53,8 @@
 (defn WeaponProperties__sset_DAMAGE [v]
   (do
     (ignore (WeaponProperties__clinit))
-    (set! WeaponProperties__sv_DAMAGE v)
+    (when (Long.= jexc 0l)
+      (set! WeaponProperties__sv_DAMAGE v))
     v))
 (def WeaponProperties__sv_RANGE 0l)
 (register WeaponProperties__sget_RANGE (Fn [] Long) "WeaponProperties__sget_RANGE")
@@ -63,7 +66,8 @@
 (defn WeaponProperties__sset_RANGE [v]
   (do
     (ignore (WeaponProperties__clinit))
-    (set! WeaponProperties__sv_RANGE v)
+    (when (Long.= jexc 0l)
+      (set! WeaponProperties__sv_RANGE v))
     v))
 (def WeaponProperties__sv_RELOAD 0l)
 (register WeaponProperties__sget_RELOAD (Fn [] Long) "WeaponProperties__sget_RELOAD")
@@ -75,7 +79,8 @@
 (defn WeaponProperties__sset_RELOAD [v]
   (do
     (ignore (WeaponProperties__clinit))
-    (set! WeaponProperties__sv_RELOAD v)
+    (when (Long.= jexc 0l)
+      (set! WeaponProperties__sv_RELOAD v))
     v))
 (register WeaponProperties__clinit (Fn [] Long) "WeaponProperties__clinit")
 (defn WeaponProperties__clinit []
@@ -88,7 +93,7 @@
       (do
         (set! WeaponProperties__sinit 1l)
         (ignore (SimpleWeaponProperties__clinit))
-        (set! WeaponProperties__sv_NULL_WEAPON_PROPERTIES (WeaponProperties__new_5 0l 0l 0l 0l (jr_i16 0l)))
+        (let [jo1 (WeaponProperties__new_5 0l 0l 0l 0l (jr_i16 0l))] (when (Long.= jexc 0l) (set! WeaponProperties__sv_NULL_WEAPON_PROPERTIES jo1)))
         (set! WeaponProperties__sv_messageSent 0l)
         (set! WeaponProperties__sv_DAMAGE (jr_str "Damage: "))
         (set! WeaponProperties__sv_RANGE (jr_str "Range: "))
@@ -186,7 +191,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setSpeed_1__hO this (BasicDecimal__new_1 l_speed)))
+        (ignore (jm_setSpeed_1__hO__xBasicDecimal this (BasicDecimal__new_1 l_speed)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -276,8 +281,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WeaponProperties__m_setSpeed_1__pO (Fn [Long Long] Long) "WeaponProperties__m_setSpeed_1__pO")
-(defn WeaponProperties__m_setSpeed_1__pO [this p_speed]
+(register WeaponProperties__m_setSpeed_1__pO__xBasicDecimal (Fn [Long Long] Long) "WeaponProperties__m_setSpeed_1__pO__xBasicDecimal")
+(defn WeaponProperties__m_setSpeed_1__pO__xBasicDecimal [this p_speed]
   (let-do [l_speed 0l]
     (set! l_speed p_speed)
     (ignore (WeaponProperties__uset_speed this l_speed))

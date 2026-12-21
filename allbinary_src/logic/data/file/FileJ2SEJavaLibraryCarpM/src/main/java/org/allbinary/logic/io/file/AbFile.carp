@@ -27,7 +27,8 @@
 (defn AbFile__sset_NULL_FILE [v]
   (do
     (ignore (AbFile__clinit))
-    (set! AbFile__sv_NULL_FILE v)
+    (when (Long.= jexc 0l)
+      (set! AbFile__sv_NULL_FILE v))
     v))
 (register AbFile__clinit (Fn [] Long) "AbFile__clinit")
 (defn AbFile__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbFile__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbFile__sv_NULL_FILE (AbFile__s_createAbFileFromRawPath_1__hS (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (let [jo1 (AbFile__s_createAbFileFromRawPath_1__hS (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))] (when (Long.= jexc 0l) (set! AbFile__sv_NULL_FILE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -373,11 +374,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFile__m_listWithFilter_1__pO (Fn [Long Long] Long) "AbFile__m_listWithFilter_1__pO")
-(defn AbFile__m_listWithFilter_1__pO [this p_filter]
+(register AbFile__m_listWithFilter_1__pO__xFilenameFilter (Fn [Long Long] Long) "AbFile__m_listWithFilter_1__pO__xFilenameFilter")
+(defn AbFile__m_listWithFilter_1__pO__xFilenameFilter [this p_filter]
   (let-do [l_filter 0l jret 0l jx 0l]
     (set! l_filter p_filter)
-    (set! jret (jm_list_1__hO (AbFile__uget_file this) l_filter))
+    (set! jret (jm_list_1__hO__xFilenameFilter (AbFile__uget_file this) l_filter))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -394,22 +395,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFile__m_listFilesFileNameFilter_1__pO (Fn [Long Long] Long) "AbFile__m_listFilesFileNameFilter_1__pO")
-(defn AbFile__m_listFilesFileNameFilter_1__pO [this p_filter]
+(register AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter (Fn [Long Long] Long) "AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter")
+(defn AbFile__m_listFilesFileNameFilter_1__pO__xFilenameFilter [this p_filter]
   (let-do [l_filter 0l jret 0l jx 0l]
     (set! l_filter p_filter)
-    (set! jret (jm_listFiles_1__hO (AbFile__uget_file this) l_filter))
+    (set! jret (jm_listFiles_1__hO__xFilenameFilter (AbFile__uget_file this) l_filter))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFile__m_listFilesFileFilter_1__pO (Fn [Long Long] Long) "AbFile__m_listFilesFileFilter_1__pO")
-(defn AbFile__m_listFilesFileFilter_1__pO [this p_filter]
+(register AbFile__m_listFilesFileFilter_1__pO__xFileFilter (Fn [Long Long] Long) "AbFile__m_listFilesFileFilter_1__pO__xFileFilter")
+(defn AbFile__m_listFilesFileFilter_1__pO__xFileFilter [this p_filter]
   (let-do [l_filter 0l jret 0l jx 0l]
     (set! l_filter p_filter)
-    (set! jret (jm_listFiles_1__hO (AbFile__uget_file this) l_filter))
+    (set! jret (jm_listFiles_1__hO__xFileFilter (AbFile__uget_file this) l_filter))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -436,8 +437,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFile__m_renameTo_1__pO (Fn [Long Long] Long) "AbFile__m_renameTo_1__pO")
-(defn AbFile__m_renameTo_1__pO [this p_dest]
+(register AbFile__m_renameTo_1__pO__xAbFile (Fn [Long Long] Long) "AbFile__m_renameTo_1__pO__xAbFile")
+(defn AbFile__m_renameTo_1__pO__xAbFile [this p_dest]
   (let-do [l_dest 0l jret 0l jx 0l]
     (set! l_dest p_dest)
     (set! jret (jm_renameTo_1__hO (AbFile__uget_file this) (jm_getFile_0 l_dest)))
@@ -577,19 +578,19 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFile__m_compareTo_1__pO (Fn [Long Long] Long) "AbFile__m_compareTo_1__pO")
-(defn AbFile__m_compareTo_1__pO [this p_pathname]
+(register AbFile__m_compareTo_1__pO__xFile (Fn [Long Long] Long) "AbFile__m_compareTo_1__pO__xFile")
+(defn AbFile__m_compareTo_1__pO__xFile [this p_pathname]
   (let-do [l_pathname 0l jret 0l jx 0l]
     (set! l_pathname p_pathname)
-    (set! jret (jm_compareTo_1__hO (AbFile__uget_file this) l_pathname))
+    (set! jret (jm_compareTo_1__hO__xFile (AbFile__uget_file this) l_pathname))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbFile__m_equals_1__pO (Fn [Long Long] Long) "AbFile__m_equals_1__pO")
-(defn AbFile__m_equals_1__pO [this p_obj]
+(register AbFile__m_equals_1__pO__xAny (Fn [Long Long] Long) "AbFile__m_equals_1__pO__xAny")
+(defn AbFile__m_equals_1__pO__xAny [this p_obj]
   (let-do [l_obj 0l jret 0l jx 0l]
     (set! l_obj p_obj)
     (set! jret (jm_equalsNotstring_2__hOO (TsUtil__s_getInstance_0) (AbFile__uget_file this) l_obj))

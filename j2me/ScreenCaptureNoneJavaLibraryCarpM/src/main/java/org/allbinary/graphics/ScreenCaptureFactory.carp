@@ -26,7 +26,8 @@
 (defn ScreenCaptureFactory__sset_instance [v]
   (do
     (ignore (ScreenCaptureFactory__clinit))
-    (set! ScreenCaptureFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ScreenCaptureFactory__sv_instance v))
     v))
 (register ScreenCaptureFactory__clinit (Fn [] Long) "ScreenCaptureFactory__clinit")
 (defn ScreenCaptureFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ScreenCaptureFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ScreenCaptureFactory__sv_instance (ScreenCaptureNoneFactory__s_getInstance_0))
+        (let [jo1 (ScreenCaptureNoneFactory__s_getInstance_0)] (when (Long.= jexc 0l) (set! ScreenCaptureFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn PrimaryWaypointHelper__sset_instance [v]
   (do
     (ignore (PrimaryWaypointHelper__clinit))
-    (set! PrimaryWaypointHelper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PrimaryWaypointHelper__sv_instance v))
     v))
 (register PrimaryWaypointHelper__clinit (Fn [] Long) "PrimaryWaypointHelper__clinit")
 (defn PrimaryWaypointHelper__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PrimaryWaypointHelper__sinit 1l)
         (ignore (Object__clinit))
-        (set! PrimaryWaypointHelper__sv_instance (PrimaryWaypointHelper__new_0))
+        (let [jo1 (PrimaryWaypointHelper__new_0)] (when (Long.= jexc 0l) (set! PrimaryWaypointHelper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -107,8 +108,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PrimaryWaypointHelper__m_setWaypointLayer_1__pO (Fn [Long Long] Long) "PrimaryWaypointHelper__m_setWaypointLayer_1__pO")
-(defn PrimaryWaypointHelper__m_setWaypointLayer_1__pO [this p_waypointLayer]
+(register PrimaryWaypointHelper__m_setWaypointLayer_1__pO__xWaypointLayer (Fn [Long Long] Long) "PrimaryWaypointHelper__m_setWaypointLayer_1__pO__xWaypointLayer")
+(defn PrimaryWaypointHelper__m_setWaypointLayer_1__pO__xWaypointLayer [this p_waypointLayer]
   (let-do [l_waypointLayer 0l]
     (set! l_waypointLayer p_waypointLayer)
     (ignore (PrimaryWaypointHelper__uset_waypointLayer this l_waypointLayer))

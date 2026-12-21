@@ -27,7 +27,8 @@
 (defn OpenGLConfiguration__sset_instance [v]
   (do
     (ignore (OpenGLConfiguration__clinit))
-    (set! OpenGLConfiguration__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLConfiguration__sv_instance v))
     v))
 (register OpenGLConfiguration__clinit (Fn [] Long) "OpenGLConfiguration__clinit")
 (defn OpenGLConfiguration__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OpenGLConfiguration__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLConfiguration__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! OpenGLConfiguration__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -389,7 +390,7 @@
     jret))
 (register OpenGLConfiguration__m_write_0 (Fn [Long] Long) "OpenGLConfiguration__m_write_0")
 (defn OpenGLConfiguration__m_write_0 [this]
-  (let-do [l_closeable 0l l_fileInputStreamFactory 0l l_fileOutputStream 0l l_dataOutputStream 0l l_e 0l jsave_N75077 0l jret 0l jx 0l]
+  (let-do [l_closeable 0l l_fileInputStreamFactory 0l l_fileOutputStream 0l l_dataOutputStream 0l l_e 0l jsave_N75211 0l jfx_1 0l jret 0l jx 0l]
     (set! l_closeable (NullCloseable__sget_NULL_CLOSEABLE))
     (while (Long.= jx 0l)
       (do
@@ -460,18 +461,19 @@
           (do
             (set! jret 0l)
             (set! jx 1l)))))
-    (when (Long.= jx 0l)
+    (set! jfx_1 jx)
+    (set! jx 0l)
+    (set! jsave_N75211 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xCloseable (StreamUtil__s_getInstance_0) l_closeable))
+    (when (not (Long.= jexc 0l))
       (do
-        (set! jsave_N75077 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_closeable))
-        (when (not (Long.= jexc 0l))
-          (do
-            (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N75077)))))
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N75211)))
+    (when (Long.= jx 0l) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -602,8 +604,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLConfiguration__m_update_2__pOZ (Fn [Long Long Long] Long) "OpenGLConfiguration__m_update_2__pOZ")
-(defn OpenGLConfiguration__m_update_2__pOZ [this p_gameFeature p_colorLocked]
+(register OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean (Fn [Long Long Long] Long) "OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean")
+(defn OpenGLConfiguration__m_update_2__pOZ__xFeature_boolean [this p_gameFeature p_colorLocked]
   (let-do [l_gameFeature 0l l_colorLocked 0l l_features 0l l_openGLFeatureFactory 0l l_modified 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
     (set! l_colorLocked p_colorLocked)
@@ -623,7 +625,7 @@
       (do
         (set! l_modified 0l)
         (when (jt (jb (Long.= l_gameFeature (jgetf_OPENGL l_openGLFeatureFactory))))
-          (if (jt (jm_isFeature_1__hO l_features l_gameFeature))
+          (if (jt (jm_isFeature_1__hO__xFeature l_features l_gameFeature))
             (when (jt (jnot (jm_isOpenGL_0 this)))
               (do
                 (ignore (jm_setOpenGL_1__hZ this 1l))
@@ -644,10 +646,10 @@
                   (set! l_modified 1l))))))))
     (when (Long.= jx 0l)
       (when (jt (jb (or (jt (jb (Long.= l_gameFeature (jgetf_OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS l_openGLFeatureFactory)))) (jt (jb (Long.= l_gameFeature (jgetf_OPENGL_AS_GAME_THREAD l_openGLFeatureFactory)))))))
-        (when (jt (jm_isFeature_1__hO l_features l_gameFeature))
+        (when (jt (jm_isFeature_1__hO__xFeature l_features l_gameFeature))
           (when (jt (jb (not (Long.= l_gameFeature (jm_getType_0 this)))))
             (do
-              (ignore (jm_setType_1__hO this l_gameFeature))
+              (ignore (jm_setType_1__hO__xOpenGLFeature this l_gameFeature))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -656,10 +658,10 @@
                 (set! l_modified 1l)))))))
     (when (Long.= jx 0l)
       (when (jt (jb (or (jt (jb (or (jt (jb (Long.= l_gameFeature (jgetf_IMAGE_COLOR_DEPTH_4444 l_openGLFeatureFactory)))) (jt (jb (Long.= l_gameFeature (jgetf_IMAGE_COLOR_DEPTH_565 l_openGLFeatureFactory))))))) (jt (jb (Long.= l_gameFeature (jgetf_IMAGE_COLOR_DEPTH_8888 l_openGLFeatureFactory)))))))
-        (when (jt (jm_isFeature_1__hO l_features l_gameFeature))
+        (when (jt (jm_isFeature_1__hO__xFeature l_features l_gameFeature))
           (when (jt (jb (not (Long.= (jm_getImageColor_0 this) l_gameFeature))))
             (do
-              (ignore (jm_setImageColor_1__hO this l_gameFeature))
+              (ignore (jm_setImageColor_1__hO__xOpenGLFeature this l_gameFeature))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -691,10 +693,10 @@
                 (set! l_modified 1l)))))))
     (when (Long.= jx 0l)
       (when (jt (jb (or (jt (jb (or (jt (jb (Long.= l_gameFeature (jgetf_OPENGL_COLOR_DEPTH_4444 l_openGLFeatureFactory)))) (jt (jb (Long.= l_gameFeature (jgetf_OPENGL_COLOR_DEPTH_565 l_openGLFeatureFactory))))))) (jt (jb (Long.= l_gameFeature (jgetf_OPENGL_COLOR_DEPTH_8888 l_openGLFeatureFactory)))))))
-        (when (jt (jm_isFeature_1__hO l_features l_gameFeature))
+        (when (jt (jm_isFeature_1__hO__xFeature l_features l_gameFeature))
           (when (jt (jb (not (Long.= (jm_getColor_0 this) l_gameFeature))))
             (do
-              (ignore (jm_setColor_1__hO this l_gameFeature))
+              (ignore (jm_setColor_1__hO__xOpenGLFeature this l_gameFeature))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -704,9 +706,9 @@
     (when (Long.= jx 0l)
       (when (jt (jb (or (jt (jb (Long.= l_gameFeature (jgetf_OPENGL_AUTO_SELECT l_openGLFeatureFactory)))) (jt (jb (Long.= l_gameFeature (jgetf_OPENGL_MINIMUM l_openGLFeatureFactory)))))))
         (do
-          (when (jt (jm_isFeature_1__hO l_features l_gameFeature))
+          (when (jt (jm_isFeature_1__hO__xFeature l_features l_gameFeature))
             (do
-              (ignore (jm_setVersionSelector_1__hO this l_gameFeature))
+              (ignore (jm_setVersionSelector_1__hO__xOpenGLFeature this l_gameFeature))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -742,8 +744,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLConfiguration__m_setImageColor_1__pO (Fn [Long Long] Long) "OpenGLConfiguration__m_setImageColor_1__pO")
-(defn OpenGLConfiguration__m_setImageColor_1__pO [this p_imageColor]
+(register OpenGLConfiguration__m_setImageColor_1__pO__xOpenGLFeature (Fn [Long Long] Long) "OpenGLConfiguration__m_setImageColor_1__pO__xOpenGLFeature")
+(defn OpenGLConfiguration__m_setImageColor_1__pO__xOpenGLFeature [this p_imageColor]
   (let-do [l_imageColor 0l]
     (set! l_imageColor p_imageColor)
     (ignore (OpenGLConfiguration__uset_imageColor this l_imageColor))
@@ -758,8 +760,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLConfiguration__m_setColor_1__pO (Fn [Long Long] Long) "OpenGLConfiguration__m_setColor_1__pO")
-(defn OpenGLConfiguration__m_setColor_1__pO [this p_color]
+(register OpenGLConfiguration__m_setColor_1__pO__xOpenGLFeature (Fn [Long Long] Long) "OpenGLConfiguration__m_setColor_1__pO__xOpenGLFeature")
+(defn OpenGLConfiguration__m_setColor_1__pO__xOpenGLFeature [this p_color]
   (let-do [l_color 0l]
     (set! l_color p_color)
     (ignore (OpenGLConfiguration__uset_color this l_color))
@@ -774,8 +776,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLConfiguration__m_setVersionSelector_1__pO (Fn [Long Long] Long) "OpenGLConfiguration__m_setVersionSelector_1__pO")
-(defn OpenGLConfiguration__m_setVersionSelector_1__pO [this p_versionSelector]
+(register OpenGLConfiguration__m_setVersionSelector_1__pO__xOpenGLFeature (Fn [Long Long] Long) "OpenGLConfiguration__m_setVersionSelector_1__pO__xOpenGLFeature")
+(defn OpenGLConfiguration__m_setVersionSelector_1__pO__xOpenGLFeature [this p_versionSelector]
   (let-do [l_versionSelector 0l]
     (set! l_versionSelector p_versionSelector)
     (ignore (OpenGLConfiguration__uset_versionSelector this l_versionSelector))
@@ -790,8 +792,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLConfiguration__m_setType_1__pO (Fn [Long Long] Long) "OpenGLConfiguration__m_setType_1__pO")
-(defn OpenGLConfiguration__m_setType_1__pO [this p_type]
+(register OpenGLConfiguration__m_setType_1__pO__xOpenGLFeature (Fn [Long Long] Long) "OpenGLConfiguration__m_setType_1__pO__xOpenGLFeature")
+(defn OpenGLConfiguration__m_setType_1__pO__xOpenGLFeature [this p_type]
   (let-do [l_type 0l]
     (set! l_type p_type)
     (ignore (OpenGLConfiguration__uset_type this l_type))

@@ -27,7 +27,8 @@
 (defn ImageUtil__sset_instance [v]
   (do
     (ignore (ImageUtil__clinit))
-    (set! ImageUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageUtil__sv_instance v))
     v))
 (register ImageUtil__clinit (Fn [] Long) "ImageUtil__clinit")
 (defn ImageUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageUtil__sv_instance (ImageUtil__new_0))
+        (let [jo1 (ImageUtil__new_0)] (when (Long.= jexc 0l) (set! ImageUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -161,16 +162,16 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (Image__new_3 l_display l_width l_height))
+        (set! jret (SwtGraphicsImage__new_3 l_display l_width l_height))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage_3__pAIZ (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImage_3__pAIZ")
-(defn ImageUtil__m_createBufferedImage_3__pAIZ [this p_bufferedImageArray p_percent p_scale]
-  (let-do [l_bufferedImageArray 0l l_percent 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_bufferedImage 0l l_imageData 0l l_index 0l jfirst_N91094 false l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
+(register ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolean (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolean")
+(defn ImageUtil__m_createBufferedImage_3__pAIZ__xSwtGraphicsImageA_int_boolean [this p_bufferedImageArray p_percent p_scale]
+  (let-do [l_bufferedImageArray 0l l_percent 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_bufferedImage 0l l_imageData 0l l_index 0l jfirst_N97337 false l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_percent p_percent)
     (set! l_scale p_scale)
@@ -185,29 +186,29 @@
         (set! l_bufferedImage 0l)
         (set! l_imageData 0l)
         (set! l_index 0l)
-        (set! jfirst_N91094 true)
+        (set! jfirst_N97337 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N91094)
+            (when (not jfirst_N97337)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N91094 false)
+            (set! jfirst_N97337 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bufferedImage (jr_aget l_bufferedImageArray l_index))
+                (let [jo1 (jr_aget l_bufferedImageArray l_index)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_imageData (jm_getImageData_0 l_bufferedImage))
+                (let [jo2 (jm_getImageData_0 l_bufferedImage)] (when (Long.= jexc 0l) (set! l_imageData jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
                 (set! l_newWidth (jidiv (ji (Long.* (jgetf_width l_imageData) l_percent)) 100l))
                 (set! l_newHeight (jidiv (ji (Long.* (jgetf_height l_imageData) l_percent)) 100l))
-                (ignore (jr_aset l_scaledBufferedImageArray l_index (jm_createBufferedImage5_4__hOIIZ this l_bufferedImage l_newWidth l_newHeight l_scale)))
+                (ignore (jr_aset l_scaledBufferedImageArray l_index (jm_createBufferedImage5_4__hOIIZ__xSwtGraphicsImage_int_int_boolean this l_bufferedImage l_newWidth l_newHeight l_scale)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -224,9 +225,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage2_3__pADZ (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImage2_3__pADZ")
-(defn ImageUtil__m_createBufferedImage2_3__pADZ [this p_bufferedImageArray p_percent p_scale]
-  (let-do [l_bufferedImageArray 0l l_percent 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_bufferedImage 0l l_imageData 0l l_index 0l jfirst_N91769 false l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
+(register ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boolean (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boolean")
+(defn ImageUtil__m_createBufferedImage2_3__pADZ__xSwtGraphicsImageA_float_boolean [this p_bufferedImageArray p_percent p_scale]
+  (let-do [l_bufferedImageArray 0l l_percent 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_bufferedImage 0l l_imageData 0l l_index 0l jfirst_N98012 false l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_percent p_percent)
     (set! l_scale p_scale)
@@ -241,29 +242,29 @@
         (set! l_bufferedImage 0l)
         (set! l_imageData 0l)
         (set! l_index 0l)
-        (set! jfirst_N91769 true)
+        (set! jfirst_N98012 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N91769)
+            (when (not jfirst_N98012)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N91769 false)
+            (set! jfirst_N98012 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bufferedImage (jr_aget l_bufferedImageArray l_index))
+                (let [jo1 (jr_aget l_bufferedImageArray l_index)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_imageData (jm_getImageData_0 l_bufferedImage))
+                (let [jo2 (jm_getImageData_0 l_bufferedImage)] (when (Long.= jexc 0l) (set! l_imageData jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
                 (set! l_newWidth (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d (jgetf_width l_imageData)))) (jf l_percent))))))
                 (set! l_newHeight (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d (jgetf_height l_imageData)))) (jf l_percent))))))
-                (ignore (jr_aset l_scaledBufferedImageArray l_index (jm_createBufferedImage5_4__hOIIZ this l_bufferedImage l_newWidth l_newHeight l_scale)))
+                (ignore (jr_aset l_scaledBufferedImageArray l_index (jm_createBufferedImage5_4__hOIIZ__xSwtGraphicsImage_int_int_boolean this l_bufferedImage l_newWidth l_newHeight l_scale)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -280,9 +281,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage3_4__pAIIZ (Fn [Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage3_4__pAIIZ")
-(defn ImageUtil__m_createBufferedImage3_4__pAIIZ [this p_bufferedImageArray p_width p_height p_scale]
-  (let-do [l_bufferedImageArray 0l l_width 0l l_height 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_index 0l jfirst_N92372 false jret 0l jx 0l]
+(register ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_boolean (Fn [Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_boolean")
+(defn ImageUtil__m_createBufferedImage3_4__pAIIZ__xSwtGraphicsImageA_int_int_boolean [this p_bufferedImageArray p_width p_height p_scale]
+  (let-do [l_bufferedImageArray 0l l_width 0l l_height 0l l_scale 0l l_size 0l l_scaledBufferedImageArray 0l l_index 0l jfirst_N98615 false jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_width p_width)
     (set! l_height p_height)
@@ -296,12 +297,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N92372 true)
+        (set! jfirst_N98615 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N92372)
+            (when (not jfirst_N98615)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N92372 false)
+            (set! jfirst_N98615 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -323,35 +324,35 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage4_3__pOII (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImage4_3__pOII")
-(defn ImageUtil__m_createBufferedImage4_3__pOII [this p_bufferedImage p_newWidth p_newHeight]
+(register ImageUtil__m_createBufferedImage4_3__pOII__xSwtGraphicsImage_int_int (Fn [Long Long Long Long] Long) "ImageUtil__m_createBufferedImage4_3__pOII__xSwtGraphicsImage_int_int")
+(defn ImageUtil__m_createBufferedImage4_3__pOII__xSwtGraphicsImage_int_int [this p_bufferedImage p_newWidth p_newHeight]
   (let-do [l_bufferedImage 0l l_newWidth 0l l_newHeight 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newWidth p_newWidth)
     (set! l_newHeight p_newHeight)
-    (set! jret (jm_createBufferedImage5_4__hOIIZ this l_bufferedImage l_newWidth l_newHeight 1l))
+    (set! jret (jm_createBufferedImage5_4__hOIIZ__xSwtGraphicsImage_int_int_boolean this l_bufferedImage l_newWidth l_newHeight 1l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage5_4__pOIIZ (Fn [Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage5_4__pOIIZ")
-(defn ImageUtil__m_createBufferedImage5_4__pOIIZ [this p_bufferedImage p_newWidth p_newHeight p_scale]
+(register ImageUtil__m_createBufferedImage5_4__pOIIZ__xSwtGraphicsImage_int_int_boolean (Fn [Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage5_4__pOIIZ__xSwtGraphicsImage_int_int_boolean")
+(defn ImageUtil__m_createBufferedImage5_4__pOIIZ__xSwtGraphicsImage_int_int_boolean [this p_bufferedImage p_newWidth p_newHeight p_scale]
   (let-do [l_bufferedImage 0l l_newWidth 0l l_newHeight 0l l_scale 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newWidth p_newWidth)
     (set! l_newHeight p_newHeight)
     (set! l_scale p_scale)
-    (set! jret (jm_createBufferedImage6_5__hOIIZZ this l_bufferedImage l_newWidth l_newHeight l_scale 0l))
+    (set! jret (jm_createBufferedImage6_5__hOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean this l_bufferedImage l_newWidth l_newHeight l_scale 0l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_createBufferedImage6_5__pOIIZZ (Fn [Long Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage6_5__pOIIZZ")
-(defn ImageUtil__m_createBufferedImage6_5__pOIIZZ [this p_bufferedImage p_newWidth p_newHeight p_scale p_allowTranslate]
+(register ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean (Fn [Long Long Long Long Long Long] Long) "ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean")
+(defn ImageUtil__m_createBufferedImage6_5__pOIIZZ__xSwtGraphicsImage_int_int_boolean_boolean [this p_bufferedImage p_newWidth p_newHeight p_scale p_allowTranslate]
   (let-do [l_bufferedImage 0l l_newWidth 0l l_newHeight 0l l_scale 0l l_allowTranslate 0l l_imageData 0l l_width 0l l_height 0l l_d_newWidth 0l l_d_newHeight 0l l_widthRatio 0l l_heightRatio 0l l_ratioX 0l l_ratioY 0l l_dx 0l l_dy 0l l_newBufferedImage 0l l_gc 0l l_affineTransform 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_newWidth p_newWidth)
@@ -397,7 +398,7 @@
                 (set! jx 1l)))))))
     (when (Long.= jx 0l)
       (do
-        (set! l_newBufferedImage (Image__new_3 (jm_getDisplay_0 (BareMain__sget_shell)) l_newWidth l_newHeight))
+        (set! l_newBufferedImage (SwtGraphicsImage__new_3 (jm_getDisplay_0 (BareMain__sget_shell)) l_newWidth l_newHeight))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -432,7 +433,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setTransform_1__hO l_gc l_affineTransform))
+        (ignore (jm_setTransform_1__hO__xTransform l_gc l_affineTransform))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -453,7 +454,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawImage_9__hOIIUIIIII l_gc l_bufferedImage 0l 0l (jgetf_width (jm_getBounds_0 l_bufferedImage)) (jgetf_height (jm_getBounds_0 l_bufferedImage)) 0l 0l l_newWidth l_newHeight))
+        (ignore (jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int l_gc l_bufferedImage 0l 0l (jgetf_width (jm_getBounds_0 l_bufferedImage)) (jgetf_height (jm_getBounds_0 l_bufferedImage)) 0l 0l l_newWidth l_newHeight))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -474,8 +475,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_drawTransformedImage_6__pOOIIII (Fn [Long Long Long Long Long Long Long] Long) "ImageUtil__m_drawTransformedImage_6__pOOIIII")
-(defn ImageUtil__m_drawTransformedImage_6__pOOIIII [this p_image p_parent p_dx p_dy p_width p_height]
+(register ImageUtil__m_drawTransformedImage_6__pOOIIII__xSwtGraphicsImage_Composite_int_int_int_int (Fn [Long Long Long Long Long Long Long] Long) "ImageUtil__m_drawTransformedImage_6__pOOIIII__xSwtGraphicsImage_Composite_int_int_int_int")
+(defn ImageUtil__m_drawTransformedImage_6__pOOIIII__xSwtGraphicsImage_Composite_int_int_int_int [this p_image p_parent p_dx p_dy p_width p_height]
   (let-do [l_image 0l l_parent 0l l_dx 0l l_dy 0l l_width 0l l_height 0l l_imageCanvas 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_parent p_parent)
@@ -483,14 +484,14 @@
     (set! l_dy p_dy)
     (set! l_width p_width)
     (set! l_height p_height)
-    (set! l_imageCanvas (Canvas__new_2 l_parent (SWT__sget_NONE)))
+    (set! l_imageCanvas (SwtWidgetsCanvas__new_2 l_parent (SWT__sget_NONE)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addPaintListener_1__hO l_imageCanvas (ImageUtil_1__new_6 this l_dx l_dy l_image l_width l_height)))
+        (ignore (jm_addPaintListener_1__hO__xPaintListener l_imageCanvas (ImageUtil_1__new_6 this l_dx l_dy l_image l_width l_height)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -504,8 +505,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUtil__m_toString_1__pO (Fn [Long Long] Long) "ImageUtil__m_toString_1__pO")
-(defn ImageUtil__m_toString_1__pO [this p_bufferedImage]
+(register ImageUtil__m_toString_1__pO__xSwtGraphicsImage (Fn [Long Long] Long) "ImageUtil__m_toString_1__pO__xSwtGraphicsImage")
+(defn ImageUtil__m_toString_1__pO__xSwtGraphicsImage [this p_bufferedImage]
   (let-do [l_bufferedImage 0l l_commonLabels 0l l_stringBuffer 0l l_imageData 0l jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_commonLabels (CommonLabels__s_getInstance_0))
@@ -621,8 +622,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImageUtil_1__m_paintControl_1__pO (Fn [Long Long] Long) "ImageUtil_1__m_paintControl_1__pO")
-(defn ImageUtil_1__m_paintControl_1__pO [this p_event]
+(register ImageUtil_1__m_paintControl_1__pO__xPaintEvent (Fn [Long Long] Long) "ImageUtil_1__m_paintControl_1__pO__xPaintEvent")
+(defn ImageUtil_1__m_paintControl_1__pO__xPaintEvent [this p_event]
   (let-do [l_event 0l l_gc 0l l_affineTransform 0l jret 0l jx 0l]
     (set! l_event p_event)
     (set! l_gc (jgetf_gc l_event))
@@ -654,7 +655,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_drawImage_9__hOIIUIIIII l_gc (ImageUtil_1__uget_c_image this) 0l 0l (jgetf_width (jm_getBounds_0 (ImageUtil_1__uget_c_image this))) (jgetf_height (jm_getBounds_0 (ImageUtil_1__uget_c_image this))) 0l 0l (ImageUtil_1__uget_c_width this) (ImageUtil_1__uget_c_height this)))
+        (ignore (jm_drawImage_9__hOIIIIIIII__xSwtGraphicsImage_int_int_int_int_int_int_int_int l_gc (ImageUtil_1__uget_c_image this) 0l 0l (jgetf_width (jm_getBounds_0 (ImageUtil_1__uget_c_image this))) (jgetf_height (jm_getBounds_0 (ImageUtil_1__uget_c_image this))) 0l 0l (ImageUtil_1__uget_c_width this) (ImageUtil_1__uget_c_height this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

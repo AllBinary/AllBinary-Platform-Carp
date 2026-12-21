@@ -27,7 +27,8 @@
 (defn Features__sset_SINGLETON [v]
   (do
     (ignore (Features__clinit))
-    (set! Features__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! Features__sv_SINGLETON v))
     v))
 (register Features__clinit (Fn [] Long) "Features__clinit")
 (defn Features__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! Features__sinit 1l)
         (ignore (Object__clinit))
-        (set! Features__sv_SINGLETON (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! Features__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -134,19 +135,19 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register Features__m_addDefault_1__pO (Fn [Long Long] Long) "Features__m_addDefault_1__pO")
-(defn Features__m_addDefault_1__pO [this p_gameFeature]
+(register Features__m_addDefault_1__pO__xFeature (Fn [Long Long] Long) "Features__m_addDefault_1__pO__xFeature")
+(defn Features__m_addDefault_1__pO__xFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
-    (ignore (jm_add_1__hO this l_gameFeature))
+    (ignore (jm_add_1__hO__xFeature this l_gameFeature))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
-      (when (jt (jnot (jm_contains_1__hO (Features__uget_defaultList this) l_gameFeature)))
+      (when (jt (jnot (jm_contains_1__hO__xFeature (Features__uget_defaultList this) l_gameFeature)))
         (do
-          (ignore (jm_add_1__hO (Features__uget_defaultList this) l_gameFeature))
+          (ignore (jm_add_1__hO__xFeature (Features__uget_defaultList this) l_gameFeature))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -156,11 +157,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Features__m_add_1__pO (Fn [Long Long] Long) "Features__m_add_1__pO")
-(defn Features__m_add_1__pO [this p_gameFeature]
+(register Features__m_add_1__pO__xFeature (Fn [Long Long] Long) "Features__m_add_1__pO__xFeature")
+(defn Features__m_add_1__pO__xFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
-    (when (jt (jnot (jm_contains_1__hO (Features__uget_list this) l_gameFeature)))
+    (when (jt (jnot (jm_contains_1__hO__xFeature (Features__uget_list this) l_gameFeature)))
       (do
         (ignore (jm_putF_3__hSOS (Features__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_LABEL (CommonLabels__s_getInstance_0))) (jm_toString_0 l_gameFeature))) this (jgetf_ADD (Features__uget_commonStrings this))))
         (when (not (Long.= jexc 0l))
@@ -169,14 +170,14 @@
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (Features__uget_list this) l_gameFeature))
+            (ignore (jm_add_1__hO__xFeature (Features__uget_list this) l_gameFeature))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_fireEvent_1__hO (GameFeatureEventHandler__s_getInstance_0) (GameFeatureEvent__new_2 l_gameFeature (jm_toString_0 l_gameFeature))))
+            (ignore (jm_fireEvent_1__hO__xGameFeatureEvent (GameFeatureEventHandler__s_getInstance_0) (GameFeatureEvent__new_2 l_gameFeature (jm_toString_0 l_gameFeature))))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -186,8 +187,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Features__m_removeDefault_1__pO (Fn [Long Long] Long) "Features__m_removeDefault_1__pO")
-(defn Features__m_removeDefault_1__pO [this p_gameFeature]
+(register Features__m_removeDefault_1__pO__xFeature (Fn [Long Long] Long) "Features__m_removeDefault_1__pO__xFeature")
+(defn Features__m_removeDefault_1__pO__xFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
     (ignore (jm_putF_3__hSOS (Features__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_LABEL (CommonLabels__s_getInstance_0))) (jm_toString_0 l_gameFeature))) this (jr_str "removeDefault")))
@@ -197,14 +198,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_remove_1__hO this l_gameFeature))
+        (ignore (jm_remove_1__hO__xFeature this l_gameFeature))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_remove_1__hO (Features__uget_defaultList this) l_gameFeature))
+        (ignore (jm_remove_1__hO__xFeature (Features__uget_defaultList this) l_gameFeature))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -214,11 +215,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Features__m_remove_1__pO (Fn [Long Long] Long) "Features__m_remove_1__pO")
-(defn Features__m_remove_1__pO [this p_gameFeature]
+(register Features__m_remove_1__pO__xFeature (Fn [Long Long] Long) "Features__m_remove_1__pO__xFeature")
+(defn Features__m_remove_1__pO__xFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
-    (when (jt (jm_contains_1__hO (Features__uget_list this) l_gameFeature))
+    (when (jt (jm_contains_1__hO__xFeature (Features__uget_list this) l_gameFeature))
       (do
         (ignore (jm_putF_3__hSOS (Features__uget_logUtil this) (jgetf_START (Features__uget_commonStrings this)) this (jgetf_REMOVE (Features__uget_commonStrings this))))
         (when (not (Long.= jexc 0l))
@@ -227,14 +228,14 @@
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_remove_1__hO (Features__uget_list this) l_gameFeature))
+            (ignore (jm_remove_1__hO__xFeature (Features__uget_list this) l_gameFeature))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_fireEvent_1__hO (GameFeatureEventHandler__s_getInstance_0) (GameFeatureEvent__new_2 l_gameFeature (jm_toString_0 l_gameFeature))))
+            (ignore (jm_fireEvent_1__hO__xGameFeatureEvent (GameFeatureEventHandler__s_getInstance_0) (GameFeatureEvent__new_2 l_gameFeature (jm_toString_0 l_gameFeature))))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -369,41 +370,41 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Features__m_isDefault_1__pO (Fn [Long Long] Long) "Features__m_isDefault_1__pO")
-(defn Features__m_isDefault_1__pO [this p_gameFeature]
+(register Features__m_isDefault_1__pO__xFeature (Fn [Long Long] Long) "Features__m_isDefault_1__pO__xFeature")
+(defn Features__m_isDefault_1__pO__xFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
-    (set! jret (jm_contains_1__hO (Features__uget_defaultList this) l_gameFeature))
+    (set! jret (jm_contains_1__hO__xFeature (Features__uget_defaultList this) l_gameFeature))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Features__m_isFeature_1__pO (Fn [Long Long] Long) "Features__m_isFeature_1__pO")
-(defn Features__m_isFeature_1__pO [this p_gameFeature]
+(register Features__m_isFeature_1__pO__xFeature (Fn [Long Long] Long) "Features__m_isFeature_1__pO__xFeature")
+(defn Features__m_isFeature_1__pO__xFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
-    (set! jret (jm_contains_1__hO (Features__uget_list this) l_gameFeature))
+    (set! jret (jm_contains_1__hO__xFeature (Features__uget_list this) l_gameFeature))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Features__m_toggle_1__pO (Fn [Long Long] Long) "Features__m_toggle_1__pO")
-(defn Features__m_toggle_1__pO [this p_gameFeature]
+(register Features__m_toggle_1__pO__xFeature (Fn [Long Long] Long) "Features__m_toggle_1__pO__xFeature")
+(defn Features__m_toggle_1__pO__xFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
-    (if (jt (jm_isFeature_1__hO this l_gameFeature))
+    (if (jt (jm_isFeature_1__hO__xFeature this l_gameFeature))
       (do
-        (ignore (jm_remove_1__hO this l_gameFeature))
+        (ignore (jm_remove_1__hO__xFeature this l_gameFeature))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (ignore (jm_add_1__hO this l_gameFeature))
+        (ignore (jm_add_1__hO__xFeature this l_gameFeature))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

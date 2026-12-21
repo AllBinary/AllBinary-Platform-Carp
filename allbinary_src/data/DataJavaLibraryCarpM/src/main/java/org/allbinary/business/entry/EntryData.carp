@@ -27,7 +27,8 @@
 (defn EntryData__sset_instance [v]
   (do
     (ignore (EntryData__clinit))
-    (set! EntryData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! EntryData__sv_instance v))
     v))
 (register EntryData__clinit (Fn [] Long) "EntryData__clinit")
 (defn EntryData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! EntryData__sinit 1l)
         (ignore (Object__clinit))
-        (set! EntryData__sv_instance (EntryData__new_0))
+        (let [jo1 (EntryData__new_0)] (when (Long.= jexc 0l) (set! EntryData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

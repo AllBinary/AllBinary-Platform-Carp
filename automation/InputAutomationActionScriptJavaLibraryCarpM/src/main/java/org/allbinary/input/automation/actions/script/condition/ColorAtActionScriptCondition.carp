@@ -27,7 +27,8 @@
 (defn ColorAtActionScriptCondition__sset_NAME [v]
   (do
     (ignore (ColorAtActionScriptCondition__clinit))
-    (set! ColorAtActionScriptCondition__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! ColorAtActionScriptCondition__sv_NAME v))
     v))
 (register ColorAtActionScriptCondition__clinit (Fn [] Long) "ColorAtActionScriptCondition__clinit")
 (defn ColorAtActionScriptCondition__clinit []
@@ -66,7 +67,7 @@
     jret))
 (register ColorAtActionScriptCondition__init_1 (Fn [Long Long] Long) "ColorAtActionScriptCondition__init_1")
 (defn ColorAtActionScriptCondition__init_1 [this p_node]
-  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N72220 false l_childNode 0l l_locationX 0l l_locationY 0l l_string 0l jret 0l jx 0l]
+  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N73532 false l_childNode 0l l_locationX 0l l_locationY 0l l_string 0l jret 0l jx 0l]
     (set! l_node p_node)
     (ignore (BasicProfileActionScriptCondition__init_2 this (ColorAtActionScriptCondition__sget_NAME) l_node))
     (when (not (Long.= jexc 0l))
@@ -99,13 +100,13 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N72220 true)
+              (set! jfirst_N73532 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N72220)
+                  (when (not jfirst_N73532)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N72220 false)
-                  (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                  (set! jfirst_N73532 false)
+                  (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
@@ -115,7 +116,7 @@
                   (when (Long.= jx 0l)
                     (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ColorAtActionScriptConditionData__sget_LOCATION_X)) 0l)))
                       (do
-                        (set! l_locationX (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                        (set! l_locationX (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -125,7 +126,7 @@
                               (set! jx 2l)))))
                       (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ColorAtActionScriptConditionData__sget_LOCATION_Y)) 0l)))
                         (do
-                          (set! l_locationY (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                          (set! l_locationY (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -135,7 +136,7 @@
                                 (set! jx 2l)))))
                         (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ColorAtActionScriptConditionData__sget_MIN_RED)) 0l)))
                           (do
-                            (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                            (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))
                             (when (Long.= jx 0l)
@@ -145,7 +146,7 @@
                                   (set! jx 2l)))))
                           (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ColorAtActionScriptConditionData__sget_MAX_RED)) 0l)))
                             (do
-                              (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                              (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
@@ -155,7 +156,7 @@
                                     (set! jx 2l)))))
                             (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ColorAtActionScriptConditionData__sget_MIN_GREEN)) 0l)))
                               (do
-                                (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                                (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l))
                                 (when (Long.= jx 0l)
@@ -165,7 +166,7 @@
                                       (set! jx 2l)))))
                               (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ColorAtActionScriptConditionData__sget_MAX_GREEN)) 0l)))
                                 (do
-                                  (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                                  (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))
                                   (when (Long.= jx 0l)
@@ -175,7 +176,7 @@
                                         (set! jx 2l)))))
                                 (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ColorAtActionScriptConditionData__sget_MIN_BLUE)) 0l)))
                                   (do
-                                    (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                                    (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                                     (when (not (Long.= jexc 0l))
                                       (set! jx 2l))
                                     (when (Long.= jx 0l)
@@ -185,7 +186,7 @@
                                           (set! jx 2l)))))
                                   (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ColorAtActionScriptConditionData__sget_MAX_BLUE)) 0l)))
                                     (do
-                                      (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                                      (set! l_string (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                                       (when (not (Long.= jexc 0l))
                                         (set! jx 2l))
                                       (when (Long.= jx 0l)
@@ -297,8 +298,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ColorAtActionScriptCondition__m_setPoint_1__pO (Fn [Long Long] Long) "ColorAtActionScriptCondition__m_setPoint_1__pO")
-(defn ColorAtActionScriptCondition__m_setPoint_1__pO [this p_point]
+(register ColorAtActionScriptCondition__m_setPoint_1__pO__xPoint (Fn [Long Long] Long) "ColorAtActionScriptCondition__m_setPoint_1__pO__xPoint")
+(defn ColorAtActionScriptCondition__m_setPoint_1__pO__xPoint [this p_point]
   (let-do [l_point 0l]
     (set! l_point p_point)
     (ignore (ColorAtActionScriptCondition__uset_point this l_point))
@@ -396,11 +397,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ColorAtActionScriptCondition__m_toXmlNode_1__pO (Fn [Long Long] Long) "ColorAtActionScriptCondition__m_toXmlNode_1__pO")
-(defn ColorAtActionScriptCondition__m_toXmlNode_1__pO [this p_document]
+(register ColorAtActionScriptCondition__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "ColorAtActionScriptCondition__m_toXmlNode_1__pO__xDocument")
+(defn ColorAtActionScriptCondition__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_node 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_node (BasicProfileActionScriptCondition__m_toXmlNode_1__hO this l_document))
+    (set! l_node (BasicProfileActionScriptCondition__m_toXmlNode_1__hO__xDocument this l_document))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -453,7 +454,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_colorCacheable (jm_get_1__hO l_automaticCacheInterface l_colorInteger))
+        (set! l_colorCacheable (jm_get_1__hO__xInteger l_automaticCacheInterface l_colorInteger))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -466,7 +467,7 @@
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
-      (when (jt (jm_isInRange_1__hO (ColorAtActionScriptCondition__uget_colorRangeInterface this) l_color))
+      (when (jt (jm_isInRange_1__hO__xColor (ColorAtActionScriptCondition__uget_colorRangeInterface this) l_color))
         (do
           (set! jret (BasicProfileActionScriptCondition__m_shouldProcess_1__hL this l_frame))
           (set! jx 1l))))
@@ -509,8 +510,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ColorAtActionScriptCondition__m_setColorRangeInterface_1__pO (Fn [Long Long] Long) "ColorAtActionScriptCondition__m_setColorRangeInterface_1__pO")
-(defn ColorAtActionScriptCondition__m_setColorRangeInterface_1__pO [this p_colorRangeInterface]
+(register ColorAtActionScriptCondition__m_setColorRangeInterface_1__pO__xColorRangeInterface (Fn [Long Long] Long) "ColorAtActionScriptCondition__m_setColorRangeInterface_1__pO__xColorRangeInterface")
+(defn ColorAtActionScriptCondition__m_setColorRangeInterface_1__pO__xColorRangeInterface [this p_colorRangeInterface]
   (let-do [l_colorRangeInterface 0l]
     (set! l_colorRangeInterface p_colorRangeInterface)
     (ignore (ColorAtActionScriptCondition__uset_colorRangeInterface this l_colorRangeInterface))

@@ -26,7 +26,8 @@
 (defn UserConfigurationData__sset_NAME [v]
   (do
     (ignore (UserConfigurationData__clinit))
-    (set! UserConfigurationData__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! UserConfigurationData__sv_NAME v))
     v))
 (def UserConfigurationData__sv_UNCRYPTED_EXTENSION 0l)
 (register UserConfigurationData__sget_UNCRYPTED_EXTENSION (Fn [] Long) "UserConfigurationData__sget_UNCRYPTED_EXTENSION")
@@ -38,7 +39,8 @@
 (defn UserConfigurationData__sset_UNCRYPTED_EXTENSION [v]
   (do
     (ignore (UserConfigurationData__clinit))
-    (set! UserConfigurationData__sv_UNCRYPTED_EXTENSION v)
+    (when (Long.= jexc 0l)
+      (set! UserConfigurationData__sv_UNCRYPTED_EXTENSION v))
     v))
 (def UserConfigurationData__sv_ENCRYPTED_EXTENSION 0l)
 (register UserConfigurationData__sget_ENCRYPTED_EXTENSION (Fn [] Long) "UserConfigurationData__sget_ENCRYPTED_EXTENSION")
@@ -50,7 +52,8 @@
 (defn UserConfigurationData__sset_ENCRYPTED_EXTENSION [v]
   (do
     (ignore (UserConfigurationData__clinit))
-    (set! UserConfigurationData__sv_ENCRYPTED_EXTENSION v)
+    (when (Long.= jexc 0l)
+      (set! UserConfigurationData__sv_ENCRYPTED_EXTENSION v))
     v))
 (register UserConfigurationData__clinit (Fn [] Long) "UserConfigurationData__clinit")
 (defn UserConfigurationData__clinit []
@@ -64,8 +67,8 @@
         (set! UserConfigurationData__sinit 1l)
         (ignore (Object__clinit))
         (set! UserConfigurationData__sv_NAME (jr_str "USER_CONFIGURATION_NAME"))
-        (set! UserConfigurationData__sv_UNCRYPTED_EXTENSION (jgetf_UNCRYPTED_EXTENSION (CommonDataFileStrings__s_getInstance_0)))
-        (set! UserConfigurationData__sv_ENCRYPTED_EXTENSION (jgetf_ENCRYPTED_EXTENSION (CommonDataFileStrings__s_getInstance_0)))
+        (let [jo1 (jgetf_UNCRYPTED_EXTENSION (CommonDataFileStrings__s_getInstance_0))] (when (Long.= jexc 0l) (set! UserConfigurationData__sv_UNCRYPTED_EXTENSION jo1)))
+        (let [jo2 (jgetf_ENCRYPTED_EXTENSION (CommonDataFileStrings__s_getInstance_0))] (when (Long.= jexc 0l) (set! UserConfigurationData__sv_ENCRYPTED_EXTENSION jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -13,7 +13,8 @@
 (defn BasicGameInfoFactory__sset_SINGLETON [v]
   (do
     (ignore (BasicGameInfoFactory__clinit))
-    (set! BasicGameInfoFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! BasicGameInfoFactory__sv_SINGLETON v))
     v))
 (register BasicGameInfoFactory__clinit (Fn [] Long) "BasicGameInfoFactory__clinit")
 (defn BasicGameInfoFactory__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! BasicGameInfoFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicGameInfoFactory__sv_SINGLETON (BasicGameInfoFactory__new_0))
+        (let [jo1 (BasicGameInfoFactory__new_0)] (when (Long.= jexc 0l) (set! BasicGameInfoFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -93,15 +93,15 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register DownloadFileServlet__m_processRequest_2__pOO (Fn [Long Long Long] Long) "DownloadFileServlet__m_processRequest_2__pOO")
-(defn DownloadFileServlet__m_processRequest_2__pOO [this p_request p_response]
-  (let-do [l_request 0l l_response 0l l_inputStream 0l l_requestPath 0l l_beginIndex 0l l_filePath 0l l_file 0l l_hashMap 0l l_authenticationHelper 0l l_contentType 0l l_stringBuffer 0l l_e 0l jsave_N72801 0l jret 0l jx 0l]
+(register DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse (Fn [Long Long Long] Long) "DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse")
+(defn DownloadFileServlet__m_processRequest_2__pOO__xHttpServletRequest_HttpServletResponse [this p_request p_response]
+  (let-do [l_request 0l l_response 0l l_inputStream 0l l_requestPath 0l l_beginIndex 0l l_filePath 0l l_file 0l l_hashMap 0l l_authenticationHelper 0l l_contentType 0l l_stringBuffer 0l l_e 0l jsave_N72815 0l jfx_3 0l jret 0l jx 0l]
     (set! l_request p_request)
     (set! l_response p_response)
     (set! l_inputStream 0l)
     (while (Long.= jx 0l)
       (do
-        (ignore (jm_init_1__hO (BlisketServletUtil__s_getInstance_0) l_request))
+        (ignore (jm_init_1__hO__xHttpServletRequest (BlisketServletUtil__s_getInstance_0) l_request))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -132,7 +132,7 @@
         (when (Long.= jx 0l)
           (if (jt (jb (not (Long.< l_beginIndex 0l))))
             (do
-              (set! l_filePath (jm_substring_1__hI l_requestPath (ji (Long.+ l_beginIndex (jm_length_0 (DownloadFileServlet__uget_DOWNLOAD this))))))
+              (let [jo1 (jm_substring_1__hI l_requestPath (ji (Long.+ l_beginIndex (jm_length_0 (DownloadFileServlet__uget_DOWNLOAD this)))))] (when (Long.= jexc 0l) (set! l_filePath jo1)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))
             (do
@@ -161,14 +161,14 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_authenticationHelper (jm_getInstance_2__hOO (AuthenticationHelperFactory__new_0) l_hashMap l_request))
+            (set! l_authenticationHelper (jm_getInstance_2__hOO__xHashMap_HttpServletRequest (AuthenticationHelperFactory__new_0) l_hashMap l_request))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (if (jt (jm_isAuthenticated_0 l_authenticationHelper))
-            (if (jt (jm_isAuthorized_2__hOS (AuthenticationHelperUtil__s_getInstance_0) l_authenticationHelper l_filePath))
+            (if (jt (jm_isAuthorized_2__hOS__xAuthenticationHelper_String (AuthenticationHelperUtil__s_getInstance_0) l_authenticationHelper l_filePath))
               (do
-                (set! l_inputStream (jm_getFile_1__hO (CloudStreamUtil__s_getInstance_0) l_file))
+                (let [jo2 (jm_getFile_1__hO__xAbFile (CloudStreamUtil__s_getInstance_0) l_file)] (when (Long.= jexc 0l) (set! l_inputStream jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -258,21 +258,22 @@
                 (do
                   (set! jret 0l)
                   (set! jx 1l))))))))
+    (set! jfx_3 jx)
+    (set! jx 0l)
+    (set! jsave_N72815 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hU (StreamUtil__s_getInstance_0) (jm_getOutputStream_0 l_response)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N72801 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hU (StreamUtil__s_getInstance_0) (jm_getOutputStream_0 l_response)))
-        (when (not (Long.= jexc 0l))
-          (do
-            (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (do
-            (when (jt (jnot (jm_close_1__hO (StreamUtil__s_getInstance_0) l_inputStream)))
-              ())
-            (when (Long.= jexc 0l)
-              (set! jexc jsave_N72801))))))
+        (when (jt (jnot (jm_close_1__hO__xInputStream (StreamUtil__s_getInstance_0) l_inputStream)))
+          ())
+        (when (Long.= jexc 0l)
+          (set! jexc jsave_N72815))))
+    (when (Long.= jx 0l) (set! jx jfx_3))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -283,12 +284,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DownloadFileServlet__m_doGet_2__pOO (Fn [Long Long Long] Long) "DownloadFileServlet__m_doGet_2__pOO")
-(defn DownloadFileServlet__m_doGet_2__pOO [this p_request p_response]
+(register DownloadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse (Fn [Long Long Long] Long) "DownloadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse")
+(defn DownloadFileServlet__m_doGet_2__pOO__xHttpServletRequest_HttpServletResponse [this p_request p_response]
   (let-do [l_request 0l l_response 0l jret 0l jx 0l]
     (set! l_request p_request)
     (set! l_response p_response)
-    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (ignore (jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse this l_request l_response))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -298,12 +299,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DownloadFileServlet__m_doPost_2__pOO (Fn [Long Long Long] Long) "DownloadFileServlet__m_doPost_2__pOO")
-(defn DownloadFileServlet__m_doPost_2__pOO [this p_request p_response]
+(register DownloadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse (Fn [Long Long Long] Long) "DownloadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse")
+(defn DownloadFileServlet__m_doPost_2__pOO__xHttpServletRequest_HttpServletResponse [this p_request p_response]
   (let-do [l_request 0l l_response 0l jret 0l jx 0l]
     (set! l_request p_request)
     (set! l_response p_response)
-    (ignore (jm_processRequest_2__hOO this l_request l_response))
+    (ignore (jm_processRequest_2__hOO__xHttpServletRequest_HttpServletResponse this l_request l_response))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

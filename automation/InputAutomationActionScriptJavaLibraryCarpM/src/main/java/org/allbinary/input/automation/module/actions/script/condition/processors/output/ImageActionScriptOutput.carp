@@ -27,7 +27,8 @@
 (defn ImageActionScriptOutput__sset_NAME [v]
   (do
     (ignore (ImageActionScriptOutput__clinit))
-    (set! ImageActionScriptOutput__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! ImageActionScriptOutput__sv_NAME v))
     v))
 (register ImageActionScriptOutput__clinit (Fn [] Long) "ImageActionScriptOutput__clinit")
 (defn ImageActionScriptOutput__clinit []
@@ -73,7 +74,7 @@
     jret))
 (register ImageActionScriptOutput__init_1 (Fn [Long Long] Long) "ImageActionScriptOutput__init_1")
 (defn ImageActionScriptOutput__init_1 [this p_node]
-  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N70459 false l_childNode 0l l_booleanString 0l jret 0l jx 0l]
+  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N71771 false l_childNode 0l l_booleanString 0l jret 0l jx 0l]
     (set! l_node p_node)
     (ignore (BasicProfileActionScriptOutput__init_2 this (ImageActionScriptOutput__uget_NAME this) l_node))
     (when (not (Long.= jexc 0l))
@@ -106,13 +107,13 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N70459 true)
+              (set! jfirst_N71771 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N70459)
+                  (when (not jfirst_N71771)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N70459 false)
-                  (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                  (set! jfirst_N71771 false)
+                  (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
@@ -122,7 +123,7 @@
                   (when (Long.= jx 0l)
                     (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ImageActionScriptOutputData__sget_SAVE)) 0l)))
                       (do
-                        (set! l_booleanString (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                        (set! l_booleanString (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -132,7 +133,7 @@
                               (set! jx 2l)))))
                       (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ImageActionScriptOutputData__sget_DISPLAY)) 0l)))
                         (do
-                          (set! l_booleanString (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                          (set! l_booleanString (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -142,7 +143,7 @@
                                 (set! jx 2l)))))
                         (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (ImageActionScriptOutputData__sget_TYPES)) 0l)))
                           (do
-                            (ignore (jm_setImageTypes_1__hO this (ImageTypes__new_1 l_childNode)))
+                            (ignore (jm_setImageTypes_1__hO__xImageTypes this (ImageTypes__new_1 l_childNode)))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l)))
                           (do
@@ -205,7 +206,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (ImageActionScriptOutput__initFields this))
-        (ignore (jm_setImageTypes_1__hO this (ImageTypes__new_0)))
+        (ignore (jm_setImageTypes_1__hO__xImageTypes this (ImageTypes__new_0)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -292,11 +293,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageActionScriptOutput__m_toXmlNode_1__pO (Fn [Long Long] Long) "ImageActionScriptOutput__m_toXmlNode_1__pO")
-(defn ImageActionScriptOutput__m_toXmlNode_1__pO [this p_document]
+(register ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument")
+(defn ImageActionScriptOutput__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_node 0l l_newNode 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_node (BasicProfileActionScriptOutput__m_toXmlNode_1__hO this l_document))
+    (set! l_node (BasicProfileActionScriptOutput__m_toXmlNode_1__hO__xDocument this l_document))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -310,14 +311,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hU l_newNode (jm_toXmlNode_1__hO (jm_getImageTypes_0 this) l_document)))
+        (ignore (jm_appendChild_1__hU l_newNode (jm_toXmlNode_1__hO__xDocument (jm_getImageTypes_0 this) l_document)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_node l_newNode))
+        (ignore (jm_appendChild_1__hO__xNode l_node l_newNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -331,8 +332,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageActionScriptOutput__m_process_1__pO (Fn [Long Long] Long) "ImageActionScriptOutput__m_process_1__pO")
-(defn ImageActionScriptOutput__m_process_1__pO [this p_frame]
+(register ImageActionScriptOutput__m_process_1__pO__xLong (Fn [Long Long] Long) "ImageActionScriptOutput__m_process_1__pO__xLong")
+(defn ImageActionScriptOutput__m_process_1__pO__xLong [this p_frame]
   (let-do [l_frame 0l jret 0l jx 0l]
     (set! l_frame p_frame)
     (ignore (ImageActionScriptOutputProcessor__s_process_2__hOO this l_frame))
@@ -452,7 +453,7 @@
 (register ImageActionScriptOutput__m_log_0 (Fn [Long] Long) "ImageActionScriptOutput__m_log_0")
 (defn ImageActionScriptOutput__m_log_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_putF_3__hOOS (ImageActionScriptOutput__uget_logUtil this) (jm_future_toString_0 this) this (jr_str "log")))
+    (ignore (jm_putF_3__hSOS (ImageActionScriptOutput__uget_logUtil this) (jm_future_toString_0 this) this (jr_str "log")))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -472,8 +473,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageActionScriptOutput__m_setImageTypes_1__pO (Fn [Long Long] Long) "ImageActionScriptOutput__m_setImageTypes_1__pO")
-(defn ImageActionScriptOutput__m_setImageTypes_1__pO [this p_imageTypes]
+(register ImageActionScriptOutput__m_setImageTypes_1__pO__xImageTypes (Fn [Long Long] Long) "ImageActionScriptOutput__m_setImageTypes_1__pO__xImageTypes")
+(defn ImageActionScriptOutput__m_setImageTypes_1__pO__xImageTypes [this p_imageTypes]
   (let-do [l_imageTypes 0l]
     (set! l_imageTypes p_imageTypes)
     (ignore (ImageActionScriptOutput__uset_imageTypes this l_imageTypes))

@@ -26,7 +26,8 @@
 (defn DynamicObjectData__sset_NAME [v]
   (do
     (ignore (DynamicObjectData__clinit))
-    (set! DynamicObjectData__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! DynamicObjectData__sv_NAME v))
     v))
 (register DynamicObjectData__clinit (Fn [] Long) "DynamicObjectData__clinit")
 (defn DynamicObjectData__clinit []

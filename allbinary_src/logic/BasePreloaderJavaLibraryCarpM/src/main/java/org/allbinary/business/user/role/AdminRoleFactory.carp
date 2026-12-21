@@ -27,7 +27,8 @@
 (defn AdminRoleFactory__sset_instance [v]
   (do
     (ignore (AdminRoleFactory__clinit))
-    (set! AdminRoleFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AdminRoleFactory__sv_instance v))
     v))
 (register AdminRoleFactory__clinit (Fn [] Long) "AdminRoleFactory__clinit")
 (defn AdminRoleFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AdminRoleFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AdminRoleFactory__sv_instance (AdminRoleFactory__new_0))
+        (let [jo1 (AdminRoleFactory__new_0)] (when (Long.= jexc 0l) (set! AdminRoleFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

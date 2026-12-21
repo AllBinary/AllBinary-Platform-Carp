@@ -26,7 +26,8 @@
 (defn GameBeginSound__sset_soundInterface [v]
   (do
     (ignore (GameBeginSound__clinit))
-    (set! GameBeginSound__sv_soundInterface v)
+    (when (Long.= jexc 0l)
+      (set! GameBeginSound__sv_soundInterface v))
     v))
 (register GameBeginSound__clinit (Fn [] Long) "GameBeginSound__clinit")
 (defn GameBeginSound__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GameBeginSound__sinit 1l)
         (ignore (CompositeSound__clinit))
-        (set! GameBeginSound__sv_soundInterface (GameBeginSound__new_0))
+        (let [jo1 (GameBeginSound__new_0)] (when (Long.= jexc 0l) (set! GameBeginSound__sv_soundInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

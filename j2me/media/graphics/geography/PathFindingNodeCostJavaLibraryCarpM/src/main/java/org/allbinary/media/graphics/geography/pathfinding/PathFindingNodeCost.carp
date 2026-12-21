@@ -27,7 +27,8 @@
 (defn PathFindingNodeCost__sset_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY [v]
   (do
     (ignore (PathFindingNodeCost__clinit))
-    (set! PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY v)
+    (when (Long.= jexc 0l)
+      (set! PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY v))
     v))
 (register PathFindingNodeCost__clinit (Fn [] Long) "PathFindingNodeCost__clinit")
 (defn PathFindingNodeCost__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PathFindingNodeCost__sinit 1l)
         (ignore (PathFindingNode__clinit))
-        (set! PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY (jr_newArray2 0l 0l))
+        (let [jo1 (jr_newArray2 0l 0l)] (when (Long.= jexc 0l) (set! PathFindingNodeCost__sv_NULL_PATH_FINDING_NODE_COST_ARRAY_ARRAY jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -117,14 +118,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO (Fn [Long Long] Long) "PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO")
-(defn PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO [this p_pathFindingNodeCostInfo]
+(register PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO__xPathFindingNodeCostInfo (Fn [Long Long] Long) "PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO__xPathFindingNodeCostInfo")
+(defn PathFindingNodeCost__m_setPathFindingNodeCostInfo_1__pO__xPathFindingNodeCostInfo [this p_pathFindingNodeCostInfo]
   (let-do [l_pathFindingNodeCostInfo 0l]
     (set! l_pathFindingNodeCostInfo p_pathFindingNodeCostInfo)
     (ignore (PathFindingNodeCost__uset_pathFindingNodeCostInfoP this l_pathFindingNodeCostInfo))
     0l))
-(register PathFindingNodeCost__m_compareTo_1__pO (Fn [Long Long] Long) "PathFindingNodeCost__m_compareTo_1__pO")
-(defn PathFindingNodeCost__m_compareTo_1__pO [this p_pathFindingNodeCost]
+(register PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost (Fn [Long Long] Long) "PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost")
+(defn PathFindingNodeCost__m_compareTo_1__pO__xPathFindingNodeCost [this p_pathFindingNodeCost]
   (let-do [l_pathFindingNodeCost 0l jret 0l jx 0l]
     (set! l_pathFindingNodeCost p_pathFindingNodeCost)
     (set! jret (jm_compareTo_1__hU (PathFindingNodeCost__uget_pathFindingNodeCostInfoP this) (jgetf_pathFindingNodeCostInfoP l_pathFindingNodeCost)))
@@ -191,7 +192,7 @@
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (set! l_pathFindingNode (jgetf_parent l_pathFindingNode)))))
+              (let [jo1 (jgetf_parent l_pathFindingNode)] (when (Long.= jexc 0l) (set! l_pathFindingNode jo1))))))
         (when (Long.= jx 2l) (set! jx 0l))
         (when (not (Long.= jexc 0l))
           (do

@@ -27,7 +27,8 @@
 (defn LicenseTypeFactory__sset_instance [v]
   (do
     (ignore (LicenseTypeFactory__clinit))
-    (set! LicenseTypeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LicenseTypeFactory__sv_instance v))
     v))
 (register LicenseTypeFactory__clinit (Fn [] Long) "LicenseTypeFactory__clinit")
 (defn LicenseTypeFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LicenseTypeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LicenseTypeFactory__sv_instance (LicenseTypeFactory__new_0))
+        (let [jo1 (LicenseTypeFactory__new_0)] (when (Long.= jexc 0l) (set! LicenseTypeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

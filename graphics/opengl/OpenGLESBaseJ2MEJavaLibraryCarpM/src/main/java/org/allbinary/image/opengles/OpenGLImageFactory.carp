@@ -26,7 +26,8 @@
 (defn OpenGLImageFactory__sset_NULL_OPENGL_IMAGE_FACTORY [v]
   (do
     (ignore (OpenGLImageFactory__clinit))
-    (set! OpenGLImageFactory__sv_NULL_OPENGL_IMAGE_FACTORY v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLImageFactory__sv_NULL_OPENGL_IMAGE_FACTORY v))
     v))
 (register OpenGLImageFactory__clinit (Fn [] Long) "OpenGLImageFactory__clinit")
 (defn OpenGLImageFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! OpenGLImageFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLImageFactory__sv_NULL_OPENGL_IMAGE_FACTORY (OpenGLImageFactory__new_0))
+        (let [jo1 (OpenGLImageFactory__new_0)] (when (Long.= jexc 0l) (set! OpenGLImageFactory__sv_NULL_OPENGL_IMAGE_FACTORY jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -74,8 +75,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register OpenGLImageFactory__m_getInstance_3__pOOO (Fn [Long Long Long Long] Long) "OpenGLImageFactory__m_getInstance_3__pOOO")
-(defn OpenGLImageFactory__m_getInstance_3__pOOO [this p_image p_bitmapFactory p_textureFactory]
+(register OpenGLImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory (Fn [Long Long Long Long] Long) "OpenGLImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory")
+(defn OpenGLImageFactory__m_getInstance_3__pOOO__xImage_PlatformBitmapBaseFactory_PlatformTextureBaseFactory [this p_image p_bitmapFactory p_textureFactory]
   (let-do [l_image 0l l_bitmapFactory 0l l_textureFactory 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_bitmapFactory p_bitmapFactory)

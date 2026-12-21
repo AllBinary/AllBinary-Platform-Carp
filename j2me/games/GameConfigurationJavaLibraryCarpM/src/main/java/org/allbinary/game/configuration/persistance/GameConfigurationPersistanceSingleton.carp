@@ -26,7 +26,8 @@
 (defn GameConfigurationPersistanceSingleton__sset_GAME_PERSISTANCE [v]
   (do
     (ignore (GameConfigurationPersistanceSingleton__clinit))
-    (set! GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE v)
+    (when (Long.= jexc 0l)
+      (set! GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE v))
     v))
 (register GameConfigurationPersistanceSingleton__clinit (Fn [] Long) "GameConfigurationPersistanceSingleton__clinit")
 (defn GameConfigurationPersistanceSingleton__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GameConfigurationPersistanceSingleton__sinit 1l)
         (ignore (KeyValuePersistance__clinit))
-        (set! GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE (GameConfigurationPersistanceSingleton__new_0))
+        (let [jo1 (GameConfigurationPersistanceSingleton__new_0)] (when (Long.= jexc 0l) (set! GameConfigurationPersistanceSingleton__sv_GAME_PERSISTANCE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

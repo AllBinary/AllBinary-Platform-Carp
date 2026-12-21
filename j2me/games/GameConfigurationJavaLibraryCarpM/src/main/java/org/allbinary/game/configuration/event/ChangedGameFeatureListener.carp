@@ -26,7 +26,8 @@
 (defn ChangedGameFeatureListener__sset_gameFeatureListener [v]
   (do
     (ignore (ChangedGameFeatureListener__clinit))
-    (set! ChangedGameFeatureListener__sv_gameFeatureListener v)
+    (when (Long.= jexc 0l)
+      (set! ChangedGameFeatureListener__sv_gameFeatureListener v))
     v))
 (register ChangedGameFeatureListener__clinit (Fn [] Long) "ChangedGameFeatureListener__clinit")
 (defn ChangedGameFeatureListener__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ChangedGameFeatureListener__sinit 1l)
         (ignore (BaseChangedGameFeatureListener__clinit))
-        (set! ChangedGameFeatureListener__sv_gameFeatureListener (ChangedGameFeatureListener__new_0))
+        (let [jo1 (ChangedGameFeatureListener__new_0)] (when (Long.= jexc 0l) (set! ChangedGameFeatureListener__sv_gameFeatureListener jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,11 +86,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO (Fn [Long Long] Long) "ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO")
-(defn ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO [this p_gameConfiguration]
+(register ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO__xGameConfiguration (Fn [Long Long] Long) "ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO__xGameConfiguration")
+(defn ChangedGameFeatureListener__m_isChangedGameConfiguration_1__pO__xGameConfiguration [this p_gameConfiguration]
   (let-do [l_gameConfiguration 0l jret 0l jx 0l]
     (set! l_gameConfiguration p_gameConfiguration)
-    (set! jret (jm_contains_1__hO (ChangedGameFeatureListener__uget_list this) l_gameConfiguration))
+    (set! jret (jm_contains_1__hO__xGameConfiguration (ChangedGameFeatureListener__uget_list this) l_gameConfiguration))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do

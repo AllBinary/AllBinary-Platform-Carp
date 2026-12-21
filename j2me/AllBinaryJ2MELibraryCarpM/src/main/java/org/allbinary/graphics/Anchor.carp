@@ -26,7 +26,8 @@
 (defn Anchor__sset_TOP_LEFT [v]
   (do
     (ignore (Anchor__clinit))
-    (set! Anchor__sv_TOP_LEFT v)
+    (when (Long.= jexc 0l)
+      (set! Anchor__sv_TOP_LEFT v))
     v))
 (register Anchor__clinit (Fn [] Long) "Anchor__clinit")
 (defn Anchor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! Anchor__sinit 1l)
         (ignore (Object__clinit))
-        (set! Anchor__sv_TOP_LEFT (Long.bit-and (Graphics__sget_TOP) (Graphics__sget_LEFT)))
+        (let [jo1 (Long.bit-and (Graphics__sget_TOP) (Graphics__sget_LEFT))] (when (Long.= jexc 0l) (set! Anchor__sv_TOP_LEFT jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

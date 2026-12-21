@@ -26,7 +26,8 @@
 (defn MobileClientInformation__sset_DESC [v]
   (do
     (ignore (MobileClientInformation__clinit))
-    (set! MobileClientInformation__sv_DESC v)
+    (when (Long.= jexc 0l)
+      (set! MobileClientInformation__sv_DESC v))
     v))
 (def MobileClientInformation__sv_ANDROID_DESC 0l)
 (register MobileClientInformation__sget_ANDROID_DESC (Fn [] Long) "MobileClientInformation__sget_ANDROID_DESC")
@@ -38,7 +39,8 @@
 (defn MobileClientInformation__sset_ANDROID_DESC [v]
   (do
     (ignore (MobileClientInformation__clinit))
-    (set! MobileClientInformation__sv_ANDROID_DESC v)
+    (when (Long.= jexc 0l)
+      (set! MobileClientInformation__sv_ANDROID_DESC v))
     v))
 (register MobileClientInformation__clinit (Fn [] Long) "MobileClientInformation__clinit")
 (defn MobileClientInformation__clinit []
@@ -52,7 +54,7 @@
         (set! MobileClientInformation__sinit 1l)
         (ignore (AbeClientInformation__clinit))
         (set! MobileClientInformation__sv_DESC (jr_str "Mobile"))
-        (set! MobileClientInformation__sv_ANDROID_DESC (jr_concat (jr_str "Android") (MobileClientInformation__sget_DESC)))
+        (let [jo1 (jr_concat (jr_str "Android") (MobileClientInformation__sget_DESC))] (when (Long.= jexc 0l) (set! MobileClientInformation__sv_ANDROID_DESC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

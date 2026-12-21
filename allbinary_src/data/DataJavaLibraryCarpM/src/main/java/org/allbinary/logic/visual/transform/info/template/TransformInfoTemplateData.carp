@@ -27,7 +27,8 @@
 (defn TransformInfoTemplateData__sset_instance [v]
   (do
     (ignore (TransformInfoTemplateData__clinit))
-    (set! TransformInfoTemplateData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TransformInfoTemplateData__sv_instance v))
     v))
 (register TransformInfoTemplateData__clinit (Fn [] Long) "TransformInfoTemplateData__clinit")
 (defn TransformInfoTemplateData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TransformInfoTemplateData__sinit 1l)
         (ignore (Object__clinit))
-        (set! TransformInfoTemplateData__sv_instance (TransformInfoTemplateData__new_0))
+        (let [jo1 (TransformInfoTemplateData__new_0)] (when (Long.= jexc 0l) (set! TransformInfoTemplateData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn ToolFactory__sset_instance [v]
   (do
     (ignore (ToolFactory__clinit))
-    (set! ToolFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ToolFactory__sv_instance v))
     v))
 (register ToolFactory__clinit (Fn [] Long) "ToolFactory__clinit")
 (defn ToolFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ToolFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ToolFactory__sv_instance (ToolFactory__new_0))
+        (let [jo1 (ToolFactory__new_0)] (when (Long.= jexc 0l) (set! ToolFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

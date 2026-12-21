@@ -88,9 +88,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ShippingMethodsView__m_toXmlNode_1__pO (Fn [Long Long] Long) "ShippingMethodsView__m_toXmlNode_1__pO")
-(defn ShippingMethodsView__m_toXmlNode_1__pO [this p_document]
-  (let-do [l_document 0l l_shippingMethodsNode 0l l_order 0l l_basket 0l l_shippingAddressesEntityInterface 0l l_streetAddress 0l l_shippingVector 0l l_size 0l l_index 0l jfirst_N73750 false l_shippingMethodNode 0l l_shipping 0l l_shippingView 0l l_shippingCost 0l l_subTotal 0l l_taxRate 0l l_tax 0l l_total 0l l_e 0l jret 0l jx 0l]
+(register ShippingMethodsView__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "ShippingMethodsView__m_toXmlNode_1__pO__xDocument")
+(defn ShippingMethodsView__m_toXmlNode_1__pO__xDocument [this p_document]
+  (let-do [l_document 0l l_shippingMethodsNode 0l l_order 0l l_basket 0l l_shippingAddressesEntityInterface 0l l_streetAddress 0l l_shippingVector 0l l_size 0l l_index 0l jfirst_N75504 false l_shippingMethodNode 0l l_shipping 0l l_shippingView 0l l_shippingCost 0l l_subTotal 0l l_taxRate 0l l_tax 0l l_total 0l l_e 0l jret 0l jx 0l]
     (set! l_document p_document)
     (while (Long.= jx 0l)
       (do
@@ -130,12 +130,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N73750 true)
+            (set! jfirst_N75504 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N73750)
+                (when (not jfirst_N75504)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N73750 false)
+                (set! jfirst_N75504 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -151,12 +151,12 @@
                 (when (Long.= jx 0l)
                   (do
                     (set! l_shippingView l_shipping)
-                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (jm_toXmlNode_1__hO l_shippingView l_document)))
+                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (jm_toXmlNode_1__hO__xDocument l_shippingView l_document)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_shippingCost (jm_getCost_1__hO l_shipping l_order))
+                    (set! l_shippingCost (jm_getCost_1__hO__xOrderInterface l_shipping l_order))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -166,7 +166,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_taxRate (jm_getTaxRate_2__hOO (jm_getInstance_2__hUO (TaxFactory__s_getInstance_0) (ShippingMethodsView__uget_abeClientInformation this) (ShippingMethodsView__uget_storeFrontInterface this)) l_streetAddress (ShippingMethodsView__uget_storeFrontInterface this)))
+                    (set! l_taxRate (jm_getTaxRate_2__hOO__xStreetAddress_StoreFrontInterface (jm_getInstance_2__hUO (TaxFactory__s_getInstance_0) (ShippingMethodsView__uget_abeClientInformation this) (ShippingMethodsView__uget_storeFrontInterface this)) l_streetAddress (ShippingMethodsView__uget_storeFrontInterface this)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -196,7 +196,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_multiply_1__hO l_tax l_taxRate))
+                    (ignore (jm_multiply_1__hO__xFloat l_tax l_taxRate))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -206,37 +206,37 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (ShippingMethodsData__sget_SHIPPINGCOST) (jm_toString_0 l_shippingCost))))
+                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (ShippingMethodsData__sget_SHIPPINGCOST) (jm_toString_0 l_shippingCost))))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (ShippingMethodsData__sget_TAXRATE) (jm_toString_0 l_taxRate))))
+                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (ShippingMethodsData__sget_TAXRATE) (jm_toString_0 l_taxRate))))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (ShippingMethodsData__sget_SUBTOTAL) (jm_toString_0 l_subTotal))))
+                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (ShippingMethodsData__sget_SUBTOTAL) (jm_toString_0 l_subTotal))))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOUS l_document (ShippingMethodsData__sget_TAX) (jm_toString_0 l_tax))))
+                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (ShippingMethodsData__sget_TAX) (jm_toString_0 l_tax))))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (ShippingMethodsData__sget_TOTAL) (jm_toString_0 l_total))))
+                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (ShippingMethodsData__sget_TOTAL) (jm_toString_0 l_total))))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (jgetf_DEFAULT (EntryData__s_getInstance_0)) (jm_getName_0 (jm_getDefault_0 (ShippingMethodsView__uget_shippingMethods this))))))
+                    (ignore (jm_appendChild_1__hU l_shippingMethodNode (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (jgetf_DEFAULT (EntryData__s_getInstance_0)) (jm_getName_0 (jm_getDefault_0 (ShippingMethodsView__uget_shippingMethods this))))))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_appendChild_1__hO l_shippingMethodsNode l_shippingMethodNode))
+                    (ignore (jm_appendChild_1__hO__xNode l_shippingMethodsNode l_shippingMethodNode))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))
             (when (Long.= jx 2l) (set! jx 0l))
@@ -281,7 +281,7 @@
 (register ShippingMethodsView__m_addDomNodeInterfaces_0 (Fn [Long] Long) "ShippingMethodsView__m_addDomNodeInterfaces_0")
 (defn ShippingMethodsView__m_addDomNodeInterfaces_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_addDomNodeInterface_1__hO this this))
+    (ignore (jm_addDomNodeInterface_1__hO__xDomNodeInterface this this))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

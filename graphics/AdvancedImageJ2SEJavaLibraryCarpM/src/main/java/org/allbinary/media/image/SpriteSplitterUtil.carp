@@ -27,7 +27,8 @@
 (defn SpriteSplitterUtil__sset_instance [v]
   (do
     (ignore (SpriteSplitterUtil__clinit))
-    (set! SpriteSplitterUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SpriteSplitterUtil__sv_instance v))
     v))
 (register SpriteSplitterUtil__clinit (Fn [] Long) "SpriteSplitterUtil__clinit")
 (defn SpriteSplitterUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SpriteSplitterUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! SpriteSplitterUtil__sv_instance (SpriteSplitterUtil__new_0))
+        (let [jo1 (SpriteSplitterUtil__new_0)] (when (Long.= jexc 0l) (set! SpriteSplitterUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -164,9 +165,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SpriteSplitterUtil__m_process_9__pOIIIIIISO (Fn [Long Long Long Long Long Long Long Long Long Long] Long) "SpriteSplitterUtil__m_process_9__pOIIIIIISO")
-(defn SpriteSplitterUtil__m_process_9__pOIIIIIISO [this p_imageProcessorInput p_totalFrames p_totalAnimations p_widthReduction p_heightReduction p_increaseWidth p_increaseHeight p_spriteType p_visitor]
-  (let-do [l_imageProcessorInput 0l l_totalFrames 0l l_totalAnimations 0l l_widthReduction 0l l_heightReduction 0l l_increaseWidth 0l l_increaseHeight 0l l_spriteType 0l l_visitor 0l l_bufferedImage 0l l_generatedBufferedImageArray 0l l_bufferedImageArray 0l l_index 0l jfirst_N70170 false l_cellHeight 0l l_cellWidth 0l l_columns 0l l_rows 0l l_imageUtil 0l l_nameEnding 0l l_x 0l l_y 0l l_index2 0l jfirst_N73134 false l_index3 0l jfirst_N73180 false l_imageUnifierProperties 0l l_imageUnifierCell 0l jfirst_N74276 false l_tempBufferedImageArray 0l jfirst_N74388 false l_generatedBufferedImage 0l l_totalFrames2 0l jfirst_N70774 false jfirst_N70820 false jfirst_N71973 false jfirst_N72085 false jret 0l jx 0l]
+(register SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int_int_int_int_String_ImageProcessedVisitor (Fn [Long Long Long Long Long Long Long Long Long Long] Long) "SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int_int_int_int_String_ImageProcessedVisitor")
+(defn SpriteSplitterUtil__m_process_9__pOIIIIIISO__xImageProcessorInput_int_int_int_int_int_int_String_ImageProcessedVisitor [this p_imageProcessorInput p_totalFrames p_totalAnimations p_widthReduction p_heightReduction p_increaseWidth p_increaseHeight p_spriteType p_visitor]
+  (let-do [l_imageProcessorInput 0l l_totalFrames 0l l_totalAnimations 0l l_widthReduction 0l l_heightReduction 0l l_increaseWidth 0l l_increaseHeight 0l l_spriteType 0l l_visitor 0l l_bufferedImage 0l l_generatedBufferedImageArray 0l l_bufferedImageArray 0l l_index 0l jfirst_N70232 false l_cellHeight 0l l_cellWidth 0l l_columns 0l l_rows 0l l_imageUtil 0l l_nameEnding 0l l_x 0l l_y 0l l_index2 0l jfirst_N73196 false l_index3 0l jfirst_N73242 false l_imageUnifierProperties 0l l_imageUnifierCell 0l jfirst_N74338 false l_tempBufferedImageArray 0l jfirst_N74450 false l_generatedBufferedImage 0l l_totalFrames2 0l jfirst_N70836 false jfirst_N70882 false jfirst_N72035 false jfirst_N72147 false jret 0l jx 0l]
     (set! l_imageProcessorInput p_imageProcessorInput)
     (set! l_totalFrames p_totalFrames)
     (set! l_totalAnimations p_totalAnimations)
@@ -186,17 +187,17 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70170 true)
+        (set! jfirst_N70232 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70170)
+            (when (not jfirst_N70232)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70170 false)
+            (set! jfirst_N70232 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_bufferedImageArray)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bufferedImage (jr_aget l_bufferedImageArray l_index))
+                (let [jo1 (jr_aget l_bufferedImageArray l_index)] (when (Long.= jexc 0l) (set! l_bufferedImage jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -219,7 +220,7 @@
                     (do
                       (set! l_columns l_totalFrames)
                       (set! l_rows l_totalAnimations)
-                      (set! l_generatedBufferedImageArray (jr_newArray2 l_rows l_columns))
+                      (let [jo2 (jr_newArray2 l_rows l_columns)] (when (Long.= jexc 0l) (set! l_generatedBufferedImageArray jo2)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
@@ -243,24 +244,24 @@
                       (set! l_x 0l)
                       (set! l_y 0l)
                       (set! l_index2 0l)
-                      (set! jfirst_N73134 true)
+                      (set! jfirst_N73196 true)
                       (while (Long.= jx 0l)
                         (do
-                          (when (not jfirst_N73134)
+                          (when (not jfirst_N73196)
                             (set! l_index2 (ji (Long.+ l_index2 1l))))
-                          (set! jfirst_N73134 false)
+                          (set! jfirst_N73196 false)
                           (when (not (jt (jb (Long.< l_index2 l_rows))))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
                             (do
                               (set! l_y (ji (Long.* l_cellHeight l_index2)))
                               (set! l_index3 0l)
-                              (set! jfirst_N73180 true)
+                              (set! jfirst_N73242 true)
                               (while (Long.= jx 0l)
                                 (do
-                                  (when (not jfirst_N73180)
+                                  (when (not jfirst_N73242)
                                     (set! l_index3 (ji (Long.+ l_index3 1l))))
-                                  (set! jfirst_N73180 false)
+                                  (set! jfirst_N73242 false)
                                   (when (not (jt (jb (Long.< l_index3 l_columns))))
                                     (set! jx 2l))
                                   (when (Long.= jx 0l)
@@ -277,7 +278,7 @@
                                           (set! jx 2l)))))
                                   (when (Long.= jx 0l)
                                     (do
-                                      (set! l_nameEnding (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (StringMaker__new_0) l_index2) (jgetf_UNDERSCORE (SpriteSplitterUtil__uget_commonSeps this))) l_index3)))
+                                      (let [jo3 (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (StringMaker__new_0) l_index2) (jgetf_UNDERSCORE (SpriteSplitterUtil__uget_commonSeps this))) l_index3))] (when (Long.= jexc 0l) (set! l_nameEnding jo3)))
                                       (when (not (Long.= jexc 0l))
                                         (set! jx 2l))))
                                   (when (Long.= jx 0l)
@@ -318,18 +319,18 @@
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_setImageUnifierCell_1__hO l_imageUnifierProperties l_imageUnifierCell))
+                      (ignore (jm_setImageUnifierCell_1__hO__xImageUnifierCell l_imageUnifierProperties l_imageUnifierCell))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
                       (set! l_index2 0l)
-                      (set! jfirst_N74276 true)
+                      (set! jfirst_N74338 true)
                       (while (Long.= jx 0l)
                         (do
-                          (when (not jfirst_N74276)
+                          (when (not jfirst_N74338)
                             (set! l_index2 (ji (Long.+ l_index2 1l))))
-                          (set! jfirst_N74276 false)
+                          (set! jfirst_N74338 false)
                           (when (not (jt (jb (Long.< l_index2 l_rows))))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -341,12 +342,12 @@
                           (when (Long.= jx 0l)
                             (do
                               (set! l_index3 0l)
-                              (set! jfirst_N74388 true)
+                              (set! jfirst_N74450 true)
                               (while (Long.= jx 0l)
                                 (do
-                                  (when (not jfirst_N74388)
+                                  (when (not jfirst_N74450)
                                     (set! l_index3 (ji (Long.+ l_index3 1l))))
-                                  (set! jfirst_N74388 false)
+                                  (set! jfirst_N74450 false)
                                   (when (not (jt (jb (Long.< l_index3 l_columns))))
                                     (set! jx 2l))
                                   (when (Long.= jx 0l)
@@ -356,7 +357,7 @@
                                         (set! jx 2l))))
                                   (when (Long.= jx 0l)
                                     (do
-                                      (set! l_nameEnding (jm_toString_0 (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (StringMaker__new_0) l_index2) (jgetf_UNDERSCORE (SpriteSplitterUtil__uget_commonSeps this))) 1l) (SpriteSplitterUtil__uget__ROW this))))
+                                      (let [jo4 (jm_toString_0 (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (StringMaker__new_0) l_index2) (jgetf_UNDERSCORE (SpriteSplitterUtil__uget_commonSeps this))) 1l) (SpriteSplitterUtil__uget__ROW this)))] (when (Long.= jexc 0l) (set! l_nameEnding jo4)))
                                       (when (not (Long.= jexc 0l))
                                         (set! jx 2l))))))
                               (when (Long.= jx 2l) (set! jx 0l))
@@ -364,12 +365,12 @@
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
                             (do
-                              (set! l_generatedBufferedImage (jm_getImage_2__hAO (ImageUnifierUtil__s_getInstance_0) l_tempBufferedImageArray l_imageUnifierProperties))
+                              (set! l_generatedBufferedImage (jm_getImage_2__hAO__xBufferedImageA_ImageUnifierProperties (ImageUnifierUtil__s_getInstance_0) l_tempBufferedImageArray l_imageUnifierProperties))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
                             (do
-                              (ignore (jm_visit_3__hOSI l_visitor l_generatedBufferedImage l_nameEnding l_index))
+                              (ignore (jm_visit_3__hOSI__xBufferedImage_String_int l_visitor l_generatedBufferedImage l_nameEnding l_index))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))))))
                       (when (Long.= jx 2l) (set! jx 0l))
@@ -392,7 +393,7 @@
                         (do
                           (set! l_columns l_totalAnimations)
                           (set! l_rows l_totalFrames2)
-                          (set! l_generatedBufferedImageArray (jr_newArray2 l_rows l_columns))
+                          (let [jo5 (jr_newArray2 l_rows l_columns)] (when (Long.= jexc 0l) (set! l_generatedBufferedImageArray jo5)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
@@ -406,24 +407,24 @@
                           (set! l_x 0l)
                           (set! l_y 0l)
                           (set! l_index2 0l)
-                          (set! jfirst_N70774 true)
+                          (set! jfirst_N70836 true)
                           (while (Long.= jx 0l)
                             (do
-                              (when (not jfirst_N70774)
+                              (when (not jfirst_N70836)
                                 (set! l_index2 (ji (Long.+ l_index2 1l))))
-                              (set! jfirst_N70774 false)
+                              (set! jfirst_N70836 false)
                               (when (not (jt (jb (Long.< l_index2 l_rows))))
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
                                 (do
                                   (set! l_y (ji (Long.* l_cellHeight l_index2)))
                                   (set! l_index3 0l)
-                                  (set! jfirst_N70820 true)
+                                  (set! jfirst_N70882 true)
                                   (while (Long.= jx 0l)
                                     (do
-                                      (when (not jfirst_N70820)
+                                      (when (not jfirst_N70882)
                                         (set! l_index3 (ji (Long.+ l_index3 1l))))
-                                      (set! jfirst_N70820 false)
+                                      (set! jfirst_N70882 false)
                                       (when (not (jt (jb (Long.< l_index3 l_columns))))
                                         (set! jx 2l))
                                       (when (Long.= jx 0l)
@@ -440,7 +441,7 @@
                                               (set! jx 2l)))))
                                       (when (Long.= jx 0l)
                                         (do
-                                          (set! l_nameEnding (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (jm_append_1__hU (StringMaker__new_0) (jr_aget (jgetf_DIRECTION_NAME (SpriteSplitterUtil__uget_commonStrings this)) l_index2)) (jgetf_UNDERSCORE (SpriteSplitterUtil__uget_commonSeps this))) l_index3)))
+                                          (let [jo6 (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_aget (jgetf_DIRECTION_NAME (SpriteSplitterUtil__uget_commonStrings this)) l_index2)) (jgetf_UNDERSCORE (SpriteSplitterUtil__uget_commonSeps this))) l_index3))] (when (Long.= jexc 0l) (set! l_nameEnding jo6)))
                                           (when (not (Long.= jexc 0l))
                                             (set! jx 2l))))
                                       (when (Long.= jx 0l)
@@ -476,7 +477,7 @@
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
                         (do
-                          (ignore (jm_setImageUnifierCell_1__hO l_imageUnifierProperties l_imageUnifierCell))
+                          (ignore (jm_setImageUnifierCell_1__hO__xImageUnifierCell l_imageUnifierProperties l_imageUnifierCell))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
@@ -487,12 +488,12 @@
                       (when (Long.= jx 0l)
                         (do
                           (set! l_index2 0l)
-                          (set! jfirst_N71973 true)
+                          (set! jfirst_N72035 true)
                           (while (Long.= jx 0l)
                             (do
-                              (when (not jfirst_N71973)
+                              (when (not jfirst_N72035)
                                 (set! l_index2 (ji (Long.+ l_index2 1l))))
-                              (set! jfirst_N71973 false)
+                              (set! jfirst_N72035 false)
                               (when (not (jt (jb (Long.< l_index2 l_rows))))
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
@@ -504,12 +505,12 @@
                               (when (Long.= jx 0l)
                                 (do
                                   (set! l_index3 0l)
-                                  (set! jfirst_N72085 true)
+                                  (set! jfirst_N72147 true)
                                   (while (Long.= jx 0l)
                                     (do
-                                      (when (not jfirst_N72085)
+                                      (when (not jfirst_N72147)
                                         (set! l_index3 (ji (Long.+ l_index3 1l))))
-                                      (set! jfirst_N72085 false)
+                                      (set! jfirst_N72147 false)
                                       (when (not (jt (jb (Long.< l_index3 l_columns))))
                                         (set! jx 2l))
                                       (when (Long.= jx 0l)
@@ -519,7 +520,7 @@
                                             (set! jx 2l))))
                                       (when (Long.= jx 0l)
                                         (do
-                                          (set! l_nameEnding (jm_toString_0 (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (jm_append_1__hU (StringMaker__new_0) (jr_aget (jgetf_DIRECTION_NAME (SpriteSplitterUtil__uget_commonStrings this)) l_index2)) (jgetf_UNDERSCORE (SpriteSplitterUtil__uget_commonSeps this))) 1l) (SpriteSplitterUtil__uget__ROW this))))
+                                          (let [jo7 (jm_toString_0 (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_aget (jgetf_DIRECTION_NAME (SpriteSplitterUtil__uget_commonStrings this)) l_index2)) (jgetf_UNDERSCORE (SpriteSplitterUtil__uget_commonSeps this))) 1l) (SpriteSplitterUtil__uget__ROW this)))] (when (Long.= jexc 0l) (set! l_nameEnding jo7)))
                                           (when (not (Long.= jexc 0l))
                                             (set! jx 2l))))))
                                   (when (Long.= jx 2l) (set! jx 0l))
@@ -527,12 +528,12 @@
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
                                 (do
-                                  (set! l_generatedBufferedImage (jm_getImage_2__hAO (ImageUnifierUtil__s_getInstance_0) l_tempBufferedImageArray l_imageUnifierProperties))
+                                  (set! l_generatedBufferedImage (jm_getImage_2__hAO__xBufferedImageA_ImageUnifierProperties (ImageUnifierUtil__s_getInstance_0) l_tempBufferedImageArray l_imageUnifierProperties))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
                                 (do
-                                  (ignore (jm_visit_3__hOSI l_visitor l_generatedBufferedImage l_nameEnding l_index))
+                                  (ignore (jm_visit_3__hOSI__xBufferedImage_String_int l_visitor l_generatedBufferedImage l_nameEnding l_index))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))))
                           (when (Long.= jx 2l) (set! jx 0l))

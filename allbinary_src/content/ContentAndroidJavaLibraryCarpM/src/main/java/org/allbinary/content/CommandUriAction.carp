@@ -27,7 +27,8 @@
 (defn CommandUriAction__sset_instance [v]
   (do
     (ignore (CommandUriAction__clinit))
-    (set! CommandUriAction__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CommandUriAction__sv_instance v))
     v))
 (register CommandUriAction__clinit (Fn [] Long) "CommandUriAction__clinit")
 (defn CommandUriAction__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CommandUriAction__sinit 1l)
         (ignore (Object__clinit))
-        (set! CommandUriAction__sv_instance (CommandUriAction__new_0))
+        (let [jo1 (CommandUriAction__new_0)] (when (Long.= jexc 0l) (set! CommandUriAction__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,12 +104,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CommandUriAction__m_add_2__pOS (Fn [Long Long Long] Long) "CommandUriAction__m_add_2__pOS")
-(defn CommandUriAction__m_add_2__pOS [this p_command p_url]
+(register CommandUriAction__m_add_2__pOS__xCommand_String (Fn [Long Long Long] Long) "CommandUriAction__m_add_2__pOS__xCommand_String")
+(defn CommandUriAction__m_add_2__pOS__xCommand_String [this p_command p_url]
   (let-do [l_command 0l l_url 0l jret 0l jx 0l]
     (set! l_command p_command)
     (set! l_url p_url)
-    (ignore (jm_put_2__hOS (CommandUriAction__uget_hashtable this) l_command l_url))
+    (ignore (jm_put_2__hOS__xCommand_String (CommandUriAction__uget_hashtable this) l_command l_url))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -118,18 +119,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CommandUriAction__m_process_1__pO (Fn [Long Long] Long) "CommandUriAction__m_process_1__pO")
-(defn CommandUriAction__m_process_1__pO [this p_command]
+(register CommandUriAction__m_process_1__pO__xCommand (Fn [Long Long] Long) "CommandUriAction__m_process_1__pO__xCommand")
+(defn CommandUriAction__m_process_1__pO__xCommand [this p_command]
   (let-do [l_command 0l l_intent 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_command p_command)
     (while (Long.= jx 0l)
       (do
-        (set! l_intent (jm_getIntent_1__hO this l_command))
+        (set! l_intent (jm_getIntent_1__hO__xCommand this l_command))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_startActivity_1__hO (jm_getContext_0 (ResourceUtil__s_getInstance_0)) l_intent))
+            (ignore (jm_startActivity_1__hO__xIntent (jm_getContext_0 (ResourceUtil__s_getInstance_0)) l_intent))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -161,11 +162,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CommandUriAction__m_getIntent_1__pO (Fn [Long Long] Long) "CommandUriAction__m_getIntent_1__pO")
-(defn CommandUriAction__m_getIntent_1__pO [this p_command]
+(register CommandUriAction__m_getIntent_1__pO__xCommand (Fn [Long Long] Long) "CommandUriAction__m_getIntent_1__pO__xCommand")
+(defn CommandUriAction__m_getIntent_1__pO__xCommand [this p_command]
   (let-do [l_command 0l l_url 0l l_uri 0l l_intent 0l jret 0l jx 0l]
     (set! l_command p_command)
-    (set! l_url (jm_get_1__hO (CommandUriAction__uget_hashtable this) l_command))
+    (set! l_url (jm_get_1__hO__xCommand (CommandUriAction__uget_hashtable this) l_command))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

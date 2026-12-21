@@ -27,7 +27,8 @@
 (defn AbeClassLoader__sset_classes [v]
   (do
     (ignore (AbeClassLoader__clinit))
-    (set! AbeClassLoader__sv_classes v)
+    (when (Long.= jexc 0l)
+      (set! AbeClassLoader__sv_classes v))
     v))
 (def AbeClassLoader__sv_PATH 0l)
 (register AbeClassLoader__sget_PATH (Fn [] Long) "AbeClassLoader__sget_PATH")
@@ -39,7 +40,8 @@
 (defn AbeClassLoader__sset_PATH [v]
   (do
     (ignore (AbeClassLoader__clinit))
-    (set! AbeClassLoader__sv_PATH v)
+    (when (Long.= jexc 0l)
+      (set! AbeClassLoader__sv_PATH v))
     v))
 (register AbeClassLoader__clinit (Fn [] Long) "AbeClassLoader__clinit")
 (defn AbeClassLoader__clinit []
@@ -52,7 +54,7 @@
       (do
         (set! AbeClassLoader__sinit 1l)
         (ignore (ClassLoader__clinit))
-        (set! AbeClassLoader__sv_classes (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (let [jo1 (jm_createHashMap_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! AbeClassLoader__sv_classes jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -224,7 +226,7 @@
                           (set! jx 2l)))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_myClass (AbeClassLoader__u_defineClass_4__hSAII this l_name l_classBytes 0l (jr_alen l_classBytes)))
+                      (let [jo1 (AbeClassLoader__u_defineClass_4__hSAII__xString_byteA_int_int this l_name l_classBytes 0l (jr_alen l_classBytes))] (when (Long.= jexc 0l) (set! l_myClass jo1)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
@@ -235,7 +237,7 @@
                           (set! jx 2l)))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_put_2__hSO (AbeClassLoader__sget_classes) l_name l_myClass))
+                      (ignore (jm_put_2__hSO__xString_Class (AbeClassLoader__sget_classes) l_name l_myClass))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))
                 (do
@@ -244,7 +246,7 @@
                     (set! jx 2l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (AbeClassLoader__u_resolveClass_1__hO this l_myClass))
+                (ignore (AbeClassLoader__u_resolveClass_1__hO__xClass this l_myClass))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -301,17 +303,17 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! l_cname (jr_concat (jr_concat (AbeClassLoader__sget_PATH) (String__m_replaceChar_2 l_name 46l (jgetf_SEPARATORCHAR (AbPathData__s_getInstance_0)))) (AbeClassLoader__uget_ENCRYPTED_EXTENSION this)))
+            (let [jo1 (jr_concat (jr_concat (AbeClassLoader__sget_PATH) (String__m_replaceChar_2 l_name 46l (jgetf_SEPARATORCHAR (AbPathData__s_getInstance_0)))) (AbeClassLoader__uget_ENCRYPTED_EXTENSION this))] (when (Long.= jexc 0l) (set! l_cname jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_in (FileInputStream__new_1 l_cname))
+                (let [jo2 (FileInputStream__new_1 l_cname)] (when (Long.= jexc 0l) (set! l_in jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_decrypted (jm_decrypt_2__hOS (AbeClassLoader__uget_abCryptUtil this) l_in (AbeClassLoader__uget_key this)))
+                (set! l_decrypted (jm_decrypt_2__hOS__xFileInputStream_String (AbeClassLoader__uget_abCryptUtil this) l_in (AbeClassLoader__uget_key this)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -335,7 +337,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_in))
+              (ignore (jm_close_1__hO__xFileInputStream (StreamUtil__s_getInstance_0) l_in))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -451,7 +453,7 @@
                       (set! jx 2l)))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_myClass (AbeClassLoader__u_defineClass_4__hSAII this l_name l_classBytes 0l (jr_alen l_classBytes)))
+                  (let [jo1 (AbeClassLoader__u_defineClass_4__hSAII__xString_byteA_int_int this l_name l_classBytes 0l (jr_alen l_classBytes))] (when (Long.= jexc 0l) (set! l_myClass jo1)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -462,7 +464,7 @@
                       (set! jx 2l)))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_put_2__hSO (AbeClassLoader__sget_classes) l_name l_myClass))
+                  (ignore (jm_put_2__hSO__xString_Class (AbeClassLoader__sget_classes) l_name l_myClass))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))
             (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_LOADER (LogConfigTypeFactory__s_getInstance_0))))
@@ -472,7 +474,7 @@
                   (set! jx 2l))))))
         (when (Long.= jx 0l)
           (do
-            (ignore (AbeClassLoader__u_resolveClass_1__hO this l_myClass))
+            (ignore (AbeClassLoader__u_resolveClass_1__hO__xClass this l_myClass))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

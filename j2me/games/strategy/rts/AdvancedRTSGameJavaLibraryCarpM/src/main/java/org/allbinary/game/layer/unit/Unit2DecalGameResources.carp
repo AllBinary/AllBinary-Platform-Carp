@@ -26,7 +26,8 @@
 (defn Unit2DecalGameResources__sset_instance [v]
   (do
     (ignore (Unit2DecalGameResources__clinit))
-    (set! Unit2DecalGameResources__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! Unit2DecalGameResources__sv_instance v))
     v))
 (register Unit2DecalGameResources__clinit (Fn [] Long) "Unit2DecalGameResources__clinit")
 (defn Unit2DecalGameResources__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! Unit2DecalGameResources__sinit 1l)
         (ignore (BasicGameResources__clinit))
-        (set! Unit2DecalGameResources__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! Unit2DecalGameResources__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -90,7 +91,7 @@
           (ignore (jr_aput ja1 3l l_SIZE_FIVE))
           (ignore (jr_aput ja1 4l l_SIZE_SIX))
           ja1))
-        (ignore (BasicGameResources__m_init_2__hSA this l_ROOT l_SIZE))
+        (ignore (BasicGameResources__m_init_2__hSA__xString_StringA this l_ROOT l_SIZE))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

@@ -26,7 +26,8 @@
 (defn OpenGLImageCacheFactory__sset_IMAGE_CACHE [v]
   (do
     (ignore (OpenGLImageCacheFactory__clinit))
-    (set! OpenGLImageCacheFactory__sv_IMAGE_CACHE v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLImageCacheFactory__sv_IMAGE_CACHE v))
     v))
 (register OpenGLImageCacheFactory__clinit (Fn [] Long) "OpenGLImageCacheFactory__clinit")
 (defn OpenGLImageCacheFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! OpenGLImageCacheFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLImageCacheFactory__sv_IMAGE_CACHE (OpenGLImageCache__new_0))
+        (let [jo1 (OpenGLImageCache__new_0)] (when (Long.= jexc 0l) (set! OpenGLImageCacheFactory__sv_IMAGE_CACHE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

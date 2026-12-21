@@ -13,7 +13,8 @@
 (defn ArrayUtil__sset_instance [v]
   (do
     (ignore (ArrayUtil__clinit))
-    (set! ArrayUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ArrayUtil__sv_instance v))
     v))
 (register ArrayUtil__clinit (Fn [] Long) "ArrayUtil__clinit")
 (defn ArrayUtil__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! ArrayUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ArrayUtil__sv_instance (ArrayUtil__new_0))
+        (let [jo1 (ArrayUtil__new_0)] (when (Long.= jexc 0l) (set! ArrayUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -82,8 +83,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOf_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOf_2__pAI")
-(defn ArrayUtil__m_copyOf_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOf_2__pAI__xAnyA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOf_2__pAI__xAnyA_int")
+(defn ArrayUtil__m_copyOf_2__pAI__xAnyA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -94,8 +95,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOfType_3__pAIO (Fn [Long Long Long Long] Long) "ArrayUtil__m_copyOfType_3__pAIO")
-(defn ArrayUtil__m_copyOfType_3__pAIO [this p_original p_newLength p_newType]
+(register ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class (Fn [Long Long Long Long] Long) "ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class")
+(defn ArrayUtil__m_copyOfType_3__pAIO__xAnyA_int_Class [this p_original p_newLength p_newType]
   (let-do [l_original 0l l_newLength 0l l_newType 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -121,8 +122,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOfbyte_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfbyte_2__pAI")
-(defn ArrayUtil__m_copyOfbyte_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int")
+(defn ArrayUtil__m_copyOfbyte_2__pAI__xbyteA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -147,8 +148,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOfshort_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfshort_2__pAI")
-(defn ArrayUtil__m_copyOfshort_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOfshort_2__pAI__xshortA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfshort_2__pAI__xshortA_int")
+(defn ArrayUtil__m_copyOfshort_2__pAI__xshortA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -173,8 +174,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOfint_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfint_2__pAI")
-(defn ArrayUtil__m_copyOfint_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOfint_2__pAI__xintA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfint_2__pAI__xintA_int")
+(defn ArrayUtil__m_copyOfint_2__pAI__xintA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -199,8 +200,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOflong_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOflong_2__pAI")
-(defn ArrayUtil__m_copyOflong_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOflong_2__pAI__xlongA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOflong_2__pAI__xlongA_int")
+(defn ArrayUtil__m_copyOflong_2__pAI__xlongA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -225,8 +226,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOfchar_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfchar_2__pAI")
-(defn ArrayUtil__m_copyOfchar_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOfchar_2__pAI__xcharA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfchar_2__pAI__xcharA_int")
+(defn ArrayUtil__m_copyOfchar_2__pAI__xcharA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -251,8 +252,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOffloat_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOffloat_2__pAI")
-(defn ArrayUtil__m_copyOffloat_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int")
+(defn ArrayUtil__m_copyOffloat_2__pAI__xfloatA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -277,8 +278,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOfdouble_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfdouble_2__pAI")
-(defn ArrayUtil__m_copyOfdouble_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int")
+(defn ArrayUtil__m_copyOfdouble_2__pAI__xdoubleA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -303,8 +304,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_copyOfboolean_2__pAI (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfboolean_2__pAI")
-(defn ArrayUtil__m_copyOfboolean_2__pAI [this p_original p_newLength]
+(register ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int (Fn [Long Long Long] Long) "ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int")
+(defn ArrayUtil__m_copyOfboolean_2__pAI__xbooleanA_int [this p_original p_newLength]
   (let-do [l_original 0l l_newLength 0l l_copy 0l jret 0l jx 0l]
     (set! l_original p_original)
     (set! l_newLength p_newLength)
@@ -329,8 +330,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_reverse_1__pA (Fn [Long Long] Long) "ArrayUtil__m_reverse_1__pA")
-(defn ArrayUtil__m_reverse_1__pA [this p_intArray]
+(register ArrayUtil__m_reverse_1__pA__xintA (Fn [Long Long] Long) "ArrayUtil__m_reverse_1__pA__xintA")
+(defn ArrayUtil__m_reverse_1__pA__xintA [this p_intArray]
   (let-do [l_intArray 0l l_length 0l l_temp 0l l_size 0l l_index 0l jfirst_N70021 false jret 0l jx 0l]
     (set! l_intArray p_intArray)
     (set! l_length (ji (Long.- (jr_alen l_intArray) 1l)))
@@ -347,7 +348,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_temp (jr_aget l_intArray l_index))
+            (let [jo1 (jr_aget l_intArray l_index)] (when (Long.= jexc 0l) (set! l_temp jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -370,8 +371,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_flip_3__pAII (Fn [Long Long Long Long] Long) "ArrayUtil__m_flip_3__pAII")
-(defn ArrayUtil__m_flip_3__pAII [this p_intArray p_width p_height]
+(register ArrayUtil__m_flip_3__pAII__xintA_int_int (Fn [Long Long Long Long] Long) "ArrayUtil__m_flip_3__pAII__xintA_int_int")
+(defn ArrayUtil__m_flip_3__pAII__xintA_int_int [this p_intArray p_width p_height]
   (let-do [l_intArray 0l l_width 0l l_height 0l l_length 0l l_temp 0l l_index 0l l_rowIndex 0l l_y 0l jfirst_N70424 false l_x 0l jfirst_N70432 false jret 0l jx 0l]
     (set! l_intArray p_intArray)
     (set! l_width p_width)
@@ -404,7 +405,7 @@
                   (do
                     (set! l_rowIndex (ji (Long.* (ji (Long.- l_length l_y)) l_width)))
                     (set! l_index (ji (Long.+ l_x (ji (Long.* l_y l_width)))))
-                    (set! l_temp (jr_aget l_intArray l_index))
+                    (let [jo1 (jr_aget l_intArray l_index)] (when (Long.= jexc 0l) (set! l_temp jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -430,8 +431,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA (Fn [Long Long] Long) "ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA")
-(defn ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA [this p_twoDimensionalIntArray]
+(register ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA (Fn [Long Long] Long) "ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA")
+(defn ArrayUtil__m_toStringFromTwoDimensionaArray_1__pA__xintAA [this p_twoDimensionalIntArray]
   (let-do [l_twoDimensionalIntArray 0l l_stringBuffer 0l l_commonSeps 0l l_endIndex 0l l_endIndex2 0l l_index 0l jfirst_N71144 false l_index2 0l jfirst_N71191 false jret 0l jx 0l]
     (set! l_twoDimensionalIntArray p_twoDimensionalIntArray)
     (set! l_stringBuffer (StringMaker__new_0))
@@ -483,7 +484,7 @@
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_appendint_1__hU l_stringBuffer (ji (jr_aget (jr_aget l_twoDimensionalIntArray l_index) l_index2))))
+                        (ignore (jm_appendint_1__hI l_stringBuffer (jr_aget (jr_aget l_twoDimensionalIntArray l_index) l_index2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -518,8 +519,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_toStringFromObjectArray_1__pA (Fn [Long Long] Long) "ArrayUtil__m_toStringFromObjectArray_1__pA")
-(defn ArrayUtil__m_toStringFromObjectArray_1__pA [this p_objectArray]
+(register ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA (Fn [Long Long] Long) "ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA")
+(defn ArrayUtil__m_toStringFromObjectArray_1__pA__xAnyA [this p_objectArray]
   (let-do [l_objectArray 0l l_stringBuffer 0l l_commonSeps 0l l_index 0l jfirst_N71693 false jret 0l jx 0l]
     (set! l_objectArray p_objectArray)
     (set! l_stringBuffer (StringMaker__new_0))
@@ -569,8 +570,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ArrayUtil__m_toStringFromByteArray_1__pA (Fn [Long Long] Long) "ArrayUtil__m_toStringFromByteArray_1__pA")
-(defn ArrayUtil__m_toStringFromByteArray_1__pA [this p_byteArray]
+(register ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA (Fn [Long Long] Long) "ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA")
+(defn ArrayUtil__m_toStringFromByteArray_1__pA__xbyteA [this p_byteArray]
   (let-do [l_byteArray 0l l_stringBuffer 0l l_commonSeps 0l l_index 0l jfirst_N72073 false jret 0l jx 0l]
     (set! l_byteArray p_byteArray)
     (set! l_stringBuffer (StringMaker__new_0))

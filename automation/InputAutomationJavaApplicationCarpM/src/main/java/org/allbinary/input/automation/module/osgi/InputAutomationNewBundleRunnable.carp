@@ -27,7 +27,8 @@
 (defn InputAutomationNewBundleRunnable__sset_FILE [v]
   (do
     (ignore (InputAutomationNewBundleRunnable__clinit))
-    (set! InputAutomationNewBundleRunnable__sv_FILE v)
+    (when (Long.= jexc 0l)
+      (set! InputAutomationNewBundleRunnable__sv_FILE v))
     v))
 (def InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP 0l)
 (register InputAutomationNewBundleRunnable__sget_JAR_DIR_PROP (Fn [] Long) "InputAutomationNewBundleRunnable__sget_JAR_DIR_PROP")
@@ -39,7 +40,8 @@
 (defn InputAutomationNewBundleRunnable__sset_JAR_DIR_PROP [v]
   (do
     (ignore (InputAutomationNewBundleRunnable__clinit))
-    (set! InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP v)
+    (when (Long.= jexc 0l)
+      (set! InputAutomationNewBundleRunnable__sv_JAR_DIR_PROP v))
     v))
 (def InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH 0l)
 (register InputAutomationNewBundleRunnable__sget_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH (Fn [] Long) "InputAutomationNewBundleRunnable__sget_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH")
@@ -51,7 +53,8 @@
 (defn InputAutomationNewBundleRunnable__sset_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH [v]
   (do
     (ignore (InputAutomationNewBundleRunnable__clinit))
-    (set! InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH v)
+    (when (Long.= jexc 0l)
+      (set! InputAutomationNewBundleRunnable__sv_INPUT_AUTMATION_MODULE_BUNDLE_JAR_PATH v))
     v))
 (def InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL 0l)
 (register InputAutomationNewBundleRunnable__sget_MODULES_START_LEVEL (Fn [] Long) "InputAutomationNewBundleRunnable__sget_MODULES_START_LEVEL")
@@ -63,7 +66,8 @@
 (defn InputAutomationNewBundleRunnable__sset_MODULES_START_LEVEL [v]
   (do
     (ignore (InputAutomationNewBundleRunnable__clinit))
-    (set! InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL v)
+    (when (Long.= jexc 0l)
+      (set! InputAutomationNewBundleRunnable__sv_MODULES_START_LEVEL v))
     v))
 (register InputAutomationNewBundleRunnable__clinit (Fn [] Long) "InputAutomationNewBundleRunnable__clinit")
 (defn InputAutomationNewBundleRunnable__clinit []
@@ -141,8 +145,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register InputAutomationNewBundleRunnable__m_setThread_1__pO (Fn [Long Long] Long) "InputAutomationNewBundleRunnable__m_setThread_1__pO")
-(defn InputAutomationNewBundleRunnable__m_setThread_1__pO [this p_thread]
+(register InputAutomationNewBundleRunnable__m_setThread_1__pO__xThread (Fn [Long Long] Long) "InputAutomationNewBundleRunnable__m_setThread_1__pO__xThread")
+(defn InputAutomationNewBundleRunnable__m_setThread_1__pO__xThread [this p_thread]
   (let-do [l_thread 0l]
     (set! l_thread p_thread)
     0l))
@@ -164,7 +168,7 @@
     0l))
 (register InputAutomationNewBundleRunnable__m_updateModules_0 (Fn [Long] Long) "InputAutomationNewBundleRunnable__m_updateModules_0")
 (defn InputAutomationNewBundleRunnable__m_updateModules_0 [this]
-  (let-do [l_list 0l l_size 0l l_bundle 0l l_index 0l jfirst_N73647 false jret 0l jx 0l]
+  (let-do [l_list 0l l_size 0l l_bundle 0l l_index 0l jfirst_N73706 false jret 0l jx 0l]
     (ignore (jm_putF_3__hSOS (InputAutomationNewBundleRunnable__uget_logUtil this) (jgetf_START (InputAutomationNewBundleRunnable__uget_commonStrings this)) this (jr_str "updateModules")))
     (when (not (Long.= jexc 0l))
       (do
@@ -188,17 +192,17 @@
       (do
         (set! l_bundle 0l)
         (set! l_index 0l)
-        (set! jfirst_N73647 true)
+        (set! jfirst_N73706 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73647)
+            (when (not jfirst_N73706)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73647 false)
+            (set! jfirst_N73706 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bundle (jm_install_1__hO this (jm_get_1__hI l_list l_index)))
+                (let [jo1 (jm_install_1__hO__xURL this (jm_get_1__hI l_list l_index))] (when (Long.= jexc 0l) (set! l_bundle jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -219,7 +223,7 @@
     jret))
 (register InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0 (Fn [Long] Long) "InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0")
 (defn InputAutomationNewBundleRunnable__m_getAllJarSymbolicNameHashMap_0 [this]
-  (let-do [l_hashMap 0l l_jarFileBasicArrayList 0l l_size 0l l_file 0l l_index 0l jfirst_N74175 false l_fileInputStream 0l l_jarInputStream 0l l_manifest 0l l_symbolicName 0l jret 0l jx 0l]
+  (let-do [l_hashMap 0l l_jarFileBasicArrayList 0l l_size 0l l_file 0l l_index 0l jfirst_N74234 false l_fileInputStream 0l l_jarInputStream 0l l_manifest 0l l_symbolicName 0l jret 0l jx 0l]
     (ignore (jm_putF_3__hSOS (InputAutomationNewBundleRunnable__uget_logUtil this) (jgetf_START (InputAutomationNewBundleRunnable__uget_commonStrings this)) this (jr_str "getAllJarSymbolicNameHashMap")))
     (when (not (Long.= jexc 0l))
       (do
@@ -257,17 +261,17 @@
       (do
         (set! l_file 0l)
         (set! l_index 0l)
-        (set! jfirst_N74175 true)
+        (set! jfirst_N74234 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74175)
+            (when (not jfirst_N74234)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74175 false)
+            (set! jfirst_N74234 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_file (jm_get_1__hI l_jarFileBasicArrayList l_index))
+                (let [jo1 (jm_get_1__hI l_jarFileBasicArrayList l_index)] (when (Long.= jexc 0l) (set! l_file jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -296,7 +300,7 @@
                         (when (Long.= jx 0l)
                           (when (jt (jb (not (Long.= l_symbolicName 0l))))
                             (do
-                              (ignore (jm_put_2__hSO l_hashMap l_symbolicName (URL__new_1 (jr_concat (InputAutomationNewBundleRunnable__sget_FILE) (jm_getAbsolutePath_0 l_file)))))
+                              (ignore (jm_put_2__hSO__xString_URL l_hashMap l_symbolicName (URL__new_1 (jr_concat (InputAutomationNewBundleRunnable__sget_FILE) (jm_getAbsolutePath_0 l_file)))))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))))))))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -331,7 +335,7 @@
     (when (Long.= jx 0l)
       (when (jt (jm_startsWith_1__hS l_baseJarPath (InputAutomationNewBundleRunnable__sget_FILE)))
         (do
-          (set! l_baseJarPath (jm_substring_1__hI l_baseJarPath (jm_length_0 (InputAutomationNewBundleRunnable__sget_FILE))))
+          (let [jo1 (jm_substring_1__hI l_baseJarPath (jm_length_0 (InputAutomationNewBundleRunnable__sget_FILE)))] (when (Long.= jexc 0l) (set! l_baseJarPath jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -367,7 +371,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_search_2__hOU (SubDirectory__s_getInstance_0) l_jarFileFilter (FileWrapperUtil__s_wrapFile_1__hO l_file)))
+        (set! jret (jm_search_2__hOU (SubDirectory__s_getInstance_0) l_jarFileFilter (FileWrapperUtil__s_wrapFile_1__hO__xFile l_file)))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
@@ -376,7 +380,7 @@
     jret))
 (register InputAutomationNewBundleRunnable__m_getInstalledJarSymbolicNameBasicArrayList_0 (Fn [Long] Long) "InputAutomationNewBundleRunnable__m_getInstalledJarSymbolicNameBasicArrayList_0")
 (defn InputAutomationNewBundleRunnable__m_getInstalledJarSymbolicNameBasicArrayList_0 [this]
-  (let-do [l_vector 0l l_bundleContext 0l l_bundleArray 0l l_index 0l jfirst_N75623 false l_bundle 0l jret 0l jx 0l]
+  (let-do [l_vector 0l l_bundleContext 0l l_bundleArray 0l l_index 0l jfirst_N75682 false l_bundle 0l jret 0l jx 0l]
     (ignore (jm_putF_3__hSOS (InputAutomationNewBundleRunnable__uget_logUtil this) (jgetf_START (InputAutomationNewBundleRunnable__uget_commonStrings this)) this (jr_str "getInstalledJarSymbolicNameBasicArrayList")))
     (when (not (Long.= jexc 0l))
       (do
@@ -414,12 +418,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N75623 true)
+              (set! jfirst_N75682 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N75623)
+                  (when (not jfirst_N75682)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N75623 false)
+                  (set! jfirst_N75682 false)
                   (when (not (jt (jb (Long.< l_index (jr_alen l_bundleArray)))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -448,7 +452,7 @@
     jret))
 (register InputAutomationNewBundleRunnable__m_isInstalled_1__pS (Fn [Long Long] Long) "InputAutomationNewBundleRunnable__m_isInstalled_1__pS")
 (defn InputAutomationNewBundleRunnable__m_isInstalled_1__pS [this p_symbolicName]
-  (let-do [l_symbolicName 0l l_list 0l l_size 0l l_nextSymbolicName 0l l_index 0l jfirst_N76035 false jret 0l jx 0l]
+  (let-do [l_symbolicName 0l l_list 0l l_size 0l l_nextSymbolicName 0l l_index 0l jfirst_N76094 false jret 0l jx 0l]
     (set! l_symbolicName p_symbolicName)
     (ignore (jm_putF_3__hSOS (InputAutomationNewBundleRunnable__uget_logUtil this) (jr_concat (jgetf_START (CommonLabels__s_getInstance_0)) l_symbolicName) this (jr_str "isInstalled")))
     (when (not (Long.= jexc 0l))
@@ -473,17 +477,17 @@
       (do
         (set! l_nextSymbolicName 0l)
         (set! l_index 0l)
-        (set! jfirst_N76035 true)
+        (set! jfirst_N76094 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N76035)
+            (when (not jfirst_N76094)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N76035 false)
+            (set! jfirst_N76094 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextSymbolicName (jm_get_1__hI l_list l_index))
+                (let [jo1 (jm_get_1__hI l_list l_index)] (when (Long.= jexc 0l) (set! l_nextSymbolicName jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -508,7 +512,7 @@
     jret))
 (register InputAutomationNewBundleRunnable__m_findNewModules_0 (Fn [Long] Long) "InputAutomationNewBundleRunnable__m_findNewModules_0")
 (defn InputAutomationNewBundleRunnable__m_findNewModules_0 [this]
-  (let-do [l_vector 0l l_hashMap 0l l_set 0l l_symbolicNameArray 0l l_size 0l l_index 0l jfirst_N76608 false l_symbolicName 0l jret 0l jx 0l]
+  (let-do [l_vector 0l l_hashMap 0l l_set 0l l_symbolicNameArray 0l l_size 0l l_index 0l jfirst_N76667 false l_symbolicName 0l jret 0l jx 0l]
     (ignore (jm_putF_3__hSOS (InputAutomationNewBundleRunnable__uget_logUtil this) (jgetf_START (InputAutomationNewBundleRunnable__uget_commonStrings this)) this (jr_str "findNewModules")))
     (when (not (Long.= jexc 0l))
       (do
@@ -553,12 +557,12 @@
       (do
         (set! l_size (jr_alen l_symbolicNameArray))
         (set! l_index 0l)
-        (set! jfirst_N76608 true)
+        (set! jfirst_N76667 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N76608)
+            (when (not jfirst_N76667)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N76608 false)
+            (set! jfirst_N76667 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -586,8 +590,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputAutomationNewBundleRunnable__m_install_1__pO (Fn [Long Long] Long) "InputAutomationNewBundleRunnable__m_install_1__pO")
-(defn InputAutomationNewBundleRunnable__m_install_1__pO [this p_url]
+(register InputAutomationNewBundleRunnable__m_install_1__pO__xURL (Fn [Long Long] Long) "InputAutomationNewBundleRunnable__m_install_1__pO__xURL")
+(defn InputAutomationNewBundleRunnable__m_install_1__pO__xURL [this p_url]
   (let-do [l_url 0l l_bundleContext 0l jret 0l jx 0l]
     (set! l_url p_url)
     (ignore (jm_putF_3__hSOS (InputAutomationNewBundleRunnable__uget_logUtil this) (jr_concat (jgetf_START (CommonLabels__s_getInstance_0)) (jr_strOf l_url)) this (jr_str "install")))
@@ -631,7 +635,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (while (and (Long.= jx 0l) (jt (jm_isRunning_0 this)))
+            (while (and (Long.= jx 0l) (jt (jm_isRunning_0 this)) (Long.= jexc 0l))
               (do
                 (ignore (jm_setStartTimeTNT_0 l_timeHelper))
                 (when (not (Long.= jexc 0l))

@@ -26,7 +26,8 @@
 (defn WebappClassLoaderInfo__sset_classLoader [v]
   (do
     (ignore (WebappClassLoaderInfo__clinit))
-    (set! WebappClassLoaderInfo__sv_classLoader v)
+    (when (Long.= jexc 0l)
+      (set! WebappClassLoaderInfo__sv_classLoader v))
     v))
 (register WebappClassLoaderInfo__clinit (Fn [] Long) "WebappClassLoaderInfo__clinit")
 (defn WebappClassLoaderInfo__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! WebappClassLoaderInfo__sinit 1l)
         (ignore (Object__clinit))
-        (set! WebappClassLoaderInfo__sv_classLoader (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! WebappClassLoaderInfo__sv_classLoader jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

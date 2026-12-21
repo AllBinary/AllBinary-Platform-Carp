@@ -27,7 +27,8 @@
 (defn GenericProfileActionScript__sset_NAME [v]
   (do
     (ignore (GenericProfileActionScript__clinit))
-    (set! GenericProfileActionScript__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfileActionScript__sv_NAME v))
     v))
 (register GenericProfileActionScript__clinit (Fn [] Long) "GenericProfileActionScript__clinit")
 (defn GenericProfileActionScript__clinit []
@@ -66,7 +67,7 @@
     jret))
 (register GenericProfileActionScript__init_2 (Fn [Long Long Long] Long) "GenericProfileActionScript__init_2")
 (defn GenericProfileActionScript__init_2 [this p_genericProfileActionJPanel p_node]
-  (let-do [l_genericProfileActionJPanel 0l l_node 0l l_actionScriptNode 0l l_nodeList 0l l_index 0l jfirst_N70421 false l_actionConditionNode 0l jret 0l jx 0l]
+  (let-do [l_genericProfileActionJPanel 0l l_node 0l l_actionScriptNode 0l l_nodeList 0l l_index 0l jfirst_N71778 false l_actionConditionNode 0l jret 0l jx 0l]
     (set! l_genericProfileActionJPanel p_genericProfileActionJPanel)
     (set! l_node p_node)
     (ignore (DefaultMutableTreeNode__init_1 this (GenericProfileActionScript__uget_NAME this)))
@@ -78,7 +79,7 @@
       (do
         (ignore (GenericProfileActionScript__initFields this))
         (ignore (GenericProfileActionScript__uset_genericProfileActionJPanel this l_genericProfileActionJPanel))
-        (ignore (jm_setProfileActionConditionInterfaceVector_1__hO this (BasicArrayListD__new_0)))
+        (ignore (jm_setProfileActionConditionInterfaceVector_1__hO__xBasicArrayListD this (BasicArrayListD__new_0)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -101,13 +102,13 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N70421 true)
+              (set! jfirst_N71778 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N70421)
+                  (when (not jfirst_N71778)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N70421 false)
-                  (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                  (set! jfirst_N71778 false)
+                  (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
@@ -117,7 +118,7 @@
                   (when (Long.= jx 0l)
                     (when (jt (jb (Long.= (jm_getNodeType_0 l_actionConditionNode) (Node__sget_ELEMENT_NODE))))
                       (do
-                        (ignore (jm_addCondition_1__hU this (ProfileActionScriptConditionFactory__s_getInstance_1__hO l_actionConditionNode)))
+                        (ignore (jm_addCondition_1__hU this (ProfileActionScriptConditionFactory__s_getInstance_1__hO__xNode l_actionConditionNode)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l)))))))
               (when (Long.= jx 2l) (set! jx 0l))
@@ -164,7 +165,7 @@
       (do
         (ignore (GenericProfileActionScript__initFields this))
         (ignore (GenericProfileActionScript__uset_genericProfileActionJPanel this l_genericProfileActionJPanel))
-        (ignore (jm_setProfileActionConditionInterfaceVector_1__hO this (BasicArrayListD__new_0)))
+        (ignore (jm_setProfileActionConditionInterfaceVector_1__hO__xBasicArrayListD this (BasicArrayListD__new_0)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -189,8 +190,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GenericProfileActionScript__m_addCondition_1__pO (Fn [Long Long] Long) "GenericProfileActionScript__m_addCondition_1__pO")
-(defn GenericProfileActionScript__m_addCondition_1__pO [this p_profileActionScriptNodeInterface]
+(register GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface (Fn [Long Long] Long) "GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface")
+(defn GenericProfileActionScript__m_addCondition_1__pO__xProfileActionScriptNodeInterface [this p_profileActionScriptNodeInterface]
   (let-do [l_profileActionScriptNodeInterface 0l jret 0l jx 0l]
     (set! l_profileActionScriptNodeInterface p_profileActionScriptNodeInterface)
     (ignore (jm_putF_3__hSOS (GenericProfileActionScript__uget_logUtil this) (jgetf_START (GenericProfileActionScript__uget_commonStrings this)) this (jr_str "addCondition")))
@@ -200,14 +201,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO (jm_getProfileActionConditionInterfaceVector_0 this) l_profileActionScriptNodeInterface))
+        (ignore (jm_add_1__hO__xProfileActionScriptNodeInterface (jm_getProfileActionConditionInterfaceVector_0 this) l_profileActionScriptNodeInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO this l_profileActionScriptNodeInterface))
+        (ignore (jm_add_1__hO__xProfileActionScriptNodeInterface this l_profileActionScriptNodeInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -217,8 +218,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GenericProfileActionScript__m_removeCondition_1__pO (Fn [Long Long] Long) "GenericProfileActionScript__m_removeCondition_1__pO")
-(defn GenericProfileActionScript__m_removeCondition_1__pO [this p_profileActionScriptNodeInterface]
+(register GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface (Fn [Long Long] Long) "GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface")
+(defn GenericProfileActionScript__m_removeCondition_1__pO__xProfileActionScriptNodeInterface [this p_profileActionScriptNodeInterface]
   (let-do [l_profileActionScriptNodeInterface 0l jret 0l jx 0l]
     (set! l_profileActionScriptNodeInterface p_profileActionScriptNodeInterface)
     (ignore (jm_putF_3__hSOS (GenericProfileActionScript__uget_logUtil this) (jgetf_START (GenericProfileActionScript__uget_commonStrings this)) this (jr_str "removeCondition")))
@@ -228,14 +229,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_remove_1__hO (jm_getProfileActionConditionInterfaceVector_0 this) l_profileActionScriptNodeInterface))
+        (ignore (jm_remove_1__hO__xProfileActionScriptNodeInterface (jm_getProfileActionConditionInterfaceVector_0 this) l_profileActionScriptNodeInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_remove_1__hO this l_profileActionScriptNodeInterface))
+        (ignore (jm_remove_1__hO__xProfileActionScriptNodeInterface this l_profileActionScriptNodeInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -279,15 +280,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO (Fn [Long Long] Long) "GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO")
-(defn GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO [this p_profileActionConditionInterfaceVector]
+(register GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO__xBasicArrayList (Fn [Long Long] Long) "GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO__xBasicArrayList")
+(defn GenericProfileActionScript__m_setProfileActionConditionInterfaceVector_1__pO__xBasicArrayList [this p_profileActionConditionInterfaceVector]
   (let-do [l_profileActionConditionInterfaceVector 0l]
     (set! l_profileActionConditionInterfaceVector p_profileActionConditionInterfaceVector)
     (ignore (GenericProfileActionScript__uset_profileActionConditionInterfaceVector this l_profileActionConditionInterfaceVector))
     0l))
-(register GenericProfileActionScript__m_toXmlNode_1__pO (Fn [Long Long] Long) "GenericProfileActionScript__m_toXmlNode_1__pO")
-(defn GenericProfileActionScript__m_toXmlNode_1__pO [this p_document]
-  (let-do [l_document 0l l_node 0l l_vector 0l l_size 0l l_index 0l jfirst_N71570 false l_profileActionConditionInterface 0l jret 0l jx 0l]
+(register GenericProfileActionScript__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "GenericProfileActionScript__m_toXmlNode_1__pO__xDocument")
+(defn GenericProfileActionScript__m_toXmlNode_1__pO__xDocument [this p_document]
+  (let-do [l_document 0l l_node 0l l_vector 0l l_size 0l l_index 0l jfirst_N72927 false l_profileActionConditionInterface 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! l_node (jm_createElement_1__hS l_document (GenericProfileActionData__sget_SCRIPT)))
     (when (not (Long.= jexc 0l))
@@ -311,12 +312,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71570 true)
+        (set! jfirst_N72927 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71570)
+            (when (not jfirst_N72927)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71570 false)
+            (set! jfirst_N72927 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -326,7 +327,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO l_profileActionConditionInterface l_document)))
+                (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO__xDocument l_profileActionConditionInterface l_document)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

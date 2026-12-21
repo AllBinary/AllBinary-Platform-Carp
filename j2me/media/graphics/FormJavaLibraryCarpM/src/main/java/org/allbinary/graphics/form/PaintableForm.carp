@@ -13,7 +13,8 @@
 (defn PaintableForm__sset_NULL_PAINTABLE_FORM [v]
   (do
     (ignore (PaintableForm__clinit))
-    (set! PaintableForm__sv_NULL_PAINTABLE_FORM v)
+    (when (Long.= jexc 0l)
+      (set! PaintableForm__sv_NULL_PAINTABLE_FORM v))
     v))
 (register PaintableForm__clinit (Fn [] Long) "PaintableForm__clinit")
 (defn PaintableForm__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! PaintableForm__sinit 1l)
         (ignore (ABCustomForm__clinit))
-        (set! PaintableForm__sv_NULL_PAINTABLE_FORM (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! PaintableForm__sv_NULL_PAINTABLE_FORM jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -117,8 +118,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PaintableForm__m_init_2__pOO (Fn [Long Long Long] Long) "PaintableForm__m_init_2__pOO")
-(defn PaintableForm__m_init_2__pOO [this p_rectangle p_formType]
+(register PaintableForm__m_init_2__pOO__xRectangle_FormType (Fn [Long Long Long] Long) "PaintableForm__m_init_2__pOO__xRectangle_FormType")
+(defn PaintableForm__m_init_2__pOO__xRectangle_FormType [this p_rectangle p_formType]
   (let-do [l_rectangle 0l l_formType 0l l_point 0l jret 0l jx 0l]
     (set! l_rectangle p_rectangle)
     (set! l_formType p_formType)

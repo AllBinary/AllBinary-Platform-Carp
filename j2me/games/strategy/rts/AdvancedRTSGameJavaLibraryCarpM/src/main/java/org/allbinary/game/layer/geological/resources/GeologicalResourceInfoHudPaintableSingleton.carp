@@ -26,7 +26,8 @@
 (defn GeologicalResourceInfoHudPaintableSingleton__sset_instance [v]
   (do
     (ignore (GeologicalResourceInfoHudPaintableSingleton__clinit))
-    (set! GeologicalResourceInfoHudPaintableSingleton__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GeologicalResourceInfoHudPaintableSingleton__sv_instance v))
     v))
 (register GeologicalResourceInfoHudPaintableSingleton__clinit (Fn [] Long) "GeologicalResourceInfoHudPaintableSingleton__clinit")
 (defn GeologicalResourceInfoHudPaintableSingleton__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GeologicalResourceInfoHudPaintableSingleton__sinit 1l)
         (ignore (Object__clinit))
-        (set! GeologicalResourceInfoHudPaintableSingleton__sv_instance (GeologicalResourceInfoHudPaintable__new_0))
+        (let [jo1 (GeologicalResourceInfoHudPaintable__new_0)] (when (Long.= jexc 0l) (set! GeologicalResourceInfoHudPaintableSingleton__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

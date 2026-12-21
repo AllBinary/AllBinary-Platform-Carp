@@ -27,7 +27,8 @@
 (defn ActivityFractureUtilAPI5__sset_instance5 [v]
   (do
     (ignore (ActivityFractureUtilAPI5__clinit))
-    (set! ActivityFractureUtilAPI5__sv_instance5 v)
+    (when (Long.= jexc 0l)
+      (set! ActivityFractureUtilAPI5__sv_instance5 v))
     v))
 (register ActivityFractureUtilAPI5__clinit (Fn [] Long) "ActivityFractureUtilAPI5__clinit")
 (defn ActivityFractureUtilAPI5__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ActivityFractureUtilAPI5__sinit 1l)
         (ignore (ActivityFractureUtilAPI1__clinit))
-        (set! ActivityFractureUtilAPI5__sv_instance5 (ActivityFractureUtilAPI5__new_0))
+        (let [jo1 (ActivityFractureUtilAPI5__new_0)] (when (Long.= jexc 0l) (set! ActivityFractureUtilAPI5__sv_instance5 jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +111,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ActivityFractureUtilAPI5__m_process_1__pO (Fn [Long Long] Long) "ActivityFractureUtilAPI5__m_process_1__pO")
-(defn ActivityFractureUtilAPI5__m_process_1__pO [this p_activity]
+(register ActivityFractureUtilAPI5__m_process_1__pO__xActivity (Fn [Long Long] Long) "ActivityFractureUtilAPI5__m_process_1__pO__xActivity")
+(defn ActivityFractureUtilAPI5__m_process_1__pO__xActivity [this p_activity]
   (let-do [l_activity 0l l_touchScreenFactory 0l l_touchScreenTypeFactory 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_activity p_activity)
     (set! l_touchScreenFactory (TouchScreenFactory__s_getInstance_0))
@@ -128,28 +129,28 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setTouch_1__hZ l_touchScreenFactory (jm_isTouch_1__hO this l_activity)))
+        (ignore (jm_setTouch_1__hZ l_touchScreenFactory (jm_isTouch_1__hO__xActivity this l_activity)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setMultiTouch_1__hZ l_touchScreenFactory (jm_isMultiTouch_1__hO this l_activity)))
+        (ignore (jm_setMultiTouch_1__hZ l_touchScreenFactory (jm_isMultiTouch_1__hO__xActivity this l_activity)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setMultiTouchDistinct_1__hZ l_touchScreenFactory (jm_isMultiTouchDistinct_1__hO this l_activity)))
+        (ignore (jm_setMultiTouchDistinct_1__hZ l_touchScreenFactory (jm_isMultiTouchDistinct_1__hO__xActivity this l_activity)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_update_1__hO l_touchScreenTypeFactory l_activity))
+        (ignore (jm_update_1__hO__xActivity l_touchScreenTypeFactory l_activity))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -173,41 +174,41 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ActivityFractureUtilAPI5__m_isTouch_1__pO (Fn [Long Long] Long) "ActivityFractureUtilAPI5__m_isTouch_1__pO")
-(defn ActivityFractureUtilAPI5__m_isTouch_1__pO [this p_activity]
+(register ActivityFractureUtilAPI5__m_isTouch_1__pO__xActivity (Fn [Long Long] Long) "ActivityFractureUtilAPI5__m_isTouch_1__pO__xActivity")
+(defn ActivityFractureUtilAPI5__m_isTouch_1__pO__xActivity [this p_activity]
   (let-do [l_activity 0l jret 0l jx 0l]
     (set! l_activity p_activity)
-    (set! jret (jm_isFeature_2__hOS this l_activity (ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN this)))
+    (set! jret (jm_isFeature_2__hOS__xActivity_String this l_activity (ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN this)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ActivityFractureUtilAPI5__m_isMultiTouch_1__pO (Fn [Long Long] Long) "ActivityFractureUtilAPI5__m_isMultiTouch_1__pO")
-(defn ActivityFractureUtilAPI5__m_isMultiTouch_1__pO [this p_activity]
+(register ActivityFractureUtilAPI5__m_isMultiTouch_1__pO__xActivity (Fn [Long Long] Long) "ActivityFractureUtilAPI5__m_isMultiTouch_1__pO__xActivity")
+(defn ActivityFractureUtilAPI5__m_isMultiTouch_1__pO__xActivity [this p_activity]
   (let-do [l_activity 0l jret 0l jx 0l]
     (set! l_activity p_activity)
-    (set! jret (jm_isFeature_2__hOS this l_activity (ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH this)))
+    (set! jret (jm_isFeature_2__hOS__xActivity_String this l_activity (ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH this)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO (Fn [Long Long] Long) "ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO")
-(defn ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO [this p_activity]
+(register ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO__xActivity (Fn [Long Long] Long) "ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO__xActivity")
+(defn ActivityFractureUtilAPI5__m_isMultiTouchDistinct_1__pO__xActivity [this p_activity]
   (let-do [l_activity 0l jret 0l jx 0l]
     (set! l_activity p_activity)
-    (set! jret (jm_isFeature_2__hOS this l_activity (ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT this)))
+    (set! jret (jm_isFeature_2__hOS__xActivity_String this l_activity (ActivityFractureUtilAPI5__uget_FEATURE_TOUCHSCREEN_MULTITOUCH_DISTINCT this)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ActivityFractureUtilAPI5__m_isFeature_2__pOS (Fn [Long Long Long] Long) "ActivityFractureUtilAPI5__m_isFeature_2__pOS")
-(defn ActivityFractureUtilAPI5__m_isFeature_2__pOS [this p_activity p_property]
+(register ActivityFractureUtilAPI5__m_isFeature_2__pOS__xActivity_String (Fn [Long Long Long] Long) "ActivityFractureUtilAPI5__m_isFeature_2__pOS__xActivity_String")
+(defn ActivityFractureUtilAPI5__m_isFeature_2__pOS__xActivity_String [this p_activity p_property]
   (let-do [l_activity 0l l_property 0l jret 0l jx 0l]
     (set! l_activity p_activity)
     (set! l_property p_property)

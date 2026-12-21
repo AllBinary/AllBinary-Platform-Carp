@@ -27,7 +27,8 @@
 (defn Direction__sset_directionArray [v]
   (do
     (ignore (Direction__clinit))
-    (set! Direction__sv_directionArray v)
+    (when (Long.= jexc 0l)
+      (set! Direction__sv_directionArray v))
     v))
 (register Direction__clinit (Fn [] Long) "Direction__clinit")
 (defn Direction__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! Direction__sinit 1l)
         (ignore (Object__clinit))
-        (set! Direction__sv_directionArray (jr_newArray 13l))
+        (let [jo1 (jr_newArray 13l)] (when (Long.= jexc 0l) (set! Direction__sv_directionArray jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -174,7 +175,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 l_stringBuffer (jr_strOf (jm_getOtherName_0 this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_getOtherName_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

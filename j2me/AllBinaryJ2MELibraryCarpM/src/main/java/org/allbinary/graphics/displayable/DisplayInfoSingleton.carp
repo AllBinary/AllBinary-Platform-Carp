@@ -27,7 +27,8 @@
 (defn DisplayInfoSingleton__sset_SINGLETON [v]
   (do
     (ignore (DisplayInfoSingleton__clinit))
-    (set! DisplayInfoSingleton__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! DisplayInfoSingleton__sv_SINGLETON v))
     v))
 (register DisplayInfoSingleton__clinit (Fn [] Long) "DisplayInfoSingleton__clinit")
 (defn DisplayInfoSingleton__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! DisplayInfoSingleton__sinit 1l)
         (ignore (Object__clinit))
-        (set! DisplayInfoSingleton__sv_SINGLETON (DisplayInfoSingleton__new_0))
+        (let [jo1 (DisplayInfoSingleton__new_0)] (when (Long.= jexc 0l) (set! DisplayInfoSingleton__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -287,7 +288,7 @@
     jret))
 (register DisplayInfoSingleton__init_0 (Fn [Long] Long) "DisplayInfoSingleton__init_0")
 (defn DisplayInfoSingleton__init_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N78942 false jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N79040 false jret 0l jx 0l]
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -298,12 +299,12 @@
         (ignore (DisplayInfoSingleton__initFields this))
         (set! l_size (jr_alen (DisplayInfoSingleton__uget_last this)))
         (set! l_index 0l)
-        (set! jfirst_N78942 true)
+        (set! jfirst_N79040 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N78942)
+            (when (not jfirst_N79040)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N78942 false)
+            (set! jfirst_N79040 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -457,14 +458,14 @@
     (when (Long.= jx 0l)
       (when (jt (jm_isOverScan_0 l_operatingSystemInterface))
         (do
-          (set! l_aLastWidth (jidiv (ji (Long.* l_aLastWidth (jm_getOverScanXPercent_0 l_operatingSystemInterface))) 100l))
+          (let [jo1 (jidiv (ji (Long.* l_aLastWidth (jm_getOverScanXPercent_0 l_operatingSystemInterface))) 100l)] (when (Long.= jexc 0l) (set! l_aLastWidth jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (set! l_aLastHeight (jidiv (ji (Long.* l_aLastHeight (jm_getOverScanYPercent_0 l_operatingSystemInterface))) 100l))
+              (let [jo2 (jidiv (ji (Long.* l_aLastHeight (jm_getOverScanYPercent_0 l_operatingSystemInterface))) 100l)] (when (Long.= jexc 0l) (set! l_aLastHeight jo2)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -490,8 +491,8 @@
                       (set! jx 1l)))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_aLastWidth (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastWidth))) (jf (DisplayInfoSingleton__uget_displayRatio this)))))))
-                  (set! l_aLastHeight (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastHeight))) (jf (DisplayInfoSingleton__uget_displayRatio this)))))))
+                  (let [jo3 (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastWidth))) (jf (DisplayInfoSingleton__uget_displayRatio this))))))] (when (Long.= jexc 0l) (set! l_aLastWidth jo3)))
+                  (let [jo4 (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastHeight))) (jf (DisplayInfoSingleton__uget_displayRatio this))))))] (when (Long.= jexc 0l) (set! l_aLastHeight jo4)))
                   (ignore (jm_scale_1__hD (DisplayInfoSingleton__uget_scalableListener this) (DisplayInfoSingleton__uget_ratio this)))
                   (when (not (Long.= jexc 0l))
                     (do
@@ -522,8 +523,8 @@
                       (set! jx 1l)))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_aLastWidth (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastWidth))) (jf (DisplayInfoSingleton__uget_displayRatio this)))))))
-                  (set! l_aLastHeight (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastHeight))) (jf (DisplayInfoSingleton__uget_displayRatio this)))))))
+                  (let [jo5 (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastWidth))) (jf (DisplayInfoSingleton__uget_displayRatio this))))))] (when (Long.= jexc 0l) (set! l_aLastWidth jo5)))
+                  (let [jo6 (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastHeight))) (jf (DisplayInfoSingleton__uget_displayRatio this))))))] (when (Long.= jexc 0l) (set! l_aLastHeight jo6)))
                   (ignore (jm_scale_1__hD (DisplayInfoSingleton__uget_scalableListener this) (DisplayInfoSingleton__uget_ratio this)))
                   (when (not (Long.= jexc 0l))
                     (do
@@ -679,7 +680,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_putF_3__hOOS (DisplayInfoSingleton__uget_logUtil this) (jm_toStringAppend_1__hO this l_stringMaker) this (DisplayInfoSingleton__uget_FIRE_METHOD_NAME this)))
+        (ignore (jm_putF_3__hSOS (DisplayInfoSingleton__uget_logUtil this) (jm_toStringAppend_1__hO__xStringMaker this l_stringMaker) this (DisplayInfoSingleton__uget_FIRE_METHOD_NAME this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -783,8 +784,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DisplayInfoSingleton__m_update_2__pOS (Fn [Long Long Long] Long) "DisplayInfoSingleton__m_update_2__pOS")
-(defn DisplayInfoSingleton__m_update_2__pOS [this p_displayable p_reason]
+(register DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String (Fn [Long Long Long] Long) "DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String")
+(defn DisplayInfoSingleton__m_update_2__pOS__xDisplayable_String [this p_displayable p_reason]
   (let-do [l_displayable 0l l_reason 0l l_aLastWidth 0l l_aLastHeight 0l l_aFullWidth 0l l_aFullHeight 0l l_stringMaker 0l l_features 0l l_openGLFeatureFactory 0l l_operatingSystemInterface 0l jret 0l jx 0l]
     (set! l_displayable p_displayable)
     (set! l_reason p_reason)
@@ -856,14 +857,14 @@
                 (when (Long.= jx 0l)
                   (when (jt (jm_isOverScan_0 l_operatingSystemInterface))
                     (do
-                      (set! l_aLastWidth (jidiv (ji (Long.* l_aLastWidth (jm_getOverScanXPercent_0 l_operatingSystemInterface))) 100l))
+                      (let [jo1 (jidiv (ji (Long.* l_aLastWidth (jm_getOverScanXPercent_0 l_operatingSystemInterface))) 100l)] (when (Long.= jexc 0l) (set! l_aLastWidth jo1)))
                       (when (not (Long.= jexc 0l))
                         (do
                           (set! jret 0l)
                           (set! jx 1l)))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_aLastHeight (jidiv (ji (Long.* l_aLastHeight (jm_getOverScanYPercent_0 l_operatingSystemInterface))) 100l))
+                          (let [jo2 (jidiv (ji (Long.* l_aLastHeight (jm_getOverScanYPercent_0 l_operatingSystemInterface))) 100l)] (when (Long.= jexc 0l) (set! l_aLastHeight jo2)))
                           (when (not (Long.= jexc 0l))
                             (do
                               (set! jret 0l)
@@ -889,8 +890,8 @@
                                   (set! jx 1l)))))
                           (when (Long.= jx 0l)
                             (do
-                              (set! l_aLastWidth (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastWidth))) (jf (DisplayInfoSingleton__uget_displayRatio this)))))))
-                              (set! l_aLastHeight (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastHeight))) (jf (DisplayInfoSingleton__uget_displayRatio this)))))))
+                              (let [jo3 (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastWidth))) (jf (DisplayInfoSingleton__uget_displayRatio this))))))] (when (Long.= jexc 0l) (set! l_aLastWidth jo3)))
+                              (let [jo4 (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastHeight))) (jf (DisplayInfoSingleton__uget_displayRatio this))))))] (when (Long.= jexc 0l) (set! l_aLastHeight jo4)))
                               (ignore (jm_scale_1__hD (DisplayInfoSingleton__uget_scalableListener this) (DisplayInfoSingleton__uget_ratio this)))
                               (when (not (Long.= jexc 0l))
                                 (do
@@ -921,8 +922,8 @@
                                   (set! jx 1l)))))
                           (when (Long.= jx 0l)
                             (do
-                              (set! l_aLastWidth (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastWidth))) (jf (DisplayInfoSingleton__uget_displayRatio this)))))))
-                              (set! l_aLastHeight (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastHeight))) (jf (DisplayInfoSingleton__uget_displayRatio this)))))))
+                              (let [jo5 (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastWidth))) (jf (DisplayInfoSingleton__uget_displayRatio this))))))] (when (Long.= jexc 0l) (set! l_aLastWidth jo5)))
+                              (let [jo6 (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_aLastHeight))) (jf (DisplayInfoSingleton__uget_displayRatio this))))))] (when (Long.= jexc 0l) (set! l_aLastHeight jo6)))
                               (ignore (jm_scale_1__hD (DisplayInfoSingleton__uget_scalableListener this) (DisplayInfoSingleton__uget_ratio this)))
                               (when (not (Long.= jexc 0l))
                                 (do
@@ -1036,15 +1037,15 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_toStringAppend_1__hO this l_stringBuffer))
+        (set! jret (jm_toStringAppend_1__hO__xStringMaker this l_stringBuffer))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DisplayInfoSingleton__m_toStringAppend_1__pO (Fn [Long Long] Long) "DisplayInfoSingleton__m_toStringAppend_1__pO")
-(defn DisplayInfoSingleton__m_toStringAppend_1__pO [this p_stringBuffer]
+(register DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker (Fn [Long Long] Long) "DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker")
+(defn DisplayInfoSingleton__m_toStringAppend_1__pO__xStringMaker [this p_stringBuffer]
   (let-do [l_stringBuffer 0l jret 0l jx 0l]
     (set! l_stringBuffer p_stringBuffer)
     (ignore (jm_append_1__hS l_stringBuffer (DisplayInfoSingleton__uget_DISPLAY_INFO this)))
@@ -1222,7 +1223,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1 l_stringBuffer (jr_strOf (if (jt (jm_isPortrait_0 this)) (DisplayInfoSingleton__uget_PORTRAIT this) (DisplayInfoSingleton__uget_LANDSCAPE this)))))
+        (ignore (jm_append_1__hS l_stringBuffer (if (jt (jm_isPortrait_0 this)) (DisplayInfoSingleton__uget_PORTRAIT this) (DisplayInfoSingleton__uget_LANDSCAPE this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1372,8 +1373,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DisplayInfoSingleton__m_setScalableListener_1__pO (Fn [Long Long] Long) "DisplayInfoSingleton__m_setScalableListener_1__pO")
-(defn DisplayInfoSingleton__m_setScalableListener_1__pO [this p_scalableListener]
+(register DisplayInfoSingleton__m_setScalableListener_1__pO__xBaseScalable (Fn [Long Long] Long) "DisplayInfoSingleton__m_setScalableListener_1__pO__xBaseScalable")
+(defn DisplayInfoSingleton__m_setScalableListener_1__pO__xBaseScalable [this p_scalableListener]
   (let-do [l_scalableListener 0l]
     (set! l_scalableListener p_scalableListener)
     (ignore (DisplayInfoSingleton__uset_scalableListener this l_scalableListener))

@@ -27,7 +27,8 @@
 (defn CanvasJPanel__sset_frame [v]
   (do
     (ignore (CanvasJPanel__clinit))
-    (set! CanvasJPanel__sv_frame v)
+    (when (Long.= jexc 0l)
+      (set! CanvasJPanel__sv_frame v))
     v))
 (def CanvasJPanel__sv_gridColor 0l)
 (register CanvasJPanel__sget_gridColor (Fn [] Long) "CanvasJPanel__sget_gridColor")
@@ -39,7 +40,8 @@
 (defn CanvasJPanel__sset_gridColor [v]
   (do
     (ignore (CanvasJPanel__clinit))
-    (set! CanvasJPanel__sv_gridColor v)
+    (when (Long.= jexc 0l)
+      (set! CanvasJPanel__sv_gridColor v))
     v))
 (def CanvasJPanel__sv_backgroundColor 0l)
 (register CanvasJPanel__sget_backgroundColor (Fn [] Long) "CanvasJPanel__sget_backgroundColor")
@@ -51,7 +53,8 @@
 (defn CanvasJPanel__sset_backgroundColor [v]
   (do
     (ignore (CanvasJPanel__clinit))
-    (set! CanvasJPanel__sv_backgroundColor v)
+    (when (Long.= jexc 0l)
+      (set! CanvasJPanel__sv_backgroundColor v))
     v))
 (register CanvasJPanel__clinit (Fn [] Long) "CanvasJPanel__clinit")
 (defn CanvasJPanel__clinit []
@@ -65,8 +68,8 @@
         (set! CanvasJPanel__sinit 1l)
         (ignore (JPanel__clinit))
         (set! CanvasJPanel__sv_frame 0l)
-        (set! CanvasJPanel__sv_gridColor (Color__new_1 (jm_intValue_0 (jgetf_WHITE (BasicColorFactory__s_getInstance_0)))))
-        (set! CanvasJPanel__sv_backgroundColor (Color__new_1 (jm_intValue_0 (jgetf_CLEAR_COLOR (BasicColorFactory__s_getInstance_0)))))
+        (let [jo1 (Color__new_1 (jm_intValue_0 (jgetf_WHITE (BasicColorFactory__s_getInstance_0))))] (when (Long.= jexc 0l) (set! CanvasJPanel__sv_gridColor jo1)))
+        (let [jo2 (Color__new_1 (jm_intValue_0 (jgetf_CLEAR_COLOR (BasicColorFactory__s_getInstance_0))))] (when (Long.= jexc 0l) (set! CanvasJPanel__sv_backgroundColor jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -146,7 +149,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_setSize_1__hO this l_dimension))
+                (ignore (jm_setSize_1__hO__xDimension this l_dimension))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -195,7 +198,7 @@
     jret))
 (register CanvasJPanel__init_3 (Fn [Long Long Long Long] Long) "CanvasJPanel__init_3")
 (defn CanvasJPanel__init_3 [this p_workAreaJTreeJPanel p_dimension p_canvasDom]
-  (let-do [l_workAreaJTreeJPanel 0l l_dimension 0l l_canvasDom 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N80077 false l_graphicItemTreeNode 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_workAreaJTreeJPanel 0l l_dimension 0l l_canvasDom 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N81434 false l_graphicItemTreeNode 0l l_e 0l jret 0l jx 0l]
     (set! l_workAreaJTreeJPanel p_workAreaJTreeJPanel)
     (set! l_dimension p_dimension)
     (set! l_canvasDom p_canvasDom)
@@ -227,7 +230,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_setSize_1__hO this l_dimension))
+                (ignore (jm_setSize_1__hO__xDimension this l_dimension))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -249,12 +252,12 @@
               (do
                 (set! l_size (jr_alen l_graphicItemArray))
                 (set! l_index 0l)
-                (set! jfirst_N80077 true)
+                (set! jfirst_N81434 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N80077)
+                    (when (not jfirst_N81434)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N80077 false)
+                    (set! jfirst_N81434 false)
                     (when (not (jt (jb (Long.< l_index l_size))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -264,7 +267,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_add_1__hO (CanvasJPanel__uget_canvasTreeNode this) l_graphicItemTreeNode))
+                        (ignore (jm_add_1__hO__xMutableTreeNode (CanvasJPanel__uget_canvasTreeNode this) l_graphicItemTreeNode))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -277,7 +280,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_setAngle_1__hU this (jm_getAngle_0 l_canvasDom)))
+                (ignore (jm_setAngle_1__hD this (jm_getAngle_0 l_canvasDom)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -373,7 +376,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setCanvasDimension_1__hO this (IntegerDimension__new_2 0l 0l)))
+        (ignore (jm_setCanvasDimension_1__hO__xIntegerDimension this (IntegerDimension__new_2 0l 0l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -425,7 +428,7 @@
 (register CanvasJPanel__m_initComponents_0 (Fn [Long] Long) "CanvasJPanel__m_initComponents_0")
 (defn CanvasJPanel__m_initComponents_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (CanvasJPanel__u_setLayout_1__hO this (GridLayout__new_2 1l 1l)))
+    (ignore (CanvasJPanel__u_setLayout_1__hO__xGridLayout this (GridLayout__new_2 1l 1l)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -464,7 +467,7 @@
           (ignore (jsetf_isGridPossible (CanvasJPanel__uget_grid this) 0l)))
         (when (jt (jb (Long.> l_y (jm_getHeight_0 this))))
           (ignore (jsetf_isGridPossible (CanvasJPanel__uget_grid this) 0l)))
-        (ignore (jm_setCanvasDimension_1__hO this (IntegerDimension__new_2 l_x l_y)))
+        (ignore (jm_setCanvasDimension_1__hO__xIntegerDimension this (IntegerDimension__new_2 l_x l_y)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -475,8 +478,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_setGrid_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_setGrid_1__pO")
-(defn CanvasJPanel__m_setGrid_1__pO [this p_point]
+(register CanvasJPanel__m_setGrid_1__pO__xGPoint (Fn [Long Long] Long) "CanvasJPanel__m_setGrid_1__pO__xGPoint")
+(defn CanvasJPanel__m_setGrid_1__pO__xGPoint [this p_point]
   (let-do [l_point 0l jret 0l jx 0l]
     (set! l_point p_point)
     (ignore (jm_setGrid_2__hII this (jm_getX_0 l_point) (jm_getY_0 l_point)))
@@ -590,7 +593,7 @@
     jret))
 (register CanvasJPanel__m_explodeAll_0 (Fn [Long] Long) "CanvasJPanel__m_explodeAll_0")
 (defn CanvasJPanel__m_explodeAll_0 [this]
-  (let-do [l_newPoints 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N82834 false l_graphicItemNode 0l l_graphicItem 0l l_newGraphicItem 0l l_pointOne 0l l_pointTwo 0l l_size2 0l jfirst_N83527 false jret 0l jx 0l]
+  (let-do [l_newPoints 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N84191 false l_graphicItemNode 0l l_graphicItem 0l l_newGraphicItem 0l l_pointOne 0l l_pointTwo 0l l_size2 0l jfirst_N84884 false jret 0l jx 0l]
     (set! l_newPoints (BasicArrayListD__new_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -607,12 +610,12 @@
       (do
         (set! l_size (jr_alen l_graphicItemArray))
         (set! l_index 0l)
-        (set! jfirst_N82834 true)
+        (set! jfirst_N84191 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N82834)
+            (when (not jfirst_N84191)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N82834 false)
+            (set! jfirst_N84191 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -622,13 +625,13 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_graphicItem (jm_get_1__hO (jm_getGraphicItemHashMap_0 this) l_graphicItemNode))
+                (set! l_graphicItem (jm_get_1__hO__xMutableTreeNode (jm_getGraphicItemHashMap_0 this) l_graphicItemNode))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= (jm_getName_0 l_graphicItem) (LinesGraphicItem__s_getStaticName_0))))
                 (do
-                  (while (and (Long.= jx 0l) (jt (jb (Long.> (jm_getSize_0 (jm_getPointsInterface_0 l_graphicItem)) 2l))))
+                  (while (and (Long.= jx 0l) (jt (jb (Long.> (jm_getSize_0 (jm_getPointsInterface_0 l_graphicItem)) 2l))) (Long.= jexc 0l))
                     (do
                       (set! l_newGraphicItem (jm_getInstance_1__hO (jm_getInstance_1__hS (GraphicItemFactory__s_getInstance_0) (jm_getName_0 l_graphicItem)) this))
                       (when (not (Long.= jexc 0l))
@@ -646,17 +649,17 @@
                       (when (Long.= jx 0l)
                         (when (jt (jb (and (jt (jb (not (Long.= l_pointOne 0l)))) (jt (jb (not (Long.= l_pointTwo 0l)))))))
                           (do
-                            (ignore (jm_addPoint_1__hO l_newGraphicItem l_pointOne))
+                            (ignore (jm_addPoint_1__hO__xGPoint l_newGraphicItem l_pointOne))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))
                             (when (Long.= jx 0l)
                               (do
-                                (ignore (jm_addPoint_1__hO l_newGraphicItem l_pointTwo))
+                                (ignore (jm_addPoint_1__hO__xGPoint l_newGraphicItem l_pointTwo))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l)))))))
                       (when (Long.= jx 0l)
                         (do
-                          (ignore (jm_add_1__hO l_newPoints l_newGraphicItem))
+                          (ignore (jm_add_1__hO__xGraphicItemInterface l_newPoints l_newGraphicItem))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))))
                   (when (Long.= jx 2l) (set! jx 0l))
@@ -677,12 +680,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N83527 true)
+        (set! jfirst_N84884 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N83527)
+            (when (not jfirst_N84884)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N83527 false)
+            (set! jfirst_N84884 false)
             (when (not (jt (jb (Long.< l_index l_size2))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -733,7 +736,7 @@
     jret))
 (register CanvasJPanel__m_explode_2__pII (Fn [Long Long Long] Long) "CanvasJPanel__m_explode_2__pII")
 (defn CanvasJPanel__m_explode_2__pII [this p_howMuch p_explosionType]
-  (let-do [l_howMuch 0l l_explosionType 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N83973 false l_item 0l l_basicArrayList 0l l_newPoints 0l l_angleDelta 0l jret 0l jx 0l]
+  (let-do [l_howMuch 0l l_explosionType 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N85330 false l_item 0l l_basicArrayList 0l l_newPoints 0l l_angleDelta 0l jret 0l jx 0l]
     (set! l_howMuch p_howMuch)
     (set! l_explosionType p_explosionType)
     (set! l_graphicItemArray (jm_toArray_0 (jm_keySet_0 (jm_getGraphicItemHashMap_0 this))))
@@ -745,12 +748,12 @@
       (do
         (set! l_size (jr_alen l_graphicItemArray))
         (set! l_index 0l)
-        (set! jfirst_N83973 true)
+        (set! jfirst_N85330 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N83973)
+            (when (not jfirst_N85330)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N83973 false)
+            (set! jfirst_N85330 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -770,12 +773,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_addPoints_1__hO l_newPoints l_basicArrayList))
+                (ignore (jm_addPoints_1__hO__xBasicArrayList l_newPoints l_basicArrayList))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_setPointsInterface_1__hO l_item l_newPoints))
+                (ignore (jm_setPointsInterface_1__hO__xPoints l_item l_newPoints))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -807,7 +810,7 @@
     jret))
 (register CanvasJPanel__m_mirror_0 (Fn [Long] Long) "CanvasJPanel__m_mirror_0")
 (defn CanvasJPanel__m_mirror_0 [this]
-  (let-do [l_width 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N84670 false l_item 0l l_basicArrayList 0l l_newPoints 0l jret 0l jx 0l]
+  (let-do [l_width 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N86027 false l_item 0l l_basicArrayList 0l l_newPoints 0l jret 0l jx 0l]
     (set! l_width (jm_getWidth_0 (jm_getCanvasDimension_0 this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -824,12 +827,12 @@
       (do
         (set! l_size (jr_alen l_graphicItemArray))
         (set! l_index 0l)
-        (set! jfirst_N84670 true)
+        (set! jfirst_N86027 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N84670)
+            (when (not jfirst_N86027)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N84670 false)
+            (set! jfirst_N86027 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -849,12 +852,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_addPoints_1__hO l_newPoints l_basicArrayList))
+                (ignore (jm_addPoints_1__hO__xBasicArrayList l_newPoints l_basicArrayList))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_setPointsInterface_1__hO l_item l_newPoints))
+                (ignore (jm_setPointsInterface_1__hO__xPoints l_item l_newPoints))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -919,7 +922,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (CanvasJPanel__uget_canvasTreeNode this) l_newNode))
+            (ignore (jm_add_1__hO__xMutableTreeNode (CanvasJPanel__uget_canvasTreeNode this) l_newNode))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -944,8 +947,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_duplicateGraphicItem_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_duplicateGraphicItem_1__pO")
-(defn CanvasJPanel__m_duplicateGraphicItem_1__pO [this p_graphicItem]
+(register CanvasJPanel__m_duplicateGraphicItem_1__pO__xGraphicItemInterface (Fn [Long Long] Long) "CanvasJPanel__m_duplicateGraphicItem_1__pO__xGraphicItemInterface")
+(defn CanvasJPanel__m_duplicateGraphicItem_1__pO__xGraphicItemInterface [this p_graphicItem]
   (let-do [l_graphicItem 0l l_graphicItemClone 0l jret 0l jx 0l]
     (set! l_graphicItem p_graphicItem)
     (set! l_graphicItemClone (jm_duplicate_0 l_graphicItem))
@@ -972,9 +975,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO")
-(defn CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO [this p_hashMap]
-  (let-do [l_hashMap 0l l_mutableTreeNodeArray 0l l_size 0l l_index 0l jfirst_N85809 false l_treeNode 0l l_graphicItem 0l jret 0l jx 0l]
+(register CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO__xHashMap (Fn [Long Long] Long) "CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO__xHashMap")
+(defn CanvasJPanel__m_duplicateGraphicItemHashMap_1__pO__xHashMap [this p_hashMap]
+  (let-do [l_hashMap 0l l_mutableTreeNodeArray 0l l_size 0l l_index 0l jfirst_N87166 false l_treeNode 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_hashMap p_hashMap)
     (set! l_mutableTreeNodeArray (jm_toArray_0 (jm_keySet_0 l_hashMap)))
     (when (not (Long.= jexc 0l))
@@ -985,12 +988,12 @@
       (do
         (set! l_size (jr_alen l_mutableTreeNodeArray))
         (set! l_index 0l)
-        (set! jfirst_N85809 true)
+        (set! jfirst_N87166 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N85809)
+            (when (not jfirst_N87166)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N85809 false)
+            (set! jfirst_N87166 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -1000,12 +1003,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_graphicItem (jm_get_1__hO l_hashMap l_treeNode))
+                (set! l_graphicItem (jm_get_1__hO__xMutableTreeNode l_hashMap l_treeNode))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_duplicateGraphicItem_1__hO this l_graphicItem))
+                (ignore (jm_duplicateGraphicItem_1__hO__xGraphicItemInterface this l_graphicItem))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -1080,9 +1083,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_drawItems_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_drawItems_1__pO")
-(defn CanvasJPanel__m_drawItems_1__pO [this p_graphics]
-  (let-do [l_graphics 0l l_angleDouble 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N86743 false l_item 0l jret 0l jx 0l]
+(register CanvasJPanel__m_drawItems_1__pO__xGraphics (Fn [Long Long] Long) "CanvasJPanel__m_drawItems_1__pO__xGraphics")
+(defn CanvasJPanel__m_drawItems_1__pO__xGraphics [this p_graphics]
+  (let-do [l_graphics 0l l_angleDouble 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N88100 false l_item 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_angleDouble (Double__new_1 (CanvasJPanel__uget_angle this)))
     (when (not (Long.= jexc 0l))
@@ -1100,12 +1103,12 @@
       (do
         (set! l_size (jr_alen l_graphicItemArray))
         (set! l_index 0l)
-        (set! jfirst_N86743 true)
+        (set! jfirst_N88100 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N86743)
+            (when (not jfirst_N88100)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N86743 false)
+            (set! jfirst_N88100 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -1128,9 +1131,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_drawGrid_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_drawGrid_1__pO")
-(defn CanvasJPanel__m_drawGrid_1__pO [this p_graphics]
-  (let-do [l_graphics 0l l_xAdjust 0l l_yAdjust 0l l_xLeft 0l l_yUpper 0l l_xRight 0l l_yLower 0l l_value 0l jfirst_N87336 false jfirst_N87496 false jret 0l jx 0l]
+(register CanvasJPanel__m_drawGrid_1__pO__xGraphics (Fn [Long Long] Long) "CanvasJPanel__m_drawGrid_1__pO__xGraphics")
+(defn CanvasJPanel__m_drawGrid_1__pO__xGraphics [this p_graphics]
+  (let-do [l_graphics 0l l_xAdjust 0l l_yAdjust 0l l_xLeft 0l l_yUpper 0l l_xRight 0l l_yLower 0l l_value 0l jfirst_N88693 false jfirst_N88853 false jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_xAdjust (jidiv (jirem (jm_getWidth_0 this) (jm_getXPixelsPerWorkAreaPixel_0 this)) 2l))
     (when (not (Long.= jexc 0l))
@@ -1170,13 +1173,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_value l_yAdjust)
-        (set! jfirst_N87336 true)
+        (set! jfirst_N88693 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N87336)
-              (set! l_value (ji (Long.+ l_value (jm_getYPixelsPerWorkAreaPixel_0 this)))))
-            (set! jfirst_N87336 false)
-            (when (not (jt (jb (not (Long.> l_value (ji (Long.- (jm_getHeight_0 this) l_yAdjust)))))))
+            (when (not jfirst_N88693)
+              (let [jo1 (ji (Long.+ l_value (jm_getYPixelsPerWorkAreaPixel_0 this)))] (when (Long.= jexc 0l) (set! l_value jo1))))
+            (set! jfirst_N88693 false)
+            (when (not (and (jt (jb (not (Long.> l_value (ji (Long.- (jm_getHeight_0 this) l_yAdjust)))))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -1191,13 +1194,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_value l_xAdjust)
-        (set! jfirst_N87496 true)
+        (set! jfirst_N88853 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N87496)
-              (set! l_value (ji (Long.+ l_value (jm_getYPixelsPerWorkAreaPixel_0 this)))))
-            (set! jfirst_N87496 false)
-            (when (not (jt (jb (not (Long.> l_value (ji (Long.- (jm_getWidth_0 this) l_xAdjust)))))))
+            (when (not jfirst_N88853)
+              (let [jo2 (ji (Long.+ l_value (jm_getYPixelsPerWorkAreaPixel_0 this)))] (when (Long.= jexc 0l) (set! l_value jo2))))
+            (set! jfirst_N88853 false)
+            (when (not (and (jt (jb (not (Long.> l_value (ji (Long.- (jm_getWidth_0 this) l_xAdjust)))))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -1214,8 +1217,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_paint_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_paint_1__pO")
-(defn CanvasJPanel__m_paint_1__pO [this p_graphics]
+(register CanvasJPanel__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "CanvasJPanel__m_paint_1__pO__xGraphics")
+(defn CanvasJPanel__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_e 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (while (Long.= jx 0l)
@@ -1238,12 +1241,12 @@
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_drawGrid_1__hO this l_graphics))
+                      (ignore (jm_drawGrid_1__hO__xGraphics this l_graphics))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_drawItems_1__hO this l_graphics))
+                (ignore (jm_drawItems_1__hO__xGraphics this l_graphics))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -1299,11 +1302,11 @@
   (do
     (ignore (jsetf_isChanged (CanvasJPanel__uget_grid this) 1l))
     0l))
-(register CanvasJPanel__m_mouseClicked_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_mouseClicked_1__pO")
-(defn CanvasJPanel__m_mouseClicked_1__pO [this p_mouseEvent]
+(register CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent (Fn [Long Long] Long) "CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent")
+(defn CanvasJPanel__m_mouseClicked_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
-    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_CLICKED_LABEL (MouseStrings__s_getInstance_0)) (jr_strOf (jm_logMouseEvent_1__hO this l_mouseEvent)))))
+    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_CLICKED_LABEL (MouseStrings__s_getInstance_0)) (jm_logMouseEvent_1__hO__xMouseEvent this l_mouseEvent))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1318,7 +1321,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_mouseClicked_3__hOII l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
+              (ignore (jm_mouseClicked_3__hOII__xMouseEvent_int_int l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -1339,7 +1342,7 @@
           (when (Long.= jx 0l)
             (when (jt (jb (not (Long.= l_graphicItem 0l))))
               (do
-                (ignore (jm_mouseClicked_3__hOII l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
+                (ignore (jm_mouseClicked_3__hOII__xMouseEvent_int_int l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -1378,11 +1381,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_mouseEntered_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_mouseEntered_1__pO")
-(defn CanvasJPanel__m_mouseEntered_1__pO [this p_mouseEvent]
+(register CanvasJPanel__m_mouseEntered_1__pO__xMouseEvent (Fn [Long Long] Long) "CanvasJPanel__m_mouseEntered_1__pO__xMouseEvent")
+(defn CanvasJPanel__m_mouseEntered_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
-    (ignore (jm_setStatusNoLog_1__hO (StatusFactory__s_getInstance_0) (jm_logMouseEvent_1__hO this l_mouseEvent)))
+    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jm_logMouseEvent_1__hO__xMouseEvent this l_mouseEvent)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1392,11 +1395,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_mouseExited_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_mouseExited_1__pO")
-(defn CanvasJPanel__m_mouseExited_1__pO [this p_mouseEvent]
+(register CanvasJPanel__m_mouseExited_1__pO__xMouseEvent (Fn [Long Long] Long) "CanvasJPanel__m_mouseExited_1__pO__xMouseEvent")
+(defn CanvasJPanel__m_mouseExited_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
-    (ignore (jm_setStatusNoLog_1__hO (StatusFactory__s_getInstance_0) (jm_logMouseEvent_1__hO this l_mouseEvent)))
+    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jm_logMouseEvent_1__hO__xMouseEvent this l_mouseEvent)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1406,11 +1409,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_mousePressed_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_mousePressed_1__pO")
-(defn CanvasJPanel__m_mousePressed_1__pO [this p_mouseEvent]
+(register CanvasJPanel__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "CanvasJPanel__m_mousePressed_1__pO__xMouseEvent")
+(defn CanvasJPanel__m_mousePressed_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
-    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_PRESSED_LABEL (MouseStrings__s_getInstance_0)) (jr_strOf (jm_logMouseEvent_1__hO this l_mouseEvent)))))
+    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_PRESSED_LABEL (MouseStrings__s_getInstance_0)) (jm_logMouseEvent_1__hO__xMouseEvent this l_mouseEvent))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1425,7 +1428,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_mousePressed_3__hOII l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
+              (ignore (jm_mousePressed_3__hOII__xMouseEvent_int_int l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -1450,11 +1453,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_mouseReleased_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_mouseReleased_1__pO")
-(defn CanvasJPanel__m_mouseReleased_1__pO [this p_mouseEvent]
+(register CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent (Fn [Long Long] Long) "CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent")
+(defn CanvasJPanel__m_mouseReleased_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
-    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_RELEASED_LABEL (MouseStrings__s_getInstance_0)) (jr_strOf (jm_logMouseEvent_1__hO this l_mouseEvent)))))
+    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_RELEASED_LABEL (MouseStrings__s_getInstance_0)) (jm_logMouseEvent_1__hO__xMouseEvent this l_mouseEvent))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1469,7 +1472,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_graphicItem 0l))))
         (do
-          (ignore (jm_mouseReleased_3__hOII l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
+          (ignore (jm_mouseReleased_3__hOII__xMouseEvent_int_int l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -1494,11 +1497,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_mouseDragged_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_mouseDragged_1__pO")
-(defn CanvasJPanel__m_mouseDragged_1__pO [this p_mouseEvent]
+(register CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent (Fn [Long Long] Long) "CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent")
+(defn CanvasJPanel__m_mouseDragged_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
-    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_DRAGGED_LABEL (MouseStrings__s_getInstance_0)) (jr_strOf (jm_logMouseEvent_1__hO this l_mouseEvent)))))
+    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_DRAGGED_LABEL (MouseStrings__s_getInstance_0)) (jm_logMouseEvent_1__hO__xMouseEvent this l_mouseEvent))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1513,7 +1516,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_graphicItem 0l))))
         (do
-          (ignore (jm_mouseDragged_3__hOII l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
+          (ignore (jm_mouseDragged_3__hOII__xMouseEvent_int_int l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -1538,11 +1541,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_mouseMoved_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_mouseMoved_1__pO")
-(defn CanvasJPanel__m_mouseMoved_1__pO [this p_mouseEvent]
+(register CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent (Fn [Long Long] Long) "CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent")
+(defn CanvasJPanel__m_mouseMoved_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
-    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_MOVED_LABEL (MouseStrings__s_getInstance_0)) (jr_strOf (jm_logMouseEvent_1__hO this l_mouseEvent)))))
+    (ignore (jm_setStatusNoLog_1__hS (StatusFactory__s_getInstance_0) (jr_concat (jgetf_MOUSE_MOVED_LABEL (MouseStrings__s_getInstance_0)) (jm_logMouseEvent_1__hO__xMouseEvent this l_mouseEvent))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1557,7 +1560,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_mouseMoved_3__hOII l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
+              (ignore (jm_mouseMoved_3__hOII__xMouseEvent_int_int l_graphicItem l_mouseEvent (jm_getXPixelsPerWorkAreaPixel_0 this) (jm_getYPixelsPerWorkAreaPixel_0 this)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -1582,8 +1585,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_logMouseEvent_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_logMouseEvent_1__pO")
-(defn CanvasJPanel__m_logMouseEvent_1__pO [this p_mouseEvent]
+(register CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent (Fn [Long Long] Long) "CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent")
+(defn CanvasJPanel__m_logMouseEvent_1__pO__xMouseEvent [this p_mouseEvent]
   (let-do [l_mouseEvent 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_mouseEvent p_mouseEvent)
     (set! l_stringBuffer (StringMaker__new_0))
@@ -1635,9 +1638,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_keyPressed_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_keyPressed_1__pO")
-(defn CanvasJPanel__m_keyPressed_1__pO [this p_keyEvent]
-  (let-do [l_keyEvent 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N90952 false l_graphicItemInterface 0l l_keyCode 0l l_e 0l l_commonStrings 0l l_graphicItem 0l jret 0l jx 0l]
+(register CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent")
+(defn CanvasJPanel__m_keyPressed_1__pO__xAwtKeyEvent [this p_keyEvent]
+  (let-do [l_keyEvent 0l l_graphicItemArray 0l l_size 0l l_index 0l jfirst_N92309 false l_graphicItemInterface 0l l_keyCode 0l l_e 0l l_commonStrings 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_keyEvent p_keyEvent)
     (ignore (jm_setStatus_1__hS (StatusFactory__s_getInstance_0) (jr_str "Key Pressed")))
     (when (not (Long.= jexc 0l))
@@ -1655,12 +1658,12 @@
               (do
                 (set! l_size (jr_alen l_graphicItemArray))
                 (set! l_index 0l)
-                (set! jfirst_N90952 true)
+                (set! jfirst_N92309 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N90952)
+                    (when (not jfirst_N92309)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N90952 false)
+                    (set! jfirst_N92309 false)
                     (when (not (jt (jb (Long.< l_index l_size))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -1712,7 +1715,7 @@
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_put_4__hSOUU (CanvasJPanel__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_KEY_PRESSED (CanvasJPanel__uget_gameInputStrings this)) l_e))
+                (ignore (jm_put_4__hSOSU (CanvasJPanel__uget_logUtil this) (jgetf_EXCEPTION l_commonStrings) this (jgetf_KEY_PRESSED (CanvasJPanel__uget_gameInputStrings this)) l_e))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -1739,7 +1742,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_keyPressed_1__hO l_graphicItem l_keyEvent))
+              (ignore (jm_keyPressed_1__hO__xAwtKeyEvent l_graphicItem l_keyEvent))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -1763,18 +1766,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_keyReleased_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_keyReleased_1__pO")
-(defn CanvasJPanel__m_keyReleased_1__pO [this p_keyEvent]
+(register CanvasJPanel__m_keyReleased_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "CanvasJPanel__m_keyReleased_1__pO__xAwtKeyEvent")
+(defn CanvasJPanel__m_keyReleased_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     0l))
-(register CanvasJPanel__m_keyTyped_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_keyTyped_1__pO")
-(defn CanvasJPanel__m_keyTyped_1__pO [this p_keyEvent]
+(register CanvasJPanel__m_keyTyped_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "CanvasJPanel__m_keyTyped_1__pO__xAwtKeyEvent")
+(defn CanvasJPanel__m_keyTyped_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     0l))
-(register CanvasJPanel__m_delete_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_delete_1__pO")
-(defn CanvasJPanel__m_delete_1__pO [this p_evt]
+(register CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent (Fn [Long Long] Long) "CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent")
+(defn CanvasJPanel__m_delete_1__pO__xMyGraphicItemEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_remove_1__hU (jm_getGraphicItemHashMap_0 this) (jm_getTreeNode_0 l_evt)))
@@ -1808,8 +1811,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_deselect_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_deselect_1__pO")
-(defn CanvasJPanel__m_deselect_1__pO [this p_evt]
+(register CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent (Fn [Long Long] Long) "CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent")
+(defn CanvasJPanel__m_deselect_1__pO__xMyGraphicItemEvent [this p_evt]
   (let-do [l_evt 0l l_graphicItemInterface 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (set! l_graphicItemInterface (jm_get_1__hU (jm_getGraphicItemHashMap_0 this) (jm_getTreeNode_0 l_evt)))
@@ -1844,8 +1847,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_highlight_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_highlight_1__pO")
-(defn CanvasJPanel__m_highlight_1__pO [this p_evt]
+(register CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent (Fn [Long Long] Long) "CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent")
+(defn CanvasJPanel__m_highlight_1__pO__xMyGraphicItemEvent [this p_evt]
   (let-do [l_evt 0l l_graphicItemInterface 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (set! l_graphicItemInterface (jm_get_1__hU (jm_getGraphicItemHashMap_0 this) (jm_getTreeNode_0 l_evt)))
@@ -1939,8 +1942,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_duplicate_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_duplicate_1__pO")
-(defn CanvasJPanel__m_duplicate_1__pO [this p_event]
+(register CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent (Fn [Long Long] Long) "CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent")
+(defn CanvasJPanel__m_duplicate_1__pO__xMyGraphicItemEvent [this p_event]
   (let-do [l_event 0l l_treeNode 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_event p_event)
     (set! l_treeNode (jm_getTreeNode_0 l_event))
@@ -1950,7 +1953,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_graphicItem (jm_get_1__hO (jm_getGraphicItemHashMap_0 this) l_treeNode))
+        (set! l_graphicItem (jm_get_1__hO__xMutableTreeNode (jm_getGraphicItemHashMap_0 this) l_treeNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1958,7 +1961,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_graphicItem 0l))))
         (do
-          (ignore (jm_duplicateGraphicItem_1__hO this l_graphicItem))
+          (ignore (jm_duplicateGraphicItem_1__hO__xGraphicItemInterface this l_graphicItem))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -1989,8 +1992,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_rotate_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_rotate_1__pO")
-(defn CanvasJPanel__m_rotate_1__pO [this p_event]
+(register CanvasJPanel__m_rotate_1__pO__xMyGraphicItemEvent (Fn [Long Long] Long) "CanvasJPanel__m_rotate_1__pO__xMyGraphicItemEvent")
+(defn CanvasJPanel__m_rotate_1__pO__xMyGraphicItemEvent [this p_event]
   (let-do [l_event 0l l_treeNode 0l l_graphicItem 0l jret 0l jx 0l]
     (set! l_event p_event)
     (set! l_treeNode (jm_getTreeNode_0 l_event))
@@ -2000,7 +2003,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_graphicItem (jm_get_1__hO (jm_getGraphicItemHashMap_0 this) l_treeNode))
+        (set! l_graphicItem (jm_get_1__hO__xMutableTreeNode (jm_getGraphicItemHashMap_0 this) l_treeNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -2008,7 +2011,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_graphicItem 0l))))
         (do
-          (ignore (jm_addAngle_1__hU l_graphicItem (jm_getAngle_0 l_event)))
+          (ignore (jm_addAngle_1__hD l_graphicItem (jm_getAngle_0 l_event)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -2028,8 +2031,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CanvasJPanel__m_setCanvasDimension_1__pO (Fn [Long Long] Long) "CanvasJPanel__m_setCanvasDimension_1__pO")
-(defn CanvasJPanel__m_setCanvasDimension_1__pO [this p_canvasDimension]
+(register CanvasJPanel__m_setCanvasDimension_1__pO__xIntegerDimension (Fn [Long Long] Long) "CanvasJPanel__m_setCanvasDimension_1__pO__xIntegerDimension")
+(defn CanvasJPanel__m_setCanvasDimension_1__pO__xIntegerDimension [this p_canvasDimension]
   (let-do [l_canvasDimension 0l]
     (set! l_canvasDimension p_canvasDimension)
     (ignore (CanvasJPanel__uset_canvasDimension this l_canvasDimension))

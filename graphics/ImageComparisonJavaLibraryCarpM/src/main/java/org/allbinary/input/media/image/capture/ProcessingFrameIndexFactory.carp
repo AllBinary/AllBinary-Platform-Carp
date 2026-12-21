@@ -26,7 +26,8 @@
 (defn ProcessingFrameIndexFactory__sset_currentFrame [v]
   (do
     (ignore (ProcessingFrameIndexFactory__clinit))
-    (set! ProcessingFrameIndexFactory__sv_currentFrame v)
+    (when (Long.= jexc 0l)
+      (set! ProcessingFrameIndexFactory__sv_currentFrame v))
     v))
 (register ProcessingFrameIndexFactory__clinit (Fn [] Long) "ProcessingFrameIndexFactory__clinit")
 (defn ProcessingFrameIndexFactory__clinit []

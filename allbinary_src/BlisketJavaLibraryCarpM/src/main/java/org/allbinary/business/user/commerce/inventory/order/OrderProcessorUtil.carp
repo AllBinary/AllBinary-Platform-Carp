@@ -27,7 +27,8 @@
 (defn OrderProcessorUtil__sset_instance [v]
   (do
     (ignore (OrderProcessorUtil__clinit))
-    (set! OrderProcessorUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OrderProcessorUtil__sv_instance v))
     v))
 (register OrderProcessorUtil__clinit (Fn [] Long) "OrderProcessorUtil__clinit")
 (defn OrderProcessorUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OrderProcessorUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! OrderProcessorUtil__sv_instance (OrderProcessorUtil__new_0))
+        (let [jo1 (OrderProcessorUtil__new_0)] (when (Long.= jexc 0l) (set! OrderProcessorUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OrderProcessorUtil__m_process_2__pSO (Fn [Long Long Long] Long) "OrderProcessorUtil__m_process_2__pSO")
-(defn OrderProcessorUtil__m_process_2__pSO [this p_userName p_order]
+(register OrderProcessorUtil__m_process_2__pSO__xString_Order (Fn [Long Long Long] Long) "OrderProcessorUtil__m_process_2__pSO__xString_Order")
+(defn OrderProcessorUtil__m_process_2__pSO__xString_Order [this p_userName p_order]
   (let-do [l_userName 0l l_order 0l l_orderItems 0l l_orderHistory 0l jret 0l jx 0l]
     (set! l_userName p_userName)
     (set! l_order p_order)

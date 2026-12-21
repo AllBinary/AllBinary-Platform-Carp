@@ -27,7 +27,8 @@
 (defn SWTProcessorUtil__sset_instance [v]
   (do
     (ignore (SWTProcessorUtil__clinit))
-    (set! SWTProcessorUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SWTProcessorUtil__sv_instance v))
     v))
 (register SWTProcessorUtil__clinit (Fn [] Long) "SWTProcessorUtil__clinit")
 (defn SWTProcessorUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SWTProcessorUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! SWTProcessorUtil__sv_instance (SWTProcessorUtil__new_0))
+        (let [jo1 (SWTProcessorUtil__new_0)] (when (Long.= jexc 0l) (set! SWTProcessorUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

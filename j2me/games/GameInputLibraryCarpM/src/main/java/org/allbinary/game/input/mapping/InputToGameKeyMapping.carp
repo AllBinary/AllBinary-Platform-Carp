@@ -27,7 +27,8 @@
 (defn InputToGameKeyMapping__sset_instance [v]
   (do
     (ignore (InputToGameKeyMapping__clinit))
-    (set! InputToGameKeyMapping__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InputToGameKeyMapping__sv_instance v))
     v))
 (register InputToGameKeyMapping__clinit (Fn [] Long) "InputToGameKeyMapping__clinit")
 (defn InputToGameKeyMapping__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InputToGameKeyMapping__sinit 1l)
         (ignore (InputMapping__clinit))
-        (set! InputToGameKeyMapping__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InputToGameKeyMapping__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -148,14 +149,14 @@
     jret))
 (register InputToGameKeyMapping__m_clear_0 (Fn [Long] Long) "InputToGameKeyMapping__m_clear_0")
 (defn InputToGameKeyMapping__m_clear_0 [this]
-  (let-do [l_index 0l jfirst_N75509 false jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N75601 false jret 0l jx 0l]
     (set! l_index (ji (Long.- (jr_alen (InputToGameKeyMapping__uget_platformToGameKeyMapping this)) 1l)))
-    (set! jfirst_N75509 true)
+    (set! jfirst_N75601 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N75509)
+        (when (not jfirst_N75601)
           (set! l_index (ji (Long.- l_index 1l))))
-        (set! jfirst_N75509 false)
+        (set! jfirst_N75601 false)
         (when (not (jt (jb (not (Long.< l_index 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -193,17 +194,17 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_addMapping_1__pO (Fn [Long Long] Long) "InputToGameKeyMapping__m_addMapping_1__pO")
-(defn InputToGameKeyMapping__m_addMapping_1__pO [this p_inputToGameKeyMapping]
-  (let-do [l_inputToGameKeyMapping 0l l_index 0l jfirst_N75745 false l_input 0l jret 0l jx 0l]
+(register InputToGameKeyMapping__m_addMapping_1__pO__xInputToGameKeyMapping (Fn [Long Long] Long) "InputToGameKeyMapping__m_addMapping_1__pO__xInputToGameKeyMapping")
+(defn InputToGameKeyMapping__m_addMapping_1__pO__xInputToGameKeyMapping [this p_inputToGameKeyMapping]
+  (let-do [l_inputToGameKeyMapping 0l l_index 0l jfirst_N75837 false l_input 0l jret 0l jx 0l]
     (set! l_inputToGameKeyMapping p_inputToGameKeyMapping)
     (set! l_index (ji (Long.- (jm_getMaxMappable_0 l_inputToGameKeyMapping) 1l)))
-    (set! jfirst_N75745 true)
+    (set! jfirst_N75837 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N75745)
+        (when (not jfirst_N75837)
           (set! l_index (ji (Long.- l_index 1l))))
-        (set! jfirst_N75745 false)
+        (set! jfirst_N75837 false)
         (when (not (jt (jb (not (Long.< l_index 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -214,7 +215,7 @@
         (when (Long.= jx 0l)
           (when (jt (jb (not (Long.= l_input (jgetf_NONE (InputToGameKeyMapping__uget_gameKeyFactory this))))))
             (do
-              (ignore (jm_addAll_2__hOU this l_input (jm_getMappedInput_1__hO l_inputToGameKeyMapping l_input)))
+              (ignore (jm_addAll_2__hOU this l_input (jm_getMappedInput_1__hO__xInput l_inputToGameKeyMapping l_input)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -227,18 +228,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_addAll_2__pOO (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_addAll_2__pOO")
-(defn InputToGameKeyMapping__m_addAll_2__pOO [this p_input p_list]
-  (let-do [l_input 0l l_list 0l l_index 0l jfirst_N76064 false l_mappedToInput 0l jret 0l jx 0l]
+(register InputToGameKeyMapping__m_addAll_2__pOO__xInput_BasicArrayList (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_addAll_2__pOO__xInput_BasicArrayList")
+(defn InputToGameKeyMapping__m_addAll_2__pOO__xInput_BasicArrayList [this p_input p_list]
+  (let-do [l_input 0l l_list 0l l_index 0l jfirst_N76156 false l_mappedToInput 0l jret 0l jx 0l]
     (set! l_input p_input)
     (set! l_list p_list)
     (set! l_index (ji (Long.- (jm_size_0 l_list) 1l)))
-    (set! jfirst_N76064 true)
+    (set! jfirst_N76156 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N76064)
+        (when (not jfirst_N76156)
           (set! l_index (ji (Long.- l_index 1l))))
-        (set! jfirst_N76064 false)
+        (set! jfirst_N76156 false)
         (when (not (jt (jb (not (Long.< l_index 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -248,7 +249,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_2__hOO this l_input l_mappedToInput))
+            (ignore (jm_add_2__hOO__xInput_Input this l_input l_mappedToInput))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -261,19 +262,19 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_add_2__pOO (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_add_2__pOO")
-(defn InputToGameKeyMapping__m_add_2__pOO [this p_input p_mappedToInput]
+(register InputToGameKeyMapping__m_add_2__pOO__xInput_Input (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_add_2__pOO__xInput_Input")
+(defn InputToGameKeyMapping__m_add_2__pOO__xInput_Input [this p_input p_mappedToInput]
   (let-do [l_input 0l l_mappedToInput 0l jret 0l jx 0l]
     (set! l_input p_input)
     (set! l_mappedToInput p_mappedToInput)
-    (ignore (InputMapping__m_add_2__hOO this l_input l_mappedToInput))
+    (ignore (InputMapping__m_add_2__hOO__xInput_Input this l_input l_mappedToInput))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_set_2__hOO this l_input l_mappedToInput))
+        (ignore (jm_set_2__hOO__xInput_Input this l_input l_mappedToInput))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -283,19 +284,19 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_remove_2__pOO (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_remove_2__pOO")
-(defn InputToGameKeyMapping__m_remove_2__pOO [this p_input p_mappedToInput]
+(register InputToGameKeyMapping__m_remove_2__pOO__xInput_Input (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_remove_2__pOO__xInput_Input")
+(defn InputToGameKeyMapping__m_remove_2__pOO__xInput_Input [this p_input p_mappedToInput]
   (let-do [l_input 0l l_mappedToInput 0l jret 0l jx 0l]
     (set! l_input p_input)
     (set! l_mappedToInput p_mappedToInput)
-    (ignore (jm_putF_3__hSOS (InputToGameKeyMapping__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_LABEL (CommonLabels__s_getInstance_0))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_input)) (jr_str " == ")) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_mappedToInput))) this (jr_str "InputToGameKeyMapping::remove")))
+    (ignore (jm_putF_3__hSOS (InputToGameKeyMapping__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_LABEL (CommonLabels__s_getInstance_0))) (jm_toString_1__hO__xInput (StringUtil__s_getInstance_0) l_input)) (jr_str " == ")) (jm_toString_1__hO__xInput (StringUtil__s_getInstance_0) l_mappedToInput))) this (jr_str "InputToGameKeyMapping::remove")))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (InputMapping__m_remove_2__hOO this l_input l_mappedToInput))
+        (ignore (InputMapping__m_remove_2__hOO__xInput_Input this l_input l_mappedToInput))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -312,8 +313,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_set_2__pOO (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_set_2__pOO")
-(defn InputToGameKeyMapping__m_set_2__pOO [this p_input p_mappedToInput]
+(register InputToGameKeyMapping__m_set_2__pOO__xInput_Input (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_set_2__pOO__xInput_Input")
+(defn InputToGameKeyMapping__m_set_2__pOO__xInput_Input [this p_input p_mappedToInput]
   (let-do [l_input 0l l_mappedToInput 0l l_id 0l jret 0l jx 0l]
     (set! l_input p_input)
     (set! l_mappedToInput p_mappedToInput)
@@ -347,7 +348,7 @@
     jret))
 (register InputToGameKeyMapping__m_getReverseInstance_1__pI (Fn [Long Long] Long) "InputToGameKeyMapping__m_getReverseInstance_1__pI")
 (defn InputToGameKeyMapping__m_getReverseInstance_1__pI [this p_id]
-  (let-do [l_id 0l l_list 0l l_inputFactory 0l l_index 0l jfirst_N77178 false l_input 0l jret 0l jx 0l]
+  (let-do [l_id 0l l_list 0l l_inputFactory 0l l_index 0l jfirst_N77270 false l_input 0l jret 0l jx 0l]
     (set! l_id p_id)
     (set! l_list (BasicArrayListD__new_0))
     (when (not (Long.= jexc 0l))
@@ -364,12 +365,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N77178 true)
+        (set! jfirst_N77270 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N77178)
+            (when (not jfirst_N77270)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77178 false)
+            (set! jfirst_N77270 false)
             (when (not (jt (jb (Long.< l_index (jr_alen (InputToGameKeyMapping__uget_platformToGameKeyMapping this))))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -381,7 +382,7 @@
                   (when (Long.= jx 0l)
                     (when (jt (jb (not (Long.= l_input 0l))))
                       (do
-                        (ignore (jm_add_1__hO l_list l_input))
+                        (ignore (jm_add_1__hO__xInput l_list l_input))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -398,8 +399,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_initGameKey_2__pOO (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_initGameKey_2__pOO")
-(defn InputToGameKeyMapping__m_initGameKey_2__pOO [this p_canvas p_gameKey]
+(register InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey")
+(defn InputToGameKeyMapping__m_initGameKey_2__pOO__xCanvas_GameKey [this p_canvas p_gameKey]
   (let-do [l_canvas 0l l_gameKey 0l l_key 0l jret 0l jx 0l]
     (set! l_canvas p_canvas)
     (set! l_gameKey p_gameKey)
@@ -435,22 +436,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO (Fn [Long Long] Long) "InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO")
-(defn InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO [this p_canvas]
-  (let-do [l_canvas 0l l_nextKey 0l l_smallestKey 0l l_index 0l jfirst_N78087 false jret 0l jx 0l]
+(register InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO__xCanvas (Fn [Long Long] Long) "InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO__xCanvas")
+(defn InputToGameKeyMapping__m_getSmallestCanvasGameKeyCode_1__pO__xCanvas [this p_canvas]
+  (let-do [l_canvas 0l l_nextKey 0l l_smallestKey 0l l_index 0l jfirst_N78179 false jret 0l jx 0l]
     (set! l_canvas p_canvas)
     (set! l_nextKey 0l)
     (set! l_smallestKey 0l)
     (set! l_index (jr_alen (InputToGameKeyMapping__uget_mappedGameKeys this)))
-    (set! jfirst_N78087 true)
+    (set! jfirst_N78179 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N78087 false)
+        (set! jfirst_N78179 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_nextKey (jm_getKeyCode_1__hI l_canvas (jm_getId_0 (jr_aget (InputToGameKeyMapping__uget_mappedGameKeys this) l_index))))
+            (let [jo1 (jm_getKeyCode_1__hI l_canvas (jm_getId_0 (jr_aget (InputToGameKeyMapping__uget_mappedGameKeys this) l_index)))] (when (Long.= jexc 0l) (set! l_nextKey jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -470,9 +471,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_init_1__pO (Fn [Long Long] Long) "InputToGameKeyMapping__m_init_1__pO")
-(defn InputToGameKeyMapping__m_init_1__pO [this p_canvas]
-  (let-do [l_canvas 0l l_negativePlatformToGameKeyMapping 0l l_smallestKey 0l l_index 0l jfirst_N78612 false jfirst_N78762 false l_t 0l jret 0l jx 0l]
+(register InputToGameKeyMapping__m_init_1__pO__xCanvas (Fn [Long Long] Long) "InputToGameKeyMapping__m_init_1__pO__xCanvas")
+(defn InputToGameKeyMapping__m_init_1__pO__xCanvas [this p_canvas]
+  (let-do [l_canvas 0l l_negativePlatformToGameKeyMapping 0l l_smallestKey 0l l_index 0l jfirst_N78704 false jfirst_N78854 false l_t 0l jret 0l jx 0l]
     (set! l_canvas p_canvas)
     (while (Long.= jx 0l)
       (do
@@ -481,7 +482,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_smallestKey (jm_getSmallestCanvasGameKeyCode_1__hO this l_canvas))
+            (set! l_smallestKey (jm_getSmallestCanvasGameKeyCode_1__hO__xCanvas this l_canvas))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -490,16 +491,16 @@
               (set! l_smallestKey (ji (Long.- l_smallestKey 1l)))
               (when (jt (jb (Long.< l_smallestKey -256l)))
                 (set! l_smallestKey -256l))
-              (set! l_negativePlatformToGameKeyMapping (jr_newArray (ji (Long.- 0l l_smallestKey))))
+              (let [jo1 (jr_newArray (ji (Long.- 0l l_smallestKey)))] (when (Long.= jexc 0l) (set! l_negativePlatformToGameKeyMapping jo1)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l))
               (when (Long.= jx 0l)
                 (do
                   (set! l_index (jr_alen l_negativePlatformToGameKeyMapping))
-                  (set! jfirst_N78612 true)
+                  (set! jfirst_N78704 true)
                   (while (Long.= jx 0l)
                     (do
-                      (set! jfirst_N78612 false)
+                      (set! jfirst_N78704 false)
                       (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
@@ -515,10 +516,10 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index (jr_alen (InputToGameKeyMapping__uget_mappedGameKeys this)))
-            (set! jfirst_N78762 true)
+            (set! jfirst_N78854 true)
             (while (Long.= jx 0l)
               (do
-                (set! jfirst_N78762 false)
+                (set! jfirst_N78854 false)
                 (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -551,8 +552,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI")
-(defn InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI [this p_canvas p_id]
+(register InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int (Fn [Long Long Long] Long) "InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int")
+(defn InputToGameKeyMapping__m_getInstanceForCanvas_2__pOI__xCanvas_int [this p_canvas p_id]
   (let-do [l_canvas 0l l_id 0l jret 0l jx 0l]
     (set! l_canvas p_canvas)
     (set! l_id p_id)

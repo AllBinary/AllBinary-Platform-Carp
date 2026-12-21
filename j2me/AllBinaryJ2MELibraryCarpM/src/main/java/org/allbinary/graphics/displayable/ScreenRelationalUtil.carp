@@ -12,7 +12,8 @@
 (defn ScreenRelationalUtil__sset_instance [v]
   (do
     (ignore (ScreenRelationalUtil__clinit))
-    (set! ScreenRelationalUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ScreenRelationalUtil__sv_instance v))
     v))
 (register ScreenRelationalUtil__clinit (Fn [] Long) "ScreenRelationalUtil__clinit")
 (defn ScreenRelationalUtil__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! ScreenRelationalUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ScreenRelationalUtil__sv_instance (ScreenRelationalUtil__new_0))
+        (let [jo1 (ScreenRelationalUtil__new_0)] (when (Long.= jexc 0l) (set! ScreenRelationalUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -71,8 +72,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ScreenRelationalUtil__m_getScaleImage_1__pO (Fn [Long Long] Long) "ScreenRelationalUtil__m_getScaleImage_1__pO")
-(defn ScreenRelationalUtil__m_getScaleImage_1__pO [this p_image]
+(register ScreenRelationalUtil__m_getScaleImage_1__pO__xImage (Fn [Long Long] Long) "ScreenRelationalUtil__m_getScaleImage_1__pO__xImage")
+(defn ScreenRelationalUtil__m_getScaleImage_1__pO__xImage [this p_image]
   (let-do [l_image 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! jret (jm_getScaleWH_2__hII this (jm_getWidth_0 l_image) (jm_getHeight_0 l_image)))

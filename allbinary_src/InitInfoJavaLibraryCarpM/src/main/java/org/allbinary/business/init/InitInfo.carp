@@ -27,7 +27,8 @@
 (defn InitInfo__sset_instance [v]
   (do
     (ignore (InitInfo__clinit))
-    (set! InitInfo__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InitInfo__sv_instance v))
     v))
 (register InitInfo__clinit (Fn [] Long) "InitInfo__clinit")
 (defn InitInfo__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InitInfo__sinit 1l)
         (ignore (Object__clinit))
-        (set! InitInfo__sv_instance (InitInfo__new_0))
+        (let [jo1 (InitInfo__new_0)] (when (Long.= jexc 0l) (set! InitInfo__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -203,8 +204,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InitInfo__m_set_1__pO (Fn [Long Long] Long) "InitInfo__m_set_1__pO")
-(defn InitInfo__m_set_1__pO [this p_hashMap]
+(register InitInfo__m_set_1__pO__xHashMap (Fn [Long Long] Long) "InitInfo__m_set_1__pO__xHashMap")
+(defn InitInfo__m_set_1__pO__xHashMap [this p_hashMap]
   (let-do [l_hashMap 0l l_e 0l jret 0l jx 0l]
     (set! l_hashMap p_hashMap)
     (while (Long.= jx 0l)
@@ -441,20 +442,20 @@
     (set! l_value p_value)
     (ignore (InitInfo__uset_testing this l_value))
     0l))
-(register InitInfo__m_setTestHtmlPath_1__pO (Fn [Long Long] Long) "InitInfo__m_setTestHtmlPath_1__pO")
-(defn InitInfo__m_setTestHtmlPath_1__pO [this p_value]
+(register InitInfo__m_setTestHtmlPath_1__pO__xAbPath (Fn [Long Long] Long) "InitInfo__m_setTestHtmlPath_1__pO__xAbPath")
+(defn InitInfo__m_setTestHtmlPath_1__pO__xAbPath [this p_value]
   (let-do [l_value 0l]
     (set! l_value p_value)
     (ignore (InitInfo__uset_testHtmlPath this l_value))
     0l))
-(register InitInfo__m_setMainPath_1__pO (Fn [Long Long] Long) "InitInfo__m_setMainPath_1__pO")
-(defn InitInfo__m_setMainPath_1__pO [this p_value]
+(register InitInfo__m_setMainPath_1__pO__xAbPath (Fn [Long Long] Long) "InitInfo__m_setMainPath_1__pO__xAbPath")
+(defn InitInfo__m_setMainPath_1__pO__xAbPath [this p_value]
   (let-do [l_value 0l]
     (set! l_value p_value)
     (ignore (InitInfo__uset_mainPath this l_value))
     0l))
-(register InitInfo__m_isMainPathValid_1__pO (Fn [Long Long] Long) "InitInfo__m_isMainPathValid_1__pO")
-(defn InitInfo__m_isMainPathValid_1__pO [this p_abPath]
+(register InitInfo__m_isMainPathValid_1__pO__xAbPath (Fn [Long Long] Long) "InitInfo__m_isMainPathValid_1__pO__xAbPath")
+(defn InitInfo__m_isMainPathValid_1__pO__xAbPath [this p_abPath]
   (let-do [l_abPath 0l jret 0l jx 0l]
     (set! l_abPath p_abPath)
     (set! jret 1l)
@@ -464,8 +465,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InitInfo__m_isTestHtmlPathValid_1__pO (Fn [Long Long] Long) "InitInfo__m_isTestHtmlPathValid_1__pO")
-(defn InitInfo__m_isTestHtmlPathValid_1__pO [this p_abPath]
+(register InitInfo__m_isTestHtmlPathValid_1__pO__xAbPath (Fn [Long Long] Long) "InitInfo__m_isTestHtmlPathValid_1__pO__xAbPath")
+(defn InitInfo__m_isTestHtmlPathValid_1__pO__xAbPath [this p_abPath]
   (let-do [l_abPath 0l jret 0l jx 0l]
     (set! l_abPath p_abPath)
     (set! jret 1l)
@@ -496,21 +497,21 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hSO l_hashMap (InitInfo__uget_TESTING this) (jm_getTesting_0 this)))
+        (ignore (jm_put_2__hSS l_hashMap (InitInfo__uget_TESTING this) (jm_getTesting_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hSO l_hashMap (InitInfo__uget_MAINPATH this) (jm_getMainPath_0 this)))
+        (ignore (jm_put_2__hSS l_hashMap (InitInfo__uget_MAINPATH this) (jm_getMainPath_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hSO l_hashMap (InitInfo__uget_TESTHTMLPATH this) (jm_getTestHtmlPath_0 this)))
+        (ignore (jm_put_2__hSS l_hashMap (InitInfo__uget_TESTHTMLPATH this) (jm_getTestHtmlPath_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

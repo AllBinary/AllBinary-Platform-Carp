@@ -27,7 +27,8 @@
 (defn FormTypeFactory__sset_instance [v]
   (do
     (ignore (FormTypeFactory__clinit))
-    (set! FormTypeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FormTypeFactory__sv_instance v))
     v))
 (register FormTypeFactory__clinit (Fn [] Long) "FormTypeFactory__clinit")
 (defn FormTypeFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FormTypeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! FormTypeFactory__sv_instance (FormTypeFactory__new_0))
+        (let [jo1 (FormTypeFactory__new_0)] (when (Long.= jexc 0l) (set! FormTypeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -136,8 +137,8 @@
       (do
         (set! l_formType 0l)
         (if (jt (jm_isPortrait_0 l_displayInfo))
-          (set! l_formType (FormTypeFactory__uget_VERTICAL_CENTER_FORM this))
-          (set! l_formType (FormTypeFactory__uget_HORIZONTAL_FORM this)))
+          (let [jo1 (FormTypeFactory__uget_VERTICAL_CENTER_FORM this)] (when (Long.= jexc 0l) (set! l_formType jo1)))
+          (let [jo2 (FormTypeFactory__uget_HORIZONTAL_FORM this)] (when (Long.= jexc 0l) (set! l_formType jo2))))
         (set! jret l_formType)
         (set! jx 1l)))
     (when (Long.= jx 0l)

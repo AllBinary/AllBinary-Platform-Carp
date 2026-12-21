@@ -26,7 +26,8 @@
 (defn AllBinaryMediaManagerShutdown__sset_instance [v]
   (do
     (ignore (AllBinaryMediaManagerShutdown__clinit))
-    (set! AllBinaryMediaManagerShutdown__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMediaManagerShutdown__sv_instance v))
     v))
 (register AllBinaryMediaManagerShutdown__clinit (Fn [] Long) "AllBinaryMediaManagerShutdown__clinit")
 (defn AllBinaryMediaManagerShutdown__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AllBinaryMediaManagerShutdown__sinit 1l)
         (ignore (Object__clinit))
-        (set! AllBinaryMediaManagerShutdown__sv_instance (AllBinaryMediaManagerShutdown__new_0))
+        (let [jo1 (AllBinaryMediaManagerShutdown__new_0)] (when (Long.= jexc 0l) (set! AllBinaryMediaManagerShutdown__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -93,14 +94,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_putF_3__hSOS l_logUtil (jgetf_START l_commonStrings) (AllBinaryMediaManagerShutdown__uget_instance 0l) (jr_str "shutdown")))
+        (ignore (jm_putF_3__hSOS__xString_AllBinaryMediaManagerShutdown_String l_logUtil (jgetf_START l_commonStrings) (AllBinaryMediaManagerShutdown__uget_instance 0l) (jr_str "shutdown")))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (AllBinaryMediaManager__s_shutdown_1__hO l_soundsFactoryInterface))
+        (ignore (AllBinaryMediaManager__s_shutdown_1__hO__xSoundsFactoryInterface l_soundsFactoryInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

@@ -27,7 +27,8 @@
 (defn WeblisketFinder__sset_instance [v]
   (do
     (ignore (WeblisketFinder__clinit))
-    (set! WeblisketFinder__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! WeblisketFinder__sv_instance v))
     v))
 (def WeblisketFinder__sv_KEY 0l)
 (register WeblisketFinder__sget_KEY (Fn [] Long) "WeblisketFinder__sget_KEY")
@@ -39,7 +40,8 @@
 (defn WeblisketFinder__sset_KEY [v]
   (do
     (ignore (WeblisketFinder__clinit))
-    (set! WeblisketFinder__sv_KEY v)
+    (when (Long.= jexc 0l)
+      (set! WeblisketFinder__sv_KEY v))
     v))
 (register WeblisketFinder__clinit (Fn [] Long) "WeblisketFinder__clinit")
 (defn WeblisketFinder__clinit []
@@ -52,7 +54,7 @@
       (do
         (set! WeblisketFinder__sinit 1l)
         (ignore (Object__clinit))
-        (set! WeblisketFinder__sv_instance (WeblisketFinder__new_0))
+        (let [jo1 (WeblisketFinder__new_0)] (when (Long.= jexc 0l) (set! WeblisketFinder__sv_instance jo1)))
         (set! WeblisketFinder__sv_KEY (jr_str "installerdata.dat"))
         (set! jret 0l)
         (set! jx 1l)))
@@ -172,8 +174,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WeblisketFinder__m_getInstallationPath_1__pO (Fn [Long Long] Long) "WeblisketFinder__m_getInstallationPath_1__pO")
-(defn WeblisketFinder__m_getInstallationPath_1__pO [this p_file]
+(register WeblisketFinder__m_getInstallationPath_1__pO__xAbFile (Fn [Long Long] Long) "WeblisketFinder__m_getInstallationPath_1__pO__xAbFile")
+(defn WeblisketFinder__m_getInstallationPath_1__pO__xAbFile [this p_file]
   (let-do [l_file 0l l_filePath 0l l_end 0l l_e 0l jret 0l jx 0l]
     (set! l_file p_file)
     (while (Long.= jx 0l)

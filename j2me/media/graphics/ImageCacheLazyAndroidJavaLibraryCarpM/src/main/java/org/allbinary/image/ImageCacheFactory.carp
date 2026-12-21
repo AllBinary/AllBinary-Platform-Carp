@@ -26,7 +26,8 @@
 (defn ImageCacheFactory__sset_IMAGE_CACHE [v]
   (do
     (ignore (ImageCacheFactory__clinit))
-    (set! ImageCacheFactory__sv_IMAGE_CACHE v)
+    (when (Long.= jexc 0l)
+      (set! ImageCacheFactory__sv_IMAGE_CACHE v))
     v))
 (register ImageCacheFactory__clinit (Fn [] Long) "ImageCacheFactory__clinit")
 (defn ImageCacheFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ImageCacheFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageCacheFactory__sv_IMAGE_CACHE (ImageCache__new_0))
+        (let [jo1 (ImageCache__new_0)] (when (Long.= jexc 0l) (set! ImageCacheFactory__sv_IMAGE_CACHE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

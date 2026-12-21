@@ -27,7 +27,8 @@
 (defn GuiLog__sset_instance [v]
   (do
     (ignore (GuiLog__clinit))
-    (set! GuiLog__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GuiLog__sv_instance v))
     v))
 (register GuiLog__clinit (Fn [] Long) "GuiLog__clinit")
 (defn GuiLog__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GuiLog__sinit 1l)
         (ignore (Object__clinit))
-        (set! GuiLog__sv_instance (GuiLog__new_0))
+        (let [jo1 (GuiLog__new_0)] (when (Long.= jexc 0l) (set! GuiLog__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -125,7 +126,7 @@
         (set! l_x l_size)
         (when (jt (jb (Long.> l_x 550l)))
           (set! l_x 550l))
-        (ignore (jm_setLayout_1__hO (jm_getContentPane_0 l_error) (GridLayout__new_2 1l 1l)))
+        (ignore (jm_setLayout_1__hO__xGridLayout (jm_getContentPane_0 l_error) (GridLayout__new_2 1l 1l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -141,7 +142,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_add_1__hO (jm_getContentPane_0 l_error) (JScrollPane__new_1 (JTextArea__new_1 l_msg))))
+              (ignore (jm_add_1__hO__xJScrollPane (jm_getContentPane_0 l_error) (JScrollPane__new_1 (JTextArea__new_1 l_msg))))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -156,7 +157,7 @@
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (jm_getContentPane_0 l_error) (JScrollPane__new_1 (JLabel__new_1 l_msg))))
+                (ignore (jm_add_1__hO__xJScrollPane (jm_getContentPane_0 l_error) (JScrollPane__new_1 (JLabel__new_1 l_msg))))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -173,8 +174,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GuiLog__m_put_3__pSOS (Fn [Long Long Long Long] Long) "GuiLog__m_put_3__pSOS")
-(defn GuiLog__m_put_3__pSOS [this p_specialMessage p_anyType p_functionName]
+(register GuiLog__m_put_3__pSOS__xString_Any_String (Fn [Long Long Long Long] Long) "GuiLog__m_put_3__pSOS__xString_Any_String")
+(defn GuiLog__m_put_3__pSOS__xString_Any_String [this p_specialMessage p_anyType p_functionName]
   (let-do [l_specialMessage 0l l_anyType 0l l_functionName 0l jret 0l jx 0l]
     (set! l_specialMessage p_specialMessage)
     (set! l_anyType p_anyType)
@@ -186,8 +187,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GuiLog__m_put_4__pSOSO (Fn [Long Long Long Long Long] Long) "GuiLog__m_put_4__pSOSO")
-(defn GuiLog__m_put_4__pSOSO [this p_specialMessage p_anyType p_functionName p_exception]
+(register GuiLog__m_put_4__pSOSO__xString_Any_String_Exception (Fn [Long Long Long Long Long] Long) "GuiLog__m_put_4__pSOSO__xString_Any_String_Exception")
+(defn GuiLog__m_put_4__pSOSO__xString_Any_String_Exception [this p_specialMessage p_anyType p_functionName p_exception]
   (let-do [l_specialMessage 0l l_anyType 0l l_functionName 0l l_exception 0l l_data 0l l_e 0l jret 0l jx 0l]
     (set! l_specialMessage p_specialMessage)
     (set! l_anyType p_anyType)
@@ -195,7 +196,7 @@
     (set! l_exception p_exception)
     (while (Long.= jx 0l)
       (do
-        (set! l_data (jm_get_4__hSSSO (GuiLog__uget_logFormatUtil this) l_specialMessage (jr_classNameOf l_anyType) l_functionName l_exception))
+        (set! l_data (jm_get_4__hSSSO__xString_String_String_Exception (GuiLog__uget_logFormatUtil this) l_specialMessage (jr_classNameOf l_anyType) l_functionName l_exception))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -252,8 +253,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GuiLog__m_put_4__pSSSO (Fn [Long Long Long Long Long] Long) "GuiLog__m_put_4__pSSSO")
-(defn GuiLog__m_put_4__pSSSO [this p_specialMessage p_className p_functionName p_exception]
+(register GuiLog__m_put_4__pSSSO__xString_String_String_Exception (Fn [Long Long Long Long Long] Long) "GuiLog__m_put_4__pSSSO__xString_String_String_Exception")
+(defn GuiLog__m_put_4__pSSSO__xString_String_String_Exception [this p_specialMessage p_className p_functionName p_exception]
   (let-do [l_specialMessage 0l l_className 0l l_functionName 0l l_exception 0l l_data 0l l_e 0l jret 0l jx 0l]
     (set! l_specialMessage p_specialMessage)
     (set! l_className p_className)
@@ -261,7 +262,7 @@
     (set! l_exception p_exception)
     (while (Long.= jx 0l)
       (do
-        (set! l_data (jm_get_4__hSSSO (GuiLog__uget_logFormatUtil this) l_specialMessage l_className l_functionName l_exception))
+        (set! l_data (jm_get_4__hSSSO__xString_String_String_Exception (GuiLog__uget_logFormatUtil this) l_specialMessage l_className l_functionName l_exception))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)

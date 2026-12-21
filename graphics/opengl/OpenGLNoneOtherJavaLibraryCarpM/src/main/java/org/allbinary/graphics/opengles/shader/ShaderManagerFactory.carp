@@ -26,7 +26,8 @@
 (defn ShaderManagerFactory__sset_instance [v]
   (do
     (ignore (ShaderManagerFactory__clinit))
-    (set! ShaderManagerFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ShaderManagerFactory__sv_instance v))
     v))
 (register ShaderManagerFactory__clinit (Fn [] Long) "ShaderManagerFactory__clinit")
 (defn ShaderManagerFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ShaderManagerFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ShaderManagerFactory__sv_instance (ShaderManagerFactory__new_0))
+        (let [jo1 (ShaderManagerFactory__new_0)] (when (Long.= jexc 0l) (set! ShaderManagerFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

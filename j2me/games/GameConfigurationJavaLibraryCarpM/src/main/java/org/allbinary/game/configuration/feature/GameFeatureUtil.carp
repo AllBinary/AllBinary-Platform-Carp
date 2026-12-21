@@ -27,7 +27,8 @@
 (defn GameFeatureUtil__sset_instance [v]
   (do
     (ignore (GameFeatureUtil__clinit))
-    (set! GameFeatureUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameFeatureUtil__sv_instance v))
     v))
 (register GameFeatureUtil__clinit (Fn [] Long) "GameFeatureUtil__clinit")
 (defn GameFeatureUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameFeatureUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameFeatureUtil__sv_instance (GameFeatureUtil__new_0))
+        (let [jo1 (GameFeatureUtil__new_0)] (when (Long.= jexc 0l) (set! GameFeatureUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -124,9 +125,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameFeatureUtil__m_setDefault_1__pO (Fn [Long Long] Long) "GameFeatureUtil__m_setDefault_1__pO")
-(defn GameFeatureUtil__m_setDefault_1__pO [this p_choiceGroup]
-  (let-do [l_choiceGroup 0l l_stringBuffer 0l l_METHOD_NAME 0l l_SELECTED_ARRAY_RETURN 0l l_SELECTED_SEP 0l l_selectedArray_return 0l l_total 0l l_features 0l l_index 0l jfirst_N75207 false l_isSelected 0l l_selectedChoiceLabel 0l l_gameFeature 0l jret 0l jx 0l]
+(register GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup (Fn [Long Long] Long) "GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup")
+(defn GameFeatureUtil__m_setDefault_1__pO__xChoiceGroup [this p_choiceGroup]
+  (let-do [l_choiceGroup 0l l_stringBuffer 0l l_METHOD_NAME 0l l_SELECTED_ARRAY_RETURN 0l l_SELECTED_SEP 0l l_selectedArray_return 0l l_total 0l l_features 0l l_index 0l jfirst_N75258 false l_isSelected 0l l_selectedChoiceLabel 0l l_gameFeature 0l jret 0l jx 0l]
     (set! l_choiceGroup p_choiceGroup)
     (set! l_stringBuffer (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
@@ -145,7 +146,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_total (jm_getSelectedFlags_1__hA l_choiceGroup l_selectedArray_return))
+        (set! l_total (jm_getSelectedFlags_1__hA__xbooleanA l_choiceGroup l_selectedArray_return))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -181,12 +182,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N75207 true)
+        (set! jfirst_N75258 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N75207)
+            (when (not jfirst_N75258)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N75207 false)
+            (set! jfirst_N75258 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_selectedArray_return)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -235,9 +236,9 @@
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (if (jt (jm_isDefault_1__hO l_features l_gameFeature))
+              (if (jt (jm_isDefault_1__hO__xFeature l_features l_gameFeature))
                 (do
-                  (ignore (jm_add_1__hO l_features l_gameFeature))
+                  (ignore (jm_add_1__hO__xFeature l_features l_gameFeature))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -246,7 +247,7 @@
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))
                 (do
-                  (ignore (jm_remove_1__hO l_features l_gameFeature))
+                  (ignore (jm_remove_1__hO__xFeature l_features l_gameFeature))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -264,9 +265,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameFeatureUtil__m_updateMultiple_1__pO (Fn [Long Long] Long) "GameFeatureUtil__m_updateMultiple_1__pO")
-(defn GameFeatureUtil__m_updateMultiple_1__pO [this p_choiceGroup]
-  (let-do [l_choiceGroup 0l l_stringBuffer 0l l_METHOD_NAME 0l l_SELECTED_ARRAY_RETURN 0l l_SELECTED_SEP 0l l_selectedArray_return 0l l_total 0l l_features 0l l_index 0l jfirst_N76309 false l_isSelected 0l l_selectedChoiceLabel 0l l_gameFeature 0l jret 0l jx 0l]
+(register GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup (Fn [Long Long] Long) "GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup")
+(defn GameFeatureUtil__m_updateMultiple_1__pO__xChoiceGroup [this p_choiceGroup]
+  (let-do [l_choiceGroup 0l l_stringBuffer 0l l_METHOD_NAME 0l l_SELECTED_ARRAY_RETURN 0l l_SELECTED_SEP 0l l_selectedArray_return 0l l_total 0l l_features 0l l_index 0l jfirst_N76360 false l_isSelected 0l l_selectedChoiceLabel 0l l_gameFeature 0l jret 0l jx 0l]
     (set! l_choiceGroup p_choiceGroup)
     (set! l_stringBuffer (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
@@ -285,7 +286,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_total (jm_getSelectedFlags_1__hA l_choiceGroup l_selectedArray_return))
+        (set! l_total (jm_getSelectedFlags_1__hA__xbooleanA l_choiceGroup l_selectedArray_return))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -321,12 +322,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N76309 true)
+        (set! jfirst_N76360 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N76309)
+            (when (not jfirst_N76360)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N76309 false)
+            (set! jfirst_N76360 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_selectedArray_return)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -375,14 +376,14 @@
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (if (jt (jb (and (jt (jnot l_isSelected)) (jt (jm_isFeature_1__hO l_features l_gameFeature)))))
+              (if (jt (jb (and (jt (jnot l_isSelected)) (jt (jm_isFeature_1__hO__xFeature l_features l_gameFeature)))))
                 (do
-                  (ignore (jm_remove_1__hO l_features l_gameFeature))
+                  (ignore (jm_remove_1__hO__xFeature l_features l_gameFeature))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
-                (when (jt (jb (and (jt l_isSelected) (jt (jnot (jm_isFeature_1__hO l_features l_gameFeature))))))
+                (when (jt (jb (and (jt l_isSelected) (jt (jnot (jm_isFeature_1__hO__xFeature l_features l_gameFeature))))))
                   (do
-                    (ignore (jm_add_1__hO l_features l_gameFeature))
+                    (ignore (jm_add_1__hO__xFeature l_features l_gameFeature))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -395,9 +396,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO (Fn [Long Long] Long) "GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO")
-(defn GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO [this p_choiceGroup]
-  (let-do [l_choiceGroup 0l l_stringBuffer 0l l_METHOD_NAME 0l l_SELECTED_ARRAY_RETURN 0l l_SELECTED_SEP 0l l_selectedArray_return 0l l_total 0l l_index 0l jfirst_N77365 false l_isSelected 0l l_selectedChoiceLabel 0l jret 0l jx 0l]
+(register GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup (Fn [Long Long] Long) "GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup")
+(defn GameFeatureUtil__m_updateExclusiveForChoiceGroup_1__pO__xChoiceGroup [this p_choiceGroup]
+  (let-do [l_choiceGroup 0l l_stringBuffer 0l l_METHOD_NAME 0l l_SELECTED_ARRAY_RETURN 0l l_SELECTED_SEP 0l l_selectedArray_return 0l l_total 0l l_index 0l jfirst_N77416 false l_isSelected 0l l_selectedChoiceLabel 0l jret 0l jx 0l]
     (set! l_choiceGroup p_choiceGroup)
     (set! l_stringBuffer (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
@@ -416,7 +417,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_total (jm_getSelectedFlags_1__hA l_choiceGroup l_selectedArray_return))
+        (set! l_total (jm_getSelectedFlags_1__hA__xbooleanA l_choiceGroup l_selectedArray_return))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -445,12 +446,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N77365 true)
+        (set! jfirst_N77416 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N77365)
+            (when (not jfirst_N77416)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77365 false)
+            (set! jfirst_N77416 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_selectedArray_return)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -521,9 +522,9 @@
     (when (Long.= jx 0l)
       (do
         (set! l_name 0l)
-        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (GameFeatureUtil__uget_enumerationUtil this) l_enumeration)))
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO__xEnumeration (GameFeatureUtil__uget_enumerationUtil this) l_enumeration)) (Long.= jexc 0l))
           (do
-            (set! l_name (jm_nextElement_1__hO (GameFeatureUtil__uget_enumerationUtil this) l_enumeration))
+            (let [jo1 (jm_nextElement_1__hO__xEnumeration (GameFeatureUtil__uget_enumerationUtil this) l_enumeration)] (when (Long.= jexc 0l) (set! l_name jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -548,7 +549,7 @@
     jret))
 (register GameFeatureUtil__m_updateExclusive_1__pS (Fn [Long Long] Long) "GameFeatureUtil__m_updateExclusive_1__pS")
 (defn GameFeatureUtil__m_updateExclusive_1__pS [this p_selectedChoiceLabel]
-  (let-do [l_selectedChoiceLabel 0l l_gameFeature 0l l_hashtable 0l l_objectArray 0l l_basicArrayList 0l l_anyType 0l l_size 0l l_index 0l jfirst_N78590 false jret 0l jx 0l]
+  (let-do [l_selectedChoiceLabel 0l l_gameFeature 0l l_hashtable 0l l_objectArray 0l l_basicArrayList 0l l_anyType 0l l_size 0l l_index 0l jfirst_N78641 false jret 0l jx 0l]
     (set! l_selectedChoiceLabel p_selectedChoiceLabel)
     (ignore (jm_putF_3__hSOS (GameFeatureUtil__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_ITEM_LABEL (CommonLabels__s_getInstance_0))) l_selectedChoiceLabel)) this (jr_str "updateExclusive")))
     (when (not (Long.= jexc 0l))
@@ -571,7 +572,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_objectArray (jm_getKeysAsArray_1__hO (HashtableUtil__s_getInstance_0) l_hashtable))
+        (set! l_objectArray (jm_getKeysAsArray_1__hO__xABHashtable (HashtableUtil__s_getInstance_0) l_hashtable))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -582,27 +583,27 @@
         (set! l_anyType 0l)
         (set! l_size (jr_alen l_objectArray))
         (set! l_index 0l)
-        (set! jfirst_N78590 true)
+        (set! jfirst_N78641 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N78590)
+            (when (not jfirst_N78641)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N78590 false)
+            (set! jfirst_N78641 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_anyType (jr_aget l_objectArray l_index))
+                (let [jo1 (jr_aget l_objectArray l_index)] (when (Long.= jexc 0l) (set! l_anyType jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_basicArrayList (jm_get_1__hO l_hashtable l_anyType))
+                (let [jo2 (jm_get_1__hO__xAny l_hashtable l_anyType)] (when (Long.= jexc 0l) (set! l_basicArrayList jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_updateExclusiveList_2__hOO this l_gameFeature l_basicArrayList))
+                (ignore (jm_updateExclusiveList_2__hOO__xFeature_BasicArrayList this l_gameFeature l_basicArrayList))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -615,12 +616,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameFeatureUtil__m_updateExclusiveList_2__pOO (Fn [Long Long Long] Long) "GameFeatureUtil__m_updateExclusiveList_2__pOO")
-(defn GameFeatureUtil__m_updateExclusiveList_2__pOO [this p_gameFeature p_list]
-  (let-do [l_gameFeature 0l l_list 0l l_features 0l l_addIndex 0l l_size 0l l_index 0l jfirst_N79033 false jret 0l jx 0l]
+(register GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList (Fn [Long Long Long] Long) "GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList")
+(defn GameFeatureUtil__m_updateExclusiveList_2__pOO__xFeature_BasicArrayList [this p_gameFeature p_list]
+  (let-do [l_gameFeature 0l l_list 0l l_features 0l l_addIndex 0l l_size 0l l_index 0l jfirst_N79084 false jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
     (set! l_list p_list)
-    (when (jt (jm_contains_1__hO l_list l_gameFeature))
+    (when (jt (jm_contains_1__hO__xFeature l_list l_gameFeature))
       (do
         (set! l_features (Features__s_getInstance_0))
         (when (not (Long.= jexc 0l))
@@ -629,7 +630,7 @@
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (do
-            (set! l_addIndex (jm_indexOf_1__hO l_list l_gameFeature))
+            (set! l_addIndex (jm_indexOf_1__hO__xFeature l_list l_gameFeature))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -644,22 +645,22 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N79033 true)
+            (set! jfirst_N79084 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N79033)
+                (when (not jfirst_N79084)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N79033 false)
+                (set! jfirst_N79084 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (if (jt (jb (not (Long.= l_addIndex l_index))))
                     (do
-                      (ignore (jm_remove_1__hO l_features (jr_aget (jgetf_objectArray l_list) l_index)))
+                      (ignore (jm_remove_1__hO__xFeature l_features (jr_aget (jgetf_objectArray l_list) l_index)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))
                     (do
-                      (ignore (jm_add_1__hO l_features (jr_aget (jgetf_objectArray l_list) l_index)))
+                      (ignore (jm_add_1__hO__xFeature l_features (jr_aget (jgetf_objectArray l_list) l_index)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))))
             (when (Long.= jx 2l) (set! jx 0l))

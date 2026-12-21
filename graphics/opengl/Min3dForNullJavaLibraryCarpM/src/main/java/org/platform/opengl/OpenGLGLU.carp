@@ -12,7 +12,8 @@
 (defn OpenGLGLU__sset_instance [v]
   (do
     (ignore (OpenGLGLU__clinit))
-    (set! OpenGLGLU__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLGLU__sv_instance v))
     v))
 (register OpenGLGLU__clinit (Fn [] Long) "OpenGLGLU__clinit")
 (defn OpenGLGLU__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! OpenGLGLU__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLGLU__sv_instance (OpenGLGLU__new_0))
+        (let [jo1 (OpenGLGLU__new_0)] (when (Long.= jexc 0l) (set! OpenGLGLU__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -71,8 +72,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD (Fn [Long Long Long Long Long Long Long Long Long Long Long] Long) "OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD")
-(defn OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD [this p_gl p_eyeX p_eyeY p_eyeZ p_centerX p_centerY p_centerZ p_upX p_upY p_upZ]
+(register OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD__xGL10_float_float_float_float_float_float_float_float_float (Fn [Long Long Long Long Long Long Long Long Long Long Long] Long) "OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD__xGL10_float_float_float_float_float_float_float_float_float")
+(defn OpenGLGLU__m_gluLookAt_10__pODDDDDDDDD__xGL10_float_float_float_float_float_float_float_float_float [this p_gl p_eyeX p_eyeY p_eyeZ p_centerX p_centerY p_centerZ p_upX p_upY p_upZ]
   (let-do [l_gl 0l l_eyeX 0l l_eyeY 0l l_eyeZ 0l l_centerX 0l l_centerY 0l l_centerZ 0l l_upX 0l l_upY 0l l_upZ 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_eyeX p_eyeX)
@@ -94,8 +95,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI (Fn [Long Long Long Long Long Long Long Long Long Long Long Long Long] Long) "OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI")
-(defn OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI [this p_gl p_objX p_objY p_objZ p_model p_modelOffset p_project p_projectOffset p_view p_viewOffset p_win p_winOffset]
+(register OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int (Fn [Long Long Long Long Long Long Long Long Long Long Long Long Long] Long) "OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int")
+(defn OpenGLGLU__m_gluProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int [this p_gl p_objX p_objY p_objZ p_model p_modelOffset p_project p_projectOffset p_view p_viewOffset p_win p_winOffset]
   (let-do [l_gl 0l l_objX 0l l_objY 0l l_objZ 0l l_model 0l l_modelOffset 0l l_project 0l l_projectOffset 0l l_view 0l l_viewOffset 0l l_win 0l l_winOffset 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_objX p_objX)
@@ -119,8 +120,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI (Fn [Long Long Long Long Long Long Long Long Long Long Long Long Long] Long) "OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI")
-(defn OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI [this p_gl p_winX p_winY p_winZ p_model p_modelOffset p_project p_projectOffset p_view p_viewOffset p_obj p_objOffset]
+(register OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int (Fn [Long Long Long Long Long Long Long Long Long Long Long Long Long] Long) "OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int")
+(defn OpenGLGLU__m_gluUnProject_12__pODDDAIAIAIAI__xGL10_float_float_float_floatA_int_floatA_int_intA_int_floatA_int [this p_gl p_winX p_winY p_winZ p_model p_modelOffset p_project p_projectOffset p_view p_viewOffset p_obj p_objOffset]
   (let-do [l_gl 0l l_winX 0l l_winY 0l l_winZ 0l l_model 0l l_modelOffset 0l l_project 0l l_projectOffset 0l l_view 0l l_viewOffset 0l l_obj 0l l_objOffset 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_winX p_winX)
@@ -144,8 +145,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLGLU__m_glFrustumf_7__pODDDDDD (Fn [Long Long Long Long Long Long Long Long] Long) "OpenGLGLU__m_glFrustumf_7__pODDDDDD")
-(defn OpenGLGLU__m_glFrustumf_7__pODDDDDD [this p_gl p_lt p_rt p_btm p_top p_zNear p_zFar]
+(register OpenGLGLU__m_glFrustumf_7__pODDDDDD__xGL10_float_float_float_float_float_float (Fn [Long Long Long Long Long Long Long Long] Long) "OpenGLGLU__m_glFrustumf_7__pODDDDDD__xGL10_float_float_float_float_float_float")
+(defn OpenGLGLU__m_glFrustumf_7__pODDDDDD__xGL10_float_float_float_float_float_float [this p_gl p_lt p_rt p_btm p_top p_zNear p_zFar]
   (let-do [l_gl 0l l_lt 0l l_rt 0l l_btm 0l l_top 0l l_zNear 0l l_zFar 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_lt p_lt)

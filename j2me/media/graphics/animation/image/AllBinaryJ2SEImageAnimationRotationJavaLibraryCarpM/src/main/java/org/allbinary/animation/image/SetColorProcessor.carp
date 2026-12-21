@@ -26,7 +26,8 @@
 (defn SetColorProcessor__sset_instanceC [v]
   (do
     (ignore (SetColorProcessor__clinit))
-    (set! SetColorProcessor__sv_instanceC v)
+    (when (Long.= jexc 0l)
+      (set! SetColorProcessor__sv_instanceC v))
     v))
 (register SetColorProcessor__clinit (Fn [] Long) "SetColorProcessor__clinit")
 (defn SetColorProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! SetColorProcessor__sinit 1l)
         (ignore (ModifierBaseProcessor__clinit))
-        (set! SetColorProcessor__sv_instanceC (SetColorProcessor__new_0))
+        (let [jo1 (SetColorProcessor__new_0)] (when (Long.= jexc 0l) (set! SetColorProcessor__sv_instanceC jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,15 +86,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SetColorProcessor__m_updateColor_5__pOOOIO (Fn [Long Long Long Long Long Long] Long) "SetColorProcessor__m_updateColor_5__pOOOIO")
-(defn SetColorProcessor__m_updateColor_5__pOOOIO [this p_imageModifierUtil p_originalImage p_imageToShow p_index p_basicColor]
+(register SetColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor (Fn [Long Long Long Long Long Long] Long) "SetColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor")
+(defn SetColorProcessor__m_updateColor_5__pOOOIO__xImageModifierUtil_Image_Image_int_BasicColor [this p_imageModifierUtil p_originalImage p_imageToShow p_index p_basicColor]
   (let-do [l_imageModifierUtil 0l l_originalImage 0l l_imageToShow 0l l_index 0l l_basicColor 0l jret 0l jx 0l]
     (set! l_imageModifierUtil p_imageModifierUtil)
     (set! l_originalImage p_originalImage)
     (set! l_imageToShow p_imageToShow)
     (set! l_index p_index)
     (set! l_basicColor p_basicColor)
-    (ignore (jm_setColor_4__hOOIO l_imageModifierUtil l_originalImage l_imageToShow l_index l_basicColor))
+    (ignore (jm_setColor_4__hOOIO__xImage_Image_int_BasicColor l_imageModifierUtil l_originalImage l_imageToShow l_index l_basicColor))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

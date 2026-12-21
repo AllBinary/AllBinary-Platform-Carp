@@ -26,7 +26,8 @@
 (defn BufferedImageInfoFactory__sset_hashMap [v]
   (do
     (ignore (BufferedImageInfoFactory__clinit))
-    (set! BufferedImageInfoFactory__sv_hashMap v)
+    (when (Long.= jexc 0l)
+      (set! BufferedImageInfoFactory__sv_hashMap v))
     v))
 (register BufferedImageInfoFactory__clinit (Fn [] Long) "BufferedImageInfoFactory__clinit")
 (defn BufferedImageInfoFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! BufferedImageInfoFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! BufferedImageInfoFactory__sv_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
+        (let [jo1 (jm_createHashMap_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! BufferedImageInfoFactory__sv_hashMap jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -125,14 +126,14 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_bufferedImageInfo 0l)))
         (do
-          (set! l_bufferedImageInfo (BufferedImageInfo__new_3 l_width l_height l_type))
+          (let [jo1 (BufferedImageInfo__new_3 l_width l_height l_type)] (when (Long.= jexc 0l) (set! l_bufferedImageInfo jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_put_2__hSO (BufferedImageInfoFactory__sget_hashMap) l_key l_bufferedImageInfo))
+              (ignore (jm_put_2__hSO__xString_BufferedImageInfo (BufferedImageInfoFactory__sget_hashMap) l_key l_bufferedImageInfo))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

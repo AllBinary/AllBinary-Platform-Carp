@@ -27,7 +27,8 @@
 (defn DemoGameMidletStateFactory__sset_STATE [v]
   (do
     (ignore (DemoGameMidletStateFactory__clinit))
-    (set! DemoGameMidletStateFactory__sv_STATE v)
+    (when (Long.= jexc 0l)
+      (set! DemoGameMidletStateFactory__sv_STATE v))
     v))
 (register DemoGameMidletStateFactory__clinit (Fn [] Long) "DemoGameMidletStateFactory__clinit")
 (defn DemoGameMidletStateFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! DemoGameMidletStateFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! DemoGameMidletStateFactory__sv_STATE (DemoGameMidletStateFactory__new_0))
+        (let [jo1 (DemoGameMidletStateFactory__new_0)] (when (Long.= jexc 0l) (set! DemoGameMidletStateFactory__sv_STATE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -13,7 +13,8 @@
 (defn OpenGLLogUtil__sset_instance [v]
   (do
     (ignore (OpenGLLogUtil__clinit))
-    (set! OpenGLLogUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLLogUtil__sv_instance v))
     v))
 (register OpenGLLogUtil__clinit (Fn [] Long) "OpenGLLogUtil__clinit")
 (defn OpenGLLogUtil__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! OpenGLLogUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLLogUtil__sv_instance (OpenGLLogUtil__new_0))
+        (let [jo1 (OpenGLLogUtil__new_0)] (when (Long.= jexc 0l) (set! OpenGLLogUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLLogUtil__m_logError_1__pO (Fn [Long Long] Long) "OpenGLLogUtil__m_logError_1__pO")
-(defn OpenGLLogUtil__m_logError_1__pO [this p_gl]
+(register OpenGLLogUtil__m_logError_1__pO__xGL10 (Fn [Long Long] Long) "OpenGLLogUtil__m_logError_1__pO__xGL10")
+(defn OpenGLLogUtil__m_logError_1__pO__xGL10 [this p_gl]
   (let-do [l_gl 0l l_error 0l l_stringBuffer 0l l_maxTextureSize 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_error (jm_glGetError_0 l_gl))
@@ -144,7 +145,7 @@
                         (set! jx 1l)))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_glGetIntegerv_3__hIAI l_gl (GL10__sget_GL_MAX_TEXTURE_SIZE) l_maxTextureSize 0l))
+                    (ignore (jm_glGetIntegerv_3__hIAI__xint_intA_int l_gl (GL10__sget_GL_MAX_TEXTURE_SIZE) l_maxTextureSize 0l))
                     (when (not (Long.= jexc 0l))
                       (do
                         (set! jret 0l)
@@ -175,8 +176,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLLogUtil__m_logError_2__pOO (Fn [Long Long Long] Long) "OpenGLLogUtil__m_logError_2__pOO")
-(defn OpenGLLogUtil__m_logError_2__pOO [this p_gl p_image]
+(register OpenGLLogUtil__m_logError_2__pOO__xGL10_Image (Fn [Long Long Long] Long) "OpenGLLogUtil__m_logError_2__pOO__xGL10_Image")
+(defn OpenGLLogUtil__m_logError_2__pOO__xGL10_Image [this p_gl p_image]
   (let-do [l_gl 0l l_image 0l l_error 0l l_stringBuffer 0l l_maxTextureSize 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_image p_image)
@@ -224,7 +225,7 @@
                         (set! jx 1l)))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_glGetIntegerv_3__hIAI l_gl (GL10__sget_GL_MAX_TEXTURE_SIZE) l_maxTextureSize 0l))
+                    (ignore (jm_glGetIntegerv_3__hIAI__xint_intA_int l_gl (GL10__sget_GL_MAX_TEXTURE_SIZE) l_maxTextureSize 0l))
                     (when (not (Long.= jexc 0l))
                       (do
                         (set! jret 0l)

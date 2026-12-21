@@ -27,7 +27,8 @@
 (defn ShippingMethodsFactory__sset_SHIPPINGMETHODSFILEPATHSTRING [v]
   (do
     (ignore (ShippingMethodsFactory__clinit))
-    (set! ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING v)
+    (when (Long.= jexc 0l)
+      (set! ShippingMethodsFactory__sv_SHIPPINGMETHODSFILEPATHSTRING v))
     v))
 (def ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME 0l)
 (register ShippingMethodsFactory__sget_SHIPPINGMETHODSFILENAME (Fn [] Long) "ShippingMethodsFactory__sget_SHIPPINGMETHODSFILENAME")
@@ -39,7 +40,8 @@
 (defn ShippingMethodsFactory__sset_SHIPPINGMETHODSFILENAME [v]
   (do
     (ignore (ShippingMethodsFactory__clinit))
-    (set! ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME v)
+    (when (Long.= jexc 0l)
+      (set! ShippingMethodsFactory__sv_SHIPPINGMETHODSFILENAME v))
     v))
 (register ShippingMethodsFactory__clinit (Fn [] Long) "ShippingMethodsFactory__clinit")
 (defn ShippingMethodsFactory__clinit []
@@ -117,7 +119,7 @@
   0l)
 (register ShippingMethodsFactory__init_2 (Fn [Long Long Long] Long) "ShippingMethodsFactory__init_2")
 (defn ShippingMethodsFactory__init_2 [this p_abeClientInformation p_storeFrontInterface]
-  (let-do [l_abeClientInformation 0l l_storeFrontInterface 0l l_stringBuffer 0l l_sep 0l l_abPath 0l l_data 0l l_nodeList 0l l_index 0l jfirst_N72554 false l_node 0l l_shippingMethodNodeChildren 0l l_shippingMethodNameNode 0l l_classNameNode 0l l_shippingMethodClassName 0l l_shippingMethodInterface 0l l_defaultShippingMethodNameNode 0l l_defaultShippingMethodNameNodeValue 0l jret 0l jx 0l]
+  (let-do [l_abeClientInformation 0l l_storeFrontInterface 0l l_stringBuffer 0l l_sep 0l l_abPath 0l l_data 0l l_nodeList 0l l_index 0l jfirst_N73968 false l_node 0l l_shippingMethodNodeChildren 0l l_shippingMethodNameNode 0l l_classNameNode 0l l_shippingMethodClassName 0l l_shippingMethodInterface 0l l_defaultShippingMethodNameNode 0l l_defaultShippingMethodNameNodeValue 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_storeFrontInterface p_storeFrontInterface)
     (ignore (Object__init_0 this))
@@ -184,7 +186,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_data (jm_get_1__hO (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0))) l_abPath))
+        (set! l_data (jm_get_1__hO__xAbPath (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoObjectConfigData__s_getInstance_0))) l_abPath))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -213,13 +215,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N72554 true)
+        (set! jfirst_N73968 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72554)
+            (when (not jfirst_N73968)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72554 false)
-            (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+            (set! jfirst_N73968 false)
+            (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -233,7 +235,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_shippingMethodNameNode (DomSearchHelper__s_getNode_2__hSO (ShippingMethodData__sget_NAME) l_shippingMethodNodeChildren))
+                (set! l_shippingMethodNameNode (DomSearchHelper__s_getNode_2__hSO__xString_NodeList (ShippingMethodData__sget_NAME) l_shippingMethodNodeChildren))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -243,17 +245,17 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_shippingMethodClassName (DomNodeHelper__s_getTextNodeValue_1__hO l_classNameNode))
+                (set! l_shippingMethodClassName (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_classNameNode))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_shippingMethodInterface (jm_getInstance_2__hOS (AbeFactory__s_getInstance_0) l_abeClientInformation l_shippingMethodClassName))
+                (set! l_shippingMethodInterface (jm_getInstance_2__hOS__xAbeClientInformationInterface_String (AbeFactory__s_getInstance_0) l_abeClientInformation l_shippingMethodClassName))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (ShippingMethodsFactory__uget_shippingVector this) l_shippingMethodInterface))
+                (ignore (jm_add_1__hO__xShippingInterface (ShippingMethodsFactory__uget_shippingVector this) l_shippingMethodInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -263,7 +265,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_defaultShippingMethodNameNodeValue (DomNodeHelper__s_getTextNodeValue_1__hO l_defaultShippingMethodNameNode))
+                (set! l_defaultShippingMethodNameNodeValue (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_defaultShippingMethodNameNode))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -291,7 +293,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_add_1__hO (ShippingMethodsFactory__uget_shippingVector this) (NoShippingModuleView__new_0)))
+              (ignore (jm_add_1__hO__xNoShippingModuleView (ShippingMethodsFactory__uget_shippingVector this) (NoShippingModuleView__new_0)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

@@ -26,7 +26,8 @@
 (defn MESSAGES__sset_CONTACTADMIN [v]
   (do
     (ignore (MESSAGES__clinit))
-    (set! MESSAGES__sv_CONTACTADMIN v)
+    (when (Long.= jexc 0l)
+      (set! MESSAGES__sv_CONTACTADMIN v))
     v))
 (register MESSAGES__clinit (Fn [] Long) "MESSAGES__clinit")
 (defn MESSAGES__clinit []

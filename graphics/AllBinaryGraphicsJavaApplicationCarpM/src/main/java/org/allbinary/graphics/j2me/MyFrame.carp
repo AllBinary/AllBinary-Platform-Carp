@@ -27,7 +27,8 @@
 (defn MyFrame__sset_MAXWORKAREAS [v]
   (do
     (ignore (MyFrame__clinit))
-    (set! MyFrame__sv_MAXWORKAREAS v)
+    (when (Long.= jexc 0l)
+      (set! MyFrame__sv_MAXWORKAREAS v))
     v))
 (def MyFrame__sv_numberOfWorkAreas 0l)
 (register MyFrame__sget_numberOfWorkAreas (Fn [] Long) "MyFrame__sget_numberOfWorkAreas")
@@ -39,7 +40,8 @@
 (defn MyFrame__sset_numberOfWorkAreas [v]
   (do
     (ignore (MyFrame__clinit))
-    (set! MyFrame__sv_numberOfWorkAreas v)
+    (when (Long.= jexc 0l)
+      (set! MyFrame__sv_numberOfWorkAreas v))
     v))
 (def MyFrame__sv_PATH 0l)
 (register MyFrame__sget_PATH (Fn [] Long) "MyFrame__sget_PATH")
@@ -51,7 +53,8 @@
 (defn MyFrame__sset_PATH [v]
   (do
     (ignore (MyFrame__clinit))
-    (set! MyFrame__sv_PATH v)
+    (when (Long.= jexc 0l)
+      (set! MyFrame__sv_PATH v))
     v))
 (def MyFrame__sv_SAVE_PATH 0l)
 (register MyFrame__sget_SAVE_PATH (Fn [] Long) "MyFrame__sget_SAVE_PATH")
@@ -63,7 +66,8 @@
 (defn MyFrame__sset_SAVE_PATH [v]
   (do
     (ignore (MyFrame__clinit))
-    (set! MyFrame__sv_SAVE_PATH v)
+    (when (Long.= jexc 0l)
+      (set! MyFrame__sv_SAVE_PATH v))
     v))
 (def MyFrame__sv_TEMPLATE_EXPORT_PATH 0l)
 (register MyFrame__sget_TEMPLATE_EXPORT_PATH (Fn [] Long) "MyFrame__sget_TEMPLATE_EXPORT_PATH")
@@ -75,7 +79,8 @@
 (defn MyFrame__sset_TEMPLATE_EXPORT_PATH [v]
   (do
     (ignore (MyFrame__clinit))
-    (set! MyFrame__sv_TEMPLATE_EXPORT_PATH v)
+    (when (Long.= jexc 0l)
+      (set! MyFrame__sv_TEMPLATE_EXPORT_PATH v))
     v))
 (def MyFrame__sv_statusJLabel 0l)
 (register MyFrame__sget_statusJLabel (Fn [] Long) "MyFrame__sget_statusJLabel")
@@ -87,7 +92,8 @@
 (defn MyFrame__sset_statusJLabel [v]
   (do
     (ignore (MyFrame__clinit))
-    (set! MyFrame__sv_statusJLabel v)
+    (when (Long.= jexc 0l)
+      (set! MyFrame__sv_statusJLabel v))
     v))
 (register MyFrame__clinit (Fn [] Long) "MyFrame__clinit")
 (defn MyFrame__clinit []
@@ -103,8 +109,8 @@
         (set! MyFrame__sv_MAXWORKAREAS 10l)
         (set! MyFrame__sv_numberOfWorkAreas 0l)
         (set! MyFrame__sv_PATH (jr_str "G:/mnt/bc/mydev/work/graphics/AllBinaryGraphicsJavaApplication"))
-        (set! MyFrame__sv_SAVE_PATH (jr_concat (MyFrame__sget_PATH) (jr_str "/save")))
-        (set! MyFrame__sv_TEMPLATE_EXPORT_PATH (jr_concat (MyFrame__sget_PATH) (jr_str "/templates/export")))
+        (let [jo1 (jr_concat (MyFrame__sget_PATH) (jr_str "/save"))] (when (Long.= jexc 0l) (set! MyFrame__sv_SAVE_PATH jo1)))
+        (let [jo2 (jr_concat (MyFrame__sget_PATH) (jr_str "/templates/export"))] (when (Long.= jexc 0l) (set! MyFrame__sv_TEMPLATE_EXPORT_PATH jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -181,21 +187,21 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setSize_1__hO this (Dimension__new_2 550l 400l)))
+        (ignore (jm_setSize_1__hO__xDimension this (Dimension__new_2 550l 400l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setSize_1__hO (MyFrame__uget_mainJPanel this) (Dimension__new_2 550l 400l)))
+        (ignore (jm_setSize_1__hO__xDimension (MyFrame__uget_mainJPanel this) (Dimension__new_2 550l 400l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setSize_1__hO (MyFrame__uget_jTabbedPane this) (Dimension__new_2 550l 400l)))
+        (ignore (jm_setSize_1__hO__xDimension (MyFrame__uget_jTabbedPane this) (Dimension__new_2 550l 400l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -573,7 +579,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (MyFrame__u_addWindowListener_1__hO this (MyFrame_1__new_1 this)))
+        (ignore (MyFrame__u_addWindowListener_1__hO__xWindowAdapter this (MyFrame_1__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -587,7 +593,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_jButton2 this) (MyFrame_2__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_jButton2 this) (MyFrame_2__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -608,7 +614,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_saveJButton this) (MyFrame_3__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_saveJButton this) (MyFrame_3__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -629,7 +635,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_jButton1 this) (MyFrame_4__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_jButton1 this) (MyFrame_4__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -650,7 +656,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_openJButton this) (MyFrame_5__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_openJButton this) (MyFrame_5__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -741,7 +747,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addMouseListener_1__hO (MyFrame__uget_playJButton this) (MyFrame_6__new_1 this)))
+        (ignore (jm_addMouseListener_1__hO__xMouseAdapter (MyFrame__uget_playJButton this) (MyFrame_6__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -762,7 +768,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addMouseListener_1__hO (MyFrame__uget_stopJjButton this) (MyFrame_7__new_1 this)))
+        (ignore (jm_addMouseListener_1__hO__xMouseAdapter (MyFrame__uget_stopJjButton this) (MyFrame_7__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -783,28 +789,28 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setLayout_1__hO (MyFrame__uget_jPanel1 this) (GridLayout__new_2 1l 0l)))
+        (ignore (jm_setLayout_1__hO__xGridLayout (MyFrame__uget_jPanel1 this) (GridLayout__new_2 1l 0l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setLayout_1__hO (MyFrame__uget_mainJPanel this) (GridLayout__new_2 1l 0l)))
+        (ignore (jm_setLayout_1__hO__xGridLayout (MyFrame__uget_mainJPanel this) (GridLayout__new_2 1l 0l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setMinimumSize_1__hO (MyFrame__uget_jTabbedPane this) (Dimension__new_2 550l 400l)))
+        (ignore (jm_setMinimumSize_1__hO__xDimension (MyFrame__uget_jTabbedPane this) (Dimension__new_2 550l 400l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addChangeListener_1__hO (MyFrame__uget_jTabbedPane this) (MyFrame_8__new_1 this)))
+        (ignore (jm_addChangeListener_1__hO__xChangeListener (MyFrame__uget_jTabbedPane this) (MyFrame_8__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -832,7 +838,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setLayout_1__hO (MyFrame__uget_statusJPanel this) (GridLayout__new_2 1l 0l)))
+        (ignore (jm_setLayout_1__hO__xGridLayout (MyFrame__uget_statusJPanel this) (GridLayout__new_2 1l 0l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -867,7 +873,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_fileJMenu this) (MyFrame_9__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_fileJMenu this) (MyFrame_9__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -881,7 +887,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_newJMenuItem this) (MyFrame_10__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_newJMenuItem this) (MyFrame_10__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -902,7 +908,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_openJMenuItem this) (MyFrame_11__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_openJMenuItem this) (MyFrame_11__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -923,7 +929,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addMouseListener_1__hO (MyFrame__uget_saveJMenuItem this) (MyFrame_12__new_1 this)))
+        (ignore (jm_addMouseListener_1__hO__xMouseAdapter (MyFrame__uget_saveJMenuItem this) (MyFrame_12__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -958,7 +964,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_exportJMenuItem1 this) (MyFrame_13__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_exportJMenuItem1 this) (MyFrame_13__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -979,7 +985,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_exitJMenuItem this) (MyFrame_14__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_exitJMenuItem this) (MyFrame_14__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1014,7 +1020,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addMouseListener_1__hO (MyFrame__uget_zoomInJMenuItem this) (MyFrame_15__new_1 this)))
+        (ignore (jm_addMouseListener_1__hO__xMouseAdapter (MyFrame__uget_zoomInJMenuItem this) (MyFrame_15__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1035,7 +1041,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addMouseListener_1__hO (MyFrame__uget_zoomOutJMenuItem this) (MyFrame_16__new_1 this)))
+        (ignore (jm_addMouseListener_1__hO__xMouseAdapter (MyFrame__uget_zoomOutJMenuItem this) (MyFrame_16__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1070,7 +1076,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addMouseListener_1__hO (MyFrame__uget_explodeAllJMenuItem this) (MyFrame_17__new_1 this)))
+        (ignore (jm_addMouseListener_1__hO__xMouseAdapter (MyFrame__uget_explodeAllJMenuItem this) (MyFrame_17__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1098,7 +1104,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_frameJMenu this) (MyFrame_18__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_frameJMenu this) (MyFrame_18__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1210,7 +1216,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_centerJMenuItem this) (MyFrame_19__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_centerJMenuItem this) (MyFrame_19__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1245,7 +1251,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addMouseListener_1__hO (MyFrame__uget_autoExplodeJMenuItem this) (MyFrame_20__new_1 this)))
+        (ignore (jm_addMouseListener_1__hO__xMouseAdapter (MyFrame__uget_autoExplodeJMenuItem this) (MyFrame_20__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1280,7 +1286,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addActionListener_1__hO (MyFrame__uget_jMenuItem1 this) (MyFrame_21__new_1 this)))
+        (ignore (jm_addActionListener_1__hO__xActionListener (MyFrame__uget_jMenuItem1 this) (MyFrame_21__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1301,7 +1307,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addMouseListener_1__hO (MyFrame__uget_autoRotateGenerationJMenuItem this) (MyFrame_22__new_1 this)))
+        (ignore (jm_addMouseListener_1__hO__xMouseAdapter (MyFrame__uget_autoRotateGenerationJMenuItem this) (MyFrame_22__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1381,13 +1387,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_explodeAllJMenuItemMousePressed_1__pO (Fn [Long Long] Long) "MyFrame__m_explodeAllJMenuItemMousePressed_1__pO")
-(defn MyFrame__m_explodeAllJMenuItemMousePressed_1__pO [this p_evt]
+(register MyFrame__m_explodeAllJMenuItemMousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame__m_explodeAllJMenuItemMousePressed_1__pO__xMouseEvent")
+(defn MyFrame__m_explodeAllJMenuItemMousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l l_e 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (while (Long.= jx 0l)
       (do
-        (ignore (MyCanvasEventService__s_fire_1__hO (MyCanvasEvent__new_1 (MyCanvasEventSource__new_2 (MyCanvasEventService__sget_EXPLODE) 0l))))
+        (ignore (MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent (MyCanvasEvent__new_1 (MyCanvasEventSource__new_2 (MyCanvasEventService__sget_EXPLODE) 0l))))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -1412,13 +1418,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO (Fn [Long Long] Long) "MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO")
-(defn MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO [this p_evt]
+(register MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO__xMouseEvent")
+(defn MyFrame__m_autoExplodeJMenuItemMousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l l_e 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (while (Long.= jx 0l)
       (do
-        (ignore (MyCanvasEventService__s_fire_1__hO (MyCanvasEvent__new_1 (MyCanvasEventSource__new_2 (MyCanvasEventService__sget_AUTOEXPLODE) 0l))))
+        (ignore (MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent (MyCanvasEvent__new_1 (MyCanvasEventSource__new_2 (MyCanvasEventService__sget_AUTOEXPLODE) 0l))))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -1443,8 +1449,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_stopJjButtonMousePressed_1__pO (Fn [Long Long] Long) "MyFrame__m_stopJjButtonMousePressed_1__pO")
-(defn MyFrame__m_stopJjButtonMousePressed_1__pO [this p_evt]
+(register MyFrame__m_stopJjButtonMousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame__m_stopJjButtonMousePressed_1__pO__xMouseEvent")
+(defn MyFrame__m_stopJjButtonMousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_stop_0 (jm_getSelectedWorkArea_0 this)))
@@ -1457,8 +1463,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_playJButtonMousePressed_1__pO (Fn [Long Long] Long) "MyFrame__m_playJButtonMousePressed_1__pO")
-(defn MyFrame__m_playJButtonMousePressed_1__pO [this p_evt]
+(register MyFrame__m_playJButtonMousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame__m_playJButtonMousePressed_1__pO__xMouseEvent")
+(defn MyFrame__m_playJButtonMousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_play_0 (jm_getSelectedWorkArea_0 this)))
@@ -1471,8 +1477,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO (Fn [Long Long] Long) "MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO")
-(defn MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO [this p_evt]
+(register MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO__xMouseEvent")
+(defn MyFrame__m_autoRotateGenerationJMenuItemMousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_setVisible_1__hZ (MyFrame__uget_rotateJDialog this) 1l))
@@ -1485,8 +1491,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_zoomOutJMenuItemMousePressed_1__pO (Fn [Long Long] Long) "MyFrame__m_zoomOutJMenuItemMousePressed_1__pO")
-(defn MyFrame__m_zoomOutJMenuItemMousePressed_1__pO [this p_evt]
+(register MyFrame__m_zoomOutJMenuItemMousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame__m_zoomOutJMenuItemMousePressed_1__pO__xMouseEvent")
+(defn MyFrame__m_zoomOutJMenuItemMousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_changeZoom_1__hI (jm_getSelectedWorkArea_0 this) -1l))
@@ -1499,8 +1505,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_zoomInJMenuItemMousePressed_1__pO (Fn [Long Long] Long) "MyFrame__m_zoomInJMenuItemMousePressed_1__pO")
-(defn MyFrame__m_zoomInJMenuItemMousePressed_1__pO [this p_evt]
+(register MyFrame__m_zoomInJMenuItemMousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame__m_zoomInJMenuItemMousePressed_1__pO__xMouseEvent")
+(defn MyFrame__m_zoomInJMenuItemMousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_changeZoom_1__hI (jm_getSelectedWorkArea_0 this) 1l))
@@ -1513,8 +1519,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_openJMenuItemActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_openJMenuItemActionPerformed_1__pO")
-(defn MyFrame__m_openJMenuItemActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_openJMenuItemActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_openJMenuItemActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_openJMenuItemActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_openGraphics_0 this))
@@ -1527,8 +1533,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_exportJMenuItem1ActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_exportJMenuItem1ActionPerformed_1__pO")
-(defn MyFrame__m_exportJMenuItem1ActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_exportJMenuItem1ActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_exportJMenuItem1ActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_exportJMenuItem1ActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_export_0 this))
@@ -1541,8 +1547,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_saveJMenuItemMousePressed_1__pO (Fn [Long Long] Long) "MyFrame__m_saveJMenuItemMousePressed_1__pO")
-(defn MyFrame__m_saveJMenuItemMousePressed_1__pO [this p_evt]
+(register MyFrame__m_saveJMenuItemMousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame__m_saveJMenuItemMousePressed_1__pO__xMouseEvent")
+(defn MyFrame__m_saveJMenuItemMousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_save_0 this))
@@ -1555,8 +1561,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_jTabbedPaneStateChanged_1__pO (Fn [Long Long] Long) "MyFrame__m_jTabbedPaneStateChanged_1__pO")
-(defn MyFrame__m_jTabbedPaneStateChanged_1__pO [this p_evt]
+(register MyFrame__m_jTabbedPaneStateChanged_1__pO__xChangeEvent (Fn [Long Long] Long) "MyFrame__m_jTabbedPaneStateChanged_1__pO__xChangeEvent")
+(defn MyFrame__m_jTabbedPaneStateChanged_1__pO__xChangeEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_updateSelectedWorkArea_0 this))
@@ -1569,13 +1575,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_frameJMenuActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_frameJMenuActionPerformed_1__pO")
-(defn MyFrame__m_frameJMenuActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_frameJMenuActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_frameJMenuActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_frameJMenuActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l]
     (set! l_evt p_evt)
     0l))
-(register MyFrame__m_exitJMenuItemActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_exitJMenuItemActionPerformed_1__pO")
-(defn MyFrame__m_exitJMenuItemActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_exitJMenuItemActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_exitJMenuItemActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_exitJMenuItemActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (System__s_exit_1__hI 0l))
@@ -1588,8 +1594,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_newJMenuItemActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_newJMenuItemActionPerformed_1__pO")
-(defn MyFrame__m_newJMenuItemActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_newJMenuItemActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_newJMenuItemActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_newJMenuItemActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_newGraphics_0 this))
@@ -1602,13 +1608,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_fileJMenuActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_fileJMenuActionPerformed_1__pO")
-(defn MyFrame__m_fileJMenuActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_fileJMenuActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_fileJMenuActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_fileJMenuActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l]
     (set! l_evt p_evt)
     0l))
-(register MyFrame__m_exitForm_1__pO (Fn [Long Long] Long) "MyFrame__m_exitForm_1__pO")
-(defn MyFrame__m_exitForm_1__pO [this p_evt]
+(register MyFrame__m_exitForm_1__pO__xAwtWindowEvent (Fn [Long Long] Long) "MyFrame__m_exitForm_1__pO__xAwtWindowEvent")
+(defn MyFrame__m_exitForm_1__pO__xAwtWindowEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (System__s_exit_1__hI 0l))
@@ -1621,8 +1627,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_openJButtonActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_openJButtonActionPerformed_1__pO")
-(defn MyFrame__m_openJButtonActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_openJButtonActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_openJButtonActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_openJButtonActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_openGraphics_0 this))
@@ -1635,8 +1641,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_jButton2ActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_jButton2ActionPerformed_1__pO")
-(defn MyFrame__m_jButton2ActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_jButton2ActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_jButton2ActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_jButton2ActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_newGraphics_0 this))
@@ -1649,13 +1655,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_centerJMenuItemActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_centerJMenuItemActionPerformed_1__pO")
-(defn MyFrame__m_centerJMenuItemActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_centerJMenuItemActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_centerJMenuItemActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_centerJMenuItemActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l l_e 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (while (Long.= jx 0l)
       (do
-        (ignore (MyCanvasEventService__s_fire_1__hO (MyCanvasEvent__new_1 (MyCanvasEventSource__new_2 (MyCanvasEventService__sget_CENTER) 0l))))
+        (ignore (MyCanvasEventService__s_fire_1__hO__xMyCanvasEvent (MyCanvasEvent__new_1 (MyCanvasEventSource__new_2 (MyCanvasEventService__sget_CENTER) 0l))))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -1680,8 +1686,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_saveJButtonActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_saveJButtonActionPerformed_1__pO")
-(defn MyFrame__m_saveJButtonActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_saveJButtonActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_saveJButtonActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_saveJButtonActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_save_0 this))
@@ -1694,8 +1700,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_jButton1ActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_jButton1ActionPerformed_1__pO")
-(defn MyFrame__m_jButton1ActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_jButton1ActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_jButton1ActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_jButton1ActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_export_0 this))
@@ -1708,8 +1714,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_jMenuItem1ActionPerformed_1__pO (Fn [Long Long] Long) "MyFrame__m_jMenuItem1ActionPerformed_1__pO")
-(defn MyFrame__m_jMenuItem1ActionPerformed_1__pO [this p_evt]
+(register MyFrame__m_jMenuItem1ActionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame__m_jMenuItem1ActionPerformed_1__pO__xActionEvent")
+(defn MyFrame__m_jMenuItem1ActionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l l_e 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (while (Long.= jx 0l)
@@ -1739,9 +1745,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_onFiles_1__pA (Fn [Long Long] Long) "MyFrame__m_onFiles_1__pA")
-(defn MyFrame__m_onFiles_1__pA [this p_files]
-  (let-do [l_files 0l l_index 0l jfirst_N92139 false l_document 0l l_workAreaJPanel 0l l_e 0l jret 0l jx 0l]
+(register MyFrame__m_onFiles_1__pA__xFileA (Fn [Long Long] Long) "MyFrame__m_onFiles_1__pA__xFileA")
+(defn MyFrame__m_onFiles_1__pA__xFileA [this p_files]
+  (let-do [l_files 0l l_index 0l jfirst_N89385 false l_document 0l l_workAreaJPanel 0l l_e 0l jret 0l jx 0l]
     (set! l_files p_files)
     (while (Long.= jx 0l)
       (do
@@ -1751,12 +1757,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N92139 true)
+            (set! jfirst_N89385 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N92139)
+                (when (not jfirst_N89385)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N92139 false)
+                (set! jfirst_N89385 false)
                 (when (not (jt (jb (Long.< l_index (jr_alen l_files)))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -1771,12 +1777,12 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_setLayout_1__hO l_workAreaJPanel (GridLayout__new_2 1l 1l)))
+                    (ignore (jm_setLayout_1__hO__xGridLayout l_workAreaJPanel (GridLayout__new_2 1l 1l)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_add_1__hO this l_workAreaJPanel))
+                    (ignore (jm_add_1__hO__xWorkAreaJPanelInterface this l_workAreaJPanel))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))
             (when (Long.= jx 2l) (set! jx 0l))
@@ -1904,12 +1910,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_putF_3__hSOS (MyFrame__uget_logUtil this) (jr_concat (jr_str "Export: ") (jm_toString_1__hO (DomHelper__s_getInstance_0) l_document)) this (jr_str "exportJMenuItem1ActionPerformed")))
+            (ignore (jm_putF_3__hSOS (MyFrame__uget_logUtil this) (jr_concat (jr_str "Export: ") (jm_toString_1__hO__xDocument (DomHelper__s_getInstance_0) l_document)) this (jr_str "exportJMenuItem1ActionPerformed")))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_export_3__hOSO (MyFrame__uget_xslHelper this) l_file (jr_concat (jr_concat (MyFrame__sget_TEMPLATE_EXPORT_PATH) (jr_str "/")) (MyFrame__uget_JAVA_TEMPLATE this)) l_document))
+            (ignore (jm_export_3__hOSO__xFile_String_Document (MyFrame__uget_xslHelper this) l_file (jr_concat (jr_concat (MyFrame__sget_TEMPLATE_EXPORT_PATH) (jr_str "/")) (MyFrame__uget_JAVA_TEMPLATE this)) l_document))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -1973,8 +1979,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_onHashMap_1__pO (Fn [Long Long] Long) "MyFrame__m_onHashMap_1__pO")
-(defn MyFrame__m_onHashMap_1__pO [this p_hashMap]
+(register MyFrame__m_onHashMap_1__pO__xHashMap (Fn [Long Long] Long) "MyFrame__m_onHashMap_1__pO__xHashMap")
+(defn MyFrame__m_onHashMap_1__pO__xHashMap [this p_hashMap]
   (let-do [l_hashMap 0l l_angleIncrementInteger 0l l_totalRotationInteger 0l jret 0l jx 0l]
     (set! l_hashMap p_hashMap)
     (set! l_angleIncrementInteger (jm_get_1__hU l_hashMap (Integer__s_valueOf_1__hI 0l)))
@@ -2013,7 +2019,7 @@
     jret))
 (register MyFrame__m_updateSelectedWorkArea_0 (Fn [Long] Long) "MyFrame__m_updateSelectedWorkArea_0")
 (defn MyFrame__m_updateSelectedWorkArea_0 [this]
-  (let-do [l_numberOfTabs 0l l_index 0l jfirst_N94482 false l_workAreaJPanel 0l jret 0l jx 0l]
+  (let-do [l_numberOfTabs 0l l_index 0l jfirst_N91728 false l_workAreaJPanel 0l jret 0l jx 0l]
     (set! l_numberOfTabs (jm_getTabCount_0 (MyFrame__uget_jTabbedPane this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -2022,12 +2028,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N94482 true)
+        (set! jfirst_N91728 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N94482)
+            (when (not jfirst_N91728)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N94482 false)
+            (set! jfirst_N91728 false)
             (when (not (jt (jb (Long.< l_index l_numberOfTabs))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -2065,8 +2071,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_add_1__pO (Fn [Long Long] Long) "MyFrame__m_add_1__pO")
-(defn MyFrame__m_add_1__pO [this p_newCanvasInterface]
+(register MyFrame__m_add_1__pO__xWorkAreaJPanelInterface (Fn [Long Long] Long) "MyFrame__m_add_1__pO__xWorkAreaJPanelInterface")
+(defn MyFrame__m_add_1__pO__xWorkAreaJPanelInterface [this p_newCanvasInterface]
   (let-do [l_newCanvasInterface 0l l_animationThread 0l l_e 0l jret 0l jx 0l]
     (set! l_newCanvasInterface p_newCanvasInterface)
     (while (Long.= jx 0l)
@@ -2079,12 +2085,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_addTab_2__hSO (MyFrame__uget_jTabbedPane this) (jm_getName_0 l_newCanvasInterface) l_newCanvasInterface))
+            (ignore (jm_addTab_2__hSO__xString_JPanel (MyFrame__uget_jTabbedPane this) (jm_getName_0 l_newCanvasInterface) l_newCanvasInterface))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setSelectedComponent_1__hO (MyFrame__uget_jTabbedPane this) l_newCanvasInterface))
+            (ignore (jm_setSelectedComponent_1__hO__xJPanel (MyFrame__uget_jTabbedPane this) l_newCanvasInterface))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -2126,11 +2132,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_keyPressed_1__pO (Fn [Long Long] Long) "MyFrame__m_keyPressed_1__pO")
-(defn MyFrame__m_keyPressed_1__pO [this p_keyEvent]
+(register MyFrame__m_keyPressed_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "MyFrame__m_keyPressed_1__pO__xAwtKeyEvent")
+(defn MyFrame__m_keyPressed_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l jret 0l jx 0l]
     (set! l_keyEvent p_keyEvent)
-    (ignore (jm_keyPressed_1__hO (jm_getSelectedWorkArea_0 this) l_keyEvent))
+    (ignore (jm_keyPressed_1__hO__xAwtKeyEvent (jm_getSelectedWorkArea_0 this) l_keyEvent))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2140,13 +2146,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MyFrame__m_keyReleased_1__pO (Fn [Long Long] Long) "MyFrame__m_keyReleased_1__pO")
-(defn MyFrame__m_keyReleased_1__pO [this p_keyEvent]
+(register MyFrame__m_keyReleased_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "MyFrame__m_keyReleased_1__pO__xAwtKeyEvent")
+(defn MyFrame__m_keyReleased_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     0l))
-(register MyFrame__m_keyTyped_1__pO (Fn [Long Long] Long) "MyFrame__m_keyTyped_1__pO")
-(defn MyFrame__m_keyTyped_1__pO [this p_keyEvent]
+(register MyFrame__m_keyTyped_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "MyFrame__m_keyTyped_1__pO__xAwtKeyEvent")
+(defn MyFrame__m_keyTyped_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     0l))
@@ -2230,11 +2236,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_1__m_windowClosing_1__pO (Fn [Long Long] Long) "MyFrame_1__m_windowClosing_1__pO")
-(defn MyFrame_1__m_windowClosing_1__pO [this p_evt]
+(register MyFrame_1__m_windowClosing_1__pO__xAwtWindowEvent (Fn [Long Long] Long) "MyFrame_1__m_windowClosing_1__pO__xAwtWindowEvent")
+(defn MyFrame_1__m_windowClosing_1__pO__xAwtWindowEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_1__u_exitForm_1__hU this l_evt))
+    (ignore (MyFrame_1__u_exitForm_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2275,11 +2281,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_2__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_2__m_actionPerformed_1__pO")
-(defn MyFrame_2__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_2__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_2__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_2__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_2__u_jButton2ActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_2__u_jButton2ActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2320,11 +2326,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_3__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_3__m_actionPerformed_1__pO")
-(defn MyFrame_3__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_3__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_3__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_3__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_3__u_saveJButtonActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_3__u_saveJButtonActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2365,11 +2371,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_4__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_4__m_actionPerformed_1__pO")
-(defn MyFrame_4__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_4__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_4__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_4__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_4__u_jButton1ActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_4__u_jButton1ActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2410,11 +2416,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_5__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_5__m_actionPerformed_1__pO")
-(defn MyFrame_5__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_5__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_5__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_5__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_5__u_openJButtonActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_5__u_openJButtonActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2455,11 +2461,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_6__m_mousePressed_1__pO (Fn [Long Long] Long) "MyFrame_6__m_mousePressed_1__pO")
-(defn MyFrame_6__m_mousePressed_1__pO [this p_evt]
+(register MyFrame_6__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame_6__m_mousePressed_1__pO__xMouseEvent")
+(defn MyFrame_6__m_mousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_6__u_playJButtonMousePressed_1__hU this l_evt))
+    (ignore (MyFrame_6__u_playJButtonMousePressed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2500,11 +2506,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_7__m_mousePressed_1__pO (Fn [Long Long] Long) "MyFrame_7__m_mousePressed_1__pO")
-(defn MyFrame_7__m_mousePressed_1__pO [this p_evt]
+(register MyFrame_7__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame_7__m_mousePressed_1__pO__xMouseEvent")
+(defn MyFrame_7__m_mousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_7__u_stopJjButtonMousePressed_1__hU this l_evt))
+    (ignore (MyFrame_7__u_stopJjButtonMousePressed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2545,11 +2551,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_8__m_stateChanged_1__pO (Fn [Long Long] Long) "MyFrame_8__m_stateChanged_1__pO")
-(defn MyFrame_8__m_stateChanged_1__pO [this p_evt]
+(register MyFrame_8__m_stateChanged_1__pO__xChangeEvent (Fn [Long Long] Long) "MyFrame_8__m_stateChanged_1__pO__xChangeEvent")
+(defn MyFrame_8__m_stateChanged_1__pO__xChangeEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_8__u_jTabbedPaneStateChanged_1__hU this l_evt))
+    (ignore (MyFrame_8__u_jTabbedPaneStateChanged_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2590,11 +2596,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_9__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_9__m_actionPerformed_1__pO")
-(defn MyFrame_9__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_9__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_9__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_9__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_9__u_fileJMenuActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_9__u_fileJMenuActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2635,11 +2641,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_10__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_10__m_actionPerformed_1__pO")
-(defn MyFrame_10__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_10__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_10__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_10__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_10__u_newJMenuItemActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_10__u_newJMenuItemActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2680,11 +2686,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_11__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_11__m_actionPerformed_1__pO")
-(defn MyFrame_11__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_11__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_11__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_11__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_11__u_openJMenuItemActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_11__u_openJMenuItemActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2725,11 +2731,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_12__m_mousePressed_1__pO (Fn [Long Long] Long) "MyFrame_12__m_mousePressed_1__pO")
-(defn MyFrame_12__m_mousePressed_1__pO [this p_evt]
+(register MyFrame_12__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame_12__m_mousePressed_1__pO__xMouseEvent")
+(defn MyFrame_12__m_mousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_12__u_saveJMenuItemMousePressed_1__hU this l_evt))
+    (ignore (MyFrame_12__u_saveJMenuItemMousePressed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2770,11 +2776,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_13__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_13__m_actionPerformed_1__pO")
-(defn MyFrame_13__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_13__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_13__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_13__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_13__u_exportJMenuItem1ActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_13__u_exportJMenuItem1ActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2815,11 +2821,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_14__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_14__m_actionPerformed_1__pO")
-(defn MyFrame_14__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_14__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_14__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_14__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_14__u_exitJMenuItemActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_14__u_exitJMenuItemActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2860,11 +2866,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_15__m_mousePressed_1__pO (Fn [Long Long] Long) "MyFrame_15__m_mousePressed_1__pO")
-(defn MyFrame_15__m_mousePressed_1__pO [this p_evt]
+(register MyFrame_15__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame_15__m_mousePressed_1__pO__xMouseEvent")
+(defn MyFrame_15__m_mousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_15__u_zoomInJMenuItemMousePressed_1__hU this l_evt))
+    (ignore (MyFrame_15__u_zoomInJMenuItemMousePressed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2905,11 +2911,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_16__m_mousePressed_1__pO (Fn [Long Long] Long) "MyFrame_16__m_mousePressed_1__pO")
-(defn MyFrame_16__m_mousePressed_1__pO [this p_evt]
+(register MyFrame_16__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame_16__m_mousePressed_1__pO__xMouseEvent")
+(defn MyFrame_16__m_mousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_16__u_zoomOutJMenuItemMousePressed_1__hU this l_evt))
+    (ignore (MyFrame_16__u_zoomOutJMenuItemMousePressed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2950,11 +2956,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_17__m_mousePressed_1__pO (Fn [Long Long] Long) "MyFrame_17__m_mousePressed_1__pO")
-(defn MyFrame_17__m_mousePressed_1__pO [this p_evt]
+(register MyFrame_17__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame_17__m_mousePressed_1__pO__xMouseEvent")
+(defn MyFrame_17__m_mousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_17__u_explodeAllJMenuItemMousePressed_1__hU this l_evt))
+    (ignore (MyFrame_17__u_explodeAllJMenuItemMousePressed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -2995,11 +3001,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_18__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_18__m_actionPerformed_1__pO")
-(defn MyFrame_18__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_18__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_18__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_18__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_18__u_frameJMenuActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_18__u_frameJMenuActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -3040,11 +3046,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_19__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_19__m_actionPerformed_1__pO")
-(defn MyFrame_19__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_19__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_19__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_19__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_19__u_centerJMenuItemActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_19__u_centerJMenuItemActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -3085,11 +3091,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_20__m_mousePressed_1__pO (Fn [Long Long] Long) "MyFrame_20__m_mousePressed_1__pO")
-(defn MyFrame_20__m_mousePressed_1__pO [this p_evt]
+(register MyFrame_20__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame_20__m_mousePressed_1__pO__xMouseEvent")
+(defn MyFrame_20__m_mousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_20__u_autoExplodeJMenuItemMousePressed_1__hU this l_evt))
+    (ignore (MyFrame_20__u_autoExplodeJMenuItemMousePressed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -3130,11 +3136,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_21__m_actionPerformed_1__pO (Fn [Long Long] Long) "MyFrame_21__m_actionPerformed_1__pO")
-(defn MyFrame_21__m_actionPerformed_1__pO [this p_evt]
+(register MyFrame_21__m_actionPerformed_1__pO__xActionEvent (Fn [Long Long] Long) "MyFrame_21__m_actionPerformed_1__pO__xActionEvent")
+(defn MyFrame_21__m_actionPerformed_1__pO__xActionEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_21__u_jMenuItem1ActionPerformed_1__hU this l_evt))
+    (ignore (MyFrame_21__u_jMenuItem1ActionPerformed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -3175,11 +3181,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MyFrame_22__m_mousePressed_1__pO (Fn [Long Long] Long) "MyFrame_22__m_mousePressed_1__pO")
-(defn MyFrame_22__m_mousePressed_1__pO [this p_evt]
+(register MyFrame_22__m_mousePressed_1__pO__xMouseEvent (Fn [Long Long] Long) "MyFrame_22__m_mousePressed_1__pO__xMouseEvent")
+(defn MyFrame_22__m_mousePressed_1__pO__xMouseEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (MyFrame_22__u_autoRotateGenerationJMenuItemMousePressed_1__hU this l_evt))
+    (ignore (MyFrame_22__u_autoRotateGenerationJMenuItemMousePressed_1__hU__xAwtWindowEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

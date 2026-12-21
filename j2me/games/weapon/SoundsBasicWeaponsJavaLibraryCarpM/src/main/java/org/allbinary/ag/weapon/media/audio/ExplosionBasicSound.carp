@@ -26,7 +26,8 @@
 (defn ExplosionBasicSound__sset_soundInterface [v]
   (do
     (ignore (ExplosionBasicSound__clinit))
-    (set! ExplosionBasicSound__sv_soundInterface v)
+    (when (Long.= jexc 0l)
+      (set! ExplosionBasicSound__sv_soundInterface v))
     v))
 (register ExplosionBasicSound__clinit (Fn [] Long) "ExplosionBasicSound__clinit")
 (defn ExplosionBasicSound__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ExplosionBasicSound__sinit 1l)
         (ignore (CompositeSound__clinit))
-        (set! ExplosionBasicSound__sv_soundInterface (ExplosionBasicSound__new_0))
+        (let [jo1 (ExplosionBasicSound__new_0)] (when (Long.= jexc 0l) (set! ExplosionBasicSound__sv_soundInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

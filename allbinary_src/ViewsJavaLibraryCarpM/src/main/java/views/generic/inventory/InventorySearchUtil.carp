@@ -27,7 +27,8 @@
 (defn InventorySearchUtil__sset_instance [v]
   (do
     (ignore (InventorySearchUtil__clinit))
-    (set! InventorySearchUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InventorySearchUtil__sv_instance v))
     v))
 (register InventorySearchUtil__clinit (Fn [] Long) "InventorySearchUtil__clinit")
 (defn InventorySearchUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InventorySearchUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! InventorySearchUtil__sv_instance (InventorySearchUtil__new_0))
+        (let [jo1 (InventorySearchUtil__new_0)] (when (Long.= jexc 0l) (set! InventorySearchUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -117,9 +118,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InventorySearchUtil__m_getBasicItemIdColumn_1__pO (Fn [Long Long] Long) "InventorySearchUtil__m_getBasicItemIdColumn_1__pO")
-(defn InventorySearchUtil__m_getBasicItemIdColumn_1__pO [this p_searchRequest]
-  (let-do [l_searchRequest 0l l_inventoryEntityInterface 0l l_storeFrontInterface 0l l_inventorySearchUtil 0l l_column 0l l_subStoreVector 0l l_size 0l l_index 0l jfirst_N78050 false l_subStore 0l l_substoreIdColumn 0l jret 0l jx 0l]
+(register InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest (Fn [Long Long] Long) "InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest")
+(defn InventorySearchUtil__m_getBasicItemIdColumn_1__pO__xSearchRequest [this p_searchRequest]
+  (let-do [l_searchRequest 0l l_inventoryEntityInterface 0l l_storeFrontInterface 0l l_inventorySearchUtil 0l l_column 0l l_subStoreVector 0l l_size 0l l_index 0l jfirst_N79294 false l_subStore 0l l_substoreIdColumn 0l jret 0l jx 0l]
     (set! l_searchRequest p_searchRequest)
     (set! l_inventoryEntityInterface (jm_getInventoryEntityInstance_0 (InventoryEntityFactory__s_getInstance_0)))
     (when (not (Long.= jexc 0l))
@@ -142,7 +143,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_column (jm_getColumnWhereLike_3__hOSS l_inventorySearchUtil l_inventoryEntityInterface (jm_getCategoryPath_0 l_storeFrontInterface) (jgetf_ID (InventorySearchUtil__uget_basicItemData this))))
+        (set! l_column (jm_getColumnWhereLike_3__hOSS__xInventoryEntity_String_String l_inventorySearchUtil l_inventoryEntityInterface (jm_getCategoryPath_0 l_storeFrontInterface) (jgetf_ID (InventorySearchUtil__uget_basicItemData this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -172,12 +173,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N78050 true)
+        (set! jfirst_N79294 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N78050)
+            (when (not jfirst_N79294)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N78050 false)
+            (set! jfirst_N79294 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -187,12 +188,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_substoreIdColumn (jm_getColumnWhereLike_3__hOSS l_inventorySearchUtil l_inventoryEntityInterface l_subStore (jgetf_ID (InventorySearchUtil__uget_basicItemData this))))
+                (set! l_substoreIdColumn (jm_getColumnWhereLike_3__hOSS__xInventoryEntity_String_String l_inventorySearchUtil l_inventoryEntityInterface l_subStore (jgetf_ID (InventorySearchUtil__uget_basicItemData this))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_addAllList_1__hO l_column l_substoreIdColumn))
+                (ignore (jm_addAllList_1__hO__xBasicArrayList l_column l_substoreIdColumn))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -217,8 +218,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InventorySearchUtil__m_getNoResults_2__pOO (Fn [Long Long Long] Long) "InventorySearchUtil__m_getNoResults_2__pOO")
-(defn InventorySearchUtil__m_getNoResults_2__pOO [this p_viewDocumentInterface p_inventoryNode]
+(register InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node (Fn [Long Long Long] Long) "InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node")
+(defn InventorySearchUtil__m_getNoResults_2__pOO__xTransformDocumentInterface_Node [this p_viewDocumentInterface p_inventoryNode]
   (let-do [l_viewDocumentInterface 0l l_inventoryNode 0l l_success 0l jret 0l jx 0l]
     (set! l_viewDocumentInterface p_viewDocumentInterface)
     (set! l_inventoryNode p_inventoryNode)
@@ -258,9 +259,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InventorySearchUtil__m_search_3__pOOO (Fn [Long Long Long Long] Long) "InventorySearchUtil__m_search_3__pOOO")
-(defn InventorySearchUtil__m_search_3__pOOO [this p_abeClientInformation p_searchRequest p_column]
-  (let-do [l_abeClientInformation 0l l_searchRequest 0l l_column 0l l_inventoryEntityInterface 0l l_searchParams 0l l_startPage 0l l_endPage 0l l_pageLength 0l l_savedPagesInRange 0l l_columnValueHashMap 0l l_keyword 0l l_stringBuffer 0l l_MAXPAGES 0l l_productListingPages 0l l_documents 0l l_inventoryNodes 0l l_lastPage 0l l_numberOfResultsOnCurrentPage 0l l_numberOfResults 0l l_viewDocumentInterface 0l l_inventoryNode 0l l_currentPage 0l l_size 0l l_index 0l jfirst_N80381 false l_product 0l l_itemInterface 0l l_keywords 0l l_itemNode 0l jfirst_N82343 false l_tempDocument 0l l_pageIndex 0l jfirst_N82658 false l_success 0l l_result 0l l_e 0l jret 0l jx 0l]
+(register InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList (Fn [Long Long Long Long] Long) "InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList")
+(defn InventorySearchUtil__m_search_3__pOOO__xAbeClientInformationInterface_SearchRequest_BasicArrayList [this p_abeClientInformation p_searchRequest p_column]
+  (let-do [l_abeClientInformation 0l l_searchRequest 0l l_column 0l l_inventoryEntityInterface 0l l_searchParams 0l l_startPage 0l l_endPage 0l l_pageLength 0l l_savedPagesInRange 0l l_columnValueHashMap 0l l_keyword 0l l_stringBuffer 0l l_MAXPAGES 0l l_productListingPages 0l l_documents 0l l_inventoryNodes 0l l_lastPage 0l l_numberOfResultsOnCurrentPage 0l l_numberOfResults 0l l_viewDocumentInterface 0l l_inventoryNode 0l l_currentPage 0l l_size 0l l_index 0l jfirst_N81625 false l_product 0l l_itemInterface 0l l_keywords 0l l_itemNode 0l jfirst_N83587 false l_tempDocument 0l l_pageIndex 0l jfirst_N83902 false l_success 0l l_result 0l l_e 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_searchRequest p_searchRequest)
     (set! l_column p_column)
@@ -297,7 +298,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_keyword (jm_all_1__hO (Replace__new_2 (jr_str "-") (jgetf_SPACE (CommonSeps__s_getInstance_0))) (jm_get_1__hS l_columnValueHashMap (jgetf_KEYWORDS (InventorySearchUtil__uget_basicItemData this)))))
+            (set! l_keyword (jm_all_1__hS (Replace__new_2 (jr_str "-") (jgetf_SPACE (CommonSeps__s_getInstance_0))) (jm_get_1__hS l_columnValueHashMap (jgetf_KEYWORDS (InventorySearchUtil__uget_basicItemData this)))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -314,7 +315,7 @@
           (if (jt (jb (not (Long.< l_startPage 0l))))
             (do
               (when (jt (jb (Long.= l_pageLength 0l)))
-                (set! l_pageLength (SearchData__sget_DEFAULT_PAGE_LENGTH)))
+                (let [jo1 (SearchData__sget_DEFAULT_PAGE_LENGTH)] (when (Long.= jexc 0l) (set! l_pageLength jo1))))
               (set! l_MAXPAGES 100l)
               (set! l_productListingPages (jr_newArray l_MAXPAGES))
               (when (not (Long.= jexc 0l))
@@ -331,7 +332,7 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_keyword (jm_toUpperCase_0 l_keyword))
+                  (let [jo2 (jm_toUpperCase_0 l_keyword)] (when (Long.= jexc 0l) (set! l_keyword jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -339,7 +340,7 @@
                   (set! l_lastPage -1l)
                   (set! l_numberOfResultsOnCurrentPage 0l)
                   (set! l_numberOfResults 0l)
-                  (set! l_viewDocumentInterface (TransformStoreDocumentFactory__s_getInstance_1__hO l_searchRequest))
+                  (set! l_viewDocumentInterface (TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest l_searchRequest))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -349,7 +350,7 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_appendChild_1__hO (jm_getBaseNode_0 l_viewDocumentInterface) l_inventoryNode))
+                  (ignore (jm_appendChild_1__hO__xNode (jm_getBaseNode_0 l_viewDocumentInterface) l_inventoryNode))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -372,12 +373,12 @@
               (when (Long.= jx 0l)
                 (do
                   (set! l_index 0l)
-                  (set! jfirst_N80381 true)
+                  (set! jfirst_N81625 true)
                   (while (Long.= jx 0l)
                     (do
-                      (when (not jfirst_N80381)
+                      (when (not jfirst_N81625)
                         (set! l_index (ji (Long.+ l_index 1l))))
-                      (set! jfirst_N80381 false)
+                      (set! jfirst_N81625 false)
                       (when (not (jt (jb (Long.< l_index l_size))))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
@@ -397,7 +398,7 @@
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_keywords (jm_toUpperCase_0 l_keywords))
+                          (let [jo3 (jm_toUpperCase_0 l_keywords)] (when (Long.= jexc 0l) (set! l_keywords jo3)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
@@ -420,7 +421,7 @@
                                       (set! jx 2l))))))
                             (when (Long.= jx 0l)
                               (do
-                                (set! l_currentPage (ji (Long.- (jidiv (ji (Long.+ l_numberOfResults 1l)) l_pageLength) 1l)))
+                                (let [jo4 (ji (Long.- (jidiv (ji (Long.+ l_numberOfResults 1l)) l_pageLength) 1l))] (when (Long.= jexc 0l) (set! l_currentPage jo4)))
                                 (set! l_numberOfResultsOnCurrentPage (ji (Long.+ l_numberOfResultsOnCurrentPage 1l)))
                                 (when (jt (jb (Long.< l_lastPage l_currentPage)))
                                   (do
@@ -442,17 +443,17 @@
                                         (when (Long.= jx 0l)
                                           (do
                                             (set! l_savedPagesInRange (ji (Long.+ l_savedPagesInRange 1l)))
-                                            (set! l_viewDocumentInterface (TransformStoreDocumentFactory__s_getInstance_1__hO l_searchRequest))
+                                            (let [jo5 (TransformStoreDocumentFactory__s_getInstance_1__hO__xSearchRequest l_searchRequest)] (when (Long.= jexc 0l) (set! l_viewDocumentInterface jo5)))
                                             (when (not (Long.= jexc 0l))
                                               (set! jx 2l))))
                                         (when (Long.= jx 0l)
                                           (do
-                                            (set! l_inventoryNode (jm_createElement_1__hS (jm_getDoc_0 l_viewDocumentInterface) (InventoryData__sget_INVENTORY)))
+                                            (let [jo6 (jm_createElement_1__hS (jm_getDoc_0 l_viewDocumentInterface) (InventoryData__sget_INVENTORY))] (when (Long.= jexc 0l) (set! l_inventoryNode jo6)))
                                             (when (not (Long.= jexc 0l))
                                               (set! jx 2l))))
                                         (when (Long.= jx 0l)
                                           (do
-                                            (ignore (jm_appendChild_1__hO (jm_getBaseNode_0 l_viewDocumentInterface) l_inventoryNode))
+                                            (ignore (jm_appendChild_1__hO__xNode (jm_getBaseNode_0 l_viewDocumentInterface) l_inventoryNode))
                                             (when (not (Long.= jexc 0l))
                                               (set! jx 2l))))
                                         (when (Long.= jx 0l)
@@ -503,12 +504,12 @@
                   (when (jt (jb (Long.> l_endPage (ji (Long.- l_MAXPAGES 1l)))))
                     (set! l_endPage (ji (Long.- l_MAXPAGES 1l))))
                   (set! l_index l_startPage)
-                  (set! jfirst_N82343 true)
+                  (set! jfirst_N83587 true)
                   (while (Long.= jx 0l)
                     (do
-                      (when (not jfirst_N82343)
+                      (when (not jfirst_N83587)
                         (set! l_index (ji (Long.+ l_index 1l))))
-                      (set! jfirst_N82343 false)
+                      (set! jfirst_N83587 false)
                       (when (not (jt (jb (not (Long.> l_index l_endPage)))))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
@@ -519,23 +520,23 @@
                               (set! jx 2l))
                             (when (Long.= jx 0l)
                               (do
-                                (ignore (jm_appendChild_1__hU (jr_aget l_inventoryNodes l_index) (ModDomHelper__s_createNameValueNodes_3__hOSS l_tempDocument (SearchData__sget_TOTAL_NUMBER_PAGES) (jm_toString_0 (Integer__new_1 (ji (Long.+ l_lastPage 1l)))))))
+                                (ignore (jm_appendChild_1__hU (jr_aget l_inventoryNodes l_index) (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_tempDocument (SearchData__sget_TOTAL_NUMBER_PAGES) (jm_toString_0 (Integer__new_1 (ji (Long.+ l_lastPage 1l)))))))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l))))
                             (when (Long.= jx 0l)
                               (do
-                                (ignore (jm_appendChild_1__hU (jr_aget l_inventoryNodes l_index) (ModDomHelper__s_createNameValueNodes_3__hOSS l_tempDocument (SearchData__sget_TOTAL_NUMBER_ITEMS) (jm_toString_0 (Integer__new_1 l_numberOfResults)))))
+                                (ignore (jm_appendChild_1__hU (jr_aget l_inventoryNodes l_index) (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_tempDocument (SearchData__sget_TOTAL_NUMBER_ITEMS) (jm_toString_0 (Integer__new_1 l_numberOfResults)))))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l))))
                             (when (Long.= jx 0l)
                               (do
                                 (set! l_pageIndex 0l)
-                                (set! jfirst_N82658 true)
+                                (set! jfirst_N83902 true)
                                 (while (Long.= jx 0l)
                                   (do
-                                    (when (not jfirst_N82658)
+                                    (when (not jfirst_N83902)
                                       (set! l_pageIndex (ji (Long.+ l_pageIndex 1l))))
-                                    (set! jfirst_N82658 false)
+                                    (set! jfirst_N83902 false)
                                     (when (not (jt (jb (not (Long.> l_pageIndex l_lastPage)))))
                                       (set! jx 2l))
                                     (when (Long.= jx 0l)
@@ -558,11 +559,11 @@
                                                 (set! jx 2l))))
                                           (when (Long.= jx 0l)
                                             (do
-                                              (ignore (jm_appendChild_1__hU (jr_aget l_inventoryNodes l_index) (ModDomHelper__s_createNameValueNodes_4__hOSSS l_tempDocument (SearchData__sget_PAGE_INFO) (jr_strOfLong l_pageIndex) (jm_toString_0 l_stringBuffer))))
+                                              (ignore (jm_appendChild_1__hU (jr_aget l_inventoryNodes l_index) (ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String l_tempDocument (SearchData__sget_PAGE_INFO) (jr_strOfLong l_pageIndex) (jm_toString_0 l_stringBuffer))))
                                               (when (not (Long.= jexc 0l))
                                                 (set! jx 2l)))))
                                         (do
-                                          (ignore (jm_appendChild_1__hU (jr_aget l_inventoryNodes l_index) (ModDomHelper__s_createNameValueNodes_4__hOSSS l_tempDocument (SearchData__sget_PAGE_INFO) (jr_strOfLong l_pageIndex) (SearchData__sget_SEARCH))))
+                                          (ignore (jm_appendChild_1__hU (jr_aget l_inventoryNodes l_index) (ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String l_tempDocument (SearchData__sget_PAGE_INFO) (jr_strOfLong l_pageIndex) (SearchData__sget_SEARCH))))
                                           (when (not (Long.= jexc 0l))
                                             (set! jx 2l)))))))
                                 (when (Long.= jx 2l) (set! jx 0l))
@@ -570,7 +571,7 @@
                                   (set! jx 2l))))
                             (when (Long.= jx 0l)
                               (do
-                                (set! l_success (XmlDocumentHelper__s_toString_1__hO l_tempDocument))
+                                (set! l_success (XmlDocumentHelper__s_toString_1__hO__xDocument l_tempDocument))
                                 (when (not (Long.= jexc 0l))
                                   (set! jx 2l))))
                             (when (Long.= jx 0l)
@@ -584,7 +585,7 @@
               (when (Long.= jx 0l)
                 (when (jt (jb (Long.= l_savedPagesInRange 0l)))
                   (do
-                    (set! l_result (jm_getNoResults_2__hOO this l_viewDocumentInterface l_inventoryNode))
+                    (set! l_result (jm_getNoResults_2__hOO__xTransformDocumentInterface_Node this l_viewDocumentInterface l_inventoryNode))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))
                     (when (Long.= jx 0l)

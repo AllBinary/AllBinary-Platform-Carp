@@ -26,7 +26,8 @@
 (defn NotificationUtil__sset_SINGLETON [v]
   (do
     (ignore (NotificationUtil__clinit))
-    (set! NotificationUtil__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NotificationUtil__sv_SINGLETON v))
     v))
 (register NotificationUtil__clinit (Fn [] Long) "NotificationUtil__clinit")
 (defn NotificationUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NotificationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! NotificationUtil__sv_SINGLETON (NotificationUtil__new_0))
+        (let [jo1 (NotificationUtil__new_0)] (when (Long.= jexc 0l) (set! NotificationUtil__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register NotificationUtil__m_notify_3__pOSS (Fn [Long Long Long Long] Long) "NotificationUtil__m_notify_3__pOSS")
-(defn NotificationUtil__m_notify_3__pOSS [this p_command p_resource p_message]
+(register NotificationUtil__m_notify_3__pOSS__xCommand_String_String (Fn [Long Long Long Long] Long) "NotificationUtil__m_notify_3__pOSS__xCommand_String_String")
+(defn NotificationUtil__m_notify_3__pOSS__xCommand_String_String [this p_command p_resource p_message]
   (let-do [l_command 0l l_resource 0l l_message 0l]
     (set! l_command p_command)
     (set! l_resource p_resource)

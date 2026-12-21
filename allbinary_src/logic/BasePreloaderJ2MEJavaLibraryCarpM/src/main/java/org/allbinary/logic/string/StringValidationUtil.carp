@@ -27,7 +27,8 @@
 (defn StringValidationUtil__sset_instance [v]
   (do
     (ignore (StringValidationUtil__clinit))
-    (set! StringValidationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StringValidationUtil__sv_instance v))
     v))
 (register StringValidationUtil__clinit (Fn [] Long) "StringValidationUtil__clinit")
 (defn StringValidationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StringValidationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! StringValidationUtil__sv_instance (StringValidationUtil__new_0))
+        (let [jo1 (StringValidationUtil__new_0)] (when (Long.= jexc 0l) (set! StringValidationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -133,7 +134,7 @@
         (when (not jfirst_N66526)
           (set! l_index (ji (Long.+ l_index 1l))))
         (set! jfirst_N66526 false)
-        (when (not (jt (jb (Long.< l_index (jm_length_0 l_value)))))
+        (when (not (and (jt (jb (Long.< l_index (jm_length_0 l_value)))) (Long.= jexc 0l)))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do

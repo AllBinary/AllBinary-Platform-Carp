@@ -27,7 +27,8 @@
 (defn ShakeEventFactory__sset_instance [v]
   (do
     (ignore (ShakeEventFactory__clinit))
-    (set! ShakeEventFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ShakeEventFactory__sv_instance v))
     v))
 (register ShakeEventFactory__clinit (Fn [] Long) "ShakeEventFactory__clinit")
 (defn ShakeEventFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ShakeEventFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ShakeEventFactory__sv_instance (ShakeEventFactory__new_0))
+        (let [jo1 (ShakeEventFactory__new_0)] (when (Long.= jexc 0l) (set! ShakeEventFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

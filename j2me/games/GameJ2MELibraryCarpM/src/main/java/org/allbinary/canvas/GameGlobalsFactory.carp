@@ -27,7 +27,8 @@
 (defn GameGlobalsFactory__sset_instance [v]
   (do
     (ignore (GameGlobalsFactory__clinit))
-    (set! GameGlobalsFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameGlobalsFactory__sv_instance v))
     v))
 (register GameGlobalsFactory__clinit (Fn [] Long) "GameGlobalsFactory__clinit")
 (defn GameGlobalsFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameGlobalsFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameGlobalsFactory__sv_instance (GameGlobalsFactory__new_0))
+        (let [jo1 (GameGlobalsFactory__new_0)] (when (Long.= jexc 0l) (set! GameGlobalsFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

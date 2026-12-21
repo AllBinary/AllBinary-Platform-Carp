@@ -27,7 +27,8 @@
 (defn GameGraphicsResourceUtil__sset_instance [v]
   (do
     (ignore (GameGraphicsResourceUtil__clinit))
-    (set! GameGraphicsResourceUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameGraphicsResourceUtil__sv_instance v))
     v))
 (register GameGraphicsResourceUtil__clinit (Fn [] Long) "GameGraphicsResourceUtil__clinit")
 (defn GameGraphicsResourceUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameGraphicsResourceUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameGraphicsResourceUtil__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GameGraphicsResourceUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -177,22 +178,22 @@
     (when (Long.= jx 0l)
       (do
         (if (jt (jm_isFeature_1__hU l_features (jgetf_IMAGE_TO_ARRAY_GRAPHICS l_graphicsFeatureFactory)))
-          (set! l_graphicsFeature (jgetf_IMAGE_TO_ARRAY_GRAPHICS l_graphicsFeatureFactory))
+          (let [jo1 (jgetf_IMAGE_TO_ARRAY_GRAPHICS l_graphicsFeatureFactory)] (when (Long.= jexc 0l) (set! l_graphicsFeature jo1)))
           (if (jt (jm_isFeature_1__hU l_features (jgetf_SPRITE_FULL_GRAPHICS l_graphicsFeatureFactory)))
-            (set! l_graphicsFeature (jgetf_SPRITE_FULL_GRAPHICS l_graphicsFeatureFactory))
+            (let [jo2 (jgetf_SPRITE_FULL_GRAPHICS l_graphicsFeatureFactory)] (when (Long.= jexc 0l) (set! l_graphicsFeature jo2)))
             (if (jt (jm_isFeature_1__hU l_features (jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS l_graphicsFeatureFactory)))
-              (set! l_graphicsFeature (jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS l_graphicsFeatureFactory))
+              (let [jo3 (jgetf_SPRITE_QUARTER_ROTATION_GRAPHICS l_graphicsFeatureFactory)] (when (Long.= jexc 0l) (set! l_graphicsFeature jo3)))
               (when (jt (jm_isFeature_1__hU l_features (jgetf_IMAGE_ROTATION_ON_THE_FLY l_graphicsFeatureFactory)))
-                (set! l_graphicsFeature (jgetf_IMAGE_ROTATION_ON_THE_FLY l_graphicsFeatureFactory))))))
-        (set! jret (jm_getStringForFeature_1__hO this l_graphicsFeature))
+                (let [jo4 (jgetf_IMAGE_ROTATION_ON_THE_FLY l_graphicsFeatureFactory)] (when (Long.= jexc 0l) (set! l_graphicsFeature jo4)))))))
+        (set! jret (jm_getStringForFeature_1__hO__xGraphicsFeature this l_graphicsFeature))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameGraphicsResourceUtil__m_getStringForFeature_1__pO (Fn [Long Long] Long) "GameGraphicsResourceUtil__m_getStringForFeature_1__pO")
-(defn GameGraphicsResourceUtil__m_getStringForFeature_1__pO [this p_graphicsFeature]
+(register GameGraphicsResourceUtil__m_getStringForFeature_1__pO__xGraphicsFeature (Fn [Long Long] Long) "GameGraphicsResourceUtil__m_getStringForFeature_1__pO__xGraphicsFeature")
+(defn GameGraphicsResourceUtil__m_getStringForFeature_1__pO__xGraphicsFeature [this p_graphicsFeature]
   (let-do [l_graphicsFeature 0l l_stringBuffer 0l l_graphicsFeatureFactory 0l l_features 0l jret 0l jx 0l]
     (set! l_graphicsFeature p_graphicsFeature)
     (set! l_stringBuffer (StringMaker__new_0))

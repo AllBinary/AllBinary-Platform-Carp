@@ -66,7 +66,7 @@
     jret))
 (register DemoCanvasBasicStartInputProcessor__m_processInputList_0 (Fn [Long] Long) "DemoCanvasBasicStartInputProcessor__m_processInputList_0")
 (defn DemoCanvasBasicStartInputProcessor__m_processInputList_0 [this]
-  (let-do [l_list 0l l_size 0l l_gameKeyEvent 0l l_index 0l jfirst_N76742 false jret 0l jx 0l]
+  (let-do [l_list 0l l_size 0l l_gameKeyEvent 0l l_index 0l jfirst_N76820 false jret 0l jx 0l]
     (set! l_list (jm_getGameKeyEventList_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -83,22 +83,22 @@
       (do
         (set! l_gameKeyEvent 0l)
         (set! l_index 0l)
-        (set! jfirst_N76742 true)
+        (set! jfirst_N76820 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N76742)
+            (when (not jfirst_N76820)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N76742 false)
+            (set! jfirst_N76820 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_gameKeyEvent (jr_aget (jgetf_objectArray l_list) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_gameKeyEvent jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_putF_3__hSOS (DemoCanvasBasicStartInputProcessor__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Start GameKey: ")) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_gameKeyEvent))) this (jgetf_PROCESS_INPUT (GameInputStrings__s_getInstance_0))))
+                (ignore (jm_putF_3__hSOS (DemoCanvasBasicStartInputProcessor__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Start GameKey: ")) (jm_toString_1__hO__xGameKeyEvent (StringUtil__s_getInstance_0) l_gameKeyEvent))) this (jgetf_PROCESS_INPUT (GameInputStrings__s_getInstance_0))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

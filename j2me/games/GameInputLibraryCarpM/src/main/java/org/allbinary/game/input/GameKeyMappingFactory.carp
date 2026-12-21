@@ -27,7 +27,8 @@
 (defn GameKeyMappingFactory__sset_instance [v]
   (do
     (ignore (GameKeyMappingFactory__clinit))
-    (set! GameKeyMappingFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameKeyMappingFactory__sv_instance v))
     v))
 (register GameKeyMappingFactory__clinit (Fn [] Long) "GameKeyMappingFactory__clinit")
 (defn GameKeyMappingFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameKeyMappingFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameKeyMappingFactory__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GameKeyMappingFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -292,8 +293,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameKeyMappingFactory__m_setGameKey_1__pO (Fn [Long Long] Long) "GameKeyMappingFactory__m_setGameKey_1__pO")
-(defn GameKeyMappingFactory__m_setGameKey_1__pO [this p_gameKey]
+(register GameKeyMappingFactory__m_setGameKey_1__pO__xGameKey (Fn [Long Long] Long) "GameKeyMappingFactory__m_setGameKey_1__pO__xGameKey")
+(defn GameKeyMappingFactory__m_setGameKey_1__pO__xGameKey [this p_gameKey]
   (let-do [l_gameKey 0l jret 0l jx 0l]
     (set! l_gameKey p_gameKey)
     (ignore (jr_aset (GameKeyMappingFactory__uget_intKeyToGameKey this) (jm_getId_0 l_gameKey) l_gameKey))

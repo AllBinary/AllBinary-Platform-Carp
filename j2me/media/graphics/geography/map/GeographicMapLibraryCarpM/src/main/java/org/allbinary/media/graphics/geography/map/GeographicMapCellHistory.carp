@@ -27,7 +27,8 @@
 (defn GeographicMapCellHistory__sset_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY [v]
   (do
     (ignore (GeographicMapCellHistory__clinit))
-    (set! GeographicMapCellHistory__sv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY v)
+    (when (Long.= jexc 0l)
+      (set! GeographicMapCellHistory__sv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY v))
     v))
 (register GeographicMapCellHistory__clinit (Fn [] Long) "GeographicMapCellHistory__clinit")
 (defn GeographicMapCellHistory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GeographicMapCellHistory__sinit 1l)
         (ignore (Object__clinit))
-        (set! GeographicMapCellHistory__sv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY (jr_newArray 0l))
+        (let [jo1 (jr_newArray 0l)] (when (Long.= jexc 0l) (set! GeographicMapCellHistory__sv_NULL_GEOGRPAHIC_MAP_HISTORY_ARRAY jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -156,8 +157,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_updateMeasurement_1__pO (Fn [Long Long] Long) "GeographicMapCellHistory__m_updateMeasurement_1__pO")
-(defn GeographicMapCellHistory__m_updateMeasurement_1__pO [this p_graphics]
+(register GeographicMapCellHistory__m_updateMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "GeographicMapCellHistory__m_updateMeasurement_1__pO__xGraphics")
+(defn GeographicMapCellHistory__m_updateMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_font 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_font (jm_getFont_0 l_graphics))
@@ -214,8 +215,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_trackAll_1__pO (Fn [Long Long] Long) "GeographicMapCellHistory__m_trackAll_1__pO")
-(defn GeographicMapCellHistory__m_trackAll_1__pO [this p_list]
+(register GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList (Fn [Long Long] Long) "GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList")
+(defn GeographicMapCellHistory__m_trackAll_1__pO__xBasicArrayList [this p_list]
   (let-do [l_list 0l l_size 0l l_geographicMapCellPosition 0l l_index 0l jfirst_N74055 false jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_size (jm_size_0 l_list))
@@ -251,12 +252,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_geographicMapCellPosition (jm_get_1__hI l_list l_index))
+                (let [jo1 (jm_get_1__hI l_list l_index)] (when (Long.= jexc 0l) (set! l_geographicMapCellPosition jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_track_1__hO this l_geographicMapCellPosition))
+                (ignore (jm_track_1__hO__xGeographicMapCellPosition this l_geographicMapCellPosition))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -269,13 +270,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_track_1__pO (Fn [Long Long] Long) "GeographicMapCellHistory__m_track_1__pO")
-(defn GeographicMapCellHistory__m_track_1__pO [this p_geographicMapCellPosition]
+(register GeographicMapCellHistory__m_track_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "GeographicMapCellHistory__m_track_1__pO__xGeographicMapCellPosition")
+(defn GeographicMapCellHistory__m_track_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
-    (when (jt (jnot (jm_contains_1__hO (GeographicMapCellHistory__uget_list this) l_geographicMapCellPosition)))
+    (when (jt (jnot (jm_contains_1__hO__xGeographicMapCellPosition (GeographicMapCellHistory__uget_list this) l_geographicMapCellPosition)))
       (do
-        (ignore (jm_add_1__hO (GeographicMapCellHistory__uget_list this) l_geographicMapCellPosition))
+        (ignore (jm_add_1__hO__xGeographicMapCellPosition (GeographicMapCellHistory__uget_list this) l_geographicMapCellPosition))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -312,12 +313,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_getAfterIfNotLast_1__pO (Fn [Long Long] Long) "GeographicMapCellHistory__m_getAfterIfNotLast_1__pO")
-(defn GeographicMapCellHistory__m_getAfterIfNotLast_1__pO [this p_geographicMapCellPosition]
+(register GeographicMapCellHistory__m_getAfterIfNotLast_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "GeographicMapCellHistory__m_getAfterIfNotLast_1__pO__xGeographicMapCellPosition")
+(defn GeographicMapCellHistory__m_getAfterIfNotLast_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l l_localList 0l l_index 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
     (set! l_localList (GeographicMapCellHistory__uget_list this))
-    (set! l_index (jm_indexOf_1__hO l_localList l_geographicMapCellPosition))
+    (set! l_index (jm_indexOf_1__hO__xGeographicMapCellPosition l_localList l_geographicMapCellPosition))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -360,7 +361,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_value (jm_get_1__hI (GeographicMapCellHistory__uget_visitedList this) l_index))
+                (let [jo1 (jm_get_1__hI (GeographicMapCellHistory__uget_visitedList this) l_index)] (when (Long.= jexc 0l) (set! l_value jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -406,7 +407,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_value (jm_get_1__hI (GeographicMapCellHistory__uget_visitedList this) l_index))
+                (let [jo1 (jm_get_1__hI (GeographicMapCellHistory__uget_visitedList this) l_index)] (when (Long.= jexc 0l) (set! l_value jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -429,8 +430,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_getInPathButNotTracked_1__pO (Fn [Long Long] Long) "GeographicMapCellHistory__m_getInPathButNotTracked_1__pO")
-(defn GeographicMapCellHistory__m_getInPathButNotTracked_1__pO [this p_pathList]
+(register GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList (Fn [Long Long] Long) "GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList")
+(defn GeographicMapCellHistory__m_getInPathButNotTracked_1__pO__xBasicArrayList [this p_pathList]
   (let-do [l_pathList 0l l_inPathButNotTrackedList 0l l_localList 0l l_size 0l l_geographicMapCellPosition 0l l_index 0l jfirst_N75744 false jret 0l jx 0l]
     (set! l_pathList p_pathList)
     (set! l_inPathButNotTrackedList (BasicArrayListD__new_0))
@@ -460,13 +461,13 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_geographicMapCellPosition (jm_get_1__hI l_pathList l_index))
+                (let [jo1 (jm_get_1__hI l_pathList l_index)] (when (Long.= jexc 0l) (set! l_geographicMapCellPosition jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (when (jt (jnot (jm_contains_1__hO l_localList l_geographicMapCellPosition)))
+              (when (jt (jnot (jm_contains_1__hO__xGeographicMapCellPosition l_localList l_geographicMapCellPosition)))
                 (do
-                  (ignore (jm_add_1__hO l_inPathButNotTrackedList l_geographicMapCellPosition))
+                  (ignore (jm_add_1__hO__xGeographicMapCellPosition l_inPathButNotTrackedList l_geographicMapCellPosition))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -483,11 +484,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_isVisited_1__pO (Fn [Long Long] Long) "GeographicMapCellHistory__m_isVisited_1__pO")
-(defn GeographicMapCellHistory__m_isVisited_1__pO [this p_geographicMapCellPosition]
+(register GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition")
+(defn GeographicMapCellHistory__m_isVisited_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l l_index 0l l_value 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
-    (set! l_index (jm_indexOf_1__hO (GeographicMapCellHistory__uget_list this) l_geographicMapCellPosition))
+    (set! l_index (jm_indexOf_1__hO__xGeographicMapCellPosition (GeographicMapCellHistory__uget_list this) l_geographicMapCellPosition))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -515,11 +516,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_visit_1__pO (Fn [Long Long] Long) "GeographicMapCellHistory__m_visit_1__pO")
-(defn GeographicMapCellHistory__m_visit_1__pO [this p_geographicMapCellPosition]
+(register GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition")
+(defn GeographicMapCellHistory__m_visit_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l l_index 0l l_value 0l l_TRUE 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
-    (set! l_index (jm_indexOf_1__hO (GeographicMapCellHistory__uget_list this) l_geographicMapCellPosition))
+    (set! l_index (jm_indexOf_1__hO__xGeographicMapCellPosition (GeographicMapCellHistory__uget_list this) l_geographicMapCellPosition))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -529,7 +530,7 @@
         (set! l_value 0l)
         (if (jt (jb (not (Long.= l_index -1l))))
           (do
-            (set! l_value (jm_get_1__hI (GeographicMapCellHistory__uget_visitedList this) l_index))
+            (let [jo1 (jm_get_1__hI (GeographicMapCellHistory__uget_visitedList this) l_index)] (when (Long.= jexc 0l) (set! l_value jo1)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -539,7 +540,7 @@
                 (set! l_TRUE (jgetf_TRUE (GeographicMapCellHistory__uget_booleanFactory this)))
                 (when (jt (jb (not (Long.= l_value l_TRUE))))
                   (do
-                    (ignore (jm_set_2__hIO (GeographicMapCellHistory__uget_visitedList this) l_index l_TRUE))
+                    (ignore (jm_set_2__hIO__xint_Boolean (GeographicMapCellHistory__uget_visitedList this) l_index l_TRUE))
                     (when (not (Long.= jexc 0l))
                       (do
                         (set! jret 0l)
@@ -589,8 +590,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_isPortionVisited_1__pO (Fn [Long Long] Long) "GeographicMapCellHistory__m_isPortionVisited_1__pO")
-(defn GeographicMapCellHistory__m_isPortionVisited_1__pO [this p_basicDecimal]
+(register GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal (Fn [Long Long] Long) "GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal")
+(defn GeographicMapCellHistory__m_isPortionVisited_1__pO__xBasicDecimal [this p_basicDecimal]
   (let-do [l_basicDecimal 0l l_size 0l l_numberRequired 0l l_numberNotVisited 0l jret 0l jx 0l]
     (set! l_basicDecimal p_basicDecimal)
     (set! l_size (jm_getSize_0 this))
@@ -648,7 +649,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_set_2__hIO l_localVisitedList l_index l_localFalseBoolean))
+                (ignore (jm_set_2__hIO__xint_Boolean l_localVisitedList l_index l_localFalseBoolean))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -662,8 +663,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO (Fn [Long Long Long Long] Long) "GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO")
-(defn GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO [this p_graphics p_tiledLayer p_point]
+(register GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint (Fn [Long Long Long Long] Long) "GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint")
+(defn GeographicMapCellHistory__m_paintNotVisitedRelativeToPoint_3__pOOO__xGraphics_AllBinaryTiledLayer_GPoint [this p_graphics p_tiledLayer p_point]
   (let-do [l_graphics 0l l_tiledLayer 0l l_point 0l l_x 0l l_y 0l l_height 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_tiledLayer p_tiledLayer)
@@ -691,7 +692,7 @@
     (when (Long.= jx 0l)
       (do
         (set! l_height (ji (Long.* 2l (GeographicMapCellHistory__uget_fontHeight this))))
-        (ignore (jm_paintXY_3__hOII (GeographicMapCellHistory__uget_animation this) l_graphics (ji (Long.+ l_x (GeographicMapCellHistory__uget_halfWidth this))) (ji (Long.+ l_y l_height))))
+        (ignore (jm_paintXY_3__hOII__xGraphics_int_int (GeographicMapCellHistory__uget_animation this) l_graphics (ji (Long.+ l_x (GeographicMapCellHistory__uget_halfWidth this))) (ji (Long.+ l_y l_height))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -701,14 +702,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellHistory__m_paintNotVisited_2__pOO (Fn [Long Long Long] Long) "GeographicMapCellHistory__m_paintNotVisited_2__pOO")
-(defn GeographicMapCellHistory__m_paintNotVisited_2__pOO [this p_graphics p_geographicMapInterface]
+(register GeographicMapCellHistory__m_paintNotVisited_2__pOO__xGraphics_BasicGeographicMap (Fn [Long Long Long] Long) "GeographicMapCellHistory__m_paintNotVisited_2__pOO__xGraphics_BasicGeographicMap")
+(defn GeographicMapCellHistory__m_paintNotVisited_2__pOO__xGraphics_BasicGeographicMap [this p_graphics p_geographicMapInterface]
   (let-do [l_graphics 0l l_geographicMapInterface 0l l_localVisitedList 0l l_size 0l l_geographicMapCellPosition 0l l_isCellVisitedBoolean 0l l_index 0l jfirst_N78302 false l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_geographicMapInterface p_geographicMapInterface)
     (while (Long.= jx 0l)
       (do
-        (ignore (jm_process_1__hO (GeographicMapCellHistory__uget_myFontProcessor this) l_graphics))
+        (ignore (jm_process_1__hO__xGraphics (GeographicMapCellHistory__uget_myFontProcessor this) l_graphics))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -735,12 +736,12 @@
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_geographicMapCellPosition (jm_get_1__hI (GeographicMapCellHistory__uget_list this) l_index))
+                    (let [jo1 (jm_get_1__hI (GeographicMapCellHistory__uget_list this) l_index)] (when (Long.= jexc 0l) (set! l_geographicMapCellPosition jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_isCellVisitedBoolean (jm_get_1__hI l_localVisitedList l_index))
+                    (let [jo2 (jm_get_1__hI l_localVisitedList l_index)] (when (Long.= jexc 0l) (set! l_isCellVisitedBoolean jo2)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)

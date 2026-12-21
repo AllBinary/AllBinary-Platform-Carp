@@ -26,7 +26,8 @@
 (defn DecalAnimationInterfaceFactory__sset_instance [v]
   (do
     (ignore (DecalAnimationInterfaceFactory__clinit))
-    (set! DecalAnimationInterfaceFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DecalAnimationInterfaceFactory__sv_instance v))
     v))
 (register DecalAnimationInterfaceFactory__clinit (Fn [] Long) "DecalAnimationInterfaceFactory__clinit")
 (defn DecalAnimationInterfaceFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! DecalAnimationInterfaceFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! DecalAnimationInterfaceFactory__sv_instance (DecalAnimationInterfaceFactory__new_0))
+        (let [jo1 (DecalAnimationInterfaceFactory__new_0)] (when (Long.= jexc 0l) (set! DecalAnimationInterfaceFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,21 +86,21 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO (Fn [Long Long Long] Long) "DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO")
-(defn DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO [this p_basicGameResources p_basicColor]
+(register DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor (Fn [Long Long Long] Long) "DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor")
+(defn DecalAnimationInterfaceFactory__m_getAnimationFactory_2__pOO__xBasicGameResources_BasicColor [this p_basicGameResources p_basicColor]
   (let-do [l_basicGameResources 0l l_basicColor 0l l_animationInterfaceFactoryInterface 0l jret 0l jx 0l]
     (set! l_basicGameResources p_basicGameResources)
     (set! l_basicColor p_basicColor)
     (set! l_animationInterfaceFactoryInterface 0l)
     (if (jt (jb (Long.= l_basicColor (jgetf_RED (BasicColorFactory__s_getInstance_0)))))
       (do
-        (set! l_animationInterfaceFactoryInterface (jm_get_1__hS (FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0) (jgetf_RESOURCE l_basicGameResources)))
+        (let [jo1 (jm_get_1__hS (FeaturedAnimationInterfaceFactoryInterfaceFactory__s_getInstance_0) (jgetf_RESOURCE l_basicGameResources))] (when (Long.= jexc 0l) (set! l_animationInterfaceFactoryInterface jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_animationInterfaceFactoryInterface (NullRotationAnimationFactory__s_getFactoryInstance_0))
+        (let [jo2 (NullRotationAnimationFactory__s_getFactoryInstance_0)] (when (Long.= jexc 0l) (set! l_animationInterfaceFactoryInterface jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

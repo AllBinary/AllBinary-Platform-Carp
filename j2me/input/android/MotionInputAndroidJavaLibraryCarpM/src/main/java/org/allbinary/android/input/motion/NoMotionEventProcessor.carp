@@ -26,7 +26,8 @@
 (defn NoMotionEventProcessor__sset_SINGLETON [v]
   (do
     (ignore (NoMotionEventProcessor__clinit))
-    (set! NoMotionEventProcessor__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NoMotionEventProcessor__sv_SINGLETON v))
     v))
 (register NoMotionEventProcessor__clinit (Fn [] Long) "NoMotionEventProcessor__clinit")
 (defn NoMotionEventProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NoMotionEventProcessor__sinit 1l)
         (ignore (MotionEventProcessor__clinit))
-        (set! NoMotionEventProcessor__sv_SINGLETON (MotionEventProcessor__new_0))
+        (let [jo1 (MotionEventProcessor__new_0)] (when (Long.= jexc 0l) (set! NoMotionEventProcessor__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

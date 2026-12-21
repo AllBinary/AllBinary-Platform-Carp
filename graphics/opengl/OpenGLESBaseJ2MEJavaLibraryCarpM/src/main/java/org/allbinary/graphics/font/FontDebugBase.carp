@@ -13,7 +13,8 @@
 (defn FontDebugBase__sset_instanceBase [v]
   (do
     (ignore (FontDebugBase__clinit))
-    (set! FontDebugBase__sv_instanceBase v)
+    (when (Long.= jexc 0l)
+      (set! FontDebugBase__sv_instanceBase v))
     v))
 (register FontDebugBase__clinit (Fn [] Long) "FontDebugBase__clinit")
 (defn FontDebugBase__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! FontDebugBase__sinit 1l)
         (ignore (Object__clinit))
-        (set! FontDebugBase__sv_instanceBase (FontDebugBase__new_0))
+        (let [jo1 (FontDebugBase__new_0)] (when (Long.= jexc 0l) (set! FontDebugBase__sv_instanceBase jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -82,22 +83,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FontDebugBase__m_debugMetrics_4__pODOO (Fn [Long Long Long Long Long] Long) "FontDebugBase__m_debugMetrics_4__pODOO")
-(defn FontDebugBase__m_debugMetrics_4__pODOO [this p_currentFont p_convertedTextSize p_displayMetrics p_stringBuffer]
+(register FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker (Fn [Long Long Long Long Long] Long) "FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker")
+(defn FontDebugBase__m_debugMetrics_4__pODOO__xFont_float_Any_StringMaker [this p_currentFont p_convertedTextSize p_displayMetrics p_stringBuffer]
   (let-do [l_currentFont 0l l_convertedTextSize 0l l_displayMetrics 0l l_stringBuffer 0l]
     (set! l_currentFont p_currentFont)
     (set! l_convertedTextSize p_convertedTextSize)
     (set! l_displayMetrics p_displayMetrics)
     (set! l_stringBuffer p_stringBuffer)
     0l))
-(register FontDebugBase__m_debugDpi_2__pIO (Fn [Long Long Long] Long) "FontDebugBase__m_debugDpi_2__pIO")
-(defn FontDebugBase__m_debugDpi_2__pIO [this p_densityDpi p_stringBuffer]
+(register FontDebugBase__m_debugDpi_2__pIO__xint_StringMaker (Fn [Long Long Long] Long) "FontDebugBase__m_debugDpi_2__pIO__xint_StringMaker")
+(defn FontDebugBase__m_debugDpi_2__pIO__xint_StringMaker [this p_densityDpi p_stringBuffer]
   (let-do [l_densityDpi 0l l_stringBuffer 0l]
     (set! l_densityDpi p_densityDpi)
     (set! l_stringBuffer p_stringBuffer)
     0l))
-(register FontDebugBase__m_debugDimension_4__pODIO (Fn [Long Long Long Long Long] Long) "FontDebugBase__m_debugDimension_4__pODIO")
-(defn FontDebugBase__m_debugDimension_4__pODIO [this p_currentFont p_convertedTextSize p_longestDimensionTotalPixels p_stringBuffer]
+(register FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker (Fn [Long Long Long Long Long] Long) "FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker")
+(defn FontDebugBase__m_debugDimension_4__pODIO__xFont_float_int_StringMaker [this p_currentFont p_convertedTextSize p_longestDimensionTotalPixels p_stringBuffer]
   (let-do [l_currentFont 0l l_convertedTextSize 0l l_longestDimensionTotalPixels 0l l_stringBuffer 0l]
     (set! l_currentFont p_currentFont)
     (set! l_convertedTextSize p_convertedTextSize)

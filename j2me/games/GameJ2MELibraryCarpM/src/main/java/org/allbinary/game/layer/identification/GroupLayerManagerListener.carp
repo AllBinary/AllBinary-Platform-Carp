@@ -27,7 +27,8 @@
 (defn GroupLayerManagerListener__sset_SINGLETON [v]
   (do
     (ignore (GroupLayerManagerListener__clinit))
-    (set! GroupLayerManagerListener__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! GroupLayerManagerListener__sv_SINGLETON v))
     v))
 (register GroupLayerManagerListener__clinit (Fn [] Long) "GroupLayerManagerListener__clinit")
 (defn GroupLayerManagerListener__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GroupLayerManagerListener__sinit 1l)
         (ignore (LayerManagerEventListener__clinit))
-        (set! GroupLayerManagerListener__sv_SINGLETON (GroupLayerManagerListener__new_0))
+        (let [jo1 (GroupLayerManagerListener__new_0)] (when (Long.= jexc 0l) (set! GroupLayerManagerListener__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -113,7 +114,7 @@
     jret))
 (register GroupLayerManagerListener__m_clear_0 (Fn [Long] Long) "GroupLayerManagerListener__m_clear_0")
 (defn GroupLayerManagerListener__m_clear_0 [this]
-  (let-do [l_groupList 0l l_size 0l l_index 0l jfirst_N71357 false jret 0l jx 0l]
+  (let-do [l_groupList 0l l_size 0l l_index 0l jfirst_N72573 false jret 0l jx 0l]
     (set! l_groupList 0l)
     (set! l_size (jm_size_0 (GroupLayerManagerListener__uget_list this)))
     (when (not (Long.= jexc 0l))
@@ -123,17 +124,17 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- l_size 1l)))
-        (set! jfirst_N71357 true)
+        (set! jfirst_N72573 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71357)
+            (when (not jfirst_N72573)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N71357 false)
+            (set! jfirst_N72573 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_groupList (jr_aget (jgetf_objectArray (GroupLayerManagerListener__uget_list this)) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray (GroupLayerManagerListener__uget_list this)) l_index)] (when (Long.= jexc 0l) (set! l_groupList jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -151,8 +152,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO (Fn [Long Long] Long) "GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO")
-(defn GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO [this p_groupInterfaceCompositeInterface]
+(register GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInterfaceCompositeInterface (Fn [Long Long] Long) "GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInterfaceCompositeInterface")
+(defn GroupLayerManagerListener__m_getGroupSizeFromInterface_1__pO__xGroupInterfaceCompositeInterface [this p_groupInterfaceCompositeInterface]
   (let-do [l_groupInterfaceCompositeInterface 0l l_groupInterfaceArray 0l jret 0l jx 0l]
     (set! l_groupInterfaceCompositeInterface p_groupInterfaceCompositeInterface)
     (set! l_groupInterfaceArray (jm_getGroupInterface_0 l_groupInterfaceCompositeInterface))
@@ -169,8 +170,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_getGroupSize_1__pO (Fn [Long Long] Long) "GroupLayerManagerListener__m_getGroupSize_1__pO")
-(defn GroupLayerManagerListener__m_getGroupSize_1__pO [this p_groupInterface]
+(register GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup (Fn [Long Long] Long) "GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup")
+(defn GroupLayerManagerListener__m_getGroupSize_1__pO__xGroup [this p_groupInterface]
   (let-do [l_groupInterface 0l l_id 0l jret 0l jx 0l]
     (set! l_groupInterface p_groupInterface)
     (set! l_id (jm_getGroupId_0 l_groupInterface))
@@ -187,8 +188,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_getList_1__pO (Fn [Long Long] Long) "GroupLayerManagerListener__m_getList_1__pO")
-(defn GroupLayerManagerListener__m_getList_1__pO [this p_groupInterface]
+(register GroupLayerManagerListener__m_getList_1__pO__xGroup (Fn [Long Long] Long) "GroupLayerManagerListener__m_getList_1__pO__xGroup")
+(defn GroupLayerManagerListener__m_getList_1__pO__xGroup [this p_groupInterface]
   (let-do [l_groupInterface 0l l_id 0l jret 0l jx 0l]
     (set! l_groupInterface p_groupInterface)
     (set! l_id (jm_getGroupId_0 l_groupInterface))
@@ -248,9 +249,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO (Fn [Long Long] Long) "GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO")
-(defn GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO [this p_groupInterface]
-  (let-do [l_groupInterface 0l l_id 0l l_size 0l l_index 0l jfirst_N72390 false l_groupSize 0l jret 0l jx 0l]
+(register GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup (Fn [Long Long] Long) "GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup")
+(defn GroupLayerManagerListener__m_areAllOtherGroupsEmpty_1__pO__xGroup [this p_groupInterface]
+  (let-do [l_groupInterface 0l l_id 0l l_size 0l l_index 0l jfirst_N73606 false l_groupSize 0l jret 0l jx 0l]
     (set! l_groupInterface p_groupInterface)
     (set! l_id (jm_getGroupId_0 l_groupInterface))
     (when (not (Long.= jexc 0l))
@@ -267,12 +268,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- l_size 1l)))
-        (set! jfirst_N72390 true)
+        (set! jfirst_N73606 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72390)
+            (when (not jfirst_N73606)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N72390 false)
+            (set! jfirst_N73606 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -306,9 +307,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_isIdInList_2__pIO (Fn [Long Long Long] Long) "GroupLayerManagerListener__m_isIdInList_2__pIO")
-(defn GroupLayerManagerListener__m_isIdInList_2__pIO [this p_id p_excludeGroupList]
-  (let-do [l_id 0l l_excludeGroupList 0l l_size 0l l_groupInterfaceArray 0l l_groupInterface 0l l_groupId 0l l_index 0l jfirst_N72862 false l_size2 0l l_index2 0l jfirst_N72978 false jret 0l jx 0l]
+(register GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList (Fn [Long Long Long] Long) "GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList")
+(defn GroupLayerManagerListener__m_isIdInList_2__pIO__xint_BasicArrayList [this p_id p_excludeGroupList]
+  (let-do [l_id 0l l_excludeGroupList 0l l_size 0l l_groupInterfaceArray 0l l_groupInterface 0l l_groupId 0l l_index 0l jfirst_N74078 false l_size2 0l l_index2 0l jfirst_N74194 false jret 0l jx 0l]
     (set! l_id p_id)
     (set! l_excludeGroupList p_excludeGroupList)
     (set! l_size (jm_size_0 l_excludeGroupList))
@@ -322,39 +323,39 @@
         (set! l_groupInterface 0l)
         (set! l_groupId 0l)
         (set! l_index (ji (Long.- l_size 1l)))
-        (set! jfirst_N72862 true)
+        (set! jfirst_N74078 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72862)
+            (when (not jfirst_N74078)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N72862 false)
+            (set! jfirst_N74078 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_groupInterfaceArray (jr_aget (jgetf_objectArray l_excludeGroupList) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_excludeGroupList) l_index)] (when (Long.= jexc 0l) (set! l_groupInterfaceArray jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
                 (set! l_size2 (jr_alen l_groupInterfaceArray))
                 (set! l_index2 0l)
-                (set! jfirst_N72978 true)
+                (set! jfirst_N74194 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N72978)
+                    (when (not jfirst_N74194)
                       (set! l_index2 (ji (Long.+ l_index2 1l))))
-                    (set! jfirst_N72978 false)
+                    (set! jfirst_N74194 false)
                     (when (not (jt (jb (Long.< l_index2 l_size2))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_groupInterface (jr_aget l_groupInterfaceArray l_index2))
+                        (let [jo2 (jr_aget l_groupInterfaceArray l_index2)] (when (Long.= jexc 0l) (set! l_groupInterface jo2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_groupId (jm_getGroupId_0 l_groupInterface))
+                        (let [jo3 (jm_getGroupId_0 l_groupInterface)] (when (Long.= jexc 0l) (set! l_groupId jo3)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -381,9 +382,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI (Fn [Long Long Long] Long) "GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI")
-(defn GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI [this p_excludeGroupList p_maxSize]
-  (let-do [l_excludeGroupList 0l l_maxSize 0l l_size 0l l_index 0l jfirst_N73379 false l_groupSize 0l jret 0l jx 0l]
+(register GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int (Fn [Long Long Long] Long) "GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int")
+(defn GroupLayerManagerListener__m_areAllOtherGroupsLessThan_2__pOI__xBasicArrayList_int [this p_excludeGroupList p_maxSize]
+  (let-do [l_excludeGroupList 0l l_maxSize 0l l_size 0l l_index 0l jfirst_N74595 false l_groupSize 0l jret 0l jx 0l]
     (set! l_excludeGroupList p_excludeGroupList)
     (set! l_maxSize p_maxSize)
     (set! l_size (jm_size_0 (GroupLayerManagerListener__uget_list this)))
@@ -394,16 +395,16 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- l_size 1l)))
-        (set! jfirst_N73379 true)
+        (set! jfirst_N74595 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73379)
+            (when (not jfirst_N74595)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N73379 false)
+            (set! jfirst_N74595 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
-              (when (jt (jnot (jm_isIdInList_2__hIO this l_index l_excludeGroupList)))
+              (when (jt (jnot (jm_isIdInList_2__hIO__xint_BasicArrayList this l_index l_excludeGroupList)))
                 (do
                   (set! l_groupSize (jm_getGroupSizeById_1__hI this l_index))
                   (when (not (Long.= jexc 0l))
@@ -432,9 +433,9 @@
 (defn GroupLayerManagerListener__m_init_1__pI [this p_total]
   (let-do [l_total 0l jret 0l jx 0l]
     (set! l_total p_total)
-    (while (and (Long.= jx 0l) (jt (jb (not (Long.> (jm_size_0 (GroupLayerManagerListener__uget_list this)) (ji (Long.+ l_total 1l)))))))
+    (while (and (Long.= jx 0l) (jt (jb (not (Long.> (jm_size_0 (GroupLayerManagerListener__uget_list this)) (ji (Long.+ l_total 1l)))))) (Long.= jexc 0l))
       (do
-        (ignore (jm_add_1__hO (GroupLayerManagerListener__uget_list this) (BasicArrayListD__new_0)))
+        (ignore (jm_add_1__hO__xBasicArrayListD (GroupLayerManagerListener__uget_list this) (BasicArrayListD__new_0)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -447,8 +448,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_onEvent_1__pO (Fn [Long Long] Long) "GroupLayerManagerListener__m_onEvent_1__pO")
-(defn GroupLayerManagerListener__m_onEvent_1__pO [this p_eventObject]
+(register GroupLayerManagerListener__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "GroupLayerManagerListener__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn GroupLayerManagerListener__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -461,9 +462,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO (Fn [Long Long] Long) "GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO")
-(defn GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO [this p_layerManagerEvent]
-  (let-do [l_layerManagerEvent 0l l_layerInterface 0l l_groupInterfaceArray 0l l_size 0l l_id 0l l_groupList 0l l_index 0l jfirst_N74131 false jret 0l jx 0l]
+(register GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent (Fn [Long Long] Long) "GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent")
+(defn GroupLayerManagerListener__m_onCreateLayerManagerEvent_1__pO__xLayerManagerEvent [this p_layerManagerEvent]
+  (let-do [l_layerManagerEvent 0l l_layerInterface 0l l_groupInterfaceArray 0l l_size 0l l_id 0l l_groupList 0l l_index 0l jfirst_N75347 false jret 0l jx 0l]
     (set! l_layerManagerEvent p_layerManagerEvent)
     (set! l_layerInterface (jm_getLayerInterface_0 l_layerManagerEvent))
     (when (not (Long.= jexc 0l))
@@ -483,22 +484,22 @@
         (set! l_id 0l)
         (set! l_groupList 0l)
         (set! l_index 0l)
-        (set! jfirst_N74131 true)
+        (set! jfirst_N75347 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74131)
+            (when (not jfirst_N75347)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74131 false)
+            (set! jfirst_N75347 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_id (jm_getGroupId_0 (jr_aget l_groupInterfaceArray l_index)))
+                (let [jo1 (jm_getGroupId_0 (jr_aget l_groupInterfaceArray l_index))] (when (Long.= jexc 0l) (set! l_id jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_groupList (jr_aget (jgetf_objectArray (GroupLayerManagerListener__uget_list this)) l_id))
+                (let [jo2 (jr_aget (jgetf_objectArray (GroupLayerManagerListener__uget_list this)) l_id)] (when (Long.= jexc 0l) (set! l_groupList jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -508,9 +509,9 @@
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))
             (when (Long.= jx 0l)
-              (if (jt (jnot (jm_contains_1__hO l_groupList l_layerInterface)))
+              (if (jt (jnot (jm_contains_1__hO__xAllBinaryLayer l_groupList l_layerInterface)))
                 (do
-                  (ignore (jm_add_1__hO l_groupList l_layerInterface))
+                  (ignore (jm_add_1__hO__xAllBinaryLayer l_groupList l_layerInterface))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 ()))))
@@ -524,9 +525,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO (Fn [Long Long] Long) "GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO")
-(defn GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO [this p_layerManagerEvent]
-  (let-do [l_layerManagerEvent 0l l_layerInterface 0l l_groupInterfaceArray 0l l_size 0l l_id 0l l_groupList 0l l_index 0l jfirst_N74796 false jret 0l jx 0l]
+(register GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent (Fn [Long Long] Long) "GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent")
+(defn GroupLayerManagerListener__m_onDeleteLayerManagerEvent_1__pO__xLayerManagerEvent [this p_layerManagerEvent]
+  (let-do [l_layerManagerEvent 0l l_layerInterface 0l l_groupInterfaceArray 0l l_size 0l l_id 0l l_groupList 0l l_index 0l jfirst_N76012 false jret 0l jx 0l]
     (set! l_layerManagerEvent p_layerManagerEvent)
     (set! l_layerInterface (jm_getLayerInterface_0 l_layerManagerEvent))
     (when (not (Long.= jexc 0l))
@@ -546,27 +547,27 @@
         (set! l_id 0l)
         (set! l_groupList 0l)
         (set! l_index 0l)
-        (set! jfirst_N74796 true)
+        (set! jfirst_N76012 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74796)
+            (when (not jfirst_N76012)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74796 false)
+            (set! jfirst_N76012 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_id (jm_getGroupId_0 (jr_aget l_groupInterfaceArray l_index)))
+                (let [jo1 (jm_getGroupId_0 (jr_aget l_groupInterfaceArray l_index))] (when (Long.= jexc 0l) (set! l_id jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_groupList (jr_aget (jgetf_objectArray (GroupLayerManagerListener__uget_list this)) l_id))
+                (let [jo2 (jr_aget (jgetf_objectArray (GroupLayerManagerListener__uget_list this)) l_id)] (when (Long.= jexc 0l) (set! l_groupList jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_remove_1__hO l_groupList l_layerInterface))
+                (ignore (jm_remove_1__hO__xAllBinaryLayer l_groupList l_layerInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -581,7 +582,7 @@
     jret))
 (register GroupLayerManagerListener__m_log_0 (Fn [Long] Long) "GroupLayerManagerListener__m_log_0")
 (defn GroupLayerManagerListener__m_log_0 [this]
-  (let-do [l_stringBuffer 0l l_GROUP 0l l_SPACE 0l l_TOTAL_LABEL 0l l_size 0l l_index 0l jfirst_N75334 false l_groupList 0l jret 0l jx 0l]
+  (let-do [l_stringBuffer 0l l_GROUP 0l l_SPACE 0l l_TOTAL_LABEL 0l l_size 0l l_index 0l jfirst_N76550 false l_groupList 0l jret 0l jx 0l]
     (set! l_stringBuffer (StringMaker__new_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -612,12 +613,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- l_size 1l)))
-        (set! jfirst_N75334 true)
+        (set! jfirst_N76550 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N75334)
+            (when (not jfirst_N76550)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N75334 false)
+            (set! jfirst_N76550 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

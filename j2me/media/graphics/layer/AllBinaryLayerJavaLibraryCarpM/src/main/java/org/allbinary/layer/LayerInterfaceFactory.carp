@@ -27,7 +27,8 @@
 (defn LayerInterfaceFactory__sset_SINGLETON [v]
   (do
     (ignore (LayerInterfaceFactory__clinit))
-    (set! LayerInterfaceFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! LayerInterfaceFactory__sv_SINGLETON v))
     v))
 (register LayerInterfaceFactory__clinit (Fn [] Long) "LayerInterfaceFactory__clinit")
 (defn LayerInterfaceFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LayerInterfaceFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LayerInterfaceFactory__sv_SINGLETON (LayerInterfaceFactory__new_0))
+        (let [jo1 (LayerInterfaceFactory__new_0)] (when (Long.= jexc 0l) (set! LayerInterfaceFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -123,8 +124,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register LayerInterfaceFactory__m_getNexInstance_4__pOIII (Fn [Long Long Long Long Long] Long) "LayerInterfaceFactory__m_getNexInstance_4__pOIII")
-(defn LayerInterfaceFactory__m_getNexInstance_4__pOIII [this p_hashtable p_x p_y p_z]
+(register LayerInterfaceFactory__m_getNexInstance_4__pOIII__xABHashtable_int_int_int (Fn [Long Long Long Long Long] Long) "LayerInterfaceFactory__m_getNexInstance_4__pOIII__xABHashtable_int_int_int")
+(defn LayerInterfaceFactory__m_getNexInstance_4__pOIII__xABHashtable_int_int_int [this p_hashtable p_x p_y p_z]
   (let-do [l_hashtable 0l l_x 0l l_y 0l l_z 0l l_commonStrings 0l l_typeInteger 0l l_layerInterfaceFactoryInterface 0l jret 0l jx 0l]
     (set! l_hashtable p_hashtable)
     (set! l_x p_x)
@@ -137,14 +138,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_putF_3__hSOS (LayerInterfaceFactory__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (LayerInterfaceFactory__uget_HASHTABLE_LABEL this)) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_hashtable))) this (jgetf_GET_INSTANCE l_commonStrings)))
+        (ignore (jm_putF_3__hSOS (LayerInterfaceFactory__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (LayerInterfaceFactory__uget_HASHTABLE_LABEL this)) (jm_toString_1__hO__xABHashtable (StringUtil__s_getInstance_0) l_hashtable))) this (jgetf_GET_INSTANCE l_commonStrings)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_typeInteger (jm_get_1__hO l_hashtable (Layer__sget_ID)))
+        (set! l_typeInteger (jm_get_1__hO__xAny l_hashtable (Layer__sget_ID)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -158,18 +159,18 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_getNextInstance_4__hOIII l_layerInterfaceFactoryInterface l_hashtable l_x l_y l_z))
+        (set! jret (jm_getNextInstance_4__hOIII__xABHashtable_int_int_int l_layerInterfaceFactoryInterface l_hashtable l_x l_y l_z))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register LayerInterfaceFactory__m_add_1__pO (Fn [Long Long] Long) "LayerInterfaceFactory__m_add_1__pO")
-(defn LayerInterfaceFactory__m_add_1__pO [this p_layerInterfaceFactoryInterface]
+(register LayerInterfaceFactory__m_add_1__pO__xLayerInterfaceFactoryInterface (Fn [Long Long] Long) "LayerInterfaceFactory__m_add_1__pO__xLayerInterfaceFactoryInterface")
+(defn LayerInterfaceFactory__m_add_1__pO__xLayerInterfaceFactoryInterface [this p_layerInterfaceFactoryInterface]
   (let-do [l_layerInterfaceFactoryInterface 0l jret 0l jx 0l]
     (set! l_layerInterfaceFactoryInterface p_layerInterfaceFactoryInterface)
-    (ignore (jm_add_1__hO (LayerInterfaceFactory__uget_list this) l_layerInterfaceFactoryInterface))
+    (ignore (jm_add_1__hO__xLayerInterfaceFactoryInterface (LayerInterfaceFactory__uget_list this) l_layerInterfaceFactoryInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

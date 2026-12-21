@@ -27,7 +27,8 @@
 (defn DirectionFactory__sset_instance [v]
   (do
     (ignore (DirectionFactory__clinit))
-    (set! DirectionFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DirectionFactory__sv_instance v))
     v))
 (register DirectionFactory__clinit (Fn [] Long) "DirectionFactory__clinit")
 (defn DirectionFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! DirectionFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! DirectionFactory__sv_instance (DirectionFactory__new_0))
+        (let [jo1 (DirectionFactory__new_0)] (when (Long.= jexc 0l) (set! DirectionFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

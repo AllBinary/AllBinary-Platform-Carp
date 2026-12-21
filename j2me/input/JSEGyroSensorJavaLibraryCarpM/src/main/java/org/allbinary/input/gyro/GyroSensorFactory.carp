@@ -26,7 +26,8 @@
 (defn GyroSensorFactory__sset_allBinaryGyroSensor [v]
   (do
     (ignore (GyroSensorFactory__clinit))
-    (set! GyroSensorFactory__sv_allBinaryGyroSensor v)
+    (when (Long.= jexc 0l)
+      (set! GyroSensorFactory__sv_allBinaryGyroSensor v))
     v))
 (register GyroSensorFactory__clinit (Fn [] Long) "GyroSensorFactory__clinit")
 (defn GyroSensorFactory__clinit []

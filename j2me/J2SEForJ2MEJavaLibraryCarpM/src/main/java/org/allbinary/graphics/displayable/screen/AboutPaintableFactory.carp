@@ -27,7 +27,8 @@
 (defn AboutPaintableFactory__sset_instance [v]
   (do
     (ignore (AboutPaintableFactory__clinit))
-    (set! AboutPaintableFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AboutPaintableFactory__sv_instance v))
     v))
 (register AboutPaintableFactory__clinit (Fn [] Long) "AboutPaintableFactory__clinit")
 (defn AboutPaintableFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AboutPaintableFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AboutPaintableFactory__sv_instance (AboutPaintableFactory__new_0))
+        (let [jo1 (AboutPaintableFactory__new_0)] (when (Long.= jexc 0l) (set! AboutPaintableFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -98,7 +99,7 @@
           (ignore (jr_aput ja2 0l (jr_str "Developed By:")))
           (ignore (jr_aput ja2 1l (jr_str "Travis Berthelot")))
           ja2))
-        (ignore (AboutPaintableFactory__uset_paintableArray this (jm_getPaintableArrayInstance_0 (AboutPaintable__s_getInstance_2__hAA l_INFO l_DEVELOPERS))))
+        (ignore (AboutPaintableFactory__uset_paintableArray this (jm_getPaintableArrayInstance_0 (AboutPaintable__s_getInstance_2__hAA__xStringA_StringA l_INFO l_DEVELOPERS))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

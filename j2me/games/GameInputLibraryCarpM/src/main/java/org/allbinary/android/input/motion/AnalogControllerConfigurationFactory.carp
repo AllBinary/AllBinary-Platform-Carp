@@ -27,7 +27,8 @@
 (defn AnalogControllerConfigurationFactory__sset_instance [v]
   (do
     (ignore (AnalogControllerConfigurationFactory__clinit))
-    (set! AnalogControllerConfigurationFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AnalogControllerConfigurationFactory__sv_instance v))
     v))
 (register AnalogControllerConfigurationFactory__clinit (Fn [] Long) "AnalogControllerConfigurationFactory__clinit")
 (defn AnalogControllerConfigurationFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AnalogControllerConfigurationFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AnalogControllerConfigurationFactory__sv_instance (AnalogControllerConfigurationFactory__new_0))
+        (let [jo1 (AnalogControllerConfigurationFactory__new_0)] (when (Long.= jexc 0l) (set! AnalogControllerConfigurationFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

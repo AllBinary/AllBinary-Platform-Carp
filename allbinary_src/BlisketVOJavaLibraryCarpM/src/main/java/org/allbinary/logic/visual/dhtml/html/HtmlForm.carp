@@ -144,11 +144,11 @@
   (do
     (ignore (HtmlForm__uset_method this (HtmlForm__uget_GET this)))
     0l))
-(register HtmlForm__m_addInput_1__pO (Fn [Long Long] Long) "HtmlForm__m_addInput_1__pO")
-(defn HtmlForm__m_addInput_1__pO [this p_htmlInput]
+(register HtmlForm__m_addInput_1__pO__xHtmlInput (Fn [Long Long] Long) "HtmlForm__m_addInput_1__pO__xHtmlInput")
+(defn HtmlForm__m_addInput_1__pO__xHtmlInput [this p_htmlInput]
   (let-do [l_htmlInput 0l jret 0l jx 0l]
     (set! l_htmlInput p_htmlInput)
-    (ignore (jm_add_1__hO (HtmlForm__uget_inputs this) l_htmlInput))
+    (ignore (jm_add_1__hO__xHtmlInput (HtmlForm__uget_inputs this) l_htmlInput))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -158,11 +158,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HtmlForm__m_addTable_1__pO (Fn [Long Long] Long) "HtmlForm__m_addTable_1__pO")
-(defn HtmlForm__m_addTable_1__pO [this p_htmlTable]
+(register HtmlForm__m_addTable_1__pO__xHtmlTable (Fn [Long Long] Long) "HtmlForm__m_addTable_1__pO__xHtmlTable")
+(defn HtmlForm__m_addTable_1__pO__xHtmlTable [this p_htmlTable]
   (let-do [l_htmlTable 0l jret 0l jx 0l]
     (set! l_htmlTable p_htmlTable)
-    (ignore (jm_add_1__hO (HtmlForm__uget_inputs this) l_htmlTable))
+    (ignore (jm_add_1__hO__xHtmlTable (HtmlForm__uget_inputs this) l_htmlTable))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -174,7 +174,7 @@
     jret))
 (register HtmlForm__m_toString_0 (Fn [Long] Long) "HtmlForm__m_toString_0")
 (defn HtmlForm__m_toString_0 [this]
-  (let-do [l_stringUtil 0l l_result 0l l_inputArray 0l l_inputSize 0l l_i 0l jfirst_N69034 false jret 0l jx 0l]
+  (let-do [l_stringUtil 0l l_result 0l l_inputArray 0l l_inputSize 0l l_i 0l jfirst_N69187 false jret 0l jx 0l]
     (set! l_stringUtil (StringUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -191,26 +191,26 @@
     (when (Long.= jx 0l)
       (do
         (set! l_inputSize (jr_alen l_inputArray))
-        (set! l_result (HtmlForm__uget_FORMBEGIN this))
-        (set! l_result (jr_concat l_result (HtmlForm__uget_METHOD this)))
-        (set! l_result (jr_concat l_result (HtmlForm__uget_method this)))
+        (let [jo1 (HtmlForm__uget_FORMBEGIN this)] (when (Long.= jexc 0l) (set! l_result jo1)))
+        (let [jo2 (jr_concat l_result (HtmlForm__uget_METHOD this))] (when (Long.= jexc 0l) (set! l_result jo2)))
+        (let [jo3 (jr_concat l_result (HtmlForm__uget_method this))] (when (Long.= jexc 0l) (set! l_result jo3)))
         (set! l_result (jr_concat l_result (jr_str "\" ")))
-        (set! l_result (jr_concat l_result (HtmlForm__uget_ACTION this)))
-        (set! l_result (jr_concat l_result (HtmlForm__uget_action this)))
+        (let [jo4 (jr_concat l_result (HtmlForm__uget_ACTION this))] (when (Long.= jexc 0l) (set! l_result jo4)))
+        (let [jo5 (jr_concat l_result (HtmlForm__uget_action this))] (when (Long.= jexc 0l) (set! l_result jo5)))
         (set! l_result (jr_concat l_result (jr_str "\" ")))
-        (set! l_result (jr_concat l_result (HtmlForm__uget_END this)))
+        (let [jo6 (jr_concat l_result (HtmlForm__uget_END this))] (when (Long.= jexc 0l) (set! l_result jo6)))
         (set! l_i 0l)
-        (set! jfirst_N69034 true)
+        (set! jfirst_N69187 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69034)
+            (when (not jfirst_N69187)
               (set! l_i (ji (Long.+ l_i 1l))))
-            (set! jfirst_N69034 false)
+            (set! jfirst_N69187 false)
             (when (not (jt (jb (Long.< l_i l_inputSize))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_result (jr_concat l_result (jm_toString_0 (jr_aget l_inputArray l_i))))
+                (let [jo7 (jr_concat l_result (jm_toString_0 (jr_aget l_inputArray l_i)))] (when (Long.= jexc 0l) (set! l_result jo7)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -222,7 +222,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_result (jr_concat l_result (HtmlForm__uget_FORMEND this)))
+        (let [jo8 (jr_concat l_result (HtmlForm__uget_FORMEND this))] (when (Long.= jexc 0l) (set! l_result jo8)))
         (set! jret l_result)
         (set! jx 1l)))
     (when (Long.= jx 0l)

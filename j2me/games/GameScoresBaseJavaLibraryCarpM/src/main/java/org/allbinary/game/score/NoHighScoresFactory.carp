@@ -27,7 +27,8 @@
 (defn NoHighScoresFactory__sset_instance [v]
   (do
     (ignore (NoHighScoresFactory__clinit))
-    (set! NoHighScoresFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NoHighScoresFactory__sv_instance v))
     v))
 (register NoHighScoresFactory__clinit (Fn [] Long) "NoHighScoresFactory__clinit")
 (defn NoHighScoresFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! NoHighScoresFactory__sinit 1l)
         (ignore (HighScoresBase__clinit))
-        (set! NoHighScoresFactory__sv_instance (NoHighScoresFactory__new_0))
+        (let [jo1 (NoHighScoresFactory__new_0)] (when (Long.= jexc 0l) (set! NoHighScoresFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,8 +105,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register NoHighScoresFactory__m_fetchHighScores_2__pOO (Fn [Long Long Long] Long) "NoHighScoresFactory__m_fetchHighScores_2__pOO")
-(defn NoHighScoresFactory__m_fetchHighScores_2__pOO [this p_gameInfo p_highScoresResultsListener]
+(register NoHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener (Fn [Long Long Long] Long) "NoHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener")
+(defn NoHighScoresFactory__m_fetchHighScores_2__pOO__xGameInfo_HighScoresResultsListener [this p_gameInfo p_highScoresResultsListener]
   (let-do [l_gameInfo 0l l_highScoresResultsListener 0l jret 0l jx 0l]
     (set! l_gameInfo p_gameInfo)
     (set! l_highScoresResultsListener p_highScoresResultsListener)

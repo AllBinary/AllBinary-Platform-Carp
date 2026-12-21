@@ -73,7 +73,7 @@
             (when (not jfirst_N67749)
               (set! l_i (ji (Long.+ l_i 1l))))
             (set! jfirst_N67749 false)
-            (when (not (jt (jb (Long.< l_i (jm_length_0 l_d)))))
+            (when (not (and (jt (jb (Long.< l_i (jm_length_0 l_d)))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -135,7 +135,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_toArrayType_1__hA l_tokens l_res))
+        (ignore (jm_toArrayType_1__hA__xStringA l_tokens l_res))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -185,7 +185,7 @@
         (set! l_startX 0l)
         (set! l_startY 0l)
         (set! l_idx 0l)
-        (while (and (Long.= jx 0l) (jt (jb (Long.< l_idx (jr_alen l_tokens)))))
+        (while (and (Long.= jx 0l) (jt (jb (Long.< l_idx (jr_alen l_tokens)))) (Long.= jexc 0l))
           (do
             (set! l_tok (jr_aget l_tokens (let [jo2 l_idx] (do (set! l_idx (ji (Long.+ jo2 1l))) jo2))))
             (when (not (Long.= jexc 0l))
@@ -323,7 +323,7 @@
                                 (set! l_y2 (ji (Long.+ l_y2 l_curY)))
                                 (set! l_x3 (ji (Long.+ l_x3 l_curX)))
                                 (set! l_y3 (ji (Long.+ l_y3 l_curY)))))
-                            (ignore (jm_flattenCubicBezier_12__hIIIIIIIIAAAI (PGUtil__s_getInstance_0) l_curX l_curY l_x1 l_y1 l_x2 l_y2 l_x3 l_y3 l_outX l_outY l_count l_maxPoints))
+                            (ignore (jm_flattenCubicBezier_12__hIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int (PGUtil__s_getInstance_0) l_curX l_curY l_x1 l_y1 l_x2 l_y2 l_x3 l_y3 l_outX l_outY l_count l_maxPoints))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))))
                         (when (Long.= jx 0l)
@@ -349,7 +349,7 @@
                                 (set! jx 2l)))))))))))
             (when (Long.= jx 0l)
               (do
-                (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (Long.< l_idx (jr_alen l_tokens)))) (jt (jnot (PathParser__s_isCommand_1__hS (jr_aget l_tokens l_idx))))))))
+                (while (and (Long.= jx 0l) (jt (jb (and (jt (jb (Long.< l_idx (jr_alen l_tokens)))) (jt (jnot (PathParser__s_isCommand_1__hS (jr_aget l_tokens l_idx))))))) (Long.= jexc 0l))
                   (if (jt (jb (or (jt (jb (or (jt (jb (or (jt (jb (Long.= l_cmd 77l))) (jt (jb (Long.= l_cmd 109l)))))) (jt (jb (Long.= l_cmd 76l)))))) (jt (jb (Long.= l_cmd 108l))))))
                     (do
                       (set! l_x (jm_toFixed_1__hD l_fixedPoint (Double__s_parseDouble_1__hS (jr_aget l_tokens (let [jo14 l_idx] (do (set! l_idx (ji (Long.+ jo14 1l))) jo14))))))

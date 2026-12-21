@@ -26,7 +26,8 @@
 (defn NoSound__sset_instance [v]
   (do
     (ignore (NoSound__clinit))
-    (set! NoSound__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NoSound__sv_instance v))
     v))
 (register NoSound__clinit (Fn [] Long) "NoSound__clinit")
 (defn NoSound__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NoSound__sinit 1l)
         (ignore (Sound__clinit))
-        (set! NoSound__sv_instance (NoSound__new_0))
+        (let [jo1 (NoSound__new_0)] (when (Long.= jexc 0l) (set! NoSound__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

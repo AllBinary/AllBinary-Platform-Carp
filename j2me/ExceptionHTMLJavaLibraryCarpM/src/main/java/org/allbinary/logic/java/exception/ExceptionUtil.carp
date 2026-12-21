@@ -27,7 +27,8 @@
 (defn ExceptionUtil__sset_instance [v]
   (do
     (ignore (ExceptionUtil__clinit))
-    (set! ExceptionUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ExceptionUtil__sv_instance v))
     v))
 (def ExceptionUtil__sv_PRETEND_EXCEPTION 0l)
 (register ExceptionUtil__sget_PRETEND_EXCEPTION (Fn [] Long) "ExceptionUtil__sget_PRETEND_EXCEPTION")
@@ -39,7 +40,8 @@
 (defn ExceptionUtil__sset_PRETEND_EXCEPTION [v]
   (do
     (ignore (ExceptionUtil__clinit))
-    (set! ExceptionUtil__sv_PRETEND_EXCEPTION v)
+    (when (Long.= jexc 0l)
+      (set! ExceptionUtil__sv_PRETEND_EXCEPTION v))
     v))
 (register ExceptionUtil__clinit (Fn [] Long) "ExceptionUtil__clinit")
 (defn ExceptionUtil__clinit []
@@ -52,8 +54,8 @@
       (do
         (set! ExceptionUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ExceptionUtil__sv_instance (ExceptionUtil__new_0))
-        (set! ExceptionUtil__sv_PRETEND_EXCEPTION (Exception__new_1 (jr_str "Not Really An Exception")))
+        (let [jo1 (ExceptionUtil__new_0)] (when (Long.= jexc 0l) (set! ExceptionUtil__sv_instance jo1)))
+        (let [jo2 (Exception__new_1 (jr_str "Not Really An Exception"))] (when (Long.= jexc 0l) (set! ExceptionUtil__sv_PRETEND_EXCEPTION jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +112,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ExceptionUtil__m_getStackTrace_1__pO (Fn [Long Long] Long) "ExceptionUtil__m_getStackTrace_1__pO")
-(defn ExceptionUtil__m_getStackTrace_1__pO [this p_e]
+(register ExceptionUtil__m_getStackTrace_1__pO__xThrowable (Fn [Long Long] Long) "ExceptionUtil__m_getStackTrace_1__pO__xThrowable")
+(defn ExceptionUtil__m_getStackTrace_1__pO__xThrowable [this p_e]
   (let-do [l_e 0l jret 0l jx 0l]
     (set! l_e p_e)
     (ignore (jm_printStackTrace_0 l_e))

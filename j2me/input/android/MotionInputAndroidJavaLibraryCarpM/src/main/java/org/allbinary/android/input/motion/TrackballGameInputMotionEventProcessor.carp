@@ -27,7 +27,8 @@
 (defn TrackballGameInputMotionEventProcessor__sset_PROCESSOR [v]
   (do
     (ignore (TrackballGameInputMotionEventProcessor__clinit))
-    (set! TrackballGameInputMotionEventProcessor__sv_PROCESSOR v)
+    (when (Long.= jexc 0l)
+      (set! TrackballGameInputMotionEventProcessor__sv_PROCESSOR v))
     v))
 (register TrackballGameInputMotionEventProcessor__clinit (Fn [] Long) "TrackballGameInputMotionEventProcessor__clinit")
 (defn TrackballGameInputMotionEventProcessor__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TrackballGameInputMotionEventProcessor__sinit 1l)
         (ignore (MotionEventProcessor__clinit))
-        (set! TrackballGameInputMotionEventProcessor__sv_PROCESSOR (TrackballGameInputMotionEventProcessor__new_0))
+        (let [jo1 (TrackballGameInputMotionEventProcessor__new_0)] (when (Long.= jexc 0l) (set! TrackballGameInputMotionEventProcessor__sv_PROCESSOR jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,8 +112,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TrackballGameInputMotionEventProcessor__m_process_1__pO (Fn [Long Long] Long) "TrackballGameInputMotionEventProcessor__m_process_1__pO")
-(defn TrackballGameInputMotionEventProcessor__m_process_1__pO [this p_motionEvent]
+(register TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent (Fn [Long Long] Long) "TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent")
+(defn TrackballGameInputMotionEventProcessor__m_process_1__pO__xMotionEvent [this p_motionEvent]
   (let-do [l_motionEvent 0l l_x 0l l_y 0l l_e 0l jret 0l jx 0l]
     (set! l_motionEvent p_motionEvent)
     (while (Long.= jx 0l)

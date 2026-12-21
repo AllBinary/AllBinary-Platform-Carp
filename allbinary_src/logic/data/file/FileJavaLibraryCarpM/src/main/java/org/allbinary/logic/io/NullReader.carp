@@ -26,7 +26,8 @@
 (defn NullReader__sset_NULL_READER [v]
   (do
     (ignore (NullReader__clinit))
-    (set! NullReader__sv_NULL_READER v)
+    (when (Long.= jexc 0l)
+      (set! NullReader__sv_NULL_READER v))
     v))
 (register NullReader__clinit (Fn [] Long) "NullReader__clinit")
 (defn NullReader__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullReader__sinit 1l)
         (ignore (Reader__clinit))
-        (set! NullReader__sv_NULL_READER (NullReader__new_0))
+        (let [jo1 (NullReader__new_0)] (when (Long.= jexc 0l) (set! NullReader__sv_NULL_READER jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -84,8 +85,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register NullReader__m_read_3__pAII (Fn [Long Long Long Long] Long) "NullReader__m_read_3__pAII")
-(defn NullReader__m_read_3__pAII [this p_cbuf p_off p_len]
+(register NullReader__m_read_3__pAII__xcharA_int_int (Fn [Long Long Long Long] Long) "NullReader__m_read_3__pAII__xcharA_int_int")
+(defn NullReader__m_read_3__pAII__xcharA_int_int [this p_cbuf p_off p_len]
   (let-do [l_cbuf 0l l_off 0l l_len 0l jret 0l jx 0l]
     (set! l_cbuf p_cbuf)
     (set! l_off p_off)

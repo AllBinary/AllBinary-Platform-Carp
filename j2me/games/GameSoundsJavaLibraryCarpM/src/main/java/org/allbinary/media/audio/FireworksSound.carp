@@ -26,7 +26,8 @@
 (defn FireworksSound__sset_soundInterface [v]
   (do
     (ignore (FireworksSound__clinit))
-    (set! FireworksSound__sv_soundInterface v)
+    (when (Long.= jexc 0l)
+      (set! FireworksSound__sv_soundInterface v))
     v))
 (register FireworksSound__clinit (Fn [] Long) "FireworksSound__clinit")
 (defn FireworksSound__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! FireworksSound__sinit 1l)
         (ignore (CompositeSound__clinit))
-        (set! FireworksSound__sv_soundInterface (FireworksSound__new_0))
+        (let [jo1 (FireworksSound__new_0)] (when (Long.= jexc 0l) (set! FireworksSound__sv_soundInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

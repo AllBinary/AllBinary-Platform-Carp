@@ -27,7 +27,8 @@
 (defn LogTableEntityFactory__sset_instance [v]
   (do
     (ignore (LogTableEntityFactory__clinit))
-    (set! LogTableEntityFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LogTableEntityFactory__sv_instance v))
     v))
 (register LogTableEntityFactory__clinit (Fn [] Long) "LogTableEntityFactory__clinit")
 (defn LogTableEntityFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LogTableEntityFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LogTableEntityFactory__sv_instance (LogTableEntityFactory__new_0))
+        (let [jo1 (LogTableEntityFactory__new_0)] (when (Long.= jexc 0l) (set! LogTableEntityFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

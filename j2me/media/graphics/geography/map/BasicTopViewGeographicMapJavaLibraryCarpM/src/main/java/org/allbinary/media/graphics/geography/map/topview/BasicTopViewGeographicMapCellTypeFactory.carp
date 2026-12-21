@@ -36,7 +36,7 @@
   0l)
 (register BasicTopViewGeographicMapCellTypeFactory__init_2 (Fn [Long Long Long] Long) "BasicTopViewGeographicMapCellTypeFactory__init_2")
 (defn BasicTopViewGeographicMapCellTypeFactory__init_2 [this p_tileTypeToTileIdsMap p_maxTileId]
-  (let-do [l_tileTypeToTileIdsMap 0l l_maxTileId 0l l_commonStrings 0l l_basicTopViewGeographicMapStrings 0l l_geographicMapCellTypeFactory 0l l_geographicMapCellTypeArray 0l l_type 0l l_BLOCK_CELL_TYPE 0l l_OFF_MAP_CELL_TYPE 0l l_FLOOR_CELL_TYPE 0l l_DOOR_CELL_TYPE 0l l_STAIRS_UP_CELL_TYPE 0l l_STAIRS_DOWN_CELL_TYPE 0l l_OTHER_CELL_TYPE 0l l_keyArray 0l l_size 0l l_idsWithTypeList 0l l_key 0l l_basicPlatormGeographicMapCellType 0l l_index 0l jfirst_N69310 false jret 0l jx 0l]
+  (let-do [l_tileTypeToTileIdsMap 0l l_maxTileId 0l l_commonStrings 0l l_basicTopViewGeographicMapStrings 0l l_geographicMapCellTypeFactory 0l l_geographicMapCellTypeArray 0l l_type 0l l_BLOCK_CELL_TYPE 0l l_OFF_MAP_CELL_TYPE 0l l_FLOOR_CELL_TYPE 0l l_DOOR_CELL_TYPE 0l l_STAIRS_UP_CELL_TYPE 0l l_STAIRS_DOWN_CELL_TYPE 0l l_OTHER_CELL_TYPE 0l l_keyArray 0l l_size 0l l_idsWithTypeList 0l l_key 0l l_basicPlatormGeographicMapCellType 0l l_index 0l jfirst_N69353 false jret 0l jx 0l]
     (set! l_tileTypeToTileIdsMap p_tileTypeToTileIdsMap)
     (set! l_maxTileId p_maxTileId)
     (ignore (GeographicMapCellTypeFactory__init_0 this))
@@ -107,7 +107,7 @@
         (set! l_STAIRS_UP_CELL_TYPE l_BLOCK_CELL_TYPE)
         (set! l_STAIRS_DOWN_CELL_TYPE l_BLOCK_CELL_TYPE)
         (set! l_OTHER_CELL_TYPE l_BLOCK_CELL_TYPE)
-        (set! l_keyArray (jm_getKeysAsArray_1__hO (HashtableUtil__s_getInstance_0) l_tileTypeToTileIdsMap))
+        (set! l_keyArray (jm_getKeysAsArray_1__hO__xABHashtable (HashtableUtil__s_getInstance_0) l_tileTypeToTileIdsMap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -119,70 +119,70 @@
         (set! l_key 0l)
         (set! l_basicPlatormGeographicMapCellType 0l)
         (set! l_index 0l)
-        (set! jfirst_N69310 true)
+        (set! jfirst_N69353 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69310)
+            (when (not jfirst_N69353)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69310 false)
+            (set! jfirst_N69353 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_key (jr_aget l_keyArray l_index))
+                (let [jo1 (jr_aget l_keyArray l_index)] (when (Long.= jexc 0l) (set! l_key jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_idsWithTypeList (jm_get_1__hS l_tileTypeToTileIdsMap l_key))
+                (let [jo2 (jm_get_1__hS l_tileTypeToTileIdsMap l_key)] (when (Long.= jexc 0l) (set! l_idsWithTypeList jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (if (jt (jm_equals_1__hS l_key (jgetf_WALL l_basicTopViewGeographicMapStrings)))
                 (do
-                  (set! l_basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType__new_3 (jgetf_WALL l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1000l))
+                  (let [jo3 (BasicTopViewGeographicMapCellType__new_3 (jgetf_WALL l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1000l)] (when (Long.= jexc 0l) (set! l_basicPlatormGeographicMapCellType jo3)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (set! l_BLOCK_CELL_TYPE l_basicPlatormGeographicMapCellType)))
                 (if (jt (jm_equals_1__hS l_key (jgetf_OFF_MAP l_basicTopViewGeographicMapStrings)))
                   (do
-                    (set! l_basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType__new_3 (jgetf_OFF_MAP l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1001l))
+                    (let [jo4 (BasicTopViewGeographicMapCellType__new_3 (jgetf_OFF_MAP l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1001l)] (when (Long.= jexc 0l) (set! l_basicPlatormGeographicMapCellType jo4)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (set! l_OFF_MAP_CELL_TYPE l_basicPlatormGeographicMapCellType)))
                   (if (jt (jm_equals_1__hS l_key (jgetf_FLOOR l_basicTopViewGeographicMapStrings)))
                     (do
-                      (set! l_basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType__new_3 (jgetf_FLOOR l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l))
+                      (let [jo5 (BasicTopViewGeographicMapCellType__new_3 (jgetf_FLOOR l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l)] (when (Long.= jexc 0l) (set! l_basicPlatormGeographicMapCellType jo5)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
                         (set! l_FLOOR_CELL_TYPE l_basicPlatormGeographicMapCellType)))
                     (if (jt (jm_equals_1__hS l_key (jgetf_DOOR l_basicTopViewGeographicMapStrings)))
                       (do
-                        (set! l_basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType__new_3 (jgetf_DOOR l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l))
+                        (let [jo6 (BasicTopViewGeographicMapCellType__new_3 (jgetf_DOOR l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l)] (when (Long.= jexc 0l) (set! l_basicPlatormGeographicMapCellType jo6)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
                           (set! l_DOOR_CELL_TYPE l_basicPlatormGeographicMapCellType)))
                       (if (jt (jm_equals_1__hS l_key (jgetf_STAIRS_UP l_basicTopViewGeographicMapStrings)))
                         (do
-                          (set! l_basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType__new_3 (jgetf_STAIRS_UP l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l))
+                          (let [jo7 (BasicTopViewGeographicMapCellType__new_3 (jgetf_STAIRS_UP l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l)] (when (Long.= jexc 0l) (set! l_basicPlatormGeographicMapCellType jo7)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
                             (set! l_STAIRS_UP_CELL_TYPE l_basicPlatormGeographicMapCellType)))
                         (if (jt (jm_equals_1__hS l_key (jgetf_STAIRS_DOWN l_basicTopViewGeographicMapStrings)))
                           (do
-                            (set! l_basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType__new_3 (jgetf_STAIRS_DOWN l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l))
+                            (let [jo8 (BasicTopViewGeographicMapCellType__new_3 (jgetf_STAIRS_DOWN l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l)] (when (Long.= jexc 0l) (set! l_basicPlatormGeographicMapCellType jo8)))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))
                             (when (Long.= jx 0l)
                               (set! l_STAIRS_DOWN_CELL_TYPE l_basicPlatormGeographicMapCellType)))
                           (when (jt (jm_equals_1__hS l_key (jgetf_OTHER l_basicTopViewGeographicMapStrings)))
                             (do
-                              (set! l_basicPlatormGeographicMapCellType (BasicTopViewGeographicMapCellType__new_3 (jgetf_OTHER l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l))
+                              (let [jo9 (BasicTopViewGeographicMapCellType__new_3 (jgetf_OTHER l_basicTopViewGeographicMapStrings) l_idsWithTypeList 1l)] (when (Long.= jexc 0l) (set! l_basicPlatormGeographicMapCellType jo9)))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
@@ -201,7 +201,7 @@
         (ignore (BasicTopViewGeographicMapCellTypeFactory__uset_STAIRS_UP_CELL_TYPE this l_STAIRS_UP_CELL_TYPE))
         (ignore (BasicTopViewGeographicMapCellTypeFactory__uset_STAIRS_DOWN_CELL_TYPE this l_STAIRS_DOWN_CELL_TYPE))
         (ignore (BasicTopViewGeographicMapCellTypeFactory__uset_OTHER_CELL_TYPE this l_OTHER_CELL_TYPE))
-        (set! l_type (ji (Long.- (BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId this) 1l)))
+        (let [jo10 (ji (Long.- (BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId this) 1l))] (when (Long.= jexc 0l) (set! l_type jo10)))
         (if (jt (jb (Long.= (jr_aget l_geographicMapCellTypeArray l_type) 0l)))
           (do
             (ignore (RaceTrackGeographicMapCellType__new_4 (jgetf_START l_commonStrings) l_type 1l 0l))
@@ -212,7 +212,7 @@
           ())))
     (when (Long.= jx 0l)
       (do
-        (set! l_type (ji (Long.- (BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId this) 2l)))
+        (let [jo11 (ji (Long.- (BasicTopViewGeographicMapCellTypeFactory__uget_maxTileId this) 2l))] (when (Long.= jexc 0l) (set! l_type jo11)))
         (if (jt (jb (Long.= (jr_aget l_geographicMapCellTypeArray l_type) 0l)))
           (do
             (ignore (RaceTrackGeographicMapCellType__new_4 (jgetf_START l_commonStrings) l_type 1l 0l))
@@ -271,11 +271,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO (Fn [Long Long] Long) "BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO")
-(defn BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO [this p_cellType]
+(register BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType (Fn [Long Long] Long) "BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType")
+(defn BasicTopViewGeographicMapCellTypeFactory__m_isPath_1__pO__xGeographicMapCellType [this p_cellType]
   (let-do [l_cellType 0l jret 0l jx 0l]
     (set! l_cellType p_cellType)
-    (when (jt (jm_isType_1__hO (BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE this) l_cellType))
+    (when (jt (jm_isType_1__hO__xGeographicMapCellType (BasicTopViewGeographicMapCellTypeFactory__uget_FLOOR_CELL_TYPE this) l_cellType))
       (do
         (set! jret 1l)
         (set! jx 1l)))

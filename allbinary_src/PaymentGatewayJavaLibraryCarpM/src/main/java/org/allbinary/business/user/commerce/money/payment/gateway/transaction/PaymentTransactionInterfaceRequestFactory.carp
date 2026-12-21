@@ -27,7 +27,8 @@
 (defn PaymentTransactionInterfaceRequestFactory__sset_instance [v]
   (do
     (ignore (PaymentTransactionInterfaceRequestFactory__clinit))
-    (set! PaymentTransactionInterfaceRequestFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PaymentTransactionInterfaceRequestFactory__sv_instance v))
     v))
 (register PaymentTransactionInterfaceRequestFactory__clinit (Fn [] Long) "PaymentTransactionInterfaceRequestFactory__clinit")
 (defn PaymentTransactionInterfaceRequestFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PaymentTransactionInterfaceRequestFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PaymentTransactionInterfaceRequestFactory__sv_instance (PaymentTransactionInterfaceRequestFactory__new_0))
+        (let [jo1 (PaymentTransactionInterfaceRequestFactory__new_0)] (when (Long.= jexc 0l) (set! PaymentTransactionInterfaceRequestFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,8 +105,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO (Fn [Long Long] Long) "PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO")
-(defn PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO [this p_transformInfoInterface]
+(register PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface (Fn [Long Long] Long) "PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface")
+(defn PaymentTransactionInterfaceRequestFactory__m_getInstance_1__pO__xTransformInfoInterface [this p_transformInfoInterface]
   (let-do [l_transformInfoInterface 0l l_httpTransformInfoInterface 0l l_pageContext 0l l_httpServletRequest 0l l_command 0l l_propertiesHashMap 0l l_weblisketSession 0l l_storeFrontInterface 0l l_order 0l l_orderId 0l l_orderHistoryEntityInterface 0l l_orderReview 0l l_orderPaymentInfo 0l l_paymentTransactionInterface 0l l_e 0l jret 0l jx 0l]
     (set! l_transformInfoInterface p_transformInfoInterface)
     (while (Long.= jx 0l)
@@ -127,7 +128,7 @@
         (when (Long.= jx 0l)
           (if (jt (jb (and (jt (jb (not (Long.= l_command 0l)))) (jt (jb (Long.= (jm_compareTo_1__hS l_command (GLOBALS2__sget_AUTHORIZEFORMEVALBODYONERROR)) 0l))))))
             (do
-              (set! jret (jm_generateFromTestData_1__hO this l_transformInfoInterface))
+              (set! jret (jm_generateFromTestData_1__hO__xTransformInfoInterface this l_transformInfoInterface))
               (set! jx 1l))
             (do
               (set! l_propertiesHashMap (jm_getPropertiesHashMap_0 l_httpTransformInfoInterface))
@@ -180,7 +181,7 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_setPaymentInfo_1__hO l_orderReview l_orderPaymentInfo))
+                  (ignore (jm_setPaymentInfo_1__hO__xPayment l_orderReview l_orderPaymentInfo))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -191,7 +192,7 @@
                       (set! jx 2l)))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_paymentTransactionInterface (jm_getInstance_1__hO (PaymentTransactionInterfaceFactory__s_getInstance_0) l_orderReview))
+                  (set! l_paymentTransactionInterface (jm_getInstance_1__hO__xOrderHistory (PaymentTransactionInterfaceFactory__s_getInstance_0) l_orderReview))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
@@ -230,8 +231,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO (Fn [Long Long] Long) "PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO")
-(defn PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO [this p_transformInfoInterface]
+(register PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface (Fn [Long Long] Long) "PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface")
+(defn PaymentTransactionInterfaceRequestFactory__m_generateFromTestData_1__pO__xTransformInfoInterface [this p_transformInfoInterface]
   (let-do [l_transformInfoInterface 0l l_httpTransformInfoInterface 0l l_propertiesHashMap 0l l_pageContext 0l l_weblisketSession 0l l_storeFrontInterface 0l l_httpServletRequest 0l l_gatewayName 0l l_transactionType 0l l_tenderType 0l l_payment 0l l_orderReview 0l l_orderId 0l l_account 0l l_expirationDate 0l l_checkNumber 0l l_driversLicense 0l l_magneticInkCheckReader 0l l_aba 0l l_accountType 0l l_name 0l l_street 0l l_city 0l l_state 0l l_zip 0l l_streetAddress 0l l_email 0l l_amount 0l l_paymentTransactionInterface 0l l_e 0l jret 0l jx 0l]
     (set! l_transformInfoInterface p_transformInfoInterface)
     (while (Long.= jx 0l)
@@ -268,7 +269,7 @@
         (when (Long.= jx 0l)
           (when (jt (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_gatewayName))
             (do
-              (set! l_gatewayName (jm_getParameter_1__hS l_httpServletRequest (jm_toString_0 (PaymentGatewayData__sget_NAME))))
+              (let [jo1 (jm_getParameter_1__hS l_httpServletRequest (jm_toString_0 (PaymentGatewayData__sget_NAME)))] (when (Long.= jexc 0l) (set! l_gatewayName jo1)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
@@ -324,7 +325,7 @@
         (when (Long.= jx 0l)
           (if (jt (jb (or (jt (jb (Long.= l_orderId 0l))) (jt (jb (Long.= (jm_compareTo_1__hS l_orderId (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))) 0l))))))
             (do
-              (set! l_orderId (jm_getNext_0 (OrderIdGenerator__new_0)))
+              (let [jo2 (jm_getNext_0 (OrderIdGenerator__new_0))] (when (Long.= jexc 0l) (set! l_orderId jo2)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l))
               (when (Long.= jx 0l)
@@ -474,12 +475,12 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_setTotal_1__hO l_orderReview (Money__new_1 l_amount)))
+                  (ignore (jm_setTotal_1__hO__xMoney l_orderReview (Money__new_1 l_amount)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_setBillingAddress_1__hO l_orderReview l_streetAddress))
+                  (ignore (jm_setBillingAddress_1__hO__xStreetAddress l_orderReview l_streetAddress))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))
             (do
@@ -488,12 +489,12 @@
                 (set! jx 2l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_setPaymentInfo_1__hO l_orderReview l_payment))
+            (ignore (jm_setPaymentInfo_1__hO__xPayment l_orderReview l_payment))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_paymentTransactionInterface (jm_getInstance_1__hO (PaymentTransactionInterfaceFactory__s_getInstance_0) l_orderReview))
+            (set! l_paymentTransactionInterface (jm_getInstance_1__hO__xOrderHistory (PaymentTransactionInterfaceFactory__s_getInstance_0) l_orderReview))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

@@ -27,7 +27,8 @@
 (defn OrthogonalLightingOpenGLProcessorFactory__sset_instance [v]
   (do
     (ignore (OrthogonalLightingOpenGLProcessorFactory__clinit))
-    (set! OrthogonalLightingOpenGLProcessorFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OrthogonalLightingOpenGLProcessorFactory__sv_instance v))
     v))
 (register OrthogonalLightingOpenGLProcessorFactory__clinit (Fn [] Long) "OrthogonalLightingOpenGLProcessorFactory__clinit")
 (defn OrthogonalLightingOpenGLProcessorFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OrthogonalLightingOpenGLProcessorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! OrthogonalLightingOpenGLProcessorFactory__sv_instance (OrthogonalLightingOpenGLProcessorFactory__new_0))
+        (let [jo1 (OrthogonalLightingOpenGLProcessorFactory__new_0)] (when (Long.= jexc 0l) (set! OrthogonalLightingOpenGLProcessorFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

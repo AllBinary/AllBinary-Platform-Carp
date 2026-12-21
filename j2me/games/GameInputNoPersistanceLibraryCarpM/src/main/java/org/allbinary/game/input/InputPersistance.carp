@@ -74,11 +74,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register InputPersistance__m_loadAll_1__pO (Fn [Long Long] Long) "InputPersistance__m_loadAll_1__pO")
-(defn InputPersistance__m_loadAll_1__pO [this p_abeClientInformation]
+(register InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface (Fn [Long Long] Long) "InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface")
+(defn InputPersistance__m_loadAll_1__pO__xAbeClientInformationInterface [this p_abeClientInformation]
   (let-do [l_abeClientInformation 0l l_recordStore 0l l_recordEnum 0l l_hashtable 0l l_stringBuffer 0l l_smallIntegerSingletonFactory 0l l_id 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
-    (set! l_recordStore (RecordStore__s_openRecordStore_2__hUZ (jm_getRecordId_1__hO this l_abeClientInformation) 1l))
+    (set! l_recordStore (RecordStore__s_openRecordStore_2__hSZ (jm_getRecordId_1__hO__xAbeClientInformationInterface this l_abeClientInformation) 1l))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -108,9 +108,9 @@
     (when (Long.= jx 0l)
       (do
         (set! l_id 0l)
-        (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)))
+        (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)) (Long.= jexc 0l))
           (do
-            (set! l_id (jm_nextRecordId_0 l_recordEnum))
+            (let [jo1 (jm_nextRecordId_0 l_recordEnum)] (when (Long.= jexc 0l) (set! l_id jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -125,12 +125,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_hashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
+                (let [jo2 (jm_createHashtable_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! l_hashtable jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (InputPersistance__uget_valueList this) l_hashtable))
+                (ignore (jm_add_1__hO__xABHashtable (InputPersistance__uget_valueList this) l_hashtable))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -155,19 +155,19 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register InputPersistance__m_save_2__pOO (Fn [Long Long Long] Long) "InputPersistance__m_save_2__pOO")
-(defn InputPersistance__m_save_2__pOO [this p_abeClientInformation p_hashtable]
-  (let-do [l_abeClientInformation 0l l_hashtable 0l l_recordStore 0l l_gameActionInput 0l l_list 0l l_input 0l l_inputObjectArray 0l l_size 0l l_index 0l jfirst_N71295 false l_index2 0l jfirst_N71420 false jret 0l jx 0l]
+(register InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable (Fn [Long Long Long] Long) "InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable")
+(defn InputPersistance__m_save_2__pOO__xAbeClientInformationInterface_ABHashtable [this p_abeClientInformation p_hashtable]
+  (let-do [l_abeClientInformation 0l l_hashtable 0l l_recordStore 0l l_gameActionInput 0l l_list 0l l_input 0l l_inputObjectArray 0l l_size 0l l_index 0l jfirst_N71338 false l_index2 0l jfirst_N71463 false jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_hashtable p_hashtable)
-    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_NOT_SAVING (InputPersistance__uget_persistanceStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_hashtable))) this (jgetf_SAVE (InputPersistance__uget_commonStrings this))))
+    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_NOT_SAVING (InputPersistance__uget_persistanceStrings this))) (jm_toString_1__hO__xABHashtable (StringUtil__s_getInstance_0) l_hashtable))) this (jgetf_SAVE (InputPersistance__uget_commonStrings this))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_recordStore (RecordStore__s_openRecordStore_2__hUZ (jm_getRecordId_1__hO this l_abeClientInformation) 1l))
+        (set! l_recordStore (RecordStore__s_openRecordStore_2__hSZ (jm_getRecordId_1__hO__xAbeClientInformationInterface this l_abeClientInformation) 1l))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -177,7 +177,7 @@
         (set! l_gameActionInput 0l)
         (set! l_list 0l)
         (set! l_input 0l)
-        (set! l_inputObjectArray (jm_getKeysAsArray_1__hO (InputPersistance__uget_hashtableUtil this) l_hashtable))
+        (set! l_inputObjectArray (jm_getKeysAsArray_1__hO__xABHashtable (InputPersistance__uget_hashtableUtil this) l_hashtable))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -186,38 +186,38 @@
       (do
         (set! l_size (jr_alen l_inputObjectArray))
         (set! l_index 0l)
-        (set! jfirst_N71295 true)
+        (set! jfirst_N71338 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71295)
+            (when (not jfirst_N71338)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71295 false)
+            (set! jfirst_N71338 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_gameActionInput (jr_aget l_inputObjectArray l_index))
+                (let [jo1 (jr_aget l_inputObjectArray l_index)] (when (Long.= jexc 0l) (set! l_gameActionInput jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_list (jm_get_1__hO l_hashtable (jr_aget l_inputObjectArray l_index)))
+                (let [jo2 (jm_get_1__hO l_hashtable (jr_aget l_inputObjectArray l_index))] (when (Long.= jexc 0l) (set! l_list jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
                 (set! l_index2 0l)
-                (set! jfirst_N71420 true)
+                (set! jfirst_N71463 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N71420)
+                    (when (not jfirst_N71463)
                       (set! l_index2 (ji (Long.+ l_index2 1l))))
-                    (set! jfirst_N71420 false)
-                    (when (not (jt (jb (Long.< l_index2 (jm_size_0 l_list)))))
+                    (set! jfirst_N71463 false)
+                    (when (not (and (jt (jb (Long.< l_index2 (jm_size_0 l_list)))) (Long.= jexc 0l)))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_input (jm_get_1__hI l_list l_index2))
+                        (let [jo3 (jm_get_1__hI l_list l_index2)] (when (Long.= jexc 0l) (set! l_input jo3)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (when (Long.= jx 2l) (set! jx 0l))

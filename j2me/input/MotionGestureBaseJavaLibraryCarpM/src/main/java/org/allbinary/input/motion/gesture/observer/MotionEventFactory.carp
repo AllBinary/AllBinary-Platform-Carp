@@ -27,7 +27,8 @@
 (defn MotionEventFactory__sset_index [v]
   (do
     (ignore (MotionEventFactory__clinit))
-    (set! MotionEventFactory__sv_index v)
+    (when (Long.= jexc 0l)
+      (set! MotionEventFactory__sv_index v))
     v))
 (register MotionEventFactory__clinit (Fn [] Long) "MotionEventFactory__clinit")
 (defn MotionEventFactory__clinit []

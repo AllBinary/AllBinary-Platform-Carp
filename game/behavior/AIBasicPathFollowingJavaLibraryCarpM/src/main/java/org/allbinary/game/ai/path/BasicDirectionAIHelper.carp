@@ -95,13 +95,13 @@
       (do
         (if (jt (jb (Long.< l_degrees 180l)))
           (if (jt (jb (Long.> l_angle l_directionAngle)))
-            (set! l_keyDirection (Canvas__sget_LEFT))
+            (let [jo1 (Canvas__sget_LEFT)] (when (Long.= jexc 0l) (set! l_keyDirection jo1)))
             (when (jt (jb (Long.< l_angle l_directionAngle)))
-              (set! l_keyDirection (Canvas__sget_RIGHT))))
+              (let [jo2 (Canvas__sget_RIGHT)] (when (Long.= jexc 0l) (set! l_keyDirection jo2)))))
           (if (jt (jb (Long.> l_angle l_directionAngle)))
-            (set! l_keyDirection (Canvas__sget_RIGHT))
+            (let [jo3 (Canvas__sget_RIGHT)] (when (Long.= jexc 0l) (set! l_keyDirection jo3)))
             (when (jt (jb (Long.< l_angle l_directionAngle)))
-              (set! l_keyDirection (Canvas__sget_LEFT)))))
+              (let [jo4 (Canvas__sget_LEFT)] (when (Long.= jexc 0l) (set! l_keyDirection jo4))))))
         (set! jret l_keyDirection)
         (set! jx 1l)))
     (when (Long.= jx 0l)
@@ -109,8 +109,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicDirectionAIHelper__m_getAIKeyPressed_1__pO (Fn [Long Long] Long) "BasicDirectionAIHelper__m_getAIKeyPressed_1__pO")
-(defn BasicDirectionAIHelper__m_getAIKeyPressed_1__pO [this p_frame]
+(register BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger (Fn [Long Long] Long) "BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger")
+(defn BasicDirectionAIHelper__m_getAIKeyPressed_1__pO__xInteger [this p_frame]
   (let-do [l_frame 0l l_angle 0l jret 0l jx 0l]
     (set! l_frame p_frame)
     (set! l_angle (jr_i16 (jm_getFrameAngle_1__hI (jm_getAngleIncrementInfo_0 (BasicDirectionAIHelper__uget_angleInfo this)) (jm_intValue_0 l_frame))))
@@ -131,8 +131,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO (Fn [Long Long] Long) "BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO")
-(defn BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO [this p_geographicMapDirectionData]
+(register BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection (Fn [Long Long] Long) "BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection")
+(defn BasicDirectionAIHelper__m_getAIKeyPressedFromDirection_1__pO__xDirection [this p_geographicMapDirectionData]
   (let-do [l_geographicMapDirectionData 0l l_keyDirection 0l l_angleIncrementInfo 0l l_directionFactory 0l jret 0l jx 0l]
     (set! l_geographicMapDirectionData p_geographicMapDirectionData)
     (set! l_keyDirection -1l)
@@ -151,28 +151,28 @@
     (when (Long.= jx 0l)
       (if (jt (jb (Long.= l_geographicMapDirectionData (jgetf_DOWN l_directionFactory))))
         (do
-          (set! l_keyDirection (jm_getAIKeyPressed_1__hU this (jgetf_DOWN_FRAME l_angleIncrementInfo)))
+          (let [jo1 (jm_getAIKeyPressed_1__hU this (jgetf_DOWN_FRAME l_angleIncrementInfo))] (when (Long.= jexc 0l) (set! l_keyDirection jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))
         (if (jt (jb (Long.= l_geographicMapDirectionData (jgetf_UP l_directionFactory))))
           (do
-            (set! l_keyDirection (jm_getAIKeyPressed_1__hU this (jgetf_UP_FRAME l_angleIncrementInfo)))
+            (let [jo2 (jm_getAIKeyPressed_1__hU this (jgetf_UP_FRAME l_angleIncrementInfo))] (when (Long.= jexc 0l) (set! l_keyDirection jo2)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l))))
           (if (jt (jb (Long.= l_geographicMapDirectionData (jgetf_LEFT l_directionFactory))))
             (do
-              (set! l_keyDirection (jm_getAIKeyPressed_1__hU this (jgetf_LEFT_FRAME l_angleIncrementInfo)))
+              (let [jo3 (jm_getAIKeyPressed_1__hU this (jgetf_LEFT_FRAME l_angleIncrementInfo))] (when (Long.= jexc 0l) (set! l_keyDirection jo3)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
                   (set! jx 1l))))
             (when (jt (jb (Long.= l_geographicMapDirectionData (jgetf_RIGHT l_directionFactory))))
               (do
-                (set! l_keyDirection (jm_getAIKeyPressed_1__hU this (jgetf_RIGHT_FRAME l_angleIncrementInfo)))
+                (let [jo4 (jm_getAIKeyPressed_1__hU this (jgetf_RIGHT_FRAME l_angleIncrementInfo))] (when (Long.= jexc 0l) (set! l_keyDirection jo4)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)

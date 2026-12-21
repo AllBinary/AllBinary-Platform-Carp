@@ -27,7 +27,8 @@
 (defn Globals__sset_instance [v]
   (do
     (ignore (Globals__clinit))
-    (set! Globals__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! Globals__sv_instance v))
     v))
 (register Globals__clinit (Fn [] Long) "Globals__clinit")
 (defn Globals__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! Globals__sinit 1l)
         (ignore (Object__clinit))
-        (set! Globals__sv_instance (Globals__new_0))
+        (let [jo1 (Globals__new_0)] (when (Long.= jexc 0l) (set! Globals__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register Globals__m_init_2__pOS (Fn [Long Long Long] Long) "Globals__m_init_2__pOS")
-(defn Globals__m_init_2__pOS [this p_classLoader p_pathString]
+(register Globals__m_init_2__pOS__xClassLoader_String (Fn [Long Long Long] Long) "Globals__m_init_2__pOS__xClassLoader_String")
+(defn Globals__m_init_2__pOS__xClassLoader_String [this p_classLoader p_pathString]
   (let-do [l_classLoader 0l l_pathString 0l l_commonStrings 0l l_appUrlGlobals 0l l_stringBuffer 0l l_stringValidationUtil 0l jret 0l jx 0l]
     (set! l_classLoader p_classLoader)
     (set! l_pathString p_pathString)
@@ -123,14 +124,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (URLGLOBALS__s_init_1__hO l_appUrlGlobals))
+        (ignore (URLGLOBALS__s_init_1__hO__xAppUrlGlobals l_appUrlGlobals))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (WebappClassLoaderInfo__s_setLoader_1__hO l_classLoader))
+        (ignore (WebappClassLoaderInfo__s_setLoader_1__hO__xClassLoader l_classLoader))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

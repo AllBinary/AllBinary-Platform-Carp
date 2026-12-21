@@ -26,7 +26,8 @@
 (defn NullOpenGLTextureProcessor__sset_instance [v]
   (do
     (ignore (NullOpenGLTextureProcessor__clinit))
-    (set! NullOpenGLTextureProcessor__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NullOpenGLTextureProcessor__sv_instance v))
     v))
 (register NullOpenGLTextureProcessor__clinit (Fn [] Long) "NullOpenGLTextureProcessor__clinit")
 (defn NullOpenGLTextureProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullOpenGLTextureProcessor__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullOpenGLTextureProcessor__sv_instance (OpenGLObject3dProcessor__new_0))
+        (let [jo1 (OpenGLObject3dProcessor__new_0)] (when (Long.= jexc 0l) (set! NullOpenGLTextureProcessor__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

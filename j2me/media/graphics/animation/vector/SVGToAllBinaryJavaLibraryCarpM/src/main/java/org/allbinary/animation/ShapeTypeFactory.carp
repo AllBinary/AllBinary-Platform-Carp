@@ -27,7 +27,8 @@
 (defn ShapeTypeFactory__sset_instance [v]
   (do
     (ignore (ShapeTypeFactory__clinit))
-    (set! ShapeTypeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ShapeTypeFactory__sv_instance v))
     v))
 (register ShapeTypeFactory__clinit (Fn [] Long) "ShapeTypeFactory__clinit")
 (defn ShapeTypeFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ShapeTypeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ShapeTypeFactory__sv_instance (ShapeTypeFactory__new_0))
+        (let [jo1 (ShapeTypeFactory__new_0)] (when (Long.= jexc 0l) (set! ShapeTypeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

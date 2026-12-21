@@ -26,7 +26,8 @@
 (defn SWTRunnableProcessor__sset_instanceR [v]
   (do
     (ignore (SWTRunnableProcessor__clinit))
-    (set! SWTRunnableProcessor__sv_instanceR v)
+    (when (Long.= jexc 0l)
+      (set! SWTRunnableProcessor__sv_instanceR v))
     v))
 (register SWTRunnableProcessor__clinit (Fn [] Long) "SWTRunnableProcessor__clinit")
 (defn SWTRunnableProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! SWTRunnableProcessor__sinit 1l)
         (ignore (SWTProcessor__clinit))
-        (set! SWTRunnableProcessor__sv_instanceR (SWTRunnableProcessor__new_0))
+        (let [jo1 (SWTRunnableProcessor__new_0)] (when (Long.= jexc 0l) (set! SWTRunnableProcessor__sv_instanceR jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,8 +87,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register SWTRunnableProcessor__m_process_1__pO (Fn [Long Long] Long) "SWTRunnableProcessor__m_process_1__pO")
-(defn SWTRunnableProcessor__m_process_1__pO [this p_display]
+(register SWTRunnableProcessor__m_process_1__pO__xEclipseDisplay (Fn [Long Long] Long) "SWTRunnableProcessor__m_process_1__pO__xEclipseDisplay")
+(defn SWTRunnableProcessor__m_process_1__pO__xEclipseDisplay [this p_display]
   (let-do [l_display 0l jret 0l jx 0l]
     (set! l_display p_display)
     (ignore (jm_run_0 (SWTRunnableProcessor__uget_runnable this)))

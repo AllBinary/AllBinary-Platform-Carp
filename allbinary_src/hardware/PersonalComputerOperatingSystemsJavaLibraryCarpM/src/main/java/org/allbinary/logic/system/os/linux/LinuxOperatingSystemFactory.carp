@@ -27,7 +27,8 @@
 (defn LinuxOperatingSystemFactory__sset_instance [v]
   (do
     (ignore (LinuxOperatingSystemFactory__clinit))
-    (set! LinuxOperatingSystemFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LinuxOperatingSystemFactory__sv_instance v))
     v))
 (register LinuxOperatingSystemFactory__clinit (Fn [] Long) "LinuxOperatingSystemFactory__clinit")
 (defn LinuxOperatingSystemFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LinuxOperatingSystemFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! LinuxOperatingSystemFactory__sv_instance (LinuxOperatingSystemFactory__new_0))
+        (let [jo1 (LinuxOperatingSystemFactory__new_0)] (when (Long.= jexc 0l) (set! LinuxOperatingSystemFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -115,12 +116,12 @@
             (set! l_operatingSystemInterface 0l)
             (if (jt (jb (Long.= (jm_compareTo_1__hS l_osName (jgetf_LINUX l_operatingSystems)) 0l)))
               (do
-                (set! l_operatingSystemInterface (LinuxOS__new_0))
+                (let [jo1 (LinuxOS__new_0)] (when (Long.= jexc 0l) (set! l_operatingSystemInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l)))
               (if (jt (jm_isUnknownSpecificOSAllowed_0 l_operatingSystems))
                 (do
-                  (set! l_operatingSystemInterface (LinuxOS__new_0))
+                  (let [jo2 (LinuxOS__new_0)] (when (Long.= jexc 0l) (set! l_operatingSystemInterface jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))
                 (do

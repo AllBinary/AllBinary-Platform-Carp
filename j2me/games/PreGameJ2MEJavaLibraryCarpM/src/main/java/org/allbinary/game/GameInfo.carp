@@ -27,7 +27,8 @@
 (defn GameInfo__sset_NONE [v]
   (do
     (ignore (GameInfo__clinit))
-    (set! GameInfo__sv_NONE v)
+    (when (Long.= jexc 0l)
+      (set! GameInfo__sv_NONE v))
     v))
 (def GameInfo__sv_LEVEL_NAME 0l)
 (register GameInfo__sget_LEVEL_NAME (Fn [] Long) "GameInfo__sget_LEVEL_NAME")
@@ -39,7 +40,8 @@
 (defn GameInfo__sset_LEVEL_NAME [v]
   (do
     (ignore (GameInfo__clinit))
-    (set! GameInfo__sv_LEVEL_NAME v)
+    (when (Long.= jexc 0l)
+      (set! GameInfo__sv_LEVEL_NAME v))
     v))
 (register GameInfo__clinit (Fn [] Long) "GameInfo__clinit")
 (defn GameInfo__clinit []
@@ -52,7 +54,7 @@
       (do
         (set! GameInfo__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameInfo__sv_NONE (GameInfo__new_5 (jgetf_NONE (GameTypeFactory__s_getInstance_0)) (GameMode__sget_NONE) (jgetf_PLAYER_TYPE_ONE (PlayerTypesFactory__s_getInstance_0)) -1l -1l))
+        (let [jo1 (GameInfo__new_5 (jgetf_NONE (GameTypeFactory__s_getInstance_0)) (GameMode__sget_NONE) (jgetf_PLAYER_TYPE_ONE (PlayerTypesFactory__s_getInstance_0)) -1l -1l)] (when (Long.= jexc 0l) (set! GameInfo__sv_NONE jo1)))
         (set! GameInfo__sv_LEVEL_NAME (jr_str "LEVEL"))
         (set! jret 0l)
         (set! jx 1l)))

@@ -241,9 +241,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO (Fn [Long Long] Long) "UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO")
-(defn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO [this p_stringVector]
-  (let-do [l_stringVector 0l l_hashSet 0l l_index 0l l_commonSeps 0l l_keywords 0l l_tokenizer 0l l_keywordVector 0l l_forIndex 0l jfirst_N68815 false l_cleanString 0l l_spaceTokenizer 0l l_subKeywordVector 0l l_spaceIndex 0l jfirst_N69234 false l_subCleanString 0l l_e 0l jret 0l jx 0l]
+(register UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList (Fn [Long Long] Long) "UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList")
+(defn UniqueTokens__m_getWhithoutDashesAndSkipNumberOnlyTokens_1__pO__xBasicArrayList [this p_stringVector]
+  (let-do [l_stringVector 0l l_hashSet 0l l_index 0l l_commonSeps 0l l_keywords 0l l_tokenizer 0l l_keywordVector 0l l_forIndex 0l jfirst_N70012 false l_cleanString 0l l_spaceTokenizer 0l l_subKeywordVector 0l l_spaceIndex 0l jfirst_N70431 false l_subCleanString 0l l_e 0l jret 0l jx 0l]
     (set! l_stringVector p_stringVector)
     (while (Long.= jx 0l)
       (do
@@ -258,7 +258,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_size_0 l_stringVector)))))
+            (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_size_0 l_stringVector)))) (Long.= jexc 0l))
               (do
                 (set! l_keywords (jm_get_1__hI l_stringVector l_index))
                 (when (not (Long.= jexc 0l))
@@ -270,19 +270,19 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_keywordVector (jm_getTokensFromString_2__hSO l_tokenizer l_keywords (BasicArrayListD__new_0)))
+                    (set! l_keywordVector (jm_getTokensFromString_2__hSO__xString_BasicArrayListD l_tokenizer l_keywords (BasicArrayListD__new_0)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
                     (set! l_forIndex 0l)
-                    (set! jfirst_N68815 true)
+                    (set! jfirst_N70012 true)
                     (while (Long.= jx 0l)
                       (do
-                        (when (not jfirst_N68815)
+                        (when (not jfirst_N70012)
                           (set! l_forIndex (ji (Long.+ l_forIndex 1l))))
-                        (set! jfirst_N68815 false)
-                        (when (not (jt (jb (Long.< l_forIndex (jm_size_0 l_keywordVector)))))
+                        (set! jfirst_N70012 false)
+                        (when (not (and (jt (jb (Long.< l_forIndex (jm_size_0 l_keywordVector)))) (Long.= jexc 0l)))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
                           (do
@@ -291,13 +291,13 @@
                               (set! jx 2l))))
                         (when (Long.= jx 0l)
                           (do
-                            (set! l_cleanString (jm_trim_0 l_cleanString))
+                            (let [jo1 (jm_trim_0 l_cleanString)] (when (Long.= jexc 0l) (set! l_cleanString jo1)))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))))
                         (when (Long.= jx 0l)
                           (when (jt (jb (not (Long.= (String__m_indexOfChar_1 l_cleanString 45l) -1l))))
                             (do
-                              (set! l_cleanString (jm_all_1__hS (Replace__new_2 (jr_str "-") (jgetf_SPACE l_commonSeps)) l_cleanString))
+                              (let [jo2 (jm_all_1__hS (Replace__new_2 (jr_str "-") (jgetf_SPACE l_commonSeps)) l_cleanString)] (when (Long.= jexc 0l) (set! l_cleanString jo2)))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))))
                         (when (Long.= jx 0l)
@@ -313,19 +313,19 @@
                                 (set! jx 2l))
                               (when (Long.= jx 0l)
                                 (do
-                                  (set! l_subKeywordVector (jm_getTokensFromString_2__hSO l_spaceTokenizer l_cleanString (BasicArrayListD__new_0)))
+                                  (set! l_subKeywordVector (jm_getTokensFromString_2__hSO__xString_BasicArrayListD l_spaceTokenizer l_cleanString (BasicArrayListD__new_0)))
                                   (when (not (Long.= jexc 0l))
                                     (set! jx 2l))))
                               (when (Long.= jx 0l)
                                 (do
                                   (set! l_spaceIndex 0l)
-                                  (set! jfirst_N69234 true)
+                                  (set! jfirst_N70431 true)
                                   (while (Long.= jx 0l)
                                     (do
-                                      (when (not jfirst_N69234)
+                                      (when (not jfirst_N70431)
                                         (set! l_spaceIndex (ji (Long.+ l_spaceIndex 1l))))
-                                      (set! jfirst_N69234 false)
-                                      (when (not (jt (jb (Long.< l_spaceIndex (jm_size_0 l_subKeywordVector)))))
+                                      (set! jfirst_N70431 false)
+                                      (when (not (and (jt (jb (Long.< l_spaceIndex (jm_size_0 l_subKeywordVector)))) (Long.= jexc 0l)))
                                         (set! jx 2l))
                                       (when (Long.= jx 0l)
                                         (do
@@ -411,19 +411,19 @@
     jret))
 (register UniqueTokens__m_isSpecialCharacter_1__pS (Fn [Long Long] Long) "UniqueTokens__m_isSpecialCharacter_1__pS")
 (defn UniqueTokens__m_isSpecialCharacter_1__pS [this p_subCleaningString]
-  (let-do [l_subCleaningString 0l l_index 0l jfirst_N69864 false jret 0l jx 0l]
+  (let-do [l_subCleaningString 0l l_index 0l jfirst_N71061 false jret 0l jx 0l]
     (set! l_subCleaningString p_subCleaningString)
     (set! l_index 0l)
-    (set! jfirst_N69864 true)
+    (set! jfirst_N71061 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N69864)
+        (when (not jfirst_N71061)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N69864 false)
-        (when (not (jt (jb (Long.< l_index (jm_size_0 (UniqueTokens__uget_specialCharacters this))))))
+        (set! jfirst_N71061 false)
+        (when (not (and (jt (jb (Long.< l_index (jm_size_0 (UniqueTokens__uget_specialCharacters this))))) (Long.= jexc 0l)))
           (set! jx 2l))
         (when (Long.= jx 0l)
-          (when (jt (jb (Long.= (jm_compareTo_1__hO l_subCleaningString (jm_get_1__hI (UniqueTokens__uget_specialCharacters this) l_index)) 0l)))
+          (when (jt (jb (Long.= (jm_compareTo_1__hS l_subCleaningString (jm_get_1__hI (UniqueTokens__uget_specialCharacters this) l_index)) 0l)))
             (do
               (set! jret 1l)
               (set! jx 1l))))))

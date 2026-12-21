@@ -27,7 +27,8 @@
 (defn VelocityProperties__sset_NULL_VELOCITY_PROPERTIES [v]
   (do
     (ignore (VelocityProperties__clinit))
-    (set! VelocityProperties__sv_NULL_VELOCITY_PROPERTIES v)
+    (when (Long.= jexc 0l)
+      (set! VelocityProperties__sv_NULL_VELOCITY_PROPERTIES v))
     v))
 (register VelocityProperties__clinit (Fn [] Long) "VelocityProperties__clinit")
 (defn VelocityProperties__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! VelocityProperties__sinit 1l)
         (ignore (BasicVelocityProperties__clinit))
-        (set! VelocityProperties__sv_NULL_VELOCITY_PROPERTIES (VelocityProperties__new_2 0l 0l))
+        (let [jo1 (VelocityProperties__new_2 0l 0l)] (when (Long.= jexc 0l) (set! VelocityProperties__sv_NULL_VELOCITY_PROPERTIES jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

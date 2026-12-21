@@ -27,7 +27,8 @@
 (defn GameConfiguration__sset_MIN_VALUE [v]
   (do
     (ignore (GameConfiguration__clinit))
-    (set! GameConfiguration__sv_MIN_VALUE v)
+    (when (Long.= jexc 0l)
+      (set! GameConfiguration__sv_MIN_VALUE v))
     v))
 (register GameConfiguration__clinit (Fn [] Long) "GameConfiguration__clinit")
 (defn GameConfiguration__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameConfiguration__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameConfiguration__sv_MIN_VALUE (Integer__new_1 (Integer__sget_MIN_VALUE)))
+        (let [jo1 (Integer__new_1 (Integer__sget_MIN_VALUE))] (when (Long.= jexc 0l) (set! GameConfiguration__sv_MIN_VALUE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -114,7 +115,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setDefaultValue_1__hO this l_defaultValue))
+        (ignore (jm_setDefaultValue_1__hO__xInteger this l_defaultValue))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -128,14 +129,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setMinValue_1__hO this l_minValue))
+        (ignore (jm_setMinValue_1__hO__xInteger this l_minValue))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setMaxValue_1__hO this l_maxValue))
+        (ignore (jm_setMaxValue_1__hO__xInteger this l_maxValue))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -167,15 +168,15 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GameConfiguration__m_setValue_1__pO (Fn [Long Long] Long) "GameConfiguration__m_setValue_1__pO")
-(defn GameConfiguration__m_setValue_1__pO [this p_value]
+(register GameConfiguration__m_setValue_1__pO__xInteger (Fn [Long Long] Long) "GameConfiguration__m_setValue_1__pO__xInteger")
+(defn GameConfiguration__m_setValue_1__pO__xInteger [this p_value]
   (let-do [l_value 0l l_oldValue 0l jret 0l jx 0l]
     (set! l_value p_value)
     (when (jt (jb (not (Long.= (GameConfiguration__uget_value this) l_value))))
       (do
         (set! l_oldValue (GameConfiguration__uget_value this))
         (ignore (GameConfiguration__uset_value this l_value))
-        (ignore (jm_fireEvent_1__hO (GameFeatureEventHandler__s_getInstance_0) (GameFeatureEvent__new_2 this (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (GameConfiguration__uget_name this)) (jr_str " value: from: ")) (jm_intValue_0 l_oldValue)) (jr_str " to ")) (jm_intValue_0 (GameConfiguration__uget_value this)))))))
+        (ignore (jm_fireEvent_1__hO__xGameFeatureEvent (GameFeatureEventHandler__s_getInstance_0) (GameFeatureEvent__new_2 this (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (jm_appendint_1__hI (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (GameConfiguration__uget_name this)) (jr_str " value: from: ")) (jm_intValue_0 l_oldValue)) (jr_str " to ")) (jm_intValue_0 (GameConfiguration__uget_value this)))))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -195,8 +196,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameConfiguration__m_setMaxValue_1__pO (Fn [Long Long] Long) "GameConfiguration__m_setMaxValue_1__pO")
-(defn GameConfiguration__m_setMaxValue_1__pO [this p_maxValue]
+(register GameConfiguration__m_setMaxValue_1__pO__xInteger (Fn [Long Long] Long) "GameConfiguration__m_setMaxValue_1__pO__xInteger")
+(defn GameConfiguration__m_setMaxValue_1__pO__xInteger [this p_maxValue]
   (let-do [l_maxValue 0l]
     (set! l_maxValue p_maxValue)
     (ignore (GameConfiguration__uset_maxValue this l_maxValue))
@@ -211,8 +212,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameConfiguration__m_setMinValue_1__pO (Fn [Long Long] Long) "GameConfiguration__m_setMinValue_1__pO")
-(defn GameConfiguration__m_setMinValue_1__pO [this p_minValue]
+(register GameConfiguration__m_setMinValue_1__pO__xInteger (Fn [Long Long] Long) "GameConfiguration__m_setMinValue_1__pO__xInteger")
+(defn GameConfiguration__m_setMinValue_1__pO__xInteger [this p_minValue]
   (let-do [l_minValue 0l]
     (set! l_minValue p_minValue)
     (ignore (GameConfiguration__uset_minValue this l_minValue))
@@ -243,8 +244,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameConfiguration__m_setDefaultValue_1__pO (Fn [Long Long] Long) "GameConfiguration__m_setDefaultValue_1__pO")
-(defn GameConfiguration__m_setDefaultValue_1__pO [this p_defaultValue]
+(register GameConfiguration__m_setDefaultValue_1__pO__xInteger (Fn [Long Long] Long) "GameConfiguration__m_setDefaultValue_1__pO__xInteger")
+(defn GameConfiguration__m_setDefaultValue_1__pO__xInteger [this p_defaultValue]
   (let-do [l_defaultValue 0l]
     (set! l_defaultValue p_defaultValue)
     (ignore (GameConfiguration__uset_defaultValue this l_defaultValue))
@@ -373,8 +374,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameConfiguration__m_setModifiable_1__pO (Fn [Long Long] Long) "GameConfiguration__m_setModifiable_1__pO")
-(defn GameConfiguration__m_setModifiable_1__pO [this p_modifiable]
+(register GameConfiguration__m_setModifiable_1__pO__xBoolean (Fn [Long Long] Long) "GameConfiguration__m_setModifiable_1__pO__xBoolean")
+(defn GameConfiguration__m_setModifiable_1__pO__xBoolean [this p_modifiable]
   (let-do [l_modifiable 0l]
     (set! l_modifiable p_modifiable)
     (ignore (GameConfiguration__uset_modifiable this l_modifiable))

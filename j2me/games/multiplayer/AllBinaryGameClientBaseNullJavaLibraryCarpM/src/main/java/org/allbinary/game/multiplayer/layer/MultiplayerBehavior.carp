@@ -26,7 +26,8 @@
 (defn MultiplayerBehavior__sset_NULL_MULTIPLAYER_BEHAVIOR [v]
   (do
     (ignore (MultiplayerBehavior__clinit))
-    (set! MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR v)
+    (when (Long.= jexc 0l)
+      (set! MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR v))
     v))
 (register MultiplayerBehavior__clinit (Fn [] Long) "MultiplayerBehavior__clinit")
 (defn MultiplayerBehavior__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! MultiplayerBehavior__sinit 1l)
         (ignore (Object__clinit))
-        (set! MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR (MultiplayerBehavior__new_1 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (let [jo1 (MultiplayerBehavior__new_1 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))] (when (Long.= jexc 0l) (set! MultiplayerBehavior__sv_NULL_MULTIPLAYER_BEHAVIOR jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

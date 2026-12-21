@@ -13,7 +13,8 @@
 (defn SqlStrings__sset_instance [v]
   (do
     (ignore (SqlStrings__clinit))
-    (set! SqlStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SqlStrings__sv_instance v))
     v))
 (register SqlStrings__clinit (Fn [] Long) "SqlStrings__clinit")
 (defn SqlStrings__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! SqlStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! SqlStrings__sv_instance (SqlStrings__new_0))
+        (let [jo1 (SqlStrings__new_0)] (when (Long.= jexc 0l) (set! SqlStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

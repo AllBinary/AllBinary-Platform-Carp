@@ -27,7 +27,8 @@
 (defn BasicCryptUtil__sset_instance [v]
   (do
     (ignore (BasicCryptUtil__clinit))
-    (set! BasicCryptUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicCryptUtil__sv_instance v))
     v))
 (register BasicCryptUtil__clinit (Fn [] Long) "BasicCryptUtil__clinit")
 (defn BasicCryptUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicCryptUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicCryptUtil__sv_instance (BasicCryptUtil__new_0))
+        (let [jo1 (BasicCryptUtil__new_0)] (when (Long.= jexc 0l) (set! BasicCryptUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +111,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicCryptUtil__m_getDecryptedInputStream_2__pOO (Fn [Long Long Long] Long) "BasicCryptUtil__m_getDecryptedInputStream_2__pOO")
-(defn BasicCryptUtil__m_getDecryptedInputStream_2__pOO [this p_inputStream p_cryptInterface]
+(register BasicCryptUtil__m_getDecryptedInputStream_2__pOO__xInputStream_CryptInterface (Fn [Long Long Long] Long) "BasicCryptUtil__m_getDecryptedInputStream_2__pOO__xInputStream_CryptInterface")
+(defn BasicCryptUtil__m_getDecryptedInputStream_2__pOO__xInputStream_CryptInterface [this p_inputStream p_cryptInterface]
   (let-do [l_inputStream 0l l_cryptInterface 0l l_buffer 0l l_ch 0l l_decrypted 0l l_decryptedString 0l l_index 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_cryptInterface p_cryptInterface)
@@ -125,7 +126,7 @@
         (set! l_ch 0l)
         (while (and (Long.= jx 0l) (jt 1l))
           (do
-            (set! l_ch (jm_read_0 l_inputStream))
+            (let [jo1 (jm_read_0 l_inputStream)] (when (Long.= jexc 0l) (set! l_ch jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -143,7 +144,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_decrypted (jm_decrypt_1__hU l_cryptInterface (jm_toByteArray_0 l_buffer)))
+        (set! l_decrypted (jm_decrypt_1__hA l_cryptInterface (jm_toByteArray_0 l_buffer)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -165,7 +166,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.> l_index 0l)))
         (do
-          (set! l_decryptedString (jm_substring_1__hI l_decryptedString l_index))
+          (let [jo2 (jm_substring_1__hI l_decryptedString l_index)] (when (Long.= jexc 0l) (set! l_decryptedString jo2)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

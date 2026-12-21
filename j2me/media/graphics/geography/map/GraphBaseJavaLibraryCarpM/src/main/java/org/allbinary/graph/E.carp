@@ -12,7 +12,8 @@
 (defn E__sset_e [v]
   (do
     (ignore (E__clinit))
-    (set! E__sv_e v)
+    (when (Long.= jexc 0l)
+      (set! E__sv_e v))
     v))
 (register E__clinit (Fn [] Long) "E__clinit")
 (defn E__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! E__sinit 1l)
         (ignore (Object__clinit))
-        (set! E__sv_e (E__new_0))
+        (let [jo1 (E__new_0)] (when (Long.= jexc 0l) (set! E__sv_e jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

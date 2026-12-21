@@ -13,7 +13,8 @@
 (defn BasicGeographicMapExtractedPathsCacheFactory__sset_instance [v]
   (do
     (ignore (BasicGeographicMapExtractedPathsCacheFactory__clinit))
-    (set! BasicGeographicMapExtractedPathsCacheFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicGeographicMapExtractedPathsCacheFactory__sv_instance v))
     v))
 (register BasicGeographicMapExtractedPathsCacheFactory__clinit (Fn [] Long) "BasicGeographicMapExtractedPathsCacheFactory__clinit")
 (defn BasicGeographicMapExtractedPathsCacheFactory__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! BasicGeographicMapExtractedPathsCacheFactory__sinit 1l)
         (ignore (BaseBasicArrayListCache__clinit))
-        (set! BasicGeographicMapExtractedPathsCacheFactory__sv_instance (BasicGeographicMapExtractedPathsCacheFactory__new_0))
+        (let [jo1 (BasicGeographicMapExtractedPathsCacheFactory__new_0)] (when (Long.= jexc 0l) (set! BasicGeographicMapExtractedPathsCacheFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -91,7 +92,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (BasicGeographicMapExtractedPathsCacheFactory__uget_list this) (BasicArrayListS__new_1 l_maxPaths)))
+                (ignore (jm_add_1__hO__xBasicArrayListS (BasicGeographicMapExtractedPathsCacheFactory__uget_list this) (BasicArrayListS__new_1 l_maxPaths)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -122,8 +123,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO (Fn [Long Long] Long) "BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO")
-(defn BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO [this p_list]
+(register BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO__xBasicArrayList (Fn [Long Long] Long) "BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO__xBasicArrayList")
+(defn BasicGeographicMapExtractedPathsCacheFactory__m_release_1__pO__xBasicArrayList [this p_list]
   (let-do [l_list 0l l_index 0l jfirst_N67035 false jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_index (ji (Long.- (jm_size_0 l_list) 1l)))
@@ -137,7 +138,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_release_1__hO (BasicGeographicMapExtractedPathCacheFactory__s_getInstance_0) (jm_get_1__hI l_list l_index)))
+            (ignore (jm_release_1__hO__xBasicArrayList (BasicGeographicMapExtractedPathCacheFactory__s_getInstance_0) (jm_get_1__hI l_list l_index)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -154,7 +155,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO (BasicGeographicMapExtractedPathsCacheFactory__uget_list this) l_list))
+        (ignore (jm_add_1__hO__xBasicArrayList (BasicGeographicMapExtractedPathsCacheFactory__uget_list this) l_list))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

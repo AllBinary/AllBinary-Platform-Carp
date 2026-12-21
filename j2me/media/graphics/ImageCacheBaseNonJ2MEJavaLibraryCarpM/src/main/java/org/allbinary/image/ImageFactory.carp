@@ -26,7 +26,8 @@
 (defn ImageFactory__sset_instance [v]
   (do
     (ignore (ImageFactory__clinit))
-    (set! ImageFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageFactory__sv_instance v))
     v))
 (register ImageFactory__clinit (Fn [] Long) "ImageFactory__clinit")
 (defn ImageFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ImageFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageFactory__sv_instance (ImageFactory__new_0))
+        (let [jo1 (ImageFactory__new_0)] (when (Long.= jexc 0l) (set! ImageFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -109,12 +110,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageFactory__m_createImageFromInputStream_2__pOO (Fn [Long Long Long] Long) "ImageFactory__m_createImageFromInputStream_2__pOO")
-(defn ImageFactory__m_createImageFromInputStream_2__pOO [this p_key p_inputStream]
+(register ImageFactory__m_createImageFromInputStream_2__pOO__xAny_InputStream (Fn [Long Long Long] Long) "ImageFactory__m_createImageFromInputStream_2__pOO__xAny_InputStream")
+(defn ImageFactory__m_createImageFromInputStream_2__pOO__xAny_InputStream [this p_key p_inputStream]
   (let-do [l_key 0l l_inputStream 0l l_image 0l jret 0l jx 0l]
     (set! l_key p_key)
     (set! l_inputStream p_inputStream)
-    (set! l_image (Image__s_createImageFromInputStream_1__hO l_inputStream))
+    (set! l_image (Image__s_createImageFromInputStream_1__hO__xInputStream l_inputStream))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -128,11 +129,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageFactory__m_createImageFromInputStream_1__pO (Fn [Long Long] Long) "ImageFactory__m_createImageFromInputStream_1__pO")
-(defn ImageFactory__m_createImageFromInputStream_1__pO [this p_inputStream]
+(register ImageFactory__m_createImageFromInputStream_1__pO__xInputStream (Fn [Long Long] Long) "ImageFactory__m_createImageFromInputStream_1__pO__xInputStream")
+(defn ImageFactory__m_createImageFromInputStream_1__pO__xInputStream [this p_inputStream]
   (let-do [l_inputStream 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
-    (set! jret (Image__s_createImageFromInputStream_1__hO l_inputStream))
+    (set! jret (Image__s_createImageFromInputStream_1__hO__xInputStream l_inputStream))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do

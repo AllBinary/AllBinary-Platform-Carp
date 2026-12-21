@@ -26,7 +26,8 @@
 (defn NullABRunnable__sset_instance [v]
   (do
     (ignore (NullABRunnable__clinit))
-    (set! NullABRunnable__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NullABRunnable__sv_instance v))
     v))
 (register NullABRunnable__clinit (Fn [] Long) "NullABRunnable__clinit")
 (defn NullABRunnable__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullABRunnable__sinit 1l)
         (ignore (ABRunnable__clinit))
-        (set! NullABRunnable__sv_instance (NullABRunnable__new_0))
+        (let [jo1 (NullABRunnable__new_0)] (when (Long.= jexc 0l) (set! NullABRunnable__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

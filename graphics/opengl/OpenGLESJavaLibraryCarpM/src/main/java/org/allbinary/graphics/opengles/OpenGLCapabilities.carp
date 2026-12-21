@@ -27,7 +27,8 @@
 (defn OpenGLCapabilities__sset_instance [v]
   (do
     (ignore (OpenGLCapabilities__clinit))
-    (set! OpenGLCapabilities__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLCapabilities__sv_instance v))
     v))
 (register OpenGLCapabilities__clinit (Fn [] Long) "OpenGLCapabilities__clinit")
 (defn OpenGLCapabilities__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OpenGLCapabilities__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLCapabilities__sv_instance (OpenGLCapabilities__new_0))
+        (let [jo1 (OpenGLCapabilities__new_0)] (when (Long.= jexc 0l) (set! OpenGLCapabilities__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -271,8 +272,8 @@
 (register OpenGLCapabilities__m_requireInitialization_0 (Fn [Long] Long) "OpenGLCapabilities__m_requireInitialization_0")
 (defn OpenGLCapabilities__m_requireInitialization_0 [this]
   0l)
-(register OpenGLCapabilities__m_initCapabilities_1__pO (Fn [Long Long] Long) "OpenGLCapabilities__m_initCapabilities_1__pO")
-(defn OpenGLCapabilities__m_initCapabilities_1__pO [this p_gl]
+(register OpenGLCapabilities__m_initCapabilities_1__pO__xGL10 (Fn [Long Long] Long) "OpenGLCapabilities__m_initCapabilities_1__pO__xGL10")
+(defn OpenGLCapabilities__m_initCapabilities_1__pO__xGL10 [this p_gl]
   (let-do [l_gl 0l l_METHOD_NAME 0l l_features 0l l_openGLFeatureFactory 0l l_openGLImageSpecificFactory 0l l_stringBuffer 0l l_GL_SHADING_LANGUAGE_VERSION 0l l_startIndex 0l l_e 0l l_commonStrings 0l l_stringUtil 0l l_maxTextureSizeArray 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_METHOD_NAME (jr_str "initGLCapabilities"))
@@ -422,7 +423,7 @@
           (if (jt (jm_isDefault_1__hU l_features (jgetf_OPENGL_AUTO_SELECT l_openGLFeatureFactory)))
             (if (jt (OpenGLCapabilities__uget_vertexBufferObjectSupport this))
               (do
-                (ignore (jm_setImageFactory_1__hO l_openGLImageSpecificFactory (OpenGLESGL11VBOImageFactory__new_0)))
+                (ignore (jm_setImageFactory_1__hO__xOpenGLESGL11VBOImageFactory l_openGLImageSpecificFactory (OpenGLESGL11VBOImageFactory__new_0)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l)))
               (do
@@ -446,7 +447,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (ignore (jm_setImageFactory_1__hO l_openGLImageSpecificFactory (OpenGLESGL10ImageFactory__new_0)))
+                    (ignore (jm_setImageFactory_1__hO__xOpenGLESGL10ImageFactory l_openGLImageSpecificFactory (OpenGLESGL10ImageFactory__new_0)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))))
             (do
@@ -465,7 +466,7 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_setImageFactory_1__hO l_openGLImageSpecificFactory (OpenGLESGL10ImageFactory__new_0)))
+                  (ignore (jm_setImageFactory_1__hO__xOpenGLESGL10ImageFactory l_openGLImageSpecificFactory (OpenGLESGL10ImageFactory__new_0)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)
@@ -475,7 +476,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_glGetIntegerv_3__hIAI l_gl (GL10__sget_GL_MAX_TEXTURE_SIZE) l_maxTextureSizeArray 0l))
+            (ignore (jm_glGetIntegerv_3__hIAI__xint_intA_int l_gl (GL10__sget_GL_MAX_TEXTURE_SIZE) l_maxTextureSizeArray 0l))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -514,8 +515,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLCapabilities__m_isExtension_1__pO (Fn [Long Long] Long) "OpenGLCapabilities__m_isExtension_1__pO")
-(defn OpenGLCapabilities__m_isExtension_1__pO [this p_gameFeature]
+(register OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature (Fn [Long Long] Long) "OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature")
+(defn OpenGLCapabilities__m_isExtension_1__pO__xOpenGLFeature [this p_gameFeature]
   (let-do [l_gameFeature 0l l_index 0l jret 0l jx 0l]
     (set! l_gameFeature p_gameFeature)
     (set! l_index (jm_indexOf_1__hS (OpenGLCapabilities__uget_glExtensions this) (jm_getName_0 l_gameFeature)))
@@ -707,7 +708,7 @@
     jret))
 (register OpenGLCapabilities__m_toString_0 (Fn [Long] Long) "OpenGLCapabilities__m_toString_0")
 (defn OpenGLCapabilities__m_toString_0 [this]
-  (let-do [l_commonSeps 0l l_stringBuffer 0l l_tokenizer 0l l_list 0l l_size 0l l_index 0l jfirst_N79144 false l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_commonSeps 0l l_stringBuffer 0l l_tokenizer 0l l_list 0l l_size 0l l_index 0l jfirst_N80654 false l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_commonSeps (CommonSeps__s_getInstance_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -862,7 +863,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_list (jm_getTokensFromString_2__hSO l_tokenizer (OpenGLCapabilities__uget_glExtensions this) (BasicArrayListD__new_0)))
+                (set! l_list (jm_getTokensFromString_2__hSO__xString_BasicArrayListD l_tokenizer (OpenGLCapabilities__uget_glExtensions this) (BasicArrayListD__new_0)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -873,12 +874,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index 0l)
-                (set! jfirst_N79144 true)
+                (set! jfirst_N80654 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N79144)
+                    (when (not jfirst_N80654)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N79144 false)
+                    (set! jfirst_N80654 false)
                     (when (not (jt (jb (Long.< l_index l_size))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)

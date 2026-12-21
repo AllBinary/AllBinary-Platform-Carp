@@ -26,7 +26,8 @@
 (defn AboutCommandProcessor__sset_instance [v]
   (do
     (ignore (AboutCommandProcessor__clinit))
-    (set! AboutCommandProcessor__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AboutCommandProcessor__sv_instance v))
     v))
 (register AboutCommandProcessor__clinit (Fn [] Long) "AboutCommandProcessor__clinit")
 (defn AboutCommandProcessor__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AboutCommandProcessor__sinit 1l)
         (ignore (Object__clinit))
-        (set! AboutCommandProcessor__sv_instance (AboutCommandProcessor__new_0))
+        (let [jo1 (AboutCommandProcessor__new_0)] (when (Long.= jexc 0l) (set! AboutCommandProcessor__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,13 +86,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AboutCommandProcessor__m_process_3__pOOO (Fn [Long Long Long Long] Long) "AboutCommandProcessor__m_process_3__pOOO")
-(defn AboutCommandProcessor__m_process_3__pOOO [this p_midletCommandListener p_command p_canvas]
+(register AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas (Fn [Long Long Long Long] Long) "AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas")
+(defn AboutCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas [this p_midletCommandListener p_command p_canvas]
   (let-do [l_midletCommandListener 0l l_command 0l l_canvas 0l jret 0l jx 0l]
     (set! l_midletCommandListener p_midletCommandListener)
     (set! l_command p_command)
     (set! l_canvas p_canvas)
-    (ignore (jm_commandAction_2__hOO l_midletCommandListener l_command l_canvas))
+    (ignore (jm_commandAction_2__hOO__xCommand_Canvas l_midletCommandListener l_command l_canvas))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

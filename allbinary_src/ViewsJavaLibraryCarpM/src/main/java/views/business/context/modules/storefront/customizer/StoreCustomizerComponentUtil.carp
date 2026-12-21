@@ -27,7 +27,8 @@
 (defn StoreCustomizerComponentUtil__sset_instance [v]
   (do
     (ignore (StoreCustomizerComponentUtil__clinit))
-    (set! StoreCustomizerComponentUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StoreCustomizerComponentUtil__sv_instance v))
     v))
 (register StoreCustomizerComponentUtil__clinit (Fn [] Long) "StoreCustomizerComponentUtil__clinit")
 (defn StoreCustomizerComponentUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StoreCustomizerComponentUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! StoreCustomizerComponentUtil__sv_instance (StoreCustomizerComponentUtil__new_0))
+        (let [jo1 (StoreCustomizerComponentUtil__new_0)] (when (Long.= jexc 0l) (set! StoreCustomizerComponentUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,9 +98,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register StoreCustomizerComponentUtil__m_generate_2__pOO (Fn [Long Long Long] Long) "StoreCustomizerComponentUtil__m_generate_2__pOO")
-(defn StoreCustomizerComponentUtil__m_generate_2__pOO [this p_abeClientInformation p_transformInfoInterface]
-  (let-do [l_abeClientInformation 0l l_transformInfoInterface 0l l_customizerUtil 0l l_allCustomizedViews 0l l_size 0l l_index 0l jfirst_N70557 false l_nextTransformInfoInterface 0l l_allViewsToBeModified 0l jret 0l jx 0l]
+(register StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterface_TransformInfoInterface (Fn [Long Long Long] Long) "StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterface_TransformInfoInterface")
+(defn StoreCustomizerComponentUtil__m_generate_2__pOO__xAbeClientInformationInterface_TransformInfoInterface [this p_abeClientInformation p_transformInfoInterface]
+  (let-do [l_abeClientInformation 0l l_transformInfoInterface 0l l_customizerUtil 0l l_allCustomizedViews 0l l_size 0l l_index 0l jfirst_N70673 false l_nextTransformInfoInterface 0l l_allViewsToBeModified 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_transformInfoInterface p_transformInfoInterface)
     (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
@@ -118,7 +119,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_allCustomizedViews (jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO l_customizerUtil l_transformInfoInterface))
+        (set! l_allCustomizedViews (jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO__xTransformInfoInterface l_customizerUtil l_transformInfoInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -133,12 +134,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70557 true)
+        (set! jfirst_N70673 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70557)
+            (when (not jfirst_N70673)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70557 false)
+            (set! jfirst_N70673 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -148,7 +149,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_allViewsToBeModified (jm_getTransformInfoObjectConfigComponentNodesToCustomize_2__hOO l_customizerUtil l_transformInfoInterface l_nextTransformInfoInterface))
+                (set! l_allViewsToBeModified (jm_getTransformInfoObjectConfigComponentNodesToCustomize_2__hOO__xTransformInfoInterface_TransformInfo l_customizerUtil l_transformInfoInterface l_nextTransformInfoInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -159,7 +160,7 @@
                     (set! jx 2l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_generate_3__hOOO this l_abeClientInformation l_transformInfoInterface l_allViewsToBeModified))
+                (ignore (jm_generate_3__hOOO__xAbeClientInformationInterface_TransformInfoInterface_BasicArrayList this l_abeClientInformation l_transformInfoInterface l_allViewsToBeModified))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -176,9 +177,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register StoreCustomizerComponentUtil__m_generate_3__pOOO (Fn [Long Long Long Long] Long) "StoreCustomizerComponentUtil__m_generate_3__pOOO")
-(defn StoreCustomizerComponentUtil__m_generate_3__pOOO [this p_abeClientInformation p_transformInfoInterface p_allViewsToBeModifiedVector]
-  (let-do [l_abeClientInformation 0l l_transformInfoInterface 0l l_allViewsToBeModifiedVector 0l l_customizerUtil 0l l_size 0l l_index 0l jfirst_N71134 false l_nextTransformInfoInterface 0l l_specifiedTransformInfoInterface 0l jret 0l jx 0l]
+(register StoreCustomizerComponentUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_BasicArrayList (Fn [Long Long Long Long] Long) "StoreCustomizerComponentUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_BasicArrayList")
+(defn StoreCustomizerComponentUtil__m_generate_3__pOOO__xAbeClientInformationInterface_TransformInfoInterface_BasicArrayList [this p_abeClientInformation p_transformInfoInterface p_allViewsToBeModifiedVector]
+  (let-do [l_abeClientInformation 0l l_transformInfoInterface 0l l_allViewsToBeModifiedVector 0l l_customizerUtil 0l l_size 0l l_index 0l jfirst_N71250 false l_nextTransformInfoInterface 0l l_specifiedTransformInfoInterface 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_transformInfoInterface p_transformInfoInterface)
     (set! l_allViewsToBeModifiedVector p_allViewsToBeModifiedVector)
@@ -197,12 +198,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71134 true)
+        (set! jfirst_N71250 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71134)
+            (when (not jfirst_N71250)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71134 false)
+            (set! jfirst_N71250 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -212,7 +213,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_specifiedTransformInfoInterface (jm_getTransformInfoInterfaceToCustomize_2__hOO l_customizerUtil l_transformInfoInterface l_nextTransformInfoInterface))
+                (set! l_specifiedTransformInfoInterface (jm_getTransformInfoInterfaceToCustomize_2__hOO__xTransformInfoInterface_TransformInfo l_customizerUtil l_transformInfoInterface l_nextTransformInfoInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -223,7 +224,7 @@
                     (set! jx 2l)))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_generate_3__hOOO (TransformGeneratorUtil__s_getInstance_0) l_abeClientInformation l_nextTransformInfoInterface l_specifiedTransformInfoInterface))
+                (ignore (jm_generate_3__hOOO__xAbeClientInformationInterface_TransformInfo_TransformInfoInterface (TransformGeneratorUtil__s_getInstance_0) l_abeClientInformation l_nextTransformInfoInterface l_specifiedTransformInfoInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

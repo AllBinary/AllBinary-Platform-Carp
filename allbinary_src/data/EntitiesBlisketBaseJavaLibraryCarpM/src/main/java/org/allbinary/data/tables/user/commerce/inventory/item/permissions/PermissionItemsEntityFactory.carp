@@ -27,7 +27,8 @@
 (defn PermissionItemsEntityFactory__sset_instance [v]
   (do
     (ignore (PermissionItemsEntityFactory__clinit))
-    (set! PermissionItemsEntityFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PermissionItemsEntityFactory__sv_instance v))
     v))
 (register PermissionItemsEntityFactory__clinit (Fn [] Long) "PermissionItemsEntityFactory__clinit")
 (defn PermissionItemsEntityFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PermissionItemsEntityFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PermissionItemsEntityFactory__sv_instance (PermissionItemsEntityFactory__new_0))
+        (let [jo1 (PermissionItemsEntityFactory__new_0)] (when (Long.= jexc 0l) (set! PermissionItemsEntityFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

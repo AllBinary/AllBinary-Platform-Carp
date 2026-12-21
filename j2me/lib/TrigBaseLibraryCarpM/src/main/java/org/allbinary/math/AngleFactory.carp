@@ -27,7 +27,8 @@
 (defn AngleFactory__sset_instance [v]
   (do
     (ignore (AngleFactory__clinit))
-    (set! AngleFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AngleFactory__sv_instance v))
     v))
 (register AngleFactory__clinit (Fn [] Long) "AngleFactory__clinit")
 (defn AngleFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AngleFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AngleFactory__sv_instance (AngleFactory__new_0))
+        (let [jo1 (AngleFactory__new_0)] (when (Long.= jexc 0l) (set! AngleFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

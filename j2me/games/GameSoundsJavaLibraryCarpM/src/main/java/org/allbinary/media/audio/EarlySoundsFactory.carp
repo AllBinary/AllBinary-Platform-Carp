@@ -26,7 +26,8 @@
 (defn EarlySoundsFactory__sset_instance [v]
   (do
     (ignore (EarlySoundsFactory__clinit))
-    (set! EarlySoundsFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! EarlySoundsFactory__sv_instance v))
     v))
 (register EarlySoundsFactory__clinit (Fn [] Long) "EarlySoundsFactory__clinit")
 (defn EarlySoundsFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! EarlySoundsFactory__sinit 1l)
         (ignore (BaseSoundsFactory__clinit))
-        (set! EarlySoundsFactory__sv_instance (EarlySoundsFactory__new_0))
+        (let [jo1 (EarlySoundsFactory__new_0)] (when (Long.= jexc 0l) (set! EarlySoundsFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

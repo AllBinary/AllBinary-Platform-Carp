@@ -27,7 +27,8 @@
 (defn TestingInputSingleton__sset_instance [v]
   (do
     (ignore (TestingInputSingleton__clinit))
-    (set! TestingInputSingleton__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TestingInputSingleton__sv_instance v))
     v))
 (register TestingInputSingleton__clinit (Fn [] Long) "TestingInputSingleton__clinit")
 (defn TestingInputSingleton__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TestingInputSingleton__sinit 1l)
         (ignore (AllBinaryGameLayer__clinit))
-        (set! TestingInputSingleton__sv_instance (TestingInputSingleton__new_0))
+        (let [jo1 (TestingInputSingleton__new_0)] (when (Long.= jexc 0l) (set! TestingInputSingleton__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -114,8 +115,8 @@
 (register TestingInputSingleton__m_initInputProcessors_0 (Fn [Long] Long) "TestingInputSingleton__m_initInputProcessors_0")
 (defn TestingInputSingleton__m_initInputProcessors_0 [this]
   0l)
-(register TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO (Fn [Long Long] Long) "TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO")
-(defn TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO [this p_aTestInputInterface]
+(register TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO__xTestInputInterface (Fn [Long Long] Long) "TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO__xTestInputInterface")
+(defn TestingInputSingleton__m_initInputProcessorsForTestInput_1__pO__xTestInputInterface [this p_aTestInputInterface]
   (let-do [l_aTestInputInterface 0l l_testInputInterface 0l jret 0l jx 0l]
     (set! l_aTestInputInterface p_aTestInputInterface)
     (set! l_testInputInterface l_aTestInputInterface)
@@ -172,9 +173,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton__m_processInputList_2__pOO (Fn [Long Long Long] Long) "TestingInputSingleton__m_processInputList_2__pOO")
-(defn TestingInputSingleton__m_processInputList_2__pOO [this p_allbinaryLayerManager p_list]
-  (let-do [l_allbinaryLayerManager 0l l_list 0l l_key 0l l_gameKeyEvent 0l l_size 0l l_index 0l jfirst_N79115 false jret 0l jx 0l]
+(register TestingInputSingleton__m_processInputList_2__pOO__xAllBinaryLayerManager_BasicArrayList (Fn [Long Long Long] Long) "TestingInputSingleton__m_processInputList_2__pOO__xAllBinaryLayerManager_BasicArrayList")
+(defn TestingInputSingleton__m_processInputList_2__pOO__xAllBinaryLayerManager_BasicArrayList [this p_allbinaryLayerManager p_list]
+  (let-do [l_allbinaryLayerManager 0l l_list 0l l_key 0l l_gameKeyEvent 0l l_size 0l l_index 0l jfirst_N79241 false jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_list p_list)
     (set! l_key 0l)
@@ -187,22 +188,22 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N79115 true)
+        (set! jfirst_N79241 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N79115)
+            (when (not jfirst_N79241)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N79115 false)
+            (set! jfirst_N79241 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_gameKeyEvent (jr_aget (jgetf_objectArray l_list) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_gameKeyEvent jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_key (jm_getKey_0 l_gameKeyEvent))
+                (let [jo2 (jm_getKey_0 l_gameKeyEvent)] (when (Long.= jexc 0l) (set! l_key jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -220,8 +221,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton__m_processInput_1__pO (Fn [Long Long] Long) "TestingInputSingleton__m_processInput_1__pO")
-(defn TestingInputSingleton__m_processInput_1__pO [this p_allbinaryLayerManager]
+(register TestingInputSingleton__m_processInput_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "TestingInputSingleton__m_processInput_1__pO__xAllBinaryLayerManager")
+(defn TestingInputSingleton__m_processInput_1__pO__xAllBinaryLayerManager [this p_allbinaryLayerManager]
   (let-do [l_allbinaryLayerManager 0l jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (ignore (jm_processInputList_2__hOU this l_allbinaryLayerManager (jm_getGameKeyEventList_0 this)))
@@ -241,11 +242,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton__m_paint_1__pO (Fn [Long Long] Long) "TestingInputSingleton__m_paint_1__pO")
-(defn TestingInputSingleton__m_paint_1__pO [this p_graphics]
+(register TestingInputSingleton__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "TestingInputSingleton__m_paint_1__pO__xGraphics")
+(defn TestingInputSingleton__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (jm_paint_1__hO (TestingInputSingleton__uget_testInputPaintable this) l_graphics))
+    (ignore (jm_paint_1__hO__xGraphics (TestingInputSingleton__uget_testInputPaintable this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -297,8 +298,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton_1__m_processEvent_2__pOO (Fn [Long Long Long] Long) "TestingInputSingleton_1__m_processEvent_2__pOO")
-(defn TestingInputSingleton_1__m_processEvent_2__pOO [this p_allbinaryLayerManager p_gameKeyEvent]
+(register TestingInputSingleton_1__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "TestingInputSingleton_1__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn TestingInputSingleton_1__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_allbinaryLayerManager p_gameKeyEvent]
   (let-do [l_allbinaryLayerManager 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
@@ -344,8 +345,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton_2__m_processEvent_2__pOO (Fn [Long Long Long] Long) "TestingInputSingleton_2__m_processEvent_2__pOO")
-(defn TestingInputSingleton_2__m_processEvent_2__pOO [this p_allbinaryLayerManager p_gameKeyEvent]
+(register TestingInputSingleton_2__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "TestingInputSingleton_2__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn TestingInputSingleton_2__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_allbinaryLayerManager p_gameKeyEvent]
   (let-do [l_allbinaryLayerManager 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
@@ -391,8 +392,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton_3__m_processEvent_2__pOO (Fn [Long Long Long] Long) "TestingInputSingleton_3__m_processEvent_2__pOO")
-(defn TestingInputSingleton_3__m_processEvent_2__pOO [this p_allbinaryLayerManager p_gameKeyEvent]
+(register TestingInputSingleton_3__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "TestingInputSingleton_3__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn TestingInputSingleton_3__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_allbinaryLayerManager p_gameKeyEvent]
   (let-do [l_allbinaryLayerManager 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
@@ -438,8 +439,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton_4__m_processEvent_2__pOO (Fn [Long Long Long] Long) "TestingInputSingleton_4__m_processEvent_2__pOO")
-(defn TestingInputSingleton_4__m_processEvent_2__pOO [this p_allbinaryLayerManager p_gameKeyEvent]
+(register TestingInputSingleton_4__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "TestingInputSingleton_4__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn TestingInputSingleton_4__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_allbinaryLayerManager p_gameKeyEvent]
   (let-do [l_allbinaryLayerManager 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
@@ -485,8 +486,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton_5__m_processEvent_2__pOO (Fn [Long Long Long] Long) "TestingInputSingleton_5__m_processEvent_2__pOO")
-(defn TestingInputSingleton_5__m_processEvent_2__pOO [this p_allbinaryLayerManager p_gameKeyEvent]
+(register TestingInputSingleton_5__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "TestingInputSingleton_5__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn TestingInputSingleton_5__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_allbinaryLayerManager p_gameKeyEvent]
   (let-do [l_allbinaryLayerManager 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
@@ -532,8 +533,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TestingInputSingleton_6__m_processEvent_2__pOO (Fn [Long Long Long] Long) "TestingInputSingleton_6__m_processEvent_2__pOO")
-(defn TestingInputSingleton_6__m_processEvent_2__pOO [this p_allbinaryLayerManager p_gameKeyEvent]
+(register TestingInputSingleton_6__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "TestingInputSingleton_6__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn TestingInputSingleton_6__m_processEvent_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_allbinaryLayerManager p_gameKeyEvent]
   (let-do [l_allbinaryLayerManager 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)

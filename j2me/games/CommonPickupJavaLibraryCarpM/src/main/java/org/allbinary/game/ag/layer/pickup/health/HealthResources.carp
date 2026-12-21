@@ -27,7 +27,8 @@
 (defn HealthResources__sset_SINGLETON [v]
   (do
     (ignore (HealthResources__clinit))
-    (set! HealthResources__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! HealthResources__sv_SINGLETON v))
     v))
 (register HealthResources__clinit (Fn [] Long) "HealthResources__clinit")
 (defn HealthResources__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HealthResources__sinit 1l)
         (ignore (Object__clinit))
-        (set! HealthResources__sv_SINGLETON (HealthResources__new_0))
+        (let [jo1 (HealthResources__new_0)] (when (Long.= jexc 0l) (set! HealthResources__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

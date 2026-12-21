@@ -26,7 +26,8 @@
 (defn ChangedPixelsUtil__sset_START_X [v]
   (do
     (ignore (ChangedPixelsUtil__clinit))
-    (set! ChangedPixelsUtil__sv_START_X v)
+    (when (Long.= jexc 0l)
+      (set! ChangedPixelsUtil__sv_START_X v))
     v))
 (def ChangedPixelsUtil__sv_START_Y 0l)
 (register ChangedPixelsUtil__sget_START_Y (Fn [] Long) "ChangedPixelsUtil__sget_START_Y")
@@ -38,7 +39,8 @@
 (defn ChangedPixelsUtil__sset_START_Y [v]
   (do
     (ignore (ChangedPixelsUtil__clinit))
-    (set! ChangedPixelsUtil__sv_START_Y v)
+    (when (Long.= jexc 0l)
+      (set! ChangedPixelsUtil__sv_START_Y v))
     v))
 (def ChangedPixelsUtil__sv_OFFSET 0l)
 (register ChangedPixelsUtil__sget_OFFSET (Fn [] Long) "ChangedPixelsUtil__sget_OFFSET")
@@ -50,7 +52,8 @@
 (defn ChangedPixelsUtil__sset_OFFSET [v]
   (do
     (ignore (ChangedPixelsUtil__clinit))
-    (set! ChangedPixelsUtil__sv_OFFSET v)
+    (when (Long.= jexc 0l)
+      (set! ChangedPixelsUtil__sv_OFFSET v))
     v))
 (def ChangedPixelsUtil__sv_SCAN_SIZE 0l)
 (register ChangedPixelsUtil__sget_SCAN_SIZE (Fn [] Long) "ChangedPixelsUtil__sget_SCAN_SIZE")
@@ -62,7 +65,8 @@
 (defn ChangedPixelsUtil__sset_SCAN_SIZE [v]
   (do
     (ignore (ChangedPixelsUtil__clinit))
-    (set! ChangedPixelsUtil__sv_SCAN_SIZE v)
+    (when (Long.= jexc 0l)
+      (set! ChangedPixelsUtil__sv_SCAN_SIZE v))
     v))
 (def ChangedPixelsUtil__sv_CLEAR_INT_ARRAY 0l)
 (register ChangedPixelsUtil__sget_CLEAR_INT_ARRAY (Fn [] Long) "ChangedPixelsUtil__sget_CLEAR_INT_ARRAY")
@@ -74,7 +78,8 @@
 (defn ChangedPixelsUtil__sset_CLEAR_INT_ARRAY [v]
   (do
     (ignore (ChangedPixelsUtil__clinit))
-    (set! ChangedPixelsUtil__sv_CLEAR_INT_ARRAY v)
+    (when (Long.= jexc 0l)
+      (set! ChangedPixelsUtil__sv_CLEAR_INT_ARRAY v))
     v))
 (register ChangedPixelsUtil__clinit (Fn [] Long) "ChangedPixelsUtil__clinit")
 (defn ChangedPixelsUtil__clinit []
@@ -91,7 +96,7 @@
         (set! ChangedPixelsUtil__sv_START_Y 0l)
         (set! ChangedPixelsUtil__sv_OFFSET 0l)
         (set! ChangedPixelsUtil__sv_SCAN_SIZE 0l)
-        (set! ChangedPixelsUtil__sv_CLEAR_INT_ARRAY (jr_newArray (ji (Long.* 1800l 1600l))))
+        (let [jo1 (jr_newArray (ji (Long.* 1800l 1600l)))] (when (Long.= jexc 0l) (set! ChangedPixelsUtil__sv_CLEAR_INT_ARRAY jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -140,7 +145,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_bufferedImageCacheables (jr_newArray 2l))
+        (let [jo1 (jr_newArray 2l)] (when (Long.= jexc 0l) (set! l_bufferedImageCacheables jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -172,7 +177,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bufferedImageCacheable (jm_remove_1__hO l_poolInterface l_bufferedImageInfo))
+                (set! l_bufferedImageCacheable (jm_remove_1__hO__xBufferedImageInfo l_poolInterface l_bufferedImageInfo))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

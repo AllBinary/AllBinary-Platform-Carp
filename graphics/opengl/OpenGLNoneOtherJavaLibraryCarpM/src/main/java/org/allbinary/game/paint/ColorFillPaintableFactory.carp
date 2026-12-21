@@ -26,7 +26,8 @@
 (defn ColorFillPaintableFactory__sset_instance [v]
   (do
     (ignore (ColorFillPaintableFactory__clinit))
-    (set! ColorFillPaintableFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ColorFillPaintableFactory__sv_instance v))
     v))
 (register ColorFillPaintableFactory__clinit (Fn [] Long) "ColorFillPaintableFactory__clinit")
 (defn ColorFillPaintableFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ColorFillPaintableFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ColorFillPaintableFactory__sv_instance (ColorFillPaintableFactory__new_0))
+        (let [jo1 (ColorFillPaintableFactory__new_0)] (when (Long.= jexc 0l) (set! ColorFillPaintableFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ColorFillPaintableFactory__m_getInstance_2__pOZ (Fn [Long Long Long] Long) "ColorFillPaintableFactory__m_getInstance_2__pOZ")
-(defn ColorFillPaintableFactory__m_getInstance_2__pOZ [this p_basicColor p_forThreedCanvas]
+(register ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean (Fn [Long Long Long] Long) "ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean")
+(defn ColorFillPaintableFactory__m_getInstance_2__pOZ__xBasicColor_boolean [this p_basicColor p_forThreedCanvas]
   (let-do [l_basicColor 0l l_forThreedCanvas 0l l_operatingSystem 0l jret 0l jx 0l]
     (set! l_basicColor p_basicColor)
     (set! l_forThreedCanvas p_forThreedCanvas)

@@ -27,7 +27,8 @@
 (defn UnitLayer__sset_partialPositionList [v]
   (do
     (ignore (UnitLayer__clinit))
-    (set! UnitLayer__sv_partialPositionList v)
+    (when (Long.= jexc 0l)
+      (set! UnitLayer__sv_partialPositionList v))
     v))
 (def UnitLayer__sv_SENSOR_RANGE_MULTIPLIER 0l)
 (register UnitLayer__sget_SENSOR_RANGE_MULTIPLIER (Fn [] Long) "UnitLayer__sget_SENSOR_RANGE_MULTIPLIER")
@@ -39,7 +40,8 @@
 (defn UnitLayer__sset_SENSOR_RANGE_MULTIPLIER [v]
   (do
     (ignore (UnitLayer__clinit))
-    (set! UnitLayer__sv_SENSOR_RANGE_MULTIPLIER v)
+    (when (Long.= jexc 0l)
+      (set! UnitLayer__sv_SENSOR_RANGE_MULTIPLIER v))
     v))
 (def UnitLayer__sv_MOVE 0l)
 (register UnitLayer__sget_MOVE (Fn [] Long) "UnitLayer__sget_MOVE")
@@ -51,7 +53,8 @@
 (defn UnitLayer__sset_MOVE [v]
   (do
     (ignore (UnitLayer__clinit))
-    (set! UnitLayer__sv_MOVE v)
+    (when (Long.= jexc 0l)
+      (set! UnitLayer__sv_MOVE v))
     v))
 (register UnitLayer__clinit (Fn [] Long) "UnitLayer__clinit")
 (defn UnitLayer__clinit []
@@ -64,7 +67,7 @@
       (do
         (set! UnitLayer__sinit 1l)
         (ignore (AdvancedRTSGameLayer__clinit))
-        (set! UnitLayer__sv_partialPositionList (BasicArrayListS__new_1 4l))
+        (let [jo1 (BasicArrayListS__new_1 4l)] (when (Long.= jexc 0l) (set! UnitLayer__sv_partialPositionList jo1)))
         (set! UnitLayer__sv_SENSOR_RANGE_MULTIPLIER 6l)
         (set! UnitLayer__sv_MOVE (jr_str "Moving"))
         (set! jret 0l)
@@ -231,7 +234,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (UnitLayer__initFields this))
-        (ignore (jm_setCollidableInferface_1__hO this (CollidableUnitBehavior__new_1 1l)))
+        (ignore (jm_setCollidableInferface_1__hO__xCollidableUnitBehavior this (CollidableUnitBehavior__new_1 1l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -299,14 +302,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setFrameByDirection_1__hO (UnitLayer__uget_initResourceAnimation this) l_direction))
+        (ignore (jm_setFrameByDirection_1__hO__xDirection (UnitLayer__uget_initResourceAnimation this) l_direction))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setFrameByDirection_1__hO (UnitLayer__uget_decalAnimation this) l_direction))
+        (ignore (jm_setFrameByDirection_1__hO__xDirection (UnitLayer__uget_decalAnimation this) l_direction))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -314,7 +317,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (UnitLayer__uset_rotationAnimationInterfaceP this (UnitLayer__uget_indexedButShouldBeRotationAnimationInterface this)))
-        (ignore (jm_setFrameByDirection_1__hO (UnitLayer__uget_rotationAnimationInterfaceP this) l_direction))
+        (ignore (jm_setFrameByDirection_1__hO__xDirection (UnitLayer__uget_rotationAnimationInterfaceP this) l_direction))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -361,18 +364,18 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_setAllBinaryGameLayerManager_1__pO (Fn [Long Long] Long) "UnitLayer__m_setAllBinaryGameLayerManager_1__pO")
-(defn UnitLayer__m_setAllBinaryGameLayerManager_1__pO [this p_allBinaryGameLayerManager]
+(register UnitLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager (Fn [Long Long] Long) "UnitLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager")
+(defn UnitLayer__m_setAllBinaryGameLayerManager_1__pO__xAllBinaryGameLayerManager [this p_allBinaryGameLayerManager]
   (let-do [l_allBinaryGameLayerManager 0l jret 0l jx 0l]
     (set! l_allBinaryGameLayerManager p_allBinaryGameLayerManager)
-    (ignore (AdvancedRTSGameLayer__m_setAllBinaryGameLayerManager_1__hO this l_allBinaryGameLayerManager))
+    (ignore (AdvancedRTSGameLayer__m_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager this l_allBinaryGameLayerManager))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setAllBinaryGameLayerManager_1__hO (UnitLayer__uget_initPathAnimation this) l_allBinaryGameLayerManager))
+        (ignore (jm_setAllBinaryGameLayerManager_1__hO__xAllBinaryGameLayerManager (UnitLayer__uget_initPathAnimation this) l_allBinaryGameLayerManager))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -382,8 +385,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_updateWaypointBehavior_1__pO (Fn [Long Long] Long) "UnitLayer__m_updateWaypointBehavior_1__pO")
-(defn UnitLayer__m_updateWaypointBehavior_1__pO [this p_geographicMapInterface]
+(register UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap (Fn [Long Long] Long) "UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap")
+(defn UnitLayer__m_updateWaypointBehavior_1__pO__xBasicGeographicMap [this p_geographicMapInterface]
   (let-do [l_geographicMapInterface 0l l_hashtable 0l l_features 0l l_waypoint 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_hashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
@@ -393,7 +396,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hUU l_hashtable (jgetf_ID (UnitLayer__uget_groupCommonFactory this)) (jm_getGroupInterface_0 this)))
+        (ignore (jm_put_2__hUA l_hashtable (jgetf_ID (UnitLayer__uget_groupCommonFactory this)) (jm_getGroupInterface_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -414,7 +417,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setWaypointBehavior_1__hO this (UnitWaypointBehavior2__new_2 this (jm_getNextInstance_4__hOUUU (UnitLayer__uget_waypointLayerInterfaceFactoryInterface this) l_hashtable (UnitLayer__uget_x this) (UnitLayer__uget_y this) (UnitLayer__uget_z this)))))
+        (ignore (jm_setWaypointBehavior_1__hO__xUnitWaypointBehavior2 this (UnitWaypointBehavior2__new_2 this (jm_getNextInstance_4__hOIII__xABHashtable_int_int_int (UnitLayer__uget_waypointLayerInterfaceFactoryInterface this) l_hashtable (UnitLayer__uget_x this) (UnitLayer__uget_y this) (UnitLayer__uget_z this)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -435,14 +438,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setWaypoint_1__hO (jm_getWaypointBehavior_0 this) l_waypoint))
+        (ignore (jm_setWaypoint_1__hO__xWaypointBase (jm_getWaypointBehavior_0 this) l_waypoint))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (AdvancedRTSGameLayer__m_updateWaypointBehavior_1__hO this l_geographicMapInterface))
+        (ignore (AdvancedRTSGameLayer__m_updateWaypointBehavior_1__hO__xBasicGeographicMap this l_geographicMapInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -459,11 +462,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_construct_1__pO (Fn [Long Long] Long) "UnitLayer__m_construct_1__pO")
-(defn UnitLayer__m_construct_1__pO [this p_rtsPlayerLayerInterface]
+(register UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface (Fn [Long Long] Long) "UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface")
+(defn UnitLayer__m_construct_1__pO__xRTSPlayerLayerInterface [this p_rtsPlayerLayerInterface]
   (let-do [l_rtsPlayerLayerInterface 0l jret 0l jx 0l]
     (set! l_rtsPlayerLayerInterface p_rtsPlayerLayerInterface)
-    (ignore (AdvancedRTSGameLayer__m_construct_1__hO this l_rtsPlayerLayerInterface))
+    (ignore (AdvancedRTSGameLayer__m_construct_1__hO__xRTSPlayerLayerInterface this l_rtsPlayerLayerInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -517,7 +520,7 @@
     jret))
 (register UnitLayer__m_updateSensorGeographicMapCellPositionList_0 (Fn [Long] Long) "UnitLayer__m_updateSensorGeographicMapCellPositionList_0")
 (defn UnitLayer__m_updateSensorGeographicMapCellPositionList_0 [this]
-  (let-do [l_currentGeographicMapCellPosition 0l l_sensorRange 0l l_geographicMapCompositeInterface 0l l_geographicMapInterface 0l l_tiledLayer 0l l_totalCells 0l l_geographicMapCellPositionFactory 0l l_column 0l l_row 0l l_lastColumn 0l l_lastRow 0l l_firstColumn 0l l_firstRow 0l l_index 0l jfirst_N105285 false l_index2 0l jfirst_N105293 false l_geographicMapCellPosition 0l jret 0l jx 0l]
+  (let-do [l_currentGeographicMapCellPosition 0l l_sensorRange 0l l_geographicMapCompositeInterface 0l l_geographicMapInterface 0l l_tiledLayer 0l l_totalCells 0l l_geographicMapCellPositionFactory 0l l_column 0l l_row 0l l_lastColumn 0l l_lastRow 0l l_firstColumn 0l l_firstRow 0l l_index 0l jfirst_N106241 false l_index2 0l jfirst_N106249 false l_geographicMapCellPosition 0l jret 0l jx 0l]
     (when (jt (jm_shouldProcess_0 (VisibleCellPositionsSingleton__s_getInstance_0)))
       (do
         (set! l_currentGeographicMapCellPosition (jm_getCurrentGeographicMapCellPosition_0 this))
@@ -534,7 +537,7 @@
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_add_1__hO (UnitLayer__uget_sensorGeographicMapCellPositionList this) l_currentGeographicMapCellPosition))
+            (ignore (jm_add_1__hO__xGeographicMapCellPosition (UnitLayer__uget_sensorGeographicMapCellPositionList this) l_currentGeographicMapCellPosition))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -589,7 +592,7 @@
             (set! l_lastRow (ji (Long.+ l_row l_totalCells)))
             (when (jt (jb (Long.> l_lastColumn (jm_getColumns_0 l_tiledLayer))))
               (do
-                (set! l_lastColumn (jm_getColumns_0 l_tiledLayer))
+                (let [jo1 (jm_getColumns_0 l_tiledLayer)] (when (Long.= jexc 0l) (set! l_lastColumn jo1)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -597,7 +600,7 @@
         (when (Long.= jx 0l)
           (when (jt (jb (Long.> l_lastRow (jm_getRows_0 l_tiledLayer))))
             (do
-              (set! l_lastRow (jm_getRows_0 l_tiledLayer))
+              (let [jo2 (jm_getRows_0 l_tiledLayer)] (when (Long.= jexc 0l) (set! l_lastRow jo2)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -611,23 +614,23 @@
             (when (jt (jb (Long.< l_firstRow 0l)))
               (set! l_firstRow 0l))
             (set! l_index (ji (Long.- l_lastColumn 1l)))
-            (set! jfirst_N105285 true)
+            (set! jfirst_N106241 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N105285)
+                (when (not jfirst_N106241)
                   (set! l_index (ji (Long.- l_index 1l))))
-                (set! jfirst_N105285 false)
+                (set! jfirst_N106241 false)
                 (when (not (jt (jb (not (Long.< l_index l_firstColumn)))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
                     (set! l_index2 (ji (Long.- l_lastRow 1l)))
-                    (set! jfirst_N105293 true)
+                    (set! jfirst_N106249 true)
                     (while (Long.= jx 0l)
                       (do
-                        (when (not jfirst_N105293)
+                        (when (not jfirst_N106249)
                           (set! l_index2 (ji (Long.- l_index2 1l))))
-                        (set! jfirst_N105293 false)
+                        (set! jfirst_N106249 false)
                         (when (not (jt (jb (not (Long.< l_index2 l_firstRow)))))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -636,9 +639,9 @@
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l))))
                         (when (Long.= jx 0l)
-                          (when (jt (jnot (jm_contains_1__hO (UnitLayer__uget_sensorGeographicMapCellPositionList this) l_geographicMapCellPosition)))
+                          (when (jt (jnot (jm_contains_1__hO__xGeographicMapCellPosition (UnitLayer__uget_sensorGeographicMapCellPositionList this) l_geographicMapCellPosition)))
                             (do
-                              (ignore (jm_add_1__hO (UnitLayer__uget_sensorGeographicMapCellPositionList this) l_geographicMapCellPosition))
+                              (ignore (jm_add_1__hO__xGeographicMapCellPosition (UnitLayer__uget_sensorGeographicMapCellPositionList this) l_geographicMapCellPosition))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))))))
                     (when (Long.= jx 2l) (set! jx 0l))
@@ -744,9 +747,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_setClosestGeographicMapCellHistory_1__pO (Fn [Long Long] Long) "UnitLayer__m_setClosestGeographicMapCellHistory_1__pO")
-(defn UnitLayer__m_setClosestGeographicMapCellHistory_1__pO [this p_pathsList]
-  (let-do [l_pathsList 0l l_closestIndex 0l l_shortestDistance 0l l_currentDistance 0l l_index 0l jfirst_N106319 false l_geographicMapCellPositionBasicArrayList 0l l_geographicMapCellPosition 0l jret 0l jx 0l]
+(register UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList (Fn [Long Long] Long) "UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList")
+(defn UnitLayer__m_setClosestGeographicMapCellHistory_1__pO__xBasicArrayList [this p_pathsList]
+  (let-do [l_pathsList 0l l_closestIndex 0l l_shortestDistance 0l l_currentDistance 0l l_index 0l jfirst_N107275 false l_geographicMapCellPositionBasicArrayList 0l l_geographicMapCellPosition 0l jret 0l jx 0l]
     (set! l_pathsList p_pathsList)
     (ignore (jm_setClosestGeographicMapCellHistory_2__hOO (UnitLayer__uget_rtsLogHelper this) this l_pathsList))
     (when (not (Long.= jexc 0l))
@@ -759,12 +762,12 @@
         (set! l_shortestDistance (Integer__sget_MAX_VALUE))
         (set! l_currentDistance (Integer__sget_MAX_VALUE))
         (set! l_index (ji (Long.- (jm_size_0 l_pathsList) 1l)))
-        (set! jfirst_N106319 true)
+        (set! jfirst_N107275 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N106319)
+            (when (not jfirst_N107275)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N106319 false)
+            (set! jfirst_N107275 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -779,7 +782,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_currentDistance (jm_getDistanceAt_2__hOU (UnitLayer__uget_layerDistanceUtil this) this (jm_getMidPoint_0 l_geographicMapCellPosition)))
+                (let [jo1 (jm_getDistanceAt_2__hOU (UnitLayer__uget_layerDistanceUtil this) this (jm_getMidPoint_0 l_geographicMapCellPosition))] (when (Long.= jexc 0l) (set! l_currentDistance jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -809,7 +812,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_teleportTo_1__hO this l_geographicMapCellPosition))
+              (ignore (jm_teleportTo_1__hO__xGeographicMapCellPosition this l_geographicMapCellPosition))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -819,12 +822,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_init_2__pOO (Fn [Long Long Long] Long) "UnitLayer__m_init_2__pOO")
-(defn UnitLayer__m_init_2__pOO [this p_geographicMapCellHistory p_geographicMapCellPositionBasicArrayList]
+(register UnitLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList (Fn [Long Long Long] Long) "UnitLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList")
+(defn UnitLayer__m_init_2__pOO__xGeographicMapCellHistory_BasicArrayList [this p_geographicMapCellHistory p_geographicMapCellPositionBasicArrayList]
   (let-do [l_geographicMapCellHistory 0l l_geographicMapCellPositionBasicArrayList 0l jret 0l jx 0l]
     (set! l_geographicMapCellHistory p_geographicMapCellHistory)
     (set! l_geographicMapCellPositionBasicArrayList p_geographicMapCellPositionBasicArrayList)
-    (ignore (jm_trackAll_1__hO l_geographicMapCellHistory l_geographicMapCellPositionBasicArrayList))
+    (ignore (jm_trackAll_1__hO__xBasicArrayList l_geographicMapCellHistory l_geographicMapCellPositionBasicArrayList))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -834,8 +837,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_onMovement_1__pO (Fn [Long Long] Long) "UnitLayer__m_onMovement_1__pO")
-(defn UnitLayer__m_onMovement_1__pO [this p_trackingEvent]
+(register UnitLayer__m_onMovement_1__pO__xTrackingEvent (Fn [Long Long] Long) "UnitLayer__m_onMovement_1__pO__xTrackingEvent")
+(defn UnitLayer__m_onMovement_1__pO__xTrackingEvent [this p_trackingEvent]
   (let-do [l_trackingEvent 0l l_layerInterface 0l l_e 0l jret 0l jx 0l]
     (set! l_trackingEvent p_trackingEvent)
     (while (Long.= jx 0l)
@@ -846,7 +849,7 @@
         (when (Long.= jx 0l)
           (when (jt (jb (not (Long.= (jr_aget (jm_getGroupInterface_0 l_layerInterface) 0l) (jr_aget (jm_getGroupInterface_0 this) 0l)))))
             (do
-              (ignore (jm_add_1__hO (jm_getPossibleTargetList_0 (jm_getUnitWaypointBehavior_0 this)) l_layerInterface))
+              (ignore (jm_add_1__hO__xAdvancedRTSGameLayer (jm_getPossibleTargetList_0 (jm_getUnitWaypointBehavior_0 this)) l_layerInterface))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l))
               (when (Long.= jx 0l)
@@ -876,8 +879,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_onMovementFound_1__pO (Fn [Long Long] Long) "UnitLayer__m_onMovementFound_1__pO")
-(defn UnitLayer__m_onMovementFound_1__pO [this p_trackingEvent]
+(register UnitLayer__m_onMovementFound_1__pO__xTrackingEvent (Fn [Long Long] Long) "UnitLayer__m_onMovementFound_1__pO__xTrackingEvent")
+(defn UnitLayer__m_onMovementFound_1__pO__xTrackingEvent [this p_trackingEvent]
   (let-do [l_trackingEvent 0l l_layerInterface 0l jret 0l jx 0l]
     (set! l_trackingEvent p_trackingEvent)
     (set! l_layerInterface (jm_getLayerInterface_0 l_trackingEvent))
@@ -888,7 +891,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= (jr_aget (jm_getGroupInterface_0 l_layerInterface) 0l) (jr_aget (jm_getGroupInterface_0 this) 0l)))))
         (do
-          (ignore (jm_add_1__hO (jm_getPossibleTargetList_0 (jm_getUnitWaypointBehavior_0 this)) l_layerInterface))
+          (ignore (jm_add_1__hO__xAdvancedRTSGameLayer (jm_getPossibleTargetList_0 (jm_getUnitWaypointBehavior_0 this)) l_layerInterface))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -954,8 +957,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_processBuiltTick_1__pO (Fn [Long Long] Long) "UnitLayer__m_processBuiltTick_1__pO")
-(defn UnitLayer__m_processBuiltTick_1__pO [this p_allBinaryLayerManager]
+(register UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager")
+(defn UnitLayer__m_processBuiltTick_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
   (let-do [l_allBinaryLayerManager 0l l_currentFrame 0l l_size 0l jret 0l jx 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (if (jt (jnot (jm_isAlive_0 (jm_getHealthInterface_0 this))))
@@ -1010,7 +1013,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_vibrate_3__hUII (UnitLayer__uget_vibration this) (UnitLayer__uget_duration this) 0l 0l))
+              (ignore (jm_vibrate_3__hIII (UnitLayer__uget_vibration this) (UnitLayer__uget_duration this) 0l 0l))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -1023,7 +1026,7 @@
                   (set! jret 0l)
                   (set! jx 1l)))))))
       (do
-        (ignore (AdvancedRTSGameLayer__m_processBuiltTick_1__hO this l_allBinaryLayerManager))
+        (ignore (AdvancedRTSGameLayer__m_processBuiltTick_1__hO__xAllBinaryLayerManager this l_allBinaryLayerManager))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1037,7 +1040,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_processTick_1__hO (jm_getUnitWaypointBehavior_0 this) l_allBinaryLayerManager))
+        (ignore (jm_processTick_1__hO__xAllBinaryLayerManager (jm_getUnitWaypointBehavior_0 this) l_allBinaryLayerManager))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1047,8 +1050,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_teleportTo_1__pO (Fn [Long Long] Long) "UnitLayer__m_teleportTo_1__pO")
-(defn UnitLayer__m_teleportTo_1__pO [this p_geographicMapCellPosition]
+(register UnitLayer__m_teleportTo_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "UnitLayer__m_teleportTo_1__pO__xGeographicMapCellPosition")
+(defn UnitLayer__m_teleportTo_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l l_point 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
     (set! l_point (jm_getMidPoint_0 l_geographicMapCellPosition))
@@ -1058,7 +1061,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setPosition_3__hIIU this (ji (Long.- (jm_getX_0 l_point) (jm_getHalfWidth_0 this))) (ji (Long.- (jm_getY_0 l_point) (jm_getHalfHeight_0 this))) (UnitLayer__uget_z this)))
+        (ignore (jm_setPosition_3__hIII this (ji (Long.- (jm_getX_0 l_point) (jm_getHalfWidth_0 this))) (ji (Long.- (jm_getY_0 l_point) (jm_getHalfHeight_0 this))) (UnitLayer__uget_z this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1079,7 +1082,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_geographicMapCellPosition (jm_getCellPositionAtXY_2__hUU l_geographicMapInterface (ji (Long.+ (UnitLayer__uget_x this) (jm_getHalfWidth_0 this))) (ji (Long.+ (UnitLayer__uget_y this) (jm_getHalfHeight_0 this)))))
+        (set! l_geographicMapCellPosition (jm_getCellPositionAtXY_2__hII l_geographicMapInterface (ji (Long.+ (UnitLayer__uget_x this) (jm_getHalfWidth_0 this))) (ji (Long.+ (UnitLayer__uget_y this) (jm_getHalfHeight_0 this)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1087,7 +1090,7 @@
     (when (Long.= jx 0l)
       (do
         (set! l_raceTrackGeographicMap l_geographicMapInterface)
-        (when (jt (jnot (jm_isValid_1__hO l_raceTrackGeographicMap l_geographicMapCellPosition)))
+        (when (jt (jnot (jm_isValid_1__hO__xGeographicMapCellPosition l_raceTrackGeographicMap l_geographicMapCellPosition)))
           (do
             (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "Position is not really on the map: ") (jr_strOf l_geographicMapCellPosition)))))
             (when (not (Long.= jexc 0l))
@@ -1103,14 +1106,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_fire_2__pOO (Fn [Long Long Long] Long) "UnitLayer__m_fire_2__pOO")
-(defn UnitLayer__m_fire_2__pOO [this p_layerManager p_gameKeyEvent]
+(register UnitLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent (Fn [Long Long Long] Long) "UnitLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent")
+(defn UnitLayer__m_fire_2__pOO__xAllBinaryLayerManager_GameKeyEvent [this p_layerManager p_gameKeyEvent]
   (let-do [l_layerManager 0l l_gameKeyEvent 0l jret 0l jx 0l]
     (set! l_layerManager p_layerManager)
     (set! l_gameKeyEvent p_gameKeyEvent)
     (if (jt (jm_isTimeTNT_0 (UnitLayer__uget_fireTimeHelper this)))
       (do
-        (ignore (jm_fireAll_1__hO this l_layerManager))
+        (ignore (jm_fireAll_1__hO__xAllBinaryLayerManager this l_layerManager))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1277,9 +1280,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_processInput_1__pO (Fn [Long Long] Long) "UnitLayer__m_processInput_1__pO")
-(defn UnitLayer__m_processInput_1__pO [this p_layerManager]
-  (let-do [l_layerManager 0l l_list 0l l_size 0l l_index 0l jfirst_N110784 false l_anyType 0l l_key 0l jret 0l jx 0l]
+(register UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager")
+(defn UnitLayer__m_processInput_1__pO__xAllBinaryLayerManager [this p_layerManager]
+  (let-do [l_layerManager 0l l_list 0l l_size 0l l_index 0l jfirst_N111740 false l_anyType 0l l_key 0l jret 0l jx 0l]
     (set! l_layerManager p_layerManager)
     (set! l_list (jm_getGameKeyEventList_0 this))
     (when (not (Long.= jexc 0l))
@@ -1296,12 +1299,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N110784 true)
+        (set! jfirst_N111740 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N110784)
+            (when (not jfirst_N111740)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N110784 false)
+            (set! jfirst_N111740 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -1311,7 +1314,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_key (GameKeyEventUtil__s_getKey_1__hO l_anyType))
+                (set! l_key (GameKeyEventUtil__s_getKey_1__hO__xAny l_anyType))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -1350,8 +1353,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_accelerate_1__pO (Fn [Long Long] Long) "UnitLayer__m_accelerate_1__pO")
-(defn UnitLayer__m_accelerate_1__pO [this p_accelerate]
+(register UnitLayer__m_accelerate_1__pO__xBasicDecimal (Fn [Long Long] Long) "UnitLayer__m_accelerate_1__pO__xBasicDecimal")
+(defn UnitLayer__m_accelerate_1__pO__xBasicDecimal [this p_accelerate]
   (let-do [l_accelerate 0l jret 0l jx 0l]
     (set! l_accelerate p_accelerate)
     (ignore (jm_addVelocityi_3__hLII (jm_getVelocityProperties_0 (jm_getVehicleProperties_0 this)) (jm_getUnscaled_0 l_accelerate) (jm_getAngle_0 (jm_getAngleInfoP_0 (UnitLayer__uget_rotationAnimationInterfaceP this))) 90l))
@@ -1364,8 +1367,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_fireAll_1__pO (Fn [Long Long] Long) "UnitLayer__m_fireAll_1__pO")
-(defn UnitLayer__m_fireAll_1__pO [this p_layerManager]
+(register UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager")
+(defn UnitLayer__m_fireAll_1__pO__xAllBinaryLayerManager [this p_layerManager]
   (let-do [l_layerManager 0l l_angleInfo 0l l_angle 0l l_salvoInterface 0l jret 0l jx 0l]
     (set! l_layerManager p_layerManager)
     (set! l_angleInfo (jm_getAngleInfoP_0 (UnitLayer__uget_rotationAnimationInterfaceP this)))
@@ -1375,14 +1378,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_angle (ji (ji (Long.+ (jm_getAngle_0 l_angleInfo) (UnitLayer__uget_slightAngle this)))))
+        (set! l_angle (ji (Long.+ (jm_getAngle_0 l_angleInfo) (UnitLayer__uget_slightAngle this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hUU (UnitLayer__uget_hashtable this) (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 1l) (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) (ji (jm_getValue_0 (jm_getAt_1__hI (AngleFactory__s_getInstance_0) l_angle))))))
+        (ignore (jm_put_2__hUU (UnitLayer__uget_hashtable this) (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 1l) (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) (jm_getValue_0 (jm_getAt_1__hI (AngleFactory__s_getInstance_0) l_angle)))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1396,7 +1399,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_process_3__hOII l_salvoInterface l_layerManager (jr_i16 l_angle) (jr_i16 90l)))
+        (ignore (jm_process_3__hOII__xAllBinaryLayerManager_short_short l_salvoInterface l_layerManager (jr_i16 l_angle) (jr_i16 90l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1593,7 +1596,7 @@
             (do
               (set! jret 1l)
               (set! jx 1l))))
-        (if (jt (jb (Long.= (ji (jm_getValue_0 (UnitLayer__uget_movementAngle this))) l_angle)))
+        (if (jt (jb (Long.= (jm_getValue_0 (UnitLayer__uget_movementAngle this)) l_angle)))
           (do
             (when (jt (jb (and (jt (jb (Long.> l_dx 0l))) (jt (jb (Long.= (UnitLayer__uget_movementAngle this) (jgetf_LEFT (UnitLayer__uget_angleFactory this))))))))
               (do
@@ -1709,7 +1712,7 @@
                           (set! jx 1l)))
                       (when (Long.= jx 0l)
                         (do
-                          (ignore (jm_add_1__hU (jm_getGameKeyEventList_0 this) (jm_getInstanceForKey_2__hOU l_gameKeyEventFactory this (Canvas__sget_RIGHT))))
+                          (ignore (jm_add_1__hU (jm_getGameKeyEventList_0 this) (jm_getInstanceForKey_2__hOI l_gameKeyEventFactory this (Canvas__sget_RIGHT))))
                           (when (not (Long.= jexc 0l))
                             (do
                               (set! jret 0l)
@@ -1722,7 +1725,7 @@
                           (set! jx 1l)))
                       (when (Long.= jx 0l)
                         (do
-                          (ignore (jm_add_1__hU (jm_getGameKeyEventList_0 this) (jm_getInstanceForKey_2__hOU l_gameKeyEventFactory this (Canvas__sget_LEFT))))
+                          (ignore (jm_add_1__hU (jm_getGameKeyEventList_0 this) (jm_getInstanceForKey_2__hOI l_gameKeyEventFactory this (Canvas__sget_LEFT))))
                           (when (not (Long.= jexc 0l))
                             (do
                               (set! jret 0l)
@@ -1808,7 +1811,7 @@
     jret))
 (register UnitLayer__m_trackToDXYTargetAngle_3__pIII (Fn [Long Long Long Long] Long) "UnitLayer__m_trackToDXYTargetAngle_3__pIII")
 (defn UnitLayer__m_trackToDXYTargetAngle_3__pIII [this p_dx p_dy p_targetAngle]
-  (let-do [l_dx 0l l_dy 0l l_targetAngle 0l l_list 0l l_index 0l jfirst_N115749 false l_steeringVisitor 0l l_anyType 0l jret 0l jx 0l]
+  (let-do [l_dx 0l l_dy 0l l_targetAngle 0l l_list 0l l_index 0l jfirst_N116705 false l_steeringVisitor 0l l_anyType 0l jret 0l jx 0l]
     (set! l_dx p_dx)
     (set! l_dy p_dy)
     (set! l_targetAngle p_targetAngle)
@@ -1821,12 +1824,12 @@
       (if (jt (jb (Long.> (jm_size_0 l_list) 0l)))
         (do
           (set! l_index (ji (Long.- (jm_size_0 l_list) 1l)))
-          (set! jfirst_N115749 true)
+          (set! jfirst_N116705 true)
           (while (Long.= jx 0l)
             (do
-              (when (not jfirst_N115749)
+              (when (not jfirst_N116705)
                 (set! l_index (ji (Long.- l_index 1l))))
-              (set! jfirst_N115749 false)
+              (set! jfirst_N116705 false)
               (when (not (jt (jb (not (Long.< l_index 0l)))))
                 (set! jx 2l))
               (when (Long.= jx 0l)
@@ -1895,13 +1898,13 @@
                     (set! jx 1l))))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_add_1__hU (jm_getGameKeyEventList_0 this) (jm_getInstanceForKey_2__hOU l_gameKeyEventFactory this (Canvas__sget_UP))))
+              (ignore (jm_add_1__hU (jm_getGameKeyEventList_0 this) (jm_getInstanceForKey_2__hOI l_gameKeyEventFactory this (Canvas__sget_UP))))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
                   (set! jx 1l))))))
         (do
-          (ignore (jm_update_2__hUU (UnitLayer__uget_captionAnimationHelper this) (jgetf_FIRE (CommonPhoneStrings__s_getInstance_0)) (jgetf_RED (UnitLayer__uget_basicColorFactory this))))
+          (ignore (jm_update_2__hSU (UnitLayer__uget_captionAnimationHelper this) (jgetf_FIRE (CommonPhoneStrings__s_getInstance_0)) (jgetf_RED (UnitLayer__uget_basicColorFactory this))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -1999,21 +2002,21 @@
                       (do
                         (set! l_x (ji (Long.+ (UnitLayer__uget_x this) (ji l_velocityXScaled))))
                         (set! l_y (ji (Long.+ (UnitLayer__uget_y this) (ji l_velocityYScaled))))
-                        (set! l_x (jm_keepOnMapX_3__hOII l_tiledLayerUtil l_tiledLayer l_x (jm_getWidth_0 this)))
+                        (let [jo1 (jm_keepOnMapX_3__hOII__xAllBinaryTiledLayer_int_int l_tiledLayerUtil l_tiledLayer l_x (jm_getWidth_0 this))] (when (Long.= jexc 0l) (set! l_x jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_y (jm_keepOnMapY_3__hOII l_tiledLayerUtil l_tiledLayer l_y (jm_getHeight_0 this)))
+                        (let [jo2 (jm_keepOnMapY_3__hOII__xAllBinaryTiledLayer_int_int l_tiledLayerUtil l_tiledLayer l_y (jm_getHeight_0 this))] (when (Long.= jexc 0l) (set! l_y jo2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_setPosition_3__hIIU this l_x l_y (UnitLayer__uget_z this)))
+                        (ignore (jm_setPosition_3__hIII this l_x l_y (UnitLayer__uget_z this)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l)))))
                   (do
-                    (set! l_allbinaryLayer (jm_getLayerInterface_1__hO (DropCellPositionHistory__s_getInstance_0) l_cellPosition))
+                    (set! l_allbinaryLayer (jm_getLayerInterface_1__hO__xGeographicMapCellPosition (DropCellPositionHistory__s_getInstance_0) l_cellPosition))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -2023,7 +2026,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_addBuildingChase_2__hOO (jm_getUnitWaypointBehavior_0 this) l_allbinaryLayer l_cellPosition))
+                        (ignore (jm_addBuildingChase_2__hOO__xAllBinaryLayer_GeographicMapCellPosition (jm_getUnitWaypointBehavior_0 this) l_allbinaryLayer l_cellPosition))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))))))
         (when (Long.= jx 0l)
@@ -2091,13 +2094,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_paint_1__pO (Fn [Long Long] Long) "UnitLayer__m_paint_1__pO")
-(defn UnitLayer__m_paint_1__pO [this p_graphics]
+(register UnitLayer__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "UnitLayer__m_paint_1__pO__xGraphics")
+(defn UnitLayer__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_viewPosition 0l l_viewX 0l l_viewY 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (when (jt (jm_isVisible_0 this))
       (do
-        (ignore (AdvancedRTSGameLayer__m_paint_1__hO this l_graphics))
+        (ignore (AdvancedRTSGameLayer__m_paint_1__hO__xGraphics this l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -2125,56 +2128,56 @@
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_paintXY_3__hOII (UnitLayer__uget_decalAnimation this) l_graphics l_viewX l_viewY))
+            (ignore (jm_paintXY_3__hOII__xGraphics_int_int (UnitLayer__uget_decalAnimation this) l_graphics l_viewX l_viewY))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_paintXY_3__hOII (UnitLayer__uget_rangeAnimation this) l_graphics l_viewX l_viewY))
+            (ignore (jm_paintXY_3__hOII__xGraphics_int_int (UnitLayer__uget_rangeAnimation this) l_graphics l_viewX l_viewY))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_paintXY_3__hOII (UnitLayer__uget_sensorRangeAnimation this) l_graphics l_viewX l_viewY))
+            (ignore (jm_paintXY_3__hOII__xGraphics_int_int (UnitLayer__uget_sensorRangeAnimation this) l_graphics l_viewX l_viewY))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_paint_1__hO (UnitLayer__uget_damageFloatersPaintableInterface this) l_graphics))
+            (ignore (jm_paint_1__hO__xGraphics (UnitLayer__uget_damageFloatersPaintableInterface this) l_graphics))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_paint_1__hO (UnitLayer__uget_healthBar this) l_graphics))
+            (ignore (jm_paint_1__hO__xGraphics (UnitLayer__uget_healthBar this) l_graphics))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_paintXY_3__hOII (UnitLayer__uget_captionAnimationHelper this) l_graphics l_viewX l_viewY))
+            (ignore (jm_paintXY_3__hOII__xGraphics_int_int (UnitLayer__uget_captionAnimationHelper this) l_graphics l_viewX l_viewY))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_paintXY_3__hOII (UnitLayer__uget_pathAnimation this) l_graphics l_viewX l_viewY))
+            (ignore (jm_paintXY_3__hOII__xGraphics_int_int (UnitLayer__uget_pathAnimation this) l_graphics l_viewX l_viewY))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_paintXY_3__hOII (UnitLayer__uget_resourceAnimation this) l_graphics l_viewX l_viewY))
+            (ignore (jm_paintXY_3__hOII__xGraphics_int_int (UnitLayer__uget_resourceAnimation this) l_graphics l_viewX l_viewY))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -2184,8 +2187,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UnitLayer__m_onBuildingEvent_1__pO (Fn [Long Long] Long) "UnitLayer__m_onBuildingEvent_1__pO")
-(defn UnitLayer__m_onBuildingEvent_1__pO [this p_event]
+(register UnitLayer__m_onBuildingEvent_1__pO__xRTSLayerEvent (Fn [Long Long] Long) "UnitLayer__m_onBuildingEvent_1__pO__xRTSLayerEvent")
+(defn UnitLayer__m_onBuildingEvent_1__pO__xRTSLayerEvent [this p_event]
   (let-do [l_event 0l l_buildingLayer 0l jret 0l jx 0l]
     (set! l_event p_event)
     (set! l_buildingLayer (jm_getRtsLayer_0 l_event))
@@ -2195,7 +2198,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_moveAwayFromBuilding_1__hO (jm_getUnitWaypointBehavior_0 this) l_buildingLayer))
+        (ignore (jm_moveAwayFromBuilding_1__hO__xBuildingLayer (jm_getUnitWaypointBehavior_0 this) l_buildingLayer))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -2320,7 +2323,7 @@
                                 (set! jx 1l)))
                             (when (Long.= jx 0l)
                               (do
-                                (ignore (jm_vibrate_3__hUII (UnitLayer__uget_vibration this) (UnitLayer__uget_duration this) 0l 0l))
+                                (ignore (jm_vibrate_3__hIII (UnitLayer__uget_vibration this) (UnitLayer__uget_duration this) 0l 0l))
                                 (when (not (Long.= jexc 0l))
                                   (do
                                     (set! jret 0l)
@@ -2334,7 +2337,7 @@
                                   (set! jx 1l)))
                               (when (Long.= jx 0l)
                                 (do
-                                  (ignore (jm_vibrate_3__hUII (UnitLayer__uget_vibration this) (ji (Long.* (UnitLayer__uget_duration this) 2l)) 0l 0l))
+                                  (ignore (jm_vibrate_3__hIII (UnitLayer__uget_vibration this) (ji (Long.* (UnitLayer__uget_duration this) 2l)) 0l 0l))
                                   (when (not (Long.= jexc 0l))
                                     (do
                                       (set! jret 0l)
@@ -2348,7 +2351,7 @@
                                     (set! jx 1l)))
                                 (when (Long.= jx 0l)
                                   (do
-                                    (ignore (jm_vibrate_3__hUII (UnitLayer__uget_vibration this) (ji (Long.* (UnitLayer__uget_duration this) 4l)) 0l 0l))
+                                    (ignore (jm_vibrate_3__hIII (UnitLayer__uget_vibration this) (ji (Long.* (UnitLayer__uget_duration this) 4l)) 0l 0l))
                                     (when (not (Long.= jexc 0l))
                                       (do
                                         (set! jret 0l)
@@ -2405,8 +2408,8 @@
     (set! l_resource p_resource)
     (ignore (UnitLayer__uset_resourceLoad this (ji (Long.+ (UnitLayer__uget_resourceLoad this) l_resource))))
     0l))
-(register UnitLayer__m_handleCost_1__pO (Fn [Long Long] Long) "UnitLayer__m_handleCost_1__pO")
-(defn UnitLayer__m_handleCost_1__pO [this p_ownerLayer]
+(register UnitLayer__m_handleCost_1__pO__xPathFindingLayerInterface (Fn [Long Long] Long) "UnitLayer__m_handleCost_1__pO__xPathFindingLayerInterface")
+(defn UnitLayer__m_handleCost_1__pO__xPathFindingLayerInterface [this p_ownerLayer]
   (let-do [l_ownerLayer 0l jret 0l jx 0l]
     (set! l_ownerLayer p_ownerLayer)
     (when (jt (jb (Long.> (jm_getLoad_0 this) 0l)))

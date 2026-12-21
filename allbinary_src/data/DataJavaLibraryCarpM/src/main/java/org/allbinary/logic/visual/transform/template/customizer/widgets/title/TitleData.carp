@@ -27,7 +27,8 @@
 (defn TitleData__sset_instance [v]
   (do
     (ignore (TitleData__clinit))
-    (set! TitleData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TitleData__sv_instance v))
     v))
 (register TitleData__clinit (Fn [] Long) "TitleData__clinit")
 (defn TitleData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TitleData__sinit 1l)
         (ignore (Object__clinit))
-        (set! TitleData__sv_instance (TitleData__new_0))
+        (let [jo1 (TitleData__new_0)] (when (Long.= jexc 0l) (set! TitleData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

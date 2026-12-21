@@ -94,9 +94,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register OrderItemsEntity__m_insert_2__pSO (Fn [Long Long Long] Long) "OrderItemsEntity__m_insert_2__pSO")
-(defn OrderItemsEntity__m_insert_2__pSO [this p_userName p_order]
-  (let-do [l_userName 0l l_order 0l l_vector 0l l_basket 0l l_items 0l l_ZERO_STRING 0l l_EMPTY_STRING 0l l_inventoryEntity 0l l_itemsArray 0l l_itemsSize 0l l_i 0l jfirst_N79454 false l_item 0l l_itemInterface 0l l_e 0l jret 0l jx 0l]
+(register OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface (Fn [Long Long Long] Long) "OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface")
+(defn OrderItemsEntity__m_insert_2__pSO__xString_OrderInterface [this p_userName p_order]
+  (let-do [l_userName 0l l_order 0l l_vector 0l l_basket 0l l_items 0l l_ZERO_STRING 0l l_EMPTY_STRING 0l l_inventoryEntity 0l l_itemsArray 0l l_itemsSize 0l l_i 0l jfirst_N81143 false l_item 0l l_itemInterface 0l l_e 0l jret 0l jx 0l]
     (set! l_userName p_userName)
     (set! l_order p_order)
     (set! l_vector (BasicArrayListD__new_0))
@@ -140,12 +140,12 @@
               (do
                 (set! l_itemsSize (jr_alen l_itemsArray))
                 (set! l_i 0l)
-                (set! jfirst_N79454 true)
+                (set! jfirst_N81143 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N79454)
+                    (when (not jfirst_N81143)
                       (set! l_i (ji (Long.+ l_i 1l))))
-                    (set! jfirst_N79454 false)
+                    (set! jfirst_N81143 false)
                     (when (not (jt (jb (Long.< l_i l_itemsSize))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -160,7 +160,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_vector (BasicArrayListD__new_0))
+                        (let [jo1 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! l_vector jo1)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -250,7 +250,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_add_1__hU l_vector (jm_getType_0 l_itemInterface)))
+                        (ignore (jm_add_1__hS l_vector (jm_getType_0 l_itemInterface)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
@@ -380,7 +380,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_insert_1__hO this l_vector))
+                        (ignore (jm_insert_1__hO__xBasicArrayList this l_vector))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -389,7 +389,7 @@
             (when (Long.= jx 0l)
               (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
                 (do
-                  (ignore (jm_putF_3__hSOU (OrderItemsEntity__uget_logUtil this) (jr_concat (jr_str "Command Success Added: ") (jr_strOfLong (jm_size_0 l_items))) this (OrderItemsEntity__uget_INSERT this)))
+                  (ignore (jm_putF_3__hSOS (OrderItemsEntity__uget_logUtil this) (jr_concat (jr_str "Command Success Added: ") (jr_strOfLong (jm_size_0 l_items))) this (OrderItemsEntity__uget_INSERT this)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))
             (when (Long.= jx 0l)
@@ -401,7 +401,7 @@
             (set! jexc 0l)
             (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLLOGGING (LogConfigTypeFactory__s_getInstance_0))))
               (do
-                (ignore (jm_put_4__hSOUU (OrderItemsEntity__uget_logUtil this) (jr_concat (jr_str "Command Failed: ") (jm_toString_0 l_vector)) this (OrderItemsEntity__uget_INSERT this) l_e))
+                (ignore (jm_put_4__hSOSU (OrderItemsEntity__uget_logUtil this) (jr_concat (jr_str "Command Failed: ") (jm_toString_0 l_vector)) this (OrderItemsEntity__uget_INSERT this) l_e))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -449,7 +449,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (AbSqlBean__m_updateWhere_2__hOO this l_whereHashMap l_updateHashMap))
+            (ignore (AbSqlBean__m_updateWhere_2__hOO__xHashMap_HashMap this l_whereHashMap l_updateHashMap))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -478,7 +478,7 @@
     jret))
 (register OrderItemsEntity__m_isEverythingShipped_1__pS (Fn [Long Long] Long) "OrderItemsEntity__m_isEverythingShipped_1__pS")
 (defn OrderItemsEntity__m_isEverythingShipped_1__pS [this p_orderId]
-  (let-do [l_orderId 0l l_itemStatusVector 0l l_size 0l l_index 0l jfirst_N82294 false l_status 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_orderId 0l l_itemStatusVector 0l l_size 0l l_index 0l jfirst_N83983 false l_status 0l l_e 0l jret 0l jx 0l]
     (set! l_orderId p_orderId)
     (while (Long.= jx 0l)
       (do
@@ -493,12 +493,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N82294 true)
+            (set! jfirst_N83983 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N82294)
+                (when (not jfirst_N83983)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N82294 false)
+                (set! jfirst_N83983 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -550,7 +550,7 @@
     jret))
 (register OrderItemsEntity__m_getBasketReview_1__pS (Fn [Long Long] Long) "OrderItemsEntity__m_getBasketReview_1__pS")
 (defn OrderItemsEntity__m_getBasketReview_1__pS [this p_orderId]
-  (let-do [l_orderId 0l l_basketReview 0l l_keyValues 0l l_items 0l l_entryData 0l l_EMPTY_STRING 0l l_itemsArray 0l l_itemsSize 0l l_i 0l jfirst_N83165 false l_itemHashMap 0l l_item 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_orderId 0l l_basketReview 0l l_keyValues 0l l_items 0l l_entryData 0l l_EMPTY_STRING 0l l_itemsArray 0l l_itemsSize 0l l_i 0l jfirst_N84854 false l_itemHashMap 0l l_item 0l l_e 0l jret 0l jx 0l]
     (set! l_orderId p_orderId)
     (while (Long.= jx 0l)
       (do
@@ -569,7 +569,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_items (AbSqlBean__m_getRows_1__hO this l_keyValues))
+            (set! l_items (AbSqlBean__m_getRows_1__hO__xHashMap this l_keyValues))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -592,12 +592,12 @@
                 (do
                   (set! l_itemsSize (jr_alen l_itemsArray))
                   (set! l_i 0l)
-                  (set! jfirst_N83165 true)
+                  (set! jfirst_N84854 true)
                   (while (Long.= jx 0l)
                     (do
-                      (when (not jfirst_N83165)
+                      (when (not jfirst_N84854)
                         (set! l_i (ji (Long.+ l_i 1l))))
-                      (set! jfirst_N83165 false)
+                      (set! jfirst_N84854 false)
                       (when (not (jt (jb (Long.< l_i l_itemsSize))))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
@@ -652,7 +652,7 @@
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
                         (do
-                          (ignore (jm_addItem_1__hO l_basketReview l_item))
+                          (ignore (jm_addItem_1__hO__xItem l_basketReview l_item))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))))
                   (when (Long.= jx 2l) (set! jx 0l))
@@ -956,7 +956,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hU l_stringBuffer (jgetf_CATEGORY (OrderItemsEntity__uget_basicItemData this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jgetf_CATEGORY (OrderItemsEntity__uget_basicItemData this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -970,7 +970,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hU l_stringBuffer (jgetf_TYPE (OrderItemsEntity__uget_basicItemData this))))
+        (ignore (jm_append_1__hS l_stringBuffer (jgetf_TYPE (OrderItemsEntity__uget_basicItemData this))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1110,7 +1110,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hU l_stringBuffer (OrderHistoryData__sget_TAX)))
+        (ignore (jm_append_1__hS l_stringBuffer (OrderHistoryData__sget_TAX)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1365,7 +1365,7 @@
 (register OrderItemsEntity__m_createTable_0 (Fn [Long] Long) "OrderItemsEntity__m_createTable_0")
 (defn OrderItemsEntity__m_createTable_0 [this]
   (let-do [jret 0l jx 0l]
-    (set! jret (AbSqlBean__m_createTable_1__hO this (jm_createTableStatement_0 this)))
+    (set! jret (AbSqlBean__m_createTable_1__hS this (jm_createTableStatement_0 this)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -1382,11 +1382,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OrderItemsEntity__m_insert_1__pO (Fn [Long Long] Long) "OrderItemsEntity__m_insert_1__pO")
-(defn OrderItemsEntity__m_insert_1__pO [this p_values]
+(register OrderItemsEntity__m_insert_1__pO__xBasicArrayList (Fn [Long Long] Long) "OrderItemsEntity__m_insert_1__pO__xBasicArrayList")
+(defn OrderItemsEntity__m_insert_1__pO__xBasicArrayList [this p_values]
   (let-do [l_values 0l jret 0l jx 0l]
     (set! l_values p_values)
-    (ignore (AbSqlBean__m_insert_1__hO this l_values))
+    (ignore (AbSqlBean__m_insert_1__hO__xBasicArrayList this l_values))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

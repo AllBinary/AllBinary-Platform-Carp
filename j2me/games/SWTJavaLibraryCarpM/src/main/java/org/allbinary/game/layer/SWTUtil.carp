@@ -26,7 +26,8 @@
 (defn SWTUtil__sset_isSWT [v]
   (do
     (ignore (SWTUtil__clinit))
-    (set! SWTUtil__sv_isSWT v)
+    (when (Long.= jexc 0l)
+      (set! SWTUtil__sv_isSWT v))
     v))
 (def SWTUtil__sv_SWT 0l)
 (register SWTUtil__sget_SWT (Fn [] Long) "SWTUtil__sget_SWT")
@@ -38,7 +39,8 @@
 (defn SWTUtil__sset_SWT [v]
   (do
     (ignore (SWTUtil__clinit))
-    (set! SWTUtil__sv_SWT v)
+    (when (Long.= jexc 0l)
+      (set! SWTUtil__sv_SWT v))
     v))
 (register SWTUtil__clinit (Fn [] Long) "SWTUtil__clinit")
 (defn SWTUtil__clinit []

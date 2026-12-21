@@ -27,7 +27,8 @@
 (defn InputProcessorFactory__sset_instance [v]
   (do
     (ignore (InputProcessorFactory__clinit))
-    (set! InputProcessorFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! InputProcessorFactory__sv_instance v))
     v))
 (register InputProcessorFactory__clinit (Fn [] Long) "InputProcessorFactory__clinit")
 (defn InputProcessorFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! InputProcessorFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! InputProcessorFactory__sv_instance (InputProcessorFactory__new_0))
+        (let [jo1 (InputProcessorFactory__new_0)] (when (Long.= jexc 0l) (set! InputProcessorFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

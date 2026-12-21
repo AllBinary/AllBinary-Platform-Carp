@@ -27,7 +27,8 @@
 (defn GameInputMotionEventProcessorAPI1__sset_instance [v]
   (do
     (ignore (GameInputMotionEventProcessorAPI1__clinit))
-    (set! GameInputMotionEventProcessorAPI1__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameInputMotionEventProcessorAPI1__sv_instance v))
     v))
 (register GameInputMotionEventProcessorAPI1__clinit (Fn [] Long) "GameInputMotionEventProcessorAPI1__clinit")
 (defn GameInputMotionEventProcessorAPI1__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameInputMotionEventProcessorAPI1__sinit 1l)
         (ignore (BaseGameInputMotionEventProcessor__clinit))
-        (set! GameInputMotionEventProcessorAPI1__sv_instance (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GameInputMotionEventProcessorAPI1__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -113,8 +114,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GameInputMotionEventProcessorAPI1__m_process_1__pO (Fn [Long Long] Long) "GameInputMotionEventProcessorAPI1__m_process_1__pO")
-(defn GameInputMotionEventProcessorAPI1__m_process_1__pO [this p_motionEvent]
+(register GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent (Fn [Long Long] Long) "GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent")
+(defn GameInputMotionEventProcessorAPI1__m_process_1__pO__xMotionEvent [this p_motionEvent]
   (let-do [l_motionEvent 0l l_x 0l l_y 0l l_action 0l l_e 0l jret 0l jx 0l]
     (set! l_motionEvent p_motionEvent)
     (while (Long.= jx 0l)

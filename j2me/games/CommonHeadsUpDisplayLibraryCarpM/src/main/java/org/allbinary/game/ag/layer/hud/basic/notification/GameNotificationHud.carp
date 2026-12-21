@@ -27,7 +27,8 @@
 (defn GameNotificationHud__sset_NULL_GAME_NOTIFICATION [v]
   (do
     (ignore (GameNotificationHud__clinit))
-    (set! GameNotificationHud__sv_NULL_GAME_NOTIFICATION v)
+    (when (Long.= jexc 0l)
+      (set! GameNotificationHud__sv_NULL_GAME_NOTIFICATION v))
     v))
 (register GameNotificationHud__clinit (Fn [] Long) "GameNotificationHud__clinit")
 (defn GameNotificationHud__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameNotificationHud__sinit 1l)
         (ignore (BasicHud__clinit))
-        (set! GameNotificationHud__sv_NULL_GAME_NOTIFICATION (GameNotificationHud__new_4 (jgetf_TOPCENTER (BasicHudFactory__s_getInstance_0)) (jgetf_HORIZONTAL (BasicHudFactory__s_getInstance_0)) 0l (jgetf_RED (BasicColorFactory__s_getInstance_0))))
+        (let [jo1 (GameNotificationHud__new_4 (jgetf_TOPCENTER (BasicHudFactory__s_getInstance_0)) (jgetf_HORIZONTAL (BasicHudFactory__s_getInstance_0)) 0l (jgetf_RED (BasicColorFactory__s_getInstance_0)))] (when (Long.= jexc 0l) (set! GameNotificationHud__sv_NULL_GAME_NOTIFICATION jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GameNotificationHud__m_onEvent_1__pO (Fn [Long Long] Long) "GameNotificationHud__m_onEvent_1__pO")
-(defn GameNotificationHud__m_onEvent_1__pO [this p_eventObject]
+(register GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn GameNotificationHud__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -111,8 +112,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameNotificationHud__m_onGameNotificationEvent_1__pO (Fn [Long Long] Long) "GameNotificationHud__m_onGameNotificationEvent_1__pO")
-(defn GameNotificationHud__m_onGameNotificationEvent_1__pO [this p_gameNotificationEvent]
+(register GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent (Fn [Long Long] Long) "GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent")
+(defn GameNotificationHud__m_onGameNotificationEvent_1__pO__xGameNotificationEvent [this p_gameNotificationEvent]
   (let-do [l_gameNotificationEvent 0l jret 0l jx 0l]
     (set! l_gameNotificationEvent p_gameNotificationEvent)
     (when (jt (jb (not (Long.= (GameNotificationHud__uget_lastGameNotificationEvent this) l_gameNotificationEvent))))
@@ -135,8 +136,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameNotificationHud__m_add_4__pSOOO (Fn [Long Long Long Long Long] Long) "GameNotificationHud__m_add_4__pSOOO")
-(defn GameNotificationHud__m_add_4__pSOOO [this p_string p_seconds p_basicColor p_permanent]
+(register GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean (Fn [Long Long Long Long Long] Long) "GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean")
+(defn GameNotificationHud__m_add_4__pSOOO__xString_Integer_BasicColor_Boolean [this p_string p_seconds p_basicColor p_permanent]
   (let-do [l_string 0l l_seconds 0l l_basicColor 0l l_permanent 0l]
     (set! l_string p_string)
     (set! l_seconds p_seconds)
@@ -146,8 +147,8 @@
 (register GameNotificationHud__m_processTick_0 (Fn [Long] Long) "GameNotificationHud__m_processTick_0")
 (defn GameNotificationHud__m_processTick_0 [this]
   0l)
-(register GameNotificationHud__m_paint_1__pO (Fn [Long Long] Long) "GameNotificationHud__m_paint_1__pO")
-(defn GameNotificationHud__m_paint_1__pO [this p_graphics]
+(register GameNotificationHud__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "GameNotificationHud__m_paint_1__pO__xGraphics")
+(defn GameNotificationHud__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l]
     (set! l_graphics p_graphics)
     0l))

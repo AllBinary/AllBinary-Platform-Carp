@@ -26,7 +26,8 @@
 (defn DropWeaponSound__sset_soundInterface [v]
   (do
     (ignore (DropWeaponSound__clinit))
-    (set! DropWeaponSound__sv_soundInterface v)
+    (when (Long.= jexc 0l)
+      (set! DropWeaponSound__sv_soundInterface v))
     v))
 (register DropWeaponSound__clinit (Fn [] Long) "DropWeaponSound__clinit")
 (defn DropWeaponSound__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! DropWeaponSound__sinit 1l)
         (ignore (CompositeSound__clinit))
-        (set! DropWeaponSound__sv_soundInterface (DropWeaponSound__new_0))
+        (let [jo1 (DropWeaponSound__new_0)] (when (Long.= jexc 0l) (set! DropWeaponSound__sv_soundInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn SmallIntegerSingletonFactory__sset_instance [v]
   (do
     (ignore (SmallIntegerSingletonFactory__clinit))
-    (set! SmallIntegerSingletonFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SmallIntegerSingletonFactory__sv_instance v))
     v))
 (register SmallIntegerSingletonFactory__clinit (Fn [] Long) "SmallIntegerSingletonFactory__clinit")
 (defn SmallIntegerSingletonFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SmallIntegerSingletonFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! SmallIntegerSingletonFactory__sv_instance (SmallIntegerSingletonFactory__new_0))
+        (let [jo1 (SmallIntegerSingletonFactory__new_0)] (when (Long.= jexc 0l) (set! SmallIntegerSingletonFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -393,7 +394,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_integer 0l)))
         (do
-          (set! l_integer (Integer__new_1 l_index))
+          (let [jo1 (Integer__new_1 l_index)] (when (Long.= jexc 0l) (set! l_integer jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

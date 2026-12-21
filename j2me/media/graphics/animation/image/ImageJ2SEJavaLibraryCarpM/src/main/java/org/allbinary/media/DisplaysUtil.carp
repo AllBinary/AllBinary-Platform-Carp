@@ -26,7 +26,8 @@
 (defn DisplaysUtil__sset_instance [v]
   (do
     (ignore (DisplaysUtil__clinit))
-    (set! DisplaysUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DisplaysUtil__sv_instance v))
     v))
 (register DisplaysUtil__clinit (Fn [] Long) "DisplaysUtil__clinit")
 (defn DisplaysUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! DisplaysUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! DisplaysUtil__sv_instance (DisplaysUtil__new_0))
+        (let [jo1 (DisplaysUtil__new_0)] (when (Long.= jexc 0l) (set! DisplaysUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,7 +105,7 @@
     jret))
 (register DisplaysUtil__m_getScreenSizesAsRectangleArray_0 (Fn [Long] Long) "DisplaysUtil__m_getScreenSizesAsRectangleArray_0")
 (defn DisplaysUtil__m_getScreenSizesAsRectangleArray_0 [this]
-  (let-do [l_graphicsEnvironment 0l l_graphicsDeviceArray 0l l_graphicsDevice 0l l_displayMode 0l l_rectangle 0l l_size 0l l_rectangleArray 0l l_index 0l jfirst_N67116 false jret 0l jx 0l]
+  (let-do [l_graphicsEnvironment 0l l_graphicsDeviceArray 0l l_graphicsDevice 0l l_displayMode 0l l_rectangle 0l l_size 0l l_rectangleArray 0l l_index 0l jfirst_N67128 false jret 0l jx 0l]
     (set! l_graphicsEnvironment (GraphicsEnvironment__s_getLocalGraphicsEnvironment_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -131,27 +132,27 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N67116 true)
+        (set! jfirst_N67128 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N67116)
+            (when (not jfirst_N67128)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N67116 false)
+            (set! jfirst_N67128 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_graphicsDevice (jr_aget l_graphicsDeviceArray l_index))
+                (let [jo1 (jr_aget l_graphicsDeviceArray l_index)] (when (Long.= jexc 0l) (set! l_graphicsDevice jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_displayMode (jm_getDisplayMode_0 l_graphicsDevice))
+                (let [jo2 (jm_getDisplayMode_0 l_graphicsDevice)] (when (Long.= jexc 0l) (set! l_displayMode jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_rectangle (Rectangle__new_3 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) (jm_getWidth_0 l_displayMode) (jm_getHeight_0 l_displayMode)))
+                (let [jo3 (Rectangle__new_3 (jgetf_ZERO_ZERO (PointFactory__s_getInstance_0)) (jm_getWidth_0 l_displayMode) (jm_getHeight_0 l_displayMode))] (when (Long.= jexc 0l) (set! l_rectangle jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

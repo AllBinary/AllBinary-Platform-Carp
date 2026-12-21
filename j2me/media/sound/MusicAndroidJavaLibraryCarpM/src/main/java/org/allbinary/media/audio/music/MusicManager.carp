@@ -175,15 +175,15 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MusicManager__m_nextSong_3__pOII (Fn [Long Long Long Long] Long) "MusicManager__m_nextSong_3__pOII")
-(defn MusicManager__m_nextSong_3__pOII [this p_nextSongSound p_leftVolume p_rightVolume]
+(register MusicManager__m_nextSong_3__pOII__xSound_int_int (Fn [Long Long Long Long] Long) "MusicManager__m_nextSong_3__pOII__xSound_int_int")
+(defn MusicManager__m_nextSong_3__pOII__xSound_int_int [this p_nextSongSound p_leftVolume p_rightVolume]
   (let-do [l_nextSongSound 0l l_leftVolume 0l l_rightVolume 0l jret 0l jx 0l]
     (set! l_nextSongSound p_nextSongSound)
     (set! l_leftVolume p_leftVolume)
     (set! l_rightVolume p_rightVolume)
     (when (jt (jb (Long.= l_nextSongSound 0l)))
       (do
-        (set! l_nextSongSound (NoSound__s_getInstance_0))
+        (let [jo1 (NoSound__s_getInstance_0)] (when (Long.= jexc 0l) (set! l_nextSongSound jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -244,12 +244,12 @@
     jret))
 (register MusicManager__m_show_0 (Fn [Long] Long) "MusicManager__m_show_0")
 (defn MusicManager__m_show_0 [this]
-  (let-do [l_index 0l jfirst_N71307 false l_sound 0l l_duration 0l jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N72824 false l_sound 0l l_duration 0l jret 0l jx 0l]
     (set! l_index (jm_size_0 (MusicManager__uget_songList this)))
-    (set! jfirst_N71307 true)
+    (set! jfirst_N72824 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N71307 false)
+        (set! jfirst_N72824 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -342,7 +342,7 @@
         (when (Long.= jx 0l)
           (when (jt (jb (not (Long.= (MusicManager__uget_currentSongSound this) 0l))))
             (do
-              (set! l_resource (jm_getResource_0 (MusicManager__uget_currentSongSound this)))
+              (let [jo1 (jm_getResource_0 (MusicManager__uget_currentSongSound this))] (when (Long.= jexc 0l) (set! l_resource jo1)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -404,7 +404,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_startService_1__hO l_activity l_musicPauseIntent))
+        (ignore (jm_startService_1__hO__xIntent l_activity l_musicPauseIntent))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -443,7 +443,7 @@
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_startService_1__hO l_activity l_musicResumeIntent))
+            (ignore (jm_startService_1__hO__xIntent l_activity l_musicResumeIntent))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)

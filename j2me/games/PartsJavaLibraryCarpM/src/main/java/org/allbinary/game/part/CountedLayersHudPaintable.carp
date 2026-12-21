@@ -27,7 +27,8 @@
 (defn CountedLayersHudPaintable__sset_XXStringWidth [v]
   (do
     (ignore (CountedLayersHudPaintable__clinit))
-    (set! CountedLayersHudPaintable__sv_XXStringWidth v)
+    (when (Long.= jexc 0l)
+      (set! CountedLayersHudPaintable__sv_XXStringWidth v))
     v))
 (register CountedLayersHudPaintable__clinit (Fn [] Long) "CountedLayersHudPaintable__clinit")
 (defn CountedLayersHudPaintable__clinit []
@@ -103,8 +104,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register CountedLayersHudPaintable__m_updateMeasurement_1__pO (Fn [Long Long] Long) "CountedLayersHudPaintable__m_updateMeasurement_1__pO")
-(defn CountedLayersHudPaintable__m_updateMeasurement_1__pO [this p_graphics]
+(register CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics")
+(defn CountedLayersHudPaintable__m_updateMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_font 0l l_XXString 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_font (jm_getFont_0 l_graphics))
@@ -143,11 +144,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CountedLayersHudPaintable__m_paint_1__pO (Fn [Long Long] Long) "CountedLayersHudPaintable__m_paint_1__pO")
-(defn CountedLayersHudPaintable__m_paint_1__pO [this p_graphics]
-  (let-do [l_graphics 0l l_lastWidth 0l l_widthEdge 0l l_size 0l l_count 0l l_y 0l l_countedLayerInterfaceFactory 0l l_pickedUpLayerInterfaceFactoryInterface 0l l_layerInterface 0l l_charArray 0l l_index 0l jfirst_N73070 false jret 0l jx 0l]
+(register CountedLayersHudPaintable__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "CountedLayersHudPaintable__m_paint_1__pO__xGraphics")
+(defn CountedLayersHudPaintable__m_paint_1__pO__xGraphics [this p_graphics]
+  (let-do [l_graphics 0l l_lastWidth 0l l_widthEdge 0l l_size 0l l_count 0l l_y 0l l_countedLayerInterfaceFactory 0l l_pickedUpLayerInterfaceFactoryInterface 0l l_layerInterface 0l l_charArray 0l l_index 0l jfirst_N73091 false jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (jm_process_1__hO (CountedLayersHudPaintable__uget_myFontProcessor this) l_graphics))
+    (ignore (jm_process_1__hO__xGraphics (CountedLayersHudPaintable__uget_myFontProcessor this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -170,39 +171,39 @@
         (set! l_layerInterface 0l)
         (set! l_charArray 0l)
         (set! l_index (CountedLayersHudPaintable__uget_startIndex this))
-        (set! jfirst_N73070 true)
+        (set! jfirst_N73091 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73070)
+            (when (not jfirst_N73091)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73070 false)
+            (set! jfirst_N73091 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_countedLayerInterfaceFactory (jr_aget (CountedLayersHudPaintable__uget_partInterfaceArray this) l_index))
+                (let [jo1 (jr_aget (CountedLayersHudPaintable__uget_partInterfaceArray this) l_index)] (when (Long.= jexc 0l) (set! l_countedLayerInterfaceFactory jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (when (jt (jb (Long.> (jm_getTotal_0 l_countedLayerInterfaceFactory) 0l)))
                 (do
-                  (set! l_pickedUpLayerInterfaceFactoryInterface (jm_getCountedPickedUpLayerInterfaceFactory_0 l_countedLayerInterfaceFactory))
+                  (let [jo2 (jm_getCountedPickedUpLayerInterfaceFactory_0 l_countedLayerInterfaceFactory)] (when (Long.= jexc 0l) (set! l_pickedUpLayerInterfaceFactoryInterface jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_layerInterface (jm_getIconLayer_0 l_pickedUpLayerInterfaceFactoryInterface))
+                      (let [jo3 (jm_getIconLayer_0 l_pickedUpLayerInterfaceFactoryInterface)] (when (Long.= jexc 0l) (set! l_layerInterface jo3)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_y (ji (Long.+ 40l (ji (Long.* l_count (CountedLayersHudPaintable__uget_height this))))))
+                      (let [jo4 (ji (Long.+ 40l (ji (Long.* l_count (CountedLayersHudPaintable__uget_height this)))))] (when (Long.= jexc 0l) (set! l_y jo4)))
                       (ignore (jm_setPosition_3__hIII l_layerInterface l_widthEdge l_y (jm_getZP_0 l_layerInterface)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_paint_1__hO l_layerInterface l_graphics))
+                      (ignore (jm_paint_1__hO__xGraphics l_layerInterface l_graphics))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
@@ -212,17 +213,17 @@
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_paint_1__hO l_countedLayerInterfaceFactory l_graphics))
+                      (ignore (jm_paint_1__hO__xGraphics l_countedLayerInterfaceFactory l_graphics))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (set! l_charArray (jm_getTotalString_0 l_countedLayerInterfaceFactory))
+                      (let [jo5 (jm_getTotalString_0 l_countedLayerInterfaceFactory)] (when (Long.= jexc 0l) (set! l_charArray jo5)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_drawChars_6__hAIIIII l_graphics l_charArray 0l (jr_alen l_charArray) (ji (Long.- l_widthEdge (jm_getXOffset_0 l_countedLayerInterfaceFactory))) l_y 0l))
+                      (ignore (jm_drawChars_6__hAIIIII__xcharA_int_int_int_int_int l_graphics l_charArray 0l (jr_alen l_charArray) (ji (Long.- l_widthEdge (jm_getXOffset_0 l_countedLayerInterfaceFactory))) l_y 0l))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
@@ -252,8 +253,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CountedLayersHudPaintable__m_paintThreed_1__pO (Fn [Long Long] Long) "CountedLayersHudPaintable__m_paintThreed_1__pO")
-(defn CountedLayersHudPaintable__m_paintThreed_1__pO [this p_graphics]
+(register CountedLayersHudPaintable__m_paintThreed_1__pO__xGraphics (Fn [Long Long] Long) "CountedLayersHudPaintable__m_paintThreed_1__pO__xGraphics")
+(defn CountedLayersHudPaintable__m_paintThreed_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l]
     (set! l_graphics p_graphics)
     0l))

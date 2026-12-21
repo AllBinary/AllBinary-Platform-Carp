@@ -26,7 +26,8 @@
 (defn LogDbInitInfo__sset_INITFILE [v]
   (do
     (ignore (LogDbInitInfo__clinit))
-    (set! LogDbInitInfo__sv_INITFILE v)
+    (when (Long.= jexc 0l)
+      (set! LogDbInitInfo__sv_INITFILE v))
     v))
 (register LogDbInitInfo__clinit (Fn [] Long) "LogDbInitInfo__clinit")
 (defn LogDbInitInfo__clinit []

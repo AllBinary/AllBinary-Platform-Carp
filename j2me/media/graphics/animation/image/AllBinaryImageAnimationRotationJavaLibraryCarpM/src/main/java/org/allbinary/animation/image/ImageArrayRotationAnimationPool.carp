@@ -26,7 +26,8 @@
 (defn ImageArrayRotationAnimationPool__sset_IMAGE_ROTATION_ANIMATION_POOL [v]
   (do
     (ignore (ImageArrayRotationAnimationPool__clinit))
-    (set! ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL v)
+    (when (Long.= jexc 0l)
+      (set! ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL v))
     v))
 (register ImageArrayRotationAnimationPool__clinit (Fn [] Long) "ImageArrayRotationAnimationPool__clinit")
 (defn ImageArrayRotationAnimationPool__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ImageArrayRotationAnimationPool__sinit 1l)
         (ignore (BasicArrayListResetablePool__clinit))
-        (set! ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL (ImageArrayRotationAnimationPool__new_1 (ImageArrayRotationAnimationCacheableInterfaceFactory__new_0)))
+        (let [jo1 (ImageArrayRotationAnimationPool__new_1 (ImageArrayRotationAnimationCacheableInterfaceFactory__new_0))] (when (Long.= jexc 0l) (set! ImageArrayRotationAnimationPool__sv_IMAGE_ROTATION_ANIMATION_POOL jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -87,11 +88,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageArrayRotationAnimationPool__m_remove_1__pO (Fn [Long Long] Long) "ImageArrayRotationAnimationPool__m_remove_1__pO")
-(defn ImageArrayRotationAnimationPool__m_remove_1__pO [this p_key]
+(register ImageArrayRotationAnimationPool__m_remove_1__pO__xAny (Fn [Long Long] Long) "ImageArrayRotationAnimationPool__m_remove_1__pO__xAny")
+(defn ImageArrayRotationAnimationPool__m_remove_1__pO__xAny [this p_key]
   (let-do [l_key 0l l_cacheableInterface 0l l_allBinaryImageRotationAnimationInfo 0l l_imageArrayRotationAnimationCacheable 0l jret 0l jx 0l]
     (set! l_key p_key)
-    (set! l_cacheableInterface (BasicArrayListResetablePool__m_remove_1__hO this l_key))
+    (set! l_cacheableInterface (BasicArrayListResetablePool__m_remove_1__hO__xAny this l_key))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -100,7 +101,7 @@
       (do
         (set! l_allBinaryImageRotationAnimationInfo l_key)
         (set! l_imageArrayRotationAnimationCacheable l_cacheableInterface)
-        (ignore (jm_setImageArray_1__hU l_imageArrayRotationAnimationCacheable (jm_getImageArray_0 l_allBinaryImageRotationAnimationInfo)))
+        (ignore (jm_setImageArray_1__hA l_imageArrayRotationAnimationCacheable (jm_getImageArray_0 l_allBinaryImageRotationAnimationInfo)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

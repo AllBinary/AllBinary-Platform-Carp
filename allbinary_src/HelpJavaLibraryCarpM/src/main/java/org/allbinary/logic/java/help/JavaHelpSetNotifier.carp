@@ -26,7 +26,8 @@
 (defn JavaHelpSetNotifier__sset_vector [v]
   (do
     (ignore (JavaHelpSetNotifier__clinit))
-    (set! JavaHelpSetNotifier__sv_vector v)
+    (when (Long.= jexc 0l)
+      (set! JavaHelpSetNotifier__sv_vector v))
     v))
 (register JavaHelpSetNotifier__clinit (Fn [] Long) "JavaHelpSetNotifier__clinit")
 (defn JavaHelpSetNotifier__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! JavaHelpSetNotifier__sinit 1l)
         (ignore (Object__clinit))
-        (set! JavaHelpSetNotifier__sv_vector (BasicArrayListD__new_0))
+        (let [jo1 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! JavaHelpSetNotifier__sv_vector jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -137,7 +138,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO (JavaHelpSetNotifier__sget_vector) l_url))
+        (ignore (jm_add_1__hO__xURL (JavaHelpSetNotifier__sget_vector) l_url))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

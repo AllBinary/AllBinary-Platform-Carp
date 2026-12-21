@@ -27,7 +27,8 @@
 (defn GenericBodyCustomizerView__sset_NAME [v]
   (do
     (ignore (GenericBodyCustomizerView__clinit))
-    (set! GenericBodyCustomizerView__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! GenericBodyCustomizerView__sv_NAME v))
     v))
 (register GenericBodyCustomizerView__clinit (Fn [] Long) "GenericBodyCustomizerView__clinit")
 (defn GenericBodyCustomizerView__clinit []
@@ -90,14 +91,14 @@
 (register GenericBodyCustomizerView__m_addDomNodeInterfaces_0 (Fn [Long] Long) "GenericBodyCustomizerView__m_addDomNodeInterfaces_0")
 (defn GenericBodyCustomizerView__m_addDomNodeInterfaces_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_addDomNodeInterface_1__hO this (GenericBodyCustomizerView__uget_body this)))
+    (ignore (jm_addDomNodeInterface_1__hO__xDomNodeInterface this (GenericBodyCustomizerView__uget_body this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addDomNodeInterface_1__hO this this))
+        (ignore (jm_addDomNodeInterface_1__hO__xDomNodeInterface this this))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -107,8 +108,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GenericBodyCustomizerView__m_toXmlNode_1__pO (Fn [Long Long] Long) "GenericBodyCustomizerView__m_toXmlNode_1__pO")
-(defn GenericBodyCustomizerView__m_toXmlNode_1__pO [this p_document]
+(register GenericBodyCustomizerView__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "GenericBodyCustomizerView__m_toXmlNode_1__pO__xDocument")
+(defn GenericBodyCustomizerView__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_pageName 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! l_pageName (jm_getPageNameHack_2__hSS (TransformTemplateCustomizerUtil__s_getInstance_0) (jm_getName_0 (jm_getTransformInfoInterface_0 this)) (jm_getStoreName_0 (jm_getWeblisketSession_0 this))))
@@ -119,8 +120,8 @@
     (when (Long.= jx 0l)
       (do
         (when (jt (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_pageName))
-          (set! l_pageName (GenericBodyCustomizerView__sget_NAME)))
-        (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (jgetf_NAME (PageData__s_getInstance_0)) l_pageName))
+          (let [jo1 (GenericBodyCustomizerView__sget_NAME)] (when (Long.= jexc 0l) (set! l_pageName jo1))))
+        (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (jgetf_NAME (PageData__s_getInstance_0)) l_pageName))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do

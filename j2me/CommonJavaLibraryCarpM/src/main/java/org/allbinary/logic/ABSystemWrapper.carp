@@ -26,7 +26,8 @@
 (defn ABSystemWrapper__sset_instance [v]
   (do
     (ignore (ABSystemWrapper__clinit))
-    (set! ABSystemWrapper__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ABSystemWrapper__sv_instance v))
     v))
 (register ABSystemWrapper__clinit (Fn [] Long) "ABSystemWrapper__clinit")
 (defn ABSystemWrapper__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ABSystemWrapper__sinit 1l)
         (ignore (Object__clinit))
-        (set! ABSystemWrapper__sv_instance (ABSystemWrapper__new_0))
+        (let [jo1 (ABSystemWrapper__new_0)] (when (Long.= jexc 0l) (set! ABSystemWrapper__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ABSystemWrapper__m_arraycopy_5__pOIOII (Fn [Long Long Long Long Long Long] Long) "ABSystemWrapper__m_arraycopy_5__pOIOII")
-(defn ABSystemWrapper__m_arraycopy_5__pOIOII [this p_src p_srcPos p_dest p_destPos p_length]
+(register ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int (Fn [Long Long Long Long Long Long] Long) "ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int")
+(defn ABSystemWrapper__m_arraycopy_5__pOIOII__xAny_int_Any_int_int [this p_src p_srcPos p_dest p_destPos p_length]
   (let-do [l_src 0l l_srcPos 0l l_dest 0l l_destPos 0l l_length 0l jret 0l jx 0l]
     (set! l_src p_src)
     (set! l_srcPos p_srcPos)

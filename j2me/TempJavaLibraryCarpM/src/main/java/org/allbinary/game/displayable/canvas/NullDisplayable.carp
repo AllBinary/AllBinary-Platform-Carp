@@ -12,7 +12,8 @@
 (defn NullDisplayable__sset_SINGLETON [v]
   (do
     (ignore (NullDisplayable__clinit))
-    (set! NullDisplayable__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NullDisplayable__sv_SINGLETON v))
     v))
 (register NullDisplayable__clinit (Fn [] Long) "NullDisplayable__clinit")
 (defn NullDisplayable__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! NullDisplayable__sinit 1l)
         (ignore (Canvas__clinit))
-        (set! NullDisplayable__sv_SINGLETON (NullDisplayable__new_0))
+        (let [jo1 (NullDisplayable__new_0)] (when (Long.= jexc 0l) (set! NullDisplayable__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -72,8 +73,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register NullDisplayable__m_paint_1__pO (Fn [Long Long] Long) "NullDisplayable__m_paint_1__pO")
-(defn NullDisplayable__m_paint_1__pO [this p_graphics]
+(register NullDisplayable__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "NullDisplayable__m_paint_1__pO__xGraphics")
+(defn NullDisplayable__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l]
     (set! l_graphics p_graphics)
     0l))

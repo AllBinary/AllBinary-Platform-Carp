@@ -27,7 +27,8 @@
 (defn ImageUnifierUtil__sset_instance [v]
   (do
     (ignore (ImageUnifierUtil__clinit))
-    (set! ImageUnifierUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageUnifierUtil__sv_instance v))
     v))
 (register ImageUnifierUtil__clinit (Fn [] Long) "ImageUnifierUtil__clinit")
 (defn ImageUnifierUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageUnifierUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageUnifierUtil__sv_instance (ImageUnifierUtil__new_0))
+        (let [jo1 (ImageUnifierUtil__new_0)] (when (Long.= jexc 0l) (set! ImageUnifierUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -128,9 +129,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageUnifierUtil__m_getImage_2__pAO (Fn [Long Long Long] Long) "ImageUnifierUtil__m_getImage_2__pAO")
-(defn ImageUnifierUtil__m_getImage_2__pAO [this p_bufferedImageArray p_imageUnifierProperties]
-  (let-do [l_bufferedImageArray 0l l_imageUnifierProperties 0l l_newBufferedImage 0l l_commonLabels 0l l_g 0l l_columnIndex 0l l_rowIndex 0l l_index 0l jfirst_N69965 false l_x 0l l_y 0l l_totalColumnsMinusOne 0l jret 0l jx 0l]
+(register ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties (Fn [Long Long Long] Long) "ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties")
+(defn ImageUnifierUtil__m_getImage_2__pAO__xBufferedImageA_ImageUnifierProperties [this p_bufferedImageArray p_imageUnifierProperties]
+  (let-do [l_bufferedImageArray 0l l_imageUnifierProperties 0l l_newBufferedImage 0l l_commonLabels 0l l_g 0l l_columnIndex 0l l_rowIndex 0l l_index 0l jfirst_N70027 false l_x 0l l_y 0l l_totalColumnsMinusOne 0l jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_imageUnifierProperties p_imageUnifierProperties)
     (set! l_newBufferedImage (jm_create_2__hII (ImageUnifierUtil__uget_imageUtil this) (jm_getWidth_0 l_imageUnifierProperties) (jm_getHeight_0 l_imageUnifierProperties)))
@@ -164,12 +165,12 @@
         (set! l_columnIndex 0l)
         (set! l_rowIndex 0l)
         (set! l_index 0l)
-        (set! jfirst_N69965 true)
+        (set! jfirst_N70027 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69965)
+            (when (not jfirst_N70027)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69965 false)
+            (set! jfirst_N70027 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_bufferedImageArray)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

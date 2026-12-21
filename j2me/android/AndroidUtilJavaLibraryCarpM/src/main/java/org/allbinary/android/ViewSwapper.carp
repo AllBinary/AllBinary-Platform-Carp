@@ -13,7 +13,8 @@
 (defn ViewSwapper__sset_NULL_VIEW_ARRAY [v]
   (do
     (ignore (ViewSwapper__clinit))
-    (set! ViewSwapper__sv_NULL_VIEW_ARRAY v)
+    (when (Long.= jexc 0l)
+      (set! ViewSwapper__sv_NULL_VIEW_ARRAY v))
     v))
 (register ViewSwapper__clinit (Fn [] Long) "ViewSwapper__clinit")
 (defn ViewSwapper__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! ViewSwapper__sinit 1l)
         (ignore (Object__clinit))
-        (set! ViewSwapper__sv_NULL_VIEW_ARRAY (jr_newArray 0l))
+        (let [jo1 (jr_newArray 0l)] (when (Long.= jexc 0l) (set! ViewSwapper__sv_NULL_VIEW_ARRAY jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -90,14 +91,14 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ViewSwapper__m_setMainViews_1__pA (Fn [Long Long] Long) "ViewSwapper__m_setMainViews_1__pA")
-(defn ViewSwapper__m_setMainViews_1__pA [this p_viewArray]
+(register ViewSwapper__m_setMainViews_1__pA__xViewA (Fn [Long Long] Long) "ViewSwapper__m_setMainViews_1__pA__xViewA")
+(defn ViewSwapper__m_setMainViews_1__pA__xViewA [this p_viewArray]
   (let-do [l_viewArray 0l]
     (set! l_viewArray p_viewArray)
     (ignore (ViewSwapper__uset_mainViewArray this l_viewArray))
     0l))
-(register ViewSwapper__m_setTopViewArray_1__pA (Fn [Long Long] Long) "ViewSwapper__m_setTopViewArray_1__pA")
-(defn ViewSwapper__m_setTopViewArray_1__pA [this p_topViewArray]
+(register ViewSwapper__m_setTopViewArray_1__pA__xViewA (Fn [Long Long] Long) "ViewSwapper__m_setTopViewArray_1__pA__xViewA")
+(defn ViewSwapper__m_setTopViewArray_1__pA__xViewA [this p_topViewArray]
   (let-do [l_topViewArray 0l]
     (set! l_topViewArray p_topViewArray)
     (ignore (ViewSwapper__uset_topViewArray this l_topViewArray))

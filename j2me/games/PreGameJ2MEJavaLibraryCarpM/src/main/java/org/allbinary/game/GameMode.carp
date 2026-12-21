@@ -27,7 +27,8 @@
 (defn GameMode__sset_NONE [v]
   (do
     (ignore (GameMode__clinit))
-    (set! GameMode__sv_NONE v)
+    (when (Long.= jexc 0l)
+      (set! GameMode__sv_NONE v))
     v))
 (def GameMode__sv_SERVER 0l)
 (register GameMode__sget_SERVER (Fn [] Long) "GameMode__sget_SERVER")
@@ -39,7 +40,8 @@
 (defn GameMode__sset_SERVER [v]
   (do
     (ignore (GameMode__clinit))
-    (set! GameMode__sv_SERVER v)
+    (when (Long.= jexc 0l)
+      (set! GameMode__sv_SERVER v))
     v))
 (def GameMode__sv_CLIENT 0l)
 (register GameMode__sget_CLIENT (Fn [] Long) "GameMode__sget_CLIENT")
@@ -51,7 +53,8 @@
 (defn GameMode__sset_CLIENT [v]
   (do
     (ignore (GameMode__clinit))
-    (set! GameMode__sv_CLIENT v)
+    (when (Long.= jexc 0l)
+      (set! GameMode__sv_CLIENT v))
     v))
 (register GameMode__clinit (Fn [] Long) "GameMode__clinit")
 (defn GameMode__clinit []
@@ -64,9 +67,9 @@
       (do
         (set! GameMode__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameMode__sv_NONE (GameMode__new_1 (jgetf_NULL_STRING (StringUtil__s_getInstance_0))))
-        (set! GameMode__sv_SERVER (GameMode__new_1 (jr_str "Server")))
-        (set! GameMode__sv_CLIENT (GameMode__new_1 (jr_str "Client")))
+        (let [jo1 (GameMode__new_1 (jgetf_NULL_STRING (StringUtil__s_getInstance_0)))] (when (Long.= jexc 0l) (set! GameMode__sv_NONE jo1)))
+        (let [jo2 (GameMode__new_1 (jr_str "Server"))] (when (Long.= jexc 0l) (set! GameMode__sv_SERVER jo2)))
+        (let [jo3 (GameMode__new_1 (jr_str "Client"))] (when (Long.= jexc 0l) (set! GameMode__sv_CLIENT jo3)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

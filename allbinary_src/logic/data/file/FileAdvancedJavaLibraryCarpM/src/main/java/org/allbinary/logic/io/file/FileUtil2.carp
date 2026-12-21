@@ -27,7 +27,8 @@
 (defn FileUtil2__sset_instance [v]
   (do
     (ignore (FileUtil2__clinit))
-    (set! FileUtil2__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FileUtil2__sv_instance v))
     v))
 (register FileUtil2__clinit (Fn [] Long) "FileUtil2__clinit")
 (defn FileUtil2__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FileUtil2__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileUtil2__sv_instance (FileUtil2__new_0))
+        (let [jo1 (FileUtil2__new_0)] (when (Long.= jexc 0l) (set! FileUtil2__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,8 +112,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register FileUtil2__m_loadFileAsList_3__pOIA (Fn [Long Long Long Long] Long) "FileUtil2__m_loadFileAsList_3__pOIA")
-(defn FileUtil2__m_loadFileAsList_3__pOIA [this p_file p_max p_byteArray1]
+(register FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA (Fn [Long Long Long Long] Long) "FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA")
+(defn FileUtil2__m_loadFileAsList_3__pOIA__xAbFile_int_byteA [this p_file p_max p_byteArray1]
   (let-do [l_file 0l l_max 0l l_byteArray1 0l l_inputStream 0l l_e 0l jret 0l jx 0l]
     (set! l_file p_file)
     (set! l_max p_max)
@@ -120,7 +121,7 @@
     (set! l_inputStream 0l)
     (while (Long.= jx 0l)
       (do
-        (set! l_inputStream (AbFileInputStream__s_createFromAbFile_1__hO l_file))
+        (let [jo1 (AbFileInputStream__s_createFromAbFile_1__hO__xAbFile l_file)] (when (Long.= jexc 0l) (set! l_inputStream jo1)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -142,7 +143,7 @@
           (set! jx 1l))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_loadFileAsList_3__hOIA (SimpleFileUtil__s_getInstance_0) l_inputStream l_max l_byteArray1))
+        (set! jret (jm_loadFileAsList_3__hOIA__xAbFileInputStream_int_byteA (SimpleFileUtil__s_getInstance_0) l_inputStream l_max l_byteArray1))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do

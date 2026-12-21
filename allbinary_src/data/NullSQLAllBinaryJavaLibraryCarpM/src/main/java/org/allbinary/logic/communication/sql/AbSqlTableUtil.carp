@@ -27,7 +27,8 @@
 (defn AbSqlTableUtil__sset_instance [v]
   (do
     (ignore (AbSqlTableUtil__clinit))
-    (set! AbSqlTableUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbSqlTableUtil__sv_instance v))
     v))
 (register AbSqlTableUtil__clinit (Fn [] Long) "AbSqlTableUtil__clinit")
 (defn AbSqlTableUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbSqlTableUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbSqlTableUtil__sv_instance (AbSqlTableUtil__new_0))
+        (let [jo1 (AbSqlTableUtil__new_0)] (when (Long.= jexc 0l) (set! AbSqlTableUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -124,8 +125,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbSqlTableUtil__m_backupTable_1__pO (Fn [Long Long] Long) "AbSqlTableUtil__m_backupTable_1__pO")
-(defn AbSqlTableUtil__m_backupTable_1__pO [this p_abSqlTable]
+(register AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable (Fn [Long Long] Long) "AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable")
+(defn AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable [this p_abSqlTable]
   (let-do [l_abSqlTable 0l l_tableName 0l jret 0l jx 0l]
     (set! l_abSqlTable p_abSqlTable)
     (set! l_tableName (jm_getTableName_0 l_abSqlTable))
@@ -142,8 +143,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbSqlTableUtil__m_restoreTable_2__pOO (Fn [Long Long Long] Long) "AbSqlTableUtil__m_restoreTable_2__pOO")
-(defn AbSqlTableUtil__m_restoreTable_2__pOO [this p_abSqlTable p_portion]
+(register AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion (Fn [Long Long Long] Long) "AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion")
+(defn AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion [this p_abSqlTable p_portion]
   (let-do [l_abSqlTable 0l l_portion 0l l_tableName 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_abSqlTable p_abSqlTable)
     (set! l_portion p_portion)

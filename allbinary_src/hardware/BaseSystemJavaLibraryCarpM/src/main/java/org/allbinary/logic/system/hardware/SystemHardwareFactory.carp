@@ -27,7 +27,8 @@
 (defn SystemHardwareFactory__sset_instance [v]
   (do
     (ignore (SystemHardwareFactory__clinit))
-    (set! SystemHardwareFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SystemHardwareFactory__sv_instance v))
     v))
 (register SystemHardwareFactory__clinit (Fn [] Long) "SystemHardwareFactory__clinit")
 (defn SystemHardwareFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! SystemHardwareFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! SystemHardwareFactory__sv_instance (SystemHardwareFactory__new_0))
+        (let [jo1 (SystemHardwareFactory__new_0)] (when (Long.= jexc 0l) (set! SystemHardwareFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -111,15 +112,15 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register SystemHardwareFactory__m_getInstance_1__pO (Fn [Long Long] Long) "SystemHardwareFactory__m_getInstance_1__pO")
-(defn SystemHardwareFactory__m_getInstance_1__pO [this p_operatingSystemInterface]
+(register SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem (Fn [Long Long] Long) "SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem")
+(defn SystemHardwareFactory__m_getInstance_1__pO__xGenericOperatingSystem [this p_operatingSystemInterface]
   (let-do [l_operatingSystemInterface 0l l_e 0l jret 0l jx 0l]
     (set! l_operatingSystemInterface p_operatingSystemInterface)
     (while (Long.= jx 0l)
       (do
         (when (jt (jb (Long.= (SystemHardwareFactory__uget_hardwareInterface this) (NoHardware__s_getInstance_0))))
           (do
-            (ignore (SystemHardwareFactory__uset_hardwareInterface this (jm_getInstance_1__hO (HardwareFactory__s_getInstance_0) l_operatingSystemInterface)))
+            (ignore (SystemHardwareFactory__uset_hardwareInterface this (jm_getInstance_1__hO__xGenericOperatingSystem (HardwareFactory__s_getInstance_0) l_operatingSystemInterface)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

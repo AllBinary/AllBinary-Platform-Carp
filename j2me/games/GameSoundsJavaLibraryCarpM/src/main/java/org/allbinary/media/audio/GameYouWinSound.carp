@@ -26,7 +26,8 @@
 (defn GameYouWinSound__sset_soundInterface [v]
   (do
     (ignore (GameYouWinSound__clinit))
-    (set! GameYouWinSound__sv_soundInterface v)
+    (when (Long.= jexc 0l)
+      (set! GameYouWinSound__sv_soundInterface v))
     v))
 (register GameYouWinSound__clinit (Fn [] Long) "GameYouWinSound__clinit")
 (defn GameYouWinSound__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! GameYouWinSound__sinit 1l)
         (ignore (CompositeSound__clinit))
-        (set! GameYouWinSound__sv_soundInterface (GameYouWinSound__new_0))
+        (let [jo1 (GameYouWinSound__new_0)] (when (Long.= jexc 0l) (set! GameYouWinSound__sv_soundInterface jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn GeographicMapEventHandler__sset_instance [v]
   (do
     (ignore (GeographicMapEventHandler__clinit))
-    (set! GeographicMapEventHandler__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GeographicMapEventHandler__sv_instance v))
     v))
 (register GeographicMapEventHandler__clinit (Fn [] Long) "GeographicMapEventHandler__clinit")
 (defn GeographicMapEventHandler__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GeographicMapEventHandler__sinit 1l)
         (ignore (BasicEventHandler__clinit))
-        (set! GeographicMapEventHandler__sv_instance (GeographicMapEventHandler__new_0))
+        (let [jo1 (GeographicMapEventHandler__new_0)] (when (Long.= jexc 0l) (set! GeographicMapEventHandler__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,13 +98,13 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GeographicMapEventHandler__m_addListener_1__pO (Fn [Long Long] Long) "GeographicMapEventHandler__m_addListener_1__pO")
-(defn GeographicMapEventHandler__m_addListener_1__pO [this p_gameLayer]
+(register GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer (Fn [Long Long] Long) "GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer")
+(defn GeographicMapEventHandler__m_addListener_1__pO__xAllBinaryGameLayer [this p_gameLayer]
   (let-do [l_gameLayer 0l jret 0l jx 0l]
     (set! l_gameLayer p_gameLayer)
-    (when (jt (jnot (jm_contains_1__hO (GeographicMapEventHandler__uget_list this) l_gameLayer)))
+    (when (jt (jnot (jm_contains_1__hO__xAllBinaryGameLayer (GeographicMapEventHandler__uget_list this) l_gameLayer)))
       (do
-        (ignore (jm_add_1__hO (GeographicMapEventHandler__uget_list this) l_gameLayer))
+        (ignore (jm_add_1__hO__xAllBinaryGameLayer (GeographicMapEventHandler__uget_list this) l_gameLayer))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -133,18 +134,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GeographicMapEventHandler__m_removeListener_1__pO (Fn [Long Long] Long) "GeographicMapEventHandler__m_removeListener_1__pO")
-(defn GeographicMapEventHandler__m_removeListener_1__pO [this p_eventListenerInterface]
+(register GeographicMapEventHandler__m_removeListener_1__pO__xEventListenerInterface (Fn [Long Long] Long) "GeographicMapEventHandler__m_removeListener_1__pO__xEventListenerInterface")
+(defn GeographicMapEventHandler__m_removeListener_1__pO__xEventListenerInterface [this p_eventListenerInterface]
   (let-do [l_eventListenerInterface 0l jret 0l jx 0l]
     (set! l_eventListenerInterface p_eventListenerInterface)
-    (ignore (jm_remove_1__hO (GeographicMapEventHandler__uget_list this) l_eventListenerInterface))
+    (ignore (jm_remove_1__hO__xEventListenerInterface (GeographicMapEventHandler__uget_list this) l_eventListenerInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (BasicEventHandler__m_removeListener_1__hO this l_eventListenerInterface))
+        (ignore (BasicEventHandler__m_removeListener_1__hO__xEventListenerInterface this l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -156,12 +157,12 @@
     jret))
 (register GeographicMapEventHandler__m_fireEvent_0 (Fn [Long] Long) "GeographicMapEventHandler__m_fireEvent_0")
 (defn GeographicMapEventHandler__m_fireEvent_0 [this]
-  (let-do [l_index 0l jfirst_N69961 false l_gameLayer 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N70295 false l_gameLayer 0l l_e 0l jret 0l jx 0l]
     (set! l_index (jm_size_0 (GeographicMapEventHandler__uget_list this)))
-    (set! jfirst_N69961 true)
+    (set! jfirst_N70295 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N69961 false)
+        (set! jfirst_N70295 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)

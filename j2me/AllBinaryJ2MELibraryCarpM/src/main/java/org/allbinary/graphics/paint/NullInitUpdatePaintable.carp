@@ -26,7 +26,8 @@
 (defn NullInitUpdatePaintable__sset_SINGLETON [v]
   (do
     (ignore (NullInitUpdatePaintable__clinit))
-    (set! NullInitUpdatePaintable__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NullInitUpdatePaintable__sv_SINGLETON v))
     v))
 (register NullInitUpdatePaintable__clinit (Fn [] Long) "NullInitUpdatePaintable__clinit")
 (defn NullInitUpdatePaintable__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullInitUpdatePaintable__sinit 1l)
         (ignore (InitUpdatePaintable__clinit))
-        (set! NullInitUpdatePaintable__sv_SINGLETON (NullInitUpdatePaintable__new_0))
+        (let [jo1 (NullInitUpdatePaintable__new_0)] (when (Long.= jexc 0l) (set! NullInitUpdatePaintable__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

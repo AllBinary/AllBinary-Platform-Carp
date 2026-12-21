@@ -299,7 +299,7 @@
 (register BasicStoreFront__m_getTestHtmlPath_0 (Fn [Long] Long) "BasicStoreFront__m_getTestHtmlPath_0")
 (defn BasicStoreFront__m_getTestHtmlPath_0 [this]
   (let-do [jret 0l jx 0l]
-    (set! jret (jladd (URLGLOBALS__s_getTestHtmlPath_0) (jm_getCurrentHostNamePath_0 this)))
+    (set! jret (jr_concat (URLGLOBALS__s_getTestHtmlPath_0) (jm_getCurrentHostNamePath_0 this)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -312,13 +312,13 @@
     (set! l_location 0l)
     (if (jt (URLGLOBALS__s_isTestingMode_0))
       (do
-        (set! l_location (jm_getTestHostName_0 this))
+        (let [jo1 (jm_getTestHostName_0 this)] (when (Long.= jexc 0l) (set! l_location jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_location (jm_getHostName_0 this))
+        (let [jo2 (jm_getHostName_0 this)] (when (Long.= jexc 0l) (set! l_location jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -338,13 +338,13 @@
     (set! l_location 0l)
     (if (jt (URLGLOBALS__s_isTestingMode_0))
       (do
-        (set! l_location (jm_getTestHostNamePath_0 this))
+        (let [jo1 (jm_getTestHostNamePath_0 this)] (when (Long.= jexc 0l) (set! l_location jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_location (jm_getHostNamePath_0 this))
+        (let [jo2 (jm_getHostNamePath_0 this)] (when (Long.= jexc 0l) (set! l_location jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -364,13 +364,13 @@
     (set! l_location 0l)
     (if (jt (URLGLOBALS__s_isTestingMode_0))
       (do
-        (set! l_location (jm_getTestHomeHostName_0 this))
+        (let [jo1 (jm_getTestHomeHostName_0 this)] (when (Long.= jexc 0l) (set! l_location jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_location (jm_getHomeHostName_0 this))
+        (let [jo2 (jm_getHomeHostName_0 this)] (when (Long.= jexc 0l) (set! l_location jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -390,13 +390,13 @@
     (set! l_location 0l)
     (if (jt (URLGLOBALS__s_isTestingMode_0))
       (do
-        (set! l_location (jm_getTestHomeHostNamePath_0 this))
+        (let [jo1 (jm_getTestHomeHostNamePath_0 this)] (when (Long.= jexc 0l) (set! l_location jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
-        (set! l_location (jm_getHomeHostNamePath_0 this))
+        (let [jo2 (jm_getHomeHostNamePath_0 this)] (when (Long.= jexc 0l) (set! l_location jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -560,7 +560,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_subStoreVector (jm_getTokensFromString_2__hSO l_tokenizer (BasicStoreFront__uget_subStores this) (BasicArrayListD__new_0)))
+            (set! l_subStoreVector (jm_getTokensFromString_2__hSO__xString_BasicArrayListD l_tokenizer (BasicStoreFront__uget_subStores this) (BasicArrayListD__new_0)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

@@ -27,7 +27,8 @@
 (defn AllBinaryMidlet__sset_NULL_ALLBINARY_MIDLET [v]
   (do
     (ignore (AllBinaryMidlet__clinit))
-    (set! AllBinaryMidlet__sv_NULL_ALLBINARY_MIDLET v)
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMidlet__sv_NULL_ALLBINARY_MIDLET v))
     v))
 (register AllBinaryMidlet__clinit (Fn [] Long) "AllBinaryMidlet__clinit")
 (defn AllBinaryMidlet__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AllBinaryMidlet__sinit 1l)
         (ignore (MIDlet__clinit))
-        (set! AllBinaryMidlet__sv_NULL_ALLBINARY_MIDLET (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! AllBinaryMidlet__sv_NULL_ALLBINARY_MIDLET jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -155,8 +156,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register AllBinaryMidlet__m_setDisplay_1__pO (Fn [Long Long] Long) "AllBinaryMidlet__m_setDisplay_1__pO")
-(defn AllBinaryMidlet__m_setDisplay_1__pO [this p_newDisplay]
+(register AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable (Fn [Long Long] Long) "AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable")
+(defn AllBinaryMidlet__m_setDisplay_1__pO__xDisplayable [this p_newDisplay]
   (let-do [l_newDisplay 0l l_title 0l l_display 0l jret 0l jx 0l]
     (set! l_newDisplay p_newDisplay)
     (set! l_title (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
@@ -167,14 +168,14 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_newDisplay (NullCanvas__sget_NULL_CANVAS)))))
         (do
-          (set! l_title (jm_getTitle_0 l_newDisplay))
+          (let [jo1 (jm_getTitle_0 l_newDisplay)] (when (Long.= jexc 0l) (set! l_title jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_putF_3__hSOS (AllBinaryMidlet__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (AllBinaryMidlet__uget_SETTING_ this)) l_title) (AllBinaryMidlet__uget__DISPLAY_ this)) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_newDisplay))) this (AllBinaryMidlet__uget_SET_DISPLAY this)))
+              (ignore (jm_putF_3__hSOS (AllBinaryMidlet__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (AllBinaryMidlet__uget_SETTING_ this)) l_title) (AllBinaryMidlet__uget__DISPLAY_ this)) (jm_toString_1__hO__xDisplayable (StringUtil__s_getInstance_0) l_newDisplay))) this (AllBinaryMidlet__uget_SET_DISPLAY this)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -188,7 +189,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setCurrent_1__hO l_display l_newDisplay))
+        (ignore (jm_setCurrent_1__hO__xDisplayable l_display l_newDisplay))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -308,11 +309,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AllBinaryMidlet__m_setStartStateHashtable_1__pO (Fn [Long Long] Long) "AllBinaryMidlet__m_setStartStateHashtable_1__pO")
-(defn AllBinaryMidlet__m_setStartStateHashtable_1__pO [this p_hashtable]
+(register AllBinaryMidlet__m_setStartStateHashtable_1__pO__xABHashtable (Fn [Long Long] Long) "AllBinaryMidlet__m_setStartStateHashtable_1__pO__xABHashtable")
+(defn AllBinaryMidlet__m_setStartStateHashtable_1__pO__xABHashtable [this p_hashtable]
   (let-do [l_hashtable 0l jret 0l jx 0l]
     (set! l_hashtable p_hashtable)
-    (ignore (jm_putF_3__hSOS (AllBinaryMidlet__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_LABEL (CommonLabels__s_getInstance_0))) (jm_toString_1__hO (StringUtil__s_getInstance_0) l_hashtable))) this (jr_str "setStartStateHashtable")))
+    (ignore (jm_putF_3__hSOS (AllBinaryMidlet__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START_LABEL (CommonLabels__s_getInstance_0))) (jm_toString_1__hO__xABHashtable (StringUtil__s_getInstance_0) l_hashtable))) this (jr_str "setStartStateHashtable")))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -357,8 +358,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AllBinaryMidlet__m_commandAction_2__pOO (Fn [Long Long Long] Long) "AllBinaryMidlet__m_commandAction_2__pOO")
-(defn AllBinaryMidlet__m_commandAction_2__pOO [this p_command p_displayable]
+(register AllBinaryMidlet__m_commandAction_2__pOO__xCommand_Displayable (Fn [Long Long Long] Long) "AllBinaryMidlet__m_commandAction_2__pOO__xCommand_Displayable")
+(defn AllBinaryMidlet__m_commandAction_2__pOO__xCommand_Displayable [this p_command p_displayable]
   (let-do [l_command 0l l_displayable 0l]
     (set! l_command p_command)
     (set! l_displayable p_displayable)

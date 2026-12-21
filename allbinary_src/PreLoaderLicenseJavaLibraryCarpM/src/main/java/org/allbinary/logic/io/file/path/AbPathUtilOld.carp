@@ -27,7 +27,8 @@
 (defn AbPathUtilOld__sset_instance [v]
   (do
     (ignore (AbPathUtilOld__clinit))
-    (set! AbPathUtilOld__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbPathUtilOld__sv_instance v))
     v))
 (def AbPathUtilOld__sv_MIN 0l)
 (register AbPathUtilOld__sget_MIN (Fn [] Long) "AbPathUtilOld__sget_MIN")
@@ -39,7 +40,8 @@
 (defn AbPathUtilOld__sset_MIN [v]
   (do
     (ignore (AbPathUtilOld__clinit))
-    (set! AbPathUtilOld__sv_MIN v)
+    (when (Long.= jexc 0l)
+      (set! AbPathUtilOld__sv_MIN v))
     v))
 (register AbPathUtilOld__clinit (Fn [] Long) "AbPathUtilOld__clinit")
 (defn AbPathUtilOld__clinit []
@@ -52,7 +54,7 @@
       (do
         (set! AbPathUtilOld__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbPathUtilOld__sv_instance (AbPathUtilOld__new_0))
+        (let [jo1 (AbPathUtilOld__new_0)] (when (Long.= jexc 0l) (set! AbPathUtilOld__sv_instance jo1)))
         (set! AbPathUtilOld__sv_MIN 4l)
         (set! jret 0l)
         (set! jx 1l)))
@@ -124,8 +126,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register AbPathUtilOld__m_getExtension_1__pO (Fn [Long Long] Long) "AbPathUtilOld__m_getExtension_1__pO")
-(defn AbPathUtilOld__m_getExtension_1__pO [this p_abFilePath]
+(register AbPathUtilOld__m_getExtension_1__pO__xAbFilePath (Fn [Long Long] Long) "AbPathUtilOld__m_getExtension_1__pO__xAbFilePath")
+(defn AbPathUtilOld__m_getExtension_1__pO__xAbFilePath [this p_abFilePath]
   (let-do [l_abFilePath 0l jret 0l jx 0l]
     (set! l_abFilePath p_abFilePath)
     (set! jret (jm_getExtension_1__hS this (jm_toString_0 l_abFilePath)))
@@ -135,8 +137,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbPathUtilOld__m_getExtension_1__pO (Fn [Long Long] Long) "AbPathUtilOld__m_getExtension_1__pO")
-(defn AbPathUtilOld__m_getExtension_1__pO [this p_abPath]
+(register AbPathUtilOld__m_getExtension_1__pO__xAbPath (Fn [Long Long] Long) "AbPathUtilOld__m_getExtension_1__pO__xAbPath")
+(defn AbPathUtilOld__m_getExtension_1__pO__xAbPath [this p_abPath]
   (let-do [l_abPath 0l jret 0l jx 0l]
     (set! l_abPath p_abPath)
     (set! jret (jm_getExtension_1__hS this (jm_toString_0 l_abPath)))
@@ -188,8 +190,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbPathUtilOld__m_getWithoutExtension_1__pO (Fn [Long Long] Long) "AbPathUtilOld__m_getWithoutExtension_1__pO")
-(defn AbPathUtilOld__m_getWithoutExtension_1__pO [this p_abFilePath]
+(register AbPathUtilOld__m_getWithoutExtension_1__pO__xAbFilePath (Fn [Long Long] Long) "AbPathUtilOld__m_getWithoutExtension_1__pO__xAbFilePath")
+(defn AbPathUtilOld__m_getWithoutExtension_1__pO__xAbFilePath [this p_abFilePath]
   (let-do [l_abFilePath 0l jret 0l jx 0l]
     (set! l_abFilePath p_abFilePath)
     (set! jret (jm_getWithoutExtension_1__hS this (jm_toString_0 l_abFilePath)))
@@ -199,8 +201,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register AbPathUtilOld__m_getWithoutExtension_1__pO (Fn [Long Long] Long) "AbPathUtilOld__m_getWithoutExtension_1__pO")
-(defn AbPathUtilOld__m_getWithoutExtension_1__pO [this p_abPath]
+(register AbPathUtilOld__m_getWithoutExtension_1__pO__xAbPath (Fn [Long Long] Long) "AbPathUtilOld__m_getWithoutExtension_1__pO__xAbPath")
+(defn AbPathUtilOld__m_getWithoutExtension_1__pO__xAbPath [this p_abPath]
   (let-do [l_abPath 0l jret 0l jx 0l]
     (set! l_abPath p_abPath)
     (set! jret (jm_getWithoutExtension_1__hS this (jm_toString_0 l_abPath)))
@@ -312,7 +314,7 @@
   (let-do [l_path 0l jret 0l jx 0l]
     (set! l_path p_path)
     (when (jt (jnot (jm_isValidStart_1__hS this l_path)))
-      (set! l_path (jr_concat (jgetf_SEPARATOR (AbPathUtilOld__uget_abPathData this)) l_path)))
+      (let [jo1 (jr_concat (jgetf_SEPARATOR (AbPathUtilOld__uget_abPathData this)) l_path)] (when (Long.= jexc 0l) (set! l_path jo1))))
     (set! jret l_path)
     (set! jx 1l)
     (when (Long.= jx 0l)
@@ -325,7 +327,7 @@
   (let-do [l_path 0l jret 0l jx 0l]
     (set! l_path p_path)
     (when (jt (jnot (jm_isValidEnd_1__hS this l_path)))
-      (set! l_path (jr_concat l_path (jgetf_SEPARATOR (AbPathUtilOld__uget_abPathData this)))))
+      (let [jo1 (jr_concat l_path (jgetf_SEPARATOR (AbPathUtilOld__uget_abPathData this)))] (when (Long.= jexc 0l) (set! l_path jo1))))
     (set! jret l_path)
     (set! jx 1l)
     (when (Long.= jx 0l)
@@ -344,7 +346,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.< (jm_indexOf_1__hS l_path (jr_str "\\")) 0l))))
         (do
-          (set! l_path (String__m_replaceChar_2 l_path 92l (jgetf_SEPARATORCHAR (AbPathUtilOld__uget_abPathData this))))
+          (let [jo1 (String__m_replaceChar_2 l_path 92l (jgetf_SEPARATORCHAR (AbPathUtilOld__uget_abPathData this)))] (when (Long.= jexc 0l) (set! l_path jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -370,7 +372,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.< l_endIndex 0l)))
         (do
-          (set! l_endIndex (String__m_lastIndexOfChar_1 l_categoryPath (jgetf_SEPARATORCHAR (AbPathUtilOld__uget_filePathData this))))
+          (let [jo1 (String__m_lastIndexOfChar_1 l_categoryPath (jgetf_SEPARATORCHAR (AbPathUtilOld__uget_filePathData this)))] (when (Long.= jexc 0l) (set! l_endIndex jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -419,7 +421,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.< l_endIndex 0l)))
         (do
-          (set! l_endIndex (String__m_lastIndexOfChar_1 l_categoryPath (jgetf_SEPARATORCHAR (AbPathUtilOld__uget_filePathData this))))
+          (let [jo1 (String__m_lastIndexOfChar_1 l_categoryPath (jgetf_SEPARATORCHAR (AbPathUtilOld__uget_filePathData this)))] (when (Long.= jexc 0l) (set! l_endIndex jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

@@ -27,7 +27,8 @@
 (defn PCKeyFactory__sset_SINGLETON [v]
   (do
     (ignore (PCKeyFactory__clinit))
-    (set! PCKeyFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! PCKeyFactory__sv_SINGLETON v))
     v))
 (register PCKeyFactory__clinit (Fn [] Long) "PCKeyFactory__clinit")
 (defn PCKeyFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PCKeyFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PCKeyFactory__sv_SINGLETON (PCKeyFactory__new_0))
+        (let [jo1 (PCKeyFactory__new_0)] (when (Long.= jexc 0l) (set! PCKeyFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -656,8 +657,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCKeyFactory__m_isSubmission_1__pO (Fn [Long Long] Long) "PCKeyFactory__m_isSubmission_1__pO")
-(defn PCKeyFactory__m_isSubmission_1__pO [this p_input]
+(register PCKeyFactory__m_isSubmission_1__pO__xInput (Fn [Long Long] Long) "PCKeyFactory__m_isSubmission_1__pO__xInput")
+(defn PCKeyFactory__m_isSubmission_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (PCKeyFactory__uget_ENTER this))))
@@ -673,8 +674,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCKeyFactory__m_isDelete_1__pO (Fn [Long Long] Long) "PCKeyFactory__m_isDelete_1__pO")
-(defn PCKeyFactory__m_isDelete_1__pO [this p_input]
+(register PCKeyFactory__m_isDelete_1__pO__xInput (Fn [Long Long] Long) "PCKeyFactory__m_isDelete_1__pO__xInput")
+(defn PCKeyFactory__m_isDelete_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (PCKeyFactory__uget_DEL this))))
@@ -690,8 +691,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCKeyFactory__m_isBackSpace_1__pO (Fn [Long Long] Long) "PCKeyFactory__m_isBackSpace_1__pO")
-(defn PCKeyFactory__m_isBackSpace_1__pO [this p_input]
+(register PCKeyFactory__m_isBackSpace_1__pO__xInput (Fn [Long Long] Long) "PCKeyFactory__m_isBackSpace_1__pO__xInput")
+(defn PCKeyFactory__m_isBackSpace_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (PCKeyFactory__uget_BACK_SPACE this))))
@@ -707,8 +708,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCKeyFactory__m_isUp_1__pO (Fn [Long Long] Long) "PCKeyFactory__m_isUp_1__pO")
-(defn PCKeyFactory__m_isUp_1__pO [this p_input]
+(register PCKeyFactory__m_isUp_1__pO__xInput (Fn [Long Long] Long) "PCKeyFactory__m_isUp_1__pO__xInput")
+(defn PCKeyFactory__m_isUp_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (or (jt (jb (Long.= l_input (PCKeyFactory__uget_DPAD_UP this)))) (jt (jb (Long.= l_input (PCKeyFactory__uget_DPAD_UP2 this)))))))
@@ -724,8 +725,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCKeyFactory__m_isDown_1__pO (Fn [Long Long] Long) "PCKeyFactory__m_isDown_1__pO")
-(defn PCKeyFactory__m_isDown_1__pO [this p_input]
+(register PCKeyFactory__m_isDown_1__pO__xInput (Fn [Long Long] Long) "PCKeyFactory__m_isDown_1__pO__xInput")
+(defn PCKeyFactory__m_isDown_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (or (jt (jb (Long.= l_input (PCKeyFactory__uget_DPAD_DOWN this)))) (jt (jb (Long.= l_input (PCKeyFactory__uget_DPAD_DOWN2 this)))))))
@@ -741,8 +742,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCKeyFactory__m_isLeft_1__pO (Fn [Long Long] Long) "PCKeyFactory__m_isLeft_1__pO")
-(defn PCKeyFactory__m_isLeft_1__pO [this p_input]
+(register PCKeyFactory__m_isLeft_1__pO__xInput (Fn [Long Long] Long) "PCKeyFactory__m_isLeft_1__pO__xInput")
+(defn PCKeyFactory__m_isLeft_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (or (jt (jb (Long.= l_input (PCKeyFactory__uget_DPAD_LEFT this)))) (jt (jb (Long.= l_input (PCKeyFactory__uget_DPAD_LEFT2 this)))))))
@@ -758,8 +759,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCKeyFactory__m_isRight_1__pO (Fn [Long Long] Long) "PCKeyFactory__m_isRight_1__pO")
-(defn PCKeyFactory__m_isRight_1__pO [this p_input]
+(register PCKeyFactory__m_isRight_1__pO__xInput (Fn [Long Long] Long) "PCKeyFactory__m_isRight_1__pO__xInput")
+(defn PCKeyFactory__m_isRight_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (or (jt (jb (Long.= l_input (PCKeyFactory__uget_DPAD_RIGHT this)))) (jt (jb (Long.= l_input (PCKeyFactory__uget_DPAD_RIGHT2 this)))))))
@@ -775,8 +776,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCKeyFactory__m_isEnter_1__pO (Fn [Long Long] Long) "PCKeyFactory__m_isEnter_1__pO")
-(defn PCKeyFactory__m_isEnter_1__pO [this p_input]
+(register PCKeyFactory__m_isEnter_1__pO__xInput (Fn [Long Long] Long) "PCKeyFactory__m_isEnter_1__pO__xInput")
+(defn PCKeyFactory__m_isEnter_1__pO__xInput [this p_input]
   (let-do [l_input 0l jret 0l jx 0l]
     (set! l_input p_input)
     (when (jt (jb (Long.= l_input (PCKeyFactory__uget_ENTER this))))

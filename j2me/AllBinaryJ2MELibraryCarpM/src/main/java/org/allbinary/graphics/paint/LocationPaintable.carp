@@ -26,7 +26,8 @@
 (defn LocationPaintable__sset_instance [v]
   (do
     (ignore (LocationPaintable__clinit))
-    (set! LocationPaintable__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LocationPaintable__sv_instance v))
     v))
 (register LocationPaintable__clinit (Fn [] Long) "LocationPaintable__clinit")
 (defn LocationPaintable__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LocationPaintable__sinit 1l)
         (ignore (Object__clinit))
-        (set! LocationPaintable__sv_instance (LocationPaintable__new_0))
+        (let [jo1 (LocationPaintable__new_0)] (when (Long.= jexc 0l) (set! LocationPaintable__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register LocationPaintable__m_paintXY_3__pOII (Fn [Long Long Long Long] Long) "LocationPaintable__m_paintXY_3__pOII")
-(defn LocationPaintable__m_paintXY_3__pOII [this p_graphics p_x p_y]
+(register LocationPaintable__m_paintXY_3__pOII__xGraphics_int_int (Fn [Long Long Long Long] Long) "LocationPaintable__m_paintXY_3__pOII__xGraphics_int_int")
+(defn LocationPaintable__m_paintXY_3__pOII__xGraphics_int_int [this p_graphics p_x p_y]
   (let-do [l_graphics 0l l_x 0l l_y 0l]
     (set! l_graphics p_graphics)
     (set! l_x p_x)

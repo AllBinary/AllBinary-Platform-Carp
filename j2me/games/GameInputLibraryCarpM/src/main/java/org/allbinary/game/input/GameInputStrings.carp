@@ -27,7 +27,8 @@
 (defn GameInputStrings__sset_instance [v]
   (do
     (ignore (GameInputStrings__clinit))
-    (set! GameInputStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameInputStrings__sv_instance v))
     v))
 (register GameInputStrings__clinit (Fn [] Long) "GameInputStrings__clinit")
 (defn GameInputStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameInputStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameInputStrings__sv_instance (GameInputStrings__new_0))
+        (let [jo1 (GameInputStrings__new_0)] (when (Long.= jexc 0l) (set! GameInputStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

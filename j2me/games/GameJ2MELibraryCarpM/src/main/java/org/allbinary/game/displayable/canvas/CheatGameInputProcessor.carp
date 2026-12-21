@@ -27,7 +27,8 @@
 (defn CheatGameInputProcessor__sset_inputProcessor [v]
   (do
     (ignore (CheatGameInputProcessor__clinit))
-    (set! CheatGameInputProcessor__sv_inputProcessor v)
+    (when (Long.= jexc 0l)
+      (set! CheatGameInputProcessor__sv_inputProcessor v))
     v))
 (register CheatGameInputProcessor__clinit (Fn [] Long) "CheatGameInputProcessor__clinit")
 (defn CheatGameInputProcessor__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CheatGameInputProcessor__sinit 1l)
         (ignore (PlayerGameInput__clinit))
-        (set! CheatGameInputProcessor__sv_inputProcessor (SpecialGameInputFactory__sget_NO_SPECIAL_GAME_INPUT))
+        (let [jo1 (SpecialGameInputFactory__sget_NO_SPECIAL_GAME_INPUT)] (when (Long.= jexc 0l) (set! CheatGameInputProcessor__sv_inputProcessor jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,7 +98,7 @@
     jret))
 (register CheatGameInputProcessor__m_update_0 (Fn [Long] Long) "CheatGameInputProcessor__m_update_0")
 (defn CheatGameInputProcessor__m_update_0 [this]
-  (let-do [l_gameLayerManager 0l l_list 0l l_size 0l l_index 0l jfirst_N83136 false l_anyType 0l l_key 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_gameLayerManager 0l l_list 0l l_size 0l l_index 0l jfirst_N83264 false l_anyType 0l l_key 0l l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_gameLayerManager (jm_getLayerManager_0 (CheatGameInputProcessor__uget_gameCanvas this)))
@@ -116,12 +117,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N83136 true)
+            (set! jfirst_N83264 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N83136)
+                (when (not jfirst_N83264)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N83136 false)
+                (set! jfirst_N83264 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -131,7 +132,7 @@
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_key (GameKeyEventUtil__s_getKey_1__hO l_anyType))
+                    (set! l_key (GameKeyEventUtil__s_getKey_1__hO__xAny l_anyType))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)

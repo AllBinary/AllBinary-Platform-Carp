@@ -26,11 +26,12 @@
 (defn CapitalEventHandlerFactory__sset_capitalEventHandlerArray [v]
   (do
     (ignore (CapitalEventHandlerFactory__clinit))
-    (set! CapitalEventHandlerFactory__sv_capitalEventHandlerArray v)
+    (when (Long.= jexc 0l)
+      (set! CapitalEventHandlerFactory__sv_capitalEventHandlerArray v))
     v))
 (register CapitalEventHandlerFactory__clinit (Fn [] Long) "CapitalEventHandlerFactory__clinit")
 (defn CapitalEventHandlerFactory__clinit []
-  (let-do [l_index 0l jfirst_N67645 false jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N68855 false jret 0l jx 0l]
     (when (not (Long.= CapitalEventHandlerFactory__sinit 0l))
       (do
         (set! jret 0l)
@@ -39,14 +40,14 @@
       (do
         (set! CapitalEventHandlerFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! CapitalEventHandlerFactory__sv_capitalEventHandlerArray (jr_newArray 10l))
+        (let [jo1 (jr_newArray 10l)] (when (Long.= jexc 0l) (set! CapitalEventHandlerFactory__sv_capitalEventHandlerArray jo1)))
         (set! l_index (ji (Long.- (jr_alen (CapitalEventHandlerFactory__sget_capitalEventHandlerArray)) 1l)))
-        (set! jfirst_N67645 true)
+        (set! jfirst_N68855 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N67645)
+            (when (not jfirst_N68855)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N67645 false)
+            (set! jfirst_N68855 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -116,15 +117,15 @@
     jret))
 (register CapitalEventHandlerFactory__s_removeAll_0 (Fn [] Long) "CapitalEventHandlerFactory__s_removeAll_0")
 (defn CapitalEventHandlerFactory__s_removeAll_0 []
-  (let-do [l_index 0l jfirst_N67944 false jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N69154 false jret 0l jx 0l]
     (ignore (CapitalEventHandlerFactory__clinit))
     (set! l_index (ji (Long.- (jr_alen (CapitalEventHandlerFactory__sget_capitalEventHandlerArray)) 1l)))
-    (set! jfirst_N67944 true)
+    (set! jfirst_N69154 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N67944)
+        (when (not jfirst_N69154)
           (set! l_index (ji (Long.- l_index 1l))))
-        (set! jfirst_N67944 false)
+        (set! jfirst_N69154 false)
         (when (not (jt (jb (not (Long.< l_index 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)

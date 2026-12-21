@@ -27,7 +27,8 @@
 (defn MakeCountedPartsSingletonArrayFactory__sset_instance [v]
   (do
     (ignore (MakeCountedPartsSingletonArrayFactory__clinit))
-    (set! MakeCountedPartsSingletonArrayFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MakeCountedPartsSingletonArrayFactory__sv_instance v))
     v))
 (register MakeCountedPartsSingletonArrayFactory__clinit (Fn [] Long) "MakeCountedPartsSingletonArrayFactory__clinit")
 (defn MakeCountedPartsSingletonArrayFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! MakeCountedPartsSingletonArrayFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! MakeCountedPartsSingletonArrayFactory__sv_instance (MakeCountedPartsSingletonArrayFactory__new_0))
+        (let [jo1 (MakeCountedPartsSingletonArrayFactory__new_0)] (when (Long.= jexc 0l) (set! MakeCountedPartsSingletonArrayFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -103,9 +104,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA (Fn [Long Long] Long) "MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA")
-(defn MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA [this p_partInterfaceArray]
-  (let-do [l_partInterfaceArray 0l l_index 0l jfirst_N69594 false l_countedBasicArrayList 0l l_layerInterfaceFactoryInterface 0l l_size 0l jfirst_N69846 false l_stringBuffer 0l l_commonStrings 0l l_newPartInterfaceArray 0l l_newSize 0l jfirst_N70449 false jret 0l jx 0l]
+(register MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA__xPartInterfaceA (Fn [Long Long] Long) "MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA__xPartInterfaceA")
+(defn MakeCountedPartsSingletonArrayFactory__m_getUpdated_1__pA__xPartInterfaceA [this p_partInterfaceArray]
+  (let-do [l_partInterfaceArray 0l l_index 0l jfirst_N69600 false l_countedBasicArrayList 0l l_layerInterfaceFactoryInterface 0l l_size 0l jfirst_N69852 false l_stringBuffer 0l l_commonStrings 0l l_newPartInterfaceArray 0l l_newSize 0l jfirst_N70455 false jret 0l jx 0l]
     (set! l_partInterfaceArray p_partInterfaceArray)
     (ignore (MakeCountedPartsSingletonArrayFactory__uset_list this (BasicArrayListD__new_0)))
     (when (not (Long.= jexc 0l))
@@ -115,12 +116,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69594 true)
+        (set! jfirst_N69600 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69594)
+            (when (not jfirst_N69600)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69594 false)
+            (set! jfirst_N69600 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_partInterfaceArray)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -151,22 +152,22 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69846 true)
+        (set! jfirst_N69852 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69846)
+            (when (not jfirst_N69852)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69846 false)
+            (set! jfirst_N69852 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_layerInterfaceFactoryInterface (jr_aget (jgetf_objectArray l_countedBasicArrayList) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_countedBasicArrayList) l_index)] (when (Long.= jexc 0l) (set! l_layerInterfaceFactoryInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (MakeCountedPartsSingletonArrayFactory__uget_list this) (CountedLayerInterfaceFactoryPart__new_2 0l l_layerInterfaceFactoryInterface)))
+                (ignore (jm_add_1__hO__xCountedLayerInterfaceFactoryPart (MakeCountedPartsSingletonArrayFactory__uget_list this) (CountedLayerInterfaceFactoryPart__new_2 0l l_layerInterfaceFactoryInterface)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -234,12 +235,12 @@
       (do
         (set! l_newSize (jr_alen l_newPartInterfaceArray))
         (set! l_index 0l)
-        (set! jfirst_N70449 true)
+        (set! jfirst_N70455 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70449)
+            (when (not jfirst_N70455)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70449 false)
+            (set! jfirst_N70455 false)
             (when (not (jt (jb (Long.< l_index l_newSize))))
               (set! jx 2l))
             (when (Long.= jx 0l)

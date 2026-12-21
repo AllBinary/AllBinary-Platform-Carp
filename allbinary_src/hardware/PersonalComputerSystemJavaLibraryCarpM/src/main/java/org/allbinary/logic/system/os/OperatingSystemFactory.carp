@@ -27,7 +27,8 @@
 (defn OperatingSystemFactory__sset_instance [v]
   (do
     (ignore (OperatingSystemFactory__clinit))
-    (set! OperatingSystemFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OperatingSystemFactory__sv_instance v))
     v))
 (register OperatingSystemFactory__clinit (Fn [] Long) "OperatingSystemFactory__clinit")
 (defn OperatingSystemFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OperatingSystemFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! OperatingSystemFactory__sv_instance (OperatingSystemFactory__new_0))
+        (let [jo1 (OperatingSystemFactory__new_0)] (when (Long.= jexc 0l) (set! OperatingSystemFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -207,7 +208,7 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_putL_1__hO (OperatingSystemFactory__uget_logUtil this) l_log))
+                  (ignore (jm_putL_1__hO__xLog (OperatingSystemFactory__uget_logUtil this) l_log))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)

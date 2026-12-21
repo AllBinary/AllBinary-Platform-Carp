@@ -27,7 +27,8 @@
 (defn PlayerQueue__sset_TOTAL [v]
   (do
     (ignore (PlayerQueue__clinit))
-    (set! PlayerQueue__sv_TOTAL v)
+    (when (Long.= jexc 0l)
+      (set! PlayerQueue__sv_TOTAL v))
     v))
 (register PlayerQueue__clinit (Fn [] Long) "PlayerQueue__clinit")
 (defn PlayerQueue__clinit []
@@ -95,15 +96,15 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PlayerQueue__m_add_1__pO (Fn [Long Long] Long) "PlayerQueue__m_add_1__pO")
-(defn PlayerQueue__m_add_1__pO [this p_sound]
+(register PlayerQueue__m_add_1__pO__xSound (Fn [Long Long] Long) "PlayerQueue__m_add_1__pO__xSound")
+(defn PlayerQueue__m_add_1__pO__xSound [this p_sound]
   (let-do [l_sound 0l l_e 0l jret 0l jx 0l]
     (set! l_sound p_sound)
     (while (Long.= jx 0l)
       (do
-        (when (jt (jnot (jm_contains_1__hO (PlayerQueue__uget_list this) l_sound)))
+        (when (jt (jnot (jm_contains_1__hO__xSound (PlayerQueue__uget_list this) l_sound)))
           (do
-            (ignore (jm_add_1__hO (PlayerQueue__uget_list this) l_sound))
+            (ignore (jm_add_1__hO__xSound (PlayerQueue__uget_list this) l_sound))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -143,7 +144,7 @@
             (set! l_played 0l)
             (when (jt (jb (Long.> (jm_size_0 (PlayerQueue__uget_list this)) 0l)))
               (do
-                (set! l_sound (jm_removeAt_1__hI (PlayerQueue__uget_list this) 0l))
+                (let [jo1 (jm_removeAt_1__hI (PlayerQueue__uget_list this) 0l)] (when (Long.= jexc 0l) (set! l_sound jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -154,7 +155,7 @@
                         (set! jx 2l)))))
                 (when (Long.= jx 0l)
                   (do
-                    (while (and (Long.= jx 0l) (jt (jb (Long.> (jm_size_0 (PlayerQueue__uget_list this)) (PlayerQueue__uget_max this)))))
+                    (while (and (Long.= jx 0l) (jt (jb (Long.> (jm_size_0 (PlayerQueue__uget_list this)) (PlayerQueue__uget_max this)))) (Long.= jexc 0l))
                       (do
                         (ignore (jm_removeAt_1__hI (PlayerQueue__uget_list this) 0l))
                         (when (not (Long.= jexc 0l))
@@ -184,7 +185,7 @@
           (when (Long.= jx 0l)
             (when (jt (jb (not (Long.= l_sound 0l))))
               (do
-                (set! l_resource (jm_getResource_0 l_sound))
+                (let [jo2 (jm_getResource_0 l_sound)] (when (Long.= jexc 0l) (set! l_resource jo2)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)

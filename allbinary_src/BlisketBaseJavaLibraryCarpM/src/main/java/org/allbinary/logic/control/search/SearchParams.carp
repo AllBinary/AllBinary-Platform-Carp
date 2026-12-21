@@ -118,12 +118,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index (ji (Long.+ l_index 1l)))
-                (set! l_columnName (jm_getParameter_1__hS l_request (jr_concat (jr_concat (jr_concat (SearchData__sget_COLUMNNAME) (jr_str "[")) (jr_strOfLong l_index)) (jr_str "]"))))
+                (let [jo1 (jm_getParameter_1__hS l_request (jr_concat (jr_concat (jr_concat (SearchData__sget_COLUMNNAME) (jr_str "[")) (jr_strOfLong l_index)) (jr_str "]")))] (when (Long.= jexc 0l) (set! l_columnName jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_columnValue (jm_getParameter_1__hS l_request (jr_concat (jr_concat (jr_concat (SearchData__sget_COLUMNVALUE) (jr_str "[")) (jr_strOfLong l_index)) (jr_str "]"))))
+                (let [jo2 (jm_getParameter_1__hS l_request (jr_concat (jr_concat (jr_concat (SearchData__sget_COLUMNVALUE) (jr_str "[")) (jr_strOfLong l_index)) (jr_str "]")))] (when (Long.= jexc 0l) (set! l_columnValue jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -301,39 +301,39 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SearchParams__m_getParamsNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getParamsNode_1__pO")
-(defn SearchParams__m_getParamsNode_1__pO [this p_document]
+(register SearchParams__m_getParamsNode_1__pO__xDocument (Fn [Long Long] Long) "SearchParams__m_getParamsNode_1__pO__xDocument")
+(defn SearchParams__m_getParamsNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_paramsNode 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_paramsNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_PARAMS) (SearchData__sget_PARAMS)))
+    (set! l_paramsNode (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (SearchData__sget_PARAMS) (SearchData__sget_PARAMS)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getFieldsNode_1__hO this l_document)))
+        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getFieldsNode_1__hO__xDocument this l_document)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getOrderNode_1__hO this l_document)))
+        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getOrderNode_1__hO__xDocument this l_document)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getSortByNode_1__hO this l_document)))
+        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getSortByNode_1__hO__xDocument this l_document)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getLengthNode_1__hO this l_document)))
+        (ignore (jm_appendChild_1__hO l_paramsNode (jm_getLengthNode_1__hO__xDocument this l_document)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -347,11 +347,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SearchParams__m_getFieldsNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getFieldsNode_1__pO")
-(defn SearchParams__m_getFieldsNode_1__pO [this p_document]
-  (let-do [l_document 0l l_fieldsNode 0l l_set 0l l_searchValueArray 0l l_size 0l l_index 0l jfirst_N70871 false l_key 0l l_searchValue 0l jret 0l jx 0l]
+(register SearchParams__m_getFieldsNode_1__pO__xDocument (Fn [Long Long] Long) "SearchParams__m_getFieldsNode_1__pO__xDocument")
+(defn SearchParams__m_getFieldsNode_1__pO__xDocument [this p_document]
+  (let-do [l_document 0l l_fieldsNode 0l l_set 0l l_searchValueArray 0l l_size 0l l_index 0l jfirst_N72228 false l_key 0l l_searchValue 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_fieldsNode (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_FIELDS) (jm_toString_0 (Integer__new_1 (jm_size_0 (SearchParams__uget_columnsAndSearchValues this))))))
+    (set! l_fieldsNode (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (SearchData__sget_FIELDS) (jm_toString_0 (Integer__new_1 (jm_size_0 (SearchParams__uget_columnsAndSearchValues this))))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -374,12 +374,12 @@
       (do
         (set! l_size (jr_alen l_searchValueArray))
         (set! l_index 0l)
-        (set! jfirst_N70871 true)
+        (set! jfirst_N72228 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70871)
+            (when (not jfirst_N72228)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70871 false)
+            (set! jfirst_N72228 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -394,7 +394,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_appendChild_1__hU l_fieldsNode (ModDomHelper__s_createNameValueNodes_4__hOSSS l_document (SearchData__sget_FIELD) l_key (ToDomHelper__s_convertNull_1__hS l_searchValue))))
+                (ignore (jm_appendChild_1__hU l_fieldsNode (ModDomHelper__s_createNameValueNodes_4__hOSSS__xDocument_String_String_String l_document (SearchData__sget_FIELD) l_key (ToDomHelper__s_convertNull_1__hS l_searchValue))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -411,33 +411,33 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SearchParams__m_getOrderNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getOrderNode_1__pO")
-(defn SearchParams__m_getOrderNode_1__pO [this p_document]
+(register SearchParams__m_getOrderNode_1__pO__xDocument (Fn [Long Long] Long) "SearchParams__m_getOrderNode_1__pO__xDocument")
+(defn SearchParams__m_getOrderNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_ORDER) (ToDomHelper__s_convertNull_1__hO (jm_getOrder_0 this))))
+    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (SearchData__sget_ORDER) (ToDomHelper__s_convertNull_1__hS (jm_getOrder_0 this))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SearchParams__m_getSortByNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getSortByNode_1__pO")
-(defn SearchParams__m_getSortByNode_1__pO [this p_document]
+(register SearchParams__m_getSortByNode_1__pO__xDocument (Fn [Long Long] Long) "SearchParams__m_getSortByNode_1__pO__xDocument")
+(defn SearchParams__m_getSortByNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_SORTBY) (ToDomHelper__s_convertNull_1__hO (jm_getSortBy_0 this))))
+    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (SearchData__sget_SORTBY) (ToDomHelper__s_convertNull_1__hS (jm_getSortBy_0 this))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register SearchParams__m_getLengthNode_1__pO (Fn [Long Long] Long) "SearchParams__m_getLengthNode_1__pO")
-(defn SearchParams__m_getLengthNode_1__pO [this p_document]
+(register SearchParams__m_getLengthNode_1__pO__xDocument (Fn [Long Long] Long) "SearchParams__m_getLengthNode_1__pO__xDocument")
+(defn SearchParams__m_getLengthNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (SearchData__sget_LENGTH) (ToDomHelper__s_convertNull_1__hO (jm_getLength_0 this))))
+    (set! jret (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (SearchData__sget_LENGTH) (ToDomHelper__s_convertNull_1__hS (jm_getLength_0 this))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do

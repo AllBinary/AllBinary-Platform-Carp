@@ -26,7 +26,8 @@
 (defn ColorUtil__sset_instance [v]
   (do
     (ignore (ColorUtil__clinit))
-    (set! ColorUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ColorUtil__sv_instance v))
     v))
 (register ColorUtil__clinit (Fn [] Long) "ColorUtil__clinit")
 (defn ColorUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ColorUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ColorUtil__sv_instance (ColorUtil__new_0))
+        (let [jo1 (ColorUtil__new_0)] (when (Long.= jexc 0l) (set! ColorUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ColorUtil__m_isGreyishOrWhiteLike_1__pO (Fn [Long Long] Long) "ColorUtil__m_isGreyishOrWhiteLike_1__pO")
-(defn ColorUtil__m_isGreyishOrWhiteLike_1__pO [this p_color]
+(register ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor (Fn [Long Long] Long) "ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor")
+(defn ColorUtil__m_isGreyishOrWhiteLike_1__pO__xColor [this p_color]
   (let-do [l_color 0l jret 0l jx 0l]
     (set! l_color p_color)
     (when (jt (jb (or (jt (jb (or (jt (jb (Long.> (jr_iabs (ji (Long.- (jm_getRed_0 l_color) (jm_getGreen_0 l_color)))) 20l))) (jt (jb (Long.> (jr_iabs (ji (Long.- (jm_getRed_0 l_color) (jm_getBlue_0 l_color)))) 20l)))))) (jt (jb (Long.> (jr_iabs (ji (Long.- (jm_getGreen_0 l_color) (jm_getBlue_0 l_color)))) 20l))))))
@@ -102,8 +103,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ColorUtil__m_isDark_1__pO (Fn [Long Long] Long) "ColorUtil__m_isDark_1__pO")
-(defn ColorUtil__m_isDark_1__pO [this p_color]
+(register ColorUtil__m_isDark_1__pO__xColor (Fn [Long Long] Long) "ColorUtil__m_isDark_1__pO__xColor")
+(defn ColorUtil__m_isDark_1__pO__xColor [this p_color]
   (let-do [l_color 0l jret 0l jx 0l]
     (set! l_color p_color)
     (when (jt (jb (and (jt (jb (and (jt (jb (Long.< (jm_getRed_0 l_color) 119l))) (jt (jb (Long.< (jm_getRed_0 l_color) 119l)))))) (jt (jb (Long.< (jm_getRed_0 l_color) 119l))))))

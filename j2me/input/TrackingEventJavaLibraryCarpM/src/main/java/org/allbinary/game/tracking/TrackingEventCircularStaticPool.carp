@@ -27,7 +27,8 @@
 (defn TrackingEventCircularStaticPool__sset_instance [v]
   (do
     (ignore (TrackingEventCircularStaticPool__clinit))
-    (set! TrackingEventCircularStaticPool__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TrackingEventCircularStaticPool__sv_instance v))
     v))
 (register TrackingEventCircularStaticPool__clinit (Fn [] Long) "TrackingEventCircularStaticPool__clinit")
 (defn TrackingEventCircularStaticPool__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TrackingEventCircularStaticPool__sinit 1l)
         (ignore (Object__clinit))
-        (set! TrackingEventCircularStaticPool__sv_instance (TrackingEventCircularStaticPool__new_0))
+        (let [jo1 (TrackingEventCircularStaticPool__new_0)] (when (Long.= jexc 0l) (set! TrackingEventCircularStaticPool__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -99,7 +100,7 @@
 (register TrackingEventCircularStaticPool__m_init_0 (Fn [Long] Long) "TrackingEventCircularStaticPool__m_init_0")
 (defn TrackingEventCircularStaticPool__m_init_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_initAllBinaryEventCircularPool_1__hO (TrackingEventCircularStaticPool__uget_EVENT_POOL this) (TrackingEventFactory__new_0)))
+    (ignore (jm_initAllBinaryEventCircularPool_1__hO__xTrackingEventFactory (TrackingEventCircularStaticPool__uget_EVENT_POOL this) (TrackingEventFactory__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -109,8 +110,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TrackingEventCircularStaticPool__m_getNextInstance_1__pO (Fn [Long Long] Long) "TrackingEventCircularStaticPool__m_getNextInstance_1__pO")
-(defn TrackingEventCircularStaticPool__m_getNextInstance_1__pO [this p_layerInterface]
+(register TrackingEventCircularStaticPool__m_getNextInstance_1__pO__xAllBinaryLayer (Fn [Long Long] Long) "TrackingEventCircularStaticPool__m_getNextInstance_1__pO__xAllBinaryLayer")
+(defn TrackingEventCircularStaticPool__m_getNextInstance_1__pO__xAllBinaryLayer [this p_layerInterface]
   (let-do [l_layerInterface 0l l_trackingEvent 0l jret 0l jx 0l]
     (set! l_layerInterface p_layerInterface)
     (set! l_trackingEvent (jm_getNextInstance_0 (TrackingEventCircularStaticPool__uget_EVENT_POOL this)))
@@ -120,7 +121,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setLayerInterfaceForCircularStaticPool_1__hO l_trackingEvent l_layerInterface))
+        (ignore (jm_setLayerInterfaceForCircularStaticPool_1__hO__xAllBinaryLayer l_trackingEvent l_layerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

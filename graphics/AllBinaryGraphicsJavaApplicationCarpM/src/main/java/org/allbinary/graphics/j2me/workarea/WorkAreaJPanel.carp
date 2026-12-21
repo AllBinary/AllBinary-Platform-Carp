@@ -27,7 +27,8 @@
 (defn WorkAreaJPanel__sset_document [v]
   (do
     (ignore (WorkAreaJPanel__clinit))
-    (set! WorkAreaJPanel__sv_document v)
+    (when (Long.= jexc 0l)
+      (set! WorkAreaJPanel__sv_document v))
     v))
 (register WorkAreaJPanel__clinit (Fn [] Long) "WorkAreaJPanel__clinit")
 (defn WorkAreaJPanel__clinit []
@@ -86,7 +87,7 @@
             (when (Long.= jx 0l)
               (do
                 (ignore (WorkAreaJPanel__uset_name this l_name))
-                (ignore (jm_initMyComponents_1__hO this l_dimension))
+                (ignore (jm_initMyComponents_1__hO__xDimension this l_dimension))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -101,7 +102,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (WorkAreaJPanel__uget_canvasJPanelList this) l_canvasJPanel))
+                (ignore (jm_add_1__hO__xCanvasJPanel (WorkAreaJPanel__uget_canvasJPanelList this) l_canvasJPanel))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -112,7 +113,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO (WorkAreaJPanel__uget_canvasHolderJPanel this) l_canvasJPanel))
+                (ignore (jm_add_1__hO__xComponent (WorkAreaJPanel__uget_canvasHolderJPanel this) l_canvasJPanel))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -154,7 +155,7 @@
     jret))
 (register WorkAreaJPanel__init_2 (Fn [Long Long Long] Long) "WorkAreaJPanel__init_2")
 (defn WorkAreaJPanel__init_2 [this p_workAreaDom p_dimension]
-  (let-do [l_workAreaDom 0l l_dimension 0l l_canvasNodeList 0l l_numberOfFrames 0l l_index 0l jfirst_N75398 false l_node 0l l_canvasJPanel 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_workAreaDom 0l l_dimension 0l l_canvasNodeList 0l l_numberOfFrames 0l l_index 0l jfirst_N75657 false l_node 0l l_canvasJPanel 0l l_e 0l jret 0l jx 0l]
     (set! l_workAreaDom p_workAreaDom)
     (set! l_dimension p_dimension)
     (ignore (JPanel__init_0 this))
@@ -177,7 +178,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_initMyComponents_1__hO this l_dimension))
+                (ignore (jm_initMyComponents_1__hO__xDimension this l_dimension))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -193,12 +194,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index 0l)
-                (set! jfirst_N75398 true)
+                (set! jfirst_N75657 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N75398)
+                    (when (not jfirst_N75657)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N75398 false)
+                    (set! jfirst_N75657 false)
                     (when (not (jt (jb (Long.< l_index l_numberOfFrames))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -213,7 +214,7 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (ignore (jm_add_1__hO (WorkAreaJPanel__uget_canvasJPanelList this) l_canvasJPanel))
+                        (ignore (jm_add_1__hO__xCanvasJPanel (WorkAreaJPanel__uget_canvasJPanelList this) l_canvasJPanel))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (when (Long.= jx 2l) (set! jx 0l))
@@ -222,7 +223,7 @@
             (when (Long.= jx 0l)
               (do
                 (ignore (WorkAreaJPanel__uset_selectedFrame this 0l))
-                (ignore (jm_add_1__hO (WorkAreaJPanel__uget_canvasHolderJPanel this) (jm_getCurrentFrame_0 this)))
+                (ignore (jm_add_1__hO__xComponent (WorkAreaJPanel__uget_canvasHolderJPanel this) (jm_getCurrentFrame_0 this)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -276,8 +277,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_initMyComponents_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_initMyComponents_1__pO")
-(defn WorkAreaJPanel__m_initMyComponents_1__pO [this p_dimension]
+(register WorkAreaJPanel__m_initMyComponents_1__pO__xDimension (Fn [Long Long] Long) "WorkAreaJPanel__m_initMyComponents_1__pO__xDimension")
+(defn WorkAreaJPanel__m_initMyComponents_1__pO__xDimension [this p_dimension]
   (let-do [l_dimension 0l l_gridBagLayout 0l l_gridBagConstraints 0l l_toolJPanel 0l jret 0l jx 0l]
     (set! l_dimension p_dimension)
     (ignore (WorkAreaJPanel__uset_workAreaJTreeJPanel this (WorkAreaJTreeJPanel__new_1 (WorkAreaJPanel__uget_name this))))
@@ -294,21 +295,21 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setSize_1__hO (WorkAreaJPanel__uget_canvasHolderJPanel this) l_dimension))
+        (ignore (jm_setSize_1__hO__xDimension (WorkAreaJPanel__uget_canvasHolderJPanel this) l_dimension))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setLayout_1__hO (WorkAreaJPanel__uget_canvasHolderJPanel this) (GridLayout__new_2 1l 1l)))
+        (ignore (jm_setLayout_1__hO__xGridLayout (WorkAreaJPanel__uget_canvasHolderJPanel this) (GridLayout__new_2 1l 1l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setSize_1__hO this l_dimension))
+        (ignore (jm_setSize_1__hO__xDimension this l_dimension))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -336,7 +337,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setLayout_1__hO (WorkAreaJPanel__uget_innerJPanel this) l_gridBagLayout))
+        (ignore (jm_setLayout_1__hO__xGridBagLayout (WorkAreaJPanel__uget_innerJPanel this) l_gridBagLayout))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -356,21 +357,21 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setConstraints_2__hOO l_gridBagLayout l_toolJPanel l_gridBagConstraints))
+        (ignore (jm_setConstraints_2__hOO__xToolJPanel_GridBagConstraints l_gridBagLayout l_toolJPanel l_gridBagConstraints))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO (WorkAreaJPanel__uget_innerJPanel this) l_toolJPanel))
+        (ignore (jm_add_1__hO__xToolJPanel (WorkAreaJPanel__uget_innerJPanel this) l_toolJPanel))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_gridBagConstraints (GridBagConstraints__new_0))
+        (let [jo1 (GridBagConstraints__new_0)] (when (Long.= jexc 0l) (set! l_gridBagConstraints jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -397,7 +398,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_gridBagConstraints (GridBagConstraints__new_0))
+        (let [jo2 (GridBagConstraints__new_0)] (when (Long.= jexc 0l) (set! l_gridBagConstraints jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -431,7 +432,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (MyCanvasEventService__s_addListener_1__hO this))
+        (ignore (MyCanvasEventService__s_addListener_1__hO__xMyCanvasEventListener this))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -443,7 +444,7 @@
     jret))
 (register WorkAreaJPanel__m_getCanvasHashMap_0 (Fn [Long] Long) "WorkAreaJPanel__m_getCanvasHashMap_0")
 (defn WorkAreaJPanel__m_getCanvasHashMap_0 [this]
-  (let-do [l_canvasJPanelHashMap 0l l_size 0l l_index 0l jfirst_N77447 false l_canvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_canvasJPanelHashMap 0l l_size 0l l_index 0l jfirst_N77706 false l_canvasJPanel 0l jret 0l jx 0l]
     (set! l_canvasJPanelHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
     (when (not (Long.= jexc 0l))
       (do
@@ -459,12 +460,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N77447 true)
+        (set! jfirst_N77706 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N77447)
+            (when (not jfirst_N77706)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77447 false)
+            (set! jfirst_N77706 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -543,7 +544,7 @@
 (register WorkAreaJPanel__m_enableCanvas_0 (Fn [Long] Long) "WorkAreaJPanel__m_enableCanvas_0")
 (defn WorkAreaJPanel__m_enableCanvas_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_add_1__hO (WorkAreaJPanel__uget_canvasHolderJPanel this) (jm_getCurrentFrame_0 this)))
+    (ignore (jm_add_1__hO__xComponent (WorkAreaJPanel__uget_canvasHolderJPanel this) (jm_getCurrentFrame_0 this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -597,7 +598,7 @@
     jret))
 (register WorkAreaJPanel__m_changeZoom_1__pI (Fn [Long Long] Long) "WorkAreaJPanel__m_changeZoom_1__pI")
 (defn WorkAreaJPanel__m_changeZoom_1__pI [this p_factor]
-  (let-do [l_factor 0l l_size 0l l_index 0l jfirst_N78385 false l_canvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_factor 0l l_size 0l l_index 0l jfirst_N78644 false l_canvasJPanel 0l jret 0l jx 0l]
     (set! l_factor p_factor)
     (set! l_size (jm_size_0 (WorkAreaJPanel__uget_canvasJPanelList this)))
     (when (not (Long.= jexc 0l))
@@ -607,12 +608,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N78385 true)
+        (set! jfirst_N78644 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N78385)
+            (when (not jfirst_N78644)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N78385 false)
+            (set! jfirst_N78644 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -645,13 +646,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_initDuplicate_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_initDuplicate_1__pO")
-(defn WorkAreaJPanel__m_initDuplicate_1__pO [this p_newCanvasJPanel]
+(register WorkAreaJPanel__m_initDuplicate_1__pO__xCanvasJPanel (Fn [Long Long] Long) "WorkAreaJPanel__m_initDuplicate_1__pO__xCanvasJPanel")
+(defn WorkAreaJPanel__m_initDuplicate_1__pO__xCanvasJPanel [this p_newCanvasJPanel]
   (let-do [l_newCanvasJPanel 0l jret 0l jx 0l]
     (set! l_newCanvasJPanel p_newCanvasJPanel)
     (when (jt (jb (not (Long.= l_newCanvasJPanel 0l))))
       (do
-        (ignore (jm_add_1__hO (WorkAreaJPanel__uget_canvasJPanelList this) l_newCanvasJPanel))
+        (ignore (jm_add_1__hO__xCanvasJPanel (WorkAreaJPanel__uget_canvasJPanelList this) l_newCanvasJPanel))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -668,8 +669,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_duplicate_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_duplicate_1__pO")
-(defn WorkAreaJPanel__m_duplicate_1__pO [this p_treeNode]
+(register WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode (Fn [Long Long] Long) "WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode")
+(defn WorkAreaJPanel__m_duplicate_1__pO__xMutableTreeNode [this p_treeNode]
   (let-do [l_treeNode 0l l_canvasJPanelHashMap 0l l_frameInteger 0l l_canvasJPanel 0l jret 0l jx 0l]
     (set! l_treeNode p_treeNode)
     (set! l_canvasJPanelHashMap (jm_getCanvasHashMap_0 this))
@@ -678,9 +679,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
-      (when (jt (jm_containsKey_1__hO l_canvasJPanelHashMap l_treeNode))
+      (when (jt (jm_containsKey_1__hO__xMutableTreeNode l_canvasJPanelHashMap l_treeNode))
         (do
-          (set! l_frameInteger (jm_get_1__hO l_canvasJPanelHashMap l_treeNode))
+          (set! l_frameInteger (jm_get_1__hO__xMutableTreeNode l_canvasJPanelHashMap l_treeNode))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -706,17 +707,17 @@
     jret))
 (register WorkAreaJPanel__m_autoRotate_2__pII (Fn [Long Long Long] Long) "WorkAreaJPanel__m_autoRotate_2__pII")
 (defn WorkAreaJPanel__m_autoRotate_2__pII [this p_increments p_totalAngle]
-  (let-do [l_increments 0l l_totalAngle 0l l_incrementAngle 0l l_index 0l jfirst_N79237 false l_canvasJPanel 0l l_newCanvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_increments 0l l_totalAngle 0l l_incrementAngle 0l l_index 0l jfirst_N79496 false l_canvasJPanel 0l l_newCanvasJPanel 0l jret 0l jx 0l]
     (set! l_increments p_increments)
     (set! l_totalAngle p_totalAngle)
     (set! l_incrementAngle (jidiv l_totalAngle l_increments))
     (set! l_index 1l)
-    (set! jfirst_N79237 true)
+    (set! jfirst_N79496 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N79237)
+        (when (not jfirst_N79496)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N79237 false)
+        (set! jfirst_N79496 false)
         (when (not (jt (jb (Long.< l_index l_increments))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -736,7 +737,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_initDuplicate_1__hO this l_newCanvasJPanel))
+            (ignore (jm_initDuplicate_1__hO__xCanvasJPanel this l_newCanvasJPanel))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -771,16 +772,16 @@
     jret))
 (register WorkAreaJPanel__m_autoExplode_2__pII (Fn [Long Long Long] Long) "WorkAreaJPanel__m_autoExplode_2__pII")
 (defn WorkAreaJPanel__m_autoExplode_2__pII [this p_numberOfFrames p_explodeType]
-  (let-do [l_numberOfFrames 0l l_explodeType 0l l_index 0l jfirst_N79638 false l_canvasJPanel 0l l_newCanvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_numberOfFrames 0l l_explodeType 0l l_index 0l jfirst_N79897 false l_canvasJPanel 0l l_newCanvasJPanel 0l jret 0l jx 0l]
     (set! l_numberOfFrames p_numberOfFrames)
     (set! l_explodeType p_explodeType)
     (set! l_index 1l)
-    (set! jfirst_N79638 true)
+    (set! jfirst_N79897 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N79638)
+        (when (not jfirst_N79897)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N79638 false)
+        (set! jfirst_N79897 false)
         (when (not (jt (jb (Long.< l_index l_numberOfFrames))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -800,7 +801,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_initDuplicate_1__hO this l_newCanvasJPanel))
+            (ignore (jm_initDuplicate_1__hO__xCanvasJPanel this l_newCanvasJPanel))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -837,7 +838,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_initDuplicate_1__hO this l_newCanvasJPanel))
+        (ignore (jm_initDuplicate_1__hO__xCanvasJPanel this l_newCanvasJPanel))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -868,7 +869,7 @@
                   (set! jx 1l)))
               (when (Long.= jx 0l)
                 (do
-                  (ignore (jm_add_1__hO (WorkAreaJPanel__uget_canvasHolderJPanel this) l_canvasJPanel))
+                  (ignore (jm_add_1__hO__xCanvasJPanel (WorkAreaJPanel__uget_canvasHolderJPanel this) l_canvasJPanel))
                   (when (not (Long.= jexc 0l))
                     (do
                       (set! jret 0l)
@@ -900,8 +901,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_select_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_select_1__pO")
-(defn WorkAreaJPanel__m_select_1__pO [this p_treeNode]
+(register WorkAreaJPanel__m_select_1__pO__xMutableTreeNode (Fn [Long Long] Long) "WorkAreaJPanel__m_select_1__pO__xMutableTreeNode")
+(defn WorkAreaJPanel__m_select_1__pO__xMutableTreeNode [this p_treeNode]
   (let-do [l_treeNode 0l l_canvasJPanelHashMap 0l l_frameInteger 0l jret 0l jx 0l]
     (set! l_treeNode p_treeNode)
     (set! l_canvasJPanelHashMap (jm_getCanvasHashMap_0 this))
@@ -911,7 +912,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_frameInteger (jm_get_1__hO l_canvasJPanelHashMap l_treeNode))
+        (set! l_frameInteger (jm_get_1__hO__xMutableTreeNode l_canvasJPanelHashMap l_treeNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -942,7 +943,7 @@
     jret))
 (register WorkAreaJPanel__m_toDocument_0 (Fn [Long] Long) "WorkAreaJPanel__m_toDocument_0")
 (defn WorkAreaJPanel__m_toDocument_0 [this]
-  (let-do [l_workAreaNode 0l l_nameNode 0l l_nameTextNode 0l l_framesNode 0l l_size 0l l_index 0l jfirst_N81123 false l_canvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_workAreaNode 0l l_nameNode 0l l_nameTextNode 0l l_framesNode 0l l_size 0l l_index 0l jfirst_N81382 false l_canvasJPanel 0l jret 0l jx 0l]
     (ignore (WorkAreaJPanel__sset_document (jm_createDocument_0 (DomHelper__s_getInstance_0))))
     (when (not (Long.= jexc 0l))
       (do
@@ -971,7 +972,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_nameNode l_nameTextNode))
+        (ignore (jm_appendChild_1__hO__xNode l_nameNode l_nameTextNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -993,12 +994,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N81123 true)
+        (set! jfirst_N81382 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N81123)
+            (when (not jfirst_N81382)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N81123 false)
+            (set! jfirst_N81382 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -1018,21 +1019,21 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_workAreaNode l_nameNode))
+        (ignore (jm_appendChild_1__hO__xNode l_workAreaNode l_nameNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_workAreaNode l_framesNode))
+        (ignore (jm_appendChild_1__hO__xNode l_workAreaNode l_framesNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO (WorkAreaJPanel__sget_document) l_workAreaNode))
+        (ignore (jm_appendChild_1__hO__xNode (WorkAreaJPanel__sget_document) l_workAreaNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1056,14 +1057,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (WorkAreaJPanel__u_setLayout_1__hO this (GridLayout__new_2 1l 1l)))
+        (ignore (WorkAreaJPanel__u_setLayout_1__hO__xGridLayout this (GridLayout__new_2 1l 1l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addKeyListener_1__hO (WorkAreaJPanel__uget_innerJPanel this) (WorkAreaJPanel_1__new_1 this)))
+        (ignore (jm_addKeyListener_1__hO__xKeyAdapter (WorkAreaJPanel__uget_innerJPanel this) (WorkAreaJPanel_1__new_1 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -1080,8 +1081,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO")
-(defn WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO [this p_evt]
+(register WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel__m_innerJPanelKeyReleased_1__pO__xAwtKeyEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_setStatus_1__hS (StatusFactory__s_getInstance_0) (jr_str "Key Pressed1")))
@@ -1094,8 +1095,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO")
-(defn WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO [this p_evt]
+(register WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel__m_innerJPanelKeyPressed_1__pO__xAwtKeyEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_setStatus_1__hS (StatusFactory__s_getInstance_0) (jr_str "Key Pressed2")))
@@ -1108,8 +1109,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO")
-(defn WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO [this p_evt]
+(register WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel__m_innerJPanelKeyTyped_1__pO__xAwtKeyEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_setStatus_1__hS (StatusFactory__s_getInstance_0) (jr_str "Key Pressed3")))
@@ -1122,11 +1123,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_keyPressed_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_keyPressed_1__pO")
-(defn WorkAreaJPanel__m_keyPressed_1__pO [this p_keyEvent]
+(register WorkAreaJPanel__m_keyPressed_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_keyPressed_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel__m_keyPressed_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l jret 0l jx 0l]
     (set! l_keyEvent p_keyEvent)
-    (ignore (jm_keyPressed_1__hO (jm_getCurrentFrame_0 this) l_keyEvent))
+    (ignore (jm_keyPressed_1__hO__xAwtKeyEvent (jm_getCurrentFrame_0 this) l_keyEvent))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1136,18 +1137,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_keyReleased_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_keyReleased_1__pO")
-(defn WorkAreaJPanel__m_keyReleased_1__pO [this p_keyEvent]
+(register WorkAreaJPanel__m_keyReleased_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_keyReleased_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel__m_keyReleased_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     0l))
-(register WorkAreaJPanel__m_keyTyped_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_keyTyped_1__pO")
-(defn WorkAreaJPanel__m_keyTyped_1__pO [this p_keyEvent]
+(register WorkAreaJPanel__m_keyTyped_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_keyTyped_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel__m_keyTyped_1__pO__xAwtKeyEvent [this p_keyEvent]
   (let-do [l_keyEvent 0l]
     (set! l_keyEvent p_keyEvent)
     0l))
-(register WorkAreaJPanel__m_delete_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_delete_1__pO")
-(defn WorkAreaJPanel__m_delete_1__pO [this p_evt]
+(register WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent")
+(defn WorkAreaJPanel__m_delete_1__pO__xMyCanvasEvent [this p_evt]
   (let-do [l_evt 0l l_canvasJPanelHashMap 0l l_frameInt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (set! l_canvasJPanelHashMap (jm_getCanvasHashMap_0 this))
@@ -1189,8 +1190,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_duplicate_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_duplicate_1__pO")
-(defn WorkAreaJPanel__m_duplicate_1__pO [this p_evt]
+(register WorkAreaJPanel__m_duplicate_1__pO__xMyCanvasEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_duplicate_1__pO__xMyCanvasEvent")
+(defn WorkAreaJPanel__m_duplicate_1__pO__xMyCanvasEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_duplicate_1__hU this (jm_getTreeNode_0 l_evt)))
@@ -1203,8 +1204,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_select_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_select_1__pO")
-(defn WorkAreaJPanel__m_select_1__pO [this p_evt]
+(register WorkAreaJPanel__m_select_1__pO__xMyCanvasEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_select_1__pO__xMyCanvasEvent")
+(defn WorkAreaJPanel__m_select_1__pO__xMyCanvasEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_select_1__hU this (jm_getTreeNode_0 l_evt)))
@@ -1224,8 +1225,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_rotate_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_rotate_1__pO")
-(defn WorkAreaJPanel__m_rotate_1__pO [this p_evt]
+(register WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent")
+(defn WorkAreaJPanel__m_rotate_1__pO__xMyCanvasEvent [this p_evt]
   (let-do [l_evt 0l l_canvasJPanelHashMap 0l l_treeNode 0l l_frameInt 0l l_canvasJPanel 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (set! l_canvasJPanelHashMap (jm_getCanvasHashMap_0 this))
@@ -1281,8 +1282,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_explode_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_explode_1__pO")
-(defn WorkAreaJPanel__m_explode_1__pO [this p_evt]
+(register WorkAreaJPanel__m_explode_1__pO__xMyCanvasEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_explode_1__pO__xMyCanvasEvent")
+(defn WorkAreaJPanel__m_explode_1__pO__xMyCanvasEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_explodeAll_0 this))
@@ -1295,8 +1296,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_autoExplode_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_autoExplode_1__pO")
-(defn WorkAreaJPanel__m_autoExplode_1__pO [this p_evt]
+(register WorkAreaJPanel__m_autoExplode_1__pO__xMyCanvasEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_autoExplode_1__pO__xMyCanvasEvent")
+(defn WorkAreaJPanel__m_autoExplode_1__pO__xMyCanvasEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_autoExplode_2__hII this 10l 0l))
@@ -1329,8 +1330,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel__m_center_1__pO (Fn [Long Long] Long) "WorkAreaJPanel__m_center_1__pO")
-(defn WorkAreaJPanel__m_center_1__pO [this p_evt]
+(register WorkAreaJPanel__m_center_1__pO__xMyCanvasEvent (Fn [Long Long] Long) "WorkAreaJPanel__m_center_1__pO__xMyCanvasEvent")
+(defn WorkAreaJPanel__m_center_1__pO__xMyCanvasEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
     (ignore (jm_center_0 this))
@@ -1345,7 +1346,7 @@
     jret))
 (register WorkAreaJPanel__m_run_0 (Fn [Long] Long) "WorkAreaJPanel__m_run_0")
 (defn WorkAreaJPanel__m_run_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N83661 false l_e 0l jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N83920 false l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (while (and (Long.= jx 0l) (jt 1l))
@@ -1358,12 +1359,12 @@
                 (when (Long.= jx 0l)
                   (do
                     (set! l_index 0l)
-                    (set! jfirst_N83661 true)
+                    (set! jfirst_N83920 true)
                     (while (Long.= jx 0l)
                       (do
-                        (when (not jfirst_N83661)
+                        (when (not jfirst_N83920)
                           (set! l_index (ji (Long.+ l_index 1l))))
-                        (set! jfirst_N83661 false)
+                        (set! jfirst_N83920 false)
                         (when (not (jt (jb (Long.< l_index l_size))))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -1441,11 +1442,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel_1__m_keyTyped_1__pO (Fn [Long Long] Long) "WorkAreaJPanel_1__m_keyTyped_1__pO")
-(defn WorkAreaJPanel_1__m_keyTyped_1__pO [this p_evt]
+(register WorkAreaJPanel_1__m_keyTyped_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel_1__m_keyTyped_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel_1__m_keyTyped_1__pO__xAwtKeyEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (WorkAreaJPanel_1__u_innerJPanelKeyTyped_1__hU this l_evt))
+    (ignore (WorkAreaJPanel_1__u_innerJPanelKeyTyped_1__hU__xAwtKeyEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1455,11 +1456,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel_1__m_keyPressed_1__pO (Fn [Long Long] Long) "WorkAreaJPanel_1__m_keyPressed_1__pO")
-(defn WorkAreaJPanel_1__m_keyPressed_1__pO [this p_evt]
+(register WorkAreaJPanel_1__m_keyPressed_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel_1__m_keyPressed_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel_1__m_keyPressed_1__pO__xAwtKeyEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (WorkAreaJPanel_1__u_innerJPanelKeyPressed_1__hU this l_evt))
+    (ignore (WorkAreaJPanel_1__u_innerJPanelKeyPressed_1__hU__xAwtKeyEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -1469,11 +1470,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WorkAreaJPanel_1__m_keyReleased_1__pO (Fn [Long Long] Long) "WorkAreaJPanel_1__m_keyReleased_1__pO")
-(defn WorkAreaJPanel_1__m_keyReleased_1__pO [this p_evt]
+(register WorkAreaJPanel_1__m_keyReleased_1__pO__xAwtKeyEvent (Fn [Long Long] Long) "WorkAreaJPanel_1__m_keyReleased_1__pO__xAwtKeyEvent")
+(defn WorkAreaJPanel_1__m_keyReleased_1__pO__xAwtKeyEvent [this p_evt]
   (let-do [l_evt 0l jret 0l jx 0l]
     (set! l_evt p_evt)
-    (ignore (WorkAreaJPanel_1__u_innerJPanelKeyReleased_1__hU this l_evt))
+    (ignore (WorkAreaJPanel_1__u_innerJPanelKeyReleased_1__hU__xAwtKeyEvent this l_evt))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

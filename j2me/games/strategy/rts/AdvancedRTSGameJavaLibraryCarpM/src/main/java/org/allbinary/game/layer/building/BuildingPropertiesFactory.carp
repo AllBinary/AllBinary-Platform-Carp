@@ -27,7 +27,8 @@
 (defn BuildingPropertiesFactory__sset_instance [v]
   (do
     (ignore (BuildingPropertiesFactory__clinit))
-    (set! BuildingPropertiesFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BuildingPropertiesFactory__sv_instance v))
     v))
 (register BuildingPropertiesFactory__clinit (Fn [] Long) "BuildingPropertiesFactory__clinit")
 (defn BuildingPropertiesFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BuildingPropertiesFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! BuildingPropertiesFactory__sv_instance (BuildingPropertiesFactory__new_0))
+        (let [jo1 (BuildingPropertiesFactory__new_0)] (when (Long.= jexc 0l) (set! BuildingPropertiesFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO")
-(defn BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO [this p_buildingLayer]
+(register BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer")
+(defn BuildingPropertiesFactory__m_getEfficiencyPerLevel_1__pO__xBuildingLayer [this p_buildingLayer]
   (let-do [l_buildingLayer 0l jret 0l jx 0l]
     (set! l_buildingLayer p_buildingLayer)
     (set! jret (ji (Long.+ (jidiv 10000l (jm_getMaxLevel_0 l_buildingLayer)) (jirem 10000l (jm_getMaxLevel_0 l_buildingLayer)))))
@@ -107,8 +108,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BuildingPropertiesFactory__m_getDamageFloaters_1__pO (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getDamageFloaters_1__pO")
-(defn BuildingPropertiesFactory__m_getDamageFloaters_1__pO [this p_buildingLayer]
+(register BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer")
+(defn BuildingPropertiesFactory__m_getDamageFloaters_1__pO__xBuildingLayer [this p_buildingLayer]
   (let-do [l_buildingLayer 0l l_damageFloaters 0l jret 0l jx 0l]
     (set! l_buildingLayer p_buildingLayer)
     (set! l_damageFloaters (DamageFloaters__s_getInstance_0))
@@ -119,7 +120,7 @@
     (when (Long.= jx 0l)
       (if (jt (jm_isFeature_1__hU (Features__s_getInstance_0) (jgetf_DAMAGE_FLOATERS (GameFeatureFactory__s_getInstance_0))))
         (do
-          (set! l_damageFloaters (PtsDamageFloaters__new_1 l_buildingLayer))
+          (let [jo1 (PtsDamageFloaters__new_1 l_buildingLayer)] (when (Long.= jexc 0l) (set! l_damageFloaters jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -127,7 +128,7 @@
           (when (Long.= jx 0l)
             (ignore (BuildingPropertiesFactory__uset_damageFloatersPaintableInterface this l_damageFloaters))))
         (do
-          (set! l_damageFloaters (DamageFloaters__new_0))
+          (let [jo2 (DamageFloaters__new_0)] (when (Long.= jexc 0l) (set! l_damageFloaters jo2)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -141,8 +142,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BuildingPropertiesFactory__m_getHealthBar_1__pO (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getHealthBar_1__pO")
-(defn BuildingPropertiesFactory__m_getHealthBar_1__pO [this p_buildingLayer]
+(register BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer")
+(defn BuildingPropertiesFactory__m_getHealthBar_1__pO__xBuildingLayer [this p_buildingLayer]
   (let-do [l_buildingLayer 0l l_healthBar 0l jret 0l jx 0l]
     (set! l_buildingLayer p_buildingLayer)
     (set! l_healthBar (NullPaintable__s_getInstance_0))
@@ -153,7 +154,7 @@
     (when (Long.= jx 0l)
       (when (jt (jm_isFeature_1__hU (Features__s_getInstance_0) (jgetf_HEALTH_BARS (GameFeatureFactory__s_getInstance_0))))
         (do
-          (set! l_healthBar (HealthBar__new_4 l_buildingLayer (jm_getHealthInterface_0 l_buildingLayer) (HealthBarTwodAnimation__new_2 l_buildingLayer (jgetf_BOTTOMLEFT (BasicHudFactory__s_getInstance_0))) -1l))
+          (let [jo1 (HealthBar__new_4 l_buildingLayer (jm_getHealthInterface_0 l_buildingLayer) (HealthBarTwodAnimation__new_2 l_buildingLayer (jgetf_BOTTOMLEFT (BasicHudFactory__s_getInstance_0))) -1l)] (when (Long.= jexc 0l) (set! l_healthBar jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -177,8 +178,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BuildingPropertiesFactory__m_getTrackingEvent_1__pO (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getTrackingEvent_1__pO")
-(defn BuildingPropertiesFactory__m_getTrackingEvent_1__pO [this p_buildingLayer]
+(register BuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer (Fn [Long Long] Long) "BuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer")
+(defn BuildingPropertiesFactory__m_getTrackingEvent_1__pO__xBuildingLayer [this p_buildingLayer]
   (let-do [l_buildingLayer 0l jret 0l jx 0l]
     (set! l_buildingLayer p_buildingLayer)
     (set! jret (TrackingEvent__new_1 l_buildingLayer))

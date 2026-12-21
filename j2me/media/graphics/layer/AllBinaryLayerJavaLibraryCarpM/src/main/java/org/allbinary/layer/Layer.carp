@@ -27,7 +27,8 @@
 (defn Layer__sset_ID [v]
   (do
     (ignore (Layer__clinit))
-    (set! Layer__sv_ID v)
+    (when (Long.= jexc 0l)
+      (set! Layer__sv_ID v))
     v))
 (register Layer__clinit (Fn [] Long) "Layer__clinit")
 (defn Layer__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! Layer__sinit 1l)
         (ignore (Object__clinit))
-        (set! Layer__sv_ID (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 0l))
+        (let [jo1 (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 0l)] (when (Long.= jexc 0l) (set! Layer__sv_ID jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -220,8 +221,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Layer__m_paint_1__pO (Fn [Long Long] Long) "Layer__m_paint_1__pO")
-(defn Layer__m_paint_1__pO [this p_graphics]
+(register Layer__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "Layer__m_paint_1__pO__xGraphics")
+(defn Layer__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l l_commonStrings 0l l_canvasStrings 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_commonStrings (CommonStrings__s_getInstance_0))
@@ -282,8 +283,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Layer__m_toStringAppend_1__pO (Fn [Long Long] Long) "Layer__m_toStringAppend_1__pO")
-(defn Layer__m_toStringAppend_1__pO [this p_stringBuffer]
+(register Layer__m_toStringAppend_1__pO__xStringMaker (Fn [Long Long] Long) "Layer__m_toStringAppend_1__pO__xStringMaker")
+(defn Layer__m_toStringAppend_1__pO__xStringMaker [this p_stringBuffer]
   (let-do [l_stringBuffer 0l]
     (set! l_stringBuffer p_stringBuffer)
     0l))

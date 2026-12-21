@@ -26,7 +26,8 @@
 (defn TimeUtil__sset_instance [v]
   (do
     (ignore (TimeUtil__clinit))
-    (set! TimeUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TimeUtil__sv_instance v))
     v))
 (def TimeUtil__sv_calendar 0l)
 (register TimeUtil__sget_calendar (Fn [] Long) "TimeUtil__sget_calendar")
@@ -38,7 +39,8 @@
 (defn TimeUtil__sset_calendar [v]
   (do
     (ignore (TimeUtil__clinit))
-    (set! TimeUtil__sv_calendar v)
+    (when (Long.= jexc 0l)
+      (set! TimeUtil__sv_calendar v))
     v))
 (register TimeUtil__clinit (Fn [] Long) "TimeUtil__clinit")
 (defn TimeUtil__clinit []
@@ -51,8 +53,8 @@
       (do
         (set! TimeUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! TimeUtil__sv_instance (TimeUtil__new_0))
-        (set! TimeUtil__sv_calendar (Calendar__s_getInstance_0))
+        (let [jo1 (TimeUtil__new_0)] (when (Long.= jexc 0l) (set! TimeUtil__sv_instance jo1)))
+        (let [jo2 (Calendar__s_getInstance_0)] (when (Long.= jexc 0l) (set! TimeUtil__sv_calendar jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -98,8 +100,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TimeUtil__m_setCalendar_5__pOSSSS (Fn [Long Long Long Long Long Long] Long) "TimeUtil__m_setCalendar_5__pOSSSS")
-(defn TimeUtil__m_setCalendar_5__pOSSSS [this p_calendar p_yearString p_monthString p_dayString p_hourString]
+(register TimeUtil__m_setCalendar_5__pOSSSS__xCalendar_String_String_String_String (Fn [Long Long Long Long Long Long] Long) "TimeUtil__m_setCalendar_5__pOSSSS__xCalendar_String_String_String_String")
+(defn TimeUtil__m_setCalendar_5__pOSSSS__xCalendar_String_String_String_String [this p_calendar p_yearString p_monthString p_dayString p_hourString]
   (let-do [l_calendar 0l l_yearString 0l l_monthString 0l l_dayString 0l l_hourString 0l l_year 0l l_month 0l l_day 0l l_hour 0l jret 0l jx 0l]
     (set! l_calendar p_calendar)
     (set! l_yearString p_yearString)
@@ -144,8 +146,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TimeUtil__m_setCalendarWithTime_7__pOSSSSSS (Fn [Long Long Long Long Long Long Long Long] Long) "TimeUtil__m_setCalendarWithTime_7__pOSSSSSS")
-(defn TimeUtil__m_setCalendarWithTime_7__pOSSSSSS [this p_calendar p_yearString p_monthString p_dayString p_hourString p_minuteString p_secondString]
+(register TimeUtil__m_setCalendarWithTime_7__pOSSSSSS__xCalendar_String_String_String_String_String_String (Fn [Long Long Long Long Long Long Long Long] Long) "TimeUtil__m_setCalendarWithTime_7__pOSSSSSS__xCalendar_String_String_String_String_String_String")
+(defn TimeUtil__m_setCalendarWithTime_7__pOSSSSSS__xCalendar_String_String_String_String_String_String [this p_calendar p_yearString p_monthString p_dayString p_hourString p_minuteString p_secondString]
   (let-do [l_calendar 0l l_yearString 0l l_monthString 0l l_dayString 0l l_hourString 0l l_minuteString 0l l_secondString 0l l_year 0l l_month 0l l_day 0l l_hour 0l l_minute 0l l_second 0l jret 0l jx 0l]
     (set! l_calendar p_calendar)
     (set! l_yearString p_yearString)
@@ -206,8 +208,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TimeUtil__m_setExpirationCalendar_7__pOSSSSSS (Fn [Long Long Long Long Long Long Long Long] Long) "TimeUtil__m_setExpirationCalendar_7__pOSSSSSS")
-(defn TimeUtil__m_setExpirationCalendar_7__pOSSSSSS [this p_calendar p_yearsString p_monthsString p_daysString p_hoursString p_minutesString p_secondsString]
+(register TimeUtil__m_setExpirationCalendar_7__pOSSSSSS__xCalendar_String_String_String_String_String_String (Fn [Long Long Long Long Long Long Long Long] Long) "TimeUtil__m_setExpirationCalendar_7__pOSSSSSS__xCalendar_String_String_String_String_String_String")
+(defn TimeUtil__m_setExpirationCalendar_7__pOSSSSSS__xCalendar_String_String_String_String_String_String [this p_calendar p_yearsString p_monthsString p_daysString p_hoursString p_minutesString p_secondsString]
   (let-do [l_calendar 0l l_yearsString 0l l_monthsString 0l l_daysString 0l l_hoursString 0l l_minutesString 0l l_secondsString 0l l_year 0l l_month 0l l_day 0l l_hour 0l l_minute 0l l_second 0l jret 0l jx 0l]
     (set! l_calendar p_calendar)
     (set! l_yearsString p_yearsString)

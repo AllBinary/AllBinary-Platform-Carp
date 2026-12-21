@@ -87,14 +87,14 @@
     (when (Long.= jx 0l)
       (do
         (set! l_inputAutomationModuleConfiguration 0l)
-        (while (and (Long.= jx 0l) (jt (jm_hasNext_0 l_iterator)))
+        (while (and (Long.= jx 0l) (jt (jm_hasNext_0 l_iterator)) (Long.= jexc 0l))
           (do
-            (set! l_inputAutomationModuleConfiguration (jm_next_0 l_iterator))
+            (let [jo1 (jm_next_0 l_iterator)] (when (Long.= jexc 0l) (set! l_inputAutomationModuleConfiguration jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO this l_inputAutomationModuleConfiguration))
+                (ignore (jm_add_1__hO__xInputAutomationModuleConfiguration this l_inputAutomationModuleConfiguration))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -136,8 +136,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register InputAutomationModuleFactoryFactory__m_add_1__pO (Fn [Long Long] Long) "InputAutomationModuleFactoryFactory__m_add_1__pO")
-(defn InputAutomationModuleFactoryFactory__m_add_1__pO [this p_inputAutomationModuleConfiguration]
+(register InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration (Fn [Long Long] Long) "InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration")
+(defn InputAutomationModuleFactoryFactory__m_add_1__pO__xInputAutomationModuleConfiguration [this p_inputAutomationModuleConfiguration]
   (let-do [l_inputAutomationModuleConfiguration 0l l_inputAutomationModuleInterface 0l l_helpSet 0l l_helpSetEvent 0l jret 0l jx 0l]
     (set! l_inputAutomationModuleConfiguration p_inputAutomationModuleConfiguration)
     (set! l_inputAutomationModuleInterface (jm_getInputAutomationModuleInterface_0 l_inputAutomationModuleConfiguration))
@@ -147,7 +147,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_put_2__hSO (InputAutomationModuleFactoryFactory__uget_hashMap this) (jm_getName_0 l_inputAutomationModuleConfiguration) l_inputAutomationModuleInterface))
+        (ignore (jm_put_2__hSO__xString_InputAutomationModuleFactoryInterface (InputAutomationModuleFactoryFactory__uget_hashMap this) (jm_getName_0 l_inputAutomationModuleConfiguration) l_inputAutomationModuleInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -167,7 +167,7 @@
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
-      (when (jt (jnot (JavaHelpSetNotifier__s_isNotified_1__hO l_helpSet)))
+      (when (jt (jnot (JavaHelpSetNotifier__s_isNotified_1__hO__xHelpSet l_helpSet)))
         (do
           (set! l_helpSetEvent (HelpSetEvent__new_3 this l_helpSet (HelpSetEvent__sget_HELPSET_ADDED)))
           (when (not (Long.= jexc 0l))
@@ -176,7 +176,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_helpSetAdded_1__hO (InputAutomationModuleFactoryFactory__uget_helpSetListenerInterface this) l_helpSetEvent))
+              (ignore (jm_helpSetAdded_1__hO__xHelpSetEvent (InputAutomationModuleFactoryFactory__uget_helpSetListenerInterface this) l_helpSetEvent))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

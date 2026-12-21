@@ -27,7 +27,8 @@
 (defn OpenGLESGraphicsCompositeFactory__sset_instance [v]
   (do
     (ignore (OpenGLESGraphicsCompositeFactory__clinit))
-    (set! OpenGLESGraphicsCompositeFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLESGraphicsCompositeFactory__sv_instance v))
     v))
 (register OpenGLESGraphicsCompositeFactory__clinit (Fn [] Long) "OpenGLESGraphicsCompositeFactory__clinit")
 (defn OpenGLESGraphicsCompositeFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OpenGLESGraphicsCompositeFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLESGraphicsCompositeFactory__sv_instance (OpenGLESGraphicsCompositeFactory__new_0))
+        (let [jo1 (OpenGLESGraphicsCompositeFactory__new_0)] (when (Long.= jexc 0l) (set! OpenGLESGraphicsCompositeFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLESGraphicsCompositeFactory__m_set_1__pO (Fn [Long Long] Long) "OpenGLESGraphicsCompositeFactory__m_set_1__pO")
-(defn OpenGLESGraphicsCompositeFactory__m_set_1__pO [this p_openGLESGraphicsFactory]
+(register OpenGLESGraphicsCompositeFactory__m_set_1__pO__xOpenGLESGraphicsFactory (Fn [Long Long] Long) "OpenGLESGraphicsCompositeFactory__m_set_1__pO__xOpenGLESGraphicsFactory")
+(defn OpenGLESGraphicsCompositeFactory__m_set_1__pO__xOpenGLESGraphicsFactory [this p_openGLESGraphicsFactory]
   (let-do [l_openGLESGraphicsFactory 0l]
     (set! l_openGLESGraphicsFactory p_openGLESGraphicsFactory)
     (ignore (OpenGLESGraphicsCompositeFactory__uset_openGLESGraphicsFactory this l_openGLESGraphicsFactory))

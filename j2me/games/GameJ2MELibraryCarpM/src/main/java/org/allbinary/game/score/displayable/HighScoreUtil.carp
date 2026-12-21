@@ -27,7 +27,8 @@
 (defn HighScoreUtil__sset_SUBMIT_TEXTBOX_COMMAND [v]
   (do
     (ignore (HighScoreUtil__clinit))
-    (set! HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND v)
+    (when (Long.= jexc 0l)
+      (set! HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND v))
     v))
 (register HighScoreUtil__clinit (Fn [] Long) "HighScoreUtil__clinit")
 (defn HighScoreUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HighScoreUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND (Command__new_4 (jr_str "Submit") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l))
+        (let [jo1 (Command__new_4 (jr_str "Submit") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 1l)] (when (Long.= jexc 0l) (set! HighScoreUtil__sv_SUBMIT_TEXTBOX_COMMAND jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -119,8 +120,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register HighScoreUtil__m_setHighScoresArray_1__pA (Fn [Long Long] Long) "HighScoreUtil__m_setHighScoresArray_1__pA")
-(defn HighScoreUtil__m_setHighScoresArray_1__pA [this p_highScoresArray]
+(register HighScoreUtil__m_setHighScoresArray_1__pA__xHighScoresA (Fn [Long Long] Long) "HighScoreUtil__m_setHighScoresArray_1__pA__xHighScoresA")
+(defn HighScoreUtil__m_setHighScoresArray_1__pA__xHighScoresA [this p_highScoresArray]
   (let-do [l_highScoresArray 0l jret 0l jx 0l]
     (set! l_highScoresArray p_highScoresArray)
     (ignore (HighScoreUtil__uset_highScoresArray this l_highScoresArray))
@@ -158,7 +159,7 @@
     jret))
 (register HighScoreUtil__m_saveHighScore_0 (Fn [Long] Long) "HighScoreUtil__m_saveHighScore_0")
 (defn HighScoreUtil__m_saveHighScore_0 [this]
-  (let-do [l_size 0l l_highScores 0l l_highScoresAsString 0l l_index 0l jfirst_N80081 false jret 0l jx 0l]
+  (let-do [l_size 0l l_highScores 0l l_highScoresAsString 0l l_index 0l jfirst_N80181 false jret 0l jx 0l]
     (ignore (jm_putF_3__hSOS (HighScoreUtil__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jgetf_START (HighScoreUtil__uget_commonStrings this))) (jm_toString_1__hO (StringUtil__s_getInstance_0) (HighScoreUtil__uget_highScore this)))) this (jr_str "saveHighScore")))
     (when (not (Long.= jexc 0l))
       (do
@@ -190,17 +191,17 @@
         (set! l_highScores 0l)
         (set! l_highScoresAsString 0l)
         (set! l_index 0l)
-        (set! jfirst_N80081 true)
+        (set! jfirst_N80181 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N80081)
+            (when (not jfirst_N80181)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N80081 false)
+            (set! jfirst_N80181 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_highScores (jr_aget (HighScoreUtil__uget_highScoresArray this) l_index))
+                (let [jo1 (jr_aget (HighScoreUtil__uget_highScoresArray this) l_index)] (when (Long.= jexc 0l) (set! l_highScores jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -210,7 +211,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_highScoresAsString (jm_toString_0 l_highScores))
+                (let [jo2 (jm_toString_0 l_highScores)] (when (Long.= jexc 0l) (set! l_highScoresAsString jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -235,8 +236,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HighScoreUtil__m_submit_1__pO (Fn [Long Long] Long) "HighScoreUtil__m_submit_1__pO")
-(defn HighScoreUtil__m_submit_1__pO [this p_myCanvas]
+(register HighScoreUtil__m_submit_1__pO__xMyCanvas (Fn [Long Long] Long) "HighScoreUtil__m_submit_1__pO__xMyCanvas")
+(defn HighScoreUtil__m_submit_1__pO__xMyCanvas [this p_myCanvas]
   (let-do [l_myCanvas 0l l_commandListener 0l jret 0l jx 0l]
     (set! l_myCanvas p_myCanvas)
     (set! l_commandListener (jm_getCustomCommandListener_0 l_myCanvas))

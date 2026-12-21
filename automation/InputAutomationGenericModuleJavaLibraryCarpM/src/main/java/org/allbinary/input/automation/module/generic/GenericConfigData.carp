@@ -26,7 +26,8 @@
 (defn GenericConfigData__sset_RELATIVE_PATH [v]
   (do
     (ignore (GenericConfigData__clinit))
-    (set! GenericConfigData__sv_RELATIVE_PATH v)
+    (when (Long.= jexc 0l)
+      (set! GenericConfigData__sv_RELATIVE_PATH v))
     v))
 (def GenericConfigData__sv_CONFIG_PATH 0l)
 (register GenericConfigData__sget_CONFIG_PATH (Fn [] Long) "GenericConfigData__sget_CONFIG_PATH")
@@ -38,7 +39,8 @@
 (defn GenericConfigData__sset_CONFIG_PATH [v]
   (do
     (ignore (GenericConfigData__clinit))
-    (set! GenericConfigData__sv_CONFIG_PATH v)
+    (when (Long.= jexc 0l)
+      (set! GenericConfigData__sv_CONFIG_PATH v))
     v))
 (def GenericConfigData__sv_MODULE_RELATIVE_PATH 0l)
 (register GenericConfigData__sget_MODULE_RELATIVE_PATH (Fn [] Long) "GenericConfigData__sget_MODULE_RELATIVE_PATH")
@@ -50,7 +52,8 @@
 (defn GenericConfigData__sset_MODULE_RELATIVE_PATH [v]
   (do
     (ignore (GenericConfigData__clinit))
-    (set! GenericConfigData__sv_MODULE_RELATIVE_PATH v)
+    (when (Long.= jexc 0l)
+      (set! GenericConfigData__sv_MODULE_RELATIVE_PATH v))
     v))
 (def GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH 0l)
 (register GenericConfigData__sget_GAME_MODULE_RELATIVE_PATH (Fn [] Long) "GenericConfigData__sget_GAME_MODULE_RELATIVE_PATH")
@@ -62,7 +65,8 @@
 (defn GenericConfigData__sset_GAME_MODULE_RELATIVE_PATH [v]
   (do
     (ignore (GenericConfigData__clinit))
-    (set! GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH v)
+    (when (Long.= jexc 0l)
+      (set! GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH v))
     v))
 (def GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH 0l)
 (register GenericConfigData__sget_MMO_GAME_MODULE_RELATIVE_PATH (Fn [] Long) "GenericConfigData__sget_MMO_GAME_MODULE_RELATIVE_PATH")
@@ -74,7 +78,8 @@
 (defn GenericConfigData__sset_MMO_GAME_MODULE_RELATIVE_PATH [v]
   (do
     (ignore (GenericConfigData__clinit))
-    (set! GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH v)
+    (when (Long.= jexc 0l)
+      (set! GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH v))
     v))
 (def GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH 0l)
 (register GenericConfigData__sget_FREE_MMO_GAME_MODULE_RELATIVE_PATH (Fn [] Long) "GenericConfigData__sget_FREE_MMO_GAME_MODULE_RELATIVE_PATH")
@@ -86,7 +91,8 @@
 (defn GenericConfigData__sset_FREE_MMO_GAME_MODULE_RELATIVE_PATH [v]
   (do
     (ignore (GenericConfigData__clinit))
-    (set! GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH v)
+    (when (Long.= jexc 0l)
+      (set! GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH v))
     v))
 (register GenericConfigData__clinit (Fn [] Long) "GenericConfigData__clinit")
 (defn GenericConfigData__clinit []
@@ -101,9 +107,9 @@
         (ignore (Object__clinit))
         (set! GenericConfigData__sv_RELATIVE_PATH (jr_str "./"))
         (set! GenericConfigData__sv_CONFIG_PATH (jr_str "modules/configs/"))
-        (set! GenericConfigData__sv_MODULE_RELATIVE_PATH (jr_concat (jr_concat (GenericConfigData__sget_RELATIVE_PATH) (GenericConfigData__sget_CONFIG_PATH)) (jr_str "allbinary/input/automation/module/")))
-        (set! GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH (jr_concat (GenericConfigData__sget_MODULE_RELATIVE_PATH) (jr_str "game/")))
-        (set! GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH (jr_concat (GenericConfigData__sget_GAME_MODULE_RELATIVE_PATH) (jr_str "mmog/")))
+        (let [jo1 (jr_concat (jr_concat (GenericConfigData__sget_RELATIVE_PATH) (GenericConfigData__sget_CONFIG_PATH)) (jr_str "allbinary/input/automation/module/"))] (when (Long.= jexc 0l) (set! GenericConfigData__sv_MODULE_RELATIVE_PATH jo1)))
+        (let [jo2 (jr_concat (GenericConfigData__sget_MODULE_RELATIVE_PATH) (jr_str "game/"))] (when (Long.= jexc 0l) (set! GenericConfigData__sv_GAME_MODULE_RELATIVE_PATH jo2)))
+        (let [jo3 (jr_concat (GenericConfigData__sget_GAME_MODULE_RELATIVE_PATH) (jr_str "mmog/"))] (when (Long.= jexc 0l) (set! GenericConfigData__sv_MMO_GAME_MODULE_RELATIVE_PATH jo3)))
         (set! GenericConfigData__sv_FREE_MMO_GAME_MODULE_RELATIVE_PATH (jr_str "free/"))
         (set! jret 0l)
         (set! jx 1l)))

@@ -27,7 +27,8 @@
 (defn OpenGLVersionValidator__sset_instance [v]
   (do
     (ignore (OpenGLVersionValidator__clinit))
-    (set! OpenGLVersionValidator__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLVersionValidator__sv_instance v))
     v))
 (register OpenGLVersionValidator__clinit (Fn [] Long) "OpenGLVersionValidator__clinit")
 (defn OpenGLVersionValidator__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OpenGLVersionValidator__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLVersionValidator__sv_instance (OpenGLVersionValidator__new_0))
+        (let [jo1 (OpenGLVersionValidator__new_0)] (when (Long.= jexc 0l) (set! OpenGLVersionValidator__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -117,8 +118,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLVersionValidator__m_setShaderComposite_2__pOO (Fn [Long Long Long] Long) "OpenGLVersionValidator__m_setShaderComposite_2__pOO")
-(defn OpenGLVersionValidator__m_setShaderComposite_2__pOO [this p_shaderComposite p_anyType]
+(register OpenGLVersionValidator__m_setShaderComposite_2__pOO__xShaderComposite_Any (Fn [Long Long Long] Long) "OpenGLVersionValidator__m_setShaderComposite_2__pOO__xShaderComposite_Any")
+(defn OpenGLVersionValidator__m_setShaderComposite_2__pOO__xShaderComposite_Any [this p_shaderComposite p_anyType]
   (let-do [l_shaderComposite 0l l_anyType 0l]
     (set! l_shaderComposite p_shaderComposite)
     (set! l_anyType p_anyType)

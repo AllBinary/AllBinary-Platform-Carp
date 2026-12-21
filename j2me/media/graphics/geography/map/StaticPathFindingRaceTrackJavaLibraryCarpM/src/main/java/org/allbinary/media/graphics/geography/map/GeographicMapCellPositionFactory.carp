@@ -27,7 +27,8 @@
 (defn GeographicMapCellPositionFactory__sset_hashtable [v]
   (do
     (ignore (GeographicMapCellPositionFactory__clinit))
-    (set! GeographicMapCellPositionFactory__sv_hashtable v)
+    (when (Long.= jexc 0l)
+      (set! GeographicMapCellPositionFactory__sv_hashtable v))
     v))
 (register GeographicMapCellPositionFactory__clinit (Fn [] Long) "GeographicMapCellPositionFactory__clinit")
 (defn GeographicMapCellPositionFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GeographicMapCellPositionFactory__sinit 1l)
         (ignore (GeographicMapCellPositionBaseFactory__clinit))
-        (set! GeographicMapCellPositionFactory__sv_hashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
+        (let [jo1 (jm_createHashtable_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! GeographicMapCellPositionFactory__sv_hashtable jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GeographicMapCellPositionFactory__m_getInstance_1__pO (Fn [Long Long] Long) "GeographicMapCellPositionFactory__m_getInstance_1__pO")
-(defn GeographicMapCellPositionFactory__m_getInstance_1__pO [this p_geographicMapInterface]
+(register GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap (Fn [Long Long] Long) "GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap")
+(defn GeographicMapCellPositionFactory__m_getInstance_1__pO__xBasicGeographicMap [this p_geographicMapInterface]
   (let-do [l_geographicMapInterface 0l l_commonStrings 0l l_allBinaryTiledLayer 0l l_geographicMapCellPositionFactoryCanBeNull 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_commonStrings (CommonStrings__s_getInstance_0))
@@ -118,7 +119,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (set! l_geographicMapCellPositionFactoryCanBeNull (BasicGeographicMapCellPositionFactory__new_1 l_geographicMapInterface))
+              (let [jo1 (BasicGeographicMapCellPositionFactory__new_1 l_geographicMapInterface)] (when (Long.= jexc 0l) (set! l_geographicMapCellPositionFactoryCanBeNull jo1)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)

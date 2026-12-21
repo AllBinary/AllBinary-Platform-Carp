@@ -27,7 +27,8 @@
 (defn Feature__sset_hashtable [v]
   (do
     (ignore (Feature__clinit))
-    (set! Feature__sv_hashtable v)
+    (when (Long.= jexc 0l)
+      (set! Feature__sv_hashtable v))
     v))
 (register Feature__clinit (Fn [] Long) "Feature__clinit")
 (defn Feature__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! Feature__sinit 1l)
         (ignore (Object__clinit))
-        (set! Feature__sv_hashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
+        (let [jo1 (jm_createHashtable_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! Feature__sv_hashtable jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,7 +111,7 @@
     (ignore (Feature__clinit))
     (set! l_name p_name)
     (set! l_gameFeature p_gameFeature)
-    (ignore (jm_put_2__hSO (Feature__sget_hashtable) l_name l_gameFeature))
+    (ignore (jm_put_2__hSO__xString_Feature (Feature__sget_hashtable) l_name l_gameFeature))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

@@ -27,7 +27,8 @@
 (defn AbeNoLicense__sset_abeNoLicense [v]
   (do
     (ignore (AbeNoLicense__clinit))
-    (set! AbeNoLicense__sv_abeNoLicense v)
+    (when (Long.= jexc 0l)
+      (set! AbeNoLicense__sv_abeNoLicense v))
     v))
 (register AbeNoLicense__clinit (Fn [] Long) "AbeNoLicense__clinit")
 (defn AbeNoLicense__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbeNoLicense__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbeNoLicense__sv_abeNoLicense (AbeNoLicense__new_0))
+        (let [jo1 (AbeNoLicense__new_0)] (when (Long.= jexc 0l) (set! AbeNoLicense__sv_abeNoLicense jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

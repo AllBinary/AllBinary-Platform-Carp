@@ -90,8 +90,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PacePatrolAI__m_processAI_1__pO (Fn [Long Long] Long) "PacePatrolAI__m_processAI_1__pO")
-(defn PacePatrolAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+(register PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager")
+(defn PacePatrolAI__m_processAI_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
   (let-do [l_allBinaryLayerManager 0l l_direction 0l l_directionFactory 0l jret 0l jx 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (ignore (jm_update_0 this))
@@ -118,7 +118,7 @@
         (do
           (when (jt (jb (or (jt (jb (not (Long.= (PacePatrolAI__uget_lastKeyDirection this) (PacePatrolAI__uget_keyDirection this))))) (jt (jnot (PacePatrolAI__uget_isFollowLimitedByTerrain this))))))
             (do
-              (ignore (BasePatrolAI__m_processKeyAI_1__hU this (Canvas__sget_LEFT)))
+              (ignore (BasePatrolAI__m_processKeyAI_1__hI this (Canvas__sget_LEFT)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -137,7 +137,7 @@
           (do
             (when (jt (jb (or (jt (jb (not (Long.= (PacePatrolAI__uget_lastKeyDirection this) (PacePatrolAI__uget_keyDirection this))))) (jt (jnot (PacePatrolAI__uget_isFollowLimitedByTerrain this))))))
               (do
-                (ignore (BasePatrolAI__m_processKeyAI_1__hU this (Canvas__sget_RIGHT)))
+                (ignore (BasePatrolAI__m_processKeyAI_1__hI this (Canvas__sget_RIGHT)))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -153,7 +153,7 @@
                     (set! jret 0l)
                     (set! jx 1l))))))
           (do
-            (ignore (BasePatrolAI__m_processKeyAI_1__hU this (PacePatrolAI__uget_keyDirection this)))
+            (ignore (BasePatrolAI__m_processKeyAI_1__hI this (PacePatrolAI__uget_keyDirection this)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -165,7 +165,7 @@
     jret))
 (register PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0 (Fn [Long] Long) "PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0")
 (defn PacePatrolAI__m_setFiringDirectionForTargetIfInRange_0 [this]
-  (let-do [l_directionFactory 0l l_ownerLayerInterface 0l l_direction 0l l_lastTrackingEvent 0l l_lastTrackingLayerInterface 0l l_directionCompositeInterface 0l l_size 0l l_index 0l jfirst_N79276 false l_x 0l l_y 0l l_yDistance 0l l_xDistance 0l l_absXDistance 0l l_absYDistance 0l jret 0l jx 0l]
+  (let-do [l_directionFactory 0l l_ownerLayerInterface 0l l_direction 0l l_lastTrackingEvent 0l l_lastTrackingLayerInterface 0l l_directionCompositeInterface 0l l_size 0l l_index 0l jfirst_N79418 false l_x 0l l_y 0l l_yDistance 0l l_xDistance 0l l_absXDistance 0l l_absYDistance 0l jret 0l jx 0l]
     (set! l_directionFactory (DirectionFactory__s_getInstance_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -192,22 +192,22 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N79276 true)
+        (set! jfirst_N79418 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N79276)
+            (when (not jfirst_N79418)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N79276 false)
+            (set! jfirst_N79418 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_lastTrackingEvent (jm_get_1__hI (PacePatrolAI__uget_trackingList this) 0l))
+                (let [jo1 (jm_get_1__hI (PacePatrolAI__uget_trackingList this) 0l)] (when (Long.= jexc 0l) (set! l_lastTrackingEvent jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_lastTrackingLayerInterface (jm_getLayerInterface_0 l_lastTrackingEvent))
+                (let [jo2 (jm_getLayerInterface_0 l_lastTrackingEvent)] (when (Long.= jexc 0l) (set! l_lastTrackingLayerInterface jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -244,14 +244,14 @@
               (when (jt (jb (not (Long.> l_absYDistance 100l))))
                 (when (jt (jb (Long.< l_absXDistance (jidiv (PacePatrolAI__u_getFiringDistance_0 this) 2l))))
                   (do
-                    (set! l_directionCompositeInterface (jm_getOwnerLayerInterface_0 this))
+                    (let [jo3 (jm_getOwnerLayerInterface_0 this)] (when (Long.= jexc 0l) (set! l_directionCompositeInterface jo3)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
                       (if (jt (jb (and (jt (jb (Long.< l_xDistance 0l))) (jt (jb (Long.= (jm_getDirection_0 l_directionCompositeInterface) (jgetf_RIGHT l_directionFactory)))))))
-                        (set! l_direction (jgetf_RIGHT l_directionFactory))
+                        (let [jo4 (jgetf_RIGHT l_directionFactory)] (when (Long.= jexc 0l) (set! l_direction jo4)))
                         (when (jt (jb (and (jt (jb (Long.> l_xDistance 0l))) (jt (jb (Long.= (jm_getDirection_0 l_directionCompositeInterface) (jgetf_LEFT l_directionFactory)))))))
-                          (set! l_direction (jgetf_LEFT l_directionFactory)))))))))))
+                          (let [jo5 (jgetf_LEFT l_directionFactory)] (when (Long.= jexc 0l) (set! l_direction jo5))))))))))))
         (when (Long.= jx 2l) (set! jx 0l))
         (when (not (Long.= jexc 0l))
           (do
@@ -269,8 +269,8 @@
 (register PacePatrolAI__m_disable_0 (Fn [Long] Long) "PacePatrolAI__m_disable_0")
 (defn PacePatrolAI__m_disable_0 [this]
   0l)
-(register PacePatrolAI__m_onEvent_1__pO (Fn [Long Long] Long) "PacePatrolAI__m_onEvent_1__pO")
-(defn PacePatrolAI__m_onEvent_1__pO [this p_eventObject]
+(register PacePatrolAI__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "PacePatrolAI__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn PacePatrolAI__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -283,8 +283,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PacePatrolAI__m_onMovement_1__pO (Fn [Long Long] Long) "PacePatrolAI__m_onMovement_1__pO")
-(defn PacePatrolAI__m_onMovement_1__pO [this p_trackingEvent]
+(register PacePatrolAI__m_onMovement_1__pO__xTrackingEvent (Fn [Long Long] Long) "PacePatrolAI__m_onMovement_1__pO__xTrackingEvent")
+(defn PacePatrolAI__m_onMovement_1__pO__xTrackingEvent [this p_trackingEvent]
   (let-do [l_trackingEvent 0l jret 0l jx 0l]
     (set! l_trackingEvent p_trackingEvent)
     (ignore (jm_clear_0 (PacePatrolAI__uget_trackingList this)))
@@ -294,7 +294,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_add_1__hO (PacePatrolAI__uget_trackingList this) l_trackingEvent))
+        (ignore (jm_add_1__hO__xTrackingEvent (PacePatrolAI__uget_trackingList this) l_trackingEvent))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

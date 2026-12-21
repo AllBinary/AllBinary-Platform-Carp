@@ -27,7 +27,8 @@
 (defn OrderedIntArrayPermutationUtil__sset_instance [v]
   (do
     (ignore (OrderedIntArrayPermutationUtil__clinit))
-    (set! OrderedIntArrayPermutationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OrderedIntArrayPermutationUtil__sv_instance v))
     v))
 (register OrderedIntArrayPermutationUtil__clinit (Fn [] Long) "OrderedIntArrayPermutationUtil__clinit")
 (defn OrderedIntArrayPermutationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OrderedIntArrayPermutationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! OrderedIntArrayPermutationUtil__sv_instance (OrderedIntArrayPermutationUtil__new_0))
+        (let [jo1 (OrderedIntArrayPermutationUtil__new_0)] (when (Long.= jexc 0l) (set! OrderedIntArrayPermutationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,13 +105,13 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register OrderedIntArrayPermutationUtil__m_getNext_1__pA (Fn [Long Long] Long) "OrderedIntArrayPermutationUtil__m_getNext_1__pA")
-(defn OrderedIntArrayPermutationUtil__m_getNext_1__pA [this p_data]
+(register OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA (Fn [Long Long] Long) "OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA")
+(defn OrderedIntArrayPermutationUtil__m_getNext_1__pA__xintA [this p_data]
   (let-do [l_data 0l l_length 0l l_i 0l l_j 0l jret 0l jx 0l]
     (set! l_data p_data)
     (set! l_length (jr_alen l_data))
     (set! l_i (ji (Long.- l_length 1l)))
-    (while (jt (jb (not (Long.< (jr_aget l_data (ji (Long.- l_i 1l))) (jr_aget l_data l_i)))))
+    (while (and (jt (jb (not (Long.< (jr_aget l_data (ji (Long.- l_i 1l))) (jr_aget l_data l_i))))) (Long.= jexc 0l))
       (set! l_i (ji (Long.- l_i 1l))))
     (when (not (Long.= jexc 0l))
       (do
@@ -119,7 +120,7 @@
     (when (Long.= jx 0l)
       (do
         (set! l_j l_length)
-        (while (jt (jb (not (Long.> (jr_aget l_data (ji (Long.- l_j 1l))) (jr_aget l_data (ji (Long.- l_i 1l)))))))
+        (while (and (jt (jb (not (Long.> (jr_aget l_data (ji (Long.- l_j 1l))) (jr_aget l_data (ji (Long.- l_i 1l))))))) (Long.= jexc 0l))
           (set! l_j (ji (Long.- l_j 1l))))
         (when (not (Long.= jexc 0l))
           (do
@@ -127,7 +128,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_swap_3__hAII this l_data (ji (Long.- l_i 1l)) (ji (Long.- l_j 1l))))
+        (ignore (jm_swap_3__hAII__xintA_int_int this l_data (ji (Long.- l_i 1l)) (ji (Long.- l_j 1l))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -138,7 +139,7 @@
         (set! l_j l_length)
         (while (and (Long.= jx 0l) (jt (jb (Long.< l_i l_j))))
           (do
-            (ignore (jm_swap_3__hAII this l_data (ji (Long.- l_i 1l)) (ji (Long.- l_j 1l))))
+            (ignore (jm_swap_3__hAII__xintA_int_int this l_data (ji (Long.- l_i 1l)) (ji (Long.- l_j 1l))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -155,8 +156,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OrderedIntArrayPermutationUtil__m_swap_3__pAII (Fn [Long Long Long Long] Long) "OrderedIntArrayPermutationUtil__m_swap_3__pAII")
-(defn OrderedIntArrayPermutationUtil__m_swap_3__pAII [this p_data p_a p_b]
+(register OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int (Fn [Long Long Long Long] Long) "OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int")
+(defn OrderedIntArrayPermutationUtil__m_swap_3__pAII__xintA_int_int [this p_data p_a p_b]
   (let-do [l_data 0l l_a 0l l_b 0l l_temp 0l jret 0l jx 0l]
     (set! l_data p_data)
     (set! l_a p_a)
@@ -211,8 +212,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OrderedIntArrayPermutationUtil__m_generate_2__pAO (Fn [Long Long Long] Long) "OrderedIntArrayPermutationUtil__m_generate_2__pAO")
-(defn OrderedIntArrayPermutationUtil__m_generate_2__pAO [this p_data p_visitor]
+(register OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor (Fn [Long Long Long] Long) "OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor")
+(defn OrderedIntArrayPermutationUtil__m_generate_2__pAO__xintA_Visitor [this p_data p_visitor]
   (let-do [l_data 0l l_visitor 0l l_iterations 0l l_count 0l jfirst_N67980 false jret 0l jx 0l]
     (set! l_data p_data)
     (set! l_visitor p_visitor)
@@ -248,7 +249,7 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_getNext_1__hA this l_data))
+                (ignore (jm_getNext_1__hA__xintA this l_data))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -322,14 +323,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_print_2__hAO l_permutationVisitor l_data (StringMaker__new_0)))
+        (ignore (jm_print_2__hAO__xintA_StringMaker l_permutationVisitor l_data (StringMaker__new_0)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_generate_2__hAO (OrderedIntArrayPermutationUtil__s_getInstance_0) l_data l_permutationVisitor))
+        (ignore (jm_generate_2__hAO__xintA_IntPermutationVisitor (OrderedIntArrayPermutationUtil__s_getInstance_0) l_data l_permutationVisitor))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

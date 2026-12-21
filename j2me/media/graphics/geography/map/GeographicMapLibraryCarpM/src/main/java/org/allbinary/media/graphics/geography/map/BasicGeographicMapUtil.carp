@@ -27,7 +27,8 @@
 (defn BasicGeographicMapUtil__sset_instance [v]
   (do
     (ignore (BasicGeographicMapUtil__clinit))
-    (set! BasicGeographicMapUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BasicGeographicMapUtil__sv_instance v))
     v))
 (register BasicGeographicMapUtil__clinit (Fn [] Long) "BasicGeographicMapUtil__clinit")
 (defn BasicGeographicMapUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! BasicGeographicMapUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! BasicGeographicMapUtil__sv_instance (BasicGeographicMapUtil__new_0))
+        (let [jo1 (BasicGeographicMapUtil__new_0)] (when (Long.= jexc 0l) (set! BasicGeographicMapUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,29 +97,29 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGeographicMapUtil__m_getBorderingRow_2__pIO (Fn [Long Long Long] Long) "BasicGeographicMapUtil__m_getBorderingRow_2__pIO")
-(defn BasicGeographicMapUtil__m_getBorderingRow_2__pIO [this p_direction p_oldGeographicMapCellPosition]
-  (let-do [l_direction 0l l_oldGeographicMapCellPosition 0l l_LOCATION_CHANGE 0l jcont_N69721 false jswitch_N69721 0l jret 0l jx 0l]
+(register BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition (Fn [Long Long Long] Long) "BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition")
+(defn BasicGeographicMapUtil__m_getBorderingRow_2__pIO__xint_GeographicMapCellPosition [this p_direction p_oldGeographicMapCellPosition]
+  (let-do [l_direction 0l l_oldGeographicMapCellPosition 0l l_LOCATION_CHANGE 0l jcont_N70034 false jswitch_N70034 0l jret 0l jx 0l]
     (set! l_direction p_direction)
     (set! l_oldGeographicMapCellPosition p_oldGeographicMapCellPosition)
     (set! l_LOCATION_CHANGE 1l)
-    (set! jcont_N69721 false)
+    (set! jcont_N70034 false)
     (while (Long.= jx 0l)
       (do
-        (set! jswitch_N69721 l_direction)
-        (if (Long.= jswitch_N69721 0l)
+        (set! jswitch_N70034 l_direction)
+        (if (Long.= jswitch_N70034 0l)
           (do
             (set! jret (jm_getRow_0 l_oldGeographicMapCellPosition))
             (set! jx 1l))
-          (if (Long.= jswitch_N69721 1l)
+          (if (Long.= jswitch_N70034 1l)
             (do
               (set! jret (jm_getRow_0 l_oldGeographicMapCellPosition))
               (set! jx 1l))
-            (if (Long.= jswitch_N69721 2l)
+            (if (Long.= jswitch_N70034 2l)
               (do
                 (set! jret (ji (Long.+ (jm_getRow_0 l_oldGeographicMapCellPosition) l_LOCATION_CHANGE)))
                 (set! jx 1l))
-              (if (Long.= jswitch_N69721 3l)
+              (if (Long.= jswitch_N70034 3l)
                 (do
                   (set! jret (ji (Long.- (jm_getRow_0 l_oldGeographicMapCellPosition) l_LOCATION_CHANGE)))
                   (set! jx 1l))
@@ -139,29 +140,29 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGeographicMapUtil__m_getBorderingColumn_2__pIO (Fn [Long Long Long] Long) "BasicGeographicMapUtil__m_getBorderingColumn_2__pIO")
-(defn BasicGeographicMapUtil__m_getBorderingColumn_2__pIO [this p_direction p_oldGeographicMapCellPosition]
-  (let-do [l_direction 0l l_oldGeographicMapCellPosition 0l l_LOCATION_CHANGE 0l jcont_N70056 false jswitch_N70056 0l jret 0l jx 0l]
+(register BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition (Fn [Long Long Long] Long) "BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition")
+(defn BasicGeographicMapUtil__m_getBorderingColumn_2__pIO__xint_GeographicMapCellPosition [this p_direction p_oldGeographicMapCellPosition]
+  (let-do [l_direction 0l l_oldGeographicMapCellPosition 0l l_LOCATION_CHANGE 0l jcont_N70369 false jswitch_N70369 0l jret 0l jx 0l]
     (set! l_direction p_direction)
     (set! l_oldGeographicMapCellPosition p_oldGeographicMapCellPosition)
     (set! l_LOCATION_CHANGE 1l)
-    (set! jcont_N70056 false)
+    (set! jcont_N70369 false)
     (while (Long.= jx 0l)
       (do
-        (set! jswitch_N70056 l_direction)
-        (if (Long.= jswitch_N70056 0l)
+        (set! jswitch_N70369 l_direction)
+        (if (Long.= jswitch_N70369 0l)
           (do
             (set! jret (ji (Long.- (jm_getColumn_0 l_oldGeographicMapCellPosition) l_LOCATION_CHANGE)))
             (set! jx 1l))
-          (if (Long.= jswitch_N70056 1l)
+          (if (Long.= jswitch_N70369 1l)
             (do
               (set! jret (ji (Long.+ (jm_getColumn_0 l_oldGeographicMapCellPosition) l_LOCATION_CHANGE)))
               (set! jx 1l))
-            (if (Long.= jswitch_N70056 2l)
+            (if (Long.= jswitch_N70369 2l)
               (do
                 (set! jret (jm_getColumn_0 l_oldGeographicMapCellPosition))
                 (set! jx 1l))
-              (if (Long.= jswitch_N70056 3l)
+              (if (Long.= jswitch_N70369 3l)
                 (do
                   (set! jret (jm_getColumn_0 l_oldGeographicMapCellPosition))
                   (set! jx 1l))
@@ -182,8 +183,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGeographicMapUtil__m_isSameCellPosition_2__pOO (Fn [Long Long Long] Long) "BasicGeographicMapUtil__m_isSameCellPosition_2__pOO")
-(defn BasicGeographicMapUtil__m_isSameCellPosition_2__pOO [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
+(register BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition (Fn [Long Long Long] Long) "BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition")
+(defn BasicGeographicMapUtil__m_isSameCellPosition_2__pOO__xGeographicMapCellPosition_GeographicMapCellPosition [this p_fromGeographicMapCellPosition p_toGeographicMapCellPosition]
   (let-do [l_fromGeographicMapCellPosition 0l l_toGeographicMapCellPosition 0l l_fromColumn 0l l_fromRow 0l l_goColumn 0l l_goRow 0l jret 0l jx 0l]
     (set! l_fromGeographicMapCellPosition p_fromGeographicMapCellPosition)
     (set! l_toGeographicMapCellPosition p_toGeographicMapCellPosition)
@@ -226,8 +227,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA (Fn [Long Long] Long) "BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA")
-(defn BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA [this p_geographicMapInterfaceArray]
+(register BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA__xBasicGeographicMapA (Fn [Long Long] Long) "BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA__xBasicGeographicMapA")
+(defn BasicGeographicMapUtil__m_createAllBinaryTiledLayerArray_1__pA__xBasicGeographicMapA [this p_geographicMapInterfaceArray]
   (let-do [l_geographicMapInterfaceArray 0l l_tiledLayerArray 0l jret 0l jx 0l]
     (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
     (set! l_tiledLayerArray (jr_newArray (jr_alen l_geographicMapInterfaceArray)))
@@ -237,16 +238,16 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_getAllBinaryTiledLayerArray_3__hAAI this l_geographicMapInterfaceArray l_tiledLayerArray 0l))
+        (set! jret (jm_getAllBinaryTiledLayerArray_3__hAAI__xBasicGeographicMapA_LayerA_int this l_geographicMapInterfaceArray l_tiledLayerArray 0l))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI (Fn [Long Long Long Long] Long) "BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI")
-(defn BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI [this p_geographicMapInterfaceArray p_tiledLayerArray p_startIndex]
-  (let-do [l_geographicMapInterfaceArray 0l l_tiledLayerArray 0l l_startIndex 0l l_geographicMapInterface 0l l_size 0l l_count 0l l_index 0l jfirst_N70989 false jret 0l jx 0l]
+(register BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeographicMapA_LayerA_int (Fn [Long Long Long Long] Long) "BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeographicMapA_LayerA_int")
+(defn BasicGeographicMapUtil__m_getAllBinaryTiledLayerArray_3__pAAI__xBasicGeographicMapA_LayerA_int [this p_geographicMapInterfaceArray p_tiledLayerArray p_startIndex]
+  (let-do [l_geographicMapInterfaceArray 0l l_tiledLayerArray 0l l_startIndex 0l l_geographicMapInterface 0l l_size 0l l_count 0l l_index 0l jfirst_N71302 false jret 0l jx 0l]
     (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
     (set! l_tiledLayerArray p_tiledLayerArray)
     (set! l_startIndex p_startIndex)
@@ -254,20 +255,20 @@
     (set! l_size (jr_alen l_geographicMapInterfaceArray))
     (set! l_count 0l)
     (set! l_index (ji (Long.+ l_size l_startIndex)))
-    (set! jfirst_N70989 true)
+    (set! jfirst_N71302 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N70989 false)
+        (set! jfirst_N71302 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) l_startIndex)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_geographicMapInterface (jr_aget l_geographicMapInterfaceArray l_index))
+            (let [jo1 (jr_aget l_geographicMapInterfaceArray l_index)] (when (Long.= jexc 0l) (set! l_geographicMapInterface jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jr_aset l_tiledLayerArray (let [jo1 l_count] (do (set! l_count (ji (Long.+ jo1 1l))) jo1)) (jm_getAllBinaryTiledLayer_0 l_geographicMapInterface)))
+            (ignore (jr_aset l_tiledLayerArray (let [jo2 l_count] (do (set! l_count (ji (Long.+ jo2 1l))) jo2)) (jm_getAllBinaryTiledLayer_0 l_geographicMapInterface)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -284,24 +285,24 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGeographicMapUtil__m_move_3__pAII (Fn [Long Long Long Long] Long) "BasicGeographicMapUtil__m_move_3__pAII")
-(defn BasicGeographicMapUtil__m_move_3__pAII [this p_geographicMapInterfaceArray p_dx p_dy]
-  (let-do [l_geographicMapInterfaceArray 0l l_dx 0l l_dy 0l l_geographicMapInterface 0l l_size 0l l_index 0l jfirst_N71357 false jret 0l jx 0l]
+(register BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int (Fn [Long Long Long Long] Long) "BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int")
+(defn BasicGeographicMapUtil__m_move_3__pAII__xBasicGeographicMapA_int_int [this p_geographicMapInterfaceArray p_dx p_dy]
+  (let-do [l_geographicMapInterfaceArray 0l l_dx 0l l_dy 0l l_geographicMapInterface 0l l_size 0l l_index 0l jfirst_N71670 false jret 0l jx 0l]
     (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
     (set! l_dx p_dx)
     (set! l_dy p_dy)
     (set! l_geographicMapInterface 0l)
     (set! l_size (jr_alen l_geographicMapInterfaceArray))
     (set! l_index l_size)
-    (set! jfirst_N71357 true)
+    (set! jfirst_N71670 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N71357 false)
+        (set! jfirst_N71670 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_geographicMapInterface (jr_aget l_geographicMapInterfaceArray l_index))
+            (let [jo1 (jr_aget l_geographicMapInterfaceArray l_index)] (when (Long.= jexc 0l) (set! l_geographicMapInterface jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -319,24 +320,24 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicGeographicMapUtil__m_setPosition_3__pAII (Fn [Long Long Long Long] Long) "BasicGeographicMapUtil__m_setPosition_3__pAII")
-(defn BasicGeographicMapUtil__m_setPosition_3__pAII [this p_geographicMapInterfaceArray p_x p_y]
-  (let-do [l_geographicMapInterfaceArray 0l l_x 0l l_y 0l l_geographicMapInterface 0l l_size 0l l_index 0l jfirst_N71678 false jret 0l jx 0l]
+(register BasicGeographicMapUtil__m_setPosition_3__pAII__xBasicGeographicMapA_int_int (Fn [Long Long Long Long] Long) "BasicGeographicMapUtil__m_setPosition_3__pAII__xBasicGeographicMapA_int_int")
+(defn BasicGeographicMapUtil__m_setPosition_3__pAII__xBasicGeographicMapA_int_int [this p_geographicMapInterfaceArray p_x p_y]
+  (let-do [l_geographicMapInterfaceArray 0l l_x 0l l_y 0l l_geographicMapInterface 0l l_size 0l l_index 0l jfirst_N71991 false jret 0l jx 0l]
     (set! l_geographicMapInterfaceArray p_geographicMapInterfaceArray)
     (set! l_x p_x)
     (set! l_y p_y)
     (set! l_geographicMapInterface 0l)
     (set! l_size (jr_alen l_geographicMapInterfaceArray))
     (set! l_index l_size)
-    (set! jfirst_N71678 true)
+    (set! jfirst_N71991 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N71678 false)
+        (set! jfirst_N71991 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_geographicMapInterface (jr_aget l_geographicMapInterfaceArray l_index))
+            (let [jo1 (jr_aget l_geographicMapInterfaceArray l_index)] (when (Long.= jexc 0l) (set! l_geographicMapInterface jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

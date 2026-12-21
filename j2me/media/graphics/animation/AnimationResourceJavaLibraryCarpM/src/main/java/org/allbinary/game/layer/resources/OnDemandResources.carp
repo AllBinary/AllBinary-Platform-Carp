@@ -27,7 +27,8 @@
 (defn OnDemandResources__sset_NULL_ON_DEMAND_RESOURCES [v]
   (do
     (ignore (OnDemandResources__clinit))
-    (set! OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES v)
+    (when (Long.= jexc 0l)
+      (set! OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES v))
     v))
 (register OnDemandResources__clinit (Fn [] Long) "OnDemandResources__clinit")
 (defn OnDemandResources__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! OnDemandResources__sinit 1l)
         (ignore (Object__clinit))
-        (set! OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES (OnDemandResources__new_0))
+        (let [jo1 (OnDemandResources__new_0)] (when (Long.= jexc 0l) (set! OnDemandResources__sv_NULL_ON_DEMAND_RESOURCES jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -92,8 +93,8 @@
 (register OnDemandResources__m_init_0 (Fn [Long] Long) "OnDemandResources__m_init_0")
 (defn OnDemandResources__m_init_0 [this]
   0l)
-(register OnDemandResources__m_initAt_5__pOOISI (Fn [Long Long Long Long Long Long] Long) "OnDemandResources__m_initAt_5__pOOISI")
-(defn OnDemandResources__m_initAt_5__pOOISI [this p_imageCache p_resourceAnimationInterfaceFactoryInterfaceFactory p_portion p_loadingString p_index]
+(register OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int (Fn [Long Long Long Long Long Long] Long) "OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int")
+(defn OnDemandResources__m_initAt_5__pOOISI__xImageCache_BaseResourceAnimationInterfaceFactoryInterfaceFactory_int_String_int [this p_imageCache p_resourceAnimationInterfaceFactoryInterfaceFactory p_portion p_loadingString p_index]
   (let-do [l_imageCache 0l l_resourceAnimationInterfaceFactoryInterfaceFactory 0l l_portion 0l l_loadingString 0l l_index 0l jret 0l jx 0l]
     (set! l_imageCache p_imageCache)
     (set! l_resourceAnimationInterfaceFactoryInterfaceFactory p_resourceAnimationInterfaceFactoryInterfaceFactory)

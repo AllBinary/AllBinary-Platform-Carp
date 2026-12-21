@@ -26,7 +26,8 @@
 (defn PrintLicenseInitInfo__sset_PATH [v]
   (do
     (ignore (PrintLicenseInitInfo__clinit))
-    (set! PrintLicenseInitInfo__sv_PATH v)
+    (when (Long.= jexc 0l)
+      (set! PrintLicenseInitInfo__sv_PATH v))
     v))
 (register PrintLicenseInitInfo__clinit (Fn [] Long) "PrintLicenseInitInfo__clinit")
 (defn PrintLicenseInitInfo__clinit []
@@ -113,7 +114,7 @@
     jret))
 (register PrintLicenseInitInfo__m_printInitInfo_0 (Fn [Long] Long) "PrintLicenseInitInfo__m_printInitInfo_0")
 (defn PrintLicenseInitInfo__m_printInitInfo_0 [this]
-  (let-do [l_licenseInitInfo 0l l_list 0l l_size 0l l_index 0l jfirst_N68497 false l_e 0l jret 0l jx 0l]
+  (let-do [l_licenseInitInfo 0l l_list 0l l_size 0l l_index 0l jfirst_N68617 false l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_licenseInitInfo (jm_getLicenseInitInfo_0 this))
@@ -137,12 +138,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N68497 true)
+            (set! jfirst_N68617 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N68497)
+                (when (not jfirst_N68617)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N68497 false)
+                (set! jfirst_N68617 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)

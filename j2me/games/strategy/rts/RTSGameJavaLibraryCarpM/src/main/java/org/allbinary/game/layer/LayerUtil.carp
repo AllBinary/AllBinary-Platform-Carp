@@ -26,7 +26,8 @@
 (defn LayerUtil__sset_HASHTABLE [v]
   (do
     (ignore (LayerUtil__clinit))
-    (set! LayerUtil__sv_HASHTABLE v)
+    (when (Long.= jexc 0l)
+      (set! LayerUtil__sv_HASHTABLE v))
     v))
 (register LayerUtil__clinit (Fn [] Long) "LayerUtil__clinit")
 (defn LayerUtil__clinit []
@@ -110,7 +111,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO (StringUtil__s_getInstance_0) l_hashtable)))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO__xABHashtable (StringUtil__s_getInstance_0) l_hashtable)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

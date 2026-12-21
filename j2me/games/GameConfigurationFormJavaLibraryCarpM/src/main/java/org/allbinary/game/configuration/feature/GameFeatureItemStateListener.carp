@@ -27,7 +27,8 @@
 (defn GameFeatureItemStateListener__sset_toggleList [v]
   (do
     (ignore (GameFeatureItemStateListener__clinit))
-    (set! GameFeatureItemStateListener__sv_toggleList v)
+    (when (Long.= jexc 0l)
+      (set! GameFeatureItemStateListener__sv_toggleList v))
     v))
 (register GameFeatureItemStateListener__clinit (Fn [] Long) "GameFeatureItemStateListener__clinit")
 (defn GameFeatureItemStateListener__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameFeatureItemStateListener__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameFeatureItemStateListener__sv_toggleList (BasicArrayListD__new_0))
+        (let [jo1 (BasicArrayListD__new_0)] (when (Long.= jexc 0l) (set! GameFeatureItemStateListener__sv_toggleList jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -156,9 +157,9 @@
   (let-do [l_gameFeature 0l jret 0l jx 0l]
     (ignore (GameFeatureItemStateListener__clinit))
     (set! l_gameFeature p_gameFeature)
-    (when (jt (jnot (jm_contains_1__hO (GameFeatureItemStateListener__sget_toggleList) l_gameFeature)))
+    (when (jt (jnot (jm_contains_1__hO__xGameFeature (GameFeatureItemStateListener__sget_toggleList) l_gameFeature)))
       (do
-        (ignore (jm_add_1__hO (GameFeatureItemStateListener__sget_toggleList) l_gameFeature))
+        (ignore (jm_add_1__hO__xGameFeature (GameFeatureItemStateListener__sget_toggleList) l_gameFeature))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -168,8 +169,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameFeatureItemStateListener__m_itemStateChanged_1__pO (Fn [Long Long] Long) "GameFeatureItemStateListener__m_itemStateChanged_1__pO")
-(defn GameFeatureItemStateListener__m_itemStateChanged_1__pO [this p_item]
+(register GameFeatureItemStateListener__m_itemStateChanged_1__pO__xLcduiItem (Fn [Long Long] Long) "GameFeatureItemStateListener__m_itemStateChanged_1__pO__xLcduiItem")
+(defn GameFeatureItemStateListener__m_itemStateChanged_1__pO__xLcduiItem [this p_item]
   (let-do [l_item 0l l_itemLabel 0l l_gameFeatureUtil 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_item p_item)
     (while (Long.= jx 0l)
@@ -196,11 +197,11 @@
                 (when (Long.= jx 0l)
                   (if (jt (jm_isExclusive_1__hS l_gameFeatureUtil l_itemLabel))
                     (do
-                      (ignore (jm_updateExclusiveForChoiceGroup_1__hO l_gameFeatureUtil l_item))
+                      (ignore (jm_updateExclusiveForChoiceGroup_1__hO__xChoiceGroup l_gameFeatureUtil l_item))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))
                     (do
-                      (ignore (jm_updateMultiple_1__hO l_gameFeatureUtil l_item))
+                      (ignore (jm_updateMultiple_1__hO__xChoiceGroup l_gameFeatureUtil l_item))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))))))
         (when (Long.= jx 0l)

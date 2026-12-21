@@ -27,7 +27,8 @@
 (defn GameInputMappingCanvas__sset_NAME [v]
   (do
     (ignore (GameInputMappingCanvas__clinit))
-    (set! GameInputMappingCanvas__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! GameInputMappingCanvas__sv_NAME v))
     v))
 (def GameInputMappingCanvas__sv_DISPLAY 0l)
 (register GameInputMappingCanvas__sget_DISPLAY (Fn [] Long) "GameInputMappingCanvas__sget_DISPLAY")
@@ -39,7 +40,8 @@
 (defn GameInputMappingCanvas__sset_DISPLAY [v]
   (do
     (ignore (GameInputMappingCanvas__clinit))
-    (set! GameInputMappingCanvas__sv_DISPLAY v)
+    (when (Long.= jexc 0l)
+      (set! GameInputMappingCanvas__sv_DISPLAY v))
     v))
 (def GameInputMappingCanvas__sv_DEFAULT 0l)
 (register GameInputMappingCanvas__sget_DEFAULT (Fn [] Long) "GameInputMappingCanvas__sget_DEFAULT")
@@ -51,7 +53,8 @@
 (defn GameInputMappingCanvas__sset_DEFAULT [v]
   (do
     (ignore (GameInputMappingCanvas__clinit))
-    (set! GameInputMappingCanvas__sv_DEFAULT v)
+    (when (Long.= jexc 0l)
+      (set! GameInputMappingCanvas__sv_DEFAULT v))
     v))
 (register GameInputMappingCanvas__clinit (Fn [] Long) "GameInputMappingCanvas__clinit")
 (defn GameInputMappingCanvas__clinit []
@@ -65,8 +68,8 @@
         (set! GameInputMappingCanvas__sinit 1l)
         (ignore (GameCommandCanvas__clinit))
         (set! GameInputMappingCanvas__sv_NAME (jr_str "GameInputMappingCanvas"))
-        (set! GameInputMappingCanvas__sv_DISPLAY (Command__new_4 (jr_str "Controls") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 2l))
-        (set! GameInputMappingCanvas__sv_DEFAULT (Command__new_4 (jr_str "Default") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 2l))
+        (let [jo1 (Command__new_4 (jr_str "Controls") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 2l)] (when (Long.= jexc 0l) (set! GameInputMappingCanvas__sv_DISPLAY jo1)))
+        (let [jo2 (Command__new_4 (jr_str "Default") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 2l)] (when (Long.= jexc 0l) (set! GameInputMappingCanvas__sv_DEFAULT jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -204,8 +207,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameInputMappingCanvas__m_initCommands_1__pO (Fn [Long Long] Long) "GameInputMappingCanvas__m_initCommands_1__pO")
-(defn GameInputMappingCanvas__m_initCommands_1__pO [this p_cmdListener]
+(register GameInputMappingCanvas__m_initCommands_1__pO__xCommandListener (Fn [Long Long] Long) "GameInputMappingCanvas__m_initCommands_1__pO__xCommandListener")
+(defn GameInputMappingCanvas__m_initCommands_1__pO__xCommandListener [this p_cmdListener]
   (let-do [l_cmdListener 0l jret 0l jx 0l]
     (set! l_cmdListener p_cmdListener)
     (ignore (jm_removeAllCommands_0 this))
@@ -236,7 +239,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setCommandListener_1__hO this l_cmdListener))
+        (ignore (jm_setCommandListener_1__hO__xCommandListener this l_cmdListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -332,7 +335,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_processInputMapping_2__hOO this l_gameKey l_input))
+            (ignore (jm_processInputMapping_2__hOO__xGameKey_Input this l_gameKey l_input))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -357,8 +360,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameInputMappingCanvas__m_processInputMapping_2__pOO (Fn [Long Long Long] Long) "GameInputMappingCanvas__m_processInputMapping_2__pOO")
-(defn GameInputMappingCanvas__m_processInputMapping_2__pOO [this p_gameKey p_input]
+(register GameInputMappingCanvas__m_processInputMapping_2__pOO__xGameKey_Input (Fn [Long Long Long] Long) "GameInputMappingCanvas__m_processInputMapping_2__pOO__xGameKey_Input")
+(defn GameInputMappingCanvas__m_processInputMapping_2__pOO__xGameKey_Input [this p_gameKey p_input]
   (let-do [l_gameKey 0l l_input 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_gameKey p_gameKey)
     (set! l_input p_input)
@@ -376,7 +379,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO (GameInputMappingCanvas__uget_stringUtil this) l_gameKey)))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO__xGameKey (GameInputMappingCanvas__uget_stringUtil this) l_gameKey)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -390,7 +393,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO (GameInputMappingCanvas__uget_stringUtil this) l_input)))
+        (ignore (jm_append_1__hS l_stringBuffer (jm_toString_1__hO__xInput (GameInputMappingCanvas__uget_stringUtil this) l_input)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -405,13 +408,13 @@
     (when (Long.= jx 0l)
       (if (jt (jb (not (Long.= (GameInputMappingCanvas__uget_selectedGameKey this) (GameInputMappingCanvas__uget_NONE this)))))
         (do
-          (ignore (jm_gameActionCrud_2__hOO this l_gameKey l_input))
+          (ignore (jm_gameActionCrud_2__hOO__xGameKey_Input this l_gameKey l_input))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))
         (do
-          (ignore (jm_setSelectedAction_1__hO this l_gameKey))
+          (ignore (jm_setSelectedAction_1__hO__xGameKey this l_gameKey))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -421,11 +424,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameInputMappingCanvas__m_setSelectedAction_1__pO (Fn [Long Long] Long) "GameInputMappingCanvas__m_setSelectedAction_1__pO")
-(defn GameInputMappingCanvas__m_setSelectedAction_1__pO [this p_gameKey]
+(register GameInputMappingCanvas__m_setSelectedAction_1__pO__xGameKey (Fn [Long Long] Long) "GameInputMappingCanvas__m_setSelectedAction_1__pO__xGameKey")
+(defn GameInputMappingCanvas__m_setSelectedAction_1__pO__xGameKey [this p_gameKey]
   (let-do [l_gameKey 0l jret 0l jx 0l]
     (set! l_gameKey p_gameKey)
-    (ignore (jm_putF_3__hSOS (GameInputMappingCanvas__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Selected GameKey: ")) (jm_toString_1__hO (GameInputMappingCanvas__uget_stringUtil this) l_gameKey))) this (jr_str "setSelectedAction")))
+    (ignore (jm_putF_3__hSOS (GameInputMappingCanvas__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Selected GameKey: ")) (jm_toString_1__hO__xGameKey (GameInputMappingCanvas__uget_stringUtil this) l_gameKey))) this (jr_str "setSelectedAction")))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -451,8 +454,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameInputMappingCanvas__m_gameActionCrud_2__pOO (Fn [Long Long Long] Long) "GameInputMappingCanvas__m_gameActionCrud_2__pOO")
-(defn GameInputMappingCanvas__m_gameActionCrud_2__pOO [this p_gameKey p_input]
+(register GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input (Fn [Long Long Long] Long) "GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input")
+(defn GameInputMappingCanvas__m_gameActionCrud_2__pOO__xGameKey_Input [this p_gameKey p_input]
   (let-do [l_gameKey 0l l_input 0l l_stringBuffer 0l l_list 0l l_isInputAlreadyMappedToSelectedAction 0l jret 0l jx 0l]
     (set! l_gameKey p_gameKey)
     (set! l_input p_input)
@@ -506,7 +509,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (set! l_isInputAlreadyMappedToSelectedAction (jm_contains_1__hO l_list l_input))
+              (set! l_isInputAlreadyMappedToSelectedAction (jm_contains_1__hO__xInput l_list l_input))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -514,7 +517,7 @@
           (when (Long.= jx 0l)
             (if (jt l_isInputAlreadyMappedToSelectedAction)
               (do
-                (ignore (jm_putF_3__hSOS (GameInputMappingCanvas__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Already Mapped Input: ")) (jm_toString_1__hO (GameInputMappingCanvas__uget_stringUtil this) l_input))) this (jr_str "gameActionCrud")))
+                (ignore (jm_putF_3__hSOS (GameInputMappingCanvas__uget_logUtil this) (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Already Mapped Input: ")) (jm_toString_1__hO__xInput (GameInputMappingCanvas__uget_stringUtil this) l_input))) this (jr_str "gameActionCrud")))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
@@ -535,12 +538,12 @@
                         (set! jret 0l)
                         (set! jx 1l))))))
               (do
-                (ignore (jm_addNewMapping_2__hOO this l_gameKey l_input))
+                (ignore (jm_addNewMapping_2__hOO__xGameKey_Input this l_gameKey l_input))
                 (when (not (Long.= jexc 0l))
                   (do
                     (set! jret 0l)
                     (set! jx 1l)))))))
-        (if (jt (jm_isDelete_1__hO (GameInputMappingCanvas__uget_inputMapping this) l_input))
+        (if (jt (jm_isDelete_1__hO__xInput (GameInputMappingCanvas__uget_inputMapping this) l_input))
           (do
             (ignore (jm_deleteCurrentMapping_0 this))
             (when (not (Long.= jexc 0l))
@@ -548,7 +551,7 @@
                 (set! jret 0l)
                 (set! jx 1l))))
           (do
-            (ignore (jm_setSelectedAction_1__hO this l_gameKey))
+            (ignore (jm_setSelectedAction_1__hO__xGameKey this l_gameKey))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -558,8 +561,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameInputMappingCanvas__m_addNewMapping_2__pOO (Fn [Long Long Long] Long) "GameInputMappingCanvas__m_addNewMapping_2__pOO")
-(defn GameInputMappingCanvas__m_addNewMapping_2__pOO [this p_gameKey p_input]
+(register GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input (Fn [Long Long Long] Long) "GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input")
+(defn GameInputMappingCanvas__m_addNewMapping_2__pOO__xGameKey_Input [this p_gameKey p_input]
   (let-do [l_gameKey 0l l_input 0l l_METHOD_NAME 0l l_isInputAlreadyMapped 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_gameKey p_gameKey)
     (set! l_input p_input)
@@ -571,13 +574,13 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_isInputAlreadyMapped (jm_isMapped_1__hO (jm_getInputMapping_0 (GameInputMappingCanvas__uget_inputMapping this)) l_input))
+        (set! l_isInputAlreadyMapped (jm_isMapped_1__hO__xInput (jm_getInputMapping_0 (GameInputMappingCanvas__uget_inputMapping this)) l_input))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
-      (if (jt (jb (and (jt (jnot l_isInputAlreadyMapped)) (jt (jnot (jm_isSystemInput_1__hO (GameInputMappingCanvas__uget_inputMapping this) l_input))))))
+      (if (jt (jb (and (jt (jnot l_isInputAlreadyMapped)) (jt (jnot (jm_isSystemInput_1__hO__xInput (GameInputMappingCanvas__uget_inputMapping this) l_input))))))
         (do
           (set! l_stringBuffer (StringMaker__new_0))
           (when (not (Long.= jexc 0l))
@@ -642,7 +645,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_setSelectedAction_1__hO this l_gameKey))
+              (ignore (jm_setSelectedAction_1__hO__xGameKey this l_gameKey))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -791,32 +794,32 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameInputMappingCanvas__m_paint_1__pO (Fn [Long Long] Long) "GameInputMappingCanvas__m_paint_1__pO")
-(defn GameInputMappingCanvas__m_paint_1__pO [this p_graphics]
+(register GameInputMappingCanvas__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "GameInputMappingCanvas__m_paint_1__pO__xGraphics")
+(defn GameInputMappingCanvas__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (jm_paint_1__hO (GameInputMappingCanvas__uget_colorFillPaintable this) l_graphics))
+    (ignore (jm_paint_1__hO__xGraphics (GameInputMappingCanvas__uget_colorFillPaintable this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (GameInputMappingCanvas__uget_helpPaintable this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (GameInputMappingCanvas__uget_helpPaintable this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (GameInputMappingCanvas__uget_paintable this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (GameInputMappingCanvas__uget_paintable this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (GameCommandCanvas__m_paint_1__hO this l_graphics))
+        (ignore (GameCommandCanvas__m_paint_1__hO__xGraphics this l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

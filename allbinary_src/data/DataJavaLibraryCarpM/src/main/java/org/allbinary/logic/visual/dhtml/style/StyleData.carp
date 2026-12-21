@@ -27,7 +27,8 @@
 (defn StyleData__sset_instance [v]
   (do
     (ignore (StyleData__clinit))
-    (set! StyleData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! StyleData__sv_instance v))
     v))
 (register StyleData__clinit (Fn [] Long) "StyleData__clinit")
 (defn StyleData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! StyleData__sinit 1l)
         (ignore (Object__clinit))
-        (set! StyleData__sv_instance (StyleData__new_0))
+        (let [jo1 (StyleData__new_0)] (when (Long.= jexc 0l) (set! StyleData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

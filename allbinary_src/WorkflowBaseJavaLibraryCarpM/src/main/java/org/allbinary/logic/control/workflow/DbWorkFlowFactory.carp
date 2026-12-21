@@ -27,7 +27,8 @@
 (defn DbWorkFlowFactory__sset_instance [v]
   (do
     (ignore (DbWorkFlowFactory__clinit))
-    (set! DbWorkFlowFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! DbWorkFlowFactory__sv_instance v))
     v))
 (register DbWorkFlowFactory__clinit (Fn [] Long) "DbWorkFlowFactory__clinit")
 (defn DbWorkFlowFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! DbWorkFlowFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! DbWorkFlowFactory__sv_instance (DbWorkFlowFactory__new_0))
+        (let [jo1 (DbWorkFlowFactory__new_0)] (when (Long.= jexc 0l) (set! DbWorkFlowFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register DbWorkFlowFactory__m_getInstance_2__pOO (Fn [Long Long Long] Long) "DbWorkFlowFactory__m_getInstance_2__pOO")
-(defn DbWorkFlowFactory__m_getInstance_2__pOO [this p_abeClientInformation p_hashMap]
+(register DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap (Fn [Long Long Long] Long) "DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap")
+(defn DbWorkFlowFactory__m_getInstance_2__pOO__xAbeClientInformationInterface_HashMap [this p_abeClientInformation p_hashMap]
   (let-do [l_abeClientInformation 0l l_hashMap 0l l_className 0l l_params 0l l_classes 0l l_anyType 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_hashMap p_hashMap)
@@ -129,7 +130,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_anyType (jm_getInstance_4__hOSAA (AbeFactory__s_getInstance_0) l_abeClientInformation l_className l_classes l_params))
+            (set! l_anyType (jm_getInstance_4__hOSAA__xAbeClientInformationInterface_String_ClassA_AnyA (AbeFactory__s_getInstance_0) l_abeClientInformation l_className l_classes l_params))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

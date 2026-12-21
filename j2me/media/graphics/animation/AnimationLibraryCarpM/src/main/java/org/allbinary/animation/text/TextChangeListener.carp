@@ -26,7 +26,8 @@
 (defn TextChangeListener__sset_instance [v]
   (do
     (ignore (TextChangeListener__clinit))
-    (set! TextChangeListener__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TextChangeListener__sv_instance v))
     v))
 (register TextChangeListener__clinit (Fn [] Long) "TextChangeListener__clinit")
 (defn TextChangeListener__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! TextChangeListener__sinit 1l)
         (ignore (Object__clinit))
-        (set! TextChangeListener__sv_instance (TextChangeListener__new_0))
+        (let [jo1 (TextChangeListener__new_0)] (when (Long.= jexc 0l) (set! TextChangeListener__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

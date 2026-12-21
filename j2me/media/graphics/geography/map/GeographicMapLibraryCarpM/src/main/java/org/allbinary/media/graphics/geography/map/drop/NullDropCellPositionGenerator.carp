@@ -26,7 +26,8 @@
 (defn NullDropCellPositionGenerator__sset_instance [v]
   (do
     (ignore (NullDropCellPositionGenerator__clinit))
-    (set! NullDropCellPositionGenerator__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! NullDropCellPositionGenerator__sv_instance v))
     v))
 (register NullDropCellPositionGenerator__clinit (Fn [] Long) "NullDropCellPositionGenerator__clinit")
 (defn NullDropCellPositionGenerator__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullDropCellPositionGenerator__sinit 1l)
         (ignore (BaseDropCellPositionGenerator__clinit))
-        (set! NullDropCellPositionGenerator__sv_instance (NullDropCellPositionGenerator__new_0))
+        (let [jo1 (NullDropCellPositionGenerator__new_0)] (when (Long.= jexc 0l) (set! NullDropCellPositionGenerator__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

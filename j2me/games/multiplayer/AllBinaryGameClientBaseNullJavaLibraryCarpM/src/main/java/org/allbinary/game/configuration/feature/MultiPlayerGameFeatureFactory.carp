@@ -12,7 +12,8 @@
 (defn MultiPlayerGameFeatureFactory__sset_instance [v]
   (do
     (ignore (MultiPlayerGameFeatureFactory__clinit))
-    (set! MultiPlayerGameFeatureFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MultiPlayerGameFeatureFactory__sv_instance v))
     v))
 (register MultiPlayerGameFeatureFactory__clinit (Fn [] Long) "MultiPlayerGameFeatureFactory__clinit")
 (defn MultiPlayerGameFeatureFactory__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! MultiPlayerGameFeatureFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! MultiPlayerGameFeatureFactory__sv_instance (MultiPlayerGameFeatureFactory__new_0))
+        (let [jo1 (MultiPlayerGameFeatureFactory__new_0)] (when (Long.= jexc 0l) (set! MultiPlayerGameFeatureFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -72,8 +73,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MultiPlayerGameFeatureFactory__m_addCommands_1__pO (Fn [Long Long] Long) "MultiPlayerGameFeatureFactory__m_addCommands_1__pO")
-(defn MultiPlayerGameFeatureFactory__m_addCommands_1__pO [this p_anyType]
+(register MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny (Fn [Long Long] Long) "MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny")
+(defn MultiPlayerGameFeatureFactory__m_addCommands_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l l_gameCommandsFactory 0l l_canvas 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! l_gameCommandsFactory (GameCommandsFactory__s_getInstance_0))

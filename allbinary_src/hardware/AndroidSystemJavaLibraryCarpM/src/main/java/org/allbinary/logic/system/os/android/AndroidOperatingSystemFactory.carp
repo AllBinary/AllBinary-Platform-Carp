@@ -27,7 +27,8 @@
 (defn AndroidOperatingSystemFactory__sset_instance [v]
   (do
     (ignore (AndroidOperatingSystemFactory__clinit))
-    (set! AndroidOperatingSystemFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AndroidOperatingSystemFactory__sv_instance v))
     v))
 (register AndroidOperatingSystemFactory__clinit (Fn [] Long) "AndroidOperatingSystemFactory__clinit")
 (defn AndroidOperatingSystemFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AndroidOperatingSystemFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! AndroidOperatingSystemFactory__sv_instance (AndroidOperatingSystemFactory__new_0))
+        (let [jo1 (AndroidOperatingSystemFactory__new_0)] (when (Long.= jexc 0l) (set! AndroidOperatingSystemFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -121,12 +122,12 @@
         (when (Long.= jx 0l)
           (if (jt (jb (Long.= (jm_compareTo_2__hSS (AndroidOperatingSystemFactory__uget_tsUtil this) l_osName (jgetf_ANDROID (OperatingSystems__s_getInstance_0))) 0l)))
             (do
-              (set! l_GenericOperatingSystem (AndroidOS__new_0))
+              (let [jo1 (AndroidOS__new_0)] (when (Long.= jexc 0l) (set! l_GenericOperatingSystem jo1)))
               (when (not (Long.= jexc 0l))
                 (set! jx 2l)))
             (if (jt (jm_isUnknownSpecificOSAllowed_0 (OperatingSystems__s_getInstance_0)))
               (do
-                (set! l_GenericOperatingSystem (AndroidOS__new_0))
+                (let [jo2 (AndroidOS__new_0)] (when (Long.= jexc 0l) (set! l_GenericOperatingSystem jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l)))
               (do

@@ -27,7 +27,8 @@
 (defn TableDataFactory__sset_instance [v]
   (do
     (ignore (TableDataFactory__clinit))
-    (set! TableDataFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TableDataFactory__sv_instance v))
     v))
 (register TableDataFactory__clinit (Fn [] Long) "TableDataFactory__clinit")
 (defn TableDataFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TableDataFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! TableDataFactory__sv_instance (TableDataFactory__new_0))
+        (let [jo1 (TableDataFactory__new_0)] (when (Long.= jexc 0l) (set! TableDataFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

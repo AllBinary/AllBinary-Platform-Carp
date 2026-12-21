@@ -27,7 +27,8 @@
 (defn RemoteHighScores__sset_hashTable [v]
   (do
     (ignore (RemoteHighScores__clinit))
-    (set! RemoteHighScores__sv_hashTable v)
+    (when (Long.= jexc 0l)
+      (set! RemoteHighScores__sv_hashTable v))
     v))
 (register RemoteHighScores__clinit (Fn [] Long) "RemoteHighScores__clinit")
 (defn RemoteHighScores__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! RemoteHighScores__sinit 1l)
         (ignore (HighScores__clinit))
-        (set! RemoteHighScores__sv_hashTable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
+        (let [jo1 (jm_createHashtable_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! RemoteHighScores__sv_hashTable jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -91,7 +92,7 @@
         (ignore (RemoteHighScores__initFields this))
         (ignore (RemoteHighScores__uset_abeClientInformation this l_abeClientInformation))
         (ignore (RemoteHighScores__uset_softwareInformation this l_softwareInformation))
-        (ignore (jm_setAscending_1__hO this l_ascending))
+        (ignore (jm_setAscending_1__hO__xBoolean this l_ascending))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -134,7 +135,7 @@
     (set! l_heading p_heading)
     (set! l_columnTwoHeading p_columnTwoHeading)
     (set! l_isAscending p_isAscending)
-    (set! jret (RemoteHighScores__s_getInstancePreload_7__hOOOSSOZ l_abeClientInformation l_softwareInformation l_gameInfo l_heading l_columnTwoHeading l_isAscending 1l))
+    (set! jret (RemoteHighScores__s_getInstancePreload_7__hOOOSSOZ__xAbeClientInformationInterface_SoftwareInformation_GameInfo_String_String_Boolean_boolean l_abeClientInformation l_softwareInformation l_gameInfo l_heading l_columnTwoHeading l_isAscending 1l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -161,18 +162,18 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! l_highScores (jm_get_1__hO (RemoteHighScores__sget_hashTable) l_gameInfo))
+            (set! l_highScores (jm_get_1__hO__xGameInfo (RemoteHighScores__sget_hashTable) l_gameInfo))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= l_highScores 0l)))
                 (do
-                  (set! l_highScores (RemoteHighScores__new_7 l_abeClientInformation l_softwareInformation l_gameInfo l_heading l_columnTwoHeading l_isAscending l_preload))
+                  (let [jo1 (RemoteHighScores__new_7 l_abeClientInformation l_softwareInformation l_gameInfo l_heading l_columnTwoHeading l_isAscending l_preload)] (when (Long.= jexc 0l) (set! l_highScores jo1)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_put_2__hOO (RemoteHighScores__sget_hashTable) l_gameInfo l_highScores))
+                      (ignore (jm_put_2__hOO__xGameInfo_HighScores (RemoteHighScores__sget_hashTable) l_gameInfo l_highScores))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))))
             (when (Long.= jx 0l)
@@ -213,8 +214,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RemoteHighScores__m_addHighScore_1__pO (Fn [Long Long] Long) "RemoteHighScores__m_addHighScore_1__pO")
-(defn RemoteHighScores__m_addHighScore_1__pO [this p_newHighScore]
+(register RemoteHighScores__m_addHighScore_1__pO__xHighScore (Fn [Long Long] Long) "RemoteHighScores__m_addHighScore_1__pO__xHighScore")
+(defn RemoteHighScores__m_addHighScore_1__pO__xHighScore [this p_newHighScore]
   (let-do [l_newHighScore 0l jret 0l jx 0l]
     (set! l_newHighScore p_newHighScore)
     (ignore (jm_process_3__hOOO (RemoteHighScoresSubmissionProcessorFactory__s_getInstance_0) this (RemoteHighScores__uget_abeClientInformation this) l_newHighScore))
@@ -227,9 +228,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RemoteHighScores__m_update_1__pO (Fn [Long Long] Long) "RemoteHighScores__m_update_1__pO")
-(defn RemoteHighScores__m_update_1__pO [this p_hashtable]
-  (let-do [l_hashtable 0l l_vector 0l l_size 0l l_index 0l jfirst_N72817 false l_highScoreVector 0l l_displayName 0l l_score 0l l_longScore 0l l_highScore 0l l_NEXT_ELEMENT 0l l_commonStrings 0l l_enumeration 0l l_nextElement 0l jret 0l jx 0l]
+(register RemoteHighScores__m_update_1__pO__xABHashtable (Fn [Long Long] Long) "RemoteHighScores__m_update_1__pO__xABHashtable")
+(defn RemoteHighScores__m_update_1__pO__xABHashtable [this p_hashtable]
+  (let-do [l_hashtable 0l l_vector 0l l_size 0l l_index 0l jfirst_N72860 false l_highScoreVector 0l l_displayName 0l l_score 0l l_longScore 0l l_highScore 0l l_NEXT_ELEMENT 0l l_commonStrings 0l l_enumeration 0l l_nextElement 0l jret 0l jx 0l]
     (set! l_hashtable p_hashtable)
     (ignore (jm_clear_0 (jm_getList_0 this)))
     (when (not (Long.= jexc 0l))
@@ -238,7 +239,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_vector (jm_get_1__hO l_hashtable (jgetf_HIGH_SCORES (RemoteHighScoresData__s_getInstance_0))))
+        (set! l_vector (jm_get_1__hO__xAny l_hashtable (jgetf_HIGH_SCORES (RemoteHighScoresData__s_getInstance_0))))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -254,12 +255,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N72817 true)
+              (set! jfirst_N72860 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N72817)
+                  (when (not jfirst_N72860)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N72817 false)
+                  (set! jfirst_N72860 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -289,7 +290,7 @@
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_add_1__hO (jm_getList_0 this) l_highScore))
+                      (ignore (jm_add_1__hO__xHighScore (jm_getList_0 this) l_highScore))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))))
               (when (Long.= jx 2l) (set! jx 0l))
@@ -320,9 +321,9 @@
           (when (Long.= jx 0l)
             (do
               (set! l_nextElement 0l)
-              (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (RemoteHighScores__uget_enumerationUtil this) l_enumeration)))
+              (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO__xEnumeration (RemoteHighScores__uget_enumerationUtil this) l_enumeration)) (Long.= jexc 0l))
                 (do
-                  (set! l_nextElement (jm_nextElement_1__hO (RemoteHighScores__uget_enumerationUtil this) l_enumeration))
+                  (let [jo1 (jm_nextElement_1__hO__xEnumeration (RemoteHighScores__uget_enumerationUtil this) l_enumeration)] (when (Long.= jexc 0l) (set! l_nextElement jo1)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -340,8 +341,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register RemoteHighScores__m_setAscending_1__pO (Fn [Long Long] Long) "RemoteHighScores__m_setAscending_1__pO")
-(defn RemoteHighScores__m_setAscending_1__pO [this p_ascending]
+(register RemoteHighScores__m_setAscending_1__pO__xBoolean (Fn [Long Long] Long) "RemoteHighScores__m_setAscending_1__pO__xBoolean")
+(defn RemoteHighScores__m_setAscending_1__pO__xBoolean [this p_ascending]
   (let-do [l_ascending 0l]
     (set! l_ascending p_ascending)
     (ignore (RemoteHighScores__uset_ascending this l_ascending))

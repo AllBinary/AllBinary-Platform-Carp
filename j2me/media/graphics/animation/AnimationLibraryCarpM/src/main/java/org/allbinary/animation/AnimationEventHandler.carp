@@ -26,7 +26,8 @@
 (defn AnimationEventHandler__sset_eventHandler [v]
   (do
     (ignore (AnimationEventHandler__clinit))
-    (set! AnimationEventHandler__sv_eventHandler v)
+    (when (Long.= jexc 0l)
+      (set! AnimationEventHandler__sv_eventHandler v))
     v))
 (register AnimationEventHandler__clinit (Fn [] Long) "AnimationEventHandler__clinit")
 (defn AnimationEventHandler__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AnimationEventHandler__sinit 1l)
         (ignore (BasicEventHandler__clinit))
-        (set! AnimationEventHandler__sv_eventHandler (AnimationEventHandler__new_0))
+        (let [jo1 (AnimationEventHandler__new_0)] (when (Long.= jexc 0l) (set! AnimationEventHandler__sv_eventHandler jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn Life__sset_NO_LIFE [v]
   (do
     (ignore (Life__clinit))
-    (set! Life__sv_NO_LIFE v)
+    (when (Long.= jexc 0l)
+      (set! Life__sv_NO_LIFE v))
     v))
 (register Life__clinit (Fn [] Long) "Life__clinit")
 (defn Life__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! Life__sinit 1l)
         (ignore (Object__clinit))
-        (set! Life__sv_NO_LIFE (Life__s_createLife_0))
+        (let [jo1 (Life__s_createLife_0)] (when (Long.= jexc 0l) (set! Life__sv_NO_LIFE jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

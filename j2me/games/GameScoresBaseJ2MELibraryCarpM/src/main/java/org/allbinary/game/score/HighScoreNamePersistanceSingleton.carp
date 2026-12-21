@@ -27,7 +27,8 @@
 (defn HighScoreNamePersistanceSingleton__sset_SINGLETON [v]
   (do
     (ignore (HighScoreNamePersistanceSingleton__clinit))
-    (set! HighScoreNamePersistanceSingleton__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! HighScoreNamePersistanceSingleton__sv_SINGLETON v))
     v))
 (register HighScoreNamePersistanceSingleton__clinit (Fn [] Long) "HighScoreNamePersistanceSingleton__clinit")
 (defn HighScoreNamePersistanceSingleton__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HighScoreNamePersistanceSingleton__sinit 1l)
         (ignore (Object__clinit))
-        (set! HighScoreNamePersistanceSingleton__sv_SINGLETON (HighScoreNamePersistanceSingleton__new_0))
+        (let [jo1 (HighScoreNamePersistanceSingleton__new_0)] (when (Long.= jexc 0l) (set! HighScoreNamePersistanceSingleton__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -151,9 +152,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO (Fn [Long Long Long] Long) "HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO")
-(defn HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO [this p_abeClientInformation p_gameInfo]
-  (let-do [l_abeClientInformation 0l l_gameInfo 0l l_size 0l l_index 0l jfirst_N72793 false l_integer 0l jret 0l jx 0l]
+(register HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationInterface_GameInfo (Fn [Long Long Long] Long) "HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationInterface_GameInfo")
+(defn HighScoreNamePersistanceSingleton__m_deleteAll_2__pOO__xAbeClientInformationInterface_GameInfo [this p_abeClientInformation p_gameInfo]
+  (let-do [l_abeClientInformation 0l l_gameInfo 0l l_size 0l l_index 0l jfirst_N72807 false l_integer 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_gameInfo p_gameInfo)
     (set! l_size (jm_size_0 (HighScoreNamePersistanceSingleton__uget_nameBasicArrayList this)))
@@ -164,12 +165,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N72793 true)
+        (set! jfirst_N72807 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N72793)
+            (when (not jfirst_N72807)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N72793 false)
+            (set! jfirst_N72807 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -179,7 +180,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_delete_3__hOOI this l_abeClientInformation l_gameInfo (jm_intValue_0 l_integer)))
+                (ignore (jm_delete_3__hOOI__xAbeClientInformationInterface_GameInfo_int this l_abeClientInformation l_gameInfo (jm_intValue_0 l_integer)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -199,20 +200,20 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HighScoreNamePersistanceSingleton__m_getRecordId_1__pO (Fn [Long Long] Long) "HighScoreNamePersistanceSingleton__m_getRecordId_1__pO")
-(defn HighScoreNamePersistanceSingleton__m_getRecordId_1__pO [this p_abeClientInformation]
+(register HighScoreNamePersistanceSingleton__m_getRecordId_1__pO__xAbeClientInformationInterface (Fn [Long Long] Long) "HighScoreNamePersistanceSingleton__m_getRecordId_1__pO__xAbeClientInformationInterface")
+(defn HighScoreNamePersistanceSingleton__m_getRecordId_1__pO__xAbeClientInformationInterface [this p_abeClientInformation]
   (let-do [l_abeClientInformation 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
-    (set! jret (jm_getRecordId_2__hOS (HighScoreNamePersistanceSingleton__uget_platformRecordIdUtil this) l_abeClientInformation (HighScoreNamePersistanceSingleton__uget_RECORD_ID this)))
+    (set! jret (jm_getRecordId_2__hOS__xAbeClientInformationInterface_String (HighScoreNamePersistanceSingleton__uget_platformRecordIdUtil this) l_abeClientInformation (HighScoreNamePersistanceSingleton__uget_RECORD_ID this)))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HighScoreNamePersistanceSingleton__m_delete_3__pOOI (Fn [Long Long Long Long] Long) "HighScoreNamePersistanceSingleton__m_delete_3__pOOI")
-(defn HighScoreNamePersistanceSingleton__m_delete_3__pOOI [this p_abeClientInformation p_gameInfo p_deleteId]
-  (let-do [l_abeClientInformation 0l l_gameInfo 0l l_deleteId 0l l_recordStore 0l l_e 0l jsave_N73241 0l jret 0l jx 0l]
+(register HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int (Fn [Long Long Long Long] Long) "HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int")
+(defn HighScoreNamePersistanceSingleton__m_delete_3__pOOI__xAbeClientInformationInterface_GameInfo_int [this p_abeClientInformation p_gameInfo p_deleteId]
+  (let-do [l_abeClientInformation 0l l_gameInfo 0l l_deleteId 0l l_recordStore 0l l_e 0l jsave_N73255 0l jfx_2 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_gameInfo p_gameInfo)
     (set! l_deleteId p_deleteId)
@@ -224,7 +225,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_recordStore (RecordStore__s_openRecordStore_2__hOZ (jm_getRecordId_1__hO this l_abeClientInformation) 1l))
+            (let [jo1 (RecordStore__s_openRecordStore_2__hSZ (jm_getRecordId_1__hO__xAbeClientInformationInterface this l_abeClientInformation) 1l)] (when (Long.= jexc 0l) (set! l_recordStore jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -244,27 +245,28 @@
           (do
             (set! jret 0l)
             (set! jx 1l)))))
-    (when (Long.= jx 0l)
+    (set! jfx_2 jx)
+    (set! jx 0l)
+    (set! jsave_N73255 jexc)
+    (set! jexc 0l)
+    (when (jt (jb (not (Long.= l_recordStore 0l))))
       (do
-        (set! jsave_N73241 jexc)
-        (set! jexc 0l)
-        (when (jt (jb (not (Long.= l_recordStore 0l))))
+        (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_delete (HighScoreNamePersistanceSingleton__uget_commonStrings this))))
+        (when (not (Long.= jexc 0l))
           (do
-            (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_delete (HighScoreNamePersistanceSingleton__uget_commonStrings this))))
+            (set! jret 0l)
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_closeRecordStore_0 l_recordStore))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
-                (set! jx 1l)))
-            (when (Long.= jx 0l)
-              (do
-                (ignore (jm_closeRecordStore_0 l_recordStore))
-                (when (not (Long.= jexc 0l))
-                  (do
-                    (set! jret 0l)
-                    (set! jx 1l)))))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N73241)))))
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73255)))
+    (when (Long.= jx 0l) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -285,9 +287,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HighScoreNamePersistanceSingleton__m_load_2__pOO (Fn [Long Long Long] Long) "HighScoreNamePersistanceSingleton__m_load_2__pOO")
-(defn HighScoreNamePersistanceSingleton__m_load_2__pOO [this p_abeClientInformation p_gameInfo]
-  (let-do [l_abeClientInformation 0l l_gameInfo 0l l_recordStore 0l l_LOADING_ID 0l l_recordEnum 0l l_smallIntegerSingletonFactory 0l l_recordAsBytes 0l l_byteArrayInputStream 0l l_inputStream 0l l_id 0l l_e 0l jsave_N73788 0l jret 0l jx 0l]
+(register HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo (Fn [Long Long Long] Long) "HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo")
+(defn HighScoreNamePersistanceSingleton__m_load_2__pOO__xAbeClientInformationInterface_GameInfo [this p_abeClientInformation p_gameInfo]
+  (let-do [l_abeClientInformation 0l l_gameInfo 0l l_recordStore 0l l_LOADING_ID 0l l_recordEnum 0l l_smallIntegerSingletonFactory 0l l_recordAsBytes 0l l_byteArrayInputStream 0l l_inputStream 0l l_id 0l l_e 0l jsave_N73802 0l jfx_5 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_gameInfo p_gameInfo)
     (set! l_recordStore (NullRecordStore__sget_NULL_RECORD_STORE))
@@ -296,7 +298,7 @@
         (when (jt (jb (Long.= (HighScoreNamePersistanceSingleton__uget_name this) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))))
           (do
             (set! l_LOADING_ID (jr_str "Loading id: "))
-            (set! l_recordStore (RecordStore__s_openRecordStore_2__hOZ (jm_getRecordId_1__hO this l_abeClientInformation) 1l))
+            (let [jo1 (RecordStore__s_openRecordStore_2__hSZ (jm_getRecordId_1__hO__xAbeClientInformationInterface this l_abeClientInformation) 1l)] (when (Long.= jexc 0l) (set! l_recordStore jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -314,7 +316,7 @@
                 (set! l_recordAsBytes 0l)
                 (set! l_byteArrayInputStream 0l)
                 (set! l_inputStream 0l)
-                (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)))
+                (while (and (Long.= jx 0l) (jt (jm_hasNextElement_0 l_recordEnum)) (Long.= jexc 0l))
                   (do
                     (set! l_id (jm_nextRecordId_0 l_recordEnum))
                     (when (not (Long.= jexc 0l))
@@ -326,22 +328,22 @@
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_recordAsBytes (jm_getRecord_2__hOI (HighScoreNamePersistanceSingleton__uget_tsUtil this) l_recordStore l_id))
+                        (let [jo2 (jm_getRecord_2__hOI__xRecordStore_int (HighScoreNamePersistanceSingleton__uget_tsUtil this) l_recordStore l_id)] (when (Long.= jexc 0l) (set! l_recordAsBytes jo2)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_byteArrayInputStream (ByteArrayInputStream__new_1 l_recordAsBytes))
+                        (let [jo3 (ByteArrayInputStream__new_1 l_recordAsBytes)] (when (Long.= jexc 0l) (set! l_byteArrayInputStream jo3)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (set! l_inputStream (DataInputStream__new_1 l_byteArrayInputStream))
+                        (let [jo4 (DataInputStream__new_1 l_byteArrayInputStream)] (when (Long.= jexc 0l) (set! l_inputStream jo4)))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))
                     (when (Long.= jx 0l)
                       (do
-                        (while (and (Long.= jx 0l) (jt (jb (Long.> (jm_available_0 l_inputStream) 0l))))
+                        (while (and (Long.= jx 0l) (jt (jb (Long.> (jm_available_0 l_inputStream) 0l))) (Long.= jexc 0l))
                           (do
                             (ignore (HighScoreNamePersistanceSingleton__uset_name this (jm_readUTF_0 l_inputStream)))
                             (when (not (Long.= jexc 0l))
@@ -364,7 +366,7 @@
       (do
         (set! l_e jexc)
         (set! jexc 0l)
-        (ignore (jm_save_3__hOOS this l_abeClientInformation l_gameInfo (HighScoreNamePersistanceSingleton__uget_name this)))
+        (ignore (jm_save_3__hOOS__xAbeClientInformationInterface_GameInfo_String this l_abeClientInformation l_gameInfo (HighScoreNamePersistanceSingleton__uget_name this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -376,42 +378,43 @@
               (do
                 (set! jret 0l)
                 (set! jx 1l)))))))
-    (when (Long.= jx 0l)
+    (set! jfx_5 jx)
+    (set! jx 0l)
+    (set! jsave_N73802 jexc)
+    (set! jexc 0l)
+    (while (Long.= jx 0l)
       (do
-        (set! jsave_N73788 jexc)
-        (set! jexc 0l)
-        (while (Long.= jx 0l)
+        (when (jt (jb (not (Long.= l_recordStore 0l))))
           (do
-            (when (jt (jb (not (Long.= l_recordStore 0l))))
-              (do
-                (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_LOAD (HighScoreNamePersistanceSingleton__uget_commonStrings this))))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))
-                (when (Long.= jx 0l)
-                  (do
-                    (ignore (jm_closeRecordStore_0 l_recordStore))
-                    (when (not (Long.= jexc 0l))
-                      (set! jx 2l))))))
-            (when (Long.= jx 0l)
-              (set! jx 2l))))
-        (when (Long.= jx 2l) (set! jx 0l))
-        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
-          (do
-            (set! l_e jexc)
-            (set! jexc 0l)
-            (ignore (jm_put_4__hSOSU (HighScoreNamePersistanceSingleton__uget_logUtil this) (jgetf_EXCEPTION (HighScoreNamePersistanceSingleton__uget_commonStrings this)) this (jgetf_LOAD (HighScoreNamePersistanceSingleton__uget_commonStrings this)) l_e))
+            (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_LOAD (HighScoreNamePersistanceSingleton__uget_commonStrings this))))
             (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
               (do
-                (set! jret 0l)
-                (set! jx 1l)))))
+                (ignore (jm_closeRecordStore_0 l_recordStore))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
         (when (Long.= jx 0l)
-          (when (not (Long.= jexc 0l))
-            (do
-              (set! jret 0l)
-              (set! jx 1l))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N73788)))))
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (HighScoreNamePersistanceSingleton__uget_logUtil this) (jgetf_EXCEPTION (HighScoreNamePersistanceSingleton__uget_commonStrings this)) this (jgetf_LOAD (HighScoreNamePersistanceSingleton__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73802)))
+    (when (Long.= jx 0l) (set! jx jfx_5))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -426,9 +429,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register HighScoreNamePersistanceSingleton__m_save_3__pOOS (Fn [Long Long Long Long] Long) "HighScoreNamePersistanceSingleton__m_save_3__pOOS")
-(defn HighScoreNamePersistanceSingleton__m_save_3__pOOS [this p_abeClientInformation p_gameInfo p_name]
-  (let-do [l_abeClientInformation 0l l_gameInfo 0l l_name 0l l_recordStore 0l l_byteArrayOutputStream 0l l_outputStream 0l l_savedGameBytes 0l l_e 0l jsave_N75197 0l jret 0l jx 0l]
+(register HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String (Fn [Long Long Long Long] Long) "HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String")
+(defn HighScoreNamePersistanceSingleton__m_save_3__pOOS__xAbeClientInformationInterface_GameInfo_String [this p_abeClientInformation p_gameInfo p_name]
+  (let-do [l_abeClientInformation 0l l_gameInfo 0l l_name 0l l_recordStore 0l l_byteArrayOutputStream 0l l_outputStream 0l l_savedGameBytes 0l l_e 0l jsave_N75211 0l jfx_2 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_gameInfo p_gameInfo)
     (set! l_name p_name)
@@ -440,7 +443,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_recordStore (RecordStore__s_openRecordStore_2__hOZ (jm_getRecordId_1__hO this l_abeClientInformation) 1l))
+            (let [jo1 (RecordStore__s_openRecordStore_2__hSZ (jm_getRecordId_1__hO__xAbeClientInformationInterface this l_abeClientInformation) 1l)] (when (Long.= jexc 0l) (set! l_recordStore jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -465,7 +468,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_addRecord_3__hAII l_recordStore l_savedGameBytes 0l (jr_alen l_savedGameBytes)))
+            (ignore (jm_addRecord_3__hAII__xbyteA_int_int l_recordStore l_savedGameBytes 0l (jr_alen l_savedGameBytes)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -482,42 +485,43 @@
           (do
             (set! jret 0l)
             (set! jx 1l)))))
-    (when (Long.= jx 0l)
+    (set! jfx_2 jx)
+    (set! jx 0l)
+    (set! jsave_N75211 jexc)
+    (set! jexc 0l)
+    (while (Long.= jx 0l)
       (do
-        (set! jsave_N75197 jexc)
-        (set! jexc 0l)
-        (while (Long.= jx 0l)
+        (when (jt (jb (not (Long.= l_recordStore 0l))))
           (do
-            (when (jt (jb (not (Long.= l_recordStore 0l))))
-              (do
-                (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_SAVE (HighScoreNamePersistanceSingleton__uget_commonStrings this))))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))
-                (when (Long.= jx 0l)
-                  (do
-                    (ignore (jm_closeRecordStore_0 l_recordStore))
-                    (when (not (Long.= jexc 0l))
-                      (set! jx 2l))))))
-            (when (Long.= jx 0l)
-              (set! jx 2l))))
-        (when (Long.= jx 2l) (set! jx 0l))
-        (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
-          (do
-            (set! l_e jexc)
-            (set! jexc 0l)
-            (ignore (jm_put_4__hSOSU (HighScoreNamePersistanceSingleton__uget_logUtil this) (jgetf_EXCEPTION (HighScoreNamePersistanceSingleton__uget_commonStrings this)) this (jgetf_SAVE (HighScoreNamePersistanceSingleton__uget_commonStrings this)) l_e))
+            (ignore (PreLogUtil__s_put_3__hSOS (jr_str "Closing RecordStore") this (jgetf_SAVE (HighScoreNamePersistanceSingleton__uget_commonStrings this))))
             (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
               (do
-                (set! jret 0l)
-                (set! jx 1l)))))
+                (ignore (jm_closeRecordStore_0 l_recordStore))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))))
         (when (Long.= jx 0l)
-          (when (not (Long.= jexc 0l))
-            (do
-              (set! jret 0l)
-              (set! jx 1l))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N75197)))))
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (and (not (Long.= jexc 0l)) (jr_catch jcid_RecordStoreException))
+      (do
+        (set! l_e jexc)
+        (set! jexc 0l)
+        (ignore (jm_put_4__hSOSU (HighScoreNamePersistanceSingleton__uget_logUtil this) (jgetf_EXCEPTION (HighScoreNamePersistanceSingleton__uget_commonStrings this)) this (jgetf_SAVE (HighScoreNamePersistanceSingleton__uget_commonStrings this)) l_e))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N75211)))
+    (when (Long.= jx 0l) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

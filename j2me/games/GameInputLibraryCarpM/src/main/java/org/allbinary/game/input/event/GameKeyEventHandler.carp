@@ -27,7 +27,8 @@
 (defn GameKeyEventHandler__sset_instance [v]
   (do
     (ignore (GameKeyEventHandler__clinit))
-    (set! GameKeyEventHandler__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! GameKeyEventHandler__sv_instance v))
     v))
 (register GameKeyEventHandler__clinit (Fn [] Long) "GameKeyEventHandler__clinit")
 (defn GameKeyEventHandler__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! GameKeyEventHandler__sinit 1l)
         (ignore (Object__clinit))
-        (set! GameKeyEventHandler__sv_instance (GameKeyEventHandler__new_0))
+        (let [jo1 (GameKeyEventHandler__new_0)] (when (Long.= jexc 0l) (set! GameKeyEventHandler__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -151,8 +152,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameKeyEventHandler__m_addListenerForPlayer_2__pOI (Fn [Long Long Long] Long) "GameKeyEventHandler__m_addListenerForPlayer_2__pOI")
-(defn GameKeyEventHandler__m_addListenerForPlayer_2__pOI [this p_eventListenerInterface p_playerInputId]
+(register GameKeyEventHandler__m_addListenerForPlayer_2__pOI__xEventListenerInterface_int (Fn [Long Long Long] Long) "GameKeyEventHandler__m_addListenerForPlayer_2__pOI__xEventListenerInterface_int")
+(defn GameKeyEventHandler__m_addListenerForPlayer_2__pOI__xEventListenerInterface_int [this p_eventListenerInterface p_playerInputId]
   (let-do [l_eventListenerInterface 0l l_playerInputId 0l jret 0l jx 0l]
     (set! l_eventListenerInterface p_eventListenerInterface)
     (set! l_playerInputId p_playerInputId)
@@ -163,21 +164,21 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addListenerSingleThreaded_1__hO (GameKeyEventHandler__uget_pressGameKeyEventHandler this) l_eventListenerInterface))
+        (ignore (jm_addListenerSingleThreaded_1__hO__xEventListenerInterface (GameKeyEventHandler__uget_pressGameKeyEventHandler this) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addListenerSingleThreaded_1__hO (jm_getInstanceForPlayer_1__hI (GameKeyEventHandler__uget_upGameKeyEventHandler this) l_playerInputId) l_eventListenerInterface))
+        (ignore (jm_addListenerSingleThreaded_1__hO__xEventListenerInterface (jm_getInstanceForPlayer_1__hI (GameKeyEventHandler__uget_upGameKeyEventHandler this) l_playerInputId) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addListenerSingleThreaded_1__hO (jm_getInstanceForPlayer_1__hI (GameKeyEventHandler__uget_downGameKeyEventHandler this) l_playerInputId) l_eventListenerInterface))
+        (ignore (jm_addListenerSingleThreaded_1__hO__xEventListenerInterface (jm_getInstanceForPlayer_1__hI (GameKeyEventHandler__uget_downGameKeyEventHandler this) l_playerInputId) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -187,8 +188,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameKeyEventHandler__m_addListener_1__pO (Fn [Long Long] Long) "GameKeyEventHandler__m_addListener_1__pO")
-(defn GameKeyEventHandler__m_addListener_1__pO [this p_eventListenerInterface]
+(register GameKeyEventHandler__m_addListener_1__pO__xEventListenerInterface (Fn [Long Long] Long) "GameKeyEventHandler__m_addListener_1__pO__xEventListenerInterface")
+(defn GameKeyEventHandler__m_addListener_1__pO__xEventListenerInterface [this p_eventListenerInterface]
   (let-do [l_eventListenerInterface 0l jret 0l jx 0l]
     (set! l_eventListenerInterface p_eventListenerInterface)
     (ignore (jm_putF_3__hSOS (GameKeyEventHandler__uget_logUtil this) (jm_toString_0 l_eventListenerInterface) this (jgetf_ADD_LISTENER (GameKeyEventHandler__uget_commonStrings this))))
@@ -198,21 +199,21 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addListenerSingleThreaded_1__hO (GameKeyEventHandler__uget_pressGameKeyEventHandler this) l_eventListenerInterface))
+        (ignore (jm_addListenerSingleThreaded_1__hO__xEventListenerInterface (GameKeyEventHandler__uget_pressGameKeyEventHandler this) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addListenerSingleThreaded_1__hO (GameKeyEventHandler__uget_upGameKeyEventHandler this) l_eventListenerInterface))
+        (ignore (jm_addListenerSingleThreaded_1__hO__xEventListenerInterface (GameKeyEventHandler__uget_upGameKeyEventHandler this) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addListenerSingleThreaded_1__hO (GameKeyEventHandler__uget_downGameKeyEventHandler this) l_eventListenerInterface))
+        (ignore (jm_addListenerSingleThreaded_1__hO__xEventListenerInterface (GameKeyEventHandler__uget_downGameKeyEventHandler this) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -222,8 +223,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GameKeyEventHandler__m_removeListener_1__pO (Fn [Long Long] Long) "GameKeyEventHandler__m_removeListener_1__pO")
-(defn GameKeyEventHandler__m_removeListener_1__pO [this p_eventListenerInterface]
+(register GameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface (Fn [Long Long] Long) "GameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface")
+(defn GameKeyEventHandler__m_removeListener_1__pO__xEventListenerInterface [this p_eventListenerInterface]
   (let-do [l_eventListenerInterface 0l jret 0l jx 0l]
     (set! l_eventListenerInterface p_eventListenerInterface)
     (ignore (jm_putF_3__hSOS (GameKeyEventHandler__uget_logUtil this) (jm_toString_0 l_eventListenerInterface) this (jgetf_REMOVE_LISTENER (GameKeyEventHandler__uget_commonStrings this))))
@@ -233,21 +234,21 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_removeListenerSingleThreaded_1__hO (GameKeyEventHandler__uget_pressGameKeyEventHandler this) l_eventListenerInterface))
+        (ignore (jm_removeListenerSingleThreaded_1__hO__xEventListenerInterface (GameKeyEventHandler__uget_pressGameKeyEventHandler this) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_removeListenerSingleThreaded_1__hO (GameKeyEventHandler__uget_upGameKeyEventHandler this) l_eventListenerInterface))
+        (ignore (jm_removeListenerSingleThreaded_1__hO__xEventListenerInterface (GameKeyEventHandler__uget_upGameKeyEventHandler this) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_removeListenerSingleThreaded_1__hO (GameKeyEventHandler__uget_downGameKeyEventHandler this) l_eventListenerInterface))
+        (ignore (jm_removeListenerSingleThreaded_1__hO__xEventListenerInterface (GameKeyEventHandler__uget_downGameKeyEventHandler this) l_eventListenerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

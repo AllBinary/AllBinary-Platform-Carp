@@ -27,7 +27,8 @@
 (defn StoreFrontsHelper__sset_CLASS [v]
   (do
     (ignore (StoreFrontsHelper__clinit))
-    (set! StoreFrontsHelper__sv_CLASS v)
+    (when (Long.= jexc 0l)
+      (set! StoreFrontsHelper__sv_CLASS v))
     v))
 (def StoreFrontsHelper__sv_TEXT 0l)
 (register StoreFrontsHelper__sget_TEXT (Fn [] Long) "StoreFrontsHelper__sget_TEXT")
@@ -39,7 +40,8 @@
 (defn StoreFrontsHelper__sset_TEXT [v]
   (do
     (ignore (StoreFrontsHelper__clinit))
-    (set! StoreFrontsHelper__sv_TEXT v)
+    (when (Long.= jexc 0l)
+      (set! StoreFrontsHelper__sv_TEXT v))
     v))
 (register StoreFrontsHelper__clinit (Fn [] Long) "StoreFrontsHelper__clinit")
 (defn StoreFrontsHelper__clinit []
@@ -363,7 +365,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_success (jr_concat l_success (jr_strOf l_storeSelect)))
+            (let [jo1 (jr_concat l_success (jr_strOf l_storeSelect))] (when (Long.= jexc 0l) (set! l_success jo1)))
             (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_SQLTAGS (LogConfigTypeFactory__s_getInstance_0))))
               (do
                 (ignore (jm_putF_3__hSOS (StoreFrontsHelper__uget_logUtil this) l_success this (jr_str "generateSelect()")))

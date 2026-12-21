@@ -27,7 +27,8 @@
 (defn TouchFeatureFactory__sset_instance [v]
   (do
     (ignore (TouchFeatureFactory__clinit))
-    (set! TouchFeatureFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TouchFeatureFactory__sv_instance v))
     v))
 (register TouchFeatureFactory__clinit (Fn [] Long) "TouchFeatureFactory__clinit")
 (defn TouchFeatureFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TouchFeatureFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! TouchFeatureFactory__sv_instance (TouchFeatureFactory__new_0))
+        (let [jo1 (TouchFeatureFactory__new_0)] (when (Long.= jexc 0l) (set! TouchFeatureFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

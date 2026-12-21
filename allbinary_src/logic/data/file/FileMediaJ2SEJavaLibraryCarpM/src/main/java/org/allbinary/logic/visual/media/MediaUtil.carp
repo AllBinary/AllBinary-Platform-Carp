@@ -13,7 +13,8 @@
 (defn MediaUtil__sset_instance [v]
   (do
     (ignore (MediaUtil__clinit))
-    (set! MediaUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MediaUtil__sv_instance v))
     v))
 (register MediaUtil__clinit (Fn [] Long) "MediaUtil__clinit")
 (defn MediaUtil__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! MediaUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! MediaUtil__sv_instance (MediaUtil__new_0))
+        (let [jo1 (MediaUtil__new_0)] (when (Long.= jexc 0l) (set! MediaUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -83,8 +84,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MediaUtil__m_saveImageFile_6__pOSSOII (Fn [Long Long Long Long Long Long Long] Long) "MediaUtil__m_saveImageFile_6__pOSSOII")
-(defn MediaUtil__m_saveImageFile_6__pOSSOII [this p_originalImageFile p_newImageFileName p_category p_mediaData p_newWidth p_newHeight]
+(register MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int (Fn [Long Long Long Long Long Long Long] Long) "MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int")
+(defn MediaUtil__m_saveImageFile_6__pOSSOII__xAbFile_String_String_MediaData_int_int [this p_originalImageFile p_newImageFileName p_category p_mediaData p_newWidth p_newHeight]
   (let-do [l_originalImageFile 0l l_newImageFileName 0l l_category 0l l_mediaData 0l l_newWidth 0l l_newHeight 0l l_bufferedImage 0l l_hashMap 0l l_imageFile 0l l_imageUtil 0l l_newBufferedImage 0l l_isWritten 0l l_commonLabels 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_originalImageFile p_originalImageFile)
     (set! l_newImageFileName p_newImageFileName)
@@ -101,7 +102,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_bufferedImage (ImageIOUtil__s_read_1__hO l_originalImageFile))
+        (set! l_bufferedImage (ImageIOUtil__s_read_1__hO__xAbFile l_originalImageFile))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -117,7 +118,7 @@
     (when (Long.= jx 0l)
       (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
         (do
-          (set! l_hashMap (jm_getImageBufferPropertyHashMap_1__hO this l_bufferedImage))
+          (set! l_hashMap (jm_getImageBufferPropertyHashMap_1__hO__xBufferedImage this l_bufferedImage))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -152,14 +153,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_newBufferedImage (jm_createBufferedImageForSave_3__hOII l_imageUtil l_bufferedImage l_newWidth l_newHeight))
+        (set! l_newBufferedImage (jm_createBufferedImageForSave_3__hOII__xBufferedImage_int_int l_imageUtil l_bufferedImage l_newWidth l_newHeight))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_isWritten (ImageIOUtil__s_write_3__hOSO l_newBufferedImage (jm_getName_0 l_mediaData) l_imageFile))
+        (set! l_isWritten (ImageIOUtil__s_write_3__hOSO__xRenderedImage_String_AbFile l_newBufferedImage (jm_getName_0 l_mediaData) l_imageFile))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -280,7 +281,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_appendlong_1__hI l_stringBuffer (jm_length_0 l_originalImageFile)))
+              (ignore (jm_appendlong_1__hL l_stringBuffer (jm_length_0 l_originalImageFile)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -294,7 +295,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_appendlong_1__hI l_stringBuffer (jm_length_0 l_imageFile)))
+              (ignore (jm_appendlong_1__hL l_stringBuffer (jm_length_0 l_imageFile)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -313,7 +314,7 @@
     jret))
 (register MediaUtil__s_getImageBufferPropertyHashMap_1__pO (Fn [Long] Long) "MediaUtil__s_getImageBufferPropertyHashMap_1__pO")
 (defn MediaUtil__s_getImageBufferPropertyHashMap_1__pO [p_bufferedImage]
-  (let-do [l_bufferedImage 0l l_hashMap 0l l_propertyStringArray 0l l_index 0l jfirst_N73765 false l_propertyObject 0l jret 0l jx 0l]
+  (let-do [l_bufferedImage 0l l_hashMap 0l l_propertyStringArray 0l l_index 0l jfirst_N73779 false l_propertyObject 0l jret 0l jx 0l]
     (ignore (MediaUtil__clinit))
     (set! l_bufferedImage p_bufferedImage)
     (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
@@ -332,12 +333,12 @@
       (when (jt (jb (not (Long.= l_propertyStringArray 0l))))
         (do
           (set! l_index 0l)
-          (set! jfirst_N73765 true)
+          (set! jfirst_N73779 true)
           (while (Long.= jx 0l)
             (do
-              (when (not jfirst_N73765)
+              (when (not jfirst_N73779)
                 (set! l_index (ji (Long.+ l_index 1l))))
-              (set! jfirst_N73765 false)
+              (set! jfirst_N73779 false)
               (when (not (jt (jb (Long.< l_index (jr_alen l_propertyStringArray)))))
                 (set! jx 2l))
               (when (Long.= jx 0l)

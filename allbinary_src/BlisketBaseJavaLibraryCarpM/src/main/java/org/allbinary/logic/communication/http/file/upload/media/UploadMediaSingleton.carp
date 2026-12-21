@@ -27,7 +27,8 @@
 (defn UploadMediaSingleton__sset_uploadMedia [v]
   (do
     (ignore (UploadMediaSingleton__clinit))
-    (set! UploadMediaSingleton__sv_uploadMedia v)
+    (when (Long.= jexc 0l)
+      (set! UploadMediaSingleton__sv_uploadMedia v))
     v))
 (register UploadMediaSingleton__clinit (Fn [] Long) "UploadMediaSingleton__clinit")
 (defn UploadMediaSingleton__clinit []
@@ -65,7 +66,7 @@
     jret))
 (register UploadMediaSingleton__init_0 (Fn [Long] Long) "UploadMediaSingleton__init_0")
 (defn UploadMediaSingleton__init_0 [this]
-  (let-do [l_hashMap 0l l_set 0l l_mediaDataNameArray 0l l_size 0l l_index 0l jfirst_N70017 false l_mediaDataName 0l l_mediaData 0l l_mediaIOUtil 0l l_RESIZABLE_MEDIA 0l l_readerFileTypes 0l jfirst_N70423 false l_writerFileTypes 0l jfirst_N70611 false l_stringBuffer 0l jret 0l jx 0l]
+  (let-do [l_hashMap 0l l_set 0l l_mediaDataNameArray 0l l_size 0l l_index 0l jfirst_N70076 false l_mediaDataName 0l l_mediaData 0l l_mediaIOUtil 0l l_RESIZABLE_MEDIA 0l l_readerFileTypes 0l jfirst_N70482 false l_writerFileTypes 0l jfirst_N70670 false l_stringBuffer 0l jret 0l jx 0l]
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -111,12 +112,12 @@
       (do
         (set! l_size (jr_alen l_mediaDataNameArray))
         (set! l_index 0l)
-        (set! jfirst_N70017 true)
+        (set! jfirst_N70076 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70017)
+            (when (not jfirst_N70076)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70017 false)
+            (set! jfirst_N70076 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -163,12 +164,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70423 true)
+        (set! jfirst_N70482 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70423)
+            (when (not jfirst_N70482)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70423 false)
+            (set! jfirst_N70482 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_readerFileTypes)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -191,12 +192,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70611 true)
+        (set! jfirst_N70670 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70611)
+            (when (not jfirst_N70670)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70611 false)
+            (set! jfirst_N70670 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_writerFileTypes)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -361,8 +362,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register UploadMediaSingleton__m_isMedia_3__pSSO (Fn [Long Long Long Long] Long) "UploadMediaSingleton__m_isMedia_3__pSSO")
-(defn UploadMediaSingleton__m_isMedia_3__pSSO [this p_mediaFileType p_aMediaType p_hashMap]
+(register UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap (Fn [Long Long Long Long] Long) "UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap")
+(defn UploadMediaSingleton__m_isMedia_3__pSSO__xString_String_HashMap [this p_mediaFileType p_aMediaType p_hashMap]
   (let-do [l_mediaFileType 0l l_aMediaType 0l l_hashMap 0l l_mediaType 0l jret 0l jx 0l]
     (set! l_mediaFileType p_mediaFileType)
     (set! l_aMediaType p_aMediaType)

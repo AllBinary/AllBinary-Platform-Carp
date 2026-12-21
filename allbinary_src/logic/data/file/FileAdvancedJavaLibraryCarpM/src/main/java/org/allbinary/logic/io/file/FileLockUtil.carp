@@ -27,7 +27,8 @@
 (defn FileLockUtil__sset_instance [v]
   (do
     (ignore (FileLockUtil__clinit))
-    (set! FileLockUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FileLockUtil__sv_instance v))
     v))
 (register FileLockUtil__clinit (Fn [] Long) "FileLockUtil__clinit")
 (defn FileLockUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FileLockUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileLockUtil__sv_instance (FileLockUtil__new_0))
+        (let [jo1 (FileLockUtil__new_0)] (when (Long.= jexc 0l) (set! FileLockUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,9 +98,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register FileLockUtil__m_getAll_2__pOZ (Fn [Long Long Long] Long) "FileLockUtil__m_getAll_2__pOZ")
-(defn FileLockUtil__m_getAll_2__pOZ [this p_vector p_isReturnOnFailure]
-  (let-do [l_vector 0l l_isReturnOnFailure 0l l_fileLockVector 0l l_size 0l l_index 0l jfirst_N69532 false l_file 0l l_fileLock 0l jret 0l jx 0l]
+(register FileLockUtil__m_getAll_2__pOZ__xBasicArrayList_boolean (Fn [Long Long Long] Long) "FileLockUtil__m_getAll_2__pOZ__xBasicArrayList_boolean")
+(defn FileLockUtil__m_getAll_2__pOZ__xBasicArrayList_boolean [this p_vector p_isReturnOnFailure]
+  (let-do [l_vector 0l l_isReturnOnFailure 0l l_fileLockVector 0l l_size 0l l_index 0l jfirst_N69546 false l_file 0l l_fileLock 0l jret 0l jx 0l]
     (set! l_vector p_vector)
     (set! l_isReturnOnFailure p_isReturnOnFailure)
     (set! l_fileLockVector (BasicArrayListD__new_0))
@@ -117,12 +118,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69532 true)
+        (set! jfirst_N69546 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69532)
+            (when (not jfirst_N69546)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69532 false)
+            (set! jfirst_N69546 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -132,7 +133,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_fileLock (jm_getLock_1__hO this l_file))
+                (set! l_fileLock (jm_getLock_1__hO__xAbFile this l_file))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -143,7 +144,7 @@
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_add_1__hO l_fileLockVector l_fileLock))
+                      (ignore (jm_add_1__hO__xFileLock l_fileLockVector l_fileLock))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))
                 (when (jt l_isReturnOnFailure)
@@ -177,22 +178,22 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileLockUtil__m_getAllPossible_1__pO (Fn [Long Long] Long) "FileLockUtil__m_getAllPossible_1__pO")
-(defn FileLockUtil__m_getAllPossible_1__pO [this p_vector]
+(register FileLockUtil__m_getAllPossible_1__pO__xBasicArrayList (Fn [Long Long] Long) "FileLockUtil__m_getAllPossible_1__pO__xBasicArrayList")
+(defn FileLockUtil__m_getAllPossible_1__pO__xBasicArrayList [this p_vector]
   (let-do [l_vector 0l jret 0l jx 0l]
     (set! l_vector p_vector)
-    (set! jret (jm_getAll_2__hOZ this l_vector 0l))
+    (set! jret (jm_getAll_2__hOZ__xBasicArrayList_boolean this l_vector 0l))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileLockUtil__m_getAllOrNone_1__pO (Fn [Long Long] Long) "FileLockUtil__m_getAllOrNone_1__pO")
-(defn FileLockUtil__m_getAllOrNone_1__pO [this p_vector]
+(register FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList (Fn [Long Long] Long) "FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList")
+(defn FileLockUtil__m_getAllOrNone_1__pO__xBasicArrayList [this p_vector]
   (let-do [l_vector 0l l_fileLockVector 0l jret 0l jx 0l]
     (set! l_vector p_vector)
-    (set! l_fileLockVector (jm_getAll_2__hOZ this l_vector 1l))
+    (set! l_fileLockVector (jm_getAll_2__hOZ__xBasicArrayList_boolean this l_vector 1l))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -210,13 +211,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileLockUtil__m_getLock_1__pO (Fn [Long Long] Long) "FileLockUtil__m_getLock_1__pO")
-(defn FileLockUtil__m_getLock_1__pO [this p_file]
-  (let-do [l_file 0l l_e 0l jsave_N70358 0l jret 0l jx 0l]
+(register FileLockUtil__m_getLock_1__pO__xAbFile (Fn [Long Long] Long) "FileLockUtil__m_getLock_1__pO__xAbFile")
+(defn FileLockUtil__m_getLock_1__pO__xAbFile [this p_file]
+  (let-do [l_file 0l l_e 0l jsave_N70372 0l jfx_1 0l jret 0l jx 0l]
     (set! l_file p_file)
     (while (Long.= jx 0l)
       (do
-        (set! jret (jm_getLock_1__hU this (AbFileOutputStream__s_createFromAbFileAppend_2__hOZ l_file 1l)))
+        (set! jret (jm_getLock_1__hU this (AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean l_file 1l)))
         (set! jx 1l)
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -235,24 +236,26 @@
             (do
               (set! jret 0l)
               (set! jx 1l))))))
+    (set! jfx_1 jx)
+    (set! jx 0l)
+    (set! jsave_N70372 jexc)
+    (set! jexc 0l)
+    (when (Long.= jexc 0l)
+      (set! jexc jsave_N70372))
+    (when (Long.= jx 0l) (set! jx jfx_1))
     (when (Long.= jx 0l)
-      (do
-        (set! jsave_N70358 jexc)
-        (set! jexc 0l)
-        (when (Long.= jexc 0l)
-          (set! jexc jsave_N70358))
-        (when (not (Long.= jexc 0l))
-          (do
-            (set! jret 0l)
-            (set! jx 1l)))))
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileLockUtil__m_getLock_1__pO (Fn [Long Long] Long) "FileLockUtil__m_getLock_1__pO")
-(defn FileLockUtil__m_getLock_1__pO [this p_fileOutputStream]
-  (let-do [l_fileOutputStream 0l l_fileLock 0l l_e 0l jsave_N70565 0l jret 0l jx 0l]
+(register FileLockUtil__m_getLock_1__pO__xAbFileOutputStream (Fn [Long Long] Long) "FileLockUtil__m_getLock_1__pO__xAbFileOutputStream")
+(defn FileLockUtil__m_getLock_1__pO__xAbFileOutputStream [this p_fileOutputStream]
+  (let-do [l_fileOutputStream 0l l_fileLock 0l l_e 0l jsave_N70579 0l jfx_1 0l jret 0l jx 0l]
     (set! l_fileOutputStream p_fileOutputStream)
     (while (Long.= jx 0l)
       (do
@@ -280,25 +283,26 @@
             (do
               (set! jret 0l)
               (set! jx 1l))))))
+    (set! jfx_1 jx)
+    (set! jx 0l)
+    (set! jsave_N70579 jexc)
+    (set! jexc 0l)
+    (ignore (jm_putF_3__hSOS (FileLockUtil__uget_logUtil this) (jr_str "Finally - Closing FileOutputStream") this (jr_str "getLock")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N70565 jexc)
-        (set! jexc 0l)
-        (ignore (jm_putF_3__hSOS (FileLockUtil__uget_logUtil this) (jr_str "Finally - Closing FileOutputStream") this (jr_str "getLock")))
+        (ignore (jm_close_1__hO__xAbFileOutputStream (StreamUtil__s_getInstance_0) l_fileOutputStream))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (do
-            (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_fileOutputStream))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N70565)))))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N70579)))
+    (when (Long.= jx 0l) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -309,9 +313,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FileLockUtil__m_getLock_1__pO (Fn [Long Long] Long) "FileLockUtil__m_getLock_1__pO")
-(defn FileLockUtil__m_getLock_1__pO [this p_fileChannel]
-  (let-do [l_fileChannel 0l l_fileLock 0l l_e 0l jsave_N70872 0l jret 0l jx 0l]
+(register FileLockUtil__m_getLock_1__pO__xFileChannel (Fn [Long Long] Long) "FileLockUtil__m_getLock_1__pO__xFileChannel")
+(defn FileLockUtil__m_getLock_1__pO__xFileChannel [this p_fileChannel]
+  (let-do [l_fileChannel 0l l_fileLock 0l l_e 0l jsave_N70886 0l jfx_1 0l jret 0l jx 0l]
     (set! l_fileChannel p_fileChannel)
     (while (Long.= jx 0l)
       (do
@@ -339,25 +343,26 @@
             (do
               (set! jret 0l)
               (set! jx 1l))))))
+    (set! jfx_1 jx)
+    (set! jx 0l)
+    (set! jsave_N70886 jexc)
+    (set! jexc 0l)
+    (ignore (jm_putF_3__hSOS (FileLockUtil__uget_logUtil this) (jr_str "Finally - Closing FileChannel") this (jr_str "getLock")))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N70872 jexc)
-        (set! jexc 0l)
-        (ignore (jm_putF_3__hSOS (FileLockUtil__uget_logUtil this) (jr_str "Finally - Closing FileChannel") this (jr_str "getLock")))
+        (ignore (jm_close_0 l_fileChannel))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (do
-            (ignore (jm_close_0 l_fileChannel))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N70872)))))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N70886)))
+    (when (Long.= jx 0l) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

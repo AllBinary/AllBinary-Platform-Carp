@@ -56,7 +56,7 @@
     (when (Long.= jx 0l)
       (do
         (ignore (DirectoryDataModel__initFields this))
-        (ignore (DirectoryDataModel__uset_fileBasicArrayList this (jm_search_1__hO (Directory__s_getInstance_0) l_file)))
+        (ignore (DirectoryDataModel__uset_fileBasicArrayList this (jm_search_1__hO__xAbFile (Directory__s_getInstance_0) l_file)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -108,8 +108,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DirectoryDataModel__m_setTransformDocumentInterface_1__pO (Fn [Long Long] Long) "DirectoryDataModel__m_setTransformDocumentInterface_1__pO")
-(defn DirectoryDataModel__m_setTransformDocumentInterface_1__pO [this p_transformDocumentInterface]
+(register DirectoryDataModel__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface (Fn [Long Long] Long) "DirectoryDataModel__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface")
+(defn DirectoryDataModel__m_setTransformDocumentInterface_1__pO__xTransformDocumentInterface [this p_transformDocumentInterface]
   (let-do [l_transformDocumentInterface 0l]
     (set! l_transformDocumentInterface p_transformDocumentInterface)
     (ignore (DirectoryDataModel__uset_transformDocumentInterface this l_transformDocumentInterface))
@@ -124,9 +124,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register DirectoryDataModel__m_toXmlNode_1__pO (Fn [Long Long] Long) "DirectoryDataModel__m_toXmlNode_1__pO")
-(defn DirectoryDataModel__m_toXmlNode_1__pO [this p_document]
-  (let-do [l_document 0l l_dirNode 0l l_size 0l l_nextFile 0l l_fileNode 0l l_index 0l jfirst_N69687 false jret 0l jx 0l]
+(register DirectoryDataModel__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "DirectoryDataModel__m_toXmlNode_1__pO__xDocument")
+(defn DirectoryDataModel__m_toXmlNode_1__pO__xDocument [this p_document]
+  (let-do [l_document 0l l_dirNode 0l l_size 0l l_nextFile 0l l_fileNode 0l l_index 0l jfirst_N70999 false jret 0l jx 0l]
     (set! l_document p_document)
     (set! l_dirNode (jm_createElement_1__hS l_document (jr_str "dir")))
     (when (not (Long.= jexc 0l))
@@ -145,27 +145,27 @@
         (set! l_nextFile 0l)
         (set! l_fileNode 0l)
         (set! l_index 0l)
-        (set! jfirst_N69687 true)
+        (set! jfirst_N70999 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69687)
+            (when (not jfirst_N70999)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69687 false)
+            (set! jfirst_N70999 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextFile (jm_get_1__hI (DirectoryDataModel__uget_fileBasicArrayList this) l_index))
+                (let [jo1 (jm_get_1__hI (DirectoryDataModel__uget_fileBasicArrayList this) l_index)] (when (Long.= jexc 0l) (set! l_nextFile jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_fileNode (jm_toXmlNode_1__hO (FileDomDataModel__new_1 l_nextFile) l_document))
+                (let [jo2 (jm_toXmlNode_1__hO__xDocument (FileDomDataModel__new_1 l_nextFile) l_document)] (when (Long.= jexc 0l) (set! l_fileNode jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_appendChild_1__hO l_dirNode l_fileNode))
+                (ignore (jm_appendChild_1__hO__xNode l_dirNode l_fileNode))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -202,7 +202,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO (jm_getBaseNode_0 (jm_getTransformDocumentInterface_0 this)) l_node))
+        (ignore (jm_appendChild_1__hO__xNode (jm_getBaseNode_0 (jm_getTransformDocumentInterface_0 this)) l_node))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

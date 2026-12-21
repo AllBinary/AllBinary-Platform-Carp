@@ -27,7 +27,8 @@
 (defn LicenseInitInfoUtil__sset_instance [v]
   (do
     (ignore (LicenseInitInfoUtil__clinit))
-    (set! LicenseInitInfoUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LicenseInitInfoUtil__sv_instance v))
     v))
 (register LicenseInitInfoUtil__clinit (Fn [] Long) "LicenseInitInfoUtil__clinit")
 (defn LicenseInitInfoUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LicenseInitInfoUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! LicenseInitInfoUtil__sv_instance (LicenseInitInfoUtil__new_0))
+        (let [jo1 (LicenseInitInfoUtil__new_0)] (when (Long.= jexc 0l) (set! LicenseInitInfoUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -123,8 +124,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register LicenseInitInfoUtil__m_write_1__pO (Fn [Long Long] Long) "LicenseInitInfoUtil__m_write_1__pO")
-(defn LicenseInitInfoUtil__m_write_1__pO [this p_initData]
+(register LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo (Fn [Long Long] Long) "LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo")
+(defn LicenseInitInfoUtil__m_write_1__pO__xLicenseInitInfo [this p_initData]
   (let-do [l_initData 0l]
     (set! l_initData p_initData)
     0l))

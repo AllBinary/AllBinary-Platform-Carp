@@ -26,7 +26,8 @@
 (defn SpecialAnimation__sset_NULL_SPECIAL_ANIMATION [v]
   (do
     (ignore (SpecialAnimation__clinit))
-    (set! SpecialAnimation__sv_NULL_SPECIAL_ANIMATION v)
+    (when (Long.= jexc 0l)
+      (set! SpecialAnimation__sv_NULL_SPECIAL_ANIMATION v))
     v))
 (register SpecialAnimation__clinit (Fn [] Long) "SpecialAnimation__clinit")
 (defn SpecialAnimation__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! SpecialAnimation__sinit 1l)
         (ignore (IndexedAnimation__clinit))
-        (set! SpecialAnimation__sv_NULL_SPECIAL_ANIMATION (SpecialAnimation__new_1 (IndexedAnimationBehavior__new_2 1l 250l)))
+        (let [jo1 (SpecialAnimation__new_1 (IndexedAnimationBehavior__new_2 1l 250l))] (when (Long.= jexc 0l) (set! SpecialAnimation__sv_NULL_SPECIAL_ANIMATION jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

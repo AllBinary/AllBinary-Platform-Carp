@@ -117,7 +117,7 @@
       (do
         (while (and (Long.= jx 0l) (jt (jb (Long.< l_index l_size))))
           (do
-            (set! l_index (jm_indexOf_2__hSI l_string (Tokenizer__uget_sep this) l_index))
+            (let [jo1 (jm_indexOf_2__hSI l_string (Tokenizer__uget_sep this) l_index)] (when (Long.= jexc 0l) (set! l_index jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -134,7 +134,7 @@
                           (set! jx 2l))
                         (when (Long.= jx 0l)
                           (do
-                            (set! l_index (ji (Long.+ l_end (jm_length_0 (Tokenizer__uget_endSep this)))))
+                            (let [jo2 (ji (Long.+ l_end (jm_length_0 (Tokenizer__uget_endSep this))))] (when (Long.= jexc 0l) (set! l_index jo2)))
                             (when (not (Long.= jexc 0l))
                               (set! jx 2l)))))
                       ())))
@@ -153,16 +153,16 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Tokenizer__m_getTokensFromString_2__pSO (Fn [Long Long Long] Long) "Tokenizer__m_getTokensFromString_2__pSO")
-(defn Tokenizer__m_getTokensFromString_2__pSO [this p_string p_tokenVector]
+(register Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList (Fn [Long Long Long] Long) "Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList")
+(defn Tokenizer__m_getTokensFromString_2__pSO__xString_BasicArrayList [this p_string p_tokenVector]
   (let-do [l_string 0l l_tokenVector 0l l_index 0l l_end 0l jret 0l jx 0l]
     (set! l_string p_string)
     (set! l_tokenVector p_tokenVector)
     (set! l_index 0l)
     (set! l_end 0l)
-    (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_length_0 l_string)))))
+    (while (and (Long.= jx 0l) (jt (jb (Long.< l_index (jm_length_0 l_string)))) (Long.= jexc 0l))
       (do
-        (set! l_end (jm_indexOf_2__hSI l_string (Tokenizer__uget_sep this) l_index))
+        (let [jo1 (jm_indexOf_2__hSI l_string (Tokenizer__uget_sep this) l_index)] (when (Long.= jexc 0l) (set! l_end jo1)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -173,7 +173,7 @@
                 (set! jx 2l))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_index (ji (Long.+ l_end (jm_length_0 (Tokenizer__uget_sep this)))))
+                  (let [jo2 (ji (Long.+ l_end (jm_length_0 (Tokenizer__uget_sep this))))] (when (Long.= jexc 0l) (set! l_index jo2)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))
             (do
@@ -196,9 +196,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Tokenizer__m_getTokens_1__pO (Fn [Long Long] Long) "Tokenizer__m_getTokens_1__pO")
-(defn Tokenizer__m_getTokens_1__pO [this p_stringVector]
-  (let-do [l_stringVector 0l l_tokenHashtable 0l l_string 0l l_end 0l l_size 0l l_index 0l jfirst_N69647 false jret 0l jx 0l]
+(register Tokenizer__m_getTokens_1__pO__xBasicArrayList (Fn [Long Long] Long) "Tokenizer__m_getTokens_1__pO__xBasicArrayList")
+(defn Tokenizer__m_getTokens_1__pO__xBasicArrayList [this p_stringVector]
+  (let-do [l_stringVector 0l l_tokenHashtable 0l l_string 0l l_end 0l l_size 0l l_index 0l jfirst_N70873 false jret 0l jx 0l]
     (set! l_stringVector p_stringVector)
     (set! l_tokenHashtable (jm_createHashtable_0 (StdUtil__s_getInstance_0)))
     (when (not (Long.= jexc 0l))
@@ -223,22 +223,22 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69647 true)
+        (set! jfirst_N70873 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69647)
+            (when (not jfirst_N70873)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69647 false)
+            (set! jfirst_N70873 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_string (jr_aget (jgetf_objectArray l_stringVector) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_stringVector) l_index)] (when (Long.= jexc 0l) (set! l_string jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_end (jm_indexOf_1__hS l_string (Tokenizer__uget_sep this)))
+                (let [jo2 (jm_indexOf_1__hS l_string (Tokenizer__uget_sep this))] (when (Long.= jexc 0l) (set! l_end jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

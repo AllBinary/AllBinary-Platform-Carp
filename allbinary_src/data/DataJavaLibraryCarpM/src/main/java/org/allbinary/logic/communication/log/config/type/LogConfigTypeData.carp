@@ -27,7 +27,8 @@
 (defn LogConfigTypeData__sset_instance [v]
   (do
     (ignore (LogConfigTypeData__clinit))
-    (set! LogConfigTypeData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LogConfigTypeData__sv_instance v))
     v))
 (register LogConfigTypeData__clinit (Fn [] Long) "LogConfigTypeData__clinit")
 (defn LogConfigTypeData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LogConfigTypeData__sinit 1l)
         (ignore (Object__clinit))
-        (set! LogConfigTypeData__sv_instance (LogConfigTypeData__new_0))
+        (let [jo1 (LogConfigTypeData__new_0)] (when (Long.= jexc 0l) (set! LogConfigTypeData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

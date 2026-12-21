@@ -27,7 +27,8 @@
 (defn LicenseRegistrationTextBox__sset_DISPLAY_COMMAND [v]
   (do
     (ignore (LicenseRegistrationTextBox__clinit))
-    (set! LicenseRegistrationTextBox__sv_DISPLAY_COMMAND v)
+    (when (Long.= jexc 0l)
+      (set! LicenseRegistrationTextBox__sv_DISPLAY_COMMAND v))
     v))
 (def LicenseRegistrationTextBox__sv_SUBMIT_COMMAND 0l)
 (register LicenseRegistrationTextBox__sget_SUBMIT_COMMAND (Fn [] Long) "LicenseRegistrationTextBox__sget_SUBMIT_COMMAND")
@@ -39,7 +40,8 @@
 (defn LicenseRegistrationTextBox__sset_SUBMIT_COMMAND [v]
   (do
     (ignore (LicenseRegistrationTextBox__clinit))
-    (set! LicenseRegistrationTextBox__sv_SUBMIT_COMMAND v)
+    (when (Long.= jexc 0l)
+      (set! LicenseRegistrationTextBox__sv_SUBMIT_COMMAND v))
     v))
 (register LicenseRegistrationTextBox__clinit (Fn [] Long) "LicenseRegistrationTextBox__clinit")
 (defn LicenseRegistrationTextBox__clinit []
@@ -52,8 +54,8 @@
       (do
         (set! LicenseRegistrationTextBox__sinit 1l)
         (ignore (CustomTextBox__clinit))
-        (set! LicenseRegistrationTextBox__sv_DISPLAY_COMMAND (Command__new_4 (jr_str "Register") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 3l))
-        (set! LicenseRegistrationTextBox__sv_SUBMIT_COMMAND (Command__new_4 (jr_str "Submit") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 3l))
+        (let [jo1 (Command__new_4 (jr_str "Register") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 3l)] (when (Long.= jexc 0l) (set! LicenseRegistrationTextBox__sv_DISPLAY_COMMAND jo1)))
+        (let [jo2 (Command__new_4 (jr_str "Submit") (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)) (Command__sget_SCREEN) 3l)] (when (Long.= jexc 0l) (set! LicenseRegistrationTextBox__sv_SUBMIT_COMMAND jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -116,8 +118,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register LicenseRegistrationTextBox__m_initCommands_1__pO (Fn [Long Long] Long) "LicenseRegistrationTextBox__m_initCommands_1__pO")
-(defn LicenseRegistrationTextBox__m_initCommands_1__pO [this p_cmdListener]
+(register LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener (Fn [Long Long] Long) "LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener")
+(defn LicenseRegistrationTextBox__m_initCommands_1__pO__xCommandListener [this p_cmdListener]
   (let-do [l_cmdListener 0l jret 0l jx 0l]
     (set! l_cmdListener p_cmdListener)
     (ignore (jm_removeAllCommands_0 this))
@@ -141,14 +143,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_addCommand_1__hO this (LicenseRegistrationTextBox__uget_SUBMIT_COMMAND this)))
+        (ignore (jm_addCommand_1__hO__xCommand this (LicenseRegistrationTextBox__uget_SUBMIT_COMMAND this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setCommandListener_1__hO this l_cmdListener))
+        (ignore (jm_setCommandListener_1__hO__xCommandListener this l_cmdListener))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -264,18 +266,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register LicenseRegistrationTextBox__m_paint_1__pO (Fn [Long Long] Long) "LicenseRegistrationTextBox__m_paint_1__pO")
-(defn LicenseRegistrationTextBox__m_paint_1__pO [this p_graphics]
+(register LicenseRegistrationTextBox__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "LicenseRegistrationTextBox__m_paint_1__pO__xGraphics")
+(defn LicenseRegistrationTextBox__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (CustomTextBox__m_paint_1__hO this l_graphics))
+    (ignore (CustomTextBox__m_paint_1__hO__xGraphics this l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paint_1__hO (LicenseRegistrationTextBox__uget_paintable this) l_graphics))
+        (ignore (jm_paint_1__hO__xGraphics (LicenseRegistrationTextBox__uget_paintable this) l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

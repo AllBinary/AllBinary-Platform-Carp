@@ -27,7 +27,8 @@
 (defn AbPathData__sset_instance [v]
   (do
     (ignore (AbPathData__clinit))
-    (set! AbPathData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AbPathData__sv_instance v))
     v))
 (register AbPathData__clinit (Fn [] Long) "AbPathData__clinit")
 (defn AbPathData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! AbPathData__sinit 1l)
         (ignore (Object__clinit))
-        (set! AbPathData__sv_instance (AbPathData__new_0))
+        (let [jo1 (AbPathData__new_0)] (when (Long.= jexc 0l) (set! AbPathData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -165,7 +166,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.< l_indexOfFileExtensionDelmiter 0l))))
         (do
-          (set! l_extension (jm_substring_1__hI l_filePath l_indexOfFileExtensionDelmiter))
+          (let [jo1 (jm_substring_1__hI l_filePath l_indexOfFileExtensionDelmiter)] (when (Long.= jexc 0l) (set! l_extension jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -198,7 +199,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.< l_indexOfFileExtensionDelmiter 0l))))
         (do
-          (set! l_extension (jm_substring_1__hI l_filePath (ji (Long.+ l_indexOfFileExtensionDelmiter 1l))))
+          (let [jo1 (jm_substring_1__hI l_filePath (ji (Long.+ l_indexOfFileExtensionDelmiter 1l)))] (when (Long.= jexc 0l) (set! l_extension jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -224,7 +225,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.< l_endIndex 0l)))
         (do
-          (set! l_endIndex (jm_lastIndexOf_1__hU l_path (jgetf_SEPARATORCHAR (FilePathData__s_getInstance_0))))
+          (let [jo1 (String__m_lastIndexOfChar_1 l_path (jgetf_SEPARATORCHAR (FilePathData__s_getInstance_0)))] (when (Long.= jexc 0l) (set! l_endIndex jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -273,7 +274,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.< l_endIndex 0l)))
         (do
-          (set! l_endIndex (jm_lastIndexOf_1__hU l_path (jgetf_SEPARATORCHAR (FilePathData__s_getInstance_0))))
+          (let [jo1 (String__m_lastIndexOfChar_1 l_path (jgetf_SEPARATORCHAR (FilePathData__s_getInstance_0)))] (when (Long.= jexc 0l) (set! l_endIndex jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

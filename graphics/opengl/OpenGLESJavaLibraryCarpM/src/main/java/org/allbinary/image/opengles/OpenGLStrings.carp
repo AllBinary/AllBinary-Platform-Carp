@@ -13,7 +13,8 @@
 (defn OpenGLStrings__sset_instance [v]
   (do
     (ignore (OpenGLStrings__clinit))
-    (set! OpenGLStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLStrings__sv_instance v))
     v))
 (register OpenGLStrings__clinit (Fn [] Long) "OpenGLStrings__clinit")
 (defn OpenGLStrings__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! OpenGLStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLStrings__sv_instance (OpenGLStrings__new_0))
+        (let [jo1 (OpenGLStrings__new_0)] (when (Long.= jexc 0l) (set! OpenGLStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn ImageModifierUtil__sset_instance [v]
   (do
     (ignore (ImageModifierUtil__clinit))
-    (set! ImageModifierUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageModifierUtil__sv_instance v))
     v))
 (register ImageModifierUtil__clinit (Fn [] Long) "ImageModifierUtil__clinit")
 (defn ImageModifierUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageModifierUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImageModifierUtil__sv_instance (ImageModifierUtil__new_0))
+        (let [jo1 (ImageModifierUtil__new_0)] (when (Long.= jexc 0l) (set! ImageModifierUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,14 +111,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageModifierUtil__m_setBasicColorP_1__pO (Fn [Long Long] Long) "ImageModifierUtil__m_setBasicColorP_1__pO")
-(defn ImageModifierUtil__m_setBasicColorP_1__pO [this p_basicColor]
+(register ImageModifierUtil__m_setBasicColorP_1__pO__xBasicColor (Fn [Long Long] Long) "ImageModifierUtil__m_setBasicColorP_1__pO__xBasicColor")
+(defn ImageModifierUtil__m_setBasicColorP_1__pO__xBasicColor [this p_basicColor]
   (let-do [l_basicColor 0l]
     (set! l_basicColor p_basicColor)
     0l))
-(register ImageModifierUtil__m_setColor_4__pOOIO (Fn [Long Long Long Long Long] Long) "ImageModifierUtil__m_setColor_4__pOOIO")
-(defn ImageModifierUtil__m_setColor_4__pOOIO [this p_unusedOriginalImage p_image p_imageIndex p_basicColor]
-  (let-do [l_unusedOriginalImage 0l l_image 0l l_imageIndex 0l l_basicColor 0l l_newBufferedImage 0l l_swtImage 0l l_r 0l l_g 0l l_b 0l l_width 0l l_height 0l l_imageData 0l l_rx 0l l_gx 0l l_bx 0l l_index3 0l l_index 0l jfirst_N74799 false l_index2 0l jfirst_N74807 false jret 0l jx 0l]
+(register ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor (Fn [Long Long Long Long Long] Long) "ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor")
+(defn ImageModifierUtil__m_setColor_4__pOOIO__xImage_Image_int_BasicColor [this p_unusedOriginalImage p_image p_imageIndex p_basicColor]
+  (let-do [l_unusedOriginalImage 0l l_image 0l l_imageIndex 0l l_basicColor 0l l_newBufferedImage 0l l_swtImage 0l l_r 0l l_g 0l l_b 0l l_width 0l l_height 0l l_imageData 0l l_rx 0l l_gx 0l l_bx 0l l_index3 0l l_index 0l jfirst_N75292 false l_index2 0l jfirst_N75300 false jret 0l jx 0l]
     (set! l_unusedOriginalImage p_unusedOriginalImage)
     (set! l_image p_image)
     (set! l_imageIndex p_imageIndex)
@@ -126,14 +127,14 @@
     (if (jt (jm_isMutable_0 l_image))
       (do
         (set! l_swtImage l_image)
-        (set! l_newBufferedImage (jm_getImage_0 l_swtImage))
+        (let [jo1 (jm_getImage_0 l_swtImage)] (when (Long.= jexc 0l) (set! l_newBufferedImage jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
         (set! l_swtImage l_image)
-        (set! l_newBufferedImage (jm_getImage_0 l_swtImage))
+        (let [jo2 (jm_getImage_0 l_swtImage)] (when (Long.= jexc 0l) (set! l_newBufferedImage jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -170,39 +171,39 @@
           (set! l_bx 0l)
           (set! l_index3 0l)
           (set! l_index 0l)
-          (set! jfirst_N74799 true)
+          (set! jfirst_N75292 true)
           (while (Long.= jx 0l)
             (do
-              (when (not jfirst_N74799)
+              (when (not jfirst_N75292)
                 (set! l_index (ji (Long.+ l_index 1l))))
-              (set! jfirst_N74799 false)
+              (set! jfirst_N75292 false)
               (when (not (jt (jb (Long.< l_index l_width))))
                 (set! jx 2l))
               (when (Long.= jx 0l)
                 (do
                   (set! l_index2 0l)
-                  (set! jfirst_N74807 true)
+                  (set! jfirst_N75300 true)
                   (while (Long.= jx 0l)
                     (do
-                      (when (not jfirst_N74807)
+                      (when (not jfirst_N75300)
                         (set! l_index2 (ji (Long.+ l_index2 1l))))
-                      (set! jfirst_N74807 false)
+                      (set! jfirst_N75300 false)
                       (when (not (jt (jb (Long.< l_index2 l_height))))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_index3 (ji (Long.+ (ji (Long.* l_index2 (jgetf_bytesPerLine l_imageData))) (ji (Long.* l_index 4l)))))
-                          (set! l_rx (jishl (Long.bit-and (jr_aget (jgetf_data l_imageData) l_index3) 255l) 16l))
+                          (let [jo3 (ji (Long.+ (ji (Long.* l_index2 (jgetf_bytesPerLine l_imageData))) (ji (Long.* l_index 4l))))] (when (Long.= jexc 0l) (set! l_index3 jo3)))
+                          (let [jo4 (jishl (Long.bit-and (jr_aget (jgetf_data l_imageData) l_index3) 255l) 16l)] (when (Long.= jexc 0l) (set! l_rx jo4)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_gx (jishl (Long.bit-and (jr_aget (jgetf_data l_imageData) (ji (Long.+ l_index3 1l))) 255l) 8l))
+                          (let [jo5 (jishl (Long.bit-and (jr_aget (jgetf_data l_imageData) (ji (Long.+ l_index3 1l))) 255l) 8l)] (when (Long.= jexc 0l) (set! l_gx jo5)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
                         (do
-                          (set! l_bx (Long.bit-and (jr_aget (jgetf_data l_imageData) (ji (Long.+ l_index3 2l))) 255l))
+                          (let [jo6 (Long.bit-and (jr_aget (jgetf_data l_imageData) (ji (Long.+ l_index3 2l))) 255l)] (when (Long.= jexc 0l) (set! l_bx jo6)))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))))
                       (when (Long.= jx 0l)
@@ -234,9 +235,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageModifierUtil__m_changeColor_4__pOOIO (Fn [Long Long Long Long Long] Long) "ImageModifierUtil__m_changeColor_4__pOOIO")
-(defn ImageModifierUtil__m_changeColor_4__pOOIO [this p_unusedOriginalImage p_image p_imageIndex p_basicColor]
-  (let-do [l_unusedOriginalImage 0l l_image 0l l_imageIndex 0l l_basicColor 0l l_openGLESImage 0l l_newBufferedImage 0l l_swtImage 0l l_MAX 0l l_r 0l l_g 0l l_b 0l l_rx 0l l_gx 0l l_bx 0l l_imageData 0l l_size 0l l_index 0l jfirst_N76794 false jret 0l jx 0l]
+(register ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor (Fn [Long Long Long Long Long] Long) "ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor")
+(defn ImageModifierUtil__m_changeColor_4__pOOIO__xImage_Image_int_BasicColor [this p_unusedOriginalImage p_image p_imageIndex p_basicColor]
+  (let-do [l_unusedOriginalImage 0l l_image 0l l_imageIndex 0l l_basicColor 0l l_openGLESImage 0l l_newBufferedImage 0l l_swtImage 0l l_MAX 0l l_r 0l l_g 0l l_b 0l l_rx 0l l_gx 0l l_bx 0l l_imageData 0l l_size 0l l_index 0l jfirst_N77287 false jret 0l jx 0l]
     (set! l_unusedOriginalImage p_unusedOriginalImage)
     (set! l_image p_image)
     (set! l_imageIndex p_imageIndex)
@@ -244,7 +245,7 @@
     (when (jt (jm_isFeature_1__hU (ImageModifierUtil__uget_features this) (jgetf_OPENGL (OpenGLFeatureFactory__s_getInstance_0))))
       (when (jt (jb (not (Long.< (jm_getType_0 l_image) (OpenGLESImage__sget_TYPE)))))
         (do
-          (set! l_openGLESImage (SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO l_image))
+          (set! l_openGLESImage (SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage l_image))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -287,14 +288,14 @@
         (if (jt (jm_isMutable_0 l_image))
           (do
             (set! l_swtImage l_image)
-            (set! l_newBufferedImage (jm_getImage_0 l_swtImage))
+            (let [jo1 (jm_getImage_0 l_swtImage)] (when (Long.= jexc 0l) (set! l_newBufferedImage jo1)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
                 (set! jx 1l))))
           (do
             (set! l_swtImage l_image)
-            (set! l_newBufferedImage (jm_getImage_0 l_swtImage))
+            (let [jo2 (jm_getImage_0 l_swtImage)] (when (Long.= jexc 0l) (set! l_newBufferedImage jo2)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -318,34 +319,34 @@
         (do
           (set! l_size (jr_alen (jgetf_data l_imageData)))
           (set! l_index 0l)
-          (set! jfirst_N76794 true)
+          (set! jfirst_N77287 true)
           (while (Long.= jx 0l)
             (do
-              (when (not jfirst_N76794)
+              (when (not jfirst_N77287)
                 (set! l_index (ji (Long.+ l_index 4l))))
-              (set! jfirst_N76794 false)
+              (set! jfirst_N77287 false)
               (when (not (jt (jb (Long.< l_index l_size))))
                 (set! jx 2l))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_rx (jishl (Long.bit-and (jr_aget (jgetf_data l_imageData) l_index) 255l) 16l))
+                  (let [jo3 (jishl (Long.bit-and (jr_aget (jgetf_data l_imageData) l_index) 255l) 16l)] (when (Long.= jexc 0l) (set! l_rx jo3)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_gx (jishl (Long.bit-and (jr_aget (jgetf_data l_imageData) (ji (Long.+ l_index 1l))) 255l) 8l))
+                  (let [jo4 (jishl (Long.bit-and (jr_aget (jgetf_data l_imageData) (ji (Long.+ l_index 1l))) 255l) 8l)] (when (Long.= jexc 0l) (set! l_gx jo4)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_bx (Long.bit-and (jr_aget (jgetf_data l_imageData) (ji (Long.+ l_index 2l))) 255l))
+                  (let [jo5 (Long.bit-and (jr_aget (jgetf_data l_imageData) (ji (Long.+ l_index 2l))) 255l)] (when (Long.= jexc 0l) (set! l_bx jo5)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! l_rx (jr_d2i (jd2f (jd (Double.* (jf l_rx) (jf l_r))))))
-                  (set! l_gx (jr_d2i (jd2f (jd (Double.* (jf l_gx) (jf l_g))))))
-                  (set! l_bx (jr_d2i (jd2f (jd (Double.* (jf l_bx) (jf l_b))))))
+                  (set! l_rx (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_rx))) (jf l_r))))))
+                  (set! l_gx (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_gx))) (jf l_g))))))
+                  (set! l_bx (jr_d2i (jd2f (jd (Double.* (jf (jd2f (jl2d l_bx))) (jf l_b))))))
                   (ignore (jr_aset (jgetf_data l_imageData) l_index (jr_i8 l_rx)))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l))))
@@ -369,8 +370,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageModifierUtil__m_setAlpha_4__pOOII (Fn [Long Long Long Long Long] Long) "ImageModifierUtil__m_setAlpha_4__pOOII")
-(defn ImageModifierUtil__m_setAlpha_4__pOOII [this p_unusedOriginalImage p_image p_imageIndex p_alphaInt]
+(register ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int (Fn [Long Long Long Long Long] Long) "ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int")
+(defn ImageModifierUtil__m_setAlpha_4__pOOII__xImage_Image_int_int [this p_unusedOriginalImage p_image p_imageIndex p_alphaInt]
   (let-do [l_unusedOriginalImage 0l l_image 0l l_imageIndex 0l l_alphaInt 0l l_openGLESImage 0l jret 0l jx 0l]
     (set! l_unusedOriginalImage p_unusedOriginalImage)
     (set! l_image p_image)
@@ -379,7 +380,7 @@
     (when (jt (jm_isFeature_1__hU (ImageModifierUtil__uget_features this) (jgetf_OPENGL (OpenGLFeatureFactory__s_getInstance_0))))
       (when (jt (jb (not (Long.< (jm_getType_0 l_image) (OpenGLESImage__sget_TYPE)))))
         (do
-          (set! l_openGLESImage (SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO l_image))
+          (set! l_openGLESImage (SwtOpenGLESImageBridge__s_getOpenGLESImage_1__hO__xImage l_image))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -398,7 +399,7 @@
               (set! jx 1l))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setAlphaSWT_2__hOI this l_image l_alphaInt))
+        (ignore (jm_setAlphaSWT_2__hOI__xImage_int this l_image l_alphaInt))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -408,8 +409,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageModifierUtil__m_setAlphaSWT_2__pOI (Fn [Long Long Long] Long) "ImageModifierUtil__m_setAlphaSWT_2__pOI")
-(defn ImageModifierUtil__m_setAlphaSWT_2__pOI [this p_image p_alphaInt]
+(register ImageModifierUtil__m_setAlphaSWT_2__pOI__xImage_int (Fn [Long Long Long] Long) "ImageModifierUtil__m_setAlphaSWT_2__pOI__xImage_int")
+(defn ImageModifierUtil__m_setAlphaSWT_2__pOI__xImage_int [this p_image p_alphaInt]
   (let-do [l_image 0l l_alphaInt 0l l_alpha 0l l_newBufferedImage 0l l_swtImage 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_alphaInt p_alphaInt)
@@ -418,14 +419,14 @@
     (if (jt (jm_isMutable_0 l_image))
       (do
         (set! l_swtImage l_image)
-        (set! l_newBufferedImage (jm_getImage_0 l_swtImage))
+        (let [jo1 (jm_getImage_0 l_swtImage)] (when (Long.= jexc 0l) (set! l_newBufferedImage jo1)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l))))
       (do
         (set! l_swtImage l_image)
-        (set! l_newBufferedImage (jm_getImage_0 l_swtImage))
+        (let [jo2 (jm_getImage_0 l_swtImage)] (when (Long.= jexc 0l) (set! l_newBufferedImage jo2)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -442,9 +443,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageModifierUtil__m_getImageArray_1__pA (Fn [Long Long] Long) "ImageModifierUtil__m_getImageArray_1__pA")
-(defn ImageModifierUtil__m_getImageArray_1__pA [this p_originalImageArray]
-  (let-do [l_originalImageArray 0l l_newImageArray 0l l_size 0l l_originalImage 0l l_index 0l jfirst_N78557 false l_image 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+(register ImageModifierUtil__m_getImageArray_1__pA__xImageA (Fn [Long Long] Long) "ImageModifierUtil__m_getImageArray_1__pA__xImageA")
+(defn ImageModifierUtil__m_getImageArray_1__pA__xImageA [this p_originalImageArray]
+  (let-do [l_originalImageArray 0l l_newImageArray 0l l_size 0l l_originalImage 0l l_index 0l jfirst_N79050 false l_image 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_originalImageArray p_originalImageArray)
     (while (Long.= jx 0l)
       (do
@@ -456,22 +457,22 @@
             (set! l_size (jr_alen l_newImageArray))
             (set! l_originalImage 0l)
             (set! l_index 0l)
-            (set! jfirst_N78557 true)
+            (set! jfirst_N79050 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N78557)
+                (when (not jfirst_N79050)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N78557 false)
+                (set! jfirst_N79050 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_originalImage (jr_aget l_originalImageArray l_index))
+                    (let [jo1 (jr_aget l_originalImageArray l_index)] (when (Long.= jexc 0l) (set! l_originalImage jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_image (jm_createImage_1__hO (ImageModifierUtil__uget_imageCopyUtil this) l_originalImage))
+                    (set! l_image (jm_createImage_1__hO__xImage (ImageModifierUtil__uget_imageCopyUtil this) l_originalImage))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
@@ -520,8 +521,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageModifierUtil__m_handleImage_3__pAIO (Fn [Long Long Long Long] Long) "ImageModifierUtil__m_handleImage_3__pAIO")
-(defn ImageModifierUtil__m_handleImage_3__pAIO [this p_imageArray p_index p_image]
+(register ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image (Fn [Long Long Long Long] Long) "ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image")
+(defn ImageModifierUtil__m_handleImage_3__pAIO__xImageA_int_Image [this p_imageArray p_index p_image]
   (let-do [l_imageArray 0l l_index 0l l_image 0l]
     (set! l_imageArray p_imageArray)
     (set! l_index p_index)

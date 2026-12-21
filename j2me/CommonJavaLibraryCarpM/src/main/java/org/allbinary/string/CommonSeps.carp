@@ -27,7 +27,8 @@
 (defn CommonSeps__sset_instance [v]
   (do
     (ignore (CommonSeps__clinit))
-    (set! CommonSeps__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CommonSeps__sv_instance v))
     v))
 (register CommonSeps__clinit (Fn [] Long) "CommonSeps__clinit")
 (defn CommonSeps__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CommonSeps__sinit 1l)
         (ignore (Object__clinit))
-        (set! CommonSeps__sv_instance (CommonSeps__new_0))
+        (let [jo1 (CommonSeps__new_0)] (when (Long.= jexc 0l) (set! CommonSeps__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

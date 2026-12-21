@@ -27,7 +27,8 @@
 (defn Category__sset_NOT_ROOT [v]
   (do
     (ignore (Category__clinit))
-    (set! Category__sv_NOT_ROOT v)
+    (when (Long.= jexc 0l)
+      (set! Category__sv_NOT_ROOT v))
     v))
 (register Category__clinit (Fn [] Long) "Category__clinit")
 (defn Category__clinit []
@@ -292,7 +293,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (set! l_rootAbPath (jm_getRootFilePath_0 l_rootCategoryPropertiesInterface))
+              (let [jo1 (jm_getRootFilePath_0 l_rootCategoryPropertiesInterface)] (when (Long.= jexc 0l) (set! l_rootAbPath jo1)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -343,8 +344,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Category__m_addChildProperty_1__pO (Fn [Long Long] Long) "Category__m_addChildProperty_1__pO")
-(defn Category__m_addChildProperty_1__pO [this p_categoryPropertiesInterface]
+(register Category__m_addChildProperty_1__pO__xCategoryPropertiesInterface (Fn [Long Long] Long) "Category__m_addChildProperty_1__pO__xCategoryPropertiesInterface")
+(defn Category__m_addChildProperty_1__pO__xCategoryPropertiesInterface [this p_categoryPropertiesInterface]
   (let-do [l_categoryPropertiesInterface 0l jret 0l jx 0l]
     (set! l_categoryPropertiesInterface p_categoryPropertiesInterface)
     (ignore (jm_add_1__hO (Category__uget_typeVector this) (Category__uget_PROPERTIES this)))
@@ -354,18 +355,18 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_add_1__hO (Category__uget_childCategoryVector this) l_categoryPropertiesInterface))
+        (set! jret (jm_add_1__hO__xCategoryPropertiesInterface (Category__uget_childCategoryVector this) l_categoryPropertiesInterface))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Category__m_addChild_1__pO (Fn [Long Long] Long) "Category__m_addChild_1__pO")
-(defn Category__m_addChild_1__pO [this p_categoryInterface]
+(register Category__m_addChild_1__pO__xCategoryInterface (Fn [Long Long] Long) "Category__m_addChild_1__pO__xCategoryInterface")
+(defn Category__m_addChild_1__pO__xCategoryInterface [this p_categoryInterface]
   (let-do [l_categoryInterface 0l l_childCategoryHierarchyInterface 0l jret 0l jx 0l]
     (set! l_categoryInterface p_categoryInterface)
-    (ignore (jm_removeDuplicateChild_1__hO this l_categoryInterface))
+    (ignore (jm_removeDuplicateChild_1__hO__xCategoryInterface this l_categoryInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -401,7 +402,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setHierarchy_1__hO l_categoryInterface l_childCategoryHierarchyInterface))
+        (ignore (jm_setHierarchy_1__hO__xCategoryHierarchyInterface l_categoryInterface l_childCategoryHierarchyInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -415,7 +416,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_add_1__hO (Category__uget_childCategoryVector this) l_categoryInterface))
+        (set! jret (jm_add_1__hO__xCategoryInterface (Category__uget_childCategoryVector this) l_categoryInterface))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
@@ -432,9 +433,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Category__m_removeChild_1__pO (Fn [Long Long] Long) "Category__m_removeChild_1__pO")
-(defn Category__m_removeChild_1__pO [this p_categoryInterface]
-  (let-do [l_categoryInterface 0l l_removalVector 0l l_bool_return 0l l_size 0l l_index 0l jfirst_N73825 false l_anyType 0l l_currentCategoryInterface 0l jret 0l jx 0l]
+(register Category__m_removeChild_1__pO__xCategoryInterface (Fn [Long Long] Long) "Category__m_removeChild_1__pO__xCategoryInterface")
+(defn Category__m_removeChild_1__pO__xCategoryInterface [this p_categoryInterface]
+  (let-do [l_categoryInterface 0l l_removalVector 0l l_bool_return 0l l_size 0l l_index 0l jfirst_N75182 false l_anyType 0l l_currentCategoryInterface 0l jret 0l jx 0l]
     (set! l_categoryInterface p_categoryInterface)
     (set! l_removalVector (BasicArrayListD__new_0))
     (when (not (Long.= jexc 0l))
@@ -452,12 +453,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N73825 true)
+        (set! jfirst_N75182 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73825)
+            (when (not jfirst_N75182)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73825 false)
+            (set! jfirst_N75182 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -471,7 +472,7 @@
                       (set! l_currentCategoryInterface l_anyType)
                       (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getValue_0 (jm_getProperties_0 l_currentCategoryInterface)) (jm_getValue_0 (jm_getProperties_0 l_categoryInterface))) 0l)))
                         (do
-                          (ignore (jm_add_1__hO l_removalVector l_currentCategoryInterface))
+                          (ignore (jm_add_1__hO__xCategoryInterface l_removalVector l_currentCategoryInterface))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -483,7 +484,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_removal_1__hO this l_removalVector))
+        (ignore (jm_removal_1__hO__xBasicArrayList this l_removalVector))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -497,9 +498,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Category__m_removal_1__pO (Fn [Long Long] Long) "Category__m_removal_1__pO")
-(defn Category__m_removal_1__pO [this p_removalVector]
-  (let-do [l_removalVector 0l l_removalSize 0l l_index 0l jfirst_N74329 false l_anyType 0l l_objectIndex 0l jret 0l jx 0l]
+(register Category__m_removal_1__pO__xBasicArrayList (Fn [Long Long] Long) "Category__m_removal_1__pO__xBasicArrayList")
+(defn Category__m_removal_1__pO__xBasicArrayList [this p_removalVector]
+  (let-do [l_removalVector 0l l_removalSize 0l l_index 0l jfirst_N75686 false l_anyType 0l l_objectIndex 0l jret 0l jx 0l]
     (set! l_removalVector p_removalVector)
     (set! l_removalSize (jm_size_0 l_removalVector))
     (when (not (Long.= jexc 0l))
@@ -509,12 +510,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N74329 true)
+        (set! jfirst_N75686 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74329)
+            (when (not jfirst_N75686)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74329 false)
+            (set! jfirst_N75686 false)
             (when (not (jt (jb (Long.< l_index l_removalSize))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -524,7 +525,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_objectIndex (jm_indexOf_1__hO (Category__uget_childCategoryVector this) l_anyType))
+                (set! l_objectIndex (jm_indexOf_1__hO__xAny (Category__uget_childCategoryVector this) l_anyType))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -547,9 +548,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Category__m_removeDuplicateChild_1__pO (Fn [Long Long] Long) "Category__m_removeDuplicateChild_1__pO")
-(defn Category__m_removeDuplicateChild_1__pO [this p_categoryInterface]
-  (let-do [l_categoryInterface 0l l_removalVector 0l l_bool_return 0l l_size 0l l_index 0l jfirst_N74749 false l_anyType 0l l_categoryPropertiesInterface 0l l_existingCategoryInterface 0l jret 0l jx 0l]
+(register Category__m_removeDuplicateChild_1__pO__xCategoryInterface (Fn [Long Long] Long) "Category__m_removeDuplicateChild_1__pO__xCategoryInterface")
+(defn Category__m_removeDuplicateChild_1__pO__xCategoryInterface [this p_categoryInterface]
+  (let-do [l_categoryInterface 0l l_removalVector 0l l_bool_return 0l l_size 0l l_index 0l jfirst_N76106 false l_anyType 0l l_categoryPropertiesInterface 0l l_existingCategoryInterface 0l jret 0l jx 0l]
     (set! l_categoryInterface p_categoryInterface)
     (set! l_removalVector (BasicArrayListD__new_0))
     (when (not (Long.= jexc 0l))
@@ -567,12 +568,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N74749 true)
+        (set! jfirst_N76106 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74749)
+            (when (not jfirst_N76106)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74749 false)
+            (set! jfirst_N76106 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -586,7 +587,7 @@
                   (set! l_categoryPropertiesInterface l_anyType)
                   (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getValue_0 (jm_getProperties_0 l_categoryInterface)) (jm_getValue_0 l_categoryPropertiesInterface)) 0l)))
                     (do
-                      (ignore (jm_add_1__hO l_removalVector l_categoryPropertiesInterface))
+                      (ignore (jm_add_1__hO__xCategoryPropertiesInterface l_removalVector l_categoryPropertiesInterface))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
@@ -602,7 +603,7 @@
                     (when (Long.= jx 0l)
                       (when (jt (jb (Long.= (jm_compareTo_1__hS (jm_getValue_0 (jm_getProperties_0 l_categoryInterface)) (jm_getValue_0 l_categoryPropertiesInterface)) 0l)))
                         (do
-                          (ignore (jm_add_1__hO l_removalVector l_existingCategoryInterface))
+                          (ignore (jm_add_1__hO__xCategoryInterface l_removalVector l_existingCategoryInterface))
                           (when (not (Long.= jexc 0l))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -616,7 +617,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_removal_1__hO this l_removalVector))
+        (ignore (jm_removal_1__hO__xBasicArrayList this l_removalVector))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -663,8 +664,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Category__m_setProperties_1__pO (Fn [Long Long] Long) "Category__m_setProperties_1__pO")
-(defn Category__m_setProperties_1__pO [this p_categoryPropertiesInterface]
+(register Category__m_setProperties_1__pO__xCategoryPropertiesInterface (Fn [Long Long] Long) "Category__m_setProperties_1__pO__xCategoryPropertiesInterface")
+(defn Category__m_setProperties_1__pO__xCategoryPropertiesInterface [this p_categoryPropertiesInterface]
   (let-do [l_categoryPropertiesInterface 0l]
     (set! l_categoryPropertiesInterface p_categoryPropertiesInterface)
     (ignore (Category__uset_categoryPropertiesInterface this l_categoryPropertiesInterface))
@@ -679,15 +680,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Category__m_setHierarchy_1__pO (Fn [Long Long] Long) "Category__m_setHierarchy_1__pO")
-(defn Category__m_setHierarchy_1__pO [this p_categoryHierarchyInterface]
+(register Category__m_setHierarchy_1__pO__xCategoryHierarchyInterface (Fn [Long Long] Long) "Category__m_setHierarchy_1__pO__xCategoryHierarchyInterface")
+(defn Category__m_setHierarchy_1__pO__xCategoryHierarchyInterface [this p_categoryHierarchyInterface]
   (let-do [l_categoryHierarchyInterface 0l]
     (set! l_categoryHierarchyInterface p_categoryHierarchyInterface)
     (ignore (Category__uset_categoryHierarchyInterface this l_categoryHierarchyInterface))
     0l))
 (register Category__m_isValid_0 (Fn [Long] Long) "Category__m_isValid_0")
 (defn Category__m_isValid_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N75971 false l_anyType 0l l_categoryPropertiesInterface 0l l_categoryInterface 0l jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N77328 false l_anyType 0l l_categoryPropertiesInterface 0l l_categoryInterface 0l jret 0l jx 0l]
     (when (jt (jnot (jm_booleanValue_0 (jm_isValid_0 (Category__uget_categoryPropertiesInterface this)))))
       (do
         (set! jret 0l)
@@ -702,12 +703,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N75971 true)
+        (set! jfirst_N77328 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N75971)
+            (when (not jfirst_N77328)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N75971 false)
+            (set! jfirst_N77328 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -755,8 +756,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register Category__m_toValidationInfoNode_1__pO (Fn [Long Long] Long) "Category__m_toValidationInfoNode_1__pO")
-(defn Category__m_toValidationInfoNode_1__pO [this p_document]
+(register Category__m_toValidationInfoNode_1__pO__xDocument (Fn [Long Long] Long) "Category__m_toValidationInfoNode_1__pO__xDocument")
+(defn Category__m_toValidationInfoNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! jret 0l)

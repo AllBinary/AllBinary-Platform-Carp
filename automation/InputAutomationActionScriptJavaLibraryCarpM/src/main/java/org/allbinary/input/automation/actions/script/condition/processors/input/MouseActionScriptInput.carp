@@ -27,7 +27,8 @@
 (defn MouseActionScriptInput__sset_NAME [v]
   (do
     (ignore (MouseActionScriptInput__clinit))
-    (set! MouseActionScriptInput__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! MouseActionScriptInput__sv_NAME v))
     v))
 (register MouseActionScriptInput__clinit (Fn [] Long) "MouseActionScriptInput__clinit")
 (defn MouseActionScriptInput__clinit []
@@ -59,7 +60,7 @@
     jret))
 (register MouseActionScriptInput__init_1 (Fn [Long Long] Long) "MouseActionScriptInput__init_1")
 (defn MouseActionScriptInput__init_1 [this p_node]
-  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N70923 false l_childNode 0l l_buttons 0l l_mouseXNode 0l l_mouseXString 0l l_mouseXInteger 0l l_mouseYNode 0l l_mouseYString 0l l_mouseYInteger 0l l_newPoint 0l jret 0l jx 0l]
+  (let-do [l_node 0l l_actionNode 0l l_nodeList 0l l_index 0l jfirst_N72235 false l_childNode 0l l_buttons 0l l_mouseXNode 0l l_mouseXString 0l l_mouseXInteger 0l l_mouseYNode 0l l_mouseYString 0l l_mouseYInteger 0l l_newPoint 0l jret 0l jx 0l]
     (set! l_node p_node)
     (ignore (BasicProfileActionScriptInput__init_2 this (MouseActionScriptInput__uget_NAME this) l_node))
     (when (not (Long.= jexc 0l))
@@ -99,13 +100,13 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N70923 true)
+              (set! jfirst_N72235 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N70923)
+                  (when (not jfirst_N72235)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N70923 false)
-                  (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+                  (set! jfirst_N72235 false)
+                  (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
@@ -115,7 +116,7 @@
                   (when (Long.= jx 0l)
                     (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getNodeName_0 l_childNode) (MouseActionScriptInputData__sget_BUTTONS)) 0l)))
                       (do
-                        (set! l_buttons (DomNodeHelper__s_getTextNodeValue_1__hO l_childNode))
+                        (set! l_buttons (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_childNode))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))
                         (when (Long.= jx 0l)
@@ -130,7 +131,7 @@
                             (set! jx 2l))
                           (when (Long.= jx 0l)
                             (do
-                              (set! l_mouseXString (DomNodeHelper__s_getTextNodeValue_1__hO l_mouseXNode))
+                              (set! l_mouseXString (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_mouseXNode))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
@@ -145,7 +146,7 @@
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
                             (do
-                              (set! l_mouseYString (DomNodeHelper__s_getTextNodeValue_1__hO l_mouseYNode))
+                              (set! l_mouseYString (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_mouseYNode))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
@@ -160,7 +161,7 @@
                                 (set! jx 2l))))
                           (when (Long.= jx 0l)
                             (do
-                              (ignore (jm_setPoint_1__hO this l_newPoint))
+                              (ignore (jm_setPoint_1__hO__xPoint this l_newPoint))
                               (when (not (Long.= jexc 0l))
                                 (set! jx 2l)))))
                         (do
@@ -262,8 +263,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register MouseActionScriptInput__m_setPoint_1__pO (Fn [Long Long] Long) "MouseActionScriptInput__m_setPoint_1__pO")
-(defn MouseActionScriptInput__m_setPoint_1__pO [this p_point]
+(register MouseActionScriptInput__m_setPoint_1__pO__xPoint (Fn [Long Long] Long) "MouseActionScriptInput__m_setPoint_1__pO__xPoint")
+(defn MouseActionScriptInput__m_setPoint_1__pO__xPoint [this p_point]
   (let-do [l_point 0l]
     (set! l_point p_point)
     (ignore (MouseActionScriptInput__uset_point this l_point))
@@ -338,11 +339,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MouseActionScriptInput__m_toXmlNode_1__pO (Fn [Long Long] Long) "MouseActionScriptInput__m_toXmlNode_1__pO")
-(defn MouseActionScriptInput__m_toXmlNode_1__pO [this p_document]
+(register MouseActionScriptInput__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "MouseActionScriptInput__m_toXmlNode_1__pO__xDocument")
+(defn MouseActionScriptInput__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_node 0l l_mouseNode 0l l_hashMap 0l jret 0l jx 0l]
     (set! l_document p_document)
-    (set! l_node (BasicProfileActionScriptInput__m_toXmlNode_1__hO this l_document))
+    (set! l_node (BasicProfileActionScriptInput__m_toXmlNode_1__hO__xDocument this l_document))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -356,7 +357,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_node l_mouseNode))
+        (ignore (jm_appendChild_1__hO__xNode l_node l_mouseNode))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -384,7 +385,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hU l_mouseNode (ModDomHelper__s_createNodeWithValueNodes_3__hOSO l_document (MouseActionScriptInputData__sget_MOVE) l_hashMap)))
+        (ignore (jm_appendChild_1__hU l_mouseNode (ModDomHelper__s_createNodeWithValueNodes_3__hOSO__xDocument_String_HashMap l_document (MouseActionScriptInputData__sget_MOVE) l_hashMap)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -398,8 +399,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MouseActionScriptInput__m_process_1__pO (Fn [Long Long] Long) "MouseActionScriptInput__m_process_1__pO")
-(defn MouseActionScriptInput__m_process_1__pO [this p_frame]
+(register MouseActionScriptInput__m_process_1__pO__xLong (Fn [Long Long] Long) "MouseActionScriptInput__m_process_1__pO__xLong")
+(defn MouseActionScriptInput__m_process_1__pO__xLong [this p_frame]
   (let-do [l_frame 0l jret 0l jx 0l]
     (set! l_frame p_frame)
     (ignore (MouseInputAutomationProcessor__s_process_1__hO this))

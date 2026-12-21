@@ -27,7 +27,8 @@
 (defn PaymentEntityFactory__sset_instance [v]
   (do
     (ignore (PaymentEntityFactory__clinit))
-    (set! PaymentEntityFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PaymentEntityFactory__sv_instance v))
     v))
 (register PaymentEntityFactory__clinit (Fn [] Long) "PaymentEntityFactory__clinit")
 (defn PaymentEntityFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PaymentEntityFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PaymentEntityFactory__sv_instance (PaymentEntityFactory__new_0))
+        (let [jo1 (PaymentEntityFactory__new_0)] (when (Long.= jexc 0l) (set! PaymentEntityFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

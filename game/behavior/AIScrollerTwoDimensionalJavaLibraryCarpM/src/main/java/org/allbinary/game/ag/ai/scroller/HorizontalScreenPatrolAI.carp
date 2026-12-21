@@ -27,7 +27,8 @@
 (defn HorizontalScreenPatrolAI__sset_SOUND [v]
   (do
     (ignore (HorizontalScreenPatrolAI__clinit))
-    (set! HorizontalScreenPatrolAI__sv_SOUND v)
+    (when (Long.= jexc 0l)
+      (set! HorizontalScreenPatrolAI__sv_SOUND v))
     v))
 (register HorizontalScreenPatrolAI__clinit (Fn [] Long) "HorizontalScreenPatrolAI__clinit")
 (defn HorizontalScreenPatrolAI__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HorizontalScreenPatrolAI__sinit 1l)
         (ignore (BasicAI__clinit))
-        (set! HorizontalScreenPatrolAI__sv_SOUND (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 433l))
+        (let [jo1 (jm_getAt_1__hI (SmallIntegerSingletonFactory__s_getInstance_0) 433l)] (when (Long.= jexc 0l) (set! HorizontalScreenPatrolAI__sv_SOUND jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -146,8 +147,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register HorizontalScreenPatrolAI__m_processAI_1__pO (Fn [Long Long] Long) "HorizontalScreenPatrolAI__m_processAI_1__pO")
-(defn HorizontalScreenPatrolAI__m_processAI_1__pO [this p_allBinaryLayerManager]
+(register HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager (Fn [Long Long] Long) "HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager")
+(defn HorizontalScreenPatrolAI__m_processAI_1__pO__xAllBinaryLayerManager [this p_allBinaryLayerManager]
   (let-do [l_allBinaryLayerManager 0l l_layerInterface 0l l_currentOwnerLayerX 0l l_y 0l l_gameLayerManager 0l l_FIRE 0l jret 0l jx 0l]
     (set! l_allBinaryLayerManager p_allBinaryLayerManager)
     (ignore (BasicAI__m_processKeyAI_1__hI this (HorizontalScreenPatrolAI__uget_keyDirection this)))
@@ -219,7 +220,7 @@
                 (when (Long.= jx 0l)
                   (do
                     (when (jt (jb (Long.> l_FIRE (HorizontalScreenPatrolAI__uget_MAX_FIRE this))))
-                      (set! l_FIRE (HorizontalScreenPatrolAI__uget_MAX_FIRE this)))
+                      (let [jo1 (HorizontalScreenPatrolAI__uget_MAX_FIRE this)] (when (Long.= jexc 0l) (set! l_FIRE jo1))))
                     (when (jt (jb (Long.> (HorizontalScreenPatrolAI__uget_firedIndex this) l_FIRE)))
                       (do
                         (ignore (HorizontalScreenPatrolAI__uset_firedIndex this 0l))

@@ -26,7 +26,8 @@
 (defn AdvancedRTSGameLayerPositionFinder__sset_instance [v]
   (do
     (ignore (AdvancedRTSGameLayerPositionFinder__clinit))
-    (set! AdvancedRTSGameLayerPositionFinder__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! AdvancedRTSGameLayerPositionFinder__sv_instance v))
     v))
 (register AdvancedRTSGameLayerPositionFinder__clinit (Fn [] Long) "AdvancedRTSGameLayerPositionFinder__clinit")
 (defn AdvancedRTSGameLayerPositionFinder__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! AdvancedRTSGameLayerPositionFinder__sinit 1l)
         (ignore (Object__clinit))
-        (set! AdvancedRTSGameLayerPositionFinder__sv_instance (AdvancedRTSGameLayerPositionFinder__new_0))
+        (let [jo1 (AdvancedRTSGameLayerPositionFinder__new_0)] (when (Long.= jexc 0l) (set! AdvancedRTSGameLayerPositionFinder__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,11 +87,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO (Fn [Long Long] Long) "AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO")
-(defn AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO [this p_geographicMapCellPosition]
+(register AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO__xGeographicMapCellPosition (Fn [Long Long] Long) "AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO__xGeographicMapCellPosition")
+(defn AdvancedRTSGameLayerPositionFinder__m_getLayerInterface_1__pO__xGeographicMapCellPosition [this p_geographicMapCellPosition]
   (let-do [l_geographicMapCellPosition 0l l_layerInterface 0l jret 0l jx 0l]
     (set! l_geographicMapCellPosition p_geographicMapCellPosition)
-    (set! l_layerInterface (jm_getLayerInterface_1__hO (DropCellPositionHistory__s_getInstance_0) l_geographicMapCellPosition))
+    (set! l_layerInterface (jm_getLayerInterface_1__hO__xGeographicMapCellPosition (DropCellPositionHistory__s_getInstance_0) l_geographicMapCellPosition))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -98,7 +99,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_layerInterface (AllBinaryLayer__sget_NULL_ALLBINARY_LAYER))))
         (do
-          (set! l_layerInterface (jm_getLayerInterface_1__hO (WaypointCellPositionHistory__s_getInstance_0) l_geographicMapCellPosition))
+          (let [jo1 (jm_getLayerInterface_1__hO__xGeographicMapCellPosition (WaypointCellPositionHistory__s_getInstance_0) l_geographicMapCellPosition)] (when (Long.= jexc 0l) (set! l_layerInterface jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

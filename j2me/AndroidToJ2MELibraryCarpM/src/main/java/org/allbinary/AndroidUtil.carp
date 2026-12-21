@@ -26,7 +26,8 @@
 (defn AndroidUtil__sset_NULL_ACTIVITY [v]
   (do
     (ignore (AndroidUtil__clinit))
-    (set! AndroidUtil__sv_NULL_ACTIVITY v)
+    (when (Long.= jexc 0l)
+      (set! AndroidUtil__sv_NULL_ACTIVITY v))
     v))
 (def AndroidUtil__sv_version 0l)
 (register AndroidUtil__sget_version (Fn [] Long) "AndroidUtil__sget_version")
@@ -38,7 +39,8 @@
 (defn AndroidUtil__sset_version [v]
   (do
     (ignore (AndroidUtil__clinit))
-    (set! AndroidUtil__sv_version v)
+    (when (Long.= jexc 0l)
+      (set! AndroidUtil__sv_version v))
     v))
 (register AndroidUtil__clinit (Fn [] Long) "AndroidUtil__clinit")
 (defn AndroidUtil__clinit []
@@ -51,8 +53,8 @@
       (do
         (set! AndroidUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! AndroidUtil__sv_NULL_ACTIVITY (Activity__new_0))
-        (set! AndroidUtil__sv_version (Integer__s_parseInt_1__hU (jgetf_SDK (Build__sget_VERSION))))
+        (let [jo1 (Activity__new_0)] (when (Long.= jexc 0l) (set! AndroidUtil__sv_NULL_ACTIVITY jo1)))
+        (let [jo2 (Integer__s_parseInt_1__hU (jgetf_SDK (Build__sget_VERSION)))] (when (Long.= jexc 0l) (set! AndroidUtil__sv_version jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

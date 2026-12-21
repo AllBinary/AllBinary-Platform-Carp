@@ -27,7 +27,8 @@
 (defn LevelLayersFinder__sset_instance [v]
   (do
     (ignore (LevelLayersFinder__clinit))
-    (set! LevelLayersFinder__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LevelLayersFinder__sv_instance v))
     v))
 (register LevelLayersFinder__clinit (Fn [] Long) "LevelLayersFinder__clinit")
 (defn LevelLayersFinder__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! LevelLayersFinder__sinit 1l)
         (ignore (Object__clinit))
-        (set! LevelLayersFinder__sv_instance (LevelLayersFinder__new_0))
+        (let [jo1 (LevelLayersFinder__new_0)] (when (Long.= jexc 0l) (set! LevelLayersFinder__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register LevelLayersFinder__m_get_1__pO (Fn [Long Long] Long) "LevelLayersFinder__m_get_1__pO")
-(defn LevelLayersFinder__m_get_1__pO [this p_hashtable]
+(register LevelLayersFinder__m_get_1__pO__xABHashtable (Fn [Long Long] Long) "LevelLayersFinder__m_get_1__pO__xABHashtable")
+(defn LevelLayersFinder__m_get_1__pO__xABHashtable [this p_hashtable]
   (let-do [l_hashtable 0l l_smallIntegerSingletonFactory 0l l_list 0l l_enumeration 0l l_layerHashtableCanBeNull 0l l_integerCanBeNull 0l l_cachedIntegerCanBeNull 0l jret 0l jx 0l]
     (set! l_hashtable p_hashtable)
     (set! l_smallIntegerSingletonFactory (SmallIntegerSingletonFactory__s_getInstance_0))
@@ -124,25 +125,25 @@
         (set! l_layerHashtableCanBeNull 0l)
         (set! l_integerCanBeNull 0l)
         (set! l_cachedIntegerCanBeNull 0l)
-        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (LevelLayersFinder__uget_enumerationUtil this) l_enumeration)))
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO__xEnumeration (LevelLayersFinder__uget_enumerationUtil this) l_enumeration)) (Long.= jexc 0l))
           (do
-            (set! l_layerHashtableCanBeNull (jm_get_1__hO l_hashtable (jm_nextElement_1__hO (LevelLayersFinder__uget_enumerationUtil this) l_enumeration)))
+            (let [jo1 (jm_get_1__hO__xAny l_hashtable (jm_nextElement_1__hO__xEnumeration (LevelLayersFinder__uget_enumerationUtil this) l_enumeration))] (when (Long.= jexc 0l) (set! l_layerHashtableCanBeNull jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_integerCanBeNull (jm_get_1__hO l_layerHashtableCanBeNull (Layer__sget_ID)))
+                (let [jo2 (jm_get_1__hO__xAny l_layerHashtableCanBeNull (Layer__sget_ID))] (when (Long.= jexc 0l) (set! l_integerCanBeNull jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_cachedIntegerCanBeNull (jm_getAt_1__hI l_smallIntegerSingletonFactory (jm_intValue_0 l_integerCanBeNull)))
+                (let [jo3 (jm_getAt_1__hI l_smallIntegerSingletonFactory (jm_intValue_0 l_integerCanBeNull))] (when (Long.= jexc 0l) (set! l_cachedIntegerCanBeNull jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
-              (when (jt (jnot (jm_contains_1__hO l_list l_cachedIntegerCanBeNull)))
+              (when (jt (jnot (jm_contains_1__hO__xInteger l_list l_cachedIntegerCanBeNull)))
                 (do
-                  (ignore (jm_add_1__hO l_list l_cachedIntegerCanBeNull))
+                  (ignore (jm_add_1__hO__xInteger l_list l_cachedIntegerCanBeNull))
                   (when (not (Long.= jexc 0l))
                     (set! jx 2l)))))))
         (when (Long.= jx 2l) (set! jx 0l))

@@ -13,7 +13,8 @@
 (defn BasicArrayList__sset_SIZE [v]
   (do
     (ignore (BasicArrayList__clinit))
-    (set! BasicArrayList__sv_SIZE v)
+    (when (Long.= jexc 0l)
+      (set! BasicArrayList__sv_SIZE v))
     v))
 (register BasicArrayList__clinit (Fn [] Long) "BasicArrayList__clinit")
 (defn BasicArrayList__clinit []
@@ -81,8 +82,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_addAt_2__pIO (Fn [Long Long Long] Long) "BasicArrayList__m_addAt_2__pIO")
-(defn BasicArrayList__m_addAt_2__pIO [this p_index p_element]
+(register BasicArrayList__m_addAt_2__pIO__xint_Any (Fn [Long Long Long] Long) "BasicArrayList__m_addAt_2__pIO__xint_Any")
+(defn BasicArrayList__m_addAt_2__pIO__xint_Any [this p_index p_element]
   (let-do [l_index 0l l_element 0l l_stringBuffer 0l jret 0l jx 0l]
     (set! l_index p_index)
     (set! l_element p_element)
@@ -155,8 +156,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_add_1__pO (Fn [Long Long] Long) "BasicArrayList__m_add_1__pO")
-(defn BasicArrayList__m_add_1__pO [this p_anyType]
+(register BasicArrayList__m_add_1__pO__xAny (Fn [Long Long] Long) "BasicArrayList__m_add_1__pO__xAny")
+(defn BasicArrayList__m_add_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (ignore (jm_ensureCapacity_1__hI this (ji (Long.+ (BasicArrayList__uget_currentIndex this) 1l))))
@@ -259,8 +260,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_remove_1__pO (Fn [Long Long] Long) "BasicArrayList__m_remove_1__pO")
-(defn BasicArrayList__m_remove_1__pO [this p_anyType]
+(register BasicArrayList__m_remove_1__pO__xAny (Fn [Long Long] Long) "BasicArrayList__m_remove_1__pO__xAny")
+(defn BasicArrayList__m_remove_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l l_index 0l jfirst_N69308 false l_numMoved 0l jfirst_N68906 false jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (if (jt (jb (Long.= l_anyType 0l)))
@@ -341,8 +342,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_removeAll2_1__pO (Fn [Long Long] Long) "BasicArrayList__m_removeAll2_1__pO")
-(defn BasicArrayList__m_removeAll2_1__pO [this p_list]
+(register BasicArrayList__m_removeAll2_1__pO__xBasicArrayList (Fn [Long Long] Long) "BasicArrayList__m_removeAll2_1__pO__xBasicArrayList")
+(defn BasicArrayList__m_removeAll2_1__pO__xBasicArrayList [this p_list]
   (let-do [l_list 0l l_result 0l l_size 0l l_index 0l jfirst_N69795 false jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_result 1l)
@@ -380,11 +381,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_addAll2_1__pO (Fn [Long Long] Long) "BasicArrayList__m_addAll2_1__pO")
-(defn BasicArrayList__m_addAll2_1__pO [this p_list]
+(register BasicArrayList__m_addAll2_1__pO__xBasicArrayList (Fn [Long Long] Long) "BasicArrayList__m_addAll2_1__pO__xBasicArrayList")
+(defn BasicArrayList__m_addAll2_1__pO__xBasicArrayList [this p_list]
   (let-do [l_list 0l l_listSize 0l l_index 0l jfirst_N70110 false jret 0l jx 0l]
     (set! l_list p_list)
-    (ignore (jm_ensureCapacity_1__hU this (ji (Long.+ (BasicArrayList__uget_currentIndex this) (jgetf_currentIndex l_list)))))
+    (ignore (jm_ensureCapacity_1__hI this (ji (Long.+ (BasicArrayList__uget_currentIndex this) (jgetf_currentIndex l_list)))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -420,8 +421,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_addAllList_1__pO (Fn [Long Long] Long) "BasicArrayList__m_addAllList_1__pO")
-(defn BasicArrayList__m_addAllList_1__pO [this p_list]
+(register BasicArrayList__m_addAllList_1__pO__xBasicArrayList (Fn [Long Long] Long) "BasicArrayList__m_addAllList_1__pO__xBasicArrayList")
+(defn BasicArrayList__m_addAllList_1__pO__xBasicArrayList [this p_list]
   (let-do [l_list 0l l_newObjectArray 0l jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_newObjectArray (jm_toArray_0 l_list))
@@ -431,15 +432,15 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_addAll_1__hA this l_newObjectArray))
+        (set! jret (jm_addAll_1__hA__xAnyA this l_newObjectArray))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_addAll_1__pA (Fn [Long Long] Long) "BasicArrayList__m_addAll_1__pA")
-(defn BasicArrayList__m_addAll_1__pA [this p_newObjectArray]
+(register BasicArrayList__m_addAll_1__pA__xAnyA (Fn [Long Long] Long) "BasicArrayList__m_addAll_1__pA__xAnyA")
+(defn BasicArrayList__m_addAll_1__pA__xAnyA [this p_newObjectArray]
   (let-do [l_newObjectArray 0l l_numSize 0l jret 0l jx 0l]
     (set! l_newObjectArray p_newObjectArray)
     (set! l_numSize (jr_alen l_newObjectArray))
@@ -501,8 +502,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_indexOf_1__pO (Fn [Long Long] Long) "BasicArrayList__m_indexOf_1__pO")
-(defn BasicArrayList__m_indexOf_1__pO [this p_anyType]
+(register BasicArrayList__m_indexOf_1__pO__xAny (Fn [Long Long] Long) "BasicArrayList__m_indexOf_1__pO__xAny")
+(defn BasicArrayList__m_indexOf_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l l_i 0l jfirst_N71421 false jfirst_N71272 false jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (if (jt (jb (Long.= l_anyType 0l)))
@@ -557,8 +558,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_lastIndexOf_1__pO (Fn [Long Long] Long) "BasicArrayList__m_lastIndexOf_1__pO")
-(defn BasicArrayList__m_lastIndexOf_1__pO [this p_anyType]
+(register BasicArrayList__m_lastIndexOf_1__pO__xAny (Fn [Long Long] Long) "BasicArrayList__m_lastIndexOf_1__pO__xAny")
+(defn BasicArrayList__m_lastIndexOf_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l l_i 0l jfirst_N71814 false jfirst_N71656 false jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (if (jt (jb (Long.= l_anyType 0l)))
@@ -668,8 +669,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_set_2__pIO (Fn [Long Long Long] Long) "BasicArrayList__m_set_2__pIO")
-(defn BasicArrayList__m_set_2__pIO [this p_index p_element]
+(register BasicArrayList__m_set_2__pIO__xint_Any (Fn [Long Long Long] Long) "BasicArrayList__m_set_2__pIO__xint_Any")
+(defn BasicArrayList__m_set_2__pIO__xint_Any [this p_index p_element]
   (let-do [l_index 0l l_element 0l l_stringBuffer 0l l_oldValue 0l jret 0l jx 0l]
     (set! l_index p_index)
     (set! l_element p_element)
@@ -786,11 +787,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_contains_1__pO (Fn [Long Long] Long) "BasicArrayList__m_contains_1__pO")
-(defn BasicArrayList__m_contains_1__pO [this p_anyType]
+(register BasicArrayList__m_contains_1__pO__xAny (Fn [Long Long] Long) "BasicArrayList__m_contains_1__pO__xAny")
+(defn BasicArrayList__m_contains_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
-    (set! jret (jb (not (Long.< (jm_indexOf_1__hO this l_anyType) 0l))))
+    (set! jret (jb (not (Long.< (jm_indexOf_1__hO__xAny this l_anyType) 0l))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -807,8 +808,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BasicArrayList__m_toArrayType_1__pA (Fn [Long Long] Long) "BasicArrayList__m_toArrayType_1__pA")
-(defn BasicArrayList__m_toArrayType_1__pA [this p_objectArray]
+(register BasicArrayList__m_toArrayType_1__pA__xAnyA (Fn [Long Long] Long) "BasicArrayList__m_toArrayType_1__pA__xAnyA")
+(defn BasicArrayList__m_toArrayType_1__pA__xAnyA [this p_objectArray]
   (let-do [l_objectArray 0l jret 0l jx 0l]
     (set! l_objectArray p_objectArray)
     (when (jt (jb (Long.< (jr_alen l_objectArray) (BasicArrayList__uget_currentIndex this))))
@@ -868,12 +869,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_anyType (jr_aget (BasicArrayList__uget_objectArray this) l_index))
+                (let [jo1 (jr_aget (BasicArrayList__uget_objectArray this) l_index)] (when (Long.= jexc 0l) (set! l_anyType jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_add_1__hO l_list l_anyType))
+                (ignore (jm_add_1__hO__xAny l_list l_anyType))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

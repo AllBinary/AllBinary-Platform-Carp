@@ -36,7 +36,7 @@
   0l)
 (register StoreFrontUsersStatistics__init_1 (Fn [Long Long] Long) "StoreFrontUsersStatistics__init_1")
 (defn StoreFrontUsersStatistics__init_1 [this p_storeFrontInterface]
-  (let-do [l_storeFrontInterface 0l l_userEntityInterface 0l l_userVector 0l l_size 0l l_index 0l jfirst_N70029 false l_userInterface 0l l_nextUserRole 0l l_currentNumberOfUsersForRole 0l jret 0l jx 0l]
+  (let-do [l_storeFrontInterface 0l l_userEntityInterface 0l l_userVector 0l l_size 0l l_index 0l jfirst_N70145 false l_userInterface 0l l_nextUserRole 0l l_currentNumberOfUsersForRole 0l jret 0l jx 0l]
     (set! l_storeFrontInterface p_storeFrontInterface)
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -82,12 +82,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70029 true)
+        (set! jfirst_N70145 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70029)
+            (when (not jfirst_N70145)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70029 false)
+            (set! jfirst_N70145 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -102,12 +102,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_currentNumberOfUsersForRole (jm_getNewTotal_1__hO this l_nextUserRole))
+                (set! l_currentNumberOfUsersForRole (jm_getNewTotal_1__hO__xUserRole this l_nextUserRole))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_put_2__hOO (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_nextUserRole l_currentNumberOfUsersForRole))
+                (ignore (jm_put_2__hOO__xUserRole_Long (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_nextUserRole l_currentNumberOfUsersForRole))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -135,11 +135,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register StoreFrontUsersStatistics__m_getNewTotal_1__pO (Fn [Long Long] Long) "StoreFrontUsersStatistics__m_getNewTotal_1__pO")
-(defn StoreFrontUsersStatistics__m_getNewTotal_1__pO [this p_userRole]
+(register StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole (Fn [Long Long] Long) "StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole")
+(defn StoreFrontUsersStatistics__m_getNewTotal_1__pO__xUserRole [this p_userRole]
   (let-do [l_userRole 0l l_numberOfUsersForRoleLong 0l jret 0l jx 0l]
     (set! l_userRole p_userRole)
-    (set! l_numberOfUsersForRoleLong (jm_get_1__hO (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_userRole))
+    (set! l_numberOfUsersForRoleLong (jm_get_1__hO__xUserRole (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_userRole))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -147,7 +147,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (Long.= l_numberOfUsersForRoleLong 0l)))
         (do
-          (set! l_numberOfUsersForRoleLong (Long__new_1 0l))
+          (let [jo1 (Long__new_1 0l)] (when (Long.= jexc 0l) (set! l_numberOfUsersForRoleLong jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -191,7 +191,7 @@
     jret))
 (register StoreFrontUsersStatistics__m_toHashMap_0 (Fn [Long] Long) "StoreFrontUsersStatistics__m_toHashMap_0")
 (defn StoreFrontUsersStatistics__m_toHashMap_0 [this]
-  (let-do [l_hashMap 0l l_setOfUserRoles 0l l_nextUserRole 0l l_userRoleArray 0l l_size 0l l_index 0l jfirst_N71049 false l_totalForRole 0l jret 0l jx 0l]
+  (let-do [l_hashMap 0l l_setOfUserRoles 0l l_nextUserRole 0l l_userRoleArray 0l l_size 0l l_index 0l jfirst_N71165 false l_totalForRole 0l jret 0l jx 0l]
     (set! l_hashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
     (when (not (Long.= jexc 0l))
       (do
@@ -223,22 +223,22 @@
       (do
         (set! l_size (jr_alen l_userRoleArray))
         (set! l_index 0l)
-        (set! jfirst_N71049 true)
+        (set! jfirst_N71165 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71049)
+            (when (not jfirst_N71165)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71049 false)
+            (set! jfirst_N71165 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextUserRole (jr_aget l_userRoleArray l_index))
+                (let [jo1 (jr_aget l_userRoleArray l_index)] (when (Long.= jexc 0l) (set! l_nextUserRole jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_totalForRole (jm_get_1__hO (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_nextUserRole))
+                (set! l_totalForRole (jm_get_1__hO__xUserRole (StoreFrontUsersStatistics__uget_totalUsersByRoleHashMap this) l_nextUserRole))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

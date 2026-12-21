@@ -27,7 +27,8 @@
 (defn ImageThreadPool__sset_instance [v]
   (do
     (ignore (ImageThreadPool__clinit))
-    (set! ImageThreadPool__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImageThreadPool__sv_instance v))
     v))
 (register ImageThreadPool__clinit (Fn [] Long) "ImageThreadPool__clinit")
 (defn ImageThreadPool__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImageThreadPool__sinit 1l)
         (ignore (ThreadPool__clinit))
-        (set! ImageThreadPool__sv_instance (ImageThreadPool__new_3 (jr_str "ImageLoader") 1l (ThreadPool__sget_NORMAL_PRIORITY)))
+        (let [jo1 (ImageThreadPool__new_3 (jr_str "ImageLoader") 1l (ThreadPool__sget_NORMAL_PRIORITY))] (when (Long.= jexc 0l) (set! ImageThreadPool__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -100,11 +101,11 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImageThreadPool__m_runTask_1__pO (Fn [Long Long] Long) "ImageThreadPool__m_runTask_1__pO")
-(defn ImageThreadPool__m_runTask_1__pO [this p_task]
+(register ImageThreadPool__m_runTask_1__pO__xRunnable (Fn [Long Long] Long) "ImageThreadPool__m_runTask_1__pO__xRunnable")
+(defn ImageThreadPool__m_runTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l jret 0l jx 0l]
     (set! l_task p_task)
-    (ignore (ThreadPool__m_runTask_1__hO this l_task))
+    (ignore (ThreadPool__m_runTask_1__hO__xRunnable this l_task))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -114,13 +115,13 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageThreadPool__m_startTask_1__pO (Fn [Long Long] Long) "ImageThreadPool__m_startTask_1__pO")
-(defn ImageThreadPool__m_startTask_1__pO [this p_task]
+(register ImageThreadPool__m_startTask_1__pO__xRunnable (Fn [Long Long] Long) "ImageThreadPool__m_startTask_1__pO__xRunnable")
+(defn ImageThreadPool__m_startTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l]
     (set! l_task p_task)
     0l))
-(register ImageThreadPool__m_completedTask_1__pO (Fn [Long Long] Long) "ImageThreadPool__m_completedTask_1__pO")
-(defn ImageThreadPool__m_completedTask_1__pO [this p_task]
+(register ImageThreadPool__m_completedTask_1__pO__xRunnable (Fn [Long Long] Long) "ImageThreadPool__m_completedTask_1__pO__xRunnable")
+(defn ImageThreadPool__m_completedTask_1__pO__xRunnable [this p_task]
   (let-do [l_task 0l]
     (set! l_task p_task)
     0l))

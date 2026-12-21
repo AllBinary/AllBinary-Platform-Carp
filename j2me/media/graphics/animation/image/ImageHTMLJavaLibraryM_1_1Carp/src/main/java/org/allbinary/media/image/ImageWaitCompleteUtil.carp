@@ -87,8 +87,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImageWaitCompleteUtil__m_waitForImage_2__pOS (Fn [Long Long Long] Long) "ImageWaitCompleteUtil__m_waitForImage_2__pOS")
-(defn ImageWaitCompleteUtil__m_waitForImage_2__pOS [this p_image p_name]
+(register ImageWaitCompleteUtil__m_waitForImage_2__pOS__xImage_String (Fn [Long Long Long] Long) "ImageWaitCompleteUtil__m_waitForImage_2__pOS__xImage_String")
+(defn ImageWaitCompleteUtil__m_waitForImage_2__pOS__xImage_String [this p_image p_name]
   (let-do [l_image 0l l_name 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_name p_name)
@@ -125,8 +125,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImageWaitCompleteUtil__m_waitForATime_3__pOSO (Fn [Long Long Long Long] Long) "ImageWaitCompleteUtil__m_waitForATime_3__pOSO")
-(defn ImageWaitCompleteUtil__m_waitForATime_3__pOSO [this p_image p_name p_timeDelayHelper]
+(register ImageWaitCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper (Fn [Long Long Long Long] Long) "ImageWaitCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper")
+(defn ImageWaitCompleteUtil__m_waitForATime_3__pOSO__xImage_String_TimeDelayHelper [this p_image p_name p_timeDelayHelper]
   (let-do [l_image 0l l_name 0l l_timeDelayHelper 0l l_playnImage 0l l_playnCoreImage 0l jret 0l jx 0l]
     (set! l_image p_image)
     (set! l_name p_name)
@@ -139,7 +139,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (while (and (Long.= jx 0l) (jt (jb (or (jt (jnot (jm_isReady_0 l_playnCoreImage))) (jt (jb (not (Long.> (jladd (jm_width_0 l_playnCoreImage) (jm_height_0 l_playnCoreImage)) 0l))))))))
+        (while (and (Long.= jx 0l) (jt (jb (or (jt (jnot (jm_isReady_0 l_playnCoreImage))) (jt (jb (not (Long.> (jnadd (jm_width_0 l_playnCoreImage) (jm_height_0 l_playnCoreImage)) 0l))))))) (Long.= jexc 0l))
           (when (jt (jm_isTimeTNT_0 l_timeDelayHelper))
             (do
               (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "waitFor: Timeout Waiting or GameHtmlHasLoadedResourcesProcessor does not have this Image: ") l_name))))
@@ -165,7 +165,7 @@
     jret))
 (register ImageWaitCompleteUtil__m_waitForAll_0 (Fn [Long] Long) "ImageWaitCompleteUtil__m_waitForAll_0")
 (defn ImageWaitCompleteUtil__m_waitForAll_0 [this]
-  (let-do [l_hashtable 0l l_objectArray 0l l_size 0l l_index 0l jfirst_N73918 false jret 0l jx 0l]
+  (let-do [l_hashtable 0l l_objectArray 0l l_size 0l l_index 0l jfirst_N74029 false jret 0l jx 0l]
     (ignore (jm_setStartTimeTNT_0 (ImageWaitCompleteUtil__uget_allTimeDelayHelper this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -180,7 +180,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_objectArray (jm_getKeysAsArray_1__hO (HashtableUtil__s_getInstance_0) l_hashtable))
+        (set! l_objectArray (jm_getKeysAsArray_1__hO__xABHashtable (HashtableUtil__s_getInstance_0) l_hashtable))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -196,17 +196,17 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N73918 true)
+        (set! jfirst_N74029 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73918)
+            (when (not jfirst_N74029)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73918 false)
+            (set! jfirst_N74029 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_waitForATime_3__hOOO this (jm_get_1__hO l_hashtable (jr_aget l_objectArray l_index)) (jr_aget l_objectArray l_index) (ImageWaitCompleteUtil__uget_allTimeDelayHelper this)))
+                (ignore (jm_waitForATime_3__hOSO this (jm_get_1__hO l_hashtable (jr_aget l_objectArray l_index)) (jr_aget l_objectArray l_index) (ImageWaitCompleteUtil__uget_allTimeDelayHelper this)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))

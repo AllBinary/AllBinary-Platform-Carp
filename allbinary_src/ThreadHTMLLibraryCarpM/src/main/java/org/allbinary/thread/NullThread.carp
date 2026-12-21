@@ -26,7 +26,8 @@
 (defn NullThread__sset_NULL_THREAD [v]
   (do
     (ignore (NullThread__clinit))
-    (set! NullThread__sv_NULL_THREAD v)
+    (when (Long.= jexc 0l)
+      (set! NullThread__sv_NULL_THREAD v))
     v))
 (register NullThread__clinit (Fn [] Long) "NullThread__clinit")
 (defn NullThread__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NullThread__sinit 1l)
         (ignore (Object__clinit))
-        (set! NullThread__sv_NULL_THREAD (Thread__new_2 (NullRunnable__s_getInstance_0) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (let [jo1 (Thread__new_2 (NullRunnable__s_getInstance_0) (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))] (when (Long.= jexc 0l) (set! NullThread__sv_NULL_THREAD jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

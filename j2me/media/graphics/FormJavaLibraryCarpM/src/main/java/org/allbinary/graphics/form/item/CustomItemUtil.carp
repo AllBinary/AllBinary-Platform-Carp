@@ -27,7 +27,8 @@
 (defn CustomItemUtil__sset_instance [v]
   (do
     (ignore (CustomItemUtil__clinit))
-    (set! CustomItemUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CustomItemUtil__sv_instance v))
     v))
 (register CustomItemUtil__clinit (Fn [] Long) "CustomItemUtil__clinit")
 (defn CustomItemUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CustomItemUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! CustomItemUtil__sv_instance (CustomItemUtil__new_0))
+        (let [jo1 (CustomItemUtil__new_0)] (when (Long.= jexc 0l) (set! CustomItemUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

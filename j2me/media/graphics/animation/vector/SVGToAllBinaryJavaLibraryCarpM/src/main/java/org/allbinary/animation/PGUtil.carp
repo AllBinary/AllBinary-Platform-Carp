@@ -12,7 +12,8 @@
 (defn PGUtil__sset_instance [v]
   (do
     (ignore (PGUtil__clinit))
-    (set! PGUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PGUtil__sv_instance v))
     v))
 (register PGUtil__clinit (Fn [] Long) "PGUtil__clinit")
 (defn PGUtil__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! PGUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! PGUtil__sv_instance (PGUtil__new_0))
+        (let [jo1 (PGUtil__new_0)] (when (Long.= jexc 0l) (set! PGUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -71,8 +72,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI (Fn [Long Long Long Long Long Long Long Long Long Long Long Long Long] Long) "PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI")
-(defn PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI [this p_x0 p_y0 p_x1 p_y1 p_x2 p_y2 p_x3 p_y3 p_outX p_outY p_count p_maxPoints]
+(register PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int (Fn [Long Long Long Long Long Long Long Long Long Long Long Long Long] Long) "PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int")
+(defn PGUtil__m_flattenCubicBezier_12__pIIIIIIIIAAAI__xint_int_int_int_int_int_int_int_intA_intA_intA_int [this p_x0 p_y0 p_x1 p_y1 p_x2 p_y2 p_x3 p_y3 p_outX p_outY p_count p_maxPoints]
   (let-do [l_x0 0l l_y0 0l l_x1 0l l_y1 0l l_x2 0l l_y2 0l l_x3 0l l_y3 0l l_outX 0l l_outY 0l l_count 0l l_maxPoints 0l l_fixedPoint 0l l_steps 0l l_i 0l jfirst_N65848 false l_t 0l l_mt 0l l_mt3 0l l_mt2t3 0l l_mtt23 0l l_t3 0l l_x 0l l_y 0l jret 0l jx 0l]
     (set! l_x0 p_x0)
     (set! l_y0 p_y0)

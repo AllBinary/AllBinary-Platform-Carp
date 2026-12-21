@@ -27,7 +27,8 @@
 (defn CurrentDisplayableFactory__sset_instance [v]
   (do
     (ignore (CurrentDisplayableFactory__clinit))
-    (set! CurrentDisplayableFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CurrentDisplayableFactory__sv_instance v))
     v))
 (register CurrentDisplayableFactory__clinit (Fn [] Long) "CurrentDisplayableFactory__clinit")
 (defn CurrentDisplayableFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CurrentDisplayableFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! CurrentDisplayableFactory__sv_instance (CurrentDisplayableFactory__new_0))
+        (let [jo1 (CurrentDisplayableFactory__new_0)] (when (Long.= jexc 0l) (set! CurrentDisplayableFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -223,14 +224,14 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register CurrentDisplayableFactory__m_setMyCanvas_1__pO (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setMyCanvas_1__pO")
-(defn CurrentDisplayableFactory__m_setMyCanvas_1__pO [this p_displayable]
+(register CurrentDisplayableFactory__m_setMyCanvas_1__pO__xMyCanvas (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setMyCanvas_1__pO__xMyCanvas")
+(defn CurrentDisplayableFactory__m_setMyCanvas_1__pO__xMyCanvas [this p_displayable]
   (let-do [l_displayable 0l jret 0l jx 0l]
     (set! l_displayable p_displayable)
     (when (jt (jb (jisa (jclass (CurrentDisplayableFactory__uget_displayable this)) jcid_MyCanvas)))
-      (when (jt (jm_hasChild_1__hO l_displayable (CurrentDisplayableFactory__uget_displayable this)))
+      (when (jt (jm_hasChild_1__hO__xMyCanvas l_displayable (CurrentDisplayableFactory__uget_displayable this)))
         (do
-          (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Child Displayable is already set for: ")) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) l_displayable))) this (CurrentDisplayableFactory__uget_SET_DISPLAYABLE this)))
+          (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Child Displayable is already set for: ")) (jm_toString_1__hO__xMyCanvas (CurrentDisplayableFactory__uget_stringUtil this) l_displayable))) this (CurrentDisplayableFactory__uget_SET_DISPLAYABLE this)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -241,7 +242,7 @@
               (set! jx 1l))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setDisplayable_1__hO this l_displayable))
+        (ignore (jm_setDisplayable_1__hO__xMyCanvas this l_displayable))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -251,12 +252,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CurrentDisplayableFactory__m_setDisplayable_1__pO (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setDisplayable_1__pO")
-(defn CurrentDisplayableFactory__m_setDisplayable_1__pO [this p_displayable]
+(register CurrentDisplayableFactory__m_setDisplayable_1__pO__xDisplayable (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setDisplayable_1__pO__xDisplayable")
+(defn CurrentDisplayableFactory__m_setDisplayable_1__pO__xDisplayable [this p_displayable]
   (let-do [l_displayable 0l jret 0l jx 0l]
     (set! l_displayable p_displayable)
     (ignore (CurrentDisplayableFactory__uset_displayable this l_displayable))
-    (ignore (jm_setOpenGlReadydisplayable_1__hO this l_displayable))
+    (ignore (jm_setOpenGlReadydisplayable_1__hO__xDisplayable this l_displayable))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -266,8 +267,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO")
-(defn CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO [this p_openGlReadydisplayable]
+(register CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO__xDisplayable (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO__xDisplayable")
+(defn CurrentDisplayableFactory__m_setOpenGlReadydisplayable_1__pO__xDisplayable [this p_openGlReadydisplayable]
   (let-do [l_openGlReadydisplayable 0l jret 0l jx 0l]
     (set! l_openGlReadydisplayable p_openGlReadydisplayable)
     (ignore (CurrentDisplayableFactory__uset_openGlReadydisplayable this l_openGlReadydisplayable))
@@ -291,11 +292,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CurrentDisplayableFactory__m_setRunnable_1__pO (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setRunnable_1__pO")
-(defn CurrentDisplayableFactory__m_setRunnable_1__pO [this p_runnable]
+(register CurrentDisplayableFactory__m_setRunnable_1__pO__xGameRunnable (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setRunnable_1__pO__xGameRunnable")
+(defn CurrentDisplayableFactory__m_setRunnable_1__pO__xGameRunnable [this p_runnable]
   (let-do [l_runnable 0l jret 0l jx 0l]
     (set! l_runnable p_runnable)
-    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) l_runnable))) this (CurrentDisplayableFactory__uget_SET_RUNNABLE this)))
+    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hO__xGameRunnable (CurrentDisplayableFactory__uget_stringUtil this) l_runnable))) this (CurrentDisplayableFactory__uget_SET_RUNNABLE this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -311,7 +312,7 @@
                 (set! jret 0l)
                 (set! jx 1l))))
           (do
-            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (CurrentDisplayableFactory__uget_RUNNABLE_WAS_ALREADY_IN_USE this)) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) l_runnable))) this (CurrentDisplayableFactory__uget_SET_RUNNABLE this)))
+            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (CurrentDisplayableFactory__uget_RUNNABLE_WAS_ALREADY_IN_USE this)) (jm_toString_1__hO__xGameRunnable (CurrentDisplayableFactory__uget_stringUtil this) l_runnable))) this (CurrentDisplayableFactory__uget_SET_RUNNABLE this)))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -373,7 +374,7 @@
     (when (Long.= jx 0l)
       (if (jt (jb (and (jt (SWTUtil__sget_isSWT)) (jt (jnot (jm_isDefault_1__hU l_features (jgetf_OPENGL (OpenGLFeatureFactory__s_getInstance_0))))))))
         (do
-          (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hU (jm_append_1__hS (jm_append_1__hU l_stringMaker (jgetf_SPACE l_commonSeps)) (SWTUtil__sget_SWT)) (jgetf_SPACE l_commonSeps)) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hU (CurrentDisplayableFactory__uget_stringUtil this) (NullRunnable__s_getInstance_0)))) this (jgetf_UPDATE (CurrentDisplayableFactory__uget_commonStrings this))))
+          (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jgetf_SPACE l_commonSeps)) (SWTUtil__sget_SWT)) (jgetf_SPACE l_commonSeps)) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hU (CurrentDisplayableFactory__uget_stringUtil this) (NullRunnable__s_getInstance_0)))) this (jgetf_UPDATE (CurrentDisplayableFactory__uget_commonStrings this))))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -387,7 +388,7 @@
                   (set! jx 1l))))))
         (if (jt (J2MEUtil__s_isHTML_0))
           (do
-            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hU (jm_append_1__hS (jm_append_1__hU l_stringMaker (jgetf_SPACE l_commonSeps)) (jgetf_HTML (GraphicsStrings__s_getInstance_0))) (jgetf_SPACE l_commonSeps)) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) (CurrentDisplayableFactory__uget_runnable this)))) this (jgetf_UPDATE (CurrentDisplayableFactory__uget_commonStrings this))))
+            (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jgetf_SPACE l_commonSeps)) (jgetf_HTML (GraphicsStrings__s_getInstance_0))) (jgetf_SPACE l_commonSeps)) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) (CurrentDisplayableFactory__uget_runnable this)))) this (jgetf_UPDATE (CurrentDisplayableFactory__uget_commonStrings this))))
             (when (not (Long.= jexc 0l))
               (do
                 (set! jret 0l)
@@ -401,7 +402,7 @@
                     (set! jx 1l))))))
           (if (jt (jb (or (jt (jb (or (jt (jb (jisa (jclass (CurrentDisplayableFactory__uget_openGlReadydisplayable this)) jcid_DemoCanvas))) (jt (jb (jisa (jclass (CurrentDisplayableFactory__uget_openGlReadydisplayable this)) jcid_AllBinaryGameCanvas)))))) (jt (jm_isDefault_1__hU l_features (jgetf_OPENGL (OpenGLFeatureFactory__s_getInstance_0)))))))
             (do
-              (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hU (jm_append_1__hS (jm_append_1__hU l_stringMaker (jgetf_SPACE l_commonSeps)) (jm_toString_0 (jgetf_OPENGL (OpenGLFeatureFactory__s_getInstance_0)))) (jgetf_SPACE l_commonSeps)) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) (CurrentDisplayableFactory__uget_runnable this)))) this (jgetf_UPDATE (CurrentDisplayableFactory__uget_commonStrings this))))
+              (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS l_stringMaker (jgetf_SPACE l_commonSeps)) (jm_toString_0 (jgetf_OPENGL (OpenGLFeatureFactory__s_getInstance_0)))) (jgetf_SPACE l_commonSeps)) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) (CurrentDisplayableFactory__uget_runnable this)))) this (jgetf_UPDATE (CurrentDisplayableFactory__uget_commonStrings this))))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -451,11 +452,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CurrentDisplayableFactory__m_setUsedRunnable_1__pO (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setUsedRunnable_1__pO")
-(defn CurrentDisplayableFactory__m_setUsedRunnable_1__pO [this p_usedRunnable]
+(register CurrentDisplayableFactory__m_setUsedRunnable_1__pO__xGameRunnable (Fn [Long Long] Long) "CurrentDisplayableFactory__m_setUsedRunnable_1__pO__xGameRunnable")
+(defn CurrentDisplayableFactory__m_setUsedRunnable_1__pO__xGameRunnable [this p_usedRunnable]
   (let-do [l_usedRunnable 0l jret 0l jx 0l]
     (set! l_usedRunnable p_usedRunnable)
-    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) (CurrentDisplayableFactory__uget_runnable this))) (jgetf_COLON_SEP (CommonSeps__s_getInstance_0))) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) l_usedRunnable))) this (CurrentDisplayableFactory__uget_SET_USED_RUNNABLE this)))
+    (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (CurrentDisplayableFactory__uget_RUNNABLE this)) (jm_toString_1__hO (CurrentDisplayableFactory__uget_stringUtil this) (CurrentDisplayableFactory__uget_runnable this))) (jgetf_COLON_SEP (CommonSeps__s_getInstance_0))) (jm_toString_1__hO__xGameRunnable (CurrentDisplayableFactory__uget_stringUtil this) l_usedRunnable))) this (CurrentDisplayableFactory__uget_SET_USED_RUNNABLE this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)

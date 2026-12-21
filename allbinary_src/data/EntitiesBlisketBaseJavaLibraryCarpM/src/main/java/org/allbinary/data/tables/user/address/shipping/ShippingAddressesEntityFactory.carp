@@ -27,7 +27,8 @@
 (defn ShippingAddressesEntityFactory__sset_instance [v]
   (do
     (ignore (ShippingAddressesEntityFactory__clinit))
-    (set! ShippingAddressesEntityFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ShippingAddressesEntityFactory__sv_instance v))
     v))
 (register ShippingAddressesEntityFactory__clinit (Fn [] Long) "ShippingAddressesEntityFactory__clinit")
 (defn ShippingAddressesEntityFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ShippingAddressesEntityFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ShippingAddressesEntityFactory__sv_instance (ShippingAddressesEntityFactory__new_0))
+        (let [jo1 (ShippingAddressesEntityFactory__new_0)] (when (Long.= jexc 0l) (set! ShippingAddressesEntityFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

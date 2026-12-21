@@ -27,7 +27,8 @@
 (defn CustomizerUtil__sset_instance [v]
   (do
     (ignore (CustomizerUtil__clinit))
-    (set! CustomizerUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! CustomizerUtil__sv_instance v))
     v))
 (register CustomizerUtil__clinit (Fn [] Long) "CustomizerUtil__clinit")
 (defn CustomizerUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CustomizerUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! CustomizerUtil__sv_instance (CustomizerUtil__new_0))
+        (let [jo1 (CustomizerUtil__new_0)] (when (Long.= jexc 0l) (set! CustomizerUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -97,8 +98,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO (Fn [Long Long Long] Long) "CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO")
-(defn CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO [this p_customizerTransformInfoInterface p_transformInfoInterface]
+(register CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface (Fn [Long Long Long] Long) "CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface")
+(defn CustomizerUtil__m_getTransformInfoInterfaceToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface [this p_customizerTransformInfoInterface p_transformInfoInterface]
   (let-do [l_customizerTransformInfoInterface 0l l_transformInfoInterface 0l l_transformInfoEntityInterface 0l l_viewName 0l l_httpTransformInfoInterface 0l l_customizedTransformInfoInterface 0l jret 0l jx 0l]
     (set! l_customizerTransformInfoInterface p_customizerTransformInfoInterface)
     (set! l_transformInfoInterface p_transformInfoInterface)
@@ -140,8 +141,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO (Fn [Long Long Long] Long) "CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO")
-(defn CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO [this p_customizerTransformInfoInterface p_transformInfoInterface]
+(register CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface (Fn [Long Long Long] Long) "CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface")
+(defn CustomizerUtil__m_getTransformInfoObjectConfigComponentNodesToCustomize_2__pOO__xTransformInfoInterface_TransformInfoInterface [this p_customizerTransformInfoInterface p_transformInfoInterface]
   (let-do [l_customizerTransformInfoInterface 0l l_transformInfoInterface 0l l_transformInfoEntityInterface 0l l_viewName 0l l_httpTransformInfoInterface 0l l_customizedTransformInfoInterface 0l jret 0l jx 0l]
     (set! l_customizerTransformInfoInterface p_customizerTransformInfoInterface)
     (set! l_transformInfoInterface p_transformInfoInterface)
@@ -176,15 +177,15 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! jret (jm_getTransformInfoObjectConfigComponentNodes_1__hO this l_customizedTransformInfoInterface))
+        (set! jret (jm_getTransformInfoObjectConfigComponentNodes_1__hO__xTransformInfoInterface this l_customizedTransformInfoInterface))
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO (Fn [Long Long] Long) "CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO")
-(defn CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO [this p_transformInfoInterface]
+(register CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface (Fn [Long Long] Long) "CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface")
+(defn CustomizerUtil__m_getTransformInfoObjectConfigComponentNodes_1__pO__xTransformInfoInterface [this p_transformInfoInterface]
   (let-do [l_transformInfoInterface 0l l_transformInfoObjectConfigInterface 0l jret 0l jx 0l]
     (set! l_transformInfoInterface p_transformInfoInterface)
     (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
@@ -210,8 +211,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO (Fn [Long Long] Long) "CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO")
-(defn CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO [this p_transformInfoInterface]
+(register CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface (Fn [Long Long] Long) "CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface")
+(defn CustomizerUtil__m_getTransformInfoObjectConfigGroupComponentNodes_1__pO__xTransformInfoInterface [this p_transformInfoInterface]
   (let-do [l_transformInfoInterface 0l l_transformInfoObjectConfigInterface 0l jret 0l jx 0l]
     (set! l_transformInfoInterface p_transformInfoInterface)
     (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
@@ -237,9 +238,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CustomizerUtil__m_insert_2__pOO (Fn [Long Long Long] Long) "CustomizerUtil__m_insert_2__pOO")
-(defn CustomizerUtil__m_insert_2__pOO [this p_transformInfoInterface p_domNodeInterface]
-  (let-do [l_transformInfoInterface 0l l_domNodeInterface 0l l_transformInfoEntityInterface 0l l_allViewsToBeModified 0l l_document 0l l_documentString 0l l_stringBuffer 0l l_size 0l l_index 0l jfirst_N75553 false l_transformInfo 0l l_viewNameOfViewToBeModified 0l l_httpTransformInfoInterface 0l l_specifiedTransformInfoInterface 0l jret 0l jx 0l]
+(register CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface (Fn [Long Long Long] Long) "CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface")
+(defn CustomizerUtil__m_insert_2__pOO__xTransformInfoInterface_DomNodeInterface [this p_transformInfoInterface p_domNodeInterface]
+  (let-do [l_transformInfoInterface 0l l_domNodeInterface 0l l_transformInfoEntityInterface 0l l_allViewsToBeModified 0l l_document 0l l_documentString 0l l_stringBuffer 0l l_size 0l l_index 0l jfirst_N76714 false l_transformInfo 0l l_viewNameOfViewToBeModified 0l l_httpTransformInfoInterface 0l l_specifiedTransformInfoInterface 0l jret 0l jx 0l]
     (set! l_transformInfoInterface p_transformInfoInterface)
     (set! l_domNodeInterface p_domNodeInterface)
     (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
@@ -258,7 +259,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_allViewsToBeModified (jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO this l_transformInfoInterface))
+        (set! l_allViewsToBeModified (jm_getTransformInfoObjectConfigGroupComponentNodes_1__hO__xTransformInfoInterface this l_transformInfoInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -272,14 +273,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hU l_document (jm_toXmlNode_1__hO l_domNodeInterface l_document)))
+        (ignore (jm_appendChild_1__hU l_document (jm_toXmlNode_1__hO__xDocument l_domNodeInterface l_document)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_documentString (XmlDocumentHelper__s_toString_1__hO l_document))
+        (set! l_documentString (XmlDocumentHelper__s_toString_1__hO__xDocument l_document))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -344,12 +345,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N75553 true)
+        (set! jfirst_N76714 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N75553)
+            (when (not jfirst_N76714)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N75553 false)
+            (set! jfirst_N76714 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -470,7 +471,7 @@
                               (set! jx 2l)))))))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_write_2__hOS this l_specifiedTransformInfoInterface l_documentString))
+                      (ignore (jm_write_2__hOS__xTransformInfoInterface_String this l_specifiedTransformInfoInterface l_documentString))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l)))))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -483,8 +484,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CustomizerUtil__m_write_2__pOS (Fn [Long Long Long] Long) "CustomizerUtil__m_write_2__pOS")
-(defn CustomizerUtil__m_write_2__pOS [this p_specifiedTransformInfoInterface p_documentString]
+(register CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String (Fn [Long Long Long] Long) "CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String")
+(defn CustomizerUtil__m_write_2__pOS__xTransformInfoInterface_String [this p_specifiedTransformInfoInterface p_documentString]
   (let-do [l_specifiedTransformInfoInterface 0l l_documentString 0l l_transformInfoEntityInterface 0l jret 0l jx 0l]
     (set! l_specifiedTransformInfoInterface p_specifiedTransformInfoInterface)
     (set! l_documentString p_documentString)
@@ -521,9 +522,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO (Fn [Long Long] Long) "CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO")
-(defn CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO [this p_transformInfoInterface]
-  (let-do [l_transformInfoInterface 0l l_transformInfoObjectConfigInterface 0l l_allViewsToBeModified 0l l_transformInfoEntityInterface 0l l_size 0l l_index 0l jfirst_N77610 false l_nextTransformInfoInterface 0l l_viewNameOfViewToBeModified 0l l_httpTransformInfoInterface 0l l_specifiedTransformInfoInterface 0l jret 0l jx 0l]
+(register CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface (Fn [Long Long] Long) "CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface")
+(defn CustomizerUtil__m_getViewDataForComponentsInObjectConfig_1__pO__xTransformInfoInterface [this p_transformInfoInterface]
+  (let-do [l_transformInfoInterface 0l l_transformInfoObjectConfigInterface 0l l_allViewsToBeModified 0l l_transformInfoEntityInterface 0l l_size 0l l_index 0l jfirst_N78771 false l_nextTransformInfoInterface 0l l_viewNameOfViewToBeModified 0l l_httpTransformInfoInterface 0l l_specifiedTransformInfoInterface 0l jret 0l jx 0l]
     (set! l_transformInfoInterface p_transformInfoInterface)
     (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
       (do
@@ -563,12 +564,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N77610 true)
+        (set! jfirst_N78771 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N77610)
+            (when (not jfirst_N78771)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77610 false)
+            (set! jfirst_N78771 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

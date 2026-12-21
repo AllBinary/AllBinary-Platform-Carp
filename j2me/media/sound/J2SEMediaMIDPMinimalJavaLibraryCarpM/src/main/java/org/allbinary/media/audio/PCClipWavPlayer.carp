@@ -72,12 +72,12 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! l_audioInputStream (AudioSystem__s_getAudioInputStream_1__hO l_inputStream))
+            (let [jo1 (AudioSystem__s_getAudioInputStream_1__hO__xInputStream l_inputStream)] (when (Long.= jexc 0l) (set! l_audioInputStream jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_clip (jm_create_1__hO this l_audioInputStream))
+                (let [jo2 (jm_create_1__hO__xAudioInputStream this l_audioInputStream)] (when (Long.= jexc 0l) (set! l_clip jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -133,7 +133,7 @@
 (register PCClipWavPlayer__m_close_0 (Fn [Long] Long) "PCClipWavPlayer__m_close_0")
 (defn PCClipWavPlayer__m_close_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_runTask_1__hO (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_1__new_1 this)))
+    (ignore (jm_runTask_1__hO__xARunnable (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_1__new_1 this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -183,7 +183,7 @@
 (register PCClipWavPlayer__m_start_0 (Fn [Long] Long) "PCClipWavPlayer__m_start_0")
 (defn PCClipWavPlayer__m_start_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_runTask_1__hO (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_2__new_1 this)))
+    (ignore (jm_runTask_1__hO__xARunnable (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_2__new_1 this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -227,8 +227,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCClipWavPlayer__m_create_1__pO (Fn [Long Long] Long) "PCClipWavPlayer__m_create_1__pO")
-(defn PCClipWavPlayer__m_create_1__pO [this p_audioInputStream]
+(register PCClipWavPlayer__m_create_1__pO__xAudioInputStream (Fn [Long Long] Long) "PCClipWavPlayer__m_create_1__pO__xAudioInputStream")
+(defn PCClipWavPlayer__m_create_1__pO__xAudioInputStream [this p_audioInputStream]
   (let-do [l_audioInputStream 0l l_clip 0l jret 0l jx 0l]
     (set! l_audioInputStream p_audioInputStream)
     (set! l_clip (AudioSystem__s_getClip_0))
@@ -245,7 +245,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_open_1__hO l_clip l_audioInputStream))
+        (ignore (jm_open_1__hO__xAudioInputStream l_clip l_audioInputStream))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -262,7 +262,7 @@
 (register PCClipWavPlayer__m_stop_0 (Fn [Long] Long) "PCClipWavPlayer__m_stop_0")
 (defn PCClipWavPlayer__m_stop_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_runTask_1__hO (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_3__new_1 this)))
+    (ignore (jm_runTask_1__hO__xARunnable (MusicThreadPool__s_getInstance_0) (PCClipWavPlayer_3__new_1 this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -385,9 +385,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PCClipWavPlayer__m_update_1__pO (Fn [Long Long] Long) "PCClipWavPlayer__m_update_1__pO")
-(defn PCClipWavPlayer__m_update_1__pO [this p_event]
-  (let-do [l_event 0l l_size 0l l_index 0l jfirst_N85687 false l_listener 0l jret 0l jx 0l]
+(register PCClipWavPlayer__m_update_1__pO__xLineEvent (Fn [Long Long] Long) "PCClipWavPlayer__m_update_1__pO__xLineEvent")
+(defn PCClipWavPlayer__m_update_1__pO__xLineEvent [this p_event]
+  (let-do [l_event 0l l_size 0l l_index 0l jfirst_N86094 false l_listener 0l jret 0l jx 0l]
     (set! l_event p_event)
     (when (jt (jm_equals_1__hU (jm_getType_0 l_event) (jgetf_STOP (LineEvent__sget_Type))))
       (do
@@ -399,12 +399,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 0l)
-            (set! jfirst_N85687 true)
+            (set! jfirst_N86094 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N85687)
+                (when (not jfirst_N86094)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N85687 false)
+                (set! jfirst_N86094 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)

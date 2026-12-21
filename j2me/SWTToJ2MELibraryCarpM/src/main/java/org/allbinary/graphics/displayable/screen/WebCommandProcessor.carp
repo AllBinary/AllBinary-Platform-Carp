@@ -27,7 +27,8 @@
 (defn WebCommandProcessor__sset_instance [v]
   (do
     (ignore (WebCommandProcessor__clinit))
-    (set! WebCommandProcessor__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! WebCommandProcessor__sv_instance v))
     v))
 (register WebCommandProcessor__clinit (Fn [] Long) "WebCommandProcessor__clinit")
 (defn WebCommandProcessor__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! WebCommandProcessor__sinit 1l)
         (ignore (Object__clinit))
-        (set! WebCommandProcessor__sv_instance (WebCommandProcessor__new_0))
+        (let [jo1 (WebCommandProcessor__new_0)] (when (Long.= jexc 0l) (set! WebCommandProcessor__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -110,8 +111,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register WebCommandProcessor__m_process_3__pOOO (Fn [Long Long Long Long] Long) "WebCommandProcessor__m_process_3__pOOO")
-(defn WebCommandProcessor__m_process_3__pOOO [this p_midletCommandListener p_command p_canvas]
+(register WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas (Fn [Long Long Long Long] Long) "WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas")
+(defn WebCommandProcessor__m_process_3__pOOO__xCommandListener_Command_Canvas [this p_midletCommandListener p_command p_canvas]
   (let-do [l_midletCommandListener 0l l_command 0l l_canvas 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_midletCommandListener p_midletCommandListener)
     (set! l_command p_command)
@@ -120,7 +121,7 @@
       (do
         (when (jt (jb (and (jt (Desktop__s_isDesktopSupported_0)) (jt (jm_isSupported_1__hU (Desktop__s_getDesktop_0) (jgetf_BROWSE (Desktop__sget_Action)))))))
           (do
-            (ignore (jm_browse_1__hO (Desktop__s_getDesktop_0) (URI__new_1 (jm_removeAt_1__hI (WebCommandProcessor__uget_list this) 0l))))
+            (ignore (jm_browse_1__hO__xURI (Desktop__s_getDesktop_0) (URI__new_1 (jm_removeAt_1__hI (WebCommandProcessor__uget_list this) 0l))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)

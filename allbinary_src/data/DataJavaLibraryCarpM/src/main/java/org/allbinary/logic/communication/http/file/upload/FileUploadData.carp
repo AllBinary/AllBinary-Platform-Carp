@@ -27,7 +27,8 @@
 (defn FileUploadData__sset_instance [v]
   (do
     (ignore (FileUploadData__clinit))
-    (set! FileUploadData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FileUploadData__sv_instance v))
     v))
 (register FileUploadData__clinit (Fn [] Long) "FileUploadData__clinit")
 (defn FileUploadData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! FileUploadData__sinit 1l)
         (ignore (Object__clinit))
-        (set! FileUploadData__sv_instance (FileUploadData__new_0))
+        (let [jo1 (FileUploadData__new_0)] (when (Long.= jexc 0l) (set! FileUploadData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

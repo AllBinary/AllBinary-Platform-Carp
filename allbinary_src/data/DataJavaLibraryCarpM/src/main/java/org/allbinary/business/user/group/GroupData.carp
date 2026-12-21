@@ -26,7 +26,8 @@
 (defn GroupData__sset_NAME [v]
   (do
     (ignore (GroupData__clinit))
-    (set! GroupData__sv_NAME v)
+    (when (Long.= jexc 0l)
+      (set! GroupData__sv_NAME v))
     v))
 (register GroupData__clinit (Fn [] Long) "GroupData__clinit")
 (defn GroupData__clinit []

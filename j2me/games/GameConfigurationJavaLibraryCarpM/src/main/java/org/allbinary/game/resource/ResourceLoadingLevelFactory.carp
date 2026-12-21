@@ -27,7 +27,8 @@
 (defn ResourceLoadingLevelFactory__sset_instance [v]
   (do
     (ignore (ResourceLoadingLevelFactory__clinit))
-    (set! ResourceLoadingLevelFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ResourceLoadingLevelFactory__sv_instance v))
     v))
 (register ResourceLoadingLevelFactory__clinit (Fn [] Long) "ResourceLoadingLevelFactory__clinit")
 (defn ResourceLoadingLevelFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ResourceLoadingLevelFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! ResourceLoadingLevelFactory__sv_instance (ResourceLoadingLevelFactory__new_0))
+        (let [jo1 (ResourceLoadingLevelFactory__new_0)] (when (Long.= jexc 0l) (set! ResourceLoadingLevelFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

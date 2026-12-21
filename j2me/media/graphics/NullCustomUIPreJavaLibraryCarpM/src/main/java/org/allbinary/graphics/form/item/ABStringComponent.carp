@@ -12,7 +12,8 @@
 (defn ABStringComponent__sset_NULL_STRING_COMPONENT [v]
   (do
     (ignore (ABStringComponent__clinit))
-    (set! ABStringComponent__sv_NULL_STRING_COMPONENT v)
+    (when (Long.= jexc 0l)
+      (set! ABStringComponent__sv_NULL_STRING_COMPONENT v))
     v))
 (register ABStringComponent__clinit (Fn [] Long) "ABStringComponent__clinit")
 (defn ABStringComponent__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! ABStringComponent__sinit 1l)
         (ignore (Object__clinit))
-        (set! ABStringComponent__sv_NULL_STRING_COMPONENT (ABStringComponent__new_2 (jgetf_BLACK (BasicColorFactory__s_getInstance_0)) (jgetf_WHITE (BasicColorFactory__s_getInstance_0))))
+        (let [jo1 (ABStringComponent__new_2 (jgetf_BLACK (BasicColorFactory__s_getInstance_0)) (jgetf_WHITE (BasicColorFactory__s_getInstance_0)))] (when (Long.= jexc 0l) (set! ABStringComponent__sv_NULL_STRING_COMPONENT jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -83,8 +84,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ABStringComponent__m_setForegroundBasicColor_1__pO (Fn [Long Long] Long) "ABStringComponent__m_setForegroundBasicColor_1__pO")
-(defn ABStringComponent__m_setForegroundBasicColor_1__pO [this p_foregroundBasicColor]
+(register ABStringComponent__m_setForegroundBasicColor_1__pO__xBasicColor (Fn [Long Long] Long) "ABStringComponent__m_setForegroundBasicColor_1__pO__xBasicColor")
+(defn ABStringComponent__m_setForegroundBasicColor_1__pO__xBasicColor [this p_foregroundBasicColor]
   (let-do [l_foregroundBasicColor 0l]
     (set! l_foregroundBasicColor p_foregroundBasicColor)
     0l))

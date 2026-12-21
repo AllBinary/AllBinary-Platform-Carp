@@ -92,8 +92,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register PopupMenuInputProcessor__m_init_1__pO (Fn [Long Long] Long) "PopupMenuInputProcessor__m_init_1__pO")
-(defn PopupMenuInputProcessor__m_init_1__pO [this p_rectangle]
+(register PopupMenuInputProcessor__m_init_1__pO__xRectangle (Fn [Long Long] Long) "PopupMenuInputProcessor__m_init_1__pO__xRectangle")
+(defn PopupMenuInputProcessor__m_init_1__pO__xRectangle [this p_rectangle]
   (let-do [l_rectangle 0l]
     (set! l_rectangle p_rectangle)
     (ignore (PopupMenuInputProcessor__uset_rectangle this l_rectangle))
@@ -131,7 +131,7 @@
     jret))
 (register PopupMenuInputProcessor__m_processInputList_0 (Fn [Long] Long) "PopupMenuInputProcessor__m_processInputList_0")
 (defn PopupMenuInputProcessor__m_processInputList_0 [this]
-  (let-do [l_motionInputsIndex 0l l_list 0l l_size 0l l_key 0l l_gameKeyEvent 0l l_index 0l jfirst_N82819 false l_e 0l jret 0l jx 0l]
+  (let-do [l_motionInputsIndex 0l l_list 0l l_size 0l l_key 0l l_gameKeyEvent 0l l_index 0l jfirst_N82937 false l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_motionInputsIndex (jm_processMotionInputs_0 this))
@@ -152,23 +152,23 @@
             (set! l_key 0l)
             (set! l_gameKeyEvent 0l)
             (set! l_index 0l)
-            (set! jfirst_N82819 true)
+            (set! jfirst_N82937 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N82819)
+                (when (not jfirst_N82937)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N82819 false)
+                (set! jfirst_N82937 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
                   (do
-                    (set! l_gameKeyEvent (jr_aget (jgetf_objectArray l_list) l_index))
+                    (let [jo1 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_gameKeyEvent jo1)))
                     (when (not (Long.= jexc 0l))
                       (set! jx 2l))))
                 (when (Long.= jx 0l)
                   (when (jt (jb (not (Long.= l_gameKeyEvent 0l))))
                     (do
-                      (set! l_key (jm_getKey_0 l_gameKeyEvent))
+                      (let [jo2 (jm_getKey_0 l_gameKeyEvent)] (when (Long.= jexc 0l) (set! l_key jo2)))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))
                       (when (Long.= jx 0l)
@@ -235,7 +235,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_processMotionInput_1__hO this l_motionGestureEvent))
+              (ignore (jm_processMotionInput_1__hO__xMotionGestureEvent this l_motionGestureEvent))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -256,8 +256,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register PopupMenuInputProcessor__m_processMotionInput_1__pO (Fn [Long Long] Long) "PopupMenuInputProcessor__m_processMotionInput_1__pO")
-(defn PopupMenuInputProcessor__m_processMotionInput_1__pO [this p_motionGestureEvent]
+(register PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent (Fn [Long Long] Long) "PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent")
+(defn PopupMenuInputProcessor__m_processMotionInput_1__pO__xMotionGestureEvent [this p_motionGestureEvent]
   (let-do [l_motionGestureEvent 0l l_touchMotionGestureFactory 0l l_motionGestureInput 0l l_point 0l l_rectPoint 0l l_gameCanvas 0l jret 0l jx 0l]
     (set! l_motionGestureEvent p_motionGestureEvent)
     (when (jt (jb (Long.= l_motionGestureEvent 0l)))

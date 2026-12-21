@@ -27,7 +27,8 @@
 (defn CircularIndexUtil__sset_NULL_CIRCULAR_INDEX_UTIL [v]
   (do
     (ignore (CircularIndexUtil__clinit))
-    (set! CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL v)
+    (when (Long.= jexc 0l)
+      (set! CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL v))
     v))
 (register CircularIndexUtil__clinit (Fn [] Long) "CircularIndexUtil__clinit")
 (defn CircularIndexUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CircularIndexUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL (CircularIndexUtil__new_2 0l 0l))
+        (let [jo1 (CircularIndexUtil__new_2 0l 0l)] (when (Long.= jexc 0l) (set! CircularIndexUtil__sv_NULL_CIRCULAR_INDEX_UTIL jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -26,7 +26,8 @@
 (defn NoTimeDelayHelper__sset_SINGLETON [v]
   (do
     (ignore (NoTimeDelayHelper__clinit))
-    (set! NoTimeDelayHelper__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NoTimeDelayHelper__sv_SINGLETON v))
     v))
 (register NoTimeDelayHelper__clinit (Fn [] Long) "NoTimeDelayHelper__clinit")
 (defn NoTimeDelayHelper__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NoTimeDelayHelper__sinit 1l)
         (ignore (TimeDelayHelper__clinit))
-        (set! NoTimeDelayHelper__sv_SINGLETON (NoTimeDelayHelper__new_0))
+        (let [jo1 (NoTimeDelayHelper__new_0)] (when (Long.= jexc 0l) (set! NoTimeDelayHelper__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

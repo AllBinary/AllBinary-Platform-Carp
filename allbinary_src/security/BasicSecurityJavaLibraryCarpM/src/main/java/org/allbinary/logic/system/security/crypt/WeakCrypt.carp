@@ -27,7 +27,8 @@
 (defn WeakCrypt__sset_keys [v]
   (do
     (ignore (WeakCrypt__clinit))
-    (set! WeakCrypt__sv_keys v)
+    (when (Long.= jexc 0l)
+      (set! WeakCrypt__sv_keys v))
     v))
 (def WeakCrypt__sv_KEYMAX 0l)
 (register WeakCrypt__sget_KEYMAX (Fn [] Long) "WeakCrypt__sget_KEYMAX")
@@ -39,7 +40,8 @@
 (defn WeakCrypt__sset_KEYMAX [v]
   (do
     (ignore (WeakCrypt__clinit))
-    (set! WeakCrypt__sv_KEYMAX v)
+    (when (Long.= jexc 0l)
+      (set! WeakCrypt__sv_KEYMAX v))
     v))
 (register WeakCrypt__clinit (Fn [] Long) "WeakCrypt__clinit")
 (defn WeakCrypt__clinit []
@@ -52,7 +54,7 @@
       (do
         (set! WeakCrypt__sinit 1l)
         (ignore (Object__clinit))
-        (set! WeakCrypt__sv_keys (let-do [ja1 (jr_newArray 23l)]
+        (let [jo2 (let-do [ja1 (jr_newArray 23l)]
           (ignore (jr_aput ja1 0l (jr_str "qwres6qewrupoi1132790jfahleavi89398")))
           (ignore (jr_aput ja1 1l (jr_str "143uk32lngf8675gt1tv9214uvt924ut9u9")))
           (ignore (jr_aput ja1 2l (jr_str "12kvjlvlkv11445v12951v512v9m51295v1")))
@@ -76,8 +78,8 @@
           (ignore (jr_aput ja1 20l (jr_str "da7696023rgf28dssfa98asd879hg32hewe")))
           (ignore (jr_aput ja1 21l (jr_str "afo7d6ffkjb3jr3i34gb24ytuvu3jr3uryf")))
           (ignore (jr_aput ja1 22l (jr_str "4gijvqo8vq984hv984hj5j3511h832hf833")))
-          ja1))
-        (set! WeakCrypt__sv_KEYMAX (jr_alen (WeakCrypt__sget_keys)))
+          ja1)] (when (Long.= jexc 0l) (set! WeakCrypt__sv_keys jo2)))
+        (let [jo3 (jr_alen (WeakCrypt__sget_keys))] (when (Long.= jexc 0l) (set! WeakCrypt__sv_KEYMAX jo3)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -115,7 +117,7 @@
         (ignore (WeakCrypt__initFields this))
         (while (Long.= jx 0l)
           (do
-            (ignore (jm_init_1__hU (WeakCrypt__uget_abCrypt this) (jr_aget (WeakCrypt__sget_keys) l_key)))
+            (ignore (jm_init_1__hS (WeakCrypt__uget_abCrypt this) (jr_aget (WeakCrypt__sget_keys) l_key)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -168,12 +170,12 @@
     (set! l_value p_value)
     (while (Long.= jx 0l)
       (do
-        (set! l_crypted (jm_encrypt_1__hU (WeakCrypt__uget_abCrypt this) (jm_getByteArray_1__hS (WeakCrypt__uget_tsUtil this) l_value)))
+        (set! l_crypted (jm_encrypt_1__hA (WeakCrypt__uget_abCrypt this) (jm_getByteArray_1__hS (WeakCrypt__uget_tsUtil this) l_value)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! jret (DatabaseEncoder__s_encode_1__hA l_crypted))
+            (set! jret (DatabaseEncoder__s_encode_1__hA__xbyteA l_crypted))
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -208,7 +210,7 @@
     (set! l_value p_value)
     (while (Long.= jx 0l)
       (do
-        (set! l_decrypted (jm_decrypt_1__hU (WeakCrypt__uget_abCrypt this) (DatabaseEncoder__s_decode_1__hS l_value)))
+        (set! l_decrypted (jm_decrypt_1__hA (WeakCrypt__uget_abCrypt this) (DatabaseEncoder__s_decode_1__hS l_value)))
         (when (not (Long.= jexc 0l))
           (set! jx 2l))
         (when (Long.= jx 0l)

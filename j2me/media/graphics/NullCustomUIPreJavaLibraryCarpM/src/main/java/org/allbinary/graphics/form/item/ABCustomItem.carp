@@ -12,7 +12,8 @@
 (defn ABCustomItem__sset_NULL_CUSTOM_ITEM [v]
   (do
     (ignore (ABCustomItem__clinit))
-    (set! ABCustomItem__sv_NULL_CUSTOM_ITEM v)
+    (when (Long.= jexc 0l)
+      (set! ABCustomItem__sv_NULL_CUSTOM_ITEM v))
     v))
 (register ABCustomItem__clinit (Fn [] Long) "ABCustomItem__clinit")
 (defn ABCustomItem__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! ABCustomItem__sinit 1l)
         (ignore (Object__clinit))
-        (set! ABCustomItem__sv_NULL_CUSTOM_ITEM (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! ABCustomItem__sv_NULL_CUSTOM_ITEM jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -84,20 +85,20 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ABCustomItem__m_setOwner_1__pO (Fn [Long Long] Long) "ABCustomItem__m_setOwner_1__pO")
-(defn ABCustomItem__m_setOwner_1__pO [this p_owner]
+(register ABCustomItem__m_setOwner_1__pO__xScreen (Fn [Long Long] Long) "ABCustomItem__m_setOwner_1__pO__xScreen")
+(defn ABCustomItem__m_setOwner_1__pO__xScreen [this p_owner]
   (let-do [l_owner 0l]
     (set! l_owner p_owner)
     0l))
-(register ABCustomItem__m_paintXY_3__pOII (Fn [Long Long Long Long] Long) "ABCustomItem__m_paintXY_3__pOII")
-(defn ABCustomItem__m_paintXY_3__pOII [this p_graphics p_x p_y]
+(register ABCustomItem__m_paintXY_3__pOII__xGraphics_int_int (Fn [Long Long Long Long] Long) "ABCustomItem__m_paintXY_3__pOII__xGraphics_int_int")
+(defn ABCustomItem__m_paintXY_3__pOII__xGraphics_int_int [this p_graphics p_x p_y]
   (let-do [l_graphics 0l l_x 0l l_y 0l]
     (set! l_graphics p_graphics)
     (set! l_x p_x)
     (set! l_y p_y)
     0l))
-(register ABCustomItem__m_paintUnselected_3__pOII (Fn [Long Long Long Long] Long) "ABCustomItem__m_paintUnselected_3__pOII")
-(defn ABCustomItem__m_paintUnselected_3__pOII [this p_graphics p_x p_y]
+(register ABCustomItem__m_paintUnselected_3__pOII__xGraphics_int_int (Fn [Long Long Long Long] Long) "ABCustomItem__m_paintUnselected_3__pOII__xGraphics_int_int")
+(defn ABCustomItem__m_paintUnselected_3__pOII__xGraphics_int_int [this p_graphics p_x p_y]
   (let-do [l_graphics 0l l_x 0l l_y 0l]
     (set! l_graphics p_graphics)
     (set! l_x p_x)
@@ -178,8 +179,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ABCustomItem__m_preMeasurement_1__pO (Fn [Long Long] Long) "ABCustomItem__m_preMeasurement_1__pO")
-(defn ABCustomItem__m_preMeasurement_1__pO [this p_graphics]
+(register ABCustomItem__m_preMeasurement_1__pO__xGraphics (Fn [Long Long] Long) "ABCustomItem__m_preMeasurement_1__pO__xGraphics")
+(defn ABCustomItem__m_preMeasurement_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l]
     (set! l_graphics p_graphics)
     0l))

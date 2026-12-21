@@ -27,7 +27,8 @@
 (defn PointFactory__sset_instance [v]
   (do
     (ignore (PointFactory__clinit))
-    (set! PointFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PointFactory__sv_instance v))
     v))
 (register PointFactory__clinit (Fn [] Long) "PointFactory__clinit")
 (defn PointFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PointFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! PointFactory__sv_instance (PointFactory__new_0))
+        (let [jo1 (PointFactory__new_0)] (when (Long.= jexc 0l) (set! PointFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -26,7 +26,8 @@
 (defn SoundThreadPool__sset_instance [v]
   (do
     (ignore (SoundThreadPool__clinit))
-    (set! SoundThreadPool__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! SoundThreadPool__sv_instance v))
     v))
 (register SoundThreadPool__clinit (Fn [] Long) "SoundThreadPool__clinit")
 (defn SoundThreadPool__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! SoundThreadPool__sinit 1l)
         (ignore (Object__clinit))
-        (set! SoundThreadPool__sv_instance (ThreadPool__new_3 (jr_str "Sound") 1l (ThreadPool__sget_NORMAL_PRIORITY)))
+        (let [jo1 (ThreadPool__new_3 (jr_str "Sound") 1l (ThreadPool__sget_NORMAL_PRIORITY))] (when (Long.= jexc 0l) (set! SoundThreadPool__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

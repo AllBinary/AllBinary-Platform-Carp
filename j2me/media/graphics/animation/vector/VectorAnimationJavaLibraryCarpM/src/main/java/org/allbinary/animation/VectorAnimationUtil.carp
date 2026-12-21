@@ -26,7 +26,8 @@
 (defn VectorAnimationUtil__sset_instance [v]
   (do
     (ignore (VectorAnimationUtil__clinit))
-    (set! VectorAnimationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! VectorAnimationUtil__sv_instance v))
     v))
 (register VectorAnimationUtil__clinit (Fn [] Long) "VectorAnimationUtil__clinit")
 (defn VectorAnimationUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! VectorAnimationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! VectorAnimationUtil__sv_instance (VectorAnimationUtil__new_0))
+        (let [jo1 (VectorAnimationUtil__new_0)] (when (Long.= jexc 0l) (set! VectorAnimationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,8 +87,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI (Fn [Long Long Long] Long) "VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI")
-(defn VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI [this p_vector p_pointsPerFrame]
+(register VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int (Fn [Long Long Long] Long) "VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int")
+(defn VectorAnimationUtil__m_toAnimationArrayFromListOfPointListWithPointsPerFrame_2__pOI__xBasicArrayList_int [this p_vector p_pointsPerFrame]
   (let-do [l_vector 0l l_pointsPerFrame 0l l_size 0l l_points 0l l_nextBasicArrayList 0l l_framePoints 0l l_index 0l jfirst_N66680 false l_pointIndex 0l jfirst_N66784 false jret 0l jx 0l]
     (set! l_vector p_vector)
     (set! l_pointsPerFrame p_pointsPerFrame)
@@ -118,12 +119,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextBasicArrayList (jr_aget (jgetf_objectArray l_vector) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_vector) l_index)] (when (Long.= jexc 0l) (set! l_nextBasicArrayList jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_framePoints (jm_toFrameArrayFromPointBasicArrayList_1__hO this l_nextBasicArrayList))
+                (let [jo2 (jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList this l_nextBasicArrayList)] (when (Long.= jexc 0l) (set! l_framePoints jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -164,8 +165,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO (Fn [Long Long] Long) "VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO")
-(defn VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO [this p_vector]
+(register VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList (Fn [Long Long] Long) "VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList")
+(defn VectorAnimationUtil__m_toAnimationArrayFromListOfPointList_1__pO__xBasicArrayList [this p_vector]
   (let-do [l_vector 0l l_size 0l l_points 0l l_nextBasicArrayList 0l l_framePoints 0l l_index 0l jfirst_N67376 false l_pointIndex 0l jfirst_N67548 false jret 0l jx 0l]
     (set! l_vector p_vector)
     (set! l_size (jm_size_0 l_vector))
@@ -195,12 +196,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextBasicArrayList (jr_aget (jgetf_objectArray l_vector) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_vector) l_index)] (when (Long.= jexc 0l) (set! l_nextBasicArrayList jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_framePoints (jm_toFrameArrayFromPointBasicArrayList_1__hO this l_nextBasicArrayList))
+                (let [jo2 (jm_toFrameArrayFromPointBasicArrayList_1__hO__xBasicArrayList this l_nextBasicArrayList)] (when (Long.= jexc 0l) (set! l_framePoints jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -246,8 +247,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO (Fn [Long Long] Long) "VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO")
-(defn VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO [this p_list]
+(register VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList (Fn [Long Long] Long) "VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList")
+(defn VectorAnimationUtil__m_toFrameArrayFromPointBasicArrayList_1__pO__xBasicArrayList [this p_list]
   (let-do [l_list 0l l_points 0l l_size 0l l_index 0l jfirst_N68045 false l_nextPoint 0l jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_points (jr_newArray2 (jm_size_0 l_list) 2l))

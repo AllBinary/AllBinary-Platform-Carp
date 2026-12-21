@@ -12,7 +12,8 @@
 (defn OpenGLThreadUtil__sset_instance [v]
   (do
     (ignore (OpenGLThreadUtil__clinit))
-    (set! OpenGLThreadUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! OpenGLThreadUtil__sv_instance v))
     v))
 (register OpenGLThreadUtil__clinit (Fn [] Long) "OpenGLThreadUtil__clinit")
 (defn OpenGLThreadUtil__clinit []
@@ -25,7 +26,7 @@
       (do
         (set! OpenGLThreadUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! OpenGLThreadUtil__sv_instance (OpenGLThreadUtil__new_0))
+        (let [jo1 (OpenGLThreadUtil__new_0)] (when (Long.= jexc 0l) (set! OpenGLThreadUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -71,8 +72,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register OpenGLThreadUtil__m_set_1__pO (Fn [Long Long] Long) "OpenGLThreadUtil__m_set_1__pO")
-(defn OpenGLThreadUtil__m_set_1__pO [this p_glSurfaceView]
+(register OpenGLThreadUtil__m_set_1__pO__xAny (Fn [Long Long] Long) "OpenGLThreadUtil__m_set_1__pO__xAny")
+(defn OpenGLThreadUtil__m_set_1__pO__xAny [this p_glSurfaceView]
   (let-do [l_glSurfaceView 0l]
     (set! l_glSurfaceView p_glSurfaceView)
     0l))

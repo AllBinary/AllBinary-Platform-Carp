@@ -77,9 +77,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register LayerPlacer__m_processList_1__pO (Fn [Long Long] Long) "LayerPlacer__m_processList_1__pO")
-(defn LayerPlacer__m_processList_1__pO [this p_list]
-  (let-do [l_list 0l l_size 0l l_layerPlacementInterface 0l l_index 0l jfirst_N70008 false jret 0l jx 0l]
+(register LayerPlacer__m_processList_1__pO__xBasicArrayList (Fn [Long Long] Long) "LayerPlacer__m_processList_1__pO__xBasicArrayList")
+(defn LayerPlacer__m_processList_1__pO__xBasicArrayList [this p_list]
+  (let-do [l_list 0l l_size 0l l_layerPlacementInterface 0l l_index 0l jfirst_N70385 false jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_size (jm_size_0 l_list))
     (when (not (Long.= jexc 0l))
@@ -90,22 +90,22 @@
       (do
         (set! l_layerPlacementInterface 0l)
         (set! l_index 0l)
-        (set! jfirst_N70008 true)
+        (set! jfirst_N70385 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70008)
+            (when (not jfirst_N70385)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70008 false)
+            (set! jfirst_N70385 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_layerPlacementInterface (jr_aget (jgetf_objectArray l_list) l_index))
+                (let [jo1 (jr_aget (jgetf_objectArray l_list) l_index)] (when (Long.= jexc 0l) (set! l_layerPlacementInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_process_1__hO this l_layerPlacementInterface))
+                (ignore (jm_process_1__hO__xLayerPlacementInterface this l_layerPlacementInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -118,11 +118,11 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register LayerPlacer__m_process_1__pO (Fn [Long Long] Long) "LayerPlacer__m_process_1__pO")
-(defn LayerPlacer__m_process_1__pO [this p_layerPlacementInterface]
+(register LayerPlacer__m_process_1__pO__xLayerPlacementInterface (Fn [Long Long] Long) "LayerPlacer__m_process_1__pO__xLayerPlacementInterface")
+(defn LayerPlacer__m_process_1__pO__xLayerPlacementInterface [this p_layerPlacementInterface]
   (let-do [l_layerPlacementInterface 0l l_relativePoint 0l l_layerInterfaceFactory 0l l_hashtable 0l l_enumeration 0l l_point 0l l_layerHashtable 0l l_x 0l l_y 0l l_z 0l l_layerInterface 0l jret 0l jx 0l]
     (set! l_layerPlacementInterface p_layerPlacementInterface)
-    (set! l_relativePoint (jm_getPoint_1__hO this l_layerPlacementInterface))
+    (set! l_relativePoint (jm_getPoint_1__hO__xLayerPlacementInterface this l_layerPlacementInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -156,39 +156,39 @@
         (set! l_y 0l)
         (set! l_z 0l)
         (set! l_layerInterface 0l)
-        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO (LayerPlacer__uget_enumerationUtil this) l_enumeration)))
+        (while (and (Long.= jx 0l) (jt (jm_hasMoreElements_1__hO__xEnumeration (LayerPlacer__uget_enumerationUtil this) l_enumeration)) (Long.= jexc 0l))
           (do
-            (set! l_point (jm_nextElement_1__hO (LayerPlacer__uget_enumerationUtil this) l_enumeration))
+            (let [jo1 (jm_nextElement_1__hO__xEnumeration (LayerPlacer__uget_enumerationUtil this) l_enumeration)] (when (Long.= jexc 0l) (set! l_point jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_layerHashtable (jm_get_1__hO l_hashtable l_point))
+                (let [jo2 (jm_get_1__hO__xGPoint l_hashtable l_point)] (when (Long.= jexc 0l) (set! l_layerHashtable jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_x (ji (Long.+ (jm_getX_0 l_point) (jm_getX_0 l_relativePoint))))
+                (let [jo3 (ji (Long.+ (jm_getX_0 l_point) (jm_getX_0 l_relativePoint)))] (when (Long.= jexc 0l) (set! l_x jo3)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_y (ji (Long.+ (jm_getY_0 l_point) (jm_getY_0 l_relativePoint))))
+                (let [jo4 (ji (Long.+ (jm_getY_0 l_point) (jm_getY_0 l_relativePoint)))] (when (Long.= jexc 0l) (set! l_y jo4)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_z (ji (Long.+ (jm_getZ_0 l_point) (jm_getZ_0 l_relativePoint))))
+                (let [jo5 (ji (Long.+ (jm_getZ_0 l_point) (jm_getZ_0 l_relativePoint)))] (when (Long.= jexc 0l) (set! l_z jo5)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_layerInterface (jm_getNexInstance_4__hOIII l_layerInterfaceFactory l_layerHashtable l_x l_y l_z))
+                (let [jo6 (jm_getNexInstance_4__hOIII__xABHashtable_int_int_int l_layerInterfaceFactory l_layerHashtable l_x l_y l_z)] (when (Long.= jexc 0l) (set! l_layerInterface jo6)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_visit_1__hO (LayerPlacer__uget_layerInterfaceVisitor this) l_layerInterface))
+                (ignore (jm_visit_1__hO__xAllBinaryLayer (LayerPlacer__uget_layerInterfaceVisitor this) l_layerInterface))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -201,8 +201,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register LayerPlacer__m_getPoint_1__pO (Fn [Long Long] Long) "LayerPlacer__m_getPoint_1__pO")
-(defn LayerPlacer__m_getPoint_1__pO [this p_layerPlacementInterface]
+(register LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface (Fn [Long Long] Long) "LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface")
+(defn LayerPlacer__m_getPoint_1__pO__xLayerPlacementInterface [this p_layerPlacementInterface]
   (let-do [l_layerPlacementInterface 0l l_pointFactory 0l l_layerPlacementType 0l l_width 0l l_height 0l l_x 0l l_y 0l jret 0l jx 0l]
     (set! l_layerPlacementInterface p_layerPlacementInterface)
     (set! l_pointFactory (PointFactory__s_getInstance_0))

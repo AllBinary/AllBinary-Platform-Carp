@@ -99,7 +99,7 @@
     jret))
 (register TitleBodyValidation__init_1 (Fn [Long Long] Long) "TitleBodyValidation__init_1")
 (defn TitleBodyValidation__init_1 [this p_document]
-  (let-do [l_document 0l l_nodeList 0l l_index 0l jfirst_N70790 false l_aBodyNode 0l l_aBodyValueNode 0l l_titleNode 0l jret 0l jx 0l]
+  (let-do [l_document 0l l_nodeList 0l l_index 0l jfirst_N71918 false l_aBodyNode 0l l_aBodyValueNode 0l l_titleNode 0l jret 0l jx 0l]
     (set! l_document p_document)
     (ignore (Validation__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -126,13 +126,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70790 true)
+        (set! jfirst_N71918 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70790)
+            (when (not jfirst_N71918)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70790 false)
-            (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+            (set! jfirst_N71918 false)
+            (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -146,7 +146,7 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (TitleBodyValidation__uset_body this (DomNodeHelper__s_getTextNodeValue_1__hO l_aBodyValueNode)))
+                (ignore (TitleBodyValidation__uset_body this (DomNodeHelper__s_getTextNodeValue_1__hO__xNode l_aBodyValueNode)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -212,7 +212,7 @@
                 (set! jx 1l)))))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_getFormData_1__hO this l_hashMap))
+        (ignore (jm_getFormData_1__hO__xHashMap this l_hashMap))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -237,8 +237,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register TitleBodyValidation__m_getFormData_1__pO (Fn [Long Long] Long) "TitleBodyValidation__m_getFormData_1__pO")
-(defn TitleBodyValidation__m_getFormData_1__pO [this p_hashMap]
+(register TitleBodyValidation__m_getFormData_1__pO__xHashMap (Fn [Long Long] Long) "TitleBodyValidation__m_getFormData_1__pO__xHashMap")
+(defn TitleBodyValidation__m_getFormData_1__pO__xHashMap [this p_hashMap]
   (let-do [l_hashMap 0l jret 0l jx 0l]
     (set! l_hashMap p_hashMap)
     (ignore (TitleBodyValidation__uset_body this (jm_get_1__hS l_hashMap (jgetf_NAME (BodyData__s_getInstance_0)))))
@@ -384,8 +384,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TitleBodyValidation__m_toValidationInfoNode_1__pO (Fn [Long Long] Long) "TitleBodyValidation__m_toValidationInfoNode_1__pO")
-(defn TitleBodyValidation__m_toValidationInfoNode_1__pO [this p_document]
+(register TitleBodyValidation__m_toValidationInfoNode_1__pO__xDocument (Fn [Long Long] Long) "TitleBodyValidation__m_toValidationInfoNode_1__pO__xDocument")
+(defn TitleBodyValidation__m_toValidationInfoNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! jret 0l)
@@ -395,8 +395,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TitleBodyValidation__m_toXmlNode_1__pO (Fn [Long Long] Long) "TitleBodyValidation__m_toXmlNode_1__pO")
-(defn TitleBodyValidation__m_toXmlNode_1__pO [this p_document]
+(register TitleBodyValidation__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "TitleBodyValidation__m_toXmlNode_1__pO__xDocument")
+(defn TitleBodyValidation__m_toXmlNode_1__pO__xDocument [this p_document]
   (let-do [l_document 0l l_node 0l jret 0l jx 0l]
     (set! l_document p_document)
     (when (jt (jm_contains_1__hU (LogConfigTypes__sget_LOGGING) (jgetf_VIEW (LogConfigTypeFactory__s_getInstance_0))))
@@ -408,14 +408,14 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_node (ModDomHelper__s_createNameValueNodes_3__hOSS l_document (jgetf_NAME (BodyData__s_getInstance_0)) (TitleBodyValidation__uget_body this)))
+        (set! l_node (ModDomHelper__s_createNameValueNodes_3__hOSS__xDocument_String_String l_document (jgetf_NAME (BodyData__s_getInstance_0)) (TitleBodyValidation__uget_body this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO (TitleBodyValidation__uget_titleValidation this) l_document)))
+        (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO__xDocument (TitleBodyValidation__uget_titleValidation this) l_document)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

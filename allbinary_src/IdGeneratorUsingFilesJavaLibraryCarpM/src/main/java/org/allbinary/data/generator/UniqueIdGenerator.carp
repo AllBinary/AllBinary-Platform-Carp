@@ -27,7 +27,8 @@
 (defn UniqueIdGenerator__sset_EXT [v]
   (do
     (ignore (UniqueIdGenerator__clinit))
-    (set! UniqueIdGenerator__sv_EXT v)
+    (when (Long.= jexc 0l)
+      (set! UniqueIdGenerator__sv_EXT v))
     v))
 (register UniqueIdGenerator__clinit (Fn [] Long) "UniqueIdGenerator__clinit")
 (defn UniqueIdGenerator__clinit []
@@ -160,7 +161,7 @@
     jret))
 (register UniqueIdGenerator__m_getNext_0 (Fn [Long] Long) "UniqueIdGenerator__m_getNext_0")
 (defn UniqueIdGenerator__m_getNext_0 [this]
-  (let-do [l_idData 0l l_idOutData 0l l_idFile 0l l_idOutFile 0l l_idLong 0l l_e 0l l_commonStrings 0l jsave_N73346 0l jret 0l jx 0l]
+  (let-do [l_idData 0l l_idOutData 0l l_idFile 0l l_idOutFile 0l l_idLong 0l l_e 0l l_commonStrings 0l jsave_N73360 0l jfx_3 0l jret 0l jx 0l]
     (set! l_idData 0l)
     (set! l_idOutData 0l)
     (while (Long.= jx 0l)
@@ -170,7 +171,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_idData (AbDataInputStream__new_1 l_idFile))
+            (let [jo1 (AbDataInputStream__new_1 l_idFile)] (when (Long.= jexc 0l) (set! l_idData jo1)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -185,7 +186,7 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! l_idOutData (AbDataOutputStream__new_1 l_idOutFile))
+            (let [jo2 (AbDataOutputStream__new_1 l_idOutFile)] (when (Long.= jexc 0l) (set! l_idOutData jo2)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -228,25 +229,26 @@
             (do
               (set! jret (jr_str "Error"))
               (set! jx 1l))))))
+    (set! jfx_3 jx)
+    (set! jx 0l)
+    (set! jsave_N73360 jexc)
+    (set! jexc 0l)
+    (ignore (jm_close_1__hO__xAbDataInputStream (StreamUtil__s_getInstance_0) l_idData))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! jsave_N73346 jexc)
-        (set! jexc 0l)
-        (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_idData))
+        (ignore (jm_close_1__hO__xAbDataOutputStream (StreamUtil__s_getInstance_0) l_idOutData))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))
-        (when (Long.= jx 0l)
-          (do
-            (ignore (jm_close_1__hO (StreamUtil__s_getInstance_0) l_idOutData))
-            (when (not (Long.= jexc 0l))
-              (do
-                (set! jret 0l)
-                (set! jx 1l)))))
-        (when (Long.= jx 0l)
-          (when (Long.= jexc 0l)
-            (set! jexc jsave_N73346)))))
+            (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (when (Long.= jexc 0l)
+        (set! jexc jsave_N73360)))
+    (when (Long.= jx 0l) (set! jx jfx_3))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

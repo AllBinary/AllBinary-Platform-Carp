@@ -26,7 +26,8 @@
 (defn TsUtil__sset_instance [v]
   (do
     (ignore (TsUtil__clinit))
-    (set! TsUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TsUtil__sv_instance v))
     v))
 (register TsUtil__clinit (Fn [] Long) "TsUtil__clinit")
 (defn TsUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! TsUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! TsUtil__sv_instance (TsUtil__new_0))
+        (let [jo1 (TsUtil__new_0)] (when (Long.= jexc 0l) (set! TsUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TsUtil__m_hashCode_1__pO (Fn [Long Long] Long) "TsUtil__m_hashCode_1__pO")
-(defn TsUtil__m_hashCode_1__pO [this p_anyType]
+(register TsUtil__m_hashCode_1__pO__xAny (Fn [Long Long] Long) "TsUtil__m_hashCode_1__pO__xAny")
+(defn TsUtil__m_hashCode_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! jret (jm_hashCode_0 l_anyType))
@@ -96,8 +97,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TsUtil__m_waitFor_2__pOL (Fn [Long Long Long] Long) "TsUtil__m_waitFor_2__pOL")
-(defn TsUtil__m_waitFor_2__pOL [this p_any p_timeoutMillis]
+(register TsUtil__m_waitFor_2__pOL__xAny_long (Fn [Long Long Long] Long) "TsUtil__m_waitFor_2__pOL__xAny_long")
+(defn TsUtil__m_waitFor_2__pOL__xAny_long [this p_any p_timeoutMillis]
   (let-do [l_any 0l l_timeoutMillis 0l l_anyType 0l jret 0l jx 0l]
     (set! l_any p_any)
     (set! l_timeoutMillis p_timeoutMillis)
@@ -112,21 +113,21 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TsUtil__m_getRecord_2__pOI (Fn [Long Long Long] Long) "TsUtil__m_getRecord_2__pOI")
-(defn TsUtil__m_getRecord_2__pOI [this p_anyType p_recordId]
+(register TsUtil__m_getRecord_2__pOI__xAny_int (Fn [Long Long Long] Long) "TsUtil__m_getRecord_2__pOI__xAny_int")
+(defn TsUtil__m_getRecord_2__pOI__xAny_int [this p_anyType p_recordId]
   (let-do [l_anyType 0l l_recordId 0l l_recordStore 0l l_data 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! l_recordId p_recordId)
     (set! l_recordStore l_anyType)
     (set! l_data 0l)
-    (set! l_data (jr_newArray (jm_getRecordSize_1__hI l_recordStore l_recordId)))
+    (let [jo1 (jr_newArray (jm_getRecordSize_1__hI l_recordStore l_recordId))] (when (Long.= jexc 0l) (set! l_data jo1)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_getRecord_3__hIAI l_recordStore l_recordId l_data 0l))
+        (ignore (jm_getRecord_3__hIAI__xint_byteA_int l_recordStore l_recordId l_data 0l))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -164,12 +165,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TsUtil__m_equalsNotstring_2__pOO (Fn [Long Long Long] Long) "TsUtil__m_equalsNotstring_2__pOO")
-(defn TsUtil__m_equalsNotstring_2__pOO [this p_anyType p_object2]
+(register TsUtil__m_equalsNotstring_2__pOO__xAny_Any (Fn [Long Long Long] Long) "TsUtil__m_equalsNotstring_2__pOO__xAny_Any")
+(defn TsUtil__m_equalsNotstring_2__pOO__xAny_Any [this p_anyType p_object2]
   (let-do [l_anyType 0l l_object2 0l jret 0l jx 0l]
     (set! l_anyType p_anyType)
     (set! l_object2 p_object2)
-    (set! jret (jm_equals_1__hO l_anyType l_object2))
+    (set! jret (jm_equals_1__hO__xAny l_anyType l_object2))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do
@@ -209,8 +210,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TsUtil__m_isItemListener_1__pO (Fn [Long Long] Long) "TsUtil__m_isItemListener_1__pO")
-(defn TsUtil__m_isItemListener_1__pO [this p_owner]
+(register TsUtil__m_isItemListener_1__pO__xDisplayable (Fn [Long Long] Long) "TsUtil__m_isItemListener_1__pO__xDisplayable")
+(defn TsUtil__m_isItemListener_1__pO__xDisplayable [this p_owner]
   (let-do [l_owner 0l jret 0l jx 0l]
     (set! l_owner p_owner)
     (if (jt (jb (jisa (jclass l_owner) jcid_Form)))
@@ -225,8 +226,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TsUtil__m_printAvailableMethods_1__pO (Fn [Long Long] Long) "TsUtil__m_printAvailableMethods_1__pO")
-(defn TsUtil__m_printAvailableMethods_1__pO [this p_anyType]
+(register TsUtil__m_printAvailableMethods_1__pO__xAny (Fn [Long Long] Long) "TsUtil__m_printAvailableMethods_1__pO__xAny")
+(defn TsUtil__m_printAvailableMethods_1__pO__xAny [this p_anyType]
   (let-do [l_anyType 0l]
     (set! l_anyType p_anyType)
     0l))

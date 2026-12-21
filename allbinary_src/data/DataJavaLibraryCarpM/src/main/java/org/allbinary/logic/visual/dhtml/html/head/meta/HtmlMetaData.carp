@@ -27,7 +27,8 @@
 (defn HtmlMetaData__sset_instance [v]
   (do
     (ignore (HtmlMetaData__clinit))
-    (set! HtmlMetaData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! HtmlMetaData__sv_instance v))
     v))
 (register HtmlMetaData__clinit (Fn [] Long) "HtmlMetaData__clinit")
 (defn HtmlMetaData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! HtmlMetaData__sinit 1l)
         (ignore (Object__clinit))
-        (set! HtmlMetaData__sv_instance (HtmlMetaData__new_0))
+        (let [jo1 (HtmlMetaData__new_0)] (when (Long.= jexc 0l) (set! HtmlMetaData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

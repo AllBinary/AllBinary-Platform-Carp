@@ -26,7 +26,8 @@
 (defn ColorChangeEventHandler__sset_eventHandler [v]
   (do
     (ignore (ColorChangeEventHandler__clinit))
-    (set! ColorChangeEventHandler__sv_eventHandler v)
+    (when (Long.= jexc 0l)
+      (set! ColorChangeEventHandler__sv_eventHandler v))
     v))
 (register ColorChangeEventHandler__clinit (Fn [] Long) "ColorChangeEventHandler__clinit")
 (defn ColorChangeEventHandler__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ColorChangeEventHandler__sinit 1l)
         (ignore (BasicEventHandler__clinit))
-        (set! ColorChangeEventHandler__sv_eventHandler (ColorChangeEventHandler__new_0))
+        (let [jo1 (ColorChangeEventHandler__new_0)] (when (Long.= jexc 0l) (set! ColorChangeEventHandler__sv_eventHandler jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

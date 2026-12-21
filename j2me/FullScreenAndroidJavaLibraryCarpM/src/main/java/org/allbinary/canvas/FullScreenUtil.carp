@@ -26,7 +26,8 @@
 (defn FullScreenUtil__sset_instance [v]
   (do
     (ignore (FullScreenUtil__clinit))
-    (set! FullScreenUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! FullScreenUtil__sv_instance v))
     v))
 (register FullScreenUtil__clinit (Fn [] Long) "FullScreenUtil__clinit")
 (defn FullScreenUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! FullScreenUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! FullScreenUtil__sv_instance (FullScreenUtil__new_0))
+        (let [jo1 (FullScreenUtil__new_0)] (when (Long.= jexc 0l) (set! FullScreenUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,14 +86,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FullScreenUtil__m_initOnRun_2__pOO (Fn [Long Long Long] Long) "FullScreenUtil__m_initOnRun_2__pOO")
-(defn FullScreenUtil__m_initOnRun_2__pOO [this p_fullScreenInterface p_commandListener]
+(register FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener (Fn [Long Long Long] Long) "FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener")
+(defn FullScreenUtil__m_initOnRun_2__pOO__xCanvas_CommandListener [this p_fullScreenInterface p_commandListener]
   (let-do [l_fullScreenInterface 0l l_commandListener 0l]
     (set! l_fullScreenInterface p_fullScreenInterface)
     (set! l_commandListener p_commandListener)
     0l))
-(register FullScreenUtil__m_init_1__pO (Fn [Long Long] Long) "FullScreenUtil__m_init_1__pO")
-(defn FullScreenUtil__m_init_1__pO [this p_fullScreenInterface]
+(register FullScreenUtil__m_init_1__pO__xCanvas (Fn [Long Long] Long) "FullScreenUtil__m_init_1__pO__xCanvas")
+(defn FullScreenUtil__m_init_1__pO__xCanvas [this p_fullScreenInterface]
   (let-do [l_fullScreenInterface 0l]
     (set! l_fullScreenInterface p_fullScreenInterface)
     0l))
@@ -107,8 +108,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register FullScreenUtil__m_isScreenChangeCanvas_1__pO (Fn [Long Long] Long) "FullScreenUtil__m_isScreenChangeCanvas_1__pO")
-(defn FullScreenUtil__m_isScreenChangeCanvas_1__pO [this p_fullScreenInterface]
+(register FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas (Fn [Long Long] Long) "FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas")
+(defn FullScreenUtil__m_isScreenChangeCanvas_1__pO__xCanvas [this p_fullScreenInterface]
   (let-do [l_fullScreenInterface 0l jret 0l jx 0l]
     (set! l_fullScreenInterface p_fullScreenInterface)
     (set! jret (jm_isScreenChange_1__hZ this (jm_isFullScreenMode_0 l_fullScreenInterface)))

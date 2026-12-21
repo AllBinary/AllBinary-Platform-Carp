@@ -27,7 +27,8 @@
 (defn FlagGameResources__sset_ICON [v]
   (do
     (ignore (FlagGameResources__clinit))
-    (set! FlagGameResources__sv_ICON v)
+    (when (Long.= jexc 0l)
+      (set! FlagGameResources__sv_ICON v))
     v))
 (def FlagGameResources__sv_BUILD 0l)
 (register FlagGameResources__sget_BUILD (Fn [] Long) "FlagGameResources__sget_BUILD")
@@ -39,7 +40,8 @@
 (defn FlagGameResources__sset_BUILD [v]
   (do
     (ignore (FlagGameResources__clinit))
-    (set! FlagGameResources__sv_BUILD v)
+    (when (Long.= jexc 0l)
+      (set! FlagGameResources__sv_BUILD v))
     v))
 (def FlagGameResources__sv_DESTROY 0l)
 (register FlagGameResources__sget_DESTROY (Fn [] Long) "FlagGameResources__sget_DESTROY")
@@ -51,7 +53,8 @@
 (defn FlagGameResources__sset_DESTROY [v]
   (do
     (ignore (FlagGameResources__clinit))
-    (set! FlagGameResources__sv_DESTROY v)
+    (when (Long.= jexc 0l)
+      (set! FlagGameResources__sv_DESTROY v))
     v))
 (def FlagGameResources__sv_ICON_BUILD 0l)
 (register FlagGameResources__sget_ICON_BUILD (Fn [] Long) "FlagGameResources__sget_ICON_BUILD")
@@ -63,7 +66,8 @@
 (defn FlagGameResources__sset_ICON_BUILD [v]
   (do
     (ignore (FlagGameResources__clinit))
-    (set! FlagGameResources__sv_ICON_BUILD v)
+    (when (Long.= jexc 0l)
+      (set! FlagGameResources__sv_ICON_BUILD v))
     v))
 (register FlagGameResources__clinit (Fn [] Long) "FlagGameResources__clinit")
 (defn FlagGameResources__clinit []
@@ -79,7 +83,7 @@
         (set! FlagGameResources__sv_ICON (jr_str "_icon"))
         (set! FlagGameResources__sv_BUILD (jr_str "_build"))
         (set! FlagGameResources__sv_DESTROY (jr_str "_destroy"))
-        (set! FlagGameResources__sv_ICON_BUILD (jr_concat (jr_str "_icon") (FlagGameResources__sget_BUILD)))
+        (let [jo1 (jr_concat (jr_str "_icon") (FlagGameResources__sget_BUILD))] (when (Long.= jexc 0l) (set! FlagGameResources__sv_ICON_BUILD jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

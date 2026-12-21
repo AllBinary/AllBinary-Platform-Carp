@@ -27,7 +27,8 @@
 (defn TextNotificationUtil__sset_instance [v]
   (do
     (ignore (TextNotificationUtil__clinit))
-    (set! TextNotificationUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! TextNotificationUtil__sv_instance v))
     v))
 (register TextNotificationUtil__clinit (Fn [] Long) "TextNotificationUtil__clinit")
 (defn TextNotificationUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TextNotificationUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! TextNotificationUtil__sv_instance (TextNotificationUtil__new_0))
+        (let [jo1 (TextNotificationUtil__new_0)] (when (Long.= jexc 0l) (set! TextNotificationUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -184,7 +185,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_fireEvent_1__hO (TextNotificationUtil__uget_gameNotificationEventHandler this) l_gameNotificationEvent))
+        (ignore (jm_fireEvent_1__hO__xGameNotificationEvent (TextNotificationUtil__uget_gameNotificationEventHandler this) l_gameNotificationEvent))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

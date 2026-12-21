@@ -26,7 +26,8 @@
 (defn LayerPartialCellPositionsUtil__sset_instance [v]
   (do
     (ignore (LayerPartialCellPositionsUtil__clinit))
-    (set! LayerPartialCellPositionsUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! LayerPartialCellPositionsUtil__sv_instance v))
     v))
 (register LayerPartialCellPositionsUtil__clinit (Fn [] Long) "LayerPartialCellPositionsUtil__clinit")
 (defn LayerPartialCellPositionsUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! LayerPartialCellPositionsUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! LayerPartialCellPositionsUtil__sv_instance (LayerPartialCellPositionsUtil__new_0))
+        (let [jo1 (LayerPartialCellPositionsUtil__new_0)] (when (Long.= jexc 0l) (set! LayerPartialCellPositionsUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -74,8 +75,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register LayerPartialCellPositionsUtil__m_getAll_3__pOOO (Fn [Long Long Long Long] Long) "LayerPartialCellPositionsUtil__m_getAll_3__pOOO")
-(defn LayerPartialCellPositionsUtil__m_getAll_3__pOOO [this p_geographicMapInterface p_layerInterface p_reusableList]
+(register LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_AllBinaryLayer_BasicArrayList (Fn [Long Long Long Long] Long) "LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_AllBinaryLayer_BasicArrayList")
+(defn LayerPartialCellPositionsUtil__m_getAll_3__pOOO__xBasicGeographicMap_AllBinaryLayer_BasicArrayList [this p_geographicMapInterface p_layerInterface p_reusableList]
   (let-do [l_geographicMapInterface 0l l_layerInterface 0l l_reusableList 0l l_topLeftGeographicMapCellPosition 0l l_topRightGeographicMapCellPosition 0l l_bottomLeftGeographicMapCellPosition 0l l_bottomRightGeographicMapCellPosition 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_layerInterface p_layerInterface)
@@ -116,7 +117,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_topLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
         (do
-          (ignore (jm_add_1__hO l_reusableList l_topLeftGeographicMapCellPosition))
+          (ignore (jm_add_1__hO__xGeographicMapCellPosition l_reusableList l_topLeftGeographicMapCellPosition))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -124,23 +125,23 @@
     (when (Long.= jx 0l)
       (when (jt (jb (and (jt (jb (not (Long.= l_topRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jb (not (Long.= l_topLeftGeographicMapCellPosition l_topRightGeographicMapCellPosition)))))))
         (do
-          (ignore (jm_add_1__hO l_reusableList l_topRightGeographicMapCellPosition))
+          (ignore (jm_add_1__hO__xGeographicMapCellPosition l_reusableList l_topRightGeographicMapCellPosition))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))))
     (when (Long.= jx 0l)
-      (when (jt (jb (and (jt (jb (not (Long.= l_bottomLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jnot (jm_contains_1__hO l_reusableList l_bottomLeftGeographicMapCellPosition))))))
+      (when (jt (jb (and (jt (jb (not (Long.= l_bottomLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jnot (jm_contains_1__hO__xGeographicMapCellPosition l_reusableList l_bottomLeftGeographicMapCellPosition))))))
         (do
-          (ignore (jm_add_1__hO l_reusableList l_bottomLeftGeographicMapCellPosition))
+          (ignore (jm_add_1__hO__xGeographicMapCellPosition l_reusableList l_bottomLeftGeographicMapCellPosition))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))))
     (when (Long.= jx 0l)
-      (when (jt (jb (and (jt (jb (not (Long.= l_bottomRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jnot (jm_contains_1__hO l_reusableList l_bottomRightGeographicMapCellPosition))))))
+      (when (jt (jb (and (jt (jb (not (Long.= l_bottomRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jnot (jm_contains_1__hO__xGeographicMapCellPosition l_reusableList l_bottomRightGeographicMapCellPosition))))))
         (do
-          (ignore (jm_add_1__hO l_reusableList l_bottomRightGeographicMapCellPosition))
+          (ignore (jm_add_1__hO__xGeographicMapCellPosition l_reusableList l_bottomRightGeographicMapCellPosition))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -154,8 +155,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO (Fn [Long Long Long Long Long Long] Long) "LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO")
-(defn LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO [this p_geographicMapInterface p_layerInterface p_dx p_dy p_reusableList]
+(register LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicMap_AllBinaryLayer_int_int_BasicArrayList (Fn [Long Long Long Long Long Long] Long) "LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicMap_AllBinaryLayer_int_int_BasicArrayList")
+(defn LayerPartialCellPositionsUtil__m_getAllDXY_5__pOOIIO__xBasicGeographicMap_AllBinaryLayer_int_int_BasicArrayList [this p_geographicMapInterface p_layerInterface p_dx p_dy p_reusableList]
   (let-do [l_geographicMapInterface 0l l_layerInterface 0l l_dx 0l l_dy 0l l_reusableList 0l l_topLeftGeographicMapCellPosition 0l l_topRightGeographicMapCellPosition 0l l_bottomLeftGeographicMapCellPosition 0l l_bottomRightGeographicMapCellPosition 0l jret 0l jx 0l]
     (set! l_geographicMapInterface p_geographicMapInterface)
     (set! l_layerInterface p_layerInterface)
@@ -198,7 +199,7 @@
     (when (Long.= jx 0l)
       (when (jt (jb (not (Long.= l_topLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION)))))
         (do
-          (ignore (jm_add_1__hO l_reusableList l_topLeftGeographicMapCellPosition))
+          (ignore (jm_add_1__hO__xGeographicMapCellPosition l_reusableList l_topLeftGeographicMapCellPosition))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -206,23 +207,23 @@
     (when (Long.= jx 0l)
       (when (jt (jb (and (jt (jb (not (Long.= l_topRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jb (not (Long.= l_topLeftGeographicMapCellPosition l_topRightGeographicMapCellPosition)))))))
         (do
-          (ignore (jm_add_1__hO l_reusableList l_topRightGeographicMapCellPosition))
+          (ignore (jm_add_1__hO__xGeographicMapCellPosition l_reusableList l_topRightGeographicMapCellPosition))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))))
     (when (Long.= jx 0l)
-      (when (jt (jb (and (jt (jb (not (Long.= l_bottomLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jnot (jm_contains_1__hO l_reusableList l_bottomLeftGeographicMapCellPosition))))))
+      (when (jt (jb (and (jt (jb (not (Long.= l_bottomLeftGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jnot (jm_contains_1__hO__xGeographicMapCellPosition l_reusableList l_bottomLeftGeographicMapCellPosition))))))
         (do
-          (ignore (jm_add_1__hO l_reusableList l_bottomLeftGeographicMapCellPosition))
+          (ignore (jm_add_1__hO__xGeographicMapCellPosition l_reusableList l_bottomLeftGeographicMapCellPosition))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))))
     (when (Long.= jx 0l)
-      (when (jt (jb (and (jt (jb (not (Long.= l_bottomRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jnot (jm_contains_1__hO l_reusableList l_bottomRightGeographicMapCellPosition))))))
+      (when (jt (jb (and (jt (jb (not (Long.= l_bottomRightGeographicMapCellPosition (SimpleGeographicMapCellPositionFactory__sget_NULL_GEOGRAPHIC_MAP_CELL_POSITION))))) (jt (jnot (jm_contains_1__hO__xGeographicMapCellPosition l_reusableList l_bottomRightGeographicMapCellPosition))))))
         (do
-          (ignore (jm_add_1__hO l_reusableList l_bottomRightGeographicMapCellPosition))
+          (ignore (jm_add_1__hO__xGeographicMapCellPosition l_reusableList l_bottomRightGeographicMapCellPosition))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

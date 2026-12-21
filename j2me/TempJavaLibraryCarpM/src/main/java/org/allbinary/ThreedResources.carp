@@ -26,7 +26,8 @@
 (defn ThreedResources__sset_threedResources [v]
   (do
     (ignore (ThreedResources__clinit))
-    (set! ThreedResources__sv_threedResources v)
+    (when (Long.= jexc 0l)
+      (set! ThreedResources__sv_threedResources v))
     v))
 (register ThreedResources__clinit (Fn [] Long) "ThreedResources__clinit")
 (defn ThreedResources__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! ThreedResources__sinit 1l)
         (ignore (Object__clinit))
-        (set! ThreedResources__sv_threedResources (ThreedResources__new_0))
+        (let [jo1 (ThreedResources__new_0)] (when (Long.= jexc 0l) (set! ThreedResources__sv_threedResources jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

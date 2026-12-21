@@ -26,7 +26,8 @@
 (defn RendererInitializedStupidTimerFactory__sset_instance [v]
   (do
     (ignore (RendererInitializedStupidTimerFactory__clinit))
-    (set! RendererInitializedStupidTimerFactory__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! RendererInitializedStupidTimerFactory__sv_instance v))
     v))
 (register RendererInitializedStupidTimerFactory__clinit (Fn [] Long) "RendererInitializedStupidTimerFactory__clinit")
 (defn RendererInitializedStupidTimerFactory__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! RendererInitializedStupidTimerFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! RendererInitializedStupidTimerFactory__sv_instance (StupidTimer__new_0))
+        (let [jo1 (StupidTimer__new_0)] (when (Long.= jexc 0l) (set! RendererInitializedStupidTimerFactory__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

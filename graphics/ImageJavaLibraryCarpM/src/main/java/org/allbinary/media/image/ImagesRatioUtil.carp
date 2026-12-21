@@ -27,7 +27,8 @@
 (defn ImagesRatioUtil__sset_instance [v]
   (do
     (ignore (ImagesRatioUtil__clinit))
-    (set! ImagesRatioUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ImagesRatioUtil__sv_instance v))
     v))
 (register ImagesRatioUtil__clinit (Fn [] Long) "ImagesRatioUtil__clinit")
 (defn ImagesRatioUtil__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ImagesRatioUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! ImagesRatioUtil__sv_instance (ImagesRatioUtil__new_0))
+        (let [jo1 (ImagesRatioUtil__new_0)] (when (Long.= jexc 0l) (set! ImagesRatioUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -104,14 +105,14 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register ImagesRatioUtil__m_isEqual_2__pAI (Fn [Long Long Long] Long) "ImagesRatioUtil__m_isEqual_2__pAI")
-(defn ImagesRatioUtil__m_isEqual_2__pAI [this p_bufferedImageArray p_totalImages]
+(register ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int (Fn [Long Long Long] Long) "ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int")
+(defn ImagesRatioUtil__m_isEqual_2__pAI__xBufferedImageA_int [this p_bufferedImageArray p_totalImages]
   (let-do [l_bufferedImageArray 0l l_totalImages 0l l_end 0l l_ratio 0l l_index 0l jfirst_N69540 false jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_totalImages p_totalImages)
     (set! l_end l_totalImages)
     (when (jt (jb (Long.< (jr_alen l_bufferedImageArray) l_totalImages)))
-      (set! l_end (jr_alen l_bufferedImageArray)))
+      (let [jo1 (jr_alen l_bufferedImageArray)] (when (Long.= jexc 0l) (set! l_end jo1))))
     (set! l_ratio (jd (Double./ (jf (jl2d (jm_getWidth_0 (jr_aget l_bufferedImageArray 0l)))) (jf (jl2d (jm_getHeight_0 (jr_aget l_bufferedImageArray 0l)))))))
     (when (not (Long.= jexc 0l))
       (do
@@ -148,15 +149,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImagesRatioUtil__m_getAverage_2__pAI (Fn [Long Long Long] Long) "ImagesRatioUtil__m_getAverage_2__pAI")
-(defn ImagesRatioUtil__m_getAverage_2__pAI [this p_bufferedImageArray p_totalImages]
+(register ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int (Fn [Long Long Long] Long) "ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int")
+(defn ImagesRatioUtil__m_getAverage_2__pAI__xBufferedImageA_int [this p_bufferedImageArray p_totalImages]
   (let-do [l_bufferedImageArray 0l l_totalImages 0l l_ratio 0l l_end 0l l_index 0l jfirst_N69929 false jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_totalImages p_totalImages)
     (set! l_ratio (jd 0.0))
     (set! l_end l_totalImages)
     (when (jt (jb (Long.< (jr_alen l_bufferedImageArray) l_totalImages)))
-      (set! l_end (jr_alen l_bufferedImageArray)))
+      (let [jo1 (jr_alen l_bufferedImageArray)] (when (Long.= jexc 0l) (set! l_end jo1))))
     (set! l_index 0l)
     (set! jfirst_N69929 true)
     (while (Long.= jx 0l)
@@ -168,7 +169,7 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! l_ratio (jd (Double.+ (jf l_ratio) (jf (jd (Double./ (jf (jl2d (jm_getWidth_0 (jr_aget l_bufferedImageArray l_index)))) (jf (jl2d (jm_getHeight_0 (jr_aget l_bufferedImageArray l_index))))))))))
+            (let [jo2 (jd (Double.+ (jf l_ratio) (jf (jd (Double./ (jf (jl2d (jm_getWidth_0 (jr_aget l_bufferedImageArray l_index)))) (jf (jl2d (jm_getHeight_0 (jr_aget l_bufferedImageArray l_index)))))))))] (when (Long.= jexc 0l) (set! l_ratio jo2)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -185,8 +186,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImagesRatioUtil__m_fudge_2__pOD (Fn [Long Long Long] Long) "ImagesRatioUtil__m_fudge_2__pOD")
-(defn ImagesRatioUtil__m_fudge_2__pOD [this p_bufferedImage p_ratio]
+(register ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double (Fn [Long Long Long] Long) "ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double")
+(defn ImagesRatioUtil__m_fudge_2__pOD__xBufferedImage_double [this p_bufferedImage p_ratio]
   (let-do [l_bufferedImage 0l l_ratio 0l l_imageRatio 0l l_point 0l l_newHeight 0l l_newWidth 0l l_commonLabels 0l l_newBufferedImage 0l l_g 0l l_firstColumnBufferedImage 0l l_lastColumnBufferedImage 0l l_index 0l jfirst_N71318 false l_firstRowBufferedImage 0l l_lastRowBufferedImage 0l jfirst_N71759 false jret 0l jx 0l]
     (set! l_bufferedImage p_bufferedImage)
     (set! l_ratio p_ratio)
@@ -219,7 +220,7 @@
     (when (Long.= jx 0l)
       (if (jt (jb (Double.> (jf l_ratio) (jf l_imageRatio))))
         (do
-          (set! l_newWidth (jr_d2i (jd (Double.* (jf (jl2d (jm_getHeight_0 l_bufferedImage))) (jf l_ratio)))))
+          (let [jo1 (jr_d2i (jd (Double.* (jf (jl2d (jm_getHeight_0 l_bufferedImage))) (jf l_ratio))))] (when (Long.= jexc 0l) (set! l_newWidth jo1)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -232,7 +233,7 @@
                   (set! jret 0l)
                   (set! jx 1l))))))
         (do
-          (set! l_newHeight (jr_d2i (jd (Double./ (jf (jl2d (jm_getWidth_0 l_bufferedImage))) (jf l_ratio)))))
+          (let [jo2 (jr_d2i (jd (Double./ (jf (jl2d (jm_getWidth_0 l_bufferedImage))) (jf l_ratio))))] (when (Long.= jexc 0l) (set! l_newHeight jo2)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -384,15 +385,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register ImagesRatioUtil__m_fudge_3__pAID (Fn [Long Long Long Long] Long) "ImagesRatioUtil__m_fudge_3__pAID")
-(defn ImagesRatioUtil__m_fudge_3__pAID [this p_bufferedImageArray p_totalImages p_ratio]
+(register ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double (Fn [Long Long Long Long] Long) "ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double")
+(defn ImagesRatioUtil__m_fudge_3__pAID__xBufferedImageA_int_double [this p_bufferedImageArray p_totalImages p_ratio]
   (let-do [l_bufferedImageArray 0l l_totalImages 0l l_ratio 0l l_end 0l l_fudgedBufferedImageArray 0l l_index 0l jfirst_N72304 false jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_totalImages p_totalImages)
     (set! l_ratio p_ratio)
     (set! l_end l_totalImages)
     (when (jt (jb (Long.< (jr_alen l_bufferedImageArray) l_totalImages)))
-      (set! l_end (jr_alen l_bufferedImageArray)))
+      (let [jo1 (jr_alen l_bufferedImageArray)] (when (Long.= jexc 0l) (set! l_end jo1))))
     (set! l_fudgedBufferedImageArray (jr_newArray l_end))
     (when (not (Long.= jexc 0l))
       (do

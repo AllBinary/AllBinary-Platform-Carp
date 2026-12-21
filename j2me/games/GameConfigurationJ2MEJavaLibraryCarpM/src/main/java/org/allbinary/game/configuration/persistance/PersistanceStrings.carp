@@ -27,7 +27,8 @@
 (defn PersistanceStrings__sset_instance [v]
   (do
     (ignore (PersistanceStrings__clinit))
-    (set! PersistanceStrings__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! PersistanceStrings__sv_instance v))
     v))
 (register PersistanceStrings__clinit (Fn [] Long) "PersistanceStrings__clinit")
 (defn PersistanceStrings__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! PersistanceStrings__sinit 1l)
         (ignore (Object__clinit))
-        (set! PersistanceStrings__sv_instance (PersistanceStrings__new_0))
+        (let [jo1 (PersistanceStrings__new_0)] (when (Long.= jexc 0l) (set! PersistanceStrings__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -27,7 +27,8 @@
 (defn RegistrationConfiguration__sset_SINGLETON [v]
   (do
     (ignore (RegistrationConfiguration__clinit))
-    (set! RegistrationConfiguration__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! RegistrationConfiguration__sv_SINGLETON v))
     v))
 (register RegistrationConfiguration__clinit (Fn [] Long) "RegistrationConfiguration__clinit")
 (defn RegistrationConfiguration__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! RegistrationConfiguration__sinit 1l)
         (ignore (Object__clinit))
-        (set! RegistrationConfiguration__sv_SINGLETON (RegistrationConfiguration__new_0))
+        (let [jo1 (RegistrationConfiguration__new_0)] (when (Long.= jexc 0l) (set! RegistrationConfiguration__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -113,7 +114,7 @@
 (register RegistrationConfiguration__m_toString_0 (Fn [Long] Long) "RegistrationConfiguration__m_toString_0")
 (defn RegistrationConfiguration__m_toString_0 [this]
   (let-do [jret 0l jx 0l]
-    (set! jret (jm_toString_0 (jm_append_1 (jm_append_1__hS (StringMaker__new_0) (jr_str "Registration Code: ")) (jr_strOf (jm_getRegistrationCode_0 this)))))
+    (set! jret (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Registration Code: ")) (jm_getRegistrationCode_0 this))))
     (set! jx 1l)
     (when (Long.= jx 0l)
       (do

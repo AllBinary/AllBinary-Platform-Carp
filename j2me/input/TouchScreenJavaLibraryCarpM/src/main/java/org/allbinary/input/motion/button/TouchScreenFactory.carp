@@ -27,7 +27,8 @@
 (defn TouchScreenFactory__sset_SINGLETON [v]
   (do
     (ignore (TouchScreenFactory__clinit))
-    (set! TouchScreenFactory__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! TouchScreenFactory__sv_SINGLETON v))
     v))
 (register TouchScreenFactory__clinit (Fn [] Long) "TouchScreenFactory__clinit")
 (defn TouchScreenFactory__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! TouchScreenFactory__sinit 1l)
         (ignore (Object__clinit))
-        (set! TouchScreenFactory__sv_SINGLETON (TouchScreenFactory__new_0))
+        (let [jo1 (TouchScreenFactory__new_0)] (when (Long.= jexc 0l) (set! TouchScreenFactory__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -188,8 +189,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TouchScreenFactory__m_setTouchScreenType_1__pO (Fn [Long Long] Long) "TouchScreenFactory__m_setTouchScreenType_1__pO")
-(defn TouchScreenFactory__m_setTouchScreenType_1__pO [this p_touchScreenType]
+(register TouchScreenFactory__m_setTouchScreenType_1__pO__xTouchScreenType (Fn [Long Long] Long) "TouchScreenFactory__m_setTouchScreenType_1__pO__xTouchScreenType")
+(defn TouchScreenFactory__m_setTouchScreenType_1__pO__xTouchScreenType [this p_touchScreenType]
   (let-do [l_touchScreenType 0l]
     (set! l_touchScreenType p_touchScreenType)
     (ignore (TouchScreenFactory__uset_touchScreenType this l_touchScreenType))

@@ -124,7 +124,7 @@
 (register MiniMapLayer__m_init_0 (Fn [Long] Long) "MiniMapLayer__m_init_0")
 (defn MiniMapLayer__m_init_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_setPosition_3__hUUU (MiniMapLayer__uget_allBinaryTiledLayer this) (MiniMapLayer__uget_x this) (MiniMapLayer__uget_y this) (MiniMapLayer__uget_z this)))
+    (ignore (jm_setPosition_3__hIII (MiniMapLayer__uget_allBinaryTiledLayer this) (MiniMapLayer__uget_x this) (MiniMapLayer__uget_y this) (MiniMapLayer__uget_z this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -134,8 +134,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MiniMapLayer__m_onEvent_1__pO (Fn [Long Long] Long) "MiniMapLayer__m_onEvent_1__pO")
-(defn MiniMapLayer__m_onEvent_1__pO [this p_eventObject]
+(register MiniMapLayer__m_onEvent_1__pO__xAllBinaryEventObject (Fn [Long Long] Long) "MiniMapLayer__m_onEvent_1__pO__xAllBinaryEventObject")
+(defn MiniMapLayer__m_onEvent_1__pO__xAllBinaryEventObject [this p_eventObject]
   (let-do [l_eventObject 0l jret 0l jx 0l]
     (set! l_eventObject p_eventObject)
     (ignore (ForcedLogUtil__s_log_2__hSO (jgetf_PERFORMANCE_MESSAGE (EventStrings__s_getInstance_0)) this))
@@ -148,8 +148,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO (Fn [Long Long] Long) "MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO")
-(defn MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO [this p_geographicMapCellPositionEvent]
+(register MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent (Fn [Long Long] Long) "MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent")
+(defn MiniMapLayer__m_onRemoveGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent [this p_geographicMapCellPositionEvent]
   (let-do [l_geographicMapCellPositionEvent 0l l_colorCompositeInterface 0l l_index 0l jret 0l jx 0l]
     (set! l_geographicMapCellPositionEvent p_geographicMapCellPositionEvent)
     (set! l_colorCompositeInterface (jm_getSource_0 l_geographicMapCellPositionEvent))
@@ -159,7 +159,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_index (jm_indexOf_1__hO (MiniMapLayer__uget_list this) l_colorCompositeInterface))
+        (set! l_index (jm_indexOf_1__hO__xColorCompositeInterface (MiniMapLayer__uget_list this) l_colorCompositeInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -191,9 +191,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO (Fn [Long Long] Long) "MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO")
-(defn MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO [this p_geographicMapCellPositionEvent]
-  (let-do [l_geographicMapCellPositionEvent 0l l_colorCompositeInterface 0l l_layerIndex 0l l_size 0l l_nextColorCompositeInterface 0l l_index 0l jfirst_N73839 false l_geographicMapCellPosition 0l l_point 0l l_basicColor 0l jret 0l jx 0l]
+(register MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent (Fn [Long Long] Long) "MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent")
+(defn MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent [this p_geographicMapCellPositionEvent]
+  (let-do [l_geographicMapCellPositionEvent 0l l_colorCompositeInterface 0l l_layerIndex 0l l_size 0l l_nextColorCompositeInterface 0l l_index 0l jfirst_N73872 false l_geographicMapCellPosition 0l l_point 0l l_basicColor 0l jret 0l jx 0l]
     (set! l_geographicMapCellPositionEvent p_geographicMapCellPositionEvent)
     (set! l_colorCompositeInterface (jm_getSource_0 l_geographicMapCellPositionEvent))
     (when (not (Long.= jexc 0l))
@@ -212,17 +212,17 @@
       (do
         (set! l_nextColorCompositeInterface 0l)
         (set! l_index 0l)
-        (set! jfirst_N73839 true)
+        (set! jfirst_N73872 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73839)
+            (when (not jfirst_N73872)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73839 false)
+            (set! jfirst_N73872 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_nextColorCompositeInterface (jm_get_1__hI (MiniMapLayer__uget_list this) l_index))
+                (let [jo1 (jm_get_1__hI (MiniMapLayer__uget_list this) l_index)] (when (Long.= jexc 0l) (set! l_nextColorCompositeInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -252,7 +252,7 @@
     (when (Long.= jx 0l)
       (if (jt (jb (Long.= l_layerIndex -1l)))
         (do
-          (ignore (jm_add_1__hO (MiniMapLayer__uget_list this) l_colorCompositeInterface))
+          (ignore (jm_add_1__hO__xColorCompositeInterface (MiniMapLayer__uget_list this) l_colorCompositeInterface))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -266,27 +266,27 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_add_1__hO (MiniMapLayer__uget_basicColorList this) l_basicColor))
+              (ignore (jm_add_1__hO__xBasicColor (MiniMapLayer__uget_basicColorList this) l_basicColor))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_add_1__hO (MiniMapLayer__uget_positionList this) l_point))
+              (ignore (jm_add_1__hO__xGPoint (MiniMapLayer__uget_positionList this) l_point))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (set! l_layerIndex (ji (Long.- (jm_size_0 (MiniMapLayer__uget_basicColorList this)) 1l)))
+              (let [jo2 (ji (Long.- (jm_size_0 (MiniMapLayer__uget_basicColorList this)) 1l))] (when (Long.= jexc 0l) (set! l_layerIndex jo2)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
                   (set! jx 1l))))))
         (do
-          (ignore (jm_set_2__hIO (MiniMapLayer__uget_positionList this) l_layerIndex l_point))
+          (ignore (jm_set_2__hIO__xint_GPoint (MiniMapLayer__uget_positionList this) l_layerIndex l_point))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
@@ -296,9 +296,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MiniMapLayer__m_paintDots_1__pO (Fn [Long Long] Long) "MiniMapLayer__m_paintDots_1__pO")
-(defn MiniMapLayer__m_paintDots_1__pO [this p_graphics]
-  (let-do [l_graphics 0l l_localPositionList 0l l_localBasicColorList 0l l_length 0l l_point 0l l_basicColor 0l l_index 0l jfirst_N74695 false jret 0l jx 0l]
+(register MiniMapLayer__m_paintDots_1__pO__xGraphics (Fn [Long Long] Long) "MiniMapLayer__m_paintDots_1__pO__xGraphics")
+(defn MiniMapLayer__m_paintDots_1__pO__xGraphics [this p_graphics]
+  (let-do [l_graphics 0l l_localPositionList 0l l_localBasicColorList 0l l_length 0l l_point 0l l_basicColor 0l l_index 0l jfirst_N74728 false jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_localPositionList (MiniMapLayer__uget_positionList this))
     (set! l_localBasicColorList (MiniMapLayer__uget_basicColorList this))
@@ -312,20 +312,20 @@
         (set! l_point 0l)
         (set! l_basicColor 0l)
         (set! l_index l_length)
-        (set! jfirst_N74695 true)
+        (set! jfirst_N74728 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N74695 false)
+            (set! jfirst_N74728 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_point (jm_get_1__hI l_localPositionList l_index))
+                (let [jo1 (jm_get_1__hI l_localPositionList l_index)] (when (Long.= jexc 0l) (set! l_point jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! l_basicColor (jm_get_1__hI l_localBasicColorList l_index))
+                (let [jo2 (jm_get_1__hI l_localBasicColorList l_index)] (when (Long.= jexc 0l) (set! l_basicColor jo2)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
@@ -335,12 +335,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_setBasicColorP_1__hO (MiniMapLayer__uget_animationInterface this) l_basicColor))
+                (ignore (jm_setBasicColorP_1__hO__xBasicColor (MiniMapLayer__uget_animationInterface this) l_basicColor))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_paintXY_3__hOUU (MiniMapLayer__uget_animationInterface this) l_graphics (ji (Long.+ (jm_getX_0 l_point) (MiniMapLayer__uget_x this))) (ji (Long.+ (jm_getY_0 l_point) (MiniMapLayer__uget_y this)))))
+                (ignore (jm_paintXY_3__hOII__xGraphics_int_int (MiniMapLayer__uget_animationInterface this) l_graphics (ji (Long.+ (jm_getX_0 l_point) (MiniMapLayer__uget_x this))) (ji (Long.+ (jm_getY_0 l_point) (MiniMapLayer__uget_y this)))))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -353,18 +353,18 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register MiniMapLayer__m_paint_1__pO (Fn [Long Long] Long) "MiniMapLayer__m_paint_1__pO")
-(defn MiniMapLayer__m_paint_1__pO [this p_graphics]
+(register MiniMapLayer__m_paint_1__pO__xGraphics (Fn [Long Long] Long) "MiniMapLayer__m_paint_1__pO__xGraphics")
+(defn MiniMapLayer__m_paint_1__pO__xGraphics [this p_graphics]
   (let-do [l_graphics 0l jret 0l jx 0l]
     (set! l_graphics p_graphics)
-    (ignore (jm_paint_1__hO (MiniMapLayer__uget_allBinaryTiledLayer this) l_graphics))
+    (ignore (jm_paint_1__hO__xGraphics (MiniMapLayer__uget_allBinaryTiledLayer this) l_graphics))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_paintDots_1__hO this l_graphics))
+        (ignore (jm_paintDots_1__hO__xGraphics this l_graphics))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

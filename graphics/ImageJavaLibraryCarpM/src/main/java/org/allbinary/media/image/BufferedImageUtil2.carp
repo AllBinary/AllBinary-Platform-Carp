@@ -13,7 +13,8 @@
 (defn BufferedImageUtil2__sset_instance [v]
   (do
     (ignore (BufferedImageUtil2__clinit))
-    (set! BufferedImageUtil2__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BufferedImageUtil2__sv_instance v))
     v))
 (register BufferedImageUtil2__clinit (Fn [] Long) "BufferedImageUtil2__clinit")
 (defn BufferedImageUtil2__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! BufferedImageUtil2__sinit 1l)
         (ignore (Object__clinit))
-        (set! BufferedImageUtil2__sv_instance (BufferedImageUtil2__new_0))
+        (let [jo1 (BufferedImageUtil2__new_0)] (when (Long.= jexc 0l) (set! BufferedImageUtil2__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -82,16 +83,16 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BufferedImageUtil2__m_createSpriteImage_1__pA (Fn [Long Long] Long) "BufferedImageUtil2__m_createSpriteImage_1__pA")
-(defn BufferedImageUtil2__m_createSpriteImage_1__pA [this p_bufferedImageArray]
+(register BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA (Fn [Long Long] Long) "BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA")
+(defn BufferedImageUtil2__m_createSpriteImage_1__pA__xBufferedImageA [this p_bufferedImageArray]
   (let-do [l_bufferedImageArray 0l l_columns 0l l_max 0l l_rows 0l l_bufferedImage 0l l_g 0l l_columnIndex 0l l_rowIndex 0l l_index 0l jfirst_N68820 false jret 0l jx 0l]
     (set! l_bufferedImageArray p_bufferedImageArray)
     (set! l_columns (jr_alen l_bufferedImageArray))
     (set! l_max l_columns)
     (set! l_rows 0l)
     (when (jt (jb (Long.< (jr_alen l_bufferedImageArray) l_columns)))
-      (set! l_columns (jr_alen l_bufferedImageArray)))
-    (set! l_rows (jidiv (jr_alen l_bufferedImageArray) l_columns))
+      (let [jo1 (jr_alen l_bufferedImageArray)] (when (Long.= jexc 0l) (set! l_columns jo1))))
+    (let [jo2 (jidiv (jr_alen l_bufferedImageArray) l_columns)] (when (Long.= jexc 0l) (set! l_rows jo2)))
     (when (jt (jb (not (Long.= (jirem (jr_alen l_bufferedImageArray) l_columns) 0l))))
       (set! l_rows (ji (Long.+ l_rows 1l))))
     (set! l_bufferedImage (jm_create_2__hUU (BufferedImageUtil2__uget_imageUtil this) (ji (Long.* (jm_getWidth_1__hN (jr_aget l_bufferedImageArray 0l) 0l) l_columns)) (ji (Long.* (jm_getHeight_1__hN (jr_aget l_bufferedImageArray 0l) 0l) l_rows))))

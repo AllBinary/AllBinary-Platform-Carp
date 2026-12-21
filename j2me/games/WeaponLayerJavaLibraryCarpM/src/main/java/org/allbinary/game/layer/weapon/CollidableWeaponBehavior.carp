@@ -27,7 +27,8 @@
 (defn CollidableWeaponBehavior__sset_NULL_COLLIDABLE_WEAPON_BEHAVIOR [v]
   (do
     (ignore (CollidableWeaponBehavior__clinit))
-    (set! CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR v)
+    (when (Long.= jexc 0l)
+      (set! CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR v))
     v))
 (register CollidableWeaponBehavior__clinit (Fn [] Long) "CollidableWeaponBehavior__clinit")
 (defn CollidableWeaponBehavior__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! CollidableWeaponBehavior__sinit 1l)
         (ignore (CollidableDestroyableDamageableBehavior__clinit))
-        (set! CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
+        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! CollidableWeaponBehavior__sv_NULL_COLLIDABLE_WEAPON_BEHAVIOR jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -118,8 +119,8 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register CollidableWeaponBehavior__m_init_1__pO (Fn [Long Long] Long) "CollidableWeaponBehavior__m_init_1__pO")
-(defn CollidableWeaponBehavior__m_init_1__pO [this p_sourceLayerInterface]
+(register CollidableWeaponBehavior__m_init_1__pO__xAllBinaryLayer (Fn [Long Long] Long) "CollidableWeaponBehavior__m_init_1__pO__xAllBinaryLayer")
+(defn CollidableWeaponBehavior__m_init_1__pO__xAllBinaryLayer [this p_sourceLayerInterface]
   (let-do [l_sourceLayerInterface 0l jret 0l jx 0l]
     (set! l_sourceLayerInterface p_sourceLayerInterface)
     (ignore (jm_setCollided_1__hZ this 0l))
@@ -129,7 +130,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_setOwnerLayerInterface_1__hO (CollidableWeaponBehavior__uget_collisionHelper this) l_sourceLayerInterface))
+        (ignore (jm_setOwnerLayerInterface_1__hO__xAllBinaryLayer (CollidableWeaponBehavior__uget_collisionHelper this) l_sourceLayerInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -139,15 +140,15 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableWeaponBehavior__m_isCollision_2__pOO (Fn [Long Long Long] Long) "CollidableWeaponBehavior__m_isCollision_2__pOO")
-(defn CollidableWeaponBehavior__m_isCollision_2__pOO [this p_ownerLayer p_collisionLayer]
+(register CollidableWeaponBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer (Fn [Long Long Long] Long) "CollidableWeaponBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer")
+(defn CollidableWeaponBehavior__m_isCollision_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer [this p_ownerLayer p_collisionLayer]
   (let-do [l_ownerLayer 0l l_collisionLayer 0l jret 0l jx 0l]
     (set! l_ownerLayer p_ownerLayer)
     (set! l_collisionLayer p_collisionLayer)
-    (when (jt (jm_isCollidable_1__hO (CollidableWeaponBehavior__uget_collisionHelper this) l_collisionLayer))
+    (when (jt (jm_isCollidable_1__hO__xCollidableCompositeLayer (CollidableWeaponBehavior__uget_collisionHelper this) l_collisionLayer))
       (when (jt (jb (not (Long.= (jr_aget (jm_getGroupInterface_0 l_ownerLayer) 0l) (jr_aget (jm_getGroupInterface_0 l_collisionLayer) 0l)))))
         (do
-          (set! jret (CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO this l_ownerLayer l_collisionLayer))
+          (set! jret (CollidableDestroyableDamageableBehavior__m_isCollision_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer this l_ownerLayer l_collisionLayer))
           (set! jx 1l))))
     (when (Long.= jx 0l)
       (do
@@ -158,12 +159,12 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableWeaponBehavior__m_collide_2__pOO (Fn [Long Long Long] Long) "CollidableWeaponBehavior__m_collide_2__pOO")
-(defn CollidableWeaponBehavior__m_collide_2__pOO [this p_ownerLayer p_collisionLayer]
+(register CollidableWeaponBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer (Fn [Long Long Long] Long) "CollidableWeaponBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer")
+(defn CollidableWeaponBehavior__m_collide_2__pOO__xCollidableCompositeLayer_CollidableCompositeLayer [this p_ownerLayer p_collisionLayer]
   (let-do [l_ownerLayer 0l l_collisionLayer 0l jret 0l jx 0l]
     (set! l_ownerLayer p_ownerLayer)
     (set! l_collisionLayer p_collisionLayer)
-    (ignore (CollidableDestroyableDamageableBehavior__m_collide_2__hOO this l_ownerLayer l_collisionLayer))
+    (ignore (CollidableDestroyableDamageableBehavior__m_collide_2__hOO__xCollidableCompositeLayer_CollidableCompositeLayer this l_ownerLayer l_collisionLayer))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -174,16 +175,16 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableWeaponBehavior__m_isCollisionInterface_2__pOO (Fn [Long Long Long] Long) "CollidableWeaponBehavior__m_isCollisionInterface_2__pOO")
-(defn CollidableWeaponBehavior__m_isCollisionInterface_2__pOO [this p_ownerLayer p_collidableInterfaceCompositeInterface]
+(register CollidableWeaponBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface (Fn [Long Long Long] Long) "CollidableWeaponBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface")
+(defn CollidableWeaponBehavior__m_isCollisionInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface [this p_ownerLayer p_collidableInterfaceCompositeInterface]
   (let-do [l_ownerLayer 0l l_collidableInterfaceCompositeInterface 0l l_layerInterface 0l jret 0l jx 0l]
     (set! l_ownerLayer p_ownerLayer)
     (set! l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface)
-    (when (jt (jm_isCollidable_1__hO (CollidableWeaponBehavior__uget_collisionHelper this) l_collidableInterfaceCompositeInterface))
+    (when (jt (jm_isCollidable_1__hO__xCollidableCompositeLayer (CollidableWeaponBehavior__uget_collisionHelper this) l_collidableInterfaceCompositeInterface))
       (do
         (set! l_layerInterface l_collidableInterfaceCompositeInterface)
         (when (jt (jb (not (Long.= (jr_aget (jm_getGroupInterface_0 l_ownerLayer) 0l) (jr_aget (jm_getGroupInterface_0 l_layerInterface) 0l)))))
-          (when (jt (jm_isCollision_2__hOO (CollidableWeaponBehavior__uget_layerCollisionUtil this) l_ownerLayer l_layerInterface))
+          (when (jt (jm_isCollision_2__hOO__xCollidableCompositeLayer_AllBinaryLayer (CollidableWeaponBehavior__uget_layerCollisionUtil this) l_ownerLayer l_layerInterface))
             (do
               (set! jret 1l)
               (set! jx 1l))))))
@@ -196,14 +197,14 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableWeaponBehavior__m_collideInterface_2__pOO (Fn [Long Long Long] Long) "CollidableWeaponBehavior__m_collideInterface_2__pOO")
-(defn CollidableWeaponBehavior__m_collideInterface_2__pOO [this p_ownerLayer p_collidableInterfaceCompositeInterface]
+(register CollidableWeaponBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface (Fn [Long Long Long] Long) "CollidableWeaponBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface")
+(defn CollidableWeaponBehavior__m_collideInterface_2__pOO__xCollidableCompositeLayer_CollidableInterfaceCompositeInterface [this p_ownerLayer p_collidableInterfaceCompositeInterface]
   (let-do [l_ownerLayer 0l l_collidableInterfaceCompositeInterface 0l l_ownerDamageableInterface 0l l_damageableInterface 0l jret 0l jx 0l]
     (set! l_ownerLayer p_ownerLayer)
     (set! l_collidableInterfaceCompositeInterface p_collidableInterfaceCompositeInterface)
     (set! l_ownerDamageableInterface l_ownerLayer)
     (set! l_damageableInterface l_collidableInterfaceCompositeInterface)
-    (ignore (jm_process_2__hOO (CollidableWeaponBehavior__uget_damageUtil this) l_ownerDamageableInterface l_damageableInterface))
+    (ignore (jm_process_2__hOO__xDamageableInterface_DamageableInterface (CollidableWeaponBehavior__uget_damageUtil this) l_ownerDamageableInterface l_damageableInterface))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -214,8 +215,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO (Fn [Long Long] Long) "CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO")
-(defn CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO [this p_layerInterface]
+(register CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer (Fn [Long Long] Long) "CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer")
+(defn CollidableWeaponBehavior__m_getCollisionTypeWith_1__pO__xAllBinaryLayer [this p_layerInterface]
   (let-do [l_layerInterface 0l jret 0l jx 0l]
     (set! l_layerInterface p_layerInterface)
     (set! jret (jgetf_COLLISION (CollisionTypeFactory__s_getInstance_0)))

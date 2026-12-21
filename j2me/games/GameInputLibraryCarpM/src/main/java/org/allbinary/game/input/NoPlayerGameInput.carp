@@ -26,7 +26,8 @@
 (defn NoPlayerGameInput__sset_SINGLETON [v]
   (do
     (ignore (NoPlayerGameInput__clinit))
-    (set! NoPlayerGameInput__sv_SINGLETON v)
+    (when (Long.= jexc 0l)
+      (set! NoPlayerGameInput__sv_SINGLETON v))
     v))
 (register NoPlayerGameInput__clinit (Fn [] Long) "NoPlayerGameInput__clinit")
 (defn NoPlayerGameInput__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! NoPlayerGameInput__sinit 1l)
         (ignore (PlayerGameInput__clinit))
-        (set! NoPlayerGameInput__sv_SINGLETON (NoPlayerGameInput__new_0))
+        (let [jo1 (NoPlayerGameInput__new_0)] (when (Long.= jexc 0l) (set! NoPlayerGameInput__sv_SINGLETON jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,13 +87,13 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register NoPlayerGameInput__m_onDownGameKeyEvent_1__pO (Fn [Long Long] Long) "NoPlayerGameInput__m_onDownGameKeyEvent_1__pO")
-(defn NoPlayerGameInput__m_onDownGameKeyEvent_1__pO [this p_gameKeyEvent]
+(register NoPlayerGameInput__m_onDownGameKeyEvent_1__pO__xGameKeyEvent (Fn [Long Long] Long) "NoPlayerGameInput__m_onDownGameKeyEvent_1__pO__xGameKeyEvent")
+(defn NoPlayerGameInput__m_onDownGameKeyEvent_1__pO__xGameKeyEvent [this p_gameKeyEvent]
   (let-do [l_gameKeyEvent 0l]
     (set! l_gameKeyEvent p_gameKeyEvent)
     0l))
-(register NoPlayerGameInput__m_onUpGameKeyEvent_1__pO (Fn [Long Long] Long) "NoPlayerGameInput__m_onUpGameKeyEvent_1__pO")
-(defn NoPlayerGameInput__m_onUpGameKeyEvent_1__pO [this p_gameKeyEvent]
+(register NoPlayerGameInput__m_onUpGameKeyEvent_1__pO__xGameKeyEvent (Fn [Long Long] Long) "NoPlayerGameInput__m_onUpGameKeyEvent_1__pO__xGameKeyEvent")
+(defn NoPlayerGameInput__m_onUpGameKeyEvent_1__pO__xGameKeyEvent [this p_gameKeyEvent]
   (let-do [l_gameKeyEvent 0l]
     (set! l_gameKeyEvent p_gameKeyEvent)
     0l))

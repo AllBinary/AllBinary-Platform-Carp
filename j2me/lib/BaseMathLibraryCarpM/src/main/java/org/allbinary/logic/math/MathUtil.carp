@@ -13,7 +13,8 @@
 (defn MathUtil__sset_instance [v]
   (do
     (ignore (MathUtil__clinit))
-    (set! MathUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! MathUtil__sv_instance v))
     v))
 (register MathUtil__clinit (Fn [] Long) "MathUtil__clinit")
 (defn MathUtil__clinit []
@@ -26,7 +27,7 @@
       (do
         (set! MathUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! MathUtil__sv_instance (MathUtil__new_0))
+        (let [jo1 (MathUtil__new_0)] (when (Long.= jexc 0l) (set! MathUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -89,7 +90,7 @@
     (set! l_total 0l)
     (while (jt (jb (Long.> l_digits 0l)))
       (do
-        (set! l_digits (jidiv l_digits 10l))
+        (let [jo1 (jidiv l_digits 10l)] (when (Long.= jexc 0l) (set! l_digits jo1)))
         (set! l_total (ji (Long.+ l_total 1l)))))
     (set! jret l_total)
     (set! jx 1l)
@@ -113,13 +114,13 @@
         (set! jfirst_N66096 true)
         (while (Long.= jx 0l)
           (do
-            (when (and (not jfirst_N66096) (not (jt (jb (Long.> l_accumulated l_result)))))
+            (when (and (not jfirst_N66096) (not (and (jt (jb (Long.> l_accumulated l_result))) (Long.= jexc 0l))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
                 (set! jfirst_N66096 false)
                 (set! l_accumulated l_result)
-                (set! l_result (jishr (ji (Long.+ l_accumulated (jidiv l_value l_accumulated))) 1l))))))
+                (let [jo1 (jishr (ji (Long.+ l_accumulated (jidiv l_value l_accumulated))) 1l)] (when (Long.= jexc 0l) (set! l_result jo1)))))))
         (when (Long.= jx 2l) (set! jx 0l))
         (set! jret l_accumulated)
         (set! jx 1l)))

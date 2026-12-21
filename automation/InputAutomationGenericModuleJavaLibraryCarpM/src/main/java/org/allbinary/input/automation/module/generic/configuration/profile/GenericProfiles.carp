@@ -27,7 +27,8 @@
 (defn GenericProfiles__sset_DEFAULT_PROFILES_PATH [v]
   (do
     (ignore (GenericProfiles__clinit))
-    (set! GenericProfiles__sv_DEFAULT_PROFILES_PATH v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfiles__sv_DEFAULT_PROFILES_PATH v))
     v))
 (def GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH 0l)
 (register GenericProfiles__sget_DEFAULT_PROFILE_ACTIONS_PATH (Fn [] Long) "GenericProfiles__sget_DEFAULT_PROFILE_ACTIONS_PATH")
@@ -39,7 +40,8 @@
 (defn GenericProfiles__sset_DEFAULT_PROFILE_ACTIONS_PATH [v]
   (do
     (ignore (GenericProfiles__clinit))
-    (set! GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH v))
     v))
 (def GenericProfiles__sv_DEFAULT_FILE 0l)
 (register GenericProfiles__sget_DEFAULT_FILE (Fn [] Long) "GenericProfiles__sget_DEFAULT_FILE")
@@ -51,7 +53,8 @@
 (defn GenericProfiles__sset_DEFAULT_FILE [v]
   (do
     (ignore (GenericProfiles__clinit))
-    (set! GenericProfiles__sv_DEFAULT_FILE v)
+    (when (Long.= jexc 0l)
+      (set! GenericProfiles__sv_DEFAULT_FILE v))
     v))
 (register GenericProfiles__clinit (Fn [] Long) "GenericProfiles__clinit")
 (defn GenericProfiles__clinit []
@@ -65,8 +68,8 @@
         (set! GenericProfiles__sinit 1l)
         (ignore (Object__clinit))
         (set! GenericProfiles__sv_DEFAULT_PROFILES_PATH (jr_str "./modules/configs/profiles/"))
-        (set! GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH (jr_concat (GenericProfiles__sget_DEFAULT_PROFILES_PATH) (jr_str "actions/")))
-        (set! GenericProfiles__sv_DEFAULT_FILE (jr_concat (GenericProfiles__sget_DEFAULT_PROFILES_PATH) (jr_str "profiles.xml")))
+        (let [jo1 (jr_concat (GenericProfiles__sget_DEFAULT_PROFILES_PATH) (jr_str "actions/"))] (when (Long.= jexc 0l) (set! GenericProfiles__sv_DEFAULT_PROFILE_ACTIONS_PATH jo1)))
+        (let [jo2 (jr_concat (GenericProfiles__sget_DEFAULT_PROFILES_PATH) (jr_str "profiles.xml"))] (when (Long.= jexc 0l) (set! GenericProfiles__sv_DEFAULT_FILE jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -125,7 +128,7 @@
                   (set! jx 1l)))))
           (when (Long.= jx 0l)
             (do
-              (set! l_length (jm_read_1__hA l_idFile l_bytes))
+              (set! l_length (jm_read_1__hA__xbyteA l_idFile l_bytes))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -219,9 +222,9 @@
         (set! jret this)
         (set! jx 1l)))
     jret))
-(register GenericProfiles__m_initProfiles_1__pO (Fn [Long Long] Long) "GenericProfiles__m_initProfiles_1__pO")
-(defn GenericProfiles__m_initProfiles_1__pO [this p_node]
-  (let-do [l_node 0l l_nodeList 0l l_index 0l jfirst_N71762 false l_profileNameNode 0l l_genericProfile 0l jret 0l jx 0l]
+(register GenericProfiles__m_initProfiles_1__pO__xNode (Fn [Long Long] Long) "GenericProfiles__m_initProfiles_1__pO__xNode")
+(defn GenericProfiles__m_initProfiles_1__pO__xNode [this p_node]
+  (let-do [l_node 0l l_nodeList 0l l_index 0l jfirst_N73119 false l_profileNameNode 0l l_genericProfile 0l jret 0l jx 0l]
     (set! l_node p_node)
     (set! l_nodeList (jm_getChildNodes_0 l_node))
     (when (not (Long.= jexc 0l))
@@ -231,13 +234,13 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71762 true)
+        (set! jfirst_N73119 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71762)
+            (when (not jfirst_N73119)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71762 false)
-            (when (not (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))))
+            (set! jfirst_N73119 false)
+            (when (not (and (jt (jb (Long.< l_index (jm_getLength_0 l_nodeList)))) (Long.= jexc 0l)))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
@@ -252,7 +255,7 @@
                     (set! jx 2l))
                   (when (Long.= jx 0l)
                     (do
-                      (ignore (jm_put_2__hSO (GenericProfiles__uget_hashMap this) (jm_getName_0 l_genericProfile) l_genericProfile))
+                      (ignore (jm_put_2__hSO__xString_GenericProfile (GenericProfiles__uget_hashMap this) (jm_getName_0 l_genericProfile) l_genericProfile))
                       (when (not (Long.= jexc 0l))
                         (set! jx 2l))))
                   (when (Long.= jx 0l)
@@ -317,7 +320,7 @@
 (defn GenericProfiles__m_add_1__pS [this p_name]
   (let-do [l_name 0l jret 0l jx 0l]
     (set! l_name p_name)
-    (ignore (jm_put_2__hSO (GenericProfiles__uget_hashMap this) l_name (GenericProfile__new_1 l_name)))
+    (ignore (jm_put_2__hSO__xString_GenericProfile (GenericProfiles__uget_hashMap this) l_name (GenericProfile__new_1 l_name)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -383,9 +386,9 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register GenericProfiles__m_toXmlNode_1__pO (Fn [Long Long] Long) "GenericProfiles__m_toXmlNode_1__pO")
-(defn GenericProfiles__m_toXmlNode_1__pO [this p_document]
-  (let-do [l_document 0l l_node 0l l_set 0l l_nameArray 0l l_size 0l l_index 0l jfirst_N73066 false l_genericProfile 0l jret 0l jx 0l]
+(register GenericProfiles__m_toXmlNode_1__pO__xDocument (Fn [Long Long] Long) "GenericProfiles__m_toXmlNode_1__pO__xDocument")
+(defn GenericProfiles__m_toXmlNode_1__pO__xDocument [this p_document]
+  (let-do [l_document 0l l_node 0l l_set 0l l_nameArray 0l l_size 0l l_index 0l jfirst_N74423 false l_genericProfile 0l jret 0l jx 0l]
     (set! l_document p_document)
     (set! l_node (jm_createElement_1__hS l_document (GenericProfilesData__sget_NAME)))
     (when (not (Long.= jexc 0l))
@@ -410,22 +413,22 @@
       (do
         (set! l_size (jr_alen l_nameArray))
         (set! l_index 0l)
-        (set! jfirst_N73066 true)
+        (set! jfirst_N74423 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73066)
+            (when (not jfirst_N74423)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73066 false)
+            (set! jfirst_N74423 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_genericProfile (jm_get_1__hO (GenericProfiles__uget_hashMap this) (jr_aget l_nameArray l_index)))
+                (set! l_genericProfile (jm_get_1__hS (GenericProfiles__uget_hashMap this) (jr_aget l_nameArray l_index)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO l_genericProfile l_document)))
+                (ignore (jm_appendChild_1__hU l_node (jm_toXmlNode_1__hO__xDocument l_genericProfile l_document)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -452,14 +455,14 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_node (jm_toXmlNode_1__hO this l_document))
+        (set! l_node (jm_toXmlNode_1__hO__xDocument this l_document))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_appendChild_1__hO l_document l_node))
+        (ignore (jm_appendChild_1__hO__xNode l_document l_node))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

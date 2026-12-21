@@ -26,7 +26,8 @@
 (defn BlisketServletUtil__sset_instance [v]
   (do
     (ignore (BlisketServletUtil__clinit))
-    (set! BlisketServletUtil__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! BlisketServletUtil__sv_instance v))
     v))
 (register BlisketServletUtil__clinit (Fn [] Long) "BlisketServletUtil__clinit")
 (defn BlisketServletUtil__clinit []
@@ -39,7 +40,7 @@
       (do
         (set! BlisketServletUtil__sinit 1l)
         (ignore (Object__clinit))
-        (set! BlisketServletUtil__sv_instance (BlisketServletUtil__new_0))
+        (let [jo1 (BlisketServletUtil__new_0)] (when (Long.= jexc 0l) (set! BlisketServletUtil__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -85,8 +86,8 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register BlisketServletUtil__m_init_1__pO (Fn [Long Long] Long) "BlisketServletUtil__m_init_1__pO")
-(defn BlisketServletUtil__m_init_1__pO [this p_request]
+(register BlisketServletUtil__m_init_1__pO__xHttpServletRequest (Fn [Long Long] Long) "BlisketServletUtil__m_init_1__pO__xHttpServletRequest")
+(defn BlisketServletUtil__m_init_1__pO__xHttpServletRequest [this p_request]
   (let-do [l_request 0l l_urlGlobals 0l jret 0l jx 0l]
     (set! l_request p_request)
     (set! l_urlGlobals (AppUrlGlobals__new_0))
@@ -103,7 +104,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (ignore (URLGLOBALS__s_init_1__hO l_urlGlobals))
+        (ignore (URLGLOBALS__s_init_1__hO__xAppUrlGlobals l_urlGlobals))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

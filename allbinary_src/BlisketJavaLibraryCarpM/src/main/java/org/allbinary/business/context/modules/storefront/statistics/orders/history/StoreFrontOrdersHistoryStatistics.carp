@@ -36,7 +36,7 @@
   0l)
 (register StoreFrontOrdersHistoryStatistics__init_1 (Fn [Long Long] Long) "StoreFrontOrdersHistoryStatistics__init_1")
 (defn StoreFrontOrdersHistoryStatistics__init_1 [this p_storeFrontInterface]
-  (let-do [l_storeFrontInterface 0l l_orderHistoryEntityInterface 0l l_orderHistoryInterfaceVector 0l l_numberOfOrders 0l l_orderHistoryInterface 0l l_size 0l l_index 0l jfirst_N71042 false jret 0l jx 0l]
+  (let-do [l_storeFrontInterface 0l l_orderHistoryEntityInterface 0l l_orderHistoryInterfaceVector 0l l_numberOfOrders 0l l_orderHistoryInterface 0l l_size 0l l_index 0l jfirst_N71056 false jret 0l jx 0l]
     (set! l_storeFrontInterface p_storeFrontInterface)
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -81,7 +81,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_orderHistoryInterfaceVector (jm_getStoreOrders_1__hO l_orderHistoryEntityInterface l_storeFrontInterface))
+        (set! l_orderHistoryInterfaceVector (jm_getStoreOrders_1__hO__xStoreFrontInterface l_orderHistoryEntityInterface l_storeFrontInterface))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -98,17 +98,17 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N71042 true)
+        (set! jfirst_N71056 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71042)
+            (when (not jfirst_N71056)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N71042 false)
+            (set! jfirst_N71056 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_orderHistoryInterface (jm_get_1__hI l_orderHistoryInterfaceVector l_index))
+                (let [jo1 (jm_get_1__hI l_orderHistoryInterfaceVector l_index)] (when (Long.= jexc 0l) (set! l_orderHistoryInterface jo1)))
                 (when (not (Long.= jexc 0l))
                   (set! jx 2l))))
             (when (Long.= jx 0l)

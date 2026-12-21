@@ -27,7 +27,8 @@
 (defn ThemesData__sset_instance [v]
   (do
     (ignore (ThemesData__clinit))
-    (set! ThemesData__sv_instance v)
+    (when (Long.= jexc 0l)
+      (set! ThemesData__sv_instance v))
     v))
 (register ThemesData__clinit (Fn [] Long) "ThemesData__clinit")
 (defn ThemesData__clinit []
@@ -40,7 +41,7 @@
       (do
         (set! ThemesData__sinit 1l)
         (ignore (Object__clinit))
-        (set! ThemesData__sv_instance (ThemesData__new_0))
+        (let [jo1 (ThemesData__new_0)] (when (Long.= jexc 0l) (set! ThemesData__sv_instance jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
