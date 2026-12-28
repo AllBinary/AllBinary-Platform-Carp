@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.animation
 ; jclass AnimationEventHandler extends BasicEventHandler
 (def AnimationEventHandler__sinit 0l)
+(def AnimationEventHandler__sv_CLASS_LOCK_OBJECT 0l)
+(register AnimationEventHandler__sget_CLASS_LOCK_OBJECT (Fn [] Long) "AnimationEventHandler__sget_CLASS_LOCK_OBJECT")
+(defn AnimationEventHandler__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (AnimationEventHandler__clinit))
+    AnimationEventHandler__sv_CLASS_LOCK_OBJECT))
+(register AnimationEventHandler__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "AnimationEventHandler__sset_CLASS_LOCK_OBJECT")
+(defn AnimationEventHandler__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (AnimationEventHandler__clinit))
+    (when (Long.= jexc 0l)
+      (set! AnimationEventHandler__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def AnimationEventHandler__sv_eventHandler 0l)
 (register AnimationEventHandler__sget_eventHandler (Fn [] Long) "AnimationEventHandler__sget_eventHandler")
 (defn AnimationEventHandler__sget_eventHandler []
@@ -40,7 +53,8 @@
       (do
         (set! AnimationEventHandler__sinit 1l)
         (ignore (BasicEventHandler__clinit))
-        (let [jo1 (AnimationEventHandler__new_0)] (when (Long.= jexc 0l) (set! AnimationEventHandler__sv_eventHandler jo1)))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! AnimationEventHandler__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (AnimationEventHandler__new_0)] (when (Long.= jexc 0l) (set! AnimationEventHandler__sv_eventHandler jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

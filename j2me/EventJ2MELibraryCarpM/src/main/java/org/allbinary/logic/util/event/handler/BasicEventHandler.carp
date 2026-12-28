@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.util.event.handler
 ; jclass BasicEventHandler extends Object implements BasicEventHandlerInterface
-; jfield BasicEventHandler logUtil commonStrings eventStrings eventListenerInterfaceList
+; jfield BasicEventHandler lockObject logUtil commonStrings eventStrings eventListenerInterfaceList
 (def BasicEventHandler__sinit 0l)
 (register BasicEventHandler__clinit (Fn [] Long) "BasicEventHandler__clinit")
 (defn BasicEventHandler__clinit []
@@ -34,11 +34,18 @@
 (register BasicEventHandler__initFields (Fn [Long] Long) "BasicEventHandler__initFields")
 (defn BasicEventHandler__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (BasicEventHandler__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (BasicEventHandler__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicEventHandler__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (BasicEventHandler__uset_commonStrings this (CommonStrings__s_getInstance_0)))
@@ -109,7 +116,7 @@
     jret))
 (register BasicEventHandler__m_addListeners_1__pO__xBasicArrayList (Fn [Long Long] Long) "BasicEventHandler__m_addListeners_1__pO__xBasicArrayList")
 (defn BasicEventHandler__m_addListeners_1__pO__xBasicArrayList [this p_vector]
-  (let-do [l_vector 0l l_eventListenerInterface 0l l_size 0l l_index 0l jfirst_N68515 false jret 0l jx 0l]
+  (let-do [l_vector 0l l_eventListenerInterface 0l l_size 0l l_index 0l jfirst_N68637 false jret 0l jx 0l]
     (set! l_vector p_vector)
     (set! l_eventListenerInterface 0l)
     (set! l_size (jm_size_0 l_vector))
@@ -120,12 +127,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N68515 true)
+        (set! jfirst_N68637 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N68515)
+            (when (not jfirst_N68637)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N68515 false)
+            (set! jfirst_N68637 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -150,7 +157,7 @@
     jret))
 (register BasicEventHandler__m_removeListeners_1__pO__xBasicArrayList (Fn [Long Long] Long) "BasicEventHandler__m_removeListeners_1__pO__xBasicArrayList")
 (defn BasicEventHandler__m_removeListeners_1__pO__xBasicArrayList [this p_vector]
-  (let-do [l_vector 0l l_eventListenerInterface 0l l_size 0l l_index 0l jfirst_N68815 false jret 0l jx 0l]
+  (let-do [l_vector 0l l_eventListenerInterface 0l l_size 0l l_index 0l jfirst_N68937 false jret 0l jx 0l]
     (set! l_vector p_vector)
     (set! l_eventListenerInterface 0l)
     (set! l_size (jm_size_0 l_vector))
@@ -161,12 +168,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N68815 true)
+        (set! jfirst_N68937 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N68815)
+            (when (not jfirst_N68937)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N68815 false)
+            (set! jfirst_N68937 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

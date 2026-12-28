@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.globals
 ; jclass AppUrlGlobals extends UrlGlobalsInterface
-; jfield AppUrlGlobals path
+; jfield AppUrlGlobals lockObject path
 (def AppUrlGlobals__sinit 0l)
 (def AppUrlGlobals__sv_NULL_APP_URL_GLOBALS 0l)
 (register AppUrlGlobals__sget_NULL_APP_URL_GLOBALS (Fn [] Long) "AppUrlGlobals__sget_NULL_APP_URL_GLOBALS")
@@ -48,11 +48,18 @@
 (register AppUrlGlobals__initFields (Fn [Long] Long) "AppUrlGlobals__initFields")
 (defn AppUrlGlobals__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AppUrlGlobals__uset_path this (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+    (ignore (AppUrlGlobals__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AppUrlGlobals__uset_path this (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

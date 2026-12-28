@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.terrain
 ; jclass TerrainEventCircularStaticPool extends Object
-; jfield TerrainEventCircularStaticPool EVENT_POOL
+; jfield TerrainEventCircularStaticPool lockObject EVENT_POOL
 (def TerrainEventCircularStaticPool__sinit 0l)
 (def TerrainEventCircularStaticPool__sv_instance 0l)
 (register TerrainEventCircularStaticPool__sget_instance (Fn [] Long) "TerrainEventCircularStaticPool__sget_instance")
@@ -48,11 +48,18 @@
 (register TerrainEventCircularStaticPool__initFields (Fn [Long] Long) "TerrainEventCircularStaticPool__initFields")
 (defn TerrainEventCircularStaticPool__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (TerrainEventCircularStaticPool__uset_EVENT_POOL this (AllBinaryEventCircularPool__new_1 20l)))
+    (ignore (TerrainEventCircularStaticPool__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TerrainEventCircularStaticPool__uset_EVENT_POOL this (AllBinaryEventCircularPool__new_1 20l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

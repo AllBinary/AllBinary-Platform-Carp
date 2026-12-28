@@ -281,7 +281,7 @@
     (when (jt (jnot (RunnableCanvas__uget_running this)))
       (do
         (ignore (RunnableCanvas__uset_thread this (NullThread__sget_NULL_THREAD)))
-        (ignore (jm_notifyObject_1__hO (RunnableCanvas__uget_threadObjectUtil this) this))
+        (ignore (jm_notifyObject_1__hU (RunnableCanvas__uget_threadObjectUtil this) (RunnableCanvas__uget_lockObject this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -445,7 +445,7 @@
 (defn RunnableCanvas__m_stopWaiting_0 [this]
   (let-do [jret 0l jx 0l]
     (ignore (RunnableCanvas__uset_notified this 1l))
-    (ignore (jm_notifyObject_1__hO (RunnableCanvas__uget_threadObjectUtil this) this))
+    (ignore (jm_notifyObject_1__hU (RunnableCanvas__uget_threadObjectUtil this) (RunnableCanvas__uget_lockObject this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -469,13 +469,13 @@
     (when (jt (jnot (RunnableCanvas__uget_notified this)))
       (if (jt (jb (Long.> l_wait 0l)))
         (do
-          (ignore (jm_waitObjectFor_2__hOL (RunnableCanvas__uget_threadObjectUtil this) this l_wait))
+          (ignore (jm_waitObjectFor_2__hUL (RunnableCanvas__uget_threadObjectUtil this) (RunnableCanvas__uget_lockObject this) l_wait))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)
               (set! jx 1l))))
         (do
-          (ignore (jm_waitObject_1__hO (RunnableCanvas__uget_threadObjectUtil this) this))
+          (ignore (jm_waitObject_1__hU (RunnableCanvas__uget_threadObjectUtil this) (RunnableCanvas__uget_lockObject this)))
           (when (not (Long.= jexc 0l))
             (do
               (set! jret 0l)

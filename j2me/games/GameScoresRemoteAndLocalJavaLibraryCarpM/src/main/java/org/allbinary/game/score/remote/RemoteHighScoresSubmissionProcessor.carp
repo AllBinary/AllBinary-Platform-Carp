@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.score.remote
 ; jclass RemoteHighScoresSubmissionProcessor extends Object implements RemoteHighScoresSubmissionProcessorInterface
-; jfield RemoteHighScoresSubmissionProcessor logUtil commonStrings noCrypt
+; jfield RemoteHighScoresSubmissionProcessor lockObject logUtil commonStrings noCrypt
 (def RemoteHighScoresSubmissionProcessor__sinit 0l)
 (register RemoteHighScoresSubmissionProcessor__clinit (Fn [] Long) "RemoteHighScoresSubmissionProcessor__clinit")
 (defn RemoteHighScoresSubmissionProcessor__clinit []
@@ -34,11 +34,18 @@
 (register RemoteHighScoresSubmissionProcessor__initFields (Fn [Long] Long) "RemoteHighScoresSubmissionProcessor__initFields")
 (defn RemoteHighScoresSubmissionProcessor__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (RemoteHighScoresSubmissionProcessor__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (RemoteHighScoresSubmissionProcessor__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (RemoteHighScoresSubmissionProcessor__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (RemoteHighScoresSubmissionProcessor__uset_commonStrings this (CommonStrings__s_getInstance_0)))

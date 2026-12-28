@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.system.os
 ; jclass OperatingSystemFactory extends Object
-; jfield OperatingSystemFactory logUtil genericOperatingSystem hasDetected
+; jfield OperatingSystemFactory lockObject logUtil genericOperatingSystem hasDetected
 (def OperatingSystemFactory__sinit 0l)
 (def OperatingSystemFactory__sv_instance 0l)
 (register OperatingSystemFactory__sget_instance (Fn [] Long) "OperatingSystemFactory__sget_instance")
@@ -48,11 +48,18 @@
 (register OperatingSystemFactory__initFields (Fn [Long] Long) "OperatingSystemFactory__initFields")
 (defn OperatingSystemFactory__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (OperatingSystemFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (OperatingSystemFactory__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (OperatingSystemFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (OperatingSystemFactory__uset_genericOperatingSystem this (NoOperatingSystem__sget_NO_OPERATING_SYSTEM)))

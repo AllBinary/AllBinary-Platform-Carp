@@ -17,6 +17,19 @@
 ; jclass CommandCurrentSelectionForm extends ScrollCurrentSelectionForm implements UpdateMyFontInterface
 ; jfield CommandCurrentSelectionForm selectedAnimationArray unSelectedAnimationArray
 (def CommandCurrentSelectionForm__sinit 0l)
+(def CommandCurrentSelectionForm__sv_BUTTON_GAP 0l)
+(register CommandCurrentSelectionForm__sget_BUTTON_GAP (Fn [] Long) "CommandCurrentSelectionForm__sget_BUTTON_GAP")
+(defn CommandCurrentSelectionForm__sget_BUTTON_GAP []
+  (do
+    (ignore (CommandCurrentSelectionForm__clinit))
+    CommandCurrentSelectionForm__sv_BUTTON_GAP))
+(register CommandCurrentSelectionForm__sset_BUTTON_GAP (Fn [Long] Long) "CommandCurrentSelectionForm__sset_BUTTON_GAP")
+(defn CommandCurrentSelectionForm__sset_BUTTON_GAP [v]
+  (do
+    (ignore (CommandCurrentSelectionForm__clinit))
+    (when (Long.= jexc 0l)
+      (set! CommandCurrentSelectionForm__sv_BUTTON_GAP v))
+    v))
 (register CommandCurrentSelectionForm__clinit (Fn [] Long) "CommandCurrentSelectionForm__clinit")
 (defn CommandCurrentSelectionForm__clinit []
   (let-do [jret 0l jx 0l]
@@ -28,6 +41,7 @@
       (do
         (set! CommandCurrentSelectionForm__sinit 1l)
         (ignore (ScrollCurrentSelectionForm__clinit))
+        (set! CommandCurrentSelectionForm__sv_BUTTON_GAP 3l)
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -46,6 +60,52 @@
           (do
             (set! jret 0l)
             (set! jx 1l)))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CommandCurrentSelectionForm__m_centeredLeft_1__pI (Fn [Long Long] Long) "CommandCurrentSelectionForm__m_centeredLeft_1__pI")
+(defn CommandCurrentSelectionForm__m_centeredLeft_1__pI [this p_width]
+  (let-do [l_width 0l jret 0l jx 0l]
+    (set! l_width p_width)
+    (set! jret (jidiv (ji (Long.- (jm_getMaxX_0 (CommandCurrentSelectionForm__uget_rectangle this)) l_width)) 2l))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CommandCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int (Fn [Long Long Long Long Long] Long) "CommandCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int")
+(defn CommandCurrentSelectionForm__m_getXVerticalForm_4__pIOII__xint_ABCustomItem_int_int [this p_index p_item p_dx p_dy]
+  (let-do [l_index 0l l_item 0l l_dx 0l l_dy 0l l_buttonWidth 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (set! l_item p_item)
+    (set! l_dx p_dx)
+    (set! l_dy p_dy)
+    (set! l_buttonWidth (ji (Long.- (ji (Long.+ (jm_getMinimumWidth_0 l_item) (CommandCurrentSelectionForm__uget_border this))) (CommandCurrentSelectionForm__sget_BUTTON_GAP))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret (ji (Long.+ (ji (Long.+ (ji (Long.- (jm_centeredLeft_1__hI this l_buttonWidth) l_dx)) (CommandCurrentSelectionForm__uget_halfBorder this))) (CommandCurrentSelectionForm__sget_BUTTON_GAP))))
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register CommandCurrentSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int (Fn [Long Long Long Long Long] Long) "CommandCurrentSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int")
+(defn CommandCurrentSelectionForm__m_getSelectedIndexForPointVerticalDx_4__pIOII__xint_ABCustomItem_int_int [this p_index p_item p_dx p_dy]
+  (let-do [l_index 0l l_item 0l l_dx 0l l_dy 0l jret 0l jx 0l]
+    (set! l_index p_index)
+    (set! l_item p_item)
+    (set! l_dx p_dx)
+    (set! l_dy p_dy)
+    (set! jret (jm_centeredLeft_1__hI this (ji (Long.+ (jm_getMinimumWidth_0 l_item) (CommandCurrentSelectionForm__uget_border this)))))
+    (set! jx 1l)
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
@@ -123,7 +183,7 @@
     jret))
 (register CommandCurrentSelectionForm__m_initAnimations_0 (Fn [Long] Long) "CommandCurrentSelectionForm__m_initAnimations_0")
 (defn CommandCurrentSelectionForm__m_initAnimations_0 [this]
-  (let-do [l_nullAnimation 0l l_index 0l jfirst_N75437 false jfirst_N75551 false jret 0l jx 0l]
+  (let-do [l_nullAnimation 0l l_index 0l jfirst_N76070 false jfirst_N76184 false jret 0l jx 0l]
     (set! l_nullAnimation (jm_getInstance_1__hI (NullAnimationFactory__s_getFactoryInstance_0) 0l))
     (when (not (Long.= jexc 0l))
       (do
@@ -132,10 +192,10 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (jr_alen (CommandCurrentSelectionForm__uget_selectedAnimationArray this)))
-        (set! jfirst_N75437 true)
+        (set! jfirst_N76070 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N75437 false)
+            (set! jfirst_N76070 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -151,10 +211,10 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (jr_alen (CommandCurrentSelectionForm__uget_unSelectedAnimationArray this)))
-        (set! jfirst_N75551 true)
+        (set! jfirst_N76184 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N75551 false)
+            (set! jfirst_N76184 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -174,13 +234,13 @@
     jret))
 (register CommandCurrentSelectionForm__m_addAll_1__pA__xABCustomItemA (Fn [Long Long] Long) "CommandCurrentSelectionForm__m_addAll_1__pA__xABCustomItemA")
 (defn CommandCurrentSelectionForm__m_addAll_1__pA__xABCustomItemA [this p_items]
-  (let-do [l_items 0l l_index 0l jfirst_N75690 false jret 0l jx 0l]
+  (let-do [l_items 0l l_index 0l jfirst_N76323 false jret 0l jx 0l]
     (set! l_items p_items)
     (set! l_index (jr_alen l_items))
-    (set! jfirst_N75690 true)
+    (set! jfirst_N76323 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N75690 false)
+        (set! jfirst_N76323 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -226,7 +286,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_adjustedBorder 3l)
+        (set! l_adjustedBorder (CommandCurrentSelectionForm__sget_BUTTON_GAP))
         (set! l_offset (ji (Long.- 0l (ji (Long.+ (CommandCurrentSelectionForm__uget_halfBorder this) l_adjustedBorder)))))
         (set! l_rectWidth (ji (Long.- (ji (Long.+ l_width (CommandCurrentSelectionForm__uget_border this))) l_adjustedBorder)))
         (set! l_rectHeight (ji (Long.- (ji (Long.+ l_height (CommandCurrentSelectionForm__uget_border this))) l_adjustedBorder)))
@@ -266,14 +326,14 @@
     jret))
 (register CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItemA (Fn [Long Long Long] Long) "CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItemA")
 (defn CommandCurrentSelectionForm__m_updateAll_2__pOA__xGraphics_ABCustomItemA [this p_graphics p_items]
-  (let-do [l_graphics 0l l_items 0l l_index 0l jfirst_N76875 false jret 0l jx 0l]
+  (let-do [l_graphics 0l l_items 0l l_index 0l jfirst_N77520 false jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_items p_items)
     (set! l_index (jr_alen l_items))
-    (set! jfirst_N76875 true)
+    (set! jfirst_N77520 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N76875 false)
+        (set! jfirst_N77520 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -324,7 +384,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
-        (set! l_adjustedBorder 3l)
+        (set! l_adjustedBorder (CommandCurrentSelectionForm__sget_BUTTON_GAP))
         (set! l_offset (ji (Long.- 0l (ji (Long.+ (CommandCurrentSelectionForm__uget_halfBorder this) l_adjustedBorder)))))
         (set! l_rectWidth (ji (Long.- (ji (Long.+ l_width (CommandCurrentSelectionForm__uget_border this))) l_adjustedBorder)))
         (set! l_rectHeight (ji (Long.- (ji (Long.+ l_height (CommandCurrentSelectionForm__uget_border this))) l_adjustedBorder)))

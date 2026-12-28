@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.communication.sql
 ; jclass AbSqlTableUtil extends Object
-; jfield AbSqlTableUtil TABLE_LABEL stringUtil commonStrings commonSeps sqlStrings
+; jfield AbSqlTableUtil lockObject TABLE_LABEL stringUtil commonStrings commonSeps sqlStrings
 (def AbSqlTableUtil__sinit 0l)
 (def AbSqlTableUtil__sv_instance 0l)
 (register AbSqlTableUtil__sget_instance (Fn [] Long) "AbSqlTableUtil__sget_instance")
@@ -48,11 +48,18 @@
 (register AbSqlTableUtil__initFields (Fn [Long] Long) "AbSqlTableUtil__initFields")
 (defn AbSqlTableUtil__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AbSqlTableUtil__uset_TABLE_LABEL this (jr_str "Table: ")))
+    (ignore (AbSqlTableUtil__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbSqlTableUtil__uset_TABLE_LABEL this (jr_str "Table: ")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (AbSqlTableUtil__uset_stringUtil this (StringUtil__s_getInstance_0)))

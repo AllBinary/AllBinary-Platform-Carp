@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.midlet
 ; jclass GameMidlet extends ProgressMidlet implements CommandListener
-; jfield GameMidlet enumerationUtil basicColorFactory features midletStrings myCommandsFactory gameStrings gameAdStateFactory gameStateFactory tsUtil DISPLAYABLE COMMAND_NAME NO_COMMAND NO_DISPLAYABLE COMMAND_ACTION PAUSE_APP_BACKGROUND UN_PAUSE_APP_BACKGROUND aboutCommandProcessor webCommandProcessor gameMidletStateFactory gameStartTimeHelper fullScreenUtil debugInterface allbinaryGameCanvasRunnableInterface thread loadGameForm isFullScreen resized startedBefore
+; jfield GameMidlet lockObject enumerationUtil basicColorFactory features midletStrings myCommandsFactory gameStrings gameAdStateFactory gameStateFactory tsUtil DISPLAYABLE COMMAND_NAME NO_COMMAND NO_DISPLAYABLE COMMAND_ACTION PAUSE_APP_BACKGROUND UN_PAUSE_APP_BACKGROUND aboutCommandProcessor webCommandProcessor gameMidletStateFactory gameStartTimeHelper fullScreenUtil debugInterface allbinaryGameCanvasRunnableInterface thread loadGameForm isFullScreen resized startedBefore
 (def GameMidlet__sinit 0l)
 (register GameMidlet__clinit (Fn [] Long) "GameMidlet__clinit")
 (defn GameMidlet__clinit []
@@ -34,11 +34,18 @@
 (register GameMidlet__initFields (Fn [Long] Long) "GameMidlet__initFields")
 (defn GameMidlet__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (GameMidlet__uset_enumerationUtil this (EnumerationUtil__s_getInstance_0)))
+    (ignore (GameMidlet__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameMidlet__uset_enumerationUtil this (EnumerationUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (GameMidlet__uset_basicColorFactory this (BasicColorFactory__s_getInstance_0)))

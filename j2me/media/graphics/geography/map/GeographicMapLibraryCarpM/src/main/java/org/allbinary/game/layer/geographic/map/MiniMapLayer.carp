@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.layer.geographic.map
 ; jclass MiniMapLayer extends AllBinaryLayer implements GeographicMapCellPositionEventListenerInterface
-; jfield MiniMapLayer allBinaryTiledLayer geographicMapCellPositionFactory list basicColorList positionList animationInterface
+; jfield MiniMapLayer lockObject allBinaryTiledLayer geographicMapCellPositionFactory list basicColorList positionList animationInterface
 (def MiniMapLayer__sinit 0l)
 (register MiniMapLayer__clinit (Fn [] Long) "MiniMapLayer__clinit")
 (defn MiniMapLayer__clinit []
@@ -33,7 +33,17 @@
     jret))
 (register MiniMapLayer__initFields (Fn [Long] Long) "MiniMapLayer__initFields")
 (defn MiniMapLayer__initFields [this]
-  0l)
+  (let-do [jret 0l jx 0l]
+    (ignore (MiniMapLayer__uset_lockObject this (SynchObject__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
 (register MiniMapLayer__init_2 (Fn [Long Long Long] Long) "MiniMapLayer__init_2")
 (defn MiniMapLayer__init_2 [this p_geographicMapInterface p_viewPosition]
   (let-do [l_geographicMapInterface 0l l_viewPosition 0l jret 0l jx 0l]
@@ -193,7 +203,7 @@
     jret))
 (register MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent (Fn [Long Long] Long) "MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent")
 (defn MiniMapLayer__m_onGeographicMapCellPositionEvent_1__pO__xGeographicMapCellPositionEvent [this p_geographicMapCellPositionEvent]
-  (let-do [l_geographicMapCellPositionEvent 0l l_colorCompositeInterface 0l l_layerIndex 0l l_size 0l l_nextColorCompositeInterface 0l l_index 0l jfirst_N73872 false l_geographicMapCellPosition 0l l_point 0l l_basicColor 0l jret 0l jx 0l]
+  (let-do [l_geographicMapCellPositionEvent 0l l_colorCompositeInterface 0l l_layerIndex 0l l_size 0l l_nextColorCompositeInterface 0l l_index 0l jfirst_N74003 false l_geographicMapCellPosition 0l l_point 0l l_basicColor 0l jret 0l jx 0l]
     (set! l_geographicMapCellPositionEvent p_geographicMapCellPositionEvent)
     (set! l_colorCompositeInterface (jm_getSource_0 l_geographicMapCellPositionEvent))
     (when (not (Long.= jexc 0l))
@@ -212,12 +222,12 @@
       (do
         (set! l_nextColorCompositeInterface 0l)
         (set! l_index 0l)
-        (set! jfirst_N73872 true)
+        (set! jfirst_N74003 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N73872)
+            (when (not jfirst_N74003)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N73872 false)
+            (set! jfirst_N74003 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -298,7 +308,7 @@
     jret))
 (register MiniMapLayer__m_paintDots_1__pO__xGraphics (Fn [Long Long] Long) "MiniMapLayer__m_paintDots_1__pO__xGraphics")
 (defn MiniMapLayer__m_paintDots_1__pO__xGraphics [this p_graphics]
-  (let-do [l_graphics 0l l_localPositionList 0l l_localBasicColorList 0l l_length 0l l_point 0l l_basicColor 0l l_index 0l jfirst_N74728 false jret 0l jx 0l]
+  (let-do [l_graphics 0l l_localPositionList 0l l_localBasicColorList 0l l_length 0l l_point 0l l_basicColor 0l l_index 0l jfirst_N74869 false jret 0l jx 0l]
     (set! l_graphics p_graphics)
     (set! l_localPositionList (MiniMapLayer__uget_positionList this))
     (set! l_localBasicColorList (MiniMapLayer__uget_basicColorList this))
@@ -312,10 +322,10 @@
         (set! l_point 0l)
         (set! l_basicColor 0l)
         (set! l_index l_length)
-        (set! jfirst_N74728 true)
+        (set! jfirst_N74869 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N74728 false)
+            (set! jfirst_N74869 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

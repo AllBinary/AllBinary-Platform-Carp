@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.input
 ; jclass TestingInputSingleton extends AllBinaryGameLayer implements GameInputInterface
-; jfield TestingInputSingleton inputProcessorArray testInputPaintable
+; jfield TestingInputSingleton lockObject inputProcessorArray testInputPaintable
 (def TestingInputSingleton__sinit 0l)
 (def TestingInputSingleton__sv_instance 0l)
 (register TestingInputSingleton__sget_instance (Fn [] Long) "TestingInputSingleton__sget_instance")
@@ -48,11 +48,18 @@
 (register TestingInputSingleton__initFields (Fn [Long] Long) "TestingInputSingleton__initFields")
 (defn TestingInputSingleton__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (TestingInputSingleton__uset_inputProcessorArray this (jr_newArray (jgetf_MAX (InputFactory__s_getInstance_0)))))
+    (ignore (TestingInputSingleton__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TestingInputSingleton__uset_inputProcessorArray this (jr_newArray (jgetf_MAX (InputFactory__s_getInstance_0)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (TestingInputSingleton__uset_testInputPaintable this (NullPaintable__s_getInstance_0)))
@@ -175,7 +182,7 @@
     jret))
 (register TestingInputSingleton__m_processInputList_2__pOO__xAllBinaryLayerManager_BasicArrayList (Fn [Long Long Long] Long) "TestingInputSingleton__m_processInputList_2__pOO__xAllBinaryLayerManager_BasicArrayList")
 (defn TestingInputSingleton__m_processInputList_2__pOO__xAllBinaryLayerManager_BasicArrayList [this p_allbinaryLayerManager p_list]
-  (let-do [l_allbinaryLayerManager 0l l_list 0l l_key 0l l_gameKeyEvent 0l l_size 0l l_index 0l jfirst_N79241 false jret 0l jx 0l]
+  (let-do [l_allbinaryLayerManager 0l l_list 0l l_key 0l l_gameKeyEvent 0l l_size 0l l_index 0l jfirst_N79570 false jret 0l jx 0l]
     (set! l_allbinaryLayerManager p_allbinaryLayerManager)
     (set! l_list p_list)
     (set! l_key 0l)
@@ -188,12 +195,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N79241 true)
+        (set! jfirst_N79570 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N79241)
+            (when (not jfirst_N79570)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N79241 false)
+            (set! jfirst_N79570 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

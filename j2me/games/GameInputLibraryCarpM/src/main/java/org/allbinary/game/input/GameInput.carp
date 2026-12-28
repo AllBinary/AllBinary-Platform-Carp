@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.input
 ; jclass GameInput extends Object
-; jfield GameInput logUtil commonStrings gameKeyEventList removalGameKeyEventList isRemoveDuplicateKeyPresses
+; jfield GameInput lockObject logUtil commonStrings gameKeyEventList removalGameKeyEventList isRemoveDuplicateKeyPresses
 (def GameInput__sinit 0l)
 (register GameInput__clinit (Fn [] Long) "GameInput__clinit")
 (defn GameInput__clinit []
@@ -34,11 +34,18 @@
 (register GameInput__initFields (Fn [Long] Long) "GameInput__initFields")
 (defn GameInput__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (GameInput__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (GameInput__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GameInput__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (GameInput__uset_commonStrings this (CommonStrings__s_getInstance_0)))
@@ -158,14 +165,14 @@
     jret))
 (register GameInput__m_removeNonAIInputGameKeyEvents_0 (Fn [Long] Long) "GameInput__m_removeNonAIInputGameKeyEvents_0")
 (defn GameInput__m_removeNonAIInputGameKeyEvents_0 [this]
-  (let-do [l_list 0l l_gameKeyEvent 0l l_index 0l jfirst_N69046 false jret 0l jx 0l]
+  (let-do [l_list 0l l_gameKeyEvent 0l l_index 0l jfirst_N69210 false jret 0l jx 0l]
     (set! l_list (GameInput__uget_gameKeyEventList this))
     (set! l_gameKeyEvent 0l)
     (set! l_index (jm_size_0 l_list))
-    (set! jfirst_N69046 true)
+    (set! jfirst_N69210 true)
     (while (Long.= jx 0l)
       (do
-        (set! jfirst_N69046 false)
+        (set! jfirst_N69210 false)
         (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -191,7 +198,7 @@
     jret))
 (register GameInput__m_update_0 (Fn [Long] Long) "GameInput__m_update_0")
 (defn GameInput__m_update_0 [this]
-  (let-do [l_removeList 0l l_list 0l l_size 0l l_index 0l jfirst_N69389 false l_anyType 0l l_index2 0l jfirst_N69452 false jret 0l jx 0l]
+  (let-do [l_removeList 0l l_list 0l l_size 0l l_index 0l jfirst_N69571 false l_anyType 0l l_index2 0l jfirst_N69634 false jret 0l jx 0l]
     (set! l_removeList (GameInput__uget_removalGameKeyEventList this))
     (set! l_list (GameInput__uget_gameKeyEventList this))
     (set! l_size (jm_size_0 l_removeList))
@@ -202,12 +209,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69389 true)
+        (set! jfirst_N69571 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69389)
+            (when (not jfirst_N69571)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69389 false)
+            (set! jfirst_N69571 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -218,10 +225,10 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index2 (jm_size_0 l_list))
-                (set! jfirst_N69452 true)
+                (set! jfirst_N69634 true)
                 (while (Long.= jx 0l)
                   (do
-                    (set! jfirst_N69452 false)
+                    (set! jfirst_N69634 false)
                     (when (not (jt (jb (not (Long.< (do (set! l_index2 (ji (Long.- l_index2 1l))) l_index2) 0l)))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)

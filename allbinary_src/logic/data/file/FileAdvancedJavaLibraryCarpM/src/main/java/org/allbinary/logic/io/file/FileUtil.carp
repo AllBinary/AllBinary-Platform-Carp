@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.io.file
 ; jclass FileUtil extends Object
-; jfield FileUtil logUtil directory logConfigTypeFactory commonStrings streamUtil WRITE_LABEL DATA_LABEL WRITE_METHOD
+; jfield FileUtil lockObject logUtil directory logConfigTypeFactory commonStrings streamUtil WRITE_LABEL DATA_LABEL WRITE_METHOD
 (def FileUtil__sinit 0l)
 (def FileUtil__sv_instance 0l)
 (register FileUtil__sget_instance (Fn [] Long) "FileUtil__sget_instance")
@@ -48,11 +48,18 @@
 (register FileUtil__initFields (Fn [Long] Long) "FileUtil__initFields")
 (defn FileUtil__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (FileUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (FileUtil__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (FileUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (FileUtil__uset_directory this (Directory__s_getInstance_0)))
@@ -171,7 +178,7 @@
     jret))
 (register FileUtil__m_write_2__pOO__xInputStream_AbDataOutputStream (Fn [Long Long Long] Long) "FileUtil__m_write_2__pOO__xInputStream_AbDataOutputStream")
 (defn FileUtil__m_write_2__pOO__xInputStream_AbDataOutputStream [this p_inputStream p_dataOutputStream]
-  (let-do [l_inputStream 0l l_dataOutputStream 0l jsave_N73426 0l jfx_2 0l jret 0l jx 0l]
+  (let-do [l_inputStream 0l l_dataOutputStream 0l jsave_N73558 0l jfx_2 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_dataOutputStream p_dataOutputStream)
     (while (Long.= jx 0l)
@@ -189,7 +196,7 @@
     (when (Long.= jx 2l) (set! jx 0l))
     (set! jfx_2 jx)
     (set! jx 0l)
-    (set! jsave_N73426 jexc)
+    (set! jsave_N73558 jexc)
     (set! jexc 0l)
     (ignore (jm_close_1__hO__xAbDataOutputStream (StreamUtil__s_getInstance_0) l_dataOutputStream))
     (when (not (Long.= jexc 0l))
@@ -198,7 +205,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
-        (set! jexc jsave_N73426)))
+        (set! jexc jsave_N73558)))
     (when (Long.= jx 0l) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
@@ -212,7 +219,7 @@
     jret))
 (register FileUtil__m_write_3__pOOA__xInputStream_AbDataOutputStream_byteA (Fn [Long Long Long Long] Long) "FileUtil__m_write_3__pOOA__xInputStream_AbDataOutputStream_byteA")
 (defn FileUtil__m_write_3__pOOA__xInputStream_AbDataOutputStream_byteA [this p_inputStream p_dataOutputStream p_buffer]
-  (let-do [l_inputStream 0l l_dataOutputStream 0l l_buffer 0l jsave_N73667 0l jfx_2 0l jret 0l jx 0l]
+  (let-do [l_inputStream 0l l_dataOutputStream 0l l_buffer 0l jsave_N73799 0l jfx_2 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_dataOutputStream p_dataOutputStream)
     (set! l_buffer p_buffer)
@@ -231,7 +238,7 @@
     (when (Long.= jx 2l) (set! jx 0l))
     (set! jfx_2 jx)
     (set! jx 0l)
-    (set! jsave_N73667 jexc)
+    (set! jsave_N73799 jexc)
     (set! jexc 0l)
     (ignore (jm_close_1__hO__xAbDataOutputStream (StreamUtil__s_getInstance_0) l_dataOutputStream))
     (when (not (Long.= jexc 0l))
@@ -240,7 +247,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
-        (set! jexc jsave_N73667)))
+        (set! jexc jsave_N73799)))
     (when (Long.= jx 0l) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
@@ -254,7 +261,7 @@
     jret))
 (register FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream (Fn [Long Long Long] Long) "FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream")
 (defn FileUtil__m_copy_2__pOO__xAbFileInputStream_AbDataOutputStream [this p_dataInputStream p_dataOutputStream]
-  (let-do [l_dataInputStream 0l l_dataOutputStream 0l jsave_N73915 0l jfx_2 0l jret 0l jx 0l]
+  (let-do [l_dataInputStream 0l l_dataOutputStream 0l jsave_N74047 0l jfx_2 0l jret 0l jx 0l]
     (set! l_dataInputStream p_dataInputStream)
     (set! l_dataOutputStream p_dataOutputStream)
     (while (Long.= jx 0l)
@@ -272,7 +279,7 @@
     (when (Long.= jx 2l) (set! jx 0l))
     (set! jfx_2 jx)
     (set! jx 0l)
-    (set! jsave_N73915 jexc)
+    (set! jsave_N74047 jexc)
     (set! jexc 0l)
     (ignore (jm_close_1__hO__xAbDataOutputStream (StreamUtil__s_getInstance_0) l_dataOutputStream))
     (when (not (Long.= jexc 0l))
@@ -288,7 +295,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
-        (set! jexc jsave_N73915)))
+        (set! jexc jsave_N74047)))
     (when (Long.= jx 0l) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
@@ -1066,7 +1073,7 @@
     jret))
 (register FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int (Fn [Long Long Long Long Long Long Long] Long) "FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int")
 (defn FileUtil__m_copyDirectoryPortion_6__pOOZZII__xAbPath_AbPath_boolean_boolean_int_int [this p_fromDirectoryAbPath p_toDirectoryAbPath p_overwriteNewer p_overwriteAll p_current p_total]
-  (let-do [l_fromDirectoryAbPath 0l l_toDirectoryAbPath 0l l_overwriteNewer 0l l_overwriteAll 0l l_current 0l l_total 0l l_file 0l l_fileList 0l l_size 0l l_stringBuffer 0l l_portion 0l l_start 0l l_end 0l l_nextFile 0l l_index 0l jfirst_N81040 false l_path 0l l_beginIndex 0l l_newPath 0l l_toFile 0l jret 0l jx 0l]
+  (let-do [l_fromDirectoryAbPath 0l l_toDirectoryAbPath 0l l_overwriteNewer 0l l_overwriteAll 0l l_current 0l l_total 0l l_file 0l l_fileList 0l l_size 0l l_stringBuffer 0l l_portion 0l l_start 0l l_end 0l l_nextFile 0l l_index 0l jfirst_N81172 false l_path 0l l_beginIndex 0l l_newPath 0l l_toFile 0l jret 0l jx 0l]
     (set! l_fromDirectoryAbPath p_fromDirectoryAbPath)
     (set! l_toDirectoryAbPath p_toDirectoryAbPath)
     (set! l_overwriteNewer p_overwriteNewer)
@@ -1180,12 +1187,12 @@
       (do
         (set! l_nextFile 0l)
         (set! l_index l_start)
-        (set! jfirst_N81040 true)
+        (set! jfirst_N81172 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N81040)
+            (when (not jfirst_N81172)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N81040 false)
+            (set! jfirst_N81172 false)
             (when (not (jt (jb (Long.< l_index l_end))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -1238,7 +1245,7 @@
     jret))
 (register FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile (Fn [Long Long Long] Long) "FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile")
 (defn FileUtil__m_copyDirectory_2__pOO__xAbFile_AbFile [this p_fromFile p_to]
-  (let-do [l_fromFile 0l l_to 0l l_stringBuffer 0l l_newDirectory 0l l_newDirectoryAbPath 0l l_fileArray 0l l_size 0l l_file 0l l_index 0l jfirst_N82958 false l_e 0l jret 0l jx 0l]
+  (let-do [l_fromFile 0l l_to 0l l_stringBuffer 0l l_newDirectory 0l l_newDirectoryAbPath 0l l_fileArray 0l l_size 0l l_file 0l l_index 0l jfirst_N83090 false l_e 0l jret 0l jx 0l]
     (set! l_fromFile p_fromFile)
     (set! l_to p_to)
     (while (Long.= jx 0l)
@@ -1341,12 +1348,12 @@
           (do
             (set! l_file 0l)
             (set! l_index 0l)
-            (set! jfirst_N82958 true)
+            (set! jfirst_N83090 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N82958)
+                (when (not jfirst_N83090)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N82958 false)
+                (set! jfirst_N83090 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -1440,7 +1447,7 @@
     jret))
 (register FileUtil__m_copy_2__pOO__xAbPath_AbPath (Fn [Long Long Long] Long) "FileUtil__m_copy_2__pOO__xAbPath_AbPath")
 (defn FileUtil__m_copy_2__pOO__xAbPath_AbPath [this p_fromAbPath p_to]
-  (let-do [l_fromAbPath 0l l_to 0l l_COPY 0l l_stringBuffer 0l l_fromLocationFile 0l l_toLocationFile 0l l_file 0l l_fileArray 0l l_index 0l jfirst_N84848 false l_aFile 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_fromAbPath 0l l_to 0l l_COPY 0l l_stringBuffer 0l l_fromLocationFile 0l l_toLocationFile 0l l_file 0l l_fileArray 0l l_index 0l jfirst_N84988 false l_aFile 0l l_e 0l jret 0l jx 0l]
     (set! l_fromAbPath p_fromAbPath)
     (set! l_to p_to)
     (set! l_COPY (jr_str "copy"))
@@ -1607,12 +1614,12 @@
                   (when (Long.= jx 0l)
                     (do
                       (set! l_index 0l)
-                      (set! jfirst_N84848 true)
+                      (set! jfirst_N84988 true)
                       (while (Long.= jx 0l)
                         (do
-                          (when (not jfirst_N84848)
+                          (when (not jfirst_N84988)
                             (set! l_index (ji (Long.+ l_index 1l))))
-                          (set! jfirst_N84848 false)
+                          (set! jfirst_N84988 false)
                           (when (not (jt (jb (Long.< l_index (jr_alen l_fileArray)))))
                             (set! jx 2l))
                           (when (Long.= jx 0l)
@@ -1739,18 +1746,18 @@
     jret))
 (register FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA (Fn [Long Long Long] Long) "FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA")
 (defn FileUtil__m_shouldSkip_2__pOA__xAbFile_StringA [this p_file p_skipFiles]
-  (let-do [l_file 0l l_skipFiles 0l l_size 0l l_skipFile 0l l_index 0l jfirst_N86697 false jret 0l jx 0l]
+  (let-do [l_file 0l l_skipFiles 0l l_size 0l l_skipFile 0l l_index 0l jfirst_N86847 false jret 0l jx 0l]
     (set! l_file p_file)
     (set! l_skipFiles p_skipFiles)
     (set! l_size (jr_alen l_skipFiles))
     (set! l_skipFile 0l)
     (set! l_index 0l)
-    (set! jfirst_N86697 true)
+    (set! jfirst_N86847 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N86697)
+        (when (not jfirst_N86847)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N86697 false)
+        (set! jfirst_N86847 false)
         (when (not (jt (jb (Long.< l_index l_size))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -1780,7 +1787,7 @@
     jret))
 (register FileUtil__m_write_2__pSS (Fn [Long Long Long] Long) "FileUtil__m_write_2__pSS")
 (defn FileUtil__m_write_2__pSS [this p_filePath p_string]
-  (let-do [l_filePath 0l l_string 0l l_dataOutputStream 0l l_fileInputStreamFactory 0l l_fileOutputStream 0l jsave_N87109 0l jfx_2 0l jret 0l jx 0l]
+  (let-do [l_filePath 0l l_string 0l l_dataOutputStream 0l l_fileInputStreamFactory 0l l_fileOutputStream 0l jsave_N87259 0l jfx_2 0l jret 0l jx 0l]
     (set! l_filePath p_filePath)
     (set! l_string p_string)
     (set! l_dataOutputStream 0l)
@@ -1819,7 +1826,7 @@
     (when (Long.= jx 2l) (set! jx 0l))
     (set! jfx_2 jx)
     (set! jx 0l)
-    (set! jsave_N87109 jexc)
+    (set! jsave_N87259 jexc)
     (set! jexc 0l)
     (ignore (jm_close_1__hO__xAbDataOutputStream (StreamUtil__s_getInstance_0) l_dataOutputStream))
     (when (not (Long.= jexc 0l))
@@ -1828,7 +1835,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
-        (set! jexc jsave_N87109)))
+        (set! jexc jsave_N87259)))
     (when (Long.= jx 0l) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))

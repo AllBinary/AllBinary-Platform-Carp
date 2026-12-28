@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.part.weapon
 ; jclass BasicWeaponPartCircularPool extends Object
-; jfield BasicWeaponPartCircularPool basicWeaponPart
+; jfield BasicWeaponPartCircularPool lockObject basicWeaponPart
 (def BasicWeaponPartCircularPool__sinit 0l)
 (def BasicWeaponPartCircularPool__sv_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL 0l)
 (register BasicWeaponPartCircularPool__sget_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL (Fn [] Long) "BasicWeaponPartCircularPool__sget_NULL_BASIC_WEAPON_PART_CIRCULAR_POOL")
@@ -48,11 +48,18 @@
 (register BasicWeaponPartCircularPool__initFields (Fn [Long] Long) "BasicWeaponPartCircularPool__initFields")
 (defn BasicWeaponPartCircularPool__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (BasicWeaponPartCircularPool__uset_basicWeaponPart this (BasicWeaponPart__sget_NULL_BASIC_WEAPON_PART)))
+    (ignore (BasicWeaponPartCircularPool__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicWeaponPartCircularPool__uset_basicWeaponPart this (BasicWeaponPart__sget_NULL_BASIC_WEAPON_PART)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

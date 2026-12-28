@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.graphics.j2me.workarea
 ; jclass WorkAreaJPanel extends JPanel implements WorkAreaJPanelInterface MyCanvasEventListener EventListener Runnable
-; jfield WorkAreaJPanel logUtil canvasJPanelList canvasHolderJPanel name selectedFrame propertiesJPanel workAreaJTreeJPanel isPlaying innerJPanel
+; jfield WorkAreaJPanel lockObject logUtil canvasJPanelList canvasHolderJPanel name selectedFrame propertiesJPanel workAreaJTreeJPanel isPlaying innerJPanel
 (def WorkAreaJPanel__sinit 0l)
 (def WorkAreaJPanel__sv_document 0l)
 (register WorkAreaJPanel__sget_document (Fn [] Long) "WorkAreaJPanel__sget_document")
@@ -47,11 +47,18 @@
 (register WorkAreaJPanel__initFields (Fn [Long] Long) "WorkAreaJPanel__initFields")
 (defn WorkAreaJPanel__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (WorkAreaJPanel__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (WorkAreaJPanel__uset_lockObject this (jr_newArray 0l)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (WorkAreaJPanel__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (WorkAreaJPanel__uset_isPlaying this 0l))
@@ -155,7 +162,7 @@
     jret))
 (register WorkAreaJPanel__init_2 (Fn [Long Long Long] Long) "WorkAreaJPanel__init_2")
 (defn WorkAreaJPanel__init_2 [this p_workAreaDom p_dimension]
-  (let-do [l_workAreaDom 0l l_dimension 0l l_canvasNodeList 0l l_numberOfFrames 0l l_index 0l jfirst_N75657 false l_node 0l l_canvasJPanel 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_workAreaDom 0l l_dimension 0l l_canvasNodeList 0l l_numberOfFrames 0l l_index 0l jfirst_N75830 false l_node 0l l_canvasJPanel 0l l_e 0l jret 0l jx 0l]
     (set! l_workAreaDom p_workAreaDom)
     (set! l_dimension p_dimension)
     (ignore (JPanel__init_0 this))
@@ -194,12 +201,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index 0l)
-                (set! jfirst_N75657 true)
+                (set! jfirst_N75830 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N75657)
+                    (when (not jfirst_N75830)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N75657 false)
+                    (set! jfirst_N75830 false)
                     (when (not (jt (jb (Long.< l_index l_numberOfFrames))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)
@@ -444,7 +451,7 @@
     jret))
 (register WorkAreaJPanel__m_getCanvasHashMap_0 (Fn [Long] Long) "WorkAreaJPanel__m_getCanvasHashMap_0")
 (defn WorkAreaJPanel__m_getCanvasHashMap_0 [this]
-  (let-do [l_canvasJPanelHashMap 0l l_size 0l l_index 0l jfirst_N77706 false l_canvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_canvasJPanelHashMap 0l l_size 0l l_index 0l jfirst_N77879 false l_canvasJPanel 0l jret 0l jx 0l]
     (set! l_canvasJPanelHashMap (jm_createHashMap_0 (StdUtil__s_getInstance_0)))
     (when (not (Long.= jexc 0l))
       (do
@@ -460,12 +467,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N77706 true)
+        (set! jfirst_N77879 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N77706)
+            (when (not jfirst_N77879)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77706 false)
+            (set! jfirst_N77879 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -598,7 +605,7 @@
     jret))
 (register WorkAreaJPanel__m_changeZoom_1__pI (Fn [Long Long] Long) "WorkAreaJPanel__m_changeZoom_1__pI")
 (defn WorkAreaJPanel__m_changeZoom_1__pI [this p_factor]
-  (let-do [l_factor 0l l_size 0l l_index 0l jfirst_N78644 false l_canvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_factor 0l l_size 0l l_index 0l jfirst_N78871 false l_canvasJPanel 0l jret 0l jx 0l]
     (set! l_factor p_factor)
     (set! l_size (jm_size_0 (WorkAreaJPanel__uget_canvasJPanelList this)))
     (when (not (Long.= jexc 0l))
@@ -608,12 +615,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N78644 true)
+        (set! jfirst_N78871 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N78644)
+            (when (not jfirst_N78871)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N78644 false)
+            (set! jfirst_N78871 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -707,17 +714,17 @@
     jret))
 (register WorkAreaJPanel__m_autoRotate_2__pII (Fn [Long Long Long] Long) "WorkAreaJPanel__m_autoRotate_2__pII")
 (defn WorkAreaJPanel__m_autoRotate_2__pII [this p_increments p_totalAngle]
-  (let-do [l_increments 0l l_totalAngle 0l l_incrementAngle 0l l_index 0l jfirst_N79496 false l_canvasJPanel 0l l_newCanvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_increments 0l l_totalAngle 0l l_incrementAngle 0l l_index 0l jfirst_N79723 false l_canvasJPanel 0l l_newCanvasJPanel 0l jret 0l jx 0l]
     (set! l_increments p_increments)
     (set! l_totalAngle p_totalAngle)
     (set! l_incrementAngle (jidiv l_totalAngle l_increments))
     (set! l_index 1l)
-    (set! jfirst_N79496 true)
+    (set! jfirst_N79723 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N79496)
+        (when (not jfirst_N79723)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N79496 false)
+        (set! jfirst_N79723 false)
         (when (not (jt (jb (Long.< l_index l_increments))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -772,16 +779,16 @@
     jret))
 (register WorkAreaJPanel__m_autoExplode_2__pII (Fn [Long Long Long] Long) "WorkAreaJPanel__m_autoExplode_2__pII")
 (defn WorkAreaJPanel__m_autoExplode_2__pII [this p_numberOfFrames p_explodeType]
-  (let-do [l_numberOfFrames 0l l_explodeType 0l l_index 0l jfirst_N79897 false l_canvasJPanel 0l l_newCanvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_numberOfFrames 0l l_explodeType 0l l_index 0l jfirst_N80124 false l_canvasJPanel 0l l_newCanvasJPanel 0l jret 0l jx 0l]
     (set! l_numberOfFrames p_numberOfFrames)
     (set! l_explodeType p_explodeType)
     (set! l_index 1l)
-    (set! jfirst_N79897 true)
+    (set! jfirst_N80124 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N79897)
+        (when (not jfirst_N80124)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N79897 false)
+        (set! jfirst_N80124 false)
         (when (not (jt (jb (Long.< l_index l_numberOfFrames))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -943,7 +950,7 @@
     jret))
 (register WorkAreaJPanel__m_toDocument_0 (Fn [Long] Long) "WorkAreaJPanel__m_toDocument_0")
 (defn WorkAreaJPanel__m_toDocument_0 [this]
-  (let-do [l_workAreaNode 0l l_nameNode 0l l_nameTextNode 0l l_framesNode 0l l_size 0l l_index 0l jfirst_N81382 false l_canvasJPanel 0l jret 0l jx 0l]
+  (let-do [l_workAreaNode 0l l_nameNode 0l l_nameTextNode 0l l_framesNode 0l l_size 0l l_index 0l jfirst_N81627 false l_canvasJPanel 0l jret 0l jx 0l]
     (ignore (WorkAreaJPanel__sset_document (jm_createDocument_0 (DomHelper__s_getInstance_0))))
     (when (not (Long.= jexc 0l))
       (do
@@ -994,12 +1001,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N81382 true)
+        (set! jfirst_N81627 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N81382)
+            (when (not jfirst_N81627)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N81382 false)
+            (set! jfirst_N81627 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -1346,7 +1353,7 @@
     jret))
 (register WorkAreaJPanel__m_run_0 (Fn [Long] Long) "WorkAreaJPanel__m_run_0")
 (defn WorkAreaJPanel__m_run_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N83920 false l_e 0l jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N84165 false l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (while (and (Long.= jx 0l) (jt 1l))
@@ -1359,12 +1366,12 @@
                 (when (Long.= jx 0l)
                   (do
                     (set! l_index 0l)
-                    (set! jfirst_N83920 true)
+                    (set! jfirst_N84165 true)
                     (while (Long.= jx 0l)
                       (do
-                        (when (not jfirst_N83920)
+                        (when (not jfirst_N84165)
                           (set! l_index (ji (Long.+ l_index 1l))))
-                        (set! jfirst_N83920 false)
+                        (set! jfirst_N84165 false)
                         (when (not (jt (jb (Long.< l_index l_size))))
                           (set! jx 2l))
                         (when (Long.= jx 0l)

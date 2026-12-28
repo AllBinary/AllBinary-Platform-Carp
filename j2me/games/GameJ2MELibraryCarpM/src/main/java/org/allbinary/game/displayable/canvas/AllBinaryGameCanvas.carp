@@ -1075,7 +1075,7 @@
     jret))
 (register AllBinaryGameCanvas__m_updateMenu2_0 (Fn [Long] Long) "AllBinaryGameCanvas__m_updateMenu2_0")
 (defn AllBinaryGameCanvas__m_updateMenu2_0 [this]
-  (let-do [l_scrollSelectionForm 0l l_gameLimitedCommandTextItemArrayFactory 0l l_commandTextItemArrayFactory 0l l_items 0l l_size 0l l_index 0l jfirst_N112856 false l_formType 0l l_rectangle 0l jret 0l jx 0l]
+  (let-do [l_scrollSelectionForm 0l l_gameLimitedCommandTextItemArrayFactory 0l l_commandTextItemArrayFactory 0l l_items 0l l_size 0l l_index 0l jfirst_N113005 false l_formType 0l l_rectangle 0l jret 0l jx 0l]
     (set! l_scrollSelectionForm (jm_getMenuForm_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -1113,12 +1113,12 @@
       (do
         (set! l_size (jr_alen l_items))
         (set! l_index 0l)
-        (set! jfirst_N112856 true)
+        (set! jfirst_N113005 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N112856)
+            (when (not jfirst_N113005)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N112856 false)
+            (set! jfirst_N113005 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -2450,7 +2450,7 @@
     jret))
 (register AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0 (Fn [Long] Long) "AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0")
 (defn AllBinaryGameCanvas__m_removeAllGameKeyInputListeners2_0 [this]
-  (let-do [l_index 0l jfirst_N121697 false l_playerGameInput 0l jret 0l jx 0l]
+  (let-do [l_index 0l jfirst_N121936 false l_playerGameInput 0l jret 0l jx 0l]
     (ignore (jm_putF_3__hSOS (AllBinaryGameCanvas__uget_logUtil this) (jr_str "Remove PlayerInput Listeners") this (jr_str "removeAllGameKeyInputListeners")))
     (when (not (Long.= jexc 0l))
       (do
@@ -2459,12 +2459,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- (jm_size_0 (AllBinaryGameCanvas__uget_localPlayerGameInputList this)) 1l)))
-        (set! jfirst_N121697 true)
+        (set! jfirst_N121936 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N121697)
+            (when (not jfirst_N121936)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N121697 false)
+            (set! jfirst_N121936 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -2851,7 +2851,7 @@
     jret))
 (register AllBinaryGameCanvas__m_buildGame2_0 (Fn [Long] Long) "AllBinaryGameCanvas__m_buildGame2_0")
 (defn AllBinaryGameCanvas__m_buildGame2_0 [this]
-  (let-do [l_playerGameInput 0l l_index 0l jfirst_N124293 false jret 0l jx 0l]
+  (let-do [l_playerGameInput 0l l_index 0l jfirst_N124532 false jret 0l jx 0l]
     (ignore (PreLogUtil__s_put_3__hSOS (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jgetf_ENABLE_PLAYER_GAME_INPUTS (AllBinaryGameCanvas__uget_gameInputStrings this))) (jm_size_0 (AllBinaryGameCanvas__uget_localPlayerGameInputList this)))) this (AllBinaryGameCanvas__uget_BUILD_GAME this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -2861,12 +2861,12 @@
       (do
         (set! l_playerGameInput 0l)
         (set! l_index (ji (Long.- (jm_size_0 (AllBinaryGameCanvas__uget_localPlayerGameInputList this)) 1l)))
-        (set! jfirst_N124293 true)
+        (set! jfirst_N124532 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N124293)
+            (when (not jfirst_N124532)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N124293 false)
+            (set! jfirst_N124532 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -3421,7 +3421,7 @@
 (register AllBinaryGameCanvas__m_notifyDonePainting_0 (Fn [Long] Long) "AllBinaryGameCanvas__m_notifyDonePainting_0")
 (defn AllBinaryGameCanvas__m_notifyDonePainting_0 [this]
   (let-do [jret 0l jx 0l]
-    (ignore (jm_notifyObject_1__hO (AllBinaryGameCanvas__uget_threadObjectUtil this) this))
+    (ignore (jm_notifyObject_1__hU (AllBinaryGameCanvas__uget_threadObjectUtil this) (AllBinaryGameCanvas__uget_lockObject this)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -4093,15 +4093,15 @@
     jret))
 (register AllBinaryGameCanvas__m_clearPlayerGameInputList_0 (Fn [Long] Long) "AllBinaryGameCanvas__m_clearPlayerGameInputList_0")
 (defn AllBinaryGameCanvas__m_clearPlayerGameInputList_0 [this]
-  (let-do [l_playerGameInput 0l l_index 0l jfirst_N133692 false jret 0l jx 0l]
+  (let-do [l_playerGameInput 0l l_index 0l jfirst_N133947 false jret 0l jx 0l]
     (set! l_playerGameInput 0l)
     (set! l_index (ji (Long.- (jm_size_0 (AllBinaryGameCanvas__uget_localPlayerGameInputList this)) 1l)))
-    (set! jfirst_N133692 true)
+    (set! jfirst_N133947 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N133692)
+        (when (not jfirst_N133947)
           (set! l_index (ji (Long.- l_index 1l))))
-        (set! jfirst_N133692 false)
+        (set! jfirst_N133947 false)
         (when (not (jt (jb (not (Long.< l_index 0l)))))
           (set! jx 2l))
         (when (Long.= jx 0l)

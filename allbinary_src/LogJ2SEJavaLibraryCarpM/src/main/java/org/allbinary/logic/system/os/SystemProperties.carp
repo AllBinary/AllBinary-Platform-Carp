@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.system.os
 ; jclass SystemProperties extends Object
-; jfield SystemProperties OS_NAME OS_ARCH OS_VERSION USER_HOME
+; jfield SystemProperties commonStrings OS_NAME OS_ARCH OS_VERSION USER_HOME
 (def SystemProperties__sinit 0l)
 (def SystemProperties__sv_instance 0l)
 (register SystemProperties__sget_instance (Fn [] Long) "SystemProperties__sget_instance")
@@ -48,11 +48,18 @@
 (register SystemProperties__initFields (Fn [Long] Long) "SystemProperties__initFields")
 (defn SystemProperties__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (SystemProperties__uset_OS_NAME this (jr_str "os.name")))
+    (ignore (SystemProperties__uset_commonStrings this (CommonStrings__s_getInstance_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SystemProperties__uset_OS_NAME this (jr_str "os.name")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (SystemProperties__uset_OS_ARCH this (jr_str "os.arch")))
@@ -154,6 +161,224 @@
   (let-do [jret 0l jx 0l]
     (set! jret (System__s_getProperty_1__hS (SystemProperties__uget_USER_HOME this)))
     (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SystemProperties__m_getJavaHome_0 (Fn [Long] Long) "SystemProperties__m_getJavaHome_0")
+(defn SystemProperties__m_getJavaHome_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "java.java.home")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (SystemProperties__uget_commonStrings this)) this (jr_str "getJavaHome()") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_STRING (StringUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SystemProperties__m_getTempDir_0 (Fn [Long] Long) "SystemProperties__m_getTempDir_0")
+(defn SystemProperties__m_getTempDir_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "java.io.tmpdir")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (SystemProperties__uget_commonStrings this)) this (jr_str "getTempDir()") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_STRING (StringUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SystemProperties__m_getLibraryPath_0 (Fn [Long] Long) "SystemProperties__m_getLibraryPath_0")
+(defn SystemProperties__m_getLibraryPath_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "java.library.path")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (SystemProperties__uget_commonStrings this)) this (jr_str "getLibraryPath()") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_STRING (StringUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SystemProperties__m_getClassPath_0 (Fn [Long] Long) "SystemProperties__m_getClassPath_0")
+(defn SystemProperties__m_getClassPath_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "java.class.path")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (SystemProperties__uget_commonStrings this)) this (jr_str "getClassPath()") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_STRING (StringUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SystemProperties__m_getUserHome_0 (Fn [Long] Long) "SystemProperties__m_getUserHome_0")
+(defn SystemProperties__m_getUserHome_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "user.home")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (SystemProperties__uget_commonStrings this)) this (jr_str "getUserHome()") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_STRING (StringUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SystemProperties__m_getUserDir_0 (Fn [Long] Long) "SystemProperties__m_getUserDir_0")
+(defn SystemProperties__m_getUserDir_0 [this]
+  (let-do [l_e 0l jret 0l jx 0l]
+    (while (Long.= jx 0l)
+      (do
+        (set! jret (System__s_getProperty_1__hS (jr_str "user.dir")))
+        (set! jx 1l)
+        (when (Long.= jx 0l)
+          (set! jx 2l))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (Long.= jx 0l)
+      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
+        (do
+          (set! l_e jexc)
+          (set! jexc 0l)
+          (ignore (PreLogUtil__s_putOE_4__hSOSU (jgetf_EXCEPTION (SystemProperties__uget_commonStrings this)) this (jr_str "getUserDir()") l_e))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (set! jret (jgetf_NULL_STRING (StringUtil__s_getInstance_0)))
+              (set! jx 1l))))))
+    (when (Long.= jx 0l)
+      (when (not (Long.= jexc 0l))
+        (do
+          (set! jret 0l)
+          (set! jx 1l))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register SystemProperties__m_printUsage_1__pO__xAny (Fn [Long Long] Long) "SystemProperties__m_printUsage_1__pO__xAny")
+(defn SystemProperties__m_printUsage_1__pO__xAny [this p_anyType]
+  (let-do [l_anyType 0l jret 0l jx 0l]
+    (set! l_anyType p_anyType)
+    (ignore (jr_println (jm_toString_0 (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (jm_append_1__hS (StringMaker__new_0) (jr_str "Usage: java -cp ")) (jm_getClassPath_0 this)) (jgetf_SPACE (CommonSeps__s_getInstance_0))) (jr_classNameOf l_anyType)))))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

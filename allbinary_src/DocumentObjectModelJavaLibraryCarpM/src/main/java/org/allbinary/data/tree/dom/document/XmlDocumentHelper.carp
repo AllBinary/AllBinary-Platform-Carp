@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.data.tree.dom.document
 ; jclass XmlDocumentHelper extends Object
-; jfield XmlDocumentHelper logUtil INDENT_NUMBER indent ignoreDeclaration
+; jfield XmlDocumentHelper lockObject logUtil INDENT_NUMBER indent ignoreDeclaration
 (def XmlDocumentHelper__sinit 0l)
 (def XmlDocumentHelper__sv_instance 0l)
 (register XmlDocumentHelper__sget_instance (Fn [] Long) "XmlDocumentHelper__sget_instance")
@@ -48,11 +48,18 @@
 (register XmlDocumentHelper__initFields (Fn [Long] Long) "XmlDocumentHelper__initFields")
 (defn XmlDocumentHelper__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (XmlDocumentHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (XmlDocumentHelper__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (XmlDocumentHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (XmlDocumentHelper__uset_INDENT_NUMBER this (jr_str "indent-number")))

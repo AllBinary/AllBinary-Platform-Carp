@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.input.motion.gesture.observer
 ; jclass MotionEventCircularPool extends Object
-; jfield MotionEventCircularPool MIN eventPool
+; jfield MotionEventCircularPool lockObject MIN eventPool
 (def MotionEventCircularPool__sinit 0l)
 (register MotionEventCircularPool__clinit (Fn [] Long) "MotionEventCircularPool__clinit")
 (defn MotionEventCircularPool__clinit []
@@ -34,11 +34,18 @@
 (register MotionEventCircularPool__initFields (Fn [Long] Long) "MotionEventCircularPool__initFields")
 (defn MotionEventCircularPool__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (MotionEventCircularPool__uset_MIN this (jm_getId_0 (jgetf_LAST_MOTION (TouchMotionGestureFactory__s_getInstance_0)))))
+    (ignore (MotionEventCircularPool__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MotionEventCircularPool__uset_MIN this (jm_getId_0 (jgetf_LAST_MOTION (TouchMotionGestureFactory__s_getInstance_0)))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (MotionEventCircularPool__uset_eventPool this (AllBinaryEventCircularPool__new_1 (ji (Long.- (ji (Long.- (jgetf_MAX (InputFactory__s_getInstance_0)) 1l)) (MotionEventCircularPool__uget_MIN this))))))

@@ -15,8 +15,21 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.business.init
 ; jclass InstallerInfo extends Object
-; jfield InstallerInfo logUtil
+; jfield InstallerInfo lockObject logUtil
 (def InstallerInfo__sinit 0l)
+(def InstallerInfo__sv_CLASS_LOCK_OBJECT 0l)
+(register InstallerInfo__sget_CLASS_LOCK_OBJECT (Fn [] Long) "InstallerInfo__sget_CLASS_LOCK_OBJECT")
+(defn InstallerInfo__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (InstallerInfo__clinit))
+    InstallerInfo__sv_CLASS_LOCK_OBJECT))
+(register InstallerInfo__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "InstallerInfo__sset_CLASS_LOCK_OBJECT")
+(defn InstallerInfo__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (InstallerInfo__clinit))
+    (when (Long.= jexc 0l)
+      (set! InstallerInfo__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def InstallerInfo__sv_instance 0l)
 (register InstallerInfo__sget_instance (Fn [] Long) "InstallerInfo__sget_instance")
 (defn InstallerInfo__sget_instance []
@@ -106,11 +119,12 @@
       (do
         (set! InstallerInfo__sinit 1l)
         (ignore (Object__clinit))
-        (let [jo1 (InstallerInfo__new_0)] (when (Long.= jexc 0l) (set! InstallerInfo__sv_instance jo1)))
+        (let [jo1 (Object__new_0)] (when (Long.= jexc 0l) (set! InstallerInfo__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (InstallerInfo__new_0)] (when (Long.= jexc 0l) (set! InstallerInfo__sv_instance jo2)))
         (set! InstallerInfo__sv_INITFILENAME (jr_str "installerdata.dat"))
-        (let [jo2 (jgetf_INIT_PATH (PATH_GLOBALS__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_PACKAGE jo2)))
-        (let [jo3 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_userName jo3)))
-        (let [jo4 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_password jo4)))
+        (let [jo3 (jgetf_INIT_PATH (PATH_GLOBALS__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_PACKAGE jo3)))
+        (let [jo4 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_userName jo4)))
+        (let [jo5 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! InstallerInfo__sv_password jo5)))
         (set! InstallerInfo__sv_hasRead 0l)
         (set! jret 0l)
         (set! jx 1l)))
@@ -118,11 +132,18 @@
 (register InstallerInfo__initFields (Fn [Long] Long) "InstallerInfo__initFields")
 (defn InstallerInfo__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (InstallerInfo__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (InstallerInfo__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InstallerInfo__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

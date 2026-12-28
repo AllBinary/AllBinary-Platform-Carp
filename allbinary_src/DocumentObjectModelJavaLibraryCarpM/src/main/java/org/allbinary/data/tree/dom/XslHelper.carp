@@ -655,7 +655,7 @@
         (set! jx 1l)))
     jret))
 ; jclass TemplatesCache extends Object
-; jfield TemplatesCache resolver processor templates
+; jfield TemplatesCache lockObject resolver processor templates
 ; jouter TemplatesCache XslHelper
 (def TemplatesCache__sinit 0l)
 (register TemplatesCache__clinit (Fn [] Long) "TemplatesCache__clinit")
@@ -674,7 +674,17 @@
     jret))
 (register TemplatesCache__initFields (Fn [Long] Long) "TemplatesCache__initFields")
 (defn TemplatesCache__initFields [this]
-  0l)
+  (let-do [jret 0l jx 0l]
+    (ignore (TemplatesCache__uset_lockObject this (Object__new_0)))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
 (register TemplatesCache__init_1 (Fn [Long Long] Long) "TemplatesCache__init_1")
 (defn TemplatesCache__init_1 [this p_resolver]
   (let-do [l_resolver 0l jret 0l jx 0l]

@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.game.tracking
 ; jclass TrackingEventCircularStaticPool extends Object
-; jfield TrackingEventCircularStaticPool EVENT_POOL
+; jfield TrackingEventCircularStaticPool lockObject EVENT_POOL
 (def TrackingEventCircularStaticPool__sinit 0l)
 (def TrackingEventCircularStaticPool__sv_instance 0l)
 (register TrackingEventCircularStaticPool__sget_instance (Fn [] Long) "TrackingEventCircularStaticPool__sget_instance")
@@ -48,11 +48,18 @@
 (register TrackingEventCircularStaticPool__initFields (Fn [Long] Long) "TrackingEventCircularStaticPool__initFields")
 (defn TrackingEventCircularStaticPool__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (TrackingEventCircularStaticPool__uset_EVENT_POOL this (AllBinaryEventCircularPool__new_1 20l)))
+    (ignore (TrackingEventCircularStaticPool__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TrackingEventCircularStaticPool__uset_EVENT_POOL this (AllBinaryEventCircularPool__new_1 20l)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

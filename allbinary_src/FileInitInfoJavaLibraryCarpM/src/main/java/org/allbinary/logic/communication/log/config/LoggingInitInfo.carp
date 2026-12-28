@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.logic.communication.log.config
 ; jclass LoggingInitInfo extends Object
 (def LoggingInitInfo__sinit 0l)
+(def LoggingInitInfo__sv_CLASS_LOCK_OBJECT 0l)
+(register LoggingInitInfo__sget_CLASS_LOCK_OBJECT (Fn [] Long) "LoggingInitInfo__sget_CLASS_LOCK_OBJECT")
+(defn LoggingInitInfo__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (LoggingInitInfo__clinit))
+    LoggingInitInfo__sv_CLASS_LOCK_OBJECT))
+(register LoggingInitInfo__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "LoggingInitInfo__sset_CLASS_LOCK_OBJECT")
+(defn LoggingInitInfo__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (LoggingInitInfo__clinit))
+    (when (Long.= jexc 0l)
+      (set! LoggingInitInfo__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def LoggingInitInfo__sv_INITFILENAME 0l)
 (register LoggingInitInfo__sget_INITFILENAME (Fn [] Long) "LoggingInitInfo__sget_INITFILENAME")
 (defn LoggingInitInfo__sget_INITFILENAME []
@@ -79,8 +92,9 @@
       (do
         (set! LoggingInitInfo__sinit 1l)
         (ignore (Object__clinit))
+        (let [jo1 (Object__new_0)] (when (Long.= jexc 0l) (set! LoggingInitInfo__sv_CLASS_LOCK_OBJECT jo1)))
         (set! LoggingInitInfo__sv_INITFILENAME (jr_str "logConfig.xml"))
-        (let [jo1 (jgetf_INIT_PATH (PATH_GLOBALS__s_getInstance_0))] (when (Long.= jexc 0l) (set! LoggingInitInfo__sv_PACKAGE jo1)))
+        (let [jo2 (jgetf_INIT_PATH (PATH_GLOBALS__s_getInstance_0))] (when (Long.= jexc 0l) (set! LoggingInitInfo__sv_PACKAGE jo2)))
         (set! LoggingInitInfo__sv_logConfigInfoList 0l)
         (set! LoggingInitInfo__sv_hasRead 0l)
         (set! jret 0l)
@@ -187,7 +201,7 @@
     jret))
 (register LoggingInitInfo__s_read_0 (Fn [] Long) "LoggingInitInfo__s_read_0")
 (defn LoggingInitInfo__s_read_0 []
-  (let-do [l_document 0l l_logConfigsNodeList 0l l_logConfigsNode 0l l_logConfigNodeVector 0l l_size 0l l_i 0l jfirst_N73130 false l_node 0l l_logConfigInfo 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_document 0l l_logConfigsNodeList 0l l_logConfigsNode 0l l_logConfigNodeVector 0l l_size 0l l_i 0l jfirst_N73320 false l_node 0l l_logConfigInfo 0l l_e 0l jret 0l jx 0l]
     (ignore (LoggingInitInfo__clinit))
     (while (Long.= jx 0l)
       (do
@@ -222,12 +236,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_i 0l)
-            (set! jfirst_N73130 true)
+            (set! jfirst_N73320 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N73130)
+                (when (not jfirst_N73320)
                   (set! l_i (ji (Long.+ l_i 1l))))
-                (set! jfirst_N73130 false)
+                (set! jfirst_N73320 false)
                 (when (not (jt (jb (Long.< l_i l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -352,7 +366,7 @@
     jret))
 (register LoggingInitInfo__s_getTypeNameList_0 (Fn [] Long) "LoggingInitInfo__s_getTypeNameList_0")
 (defn LoggingInitInfo__s_getTypeNameList_0 []
-  (let-do [l_allLogTypeVector 0l l_size 0l l_index 0l jfirst_N74089 false l_logConfigInfo 0l l_logTypeVector 0l jret 0l jx 0l]
+  (let-do [l_allLogTypeVector 0l l_size 0l l_index 0l jfirst_N74363 false l_logConfigInfo 0l l_logTypeVector 0l jret 0l jx 0l]
     (ignore (LoggingInitInfo__clinit))
     (ignore (LoggingInitInfo__s_updateIfNeeded_0))
     (when (not (Long.= jexc 0l))
@@ -376,12 +390,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N74089 true)
+        (set! jfirst_N74363 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74089)
+            (when (not jfirst_N74363)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74089 false)
+            (set! jfirst_N74363 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -416,7 +430,7 @@
     jret))
 (register LoggingInitInfo__s_getTypeList_0 (Fn [] Long) "LoggingInitInfo__s_getTypeList_0")
 (defn LoggingInitInfo__s_getTypeList_0 []
-  (let-do [l_allLogTypeVector 0l l_size 0l l_index 0l jfirst_N74523 false l_logConfigInfo 0l l_logTypeVector 0l jret 0l jx 0l]
+  (let-do [l_allLogTypeVector 0l l_size 0l l_index 0l jfirst_N74797 false l_logConfigInfo 0l l_logTypeVector 0l jret 0l jx 0l]
     (ignore (LoggingInitInfo__clinit))
     (ignore (LoggingInitInfo__s_updateIfNeeded_0))
     (when (not (Long.= jexc 0l))
@@ -440,12 +454,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N74523 true)
+        (set! jfirst_N74797 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N74523)
+            (when (not jfirst_N74797)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N74523 false)
+            (set! jfirst_N74797 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

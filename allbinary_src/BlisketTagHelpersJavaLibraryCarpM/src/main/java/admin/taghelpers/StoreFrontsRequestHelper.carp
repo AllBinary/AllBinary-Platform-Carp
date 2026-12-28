@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage admin.taghelpers
 ; jclass StoreFrontsRequestHelper extends ModifyTable
-; jfield StoreFrontsRequestHelper logUtil abeClientInformation pageContext request weblisketSession storeName modifyingStoreFrontInterface portion
+; jfield StoreFrontsRequestHelper lockObject logUtil abeClientInformation pageContext request weblisketSession storeName modifyingStoreFrontInterface portion
 (def StoreFrontsRequestHelper__sinit 0l)
 (register StoreFrontsRequestHelper__clinit (Fn [] Long) "StoreFrontsRequestHelper__clinit")
 (defn StoreFrontsRequestHelper__clinit []
@@ -34,11 +34,18 @@
 (register StoreFrontsRequestHelper__initFields (Fn [Long] Long) "StoreFrontsRequestHelper__initFields")
 (defn StoreFrontsRequestHelper__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (StoreFrontsRequestHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (StoreFrontsRequestHelper__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (StoreFrontsRequestHelper__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (StoreFrontsRequestHelper__uset_abeClientInformation this (ServiceClientInformationInterfaceFactory__s_getInstance_0)))

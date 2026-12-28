@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.graphics.j2me.workarea.canvas.event
 ; jclass MyCanvasEventService extends Object
 (def MyCanvasEventService__sinit 0l)
+(def MyCanvasEventService__sv_CLASS_LOCK_OBJECT 0l)
+(register MyCanvasEventService__sget_CLASS_LOCK_OBJECT (Fn [] Long) "MyCanvasEventService__sget_CLASS_LOCK_OBJECT")
+(defn MyCanvasEventService__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (MyCanvasEventService__clinit))
+    MyCanvasEventService__sv_CLASS_LOCK_OBJECT))
+(register MyCanvasEventService__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "MyCanvasEventService__sset_CLASS_LOCK_OBJECT")
+(defn MyCanvasEventService__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (MyCanvasEventService__clinit))
+    (when (Long.= jexc 0l)
+      (set! MyCanvasEventService__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def MyCanvasEventService__sv_listenerList 0l)
 (register MyCanvasEventService__sget_listenerList (Fn [] Long) "MyCanvasEventService__sget_listenerList")
 (defn MyCanvasEventService__sget_listenerList []
@@ -131,7 +144,8 @@
       (do
         (set! MyCanvasEventService__sinit 1l)
         (ignore (Object__clinit))
-        (let [jo1 (EventListenerList__new_0)] (when (Long.= jexc 0l) (set! MyCanvasEventService__sv_listenerList jo1)))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! MyCanvasEventService__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (EventListenerList__new_0)] (when (Long.= jexc 0l) (set! MyCanvasEventService__sv_listenerList jo2)))
         (set! MyCanvasEventService__sv_DELETE (jr_str "delete"))
         (set! MyCanvasEventService__sv_DUPLICATE (jr_str "duplicate"))
         (set! MyCanvasEventService__sv_SELECT (jr_str "select"))
@@ -206,7 +220,7 @@
     jret))
 (register MyCanvasEventService__s_fire_1__pO (Fn [Long] Long) "MyCanvasEventService__s_fire_1__pO")
 (defn MyCanvasEventService__s_fire_1__pO [p_evt]
-  (let-do [l_evt 0l l_listeners 0l l_i 0l jfirst_N67262 false jret 0l jx 0l]
+  (let-do [l_evt 0l l_listeners 0l l_i 0l jfirst_N67404 false jret 0l jx 0l]
     (ignore (MyCanvasEventService__clinit))
     (set! l_evt p_evt)
     (set! l_listeners (jm_getListenerList_0 (MyCanvasEventService__uget_listenerList 0l)))
@@ -217,12 +231,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_i 0l)
-        (set! jfirst_N67262 true)
+        (set! jfirst_N67404 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N67262)
+            (when (not jfirst_N67404)
               (set! l_i (ji (Long.+ l_i 2l))))
-            (set! jfirst_N67262 false)
+            (set! jfirst_N67404 false)
             (when (not (jt (jb (Long.< l_i (jr_alen l_listeners)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

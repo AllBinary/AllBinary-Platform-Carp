@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.thread
 ; jclass ThreadPool extends Object
-; jfield ThreadPool logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName priority isAlive taskQueue threadID numThreads runningTask
+; jfield ThreadPool lockObject logUtil commonStrings NULL_RUNNABLE threadPoolStrings threadObjectUtil poolName priority isAlive taskQueue threadID numThreads runningTask
 (def ThreadPool__sinit 0l)
 (def ThreadPool__sv_ROOT_NAME 0l)
 (register ThreadPool__sget_ROOT_NAME (Fn [] Long) "ThreadPool__sget_ROOT_NAME")
@@ -62,11 +62,18 @@
 (register ThreadPool__initFields (Fn [Long] Long) "ThreadPool__initFields")
 (defn ThreadPool__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (ThreadPool__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (ThreadPool__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (ThreadPool__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (ThreadPool__uset_commonStrings this (CommonStrings__s_getInstance_0)))
@@ -151,7 +158,7 @@
     jret))
 (register ThreadPool__m_init_0 (Fn [Long] Long) "ThreadPool__m_init_0")
 (defn ThreadPool__m_init_0 [this]
-  (let-do [l_pooledThread 0l l_i 0l jfirst_N70721 false jret 0l jx 0l]
+  (let-do [l_pooledThread 0l l_i 0l jfirst_N70843 false jret 0l jx 0l]
     (when (jt (jnot (ThreadPool__uget_isAlive this)))
       (do
         (ignore (ThreadPool__uset_isAlive this 1l))
@@ -164,12 +171,12 @@
           (do
             (set! l_pooledThread 0l)
             (set! l_i 0l)
-            (set! jfirst_N70721 true)
+            (set! jfirst_N70843 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N70721)
+                (when (not jfirst_N70843)
                   (set! l_i (ji (Long.+ l_i 1l))))
-                (set! jfirst_N70721 false)
+                (set! jfirst_N70843 false)
                 (when (not (jt (jb (Long.< l_i (ThreadPool__uget_numThreads this)))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)
@@ -212,7 +219,7 @@
     jret))
 (register ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable (Fn [Long Long] Long) "ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable")
 (defn ThreadPool__m_runTaskWithPriority_1__pO__xPriorityRunnable [this p_task]
-  (let-do [l_task 0l l_size 0l l_runnable 0l l_lowerPriorityRunnable 0l l_index 0l jfirst_N71167 false jret 0l jx 0l]
+  (let-do [l_task 0l l_size 0l l_runnable 0l l_lowerPriorityRunnable 0l l_index 0l jfirst_N71289 false jret 0l jx 0l]
     (set! l_task p_task)
     (when (jt (jnot (ThreadPool__uget_isAlive this)))
       (do
@@ -234,12 +241,12 @@
               (set! l_runnable 0l)
               (set! l_lowerPriorityRunnable (jgetf_NULL_PRIORITY_RUNNABLE (ThreadPool__uget_threadObjectUtil this)))
               (set! l_index 0l)
-              (set! jfirst_N71167 true)
+              (set! jfirst_N71289 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N71167)
+                  (when (not jfirst_N71289)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N71167 false)
+                  (set! jfirst_N71289 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
@@ -280,7 +287,7 @@
                         (set! jx 1l))))))))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_notify_0 this))
+              (ignore (jm_notify_0 (ThreadPool__uget_lockObject this)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -311,7 +318,7 @@
               (set! jx 1l)))
           (when (Long.= jx 0l)
             (do
-              (ignore (jm_notify_0 this))
+              (ignore (jm_notify_0 (ThreadPool__uget_lockObject this)))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
@@ -332,7 +339,7 @@
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (do
-            (ignore (jm_wait_0 this))
+            (ignore (jm_wait_0 (ThreadPool__uget_lockObject this)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -382,7 +389,14 @@
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_notifyAll_0 (ThreadPool__uget_lockObject this)))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
@@ -399,7 +413,7 @@
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (ignore (jm_notifyAll_0 this))
+        (ignore (jm_notifyAll_0 (ThreadPool__uget_lockObject this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)

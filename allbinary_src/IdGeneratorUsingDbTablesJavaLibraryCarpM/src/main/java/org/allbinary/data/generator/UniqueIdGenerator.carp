@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.data.generator
 ; jclass UniqueIdGenerator extends Object implements IdGeneratorInterface
-; jfield UniqueIdGenerator logUtil idGeneratorEntity name
+; jfield UniqueIdGenerator lockObject logUtil idGeneratorEntity name
 (def UniqueIdGenerator__sinit 0l)
 (def UniqueIdGenerator__sv_EXT 0l)
 (register UniqueIdGenerator__sget_EXT (Fn [] Long) "UniqueIdGenerator__sget_EXT")
@@ -48,11 +48,18 @@
 (register UniqueIdGenerator__initFields (Fn [Long] Long) "UniqueIdGenerator__initFields")
 (defn UniqueIdGenerator__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (UniqueIdGenerator__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (UniqueIdGenerator__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UniqueIdGenerator__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

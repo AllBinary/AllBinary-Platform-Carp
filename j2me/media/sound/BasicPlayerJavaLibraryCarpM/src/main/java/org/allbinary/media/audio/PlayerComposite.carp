@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.media.audio
 ; jclass PlayerComposite extends Object implements Controllable Player
-; jfield PlayerComposite logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
+; jfield PlayerComposite lockObject logUtil commonStrings player timeElapsedHelper gameTickTimeDelayHelper
 (def PlayerComposite__sinit 0l)
 (register PlayerComposite__clinit (Fn [] Long) "PlayerComposite__clinit")
 (defn PlayerComposite__clinit []
@@ -34,11 +34,18 @@
 (register PlayerComposite__initFields (Fn [Long] Long) "PlayerComposite__initFields")
 (defn PlayerComposite__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (PlayerComposite__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (PlayerComposite__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PlayerComposite__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (PlayerComposite__uset_commonStrings this (CommonStrings__s_getInstance_0)))

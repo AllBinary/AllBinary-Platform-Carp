@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.graphics.j2me.workarea.tools
 ; jclass LinesGraphicItem extends Object implements GraphicItemInterface
-; jfield LinesGraphicItem logUtil commonStrings gameInputStrings treeNode pointTreeNodeVector currentMousePoint fulcrumPoint active theta color points
+; jfield LinesGraphicItem lockObject logUtil commonStrings gameInputStrings treeNode pointTreeNodeVector currentMousePoint fulcrumPoint active theta color points
 (def LinesGraphicItem__sinit 0l)
 (def LinesGraphicItem__sv_RECT 0l)
 (register LinesGraphicItem__sget_RECT (Fn [] Long) "LinesGraphicItem__sget_RECT")
@@ -132,11 +132,18 @@
 (register LinesGraphicItem__initFields (Fn [Long] Long) "LinesGraphicItem__initFields")
 (defn LinesGraphicItem__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (LinesGraphicItem__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (LinesGraphicItem__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LinesGraphicItem__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (LinesGraphicItem__uset_commonStrings this (CommonStrings__s_getInstance_0)))
@@ -241,7 +248,7 @@
     jret))
 (register LinesGraphicItem__init_1 (Fn [Long Long] Long) "LinesGraphicItem__init_1")
 (defn LinesGraphicItem__init_1 [this p_linesNode]
-  (let-do [l_linesNode 0l l_lineNodes 0l l_numberOfLines 0l l_index 0l jfirst_N78945 false l_lineNode 0l l_pointNodes 0l l_pointOneNode 0l l_pointTwoNode 0l jret 0l jx 0l]
+  (let-do [l_linesNode 0l l_lineNodes 0l l_numberOfLines 0l l_index 0l jfirst_N79286 false l_lineNode 0l l_pointNodes 0l l_pointOneNode 0l l_pointTwoNode 0l jret 0l jx 0l]
     (set! l_linesNode p_linesNode)
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -281,12 +288,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N78945 true)
+        (set! jfirst_N79286 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N78945)
+            (when (not jfirst_N79286)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N78945 false)
+            (set! jfirst_N79286 false)
             (when (not (jt (jb (Long.< l_index l_numberOfLines))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -690,7 +697,7 @@
     0l))
 (register LinesGraphicItem__m_duplicatePoints_1__pO__xBasicArrayList (Fn [Long Long] Long) "LinesGraphicItem__m_duplicatePoints_1__pO__xBasicArrayList")
 (defn LinesGraphicItem__m_duplicatePoints_1__pO__xBasicArrayList [this p_list]
-  (let-do [l_list 0l l_size 0l l_index 0l jfirst_N82278 false l_point 0l jret 0l jx 0l]
+  (let-do [l_list 0l l_size 0l l_index 0l jfirst_N82673 false l_point 0l jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_size (jm_size_0 l_list))
     (when (not (Long.= jexc 0l))
@@ -700,12 +707,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N82278 true)
+        (set! jfirst_N82673 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N82278)
+            (when (not jfirst_N82673)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N82278 false)
+            (set! jfirst_N82673 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -788,7 +795,7 @@
     0l))
 (register LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int (Fn [Long Long Long Long Long Long] Long) "LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int")
 (defn LinesGraphicItem__m_paint_5__pOOOII__xGraphics_Double_IntegerDimension_int_int [this p_g p_canvasAngle p_dimension p_x p_y]
-  (let-do [l_g 0l l_canvasAngle 0l l_dimension 0l l_x 0l l_y 0l l_graphics 0l l_tempPointVector 0l l_size 0l l_firstPoint 0l l_index 0l jfirst_N83674 false l_secondPoint 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_g 0l l_canvasAngle 0l l_dimension 0l l_x 0l l_y 0l l_graphics 0l l_tempPointVector 0l l_size 0l l_firstPoint 0l l_index 0l jfirst_N84069 false l_secondPoint 0l l_e 0l jret 0l jx 0l]
     (set! l_g p_g)
     (set! l_canvasAngle p_canvasAngle)
     (set! l_dimension p_dimension)
@@ -838,12 +845,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_index 1l)
-            (set! jfirst_N83674 true)
+            (set! jfirst_N84069 true)
             (while (Long.= jx 0l)
               (do
-                (when (not jfirst_N83674)
+                (when (not jfirst_N84069)
                   (set! l_index (ji (Long.+ l_index 1l))))
-                (set! jfirst_N83674 false)
+                (set! jfirst_N84069 false)
                 (when (not (jt (jb (Long.< l_index l_size))))
                   (set! jx 2l))
                 (when (Long.= jx 0l)

@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.graphics.color
 ; jclass BasicColorCacheFactory extends Object
-; jfield BasicColorCacheFactory hashtable
+; jfield BasicColorCacheFactory lockObject hashtable
 (def BasicColorCacheFactory__sinit 0l)
 (def BasicColorCacheFactory__sv_instance 0l)
 (register BasicColorCacheFactory__sget_instance (Fn [] Long) "BasicColorCacheFactory__sget_instance")
@@ -48,11 +48,18 @@
 (register BasicColorCacheFactory__initFields (Fn [Long] Long) "BasicColorCacheFactory__initFields")
 (defn BasicColorCacheFactory__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (BasicColorCacheFactory__uset_hashtable this (jm_createHashtable_0 (StdUtil__s_getInstance_0))))
+    (ignore (BasicColorCacheFactory__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicColorCacheFactory__uset_hashtable this (jm_createHashtable_0 (StdUtil__s_getInstance_0))))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

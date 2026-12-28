@@ -15,8 +15,21 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.animation.text
 ; jclass TextAnimation extends IndexedAnimation implements UpdateMyFontInterface
-; jfield TextAnimation updateMyFontProcessor myFontProcessor textArrayP anchor fontHeight offsetY textChangeListener
+; jfield TextAnimation updateMyFontProcessor myFontProcessor textArrayP anchor fontHeight offsetY textChangeListener hasTextAlpha
 (def TextAnimation__sinit 0l)
+(def TextAnimation__sv_fontTextureOffset 0l)
+(register TextAnimation__sget_fontTextureOffset (Fn [] Long) "TextAnimation__sget_fontTextureOffset")
+(defn TextAnimation__sget_fontTextureOffset []
+  (do
+    (ignore (TextAnimation__clinit))
+    TextAnimation__sv_fontTextureOffset))
+(register TextAnimation__sset_fontTextureOffset (Fn [Long] Long) "TextAnimation__sset_fontTextureOffset")
+(defn TextAnimation__sset_fontTextureOffset [v]
+  (do
+    (ignore (TextAnimation__clinit))
+    (when (Long.= jexc 0l)
+      (set! TextAnimation__sv_fontTextureOffset v))
+    v))
 (register TextAnimation__clinit (Fn [] Long) "TextAnimation__clinit")
 (defn TextAnimation__clinit []
   (let-do [jret 0l jx 0l]
@@ -28,6 +41,7 @@
       (do
         (set! TextAnimation__sinit 1l)
         (ignore (IndexedAnimation__clinit))
+        (set! TextAnimation__sv_fontTextureOffset 1l)
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -86,6 +100,24 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
+(register TextAnimation__s_isFontTextureOffset_0 (Fn [] Long) "TextAnimation__s_isFontTextureOffset_0")
+(defn TextAnimation__s_isFontTextureOffset_0 []
+  (let-do [jret 0l jx 0l]
+    (ignore (TextAnimation__clinit))
+    (set! jret (TextAnimation__sget_fontTextureOffset))
+    (set! jx 1l)
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TextAnimation__s_setFontTextureOffset_1__pZ (Fn [Long] Long) "TextAnimation__s_setFontTextureOffset_1__pZ")
+(defn TextAnimation__s_setFontTextureOffset_1__pZ [p_fontTextureOffset]
+  (let-do [l_fontTextureOffset 0l]
+    (ignore (TextAnimation__clinit))
+    (set! l_fontTextureOffset p_fontTextureOffset)
+    (ignore (TextAnimation__sset_fontTextureOffset l_fontTextureOffset))
+    0l))
 (register TextAnimation__init_2 (Fn [Long Long Long] Long) "TextAnimation__init_2")
 (defn TextAnimation__init_2 [this p_text p_animationBehavior]
   (let-do [l_text 0l l_animationBehavior 0l jret 0l jx 0l]
@@ -143,7 +175,7 @@
     (when (Long.= jx 0l)
       (do
         (set! l_adjustedFontHeight (jr_d2i (jd (Double.- 0.0 (jf (jd (Double.* (jf (jl2d (TextAnimation__uget_fontHeight this))) (jf (jd 2.00)))))))))
-        (ignore (TextAnimation__uset_offsetY this (if (jt (jm_isJOGL_0 (SWTJOGLProcessor__s_getInstance_0))) l_adjustedFontHeight 0l)))
+        (ignore (TextAnimation__uset_offsetY this (if (jt (jb (and (jt (TextAnimation__sget_fontTextureOffset)) (jt (jm_isJOGL_0 (SWTJOGLProcessor__s_getInstance_0)))))) l_adjustedFontHeight 0l)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
@@ -200,39 +232,117 @@
         (set! jret 0l)
         (set! jx 1l)))
     jret))
-(register TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int (Fn [Long Long Long Long] Long) "TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int")
-(defn TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int [this p_graphics p_x p_y]
-  (let-do [l_graphics 0l l_x 0l l_y 0l l_size 0l l_index 0l jfirst_N77475 false jret 0l jx 0l]
-    (set! l_graphics p_graphics)
-    (set! l_x p_x)
-    (set! l_y p_y)
-    (ignore (jm_setBasicColorP3_3__hOUI (TextAnimation__uget_basicSetColorUtil this) l_graphics (jm_getBasicColorP_0 this) (jm_getColor_0 this)))
+(register TextAnimation__m_setAlpha_1__pI (Fn [Long Long] Long) "TextAnimation__m_setAlpha_1__pI")
+(defn TextAnimation__m_setAlpha_1__pI [this p_alpha]
+  (let-do [l_alpha 0l jret 0l jx 0l]
+    (set! l_alpha p_alpha)
+    (ignore (IndexedAnimation__m_setAlpha_1__hI this l_alpha))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
-        (set! l_size (jr_alen (TextAnimation__uget_textArrayP this)))
-        (set! l_index 0l)
-        (set! jfirst_N77475 true)
-        (while (Long.= jx 0l)
-          (do
-            (when (not jfirst_N77475)
-              (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N77475 false)
-            (when (not (jt (jb (Long.< l_index l_size))))
-              (set! jx 2l))
-            (when (Long.= jx 0l)
-              (do
-                (ignore (jm_drawString_4__hSIII l_graphics (jr_aget (TextAnimation__uget_textArrayP this) l_index) l_x (ji (Long.+ (ji (Long.+ l_y (TextAnimation__uget_offsetY this))) (ji (Long.* l_index (TextAnimation__uget_fontHeight this))))) (TextAnimation__uget_anchor this)))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))))))
-        (when (Long.= jx 2l) (set! jx 0l))
+        (ignore (TextAnimation__uset_hasTextAlpha this 1l))
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int (Fn [Long Long Long Long] Long) "TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int")
+(defn TextAnimation__m_paintXYNoUpdate_3__pOII__xGraphics_int_int [this p_graphics p_x p_y]
+  (let-do [l_graphics 0l l_x 0l l_y 0l l_previousColor 0l l_color 0l jsave_N77921 0l jfx_1 0l jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (if (jt (jb (or (jt (jnot (TextAnimation__uget_hasTextAlpha this))) (jt (jb (not (Long.< (TextAnimation__uget_alphaP this) 255l)))))))
+      (do
+        (ignore (jm_setBasicColorP3_3__hOUI (TextAnimation__uget_basicSetColorUtil this) l_graphics (jm_getBasicColorP_0 this) (jm_getColor_0 this)))
         (when (not (Long.= jexc 0l))
           (do
             (set! jret 0l)
-            (set! jx 1l)))))
+            (set! jx 1l)))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_drawLines_3__hOII__xGraphics_int_int this l_graphics l_x l_y))
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l))))))
+      (when (jt (jb (Long.> (TextAnimation__uget_alphaP this) 0l)))
+        (do
+          (set! l_previousColor (jm_getColor_0 l_graphics))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (do
+              (while (Long.= jx 0l)
+                (do
+                  (set! l_color (Long.bit-or (jishl (TextAnimation__uget_alphaP this) 24l) (Long.bit-and (jm_getColor_0 this) 16777215l)))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_setBasicColorP3_3__hOUI (TextAnimation__uget_basicSetColorUtil this) l_graphics (jm_getBasicColorP_0 this) l_color))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (do
+                      (ignore (jm_drawLines_3__hOII__xGraphics_int_int this l_graphics l_x l_y))
+                      (when (not (Long.= jexc 0l))
+                        (set! jx 2l))))
+                  (when (Long.= jx 0l)
+                    (set! jx 2l))))
+              (when (Long.= jx 2l) (set! jx 0l))))
+          (set! jfx_1 jx)
+          (set! jx 0l)
+          (set! jsave_N77921 jexc)
+          (set! jexc 0l)
+          (ignore (jm_setColor_1__hI l_graphics l_previousColor))
+          (when (not (Long.= jexc 0l))
+            (do
+              (set! jret 0l)
+              (set! jx 1l)))
+          (when (Long.= jx 0l)
+            (when (Long.= jexc 0l)
+              (set! jexc jsave_N77921)))
+          (when (Long.= jx 0l) (set! jx jfx_1))
+          (when (Long.= jx 0l)
+            (when (not (Long.= jexc 0l))
+              (do
+                (set! jret 0l)
+                (set! jx 1l)))))))
+    (when (Long.= jx 0l)
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
+    jret))
+(register TextAnimation__m_drawLines_3__pOII__xGraphics_int_int (Fn [Long Long Long Long] Long) "TextAnimation__m_drawLines_3__pOII__xGraphics_int_int")
+(defn TextAnimation__m_drawLines_3__pOII__xGraphics_int_int [this p_graphics p_x p_y]
+  (let-do [l_graphics 0l l_x 0l l_y 0l l_size 0l l_index 0l jfirst_N78398 false jret 0l jx 0l]
+    (set! l_graphics p_graphics)
+    (set! l_x p_x)
+    (set! l_y p_y)
+    (set! l_size (jr_alen (TextAnimation__uget_textArrayP this)))
+    (set! l_index 0l)
+    (set! jfirst_N78398 true)
+    (while (Long.= jx 0l)
+      (do
+        (when (not jfirst_N78398)
+          (set! l_index (ji (Long.+ l_index 1l))))
+        (set! jfirst_N78398 false)
+        (when (not (jt (jb (Long.< l_index l_size))))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (jm_drawString_4__hSIII l_graphics (jr_aget (TextAnimation__uget_textArrayP this) l_index) l_x (ji (Long.+ (ji (Long.+ l_y (TextAnimation__uget_offsetY this))) (ji (Long.* l_index (TextAnimation__uget_fontHeight this))))) (TextAnimation__uget_anchor this)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))))
+    (when (Long.= jx 2l) (set! jx 0l))
+    (when (not (Long.= jexc 0l))
+      (do
+        (set! jret 0l)
+        (set! jx 1l)))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)
@@ -256,7 +366,7 @@
     jret))
 (register TextAnimation__m_setText_1__pS (Fn [Long Long] Long) "TextAnimation__m_setText_1__pS")
 (defn TextAnimation__m_setText_1__pS [this p_text]
-  (let-do [l_text 0l l_list 0l l_index 0l l_startIndex 0l l_endIndex 0l l_textArray 0l l_size 0l jfirst_N78548 false jret 0l jx 0l]
+  (let-do [l_text 0l l_list 0l l_index 0l l_startIndex 0l l_endIndex 0l l_textArray 0l l_size 0l jfirst_N79492 false jret 0l jx 0l]
     (set! l_text p_text)
     (set! l_list (BasicArrayListD__new_0))
     (when (not (Long.= jexc 0l))
@@ -316,12 +426,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N78548 true)
+              (set! jfirst_N79492 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N78548)
+                  (when (not jfirst_N79492)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N78548 false)
+                  (set! jfirst_N79492 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)

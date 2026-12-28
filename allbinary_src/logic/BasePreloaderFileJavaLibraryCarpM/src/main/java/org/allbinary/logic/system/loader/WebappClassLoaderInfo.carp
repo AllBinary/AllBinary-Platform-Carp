@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.logic.system.loader
 ; jclass WebappClassLoaderInfo extends Object
 (def WebappClassLoaderInfo__sinit 0l)
+(def WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT 0l)
+(register WebappClassLoaderInfo__sget_CLASS_LOCK_OBJECT (Fn [] Long) "WebappClassLoaderInfo__sget_CLASS_LOCK_OBJECT")
+(defn WebappClassLoaderInfo__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (WebappClassLoaderInfo__clinit))
+    WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT))
+(register WebappClassLoaderInfo__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "WebappClassLoaderInfo__sset_CLASS_LOCK_OBJECT")
+(defn WebappClassLoaderInfo__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (WebappClassLoaderInfo__clinit))
+    (when (Long.= jexc 0l)
+      (set! WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def WebappClassLoaderInfo__sv_classLoader 0l)
 (register WebappClassLoaderInfo__sget_classLoader (Fn [] Long) "WebappClassLoaderInfo__sget_classLoader")
 (defn WebappClassLoaderInfo__sget_classLoader []
@@ -40,7 +53,8 @@
       (do
         (set! WebappClassLoaderInfo__sinit 1l)
         (ignore (Object__clinit))
-        (let [jo1 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! WebappClassLoaderInfo__sv_classLoader jo1)))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! WebappClassLoaderInfo__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! WebappClassLoaderInfo__sv_classLoader jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

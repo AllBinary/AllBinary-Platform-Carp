@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.business.user.modules.admin.configuration
 ; jclass AdminConfiguration extends Object implements AdminConfigurationInterface
-; jfield AdminConfiguration logUtil commonStrings contextConfigurationInterface
+; jfield AdminConfiguration lockObject logUtil commonStrings contextConfigurationInterface
 (def AdminConfiguration__sinit 0l)
 (register AdminConfiguration__clinit (Fn [] Long) "AdminConfiguration__clinit")
 (defn AdminConfiguration__clinit []
@@ -34,11 +34,18 @@
 (register AdminConfiguration__initFields (Fn [Long] Long) "AdminConfiguration__initFields")
 (defn AdminConfiguration__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AdminConfiguration__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (AdminConfiguration__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AdminConfiguration__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (AdminConfiguration__uset_commonStrings this (CommonStrings__s_getInstance_0)))

@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.media.audio
 ; jclass AllBinaryMediaManager extends Object
 (def AllBinaryMediaManager__sinit 0l)
+(def AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT 0l)
+(register AllBinaryMediaManager__sget_CLASS_LOCK_OBJECT (Fn [] Long) "AllBinaryMediaManager__sget_CLASS_LOCK_OBJECT")
+(defn AllBinaryMediaManager__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (AllBinaryMediaManager__clinit))
+    AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT))
+(register AllBinaryMediaManager__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "AllBinaryMediaManager__sset_CLASS_LOCK_OBJECT")
+(defn AllBinaryMediaManager__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (AllBinaryMediaManager__clinit))
+    (when (Long.= jexc 0l)
+      (set! AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def AllBinaryMediaManager__sv_THIS 0l)
 (register AllBinaryMediaManager__sget_THIS (Fn [] Long) "AllBinaryMediaManager__sget_THIS")
 (defn AllBinaryMediaManager__sget_THIS []
@@ -53,6 +66,7 @@
       (do
         (set! AllBinaryMediaManager__sinit 1l)
         (ignore (Object__clinit))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! AllBinaryMediaManager__sv_CLASS_LOCK_OBJECT jo1)))
         (set! AllBinaryMediaManager__sv_THIS (jr_str "AllBinaryMediaManagerAndroid"))
         (set! AllBinaryMediaManager__sv_mostUsedTotal 0l)
         (set! jret 0l)
@@ -184,7 +198,7 @@
     jret))
 (register AllBinaryMediaManager__s_shutdown_1__pO (Fn [Long] Long) "AllBinaryMediaManager__s_shutdown_1__pO")
 (defn AllBinaryMediaManager__s_shutdown_1__pO [p_soundsFactoryInterface]
-  (let-do [l_soundsFactoryInterface 0l l_logUtil 0l l_commonString 0l l_soundInterfaceArray 0l l_player 0l l_player2 0l l_androidMediaPlayerWrapper 0l l_i 0l jfirst_N76389 false jret 0l jx 0l]
+  (let-do [l_soundsFactoryInterface 0l l_logUtil 0l l_commonString 0l l_soundInterfaceArray 0l l_player 0l l_player2 0l l_androidMediaPlayerWrapper 0l l_i 0l jfirst_N76705 false jret 0l jx 0l]
     (ignore (AllBinaryMediaManager__clinit))
     (set! l_soundsFactoryInterface p_soundsFactoryInterface)
     (set! l_logUtil (LogUtil__s_getInstance_0))
@@ -227,12 +241,12 @@
               (set! l_player2 0l)
               (set! l_androidMediaPlayerWrapper 0l)
               (set! l_i 0l)
-              (set! jfirst_N76389 true)
+              (set! jfirst_N76705 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N76389)
+                  (when (not jfirst_N76705)
                     (set! l_i (ji (Long.+ l_i 1l))))
-                  (set! jfirst_N76389 false)
+                  (set! jfirst_N76705 false)
                   (when (not (jt (jb (Long.< l_i (jr_alen l_soundInterfaceArray)))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)

@@ -17,6 +17,19 @@
 ; jclass UploadMediaSingleton extends Object
 ; jfield UploadMediaSingleton logUtil commonStrings readerFileTypesHashMap writerFileTypesHashMap
 (def UploadMediaSingleton__sinit 0l)
+(def UploadMediaSingleton__sv_CLASS_LOCK_OBJECT 0l)
+(register UploadMediaSingleton__sget_CLASS_LOCK_OBJECT (Fn [] Long) "UploadMediaSingleton__sget_CLASS_LOCK_OBJECT")
+(defn UploadMediaSingleton__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (UploadMediaSingleton__clinit))
+    UploadMediaSingleton__sv_CLASS_LOCK_OBJECT))
+(register UploadMediaSingleton__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "UploadMediaSingleton__sset_CLASS_LOCK_OBJECT")
+(defn UploadMediaSingleton__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (UploadMediaSingleton__clinit))
+    (when (Long.= jexc 0l)
+      (set! UploadMediaSingleton__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def UploadMediaSingleton__sv_uploadMedia 0l)
 (register UploadMediaSingleton__sget_uploadMedia (Fn [] Long) "UploadMediaSingleton__sget_uploadMedia")
 (defn UploadMediaSingleton__sget_uploadMedia []
@@ -41,6 +54,7 @@
       (do
         (set! UploadMediaSingleton__sinit 1l)
         (ignore (Object__clinit))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! UploadMediaSingleton__sv_CLASS_LOCK_OBJECT jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -66,7 +80,7 @@
     jret))
 (register UploadMediaSingleton__init_0 (Fn [Long] Long) "UploadMediaSingleton__init_0")
 (defn UploadMediaSingleton__init_0 [this]
-  (let-do [l_hashMap 0l l_set 0l l_mediaDataNameArray 0l l_size 0l l_index 0l jfirst_N70076 false l_mediaDataName 0l l_mediaData 0l l_mediaIOUtil 0l l_RESIZABLE_MEDIA 0l l_readerFileTypes 0l jfirst_N70482 false l_writerFileTypes 0l jfirst_N70670 false l_stringBuffer 0l jret 0l jx 0l]
+  (let-do [l_hashMap 0l l_set 0l l_mediaDataNameArray 0l l_size 0l l_index 0l jfirst_N70191 false l_mediaDataName 0l l_mediaData 0l l_mediaIOUtil 0l l_RESIZABLE_MEDIA 0l l_readerFileTypes 0l jfirst_N70597 false l_writerFileTypes 0l jfirst_N70785 false l_stringBuffer 0l jret 0l jx 0l]
     (ignore (Object__init_0 this))
     (when (not (Long.= jexc 0l))
       (do
@@ -112,12 +126,12 @@
       (do
         (set! l_size (jr_alen l_mediaDataNameArray))
         (set! l_index 0l)
-        (set! jfirst_N70076 true)
+        (set! jfirst_N70191 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70076)
+            (when (not jfirst_N70191)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70076 false)
+            (set! jfirst_N70191 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -164,12 +178,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70482 true)
+        (set! jfirst_N70597 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70482)
+            (when (not jfirst_N70597)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70482 false)
+            (set! jfirst_N70597 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_readerFileTypes)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -192,12 +206,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N70670 true)
+        (set! jfirst_N70785 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N70670)
+            (when (not jfirst_N70785)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N70670 false)
+            (set! jfirst_N70785 false)
             (when (not (jt (jb (Long.< l_index (jr_alen l_writerFileTypes)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

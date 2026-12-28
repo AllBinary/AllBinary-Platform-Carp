@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.communication.log
 ; jclass GuiLog extends Object
-; jfield GuiLog logFormatUtil commonStrings
+; jfield GuiLog lockObject logFormatUtil commonStrings
 (def GuiLog__sinit 0l)
 (def GuiLog__sv_instance 0l)
 (register GuiLog__sget_instance (Fn [] Long) "GuiLog__sget_instance")
@@ -48,11 +48,18 @@
 (register GuiLog__initFields (Fn [Long] Long) "GuiLog__initFields")
 (defn GuiLog__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (GuiLog__uset_logFormatUtil this (LogFormatUtil__s_getInstance_0)))
+    (ignore (GuiLog__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (GuiLog__uset_logFormatUtil this (LogFormatUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (GuiLog__uset_commonStrings this (CommonStrings__s_getInstance_0)))

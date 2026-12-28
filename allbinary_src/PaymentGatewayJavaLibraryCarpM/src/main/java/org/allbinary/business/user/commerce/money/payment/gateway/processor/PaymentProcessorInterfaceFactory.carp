@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.business.user.commerce.money.payment.gateway.processor
 ; jclass PaymentProcessorInterfaceFactory extends Object
-; jfield PaymentProcessorInterfaceFactory logUtil
+; jfield PaymentProcessorInterfaceFactory lockObject logUtil
 (def PaymentProcessorInterfaceFactory__sinit 0l)
 (def PaymentProcessorInterfaceFactory__sv_instance 0l)
 (register PaymentProcessorInterfaceFactory__sget_instance (Fn [] Long) "PaymentProcessorInterfaceFactory__sget_instance")
@@ -48,11 +48,18 @@
 (register PaymentProcessorInterfaceFactory__initFields (Fn [Long] Long) "PaymentProcessorInterfaceFactory__initFields")
 (defn PaymentProcessorInterfaceFactory__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (PaymentProcessorInterfaceFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (PaymentProcessorInterfaceFactory__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (PaymentProcessorInterfaceFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

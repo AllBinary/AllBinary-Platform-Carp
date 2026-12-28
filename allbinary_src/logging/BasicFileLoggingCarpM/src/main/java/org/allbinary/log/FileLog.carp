@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.log
 ; jclass FileLog extends Object
 (def FileLog__sinit 0l)
+(def FileLog__sv_CLASS_LOCK_OBJECT 0l)
+(register FileLog__sget_CLASS_LOCK_OBJECT (Fn [] Long) "FileLog__sget_CLASS_LOCK_OBJECT")
+(defn FileLog__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (FileLog__clinit))
+    FileLog__sv_CLASS_LOCK_OBJECT))
+(register FileLog__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "FileLog__sset_CLASS_LOCK_OBJECT")
+(defn FileLog__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (FileLog__clinit))
+    (when (Long.= jexc 0l)
+      (set! FileLog__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def FileLog__sv_stringUtil 0l)
 (register FileLog__sget_stringUtil (Fn [] Long) "FileLog__sget_stringUtil")
 (defn FileLog__sget_stringUtil []
@@ -183,15 +196,16 @@
       (do
         (set! FileLog__sinit 1l)
         (ignore (Object__clinit))
-        (let [jo1 (StringUtil__s_getInstance_0)] (when (Long.= jexc 0l) (set! FileLog__sv_stringUtil jo1)))
+        (let [jo1 (Object__new_0)] (when (Long.= jexc 0l) (set! FileLog__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (StringUtil__s_getInstance_0)] (when (Long.= jexc 0l) (set! FileLog__sv_stringUtil jo2)))
         (set! FileLog__sv_logLength 33000000l)
         (set! FileLog__sv_logPath (jr_str "g:\\log\\"))
-        (let [jo2 (jr_newString1 (jr_str "dat"))] (when (Long.= jexc 0l) (set! FileLog__sv_extension jo2)))
-        (let [jo3 (jr_newString1 (jr_concat (jr_str "log.") (FileLog__sget_extension)))] (when (Long.= jexc 0l) (set! FileLog__sv_fileName jo3)))
-        (let [jo4 (jm_concat_1__hS (FileLog__sget_fileName) (jr_str ".bak"))] (when (Long.= jexc 0l) (set! FileLog__sv_backupFileName jo4)))
+        (let [jo3 (jr_newString1 (jr_str "dat"))] (when (Long.= jexc 0l) (set! FileLog__sv_extension jo3)))
+        (let [jo4 (jr_newString1 (jr_concat (jr_str "log.") (FileLog__sget_extension)))] (when (Long.= jexc 0l) (set! FileLog__sv_fileName jo4)))
+        (let [jo5 (jm_concat_1__hS (FileLog__sget_fileName) (jr_str ".bak"))] (when (Long.= jexc 0l) (set! FileLog__sv_backupFileName jo5)))
         (set! FileLog__sv_ORG_ALLBINARY (jr_str "org.allbinary: "))
         (set! FileLog__sv_firstTime 1l)
-        (let [jo5 (File__new_2 (FileLog__sget_logPath) (FileLog__sget_fileName))] (when (Long.= jexc 0l) (set! FileLog__sv_logFile jo5)))
+        (let [jo6 (File__new_2 (FileLog__sget_logPath) (FileLog__sget_fileName))] (when (Long.= jexc 0l) (set! FileLog__sv_logFile jo6)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.data.generator
 ; jclass UniqueIdGenerator extends Object implements IdGeneratorInterface
-; jfield UniqueIdGenerator logUtil newFile id
+; jfield UniqueIdGenerator lockObject logUtil newFile id
 (def UniqueIdGenerator__sinit 0l)
 (def UniqueIdGenerator__sv_EXT 0l)
 (register UniqueIdGenerator__sget_EXT (Fn [] Long) "UniqueIdGenerator__sget_EXT")
@@ -48,11 +48,18 @@
 (register UniqueIdGenerator__initFields (Fn [Long] Long) "UniqueIdGenerator__initFields")
 (defn UniqueIdGenerator__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (UniqueIdGenerator__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (UniqueIdGenerator__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (UniqueIdGenerator__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (UniqueIdGenerator__uset_id this 0l))
@@ -161,7 +168,7 @@
     jret))
 (register UniqueIdGenerator__m_getNext_0 (Fn [Long] Long) "UniqueIdGenerator__m_getNext_0")
 (defn UniqueIdGenerator__m_getNext_0 [this]
-  (let-do [l_idData 0l l_idOutData 0l l_idFile 0l l_idOutFile 0l l_idLong 0l l_e 0l l_commonStrings 0l jsave_N73360 0l jfx_3 0l jret 0l jx 0l]
+  (let-do [l_idData 0l l_idOutData 0l l_idFile 0l l_idOutFile 0l l_idLong 0l l_e 0l l_commonStrings 0l jsave_N73523 0l jfx_3 0l jret 0l jx 0l]
     (set! l_idData 0l)
     (set! l_idOutData 0l)
     (while (Long.= jx 0l)
@@ -231,7 +238,7 @@
               (set! jx 1l))))))
     (set! jfx_3 jx)
     (set! jx 0l)
-    (set! jsave_N73360 jexc)
+    (set! jsave_N73523 jexc)
     (set! jexc 0l)
     (ignore (jm_close_1__hO__xAbDataInputStream (StreamUtil__s_getInstance_0) l_idData))
     (when (not (Long.= jexc 0l))
@@ -247,7 +254,7 @@
             (set! jx 1l)))))
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
-        (set! jexc jsave_N73360)))
+        (set! jexc jsave_N73523)))
     (when (Long.= jx 0l) (set! jx jfx_3))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))

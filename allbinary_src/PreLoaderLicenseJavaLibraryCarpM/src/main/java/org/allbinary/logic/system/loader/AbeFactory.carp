@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.system.loader
 ; jclass AbeFactory extends Object
-; jfield AbeFactory logUtil useCustomLoader
+; jfield AbeFactory lockObject logUtil useCustomLoader
 (def AbeFactory__sinit 0l)
 (def AbeFactory__sv_instance 0l)
 (register AbeFactory__sget_instance (Fn [] Long) "AbeFactory__sget_instance")
@@ -48,11 +48,18 @@
 (register AbeFactory__initFields (Fn [Long] Long) "AbeFactory__initFields")
 (defn AbeFactory__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AbeFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (AbeFactory__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (AbeFactory__uset_useCustomLoader this 0l))

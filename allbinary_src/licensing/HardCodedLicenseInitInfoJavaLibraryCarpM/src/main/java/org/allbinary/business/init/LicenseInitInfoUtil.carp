@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.business.init
 ; jclass LicenseInitInfoUtil extends Object
-; jfield LicenseInitInfoUtil INITFILENAME ABOUT PRIVACY_POLICY OFFICIAL_ALLBINARY_SERVICES_SERVER
+; jfield LicenseInitInfoUtil lockObject INITFILENAME ABOUT PRIVACY_POLICY OFFICIAL_ALLBINARY_SERVICES_SERVER
 (def LicenseInitInfoUtil__sinit 0l)
 (def LicenseInitInfoUtil__sv_instance 0l)
 (register LicenseInitInfoUtil__sget_instance (Fn [] Long) "LicenseInitInfoUtil__sget_instance")
@@ -48,11 +48,18 @@
 (register LicenseInitInfoUtil__initFields (Fn [Long] Long) "LicenseInitInfoUtil__initFields")
 (defn LicenseInitInfoUtil__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (LicenseInitInfoUtil__uset_INITFILENAME this (jr_str "licenseinitdata.dat")))
+    (ignore (LicenseInitInfoUtil__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (LicenseInitInfoUtil__uset_INITFILENAME this (jr_str "licenseinitdata.dat")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (LicenseInitInfoUtil__uset_ABOUT this (jr_str "about")))

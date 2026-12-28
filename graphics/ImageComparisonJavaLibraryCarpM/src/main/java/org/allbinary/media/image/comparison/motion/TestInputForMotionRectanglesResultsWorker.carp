@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.media.image.comparison.motion
 ; jclass TestInputForMotionRectanglesResultsWorker extends Object implements MotionRectanglesResultsListener
-; jfield TestInputForMotionRectanglesResultsWorker logUtil commonStrings index running motionRectanglesVector
+; jfield TestInputForMotionRectanglesResultsWorker lockObject logUtil commonStrings index running motionRectanglesVector
 (def TestInputForMotionRectanglesResultsWorker__sinit 0l)
 (register TestInputForMotionRectanglesResultsWorker__clinit (Fn [] Long) "TestInputForMotionRectanglesResultsWorker__clinit")
 (defn TestInputForMotionRectanglesResultsWorker__clinit []
@@ -34,11 +34,18 @@
 (register TestInputForMotionRectanglesResultsWorker__initFields (Fn [Long] Long) "TestInputForMotionRectanglesResultsWorker__initFields")
 (defn TestInputForMotionRectanglesResultsWorker__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (TestInputForMotionRectanglesResultsWorker__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (TestInputForMotionRectanglesResultsWorker__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (TestInputForMotionRectanglesResultsWorker__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (TestInputForMotionRectanglesResultsWorker__uset_commonStrings this (CommonStrings__s_getInstance_0)))
@@ -150,7 +157,7 @@
     0l))
 (register TestInputForMotionRectanglesResultsWorker__m_run_0 (Fn [Long] Long) "TestInputForMotionRectanglesResultsWorker__m_run_0")
 (defn TestInputForMotionRectanglesResultsWorker__m_run_0 [this]
-  (let-do [l_timeHelper 0l l_motionRectangles 0l l_motionRectangleVector 0l l_rectangle 0l l_robotHashtable 0l l_inputTypeNameArray 0l l_size 0l l_index 0l jfirst_N72873 false l_inputTypeNameString 0l l_inputRobotInterface 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_timeHelper 0l l_motionRectangles 0l l_motionRectangleVector 0l l_rectangle 0l l_robotHashtable 0l l_inputTypeNameArray 0l l_size 0l l_index 0l jfirst_N72993 false l_inputTypeNameString 0l l_inputRobotInterface 0l l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (ignore (jm_putF_3__hSOS (TestInputForMotionRectanglesResultsWorker__uget_logUtil this) (jgetf_START (TestInputForMotionRectanglesResultsWorker__uget_commonStrings this)) this (jgetf_RUN (TestInputForMotionRectanglesResultsWorker__uget_commonStrings this))))
@@ -201,12 +208,12 @@
                 (do
                   (set! l_size (jr_alen l_inputTypeNameArray))
                   (set! l_index 0l)
-                  (set! jfirst_N72873 true)
+                  (set! jfirst_N72993 true)
                   (while (Long.= jx 0l)
                     (do
-                      (when (not jfirst_N72873)
+                      (when (not jfirst_N72993)
                         (set! l_index (ji (Long.+ l_index 1l))))
-                      (set! jfirst_N72873 false)
+                      (set! jfirst_N72993 false)
                       (when (not (jt (jb (Long.< l_index l_size))))
                         (set! jx 2l))
                       (when (Long.= jx 0l)

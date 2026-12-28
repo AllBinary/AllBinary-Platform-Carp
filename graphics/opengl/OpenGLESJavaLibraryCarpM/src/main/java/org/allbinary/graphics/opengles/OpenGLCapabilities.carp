@@ -274,7 +274,7 @@
   0l)
 (register OpenGLCapabilities__m_initCapabilities_1__pO__xGL10 (Fn [Long Long] Long) "OpenGLCapabilities__m_initCapabilities_1__pO__xGL10")
 (defn OpenGLCapabilities__m_initCapabilities_1__pO__xGL10 [this p_gl]
-  (let-do [l_gl 0l l_METHOD_NAME 0l l_features 0l l_openGLFeatureFactory 0l l_openGLImageSpecificFactory 0l l_stringBuffer 0l l_GL_SHADING_LANGUAGE_VERSION 0l l_startIndex 0l l_e 0l l_commonStrings 0l l_stringUtil 0l l_maxTextureSizeArray 0l jret 0l jx 0l]
+  (let-do [l_gl 0l l_METHOD_NAME 0l l_features 0l l_openGLFeatureFactory 0l l_openGLImageSpecificFactory 0l l_stringBuffer 0l l_GL_SHADING_LANGUAGE_VERSION 0l l_fixedES 0l l_startIndex 0l l_e 0l l_commonStrings 0l l_stringUtil 0l l_maxTextureSizeArray 0l jret 0l jx 0l]
     (set! l_gl p_gl)
     (set! l_METHOD_NAME (jr_str "initGLCapabilities"))
     (while (Long.= jx 0l)
@@ -305,7 +305,12 @@
         (when (Long.= jx 0l)
           (do
             (set! l_GL_SHADING_LANGUAGE_VERSION 35724l)
-            (ignore (OpenGLCapabilities__uset_glShaderVersionString this (jm_glGetString_1__hI l_gl l_GL_SHADING_LANGUAGE_VERSION)))
+            (set! l_fixedES (jb (and (jt (jb (not (Long.= (OpenGLCapabilities__uget_glVersionString this) 0l)))) (jt (jb (or (jt (jb (or (jt (jm_startsWith_1__hS (OpenGLCapabilities__uget_glVersionString this) (jr_str "OpenGL ES-CM 1."))) (jt (jm_startsWith_1__hS (OpenGLCapabilities__uget_glVersionString this) (jr_str "OpenGL ES-CL 1.")))))) (jt (jm_startsWith_1__hS (OpenGLCapabilities__uget_glVersionString this) (jr_str "OpenGL ES 1.")))))))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (ignore (OpenGLCapabilities__uset_glShaderVersionString this (if (jt l_fixedES) 0l (jm_glGetString_1__hI l_gl l_GL_SHADING_LANGUAGE_VERSION))))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))))
         (when (Long.= jx 0l)
@@ -389,7 +394,15 @@
                 (ignore (OpenGLCapabilities__uset_glVersion this (OpenGLCapabilities__uget_VERSION_1_0 this)))
                 (if (jt (jb (not (Long.< (jm_indexOf_1__hS (OpenGLCapabilities__uget_glVersionString this) (jr_str " 1.1")) 0l))))
                   (ignore (OpenGLCapabilities__uset_glVersion this (OpenGLCapabilities__uget_VERSION_1_1 this)))
-                  (ignore (OpenGLCapabilities__uset_glVersion this (OpenGLCapabilities__uget_VERSION_UNK this))))))
+                  (if (jt (jm_startsWith_1__hS (OpenGLCapabilities__uget_glVersionString this) (jr_str "OpenGL ES 2.0")))
+                    (ignore (OpenGLCapabilities__uset_glVersion this (OpenGLCapabilities__uget_VERSION_2_0 this)))
+                    (if (jt (jm_startsWith_1__hS (OpenGLCapabilities__uget_glVersionString this) (jr_str "OpenGL ES 3.0")))
+                      (ignore (OpenGLCapabilities__uset_glVersion this (OpenGLCapabilities__uget_VERSION_3_0 this)))
+                      (if (jt (jm_startsWith_1__hS (OpenGLCapabilities__uget_glVersionString this) (jr_str "OpenGL ES 3.1")))
+                        (ignore (OpenGLCapabilities__uset_glVersion this (OpenGLCapabilities__uget_VERSION_3_1 this)))
+                        (if (jt (jm_startsWith_1__hS (OpenGLCapabilities__uget_glVersionString this) (jr_str "OpenGL ES 3.2")))
+                          (ignore (OpenGLCapabilities__uset_glVersion this (OpenGLCapabilities__uget_VERSION_3_2 this)))
+                          (ignore (OpenGLCapabilities__uset_glVersion this (OpenGLCapabilities__uget_VERSION_UNK this))))))))))
             (if (jt (jb (jisa (jclass l_gl) jcid_GL11)))
               (ignore (OpenGLCapabilities__uset_glInstanceVersion this (OpenGLCapabilities__uget_VERSION_1_1 this)))
               (when (jt (jb (jisa (jclass l_gl) jcid_GL10)))
@@ -708,7 +721,7 @@
     jret))
 (register OpenGLCapabilities__m_toString_0 (Fn [Long] Long) "OpenGLCapabilities__m_toString_0")
 (defn OpenGLCapabilities__m_toString_0 [this]
-  (let-do [l_commonSeps 0l l_stringBuffer 0l l_tokenizer 0l l_list 0l l_size 0l l_index 0l jfirst_N80654 false l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_commonSeps 0l l_stringBuffer 0l l_tokenizer 0l l_list 0l l_size 0l l_index 0l jfirst_N81096 false l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_commonSeps (CommonSeps__s_getInstance_0))
     (when (not (Long.= jexc 0l))
       (do
@@ -874,12 +887,12 @@
             (when (Long.= jx 0l)
               (do
                 (set! l_index 0l)
-                (set! jfirst_N80654 true)
+                (set! jfirst_N81096 true)
                 (while (Long.= jx 0l)
                   (do
-                    (when (not jfirst_N80654)
+                    (when (not jfirst_N81096)
                       (set! l_index (ji (Long.+ l_index 1l))))
-                    (set! jfirst_N80654 false)
+                    (set! jfirst_N81096 false)
                     (when (not (jt (jb (Long.< l_index l_size))))
                       (set! jx 2l))
                     (when (Long.= jx 0l)

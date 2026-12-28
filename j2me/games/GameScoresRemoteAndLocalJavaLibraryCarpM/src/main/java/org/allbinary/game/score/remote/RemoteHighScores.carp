@@ -17,6 +17,19 @@
 ; jclass RemoteHighScores extends HighScores
 ; jfield RemoteHighScores logUtil enumerationUtil abeClientInformation softwareInformation ascending ASCENDING
 (def RemoteHighScores__sinit 0l)
+(def RemoteHighScores__sv_CLASS_LOCK_OBJECT 0l)
+(register RemoteHighScores__sget_CLASS_LOCK_OBJECT (Fn [] Long) "RemoteHighScores__sget_CLASS_LOCK_OBJECT")
+(defn RemoteHighScores__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (RemoteHighScores__clinit))
+    RemoteHighScores__sv_CLASS_LOCK_OBJECT))
+(register RemoteHighScores__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "RemoteHighScores__sset_CLASS_LOCK_OBJECT")
+(defn RemoteHighScores__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (RemoteHighScores__clinit))
+    (when (Long.= jexc 0l)
+      (set! RemoteHighScores__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def RemoteHighScores__sv_hashTable 0l)
 (register RemoteHighScores__sget_hashTable (Fn [] Long) "RemoteHighScores__sget_hashTable")
 (defn RemoteHighScores__sget_hashTable []
@@ -41,7 +54,8 @@
       (do
         (set! RemoteHighScores__sinit 1l)
         (ignore (HighScores__clinit))
-        (let [jo1 (jm_createHashtable_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! RemoteHighScores__sv_hashTable jo1)))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! RemoteHighScores__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (jm_createHashtable_0 (StdUtil__s_getInstance_0))] (when (Long.= jexc 0l) (set! RemoteHighScores__sv_hashTable jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -230,7 +244,7 @@
     jret))
 (register RemoteHighScores__m_update_1__pO__xABHashtable (Fn [Long Long] Long) "RemoteHighScores__m_update_1__pO__xABHashtable")
 (defn RemoteHighScores__m_update_1__pO__xABHashtable [this p_hashtable]
-  (let-do [l_hashtable 0l l_vector 0l l_size 0l l_index 0l jfirst_N72860 false l_highScoreVector 0l l_displayName 0l l_score 0l l_longScore 0l l_highScore 0l l_NEXT_ELEMENT 0l l_commonStrings 0l l_enumeration 0l l_nextElement 0l jret 0l jx 0l]
+  (let-do [l_hashtable 0l l_vector 0l l_size 0l l_index 0l jfirst_N73016 false l_highScoreVector 0l l_displayName 0l l_score 0l l_longScore 0l l_highScore 0l l_NEXT_ELEMENT 0l l_commonStrings 0l l_enumeration 0l l_nextElement 0l jret 0l jx 0l]
     (set! l_hashtable p_hashtable)
     (ignore (jm_clear_0 (jm_getList_0 this)))
     (when (not (Long.= jexc 0l))
@@ -255,12 +269,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N72860 true)
+              (set! jfirst_N73016 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N72860)
+                  (when (not jfirst_N73016)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N72860 false)
+                  (set! jfirst_N73016 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)

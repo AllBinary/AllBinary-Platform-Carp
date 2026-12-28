@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.graphics.color
 ; jclass ColorChangeEventHandler extends BasicEventHandler
 (def ColorChangeEventHandler__sinit 0l)
+(def ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT 0l)
+(register ColorChangeEventHandler__sget_CLASS_LOCK_OBJECT (Fn [] Long) "ColorChangeEventHandler__sget_CLASS_LOCK_OBJECT")
+(defn ColorChangeEventHandler__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (ColorChangeEventHandler__clinit))
+    ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT))
+(register ColorChangeEventHandler__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "ColorChangeEventHandler__sset_CLASS_LOCK_OBJECT")
+(defn ColorChangeEventHandler__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (ColorChangeEventHandler__clinit))
+    (when (Long.= jexc 0l)
+      (set! ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def ColorChangeEventHandler__sv_eventHandler 0l)
 (register ColorChangeEventHandler__sget_eventHandler (Fn [] Long) "ColorChangeEventHandler__sget_eventHandler")
 (defn ColorChangeEventHandler__sget_eventHandler []
@@ -40,7 +53,8 @@
       (do
         (set! ColorChangeEventHandler__sinit 1l)
         (ignore (BasicEventHandler__clinit))
-        (let [jo1 (ColorChangeEventHandler__new_0)] (when (Long.= jexc 0l) (set! ColorChangeEventHandler__sv_eventHandler jo1)))
+        (let [jo1 (Object__new_0)] (when (Long.= jexc 0l) (set! ColorChangeEventHandler__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (ColorChangeEventHandler__new_0)] (when (Long.= jexc 0l) (set! ColorChangeEventHandler__sv_eventHandler jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

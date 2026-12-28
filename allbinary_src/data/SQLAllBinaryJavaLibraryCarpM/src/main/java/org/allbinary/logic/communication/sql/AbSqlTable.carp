@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.communication.sql
 ; jclass AbSqlTable extends AbSqlBasic
-; jfield AbSqlTable logUtil tableName METHOD_CREATED_TABLE METHOD_DROP_TABLE TABLE_CREATION_SUCCESS DROPPED_SUCCESS
+; jfield AbSqlTable lockObject logUtil tableName METHOD_CREATED_TABLE METHOD_DROP_TABLE TABLE_CREATION_SUCCESS DROPPED_SUCCESS
 (def AbSqlTable__sinit 0l)
 (register AbSqlTable__clinit (Fn [] Long) "AbSqlTable__clinit")
 (defn AbSqlTable__clinit []
@@ -34,11 +34,18 @@
 (register AbSqlTable__initFields (Fn [Long] Long) "AbSqlTable__initFields")
 (defn AbSqlTable__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AbSqlTable__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (AbSqlTable__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbSqlTable__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (AbSqlTable__uset_METHOD_CREATED_TABLE this (jr_str "createTable()")))

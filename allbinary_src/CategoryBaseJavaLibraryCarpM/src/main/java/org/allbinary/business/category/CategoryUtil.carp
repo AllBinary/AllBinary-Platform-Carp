@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.business.category
 ; jclass CategoryUtil extends Object
 (def CategoryUtil__sinit 0l)
+(def CategoryUtil__sv_CLASS_LOCK_OBJECT 0l)
+(register CategoryUtil__sget_CLASS_LOCK_OBJECT (Fn [] Long) "CategoryUtil__sget_CLASS_LOCK_OBJECT")
+(defn CategoryUtil__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (CategoryUtil__clinit))
+    CategoryUtil__sv_CLASS_LOCK_OBJECT))
+(register CategoryUtil__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "CategoryUtil__sset_CLASS_LOCK_OBJECT")
+(defn CategoryUtil__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (CategoryUtil__clinit))
+    (when (Long.= jexc 0l)
+      (set! CategoryUtil__sv_CLASS_LOCK_OBJECT v))
+    v))
 (register CategoryUtil__clinit (Fn [] Long) "CategoryUtil__clinit")
 (defn CategoryUtil__clinit []
   (let-do [jret 0l jx 0l]
@@ -27,6 +40,7 @@
       (do
         (set! CategoryUtil__sinit 1l)
         (ignore (Object__clinit))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! CategoryUtil__sv_CLASS_LOCK_OBJECT jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

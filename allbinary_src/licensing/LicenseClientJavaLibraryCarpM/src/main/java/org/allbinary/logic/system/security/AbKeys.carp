@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.system.security
 ; jclass AbKeys extends Object
-; jfield AbKeys logUtil
+; jfield AbKeys lockObject logUtil
 (def AbKeys__sinit 0l)
 (def AbKeys__sv_instance 0l)
 (register AbKeys__sget_instance (Fn [] Long) "AbKeys__sget_instance")
@@ -48,11 +48,18 @@
 (register AbKeys__initFields (Fn [Long] Long) "AbKeys__initFields")
 (defn AbKeys__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AbKeys__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (AbKeys__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbKeys__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

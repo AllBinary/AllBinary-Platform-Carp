@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.business.init
 ; jclass InitInfo extends Object
-; jfield InitInfo TESTING MAINPATH TESTHTMLPATH testing mainPath testHtmlPath hasRead
+; jfield InitInfo lockObject TESTING MAINPATH TESTHTMLPATH testing mainPath testHtmlPath hasRead
 (def InitInfo__sinit 0l)
 (def InitInfo__sv_instance 0l)
 (register InitInfo__sget_instance (Fn [] Long) "InitInfo__sget_instance")
@@ -48,11 +48,18 @@
 (register InitInfo__initFields (Fn [Long] Long) "InitInfo__initFields")
 (defn InitInfo__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (InitInfo__uset_TESTING this (jr_str "TESTING")))
+    (ignore (InitInfo__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (InitInfo__uset_TESTING this (jr_str "TESTING")))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (InitInfo__uset_MAINPATH this (jr_str "MAINPATH")))

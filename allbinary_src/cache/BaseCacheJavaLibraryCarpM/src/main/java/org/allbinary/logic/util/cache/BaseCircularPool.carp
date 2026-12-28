@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.util.cache
 ; jclass BaseCircularPool extends Object
-; jfield BaseCircularPool circularIndexUtil OBJECT_ARRAY
+; jfield BaseCircularPool lockObject circularIndexUtil OBJECT_ARRAY
 (def BaseCircularPool__sinit 0l)
 (register BaseCircularPool__clinit (Fn [] Long) "BaseCircularPool__clinit")
 (defn BaseCircularPool__clinit []
@@ -34,11 +34,18 @@
 (register BaseCircularPool__initFields (Fn [Long] Long) "BaseCircularPool__initFields")
 (defn BaseCircularPool__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (BaseCircularPool__uset_circularIndexUtil this (CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL)))
+    (ignore (BaseCircularPool__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BaseCircularPool__uset_circularIndexUtil this (CircularIndexUtil__sget_NULL_CIRCULAR_INDEX_UTIL)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (BaseCircularPool__uset_OBJECT_ARRAY this (jgetf_NULL_OBJECT_ARRAY (NullUtil__s_getInstance_0))))
@@ -105,7 +112,7 @@
     jret))
 (register BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface (Fn [Long Long] Long) "BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface")
 (defn BaseCircularPool__m_init_1__pO__xAllBinaryObjectFactoryInterface [this p_allBinaryObjectFactoryInterface]
-  (let-do [l_allBinaryObjectFactoryInterface 0l l_size 0l l_index 0l jfirst_N66710 false jret 0l jx 0l]
+  (let-do [l_allBinaryObjectFactoryInterface 0l l_size 0l l_index 0l jfirst_N66779 false jret 0l jx 0l]
     (set! l_allBinaryObjectFactoryInterface p_allBinaryObjectFactoryInterface)
     (ignore (jm_setIndex_1__hI (BaseCircularPool__uget_circularIndexUtil this) 0l))
     (when (not (Long.= jexc 0l))
@@ -122,12 +129,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N66710 true)
+        (set! jfirst_N66779 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N66710)
+            (when (not jfirst_N66779)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N66710 false)
+            (set! jfirst_N66779 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

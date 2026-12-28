@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.media.image.comparison
 ; jclass SaveImageComparisonWorker extends Object implements ImageComparisonResultsListener
-; jfield SaveImageComparisonWorker logUtil commonStrings running imageComparisonInfoVector
+; jfield SaveImageComparisonWorker lockObject logUtil commonStrings running imageComparisonInfoVector
 (def SaveImageComparisonWorker__sinit 0l)
 (register SaveImageComparisonWorker__clinit (Fn [] Long) "SaveImageComparisonWorker__clinit")
 (defn SaveImageComparisonWorker__clinit []
@@ -34,11 +34,18 @@
 (register SaveImageComparisonWorker__initFields (Fn [Long] Long) "SaveImageComparisonWorker__initFields")
 (defn SaveImageComparisonWorker__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (SaveImageComparisonWorker__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (SaveImageComparisonWorker__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SaveImageComparisonWorker__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (SaveImageComparisonWorker__uset_commonStrings this (CommonStrings__s_getInstance_0)))

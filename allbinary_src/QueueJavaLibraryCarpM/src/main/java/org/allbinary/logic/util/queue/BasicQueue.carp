@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.util.queue
 ; jclass BasicQueue extends Object
-; jfield BasicQueue queueVector
+; jfield BasicQueue lockObject queueVector
 (def BasicQueue__sinit 0l)
 (register BasicQueue__clinit (Fn [] Long) "BasicQueue__clinit")
 (defn BasicQueue__clinit []
@@ -34,11 +34,18 @@
 (register BasicQueue__initFields (Fn [Long] Long) "BasicQueue__initFields")
 (defn BasicQueue__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (BasicQueue__uset_queueVector this (BasicArrayListD__new_0)))
+    (ignore (BasicQueue__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicQueue__uset_queueVector this (BasicArrayListD__new_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (set! jret 0l)

@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.system.security.licensing.client
 ; jclass AbeLicenseClient extends Object
-; jfield AbeLicenseClient logUtil commonStrings MINSERVERS
+; jfield AbeLicenseClient lockObject logUtil commonStrings MINSERVERS
 (def AbeLicenseClient__sinit 0l)
 (register AbeLicenseClient__clinit (Fn [] Long) "AbeLicenseClient__clinit")
 (defn AbeLicenseClient__clinit []
@@ -34,11 +34,18 @@
 (register AbeLicenseClient__initFields (Fn [Long] Long) "AbeLicenseClient__initFields")
 (defn AbeLicenseClient__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AbeLicenseClient__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (AbeLicenseClient__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbeLicenseClient__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (AbeLicenseClient__uset_commonStrings this (CommonStrings__s_getInstance_0)))

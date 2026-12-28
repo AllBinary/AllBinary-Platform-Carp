@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.logic.system.security.licensing.registration
 ; jclass LicenseRegistrationUtil extends Object
 (def LicenseRegistrationUtil__sinit 0l)
+(def LicenseRegistrationUtil__sv_CLASS_LOCK_OBJECT 0l)
+(register LicenseRegistrationUtil__sget_CLASS_LOCK_OBJECT (Fn [] Long) "LicenseRegistrationUtil__sget_CLASS_LOCK_OBJECT")
+(defn LicenseRegistrationUtil__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (LicenseRegistrationUtil__clinit))
+    LicenseRegistrationUtil__sv_CLASS_LOCK_OBJECT))
+(register LicenseRegistrationUtil__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "LicenseRegistrationUtil__sset_CLASS_LOCK_OBJECT")
+(defn LicenseRegistrationUtil__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (LicenseRegistrationUtil__clinit))
+    (when (Long.= jexc 0l)
+      (set! LicenseRegistrationUtil__sv_CLASS_LOCK_OBJECT v))
+    v))
 (register LicenseRegistrationUtil__clinit (Fn [] Long) "LicenseRegistrationUtil__clinit")
 (defn LicenseRegistrationUtil__clinit []
   (let-do [jret 0l jx 0l]
@@ -27,6 +40,7 @@
       (do
         (set! LicenseRegistrationUtil__sinit 1l)
         (ignore (Object__clinit))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! LicenseRegistrationUtil__sv_CLASS_LOCK_OBJECT jo1)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))

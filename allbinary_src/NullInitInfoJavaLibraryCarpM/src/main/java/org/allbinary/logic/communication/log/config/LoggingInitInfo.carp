@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.logic.communication.log.config
 ; jclass LoggingInitInfo extends Object
 (def LoggingInitInfo__sinit 0l)
+(def LoggingInitInfo__sv_CLASS_LOCK_OBJECT 0l)
+(register LoggingInitInfo__sget_CLASS_LOCK_OBJECT (Fn [] Long) "LoggingInitInfo__sget_CLASS_LOCK_OBJECT")
+(defn LoggingInitInfo__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (LoggingInitInfo__clinit))
+    LoggingInitInfo__sv_CLASS_LOCK_OBJECT))
+(register LoggingInitInfo__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "LoggingInitInfo__sset_CLASS_LOCK_OBJECT")
+(defn LoggingInitInfo__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (LoggingInitInfo__clinit))
+    (when (Long.= jexc 0l)
+      (set! LoggingInitInfo__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def LoggingInitInfo__sv_logConfigInfoList 0l)
 (register LoggingInitInfo__sget_logConfigInfoList (Fn [] Long) "LoggingInitInfo__sget_logConfigInfoList")
 (defn LoggingInitInfo__sget_logConfigInfoList []
@@ -53,6 +66,7 @@
       (do
         (set! LoggingInitInfo__sinit 1l)
         (ignore (Object__clinit))
+        (let [jo1 (Object__new_0)] (when (Long.= jexc 0l) (set! LoggingInitInfo__sv_CLASS_LOCK_OBJECT jo1)))
         (set! LoggingInitInfo__sv_logConfigInfoList 0l)
         (set! LoggingInitInfo__sv_hasRead 0l)
         (set! jret 0l)
@@ -226,7 +240,7 @@
     jret))
 (register LoggingInitInfo__s_getTypeList_0 (Fn [] Long) "LoggingInitInfo__s_getTypeList_0")
 (defn LoggingInitInfo__s_getTypeList_0 []
-  (let-do [l_allLogTypeVector 0l l_size 0l l_index 0l jfirst_N67803 false l_logConfigInfo 0l l_logTypeVector 0l jret 0l jx 0l]
+  (let-do [l_allLogTypeVector 0l l_size 0l l_index 0l jfirst_N68044 false l_logConfigInfo 0l l_logTypeVector 0l jret 0l jx 0l]
     (ignore (LoggingInitInfo__clinit))
     (ignore (LoggingInitInfo__s_updateIfNeeded_0))
     (when (not (Long.= jexc 0l))
@@ -250,12 +264,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N67803 true)
+        (set! jfirst_N68044 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N67803)
+            (when (not jfirst_N68044)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N67803 false)
+            (set! jfirst_N68044 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

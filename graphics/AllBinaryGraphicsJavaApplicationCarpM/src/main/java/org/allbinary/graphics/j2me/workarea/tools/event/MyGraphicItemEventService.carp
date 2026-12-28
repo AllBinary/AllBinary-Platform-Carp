@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.graphics.j2me.workarea.tools.event
 ; jclass MyGraphicItemEventService extends Object
 (def MyGraphicItemEventService__sinit 0l)
+(def MyGraphicItemEventService__sv_CLASS_LOCK_OBJECT 0l)
+(register MyGraphicItemEventService__sget_CLASS_LOCK_OBJECT (Fn [] Long) "MyGraphicItemEventService__sget_CLASS_LOCK_OBJECT")
+(defn MyGraphicItemEventService__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (MyGraphicItemEventService__clinit))
+    MyGraphicItemEventService__sv_CLASS_LOCK_OBJECT))
+(register MyGraphicItemEventService__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "MyGraphicItemEventService__sset_CLASS_LOCK_OBJECT")
+(defn MyGraphicItemEventService__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (MyGraphicItemEventService__clinit))
+    (when (Long.= jexc 0l)
+      (set! MyGraphicItemEventService__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def MyGraphicItemEventService__sv_listenerList 0l)
 (register MyGraphicItemEventService__sget_listenerList (Fn [] Long) "MyGraphicItemEventService__sget_listenerList")
 (defn MyGraphicItemEventService__sget_listenerList []
@@ -105,7 +118,8 @@
       (do
         (set! MyGraphicItemEventService__sinit 1l)
         (ignore (Object__clinit))
-        (let [jo1 (EventListenerList__new_0)] (when (Long.= jexc 0l) (set! MyGraphicItemEventService__sv_listenerList jo1)))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! MyGraphicItemEventService__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (EventListenerList__new_0)] (when (Long.= jexc 0l) (set! MyGraphicItemEventService__sv_listenerList jo2)))
         (set! MyGraphicItemEventService__sv_DELETE (jr_str "delete"))
         (set! MyGraphicItemEventService__sv_DESELECT (jr_str "deselect"))
         (set! MyGraphicItemEventService__sv_SELECT (jr_str "select"))
@@ -178,7 +192,7 @@
     jret))
 (register MyGraphicItemEventService__s_fire_1__pO (Fn [Long] Long) "MyGraphicItemEventService__s_fire_1__pO")
 (defn MyGraphicItemEventService__s_fire_1__pO [p_evt]
-  (let-do [l_evt 0l l_listeners 0l l_i 0l jfirst_N67172 false jret 0l jx 0l]
+  (let-do [l_evt 0l l_listeners 0l l_i 0l jfirst_N67314 false jret 0l jx 0l]
     (ignore (MyGraphicItemEventService__clinit))
     (set! l_evt p_evt)
     (set! l_listeners (jm_getListenerList_0 (MyGraphicItemEventService__uget_listenerList 0l)))
@@ -189,12 +203,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_i 0l)
-        (set! jfirst_N67172 true)
+        (set! jfirst_N67314 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N67172)
+            (when (not jfirst_N67314)
               (set! l_i (ji (Long.+ l_i 2l))))
-            (set! jfirst_N67172 false)
+            (set! jfirst_N67314 false)
             (when (not (jt (jb (Long.< l_i (jr_alen l_listeners)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

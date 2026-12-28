@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.communication.sql.connection.pool
 ; jclass SqlConnectionPool extends Object
-; jfield SqlConnectionPool logUtil stdUtil connectionHashMap FIRST_NEW_CONNECTION_CREATED FIRST NEW_CONNECTION_FOR CREATED NUMBER_OF_SQL_CONNECTIONS_FOR NUMBER_OF_SQL_CONNECTION_VECTORS IS CONNECTION_ALLREADY_CLOSED METHOD_GET METHOD_ADD
+; jfield SqlConnectionPool lockObject logUtil stdUtil connectionHashMap FIRST_NEW_CONNECTION_CREATED FIRST NEW_CONNECTION_FOR CREATED NUMBER_OF_SQL_CONNECTIONS_FOR NUMBER_OF_SQL_CONNECTION_VECTORS IS CONNECTION_ALLREADY_CLOSED METHOD_GET METHOD_ADD
 (def SqlConnectionPool__sinit 0l)
 (def SqlConnectionPool__sv_instance 0l)
 (register SqlConnectionPool__sget_instance (Fn [] Long) "SqlConnectionPool__sget_instance")
@@ -48,11 +48,18 @@
 (register SqlConnectionPool__initFields (Fn [Long] Long) "SqlConnectionPool__initFields")
 (defn SqlConnectionPool__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (SqlConnectionPool__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (SqlConnectionPool__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (SqlConnectionPool__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (SqlConnectionPool__uset_stdUtil this (StdUtil__s_getInstance_0)))
@@ -184,7 +191,7 @@
     jret))
 (register SqlConnectionPool__m_get_1__pS (Fn [Long Long] Long) "SqlConnectionPool__m_get_1__pS")
 (defn SqlConnectionPool__m_get_1__pS [this p_url]
-  (let-do [l_url 0l l_connectionVector 0l l_stringBuffer 0l l_size 0l l_i 0l jfirst_N74205 false l_sqlConnection 0l jret 0l jx 0l]
+  (let-do [l_url 0l l_connectionVector 0l l_stringBuffer 0l l_size 0l l_i 0l jfirst_N74362 false l_sqlConnection 0l jret 0l jx 0l]
     (set! l_url p_url)
     (if (jt (jb (Long.= (SqlConnectionPool__uget_connectionHashMap this) 0l)))
       (do
@@ -295,12 +302,12 @@
                 (when (Long.= jx 0l)
                   (do
                     (set! l_i 0l)
-                    (set! jfirst_N74205 true)
+                    (set! jfirst_N74362 true)
                     (while (Long.= jx 0l)
                       (do
-                        (when (not jfirst_N74205)
+                        (when (not jfirst_N74362)
                           (set! l_i (ji (Long.+ l_i 1l))))
-                        (set! jfirst_N74205 false)
+                        (set! jfirst_N74362 false)
                         (when (not (jt (jb (Long.< l_i l_size))))
                           (set! jx 2l))
                         (when (Long.= jx 0l)

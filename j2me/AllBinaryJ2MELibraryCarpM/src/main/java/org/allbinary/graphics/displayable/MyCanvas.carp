@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.graphics.displayable
 ; jclass MyCanvas extends Canvas implements DisplayableInterface MyCommandInterface
-; jfield MyCanvas logUtil commonStrings canvasStrings stringUtil displayInfo name childNameList commandStack commandListener paused touchME
+; jfield MyCanvas lockObject logUtil commonStrings canvasStrings stringUtil displayInfo name childNameList commandStack commandListener paused touchME
 (def MyCanvas__sinit 0l)
 (register MyCanvas__clinit (Fn [] Long) "MyCanvas__clinit")
 (defn MyCanvas__clinit []
@@ -34,11 +34,18 @@
 (register MyCanvas__initFields (Fn [Long] Long) "MyCanvas__initFields")
 (defn MyCanvas__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (MyCanvas__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (MyCanvas__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (MyCanvas__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (MyCanvas__uset_commonStrings this (CommonStrings__s_getInstance_0)))
@@ -263,7 +270,7 @@
     jret))
 (register MyCanvas__m_removeAllCommands_0 (Fn [Long] Long) "MyCanvas__m_removeAllCommands_0")
 (defn MyCanvas__m_removeAllCommands_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N80722 false jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N81111 false jret 0l jx 0l]
     (set! l_size (jm_size_0 (MyCanvas__uget_commandStack this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -272,12 +279,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N80722 true)
+        (set! jfirst_N81111 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N80722)
+            (when (not jfirst_N81111)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N80722 false)
+            (set! jfirst_N81111 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

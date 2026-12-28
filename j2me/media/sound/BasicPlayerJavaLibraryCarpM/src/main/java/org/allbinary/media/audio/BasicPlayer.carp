@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.media.audio
 ; jclass BasicPlayer extends Object implements Player Controllable2
-; jfield BasicPlayer commonStrings listenersList stateP loopCountP
+; jfield BasicPlayer lockObject commonStrings listenersList stateP loopCountP
 (def BasicPlayer__sinit 0l)
 (def BasicPlayer__sv_CONTROL_TYPE 0l)
 (register BasicPlayer__sget_CONTROL_TYPE (Fn [] Long) "BasicPlayer__sget_CONTROL_TYPE")
@@ -48,11 +48,18 @@
 (register BasicPlayer__initFields (Fn [Long] Long) "BasicPlayer__initFields")
 (defn BasicPlayer__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (BasicPlayer__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+    (ignore (BasicPlayer__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicPlayer__uset_commonStrings this (CommonStrings__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (BasicPlayer__uset_listenersList this (BasicArrayListD__new_0)))

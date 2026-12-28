@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.communication.sql
 ; jclass AbSqlTableUtil extends Object
-; jfield AbSqlTableUtil logUtil EXTENSION END SAVING_BACKUP_PATH FILE_LABEL METHOD_RESTORE_TABLE METHOD_BACKUP_TABLE METHOD_BACKUP_FILE METHOD_GET_OUTPUT_STREAM TABLE_CREATION_SUCCESS DROPPED_SUCCESS SAVING APPENDING TABLE_LABEL BACKUP_SUCCESS ERROR_CREATING TOTAL_LABEL SECTION_LABEL DASH PORTION_RESTORED specialCharArray NEW_LINE stringUtil commonStrings commonSeps sqlStrings
+; jfield AbSqlTableUtil lockObject logUtil EXTENSION END SAVING_BACKUP_PATH FILE_LABEL METHOD_RESTORE_TABLE METHOD_BACKUP_TABLE METHOD_BACKUP_FILE METHOD_GET_OUTPUT_STREAM TABLE_CREATION_SUCCESS DROPPED_SUCCESS SAVING APPENDING TABLE_LABEL BACKUP_SUCCESS ERROR_CREATING TOTAL_LABEL SECTION_LABEL DASH PORTION_RESTORED specialCharArray NEW_LINE stringUtil commonStrings commonSeps sqlStrings
 (def AbSqlTableUtil__sinit 0l)
 (def AbSqlTableUtil__sv_instance 0l)
 (register AbSqlTableUtil__sget_instance (Fn [] Long) "AbSqlTableUtil__sget_instance")
@@ -48,11 +48,18 @@
 (register AbSqlTableUtil__initFields (Fn [Long] Long) "AbSqlTableUtil__initFields")
 (defn AbSqlTableUtil__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AbSqlTableUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (AbSqlTableUtil__uset_lockObject this (Object__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbSqlTableUtil__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (AbSqlTableUtil__uset_EXTENSION this (jr_str ".adb")))
@@ -545,7 +552,7 @@
     jret))
 (register AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable (Fn [Long Long] Long) "AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable")
 (defn AbSqlTableUtil__m_backupTable_1__pO__xAbSqlTable [this p_abSqlTable]
-  (let-do [l_abSqlTable 0l l_tableName 0l l_count 0l l_sqlStatement 0l l_path 0l l_rset 0l l_rsmd 0l l_colNum 0l l_QUERY_START 0l l_stringBuffer 0l l_outputStream 0l l_i 0l jfirst_N78390 false l_value 0l l_sqlStatementLine 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_abSqlTable 0l l_tableName 0l l_count 0l l_sqlStatement 0l l_path 0l l_rset 0l l_rsmd 0l l_colNum 0l l_QUERY_START 0l l_stringBuffer 0l l_outputStream 0l l_i 0l jfirst_N78576 false l_value 0l l_sqlStatementLine 0l l_e 0l jret 0l jx 0l]
     (set! l_abSqlTable p_abSqlTable)
     (set! l_tableName (jm_getTableName_0 l_abSqlTable))
     (when (not (Long.= jexc 0l))
@@ -613,12 +620,12 @@
                     (when (Long.= jx 0l)
                       (do
                         (set! l_i 1l)
-                        (set! jfirst_N78390 true)
+                        (set! jfirst_N78576 true)
                         (while (Long.= jx 0l)
                           (do
-                            (when (not jfirst_N78390)
+                            (when (not jfirst_N78576)
                               (set! l_i (ji (Long.+ l_i 1l))))
-                            (set! jfirst_N78390 false)
+                            (set! jfirst_N78576 false)
                             (when (not (jt (jb (Long.< l_i l_colNum))))
                               (set! jx 2l))
                             (when (Long.= jx 0l)

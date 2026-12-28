@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.layer
 ; jclass AllBinaryLayerManager extends LayerManager
-; jfield AllBinaryLayerManager layerManagerEventHandler createLayerManagerEvent deleteLayerManagerEvent basicLayerProcessorArray
+; jfield AllBinaryLayerManager lockObject layerManagerEventHandler createLayerManagerEvent deleteLayerManagerEvent basicLayerProcessorArray
 (def AllBinaryLayerManager__sinit 0l)
 (register AllBinaryLayerManager__clinit (Fn [] Long) "AllBinaryLayerManager__clinit")
 (defn AllBinaryLayerManager__clinit []
@@ -34,11 +34,18 @@
 (register AllBinaryLayerManager__initFields (Fn [Long] Long) "AllBinaryLayerManager__initFields")
 (defn AllBinaryLayerManager__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AllBinaryLayerManager__uset_layerManagerEventHandler this (LayerManagerEventHandler__s_getInstance_0)))
+    (ignore (AllBinaryLayerManager__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AllBinaryLayerManager__uset_layerManagerEventHandler this (LayerManagerEventHandler__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (AllBinaryLayerManager__uset_createLayerManagerEvent this (LayerManagerEvent__new_2 this (jgetf_CREATE (AllBinaryLayerManager__uget_layerManagerEventHandler this)))))
@@ -112,15 +119,15 @@
     0l))
 (register AllBinaryLayerManager__m_log_0 (Fn [Long] Long) "AllBinaryLayerManager__m_log_0")
 (defn AllBinaryLayerManager__m_log_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N70029 false l_layerProcessorInterface 0l jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N70110 false l_layerProcessorInterface 0l jret 0l jx 0l]
     (set! l_size (jr_alen (AllBinaryLayerManager__uget_basicLayerProcessorArray this)))
     (set! l_index 0l)
-    (set! jfirst_N70029 true)
+    (set! jfirst_N70110 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N70029)
+        (when (not jfirst_N70110)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N70029 false)
+        (set! jfirst_N70110 false)
         (when (not (jt (jb (Long.< l_index l_size))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -187,7 +194,7 @@
     jret))
 (register AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer (Fn [Long Long] Long) "AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer")
 (defn AllBinaryLayerManager__m_appendProcessors_1__pO__xAllBinaryLayer [this p_layerInterface]
-  (let-do [l_layerInterface 0l l_layerProcessorInterface 0l l_index 0l jfirst_N70640 false jret 0l jx 0l]
+  (let-do [l_layerInterface 0l l_layerProcessorInterface 0l l_index 0l jfirst_N70721 false jret 0l jx 0l]
     (set! l_layerInterface p_layerInterface)
     (ignore (jm_setLayerInterface_1__hO__xAllBinaryLayer (AllBinaryLayerManager__uget_createLayerManagerEvent this) l_layerInterface))
     (when (not (Long.= jexc 0l))
@@ -205,10 +212,10 @@
       (do
         (set! l_layerProcessorInterface 0l)
         (set! l_index (jr_alen (AllBinaryLayerManager__uget_basicLayerProcessorArray this)))
-        (set! jfirst_N70640 true)
+        (set! jfirst_N70721 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N70640 false)
+            (set! jfirst_N70721 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -234,7 +241,7 @@
     jret))
 (register AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer (Fn [Long Long] Long) "AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer")
 (defn AllBinaryLayerManager__m_remove_1__pO__xAllBinaryLayer [this p_layerInterface]
-  (let-do [l_layerInterface 0l l_layerProcessorInterface 0l l_index 0l jfirst_N71008 false jret 0l jx 0l]
+  (let-do [l_layerInterface 0l l_layerProcessorInterface 0l l_index 0l jfirst_N71097 false jret 0l jx 0l]
     (set! l_layerInterface p_layerInterface)
     (ignore (jm_setLayerInterface_1__hO__xAllBinaryLayer (AllBinaryLayerManager__uget_deleteLayerManagerEvent this) l_layerInterface))
     (when (not (Long.= jexc 0l))
@@ -252,10 +259,10 @@
       (do
         (set! l_layerProcessorInterface 0l)
         (set! l_index (jr_alen (AllBinaryLayerManager__uget_basicLayerProcessorArray this)))
-        (set! jfirst_N71008 true)
+        (set! jfirst_N71097 true)
         (while (Long.= jx 0l)
           (do
-            (set! jfirst_N71008 false)
+            (set! jfirst_N71097 false)
             (when (not (jt (jb (not (Long.< (do (set! l_index (ji (Long.- l_index 1l))) l_index) 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)
@@ -287,16 +294,16 @@
     jret))
 (register AllBinaryLayerManager__m_process_0 (Fn [Long] Long) "AllBinaryLayerManager__m_process_0")
 (defn AllBinaryLayerManager__m_process_0 [this]
-  (let-do [l_layerProcessorInterface 0l l_size 0l l_index 0l jfirst_N71338 false jret 0l jx 0l]
+  (let-do [l_layerProcessorInterface 0l l_size 0l l_index 0l jfirst_N71437 false jret 0l jx 0l]
     (set! l_layerProcessorInterface 0l)
     (set! l_size (jr_alen (AllBinaryLayerManager__uget_basicLayerProcessorArray this)))
     (set! l_index 0l)
-    (set! jfirst_N71338 true)
+    (set! jfirst_N71437 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N71338)
+        (when (not jfirst_N71437)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N71338 false)
+        (set! jfirst_N71437 false)
         (when (not (jt (jb (Long.< l_index l_size))))
           (set! jx 2l))
         (when (Long.= jx 0l)
@@ -321,16 +328,16 @@
     jret))
 (register AllBinaryLayerManager__m_cleanup_0 (Fn [Long] Long) "AllBinaryLayerManager__m_cleanup_0")
 (defn AllBinaryLayerManager__m_cleanup_0 [this]
-  (let-do [l_layerProcessorInterface 0l l_size 0l l_index 0l jfirst_N71595 false jret 0l jx 0l]
+  (let-do [l_layerProcessorInterface 0l l_size 0l l_index 0l jfirst_N71694 false jret 0l jx 0l]
     (set! l_layerProcessorInterface 0l)
     (set! l_size (jr_alen (AllBinaryLayerManager__uget_basicLayerProcessorArray this)))
     (set! l_index 0l)
-    (set! jfirst_N71595 true)
+    (set! jfirst_N71694 true)
     (while (Long.= jx 0l)
       (do
-        (when (not jfirst_N71595)
+        (when (not jfirst_N71694)
           (set! l_index (ji (Long.+ l_index 1l))))
-        (set! jfirst_N71595 false)
+        (set! jfirst_N71694 false)
         (when (not (jt (jb (Long.< l_index l_size))))
           (set! jx 2l))
         (when (Long.= jx 0l)

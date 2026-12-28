@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.logic.io.file.path
 ; jclass AbPathUtilOld extends Object
-; jfield AbPathUtilOld logUtil abPathData filePathData
+; jfield AbPathUtilOld lockObject logUtil abPathData filePathData
 (def AbPathUtilOld__sinit 0l)
 (def AbPathUtilOld__sv_instance 0l)
 (register AbPathUtilOld__sget_instance (Fn [] Long) "AbPathUtilOld__sget_instance")
@@ -62,11 +62,18 @@
 (register AbPathUtilOld__initFields (Fn [Long] Long) "AbPathUtilOld__initFields")
 (defn AbPathUtilOld__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (AbPathUtilOld__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (AbPathUtilOld__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (AbPathUtilOld__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (AbPathUtilOld__uset_abPathData this (AbPathData__s_getInstance_0)))

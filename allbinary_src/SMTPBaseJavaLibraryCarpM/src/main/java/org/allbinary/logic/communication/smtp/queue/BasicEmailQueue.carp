@@ -17,6 +17,19 @@
 ; jclass BasicEmailQueue extends BasicQueue implements EmailQueueInterface
 ; jfield BasicEmailQueue logUtil
 (def BasicEmailQueue__sinit 0l)
+(def BasicEmailQueue__sv_CLASS_LOCK_OBJECT 0l)
+(register BasicEmailQueue__sget_CLASS_LOCK_OBJECT (Fn [] Long) "BasicEmailQueue__sget_CLASS_LOCK_OBJECT")
+(defn BasicEmailQueue__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (BasicEmailQueue__clinit))
+    BasicEmailQueue__sv_CLASS_LOCK_OBJECT))
+(register BasicEmailQueue__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "BasicEmailQueue__sset_CLASS_LOCK_OBJECT")
+(defn BasicEmailQueue__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (BasicEmailQueue__clinit))
+    (when (Long.= jexc 0l)
+      (set! BasicEmailQueue__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def BasicEmailQueue__sv_instance 0l)
 (register BasicEmailQueue__sget_instance (Fn [] Long) "BasicEmailQueue__sget_instance")
 (defn BasicEmailQueue__sget_instance []
@@ -54,7 +67,8 @@
       (do
         (set! BasicEmailQueue__sinit 1l)
         (ignore (BasicQueue__clinit))
-        (let [jo1 (BasicEmailQueue__new_0)] (when (Long.= jexc 0l) (set! BasicEmailQueue__sv_instance jo1)))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! BasicEmailQueue__sv_CLASS_LOCK_OBJECT jo1)))
+        (let [jo2 (BasicEmailQueue__new_0)] (when (Long.= jexc 0l) (set! BasicEmailQueue__sv_instance jo2)))
         (set! jret 0l)
         (set! jx 1l)))
     jret))
@@ -194,7 +208,7 @@
     jret))
 (register BasicEmailQueue__m_processAllUnsent_0 (Fn [Long] Long) "BasicEmailQueue__m_processAllUnsent_0")
 (defn BasicEmailQueue__m_processAllUnsent_0 [this]
-  (let-do [l_size 0l l_index 0l jfirst_N69207 false l_emailInterface 0l jret 0l jx 0l]
+  (let-do [l_size 0l l_index 0l jfirst_N69408 false l_emailInterface 0l jret 0l jx 0l]
     (set! l_size (jm_size_0 (BasicEmailQueue__uget_queueVector this)))
     (when (not (Long.= jexc 0l))
       (do
@@ -203,12 +217,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index 0l)
-        (set! jfirst_N69207 true)
+        (set! jfirst_N69408 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N69207)
+            (when (not jfirst_N69408)
               (set! l_index (ji (Long.+ l_index 1l))))
-            (set! jfirst_N69207 false)
+            (set! jfirst_N69408 false)
             (when (not (jt (jb (Long.< l_index l_size))))
               (set! jx 2l))
             (when (Long.= jx 0l)

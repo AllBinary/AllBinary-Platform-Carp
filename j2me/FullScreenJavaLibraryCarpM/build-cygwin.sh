@@ -40,8 +40,9 @@ runtime_dir="$(cygpath -u "$5")"
 compiler="$(cygpath -u "$6")"
 read -r -a compiler_flags <<< "$7"
 artifact="$8"
-fail_on_error="${9:-true}"
+fail_on_error="${9:-true}" # not used: a failing module always fails
 generator="G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/src/main/java/org/allbinary/converter/carp/CarpProgramGenerator.java"
+java_order_file="$(dirname "$0")/java-classpath-order.txt"
 loaded="Carp program loaded"
 
 if [ -z "${CARP_DIR:-}" ]; then
@@ -53,6 +54,12 @@ if [ ! -d "$source_dir" ]; then
     echo "No Carp sources: $source_dir"
     exit 0
 fi
+# A failing module always fails (fail_on_error is ignored: Carp integration s1 of step 2, Berry/Umka/Jolt precedent)
+fail() {
+    echo "Carp errors: $1"
+    echo "Carp build failed: $artifact" >&2
+    exit 1
+}
 rm -rf "$output_dir" "$object_dir"
 tree="$object_dir/tree"
 mkdir -p "$output_dir/src" "$output_dir/modules/$artifact" "$tree"
@@ -64,12 +71,40 @@ cp -R "$runtime_dir/." "$tree/"
 if [ -d "$dependency_dir/src" ]; then
     cp -R "$dependency_dir/src/." "$tree/"
 fi
-# A file more dependency modules have: the one of a module that is not a No*/Null*/None* stub, else the one with more
-# functions (a superset satisfies code written against the smaller one), as for Goose
+# Carp integration s1 of step 2 (2026-12-28, Berry/Umka/Jolt/ChaiScript contract): a file several dependency modules have is the
+# copy Java loads: the order of the JAVA module's class path (java-classpath-order.txt next to this script, artifactIds, written
+# by llmtools.carp.CarpJavaClasspathOrderWriter); when the Java class path has none of the modules, the superset copy (not a
+# No*/Null*/None* stub, else more functions). A duplicate with no usable order file is a "Carp duplicate fallback" and fails
+# the module.
 if [ -d "$dependency_dir/modules" ]; then
-    perl -e '
+    duplicates="$(perl -e '
         use strict;
-        my ($modules, $target) = @ARGV;
+        my ($modules, $target, $javaorder) = @ARGV;
+        my %javarank;
+        my $javafile = 0;
+        my $usable = 0;
+        if (open(my $jo, "<", $javaorder)) {
+            $javafile = 1;
+            my $position = 0;
+            while (my $line = <$jo>) {
+                $line =~ s/[\r\n]//g;
+                $line =~ s/^\s+|\s+$//g;
+                next if $line eq "";
+                # "# no Java counterpart": every duplicate is language-only (superset rule); the other markers mean the
+                # Java class path is unknown or empty: no usable order
+                if ($line =~ /^#/) { $usable = 1 if $line =~ /^# no Java counterpart/; next; }
+                $usable = 1;
+                $javarank{$line . "Carp"} = $position unless exists $javarank{$line . "Carp"};
+                # the Carp poms use the polyglot fork X-for-polyglot where Java has the upstream X (microemu-midp,
+                # microemu-cldc): the fork copy stands at the place of X
+                $javarank{$line . "-for-polyglotCarp"} = $position unless exists $javarank{$line . "-for-polyglotCarp"};
+                $position++;
+            }
+            close($jo);
+            print "Carp java class path order: " . scalar(keys %javarank) . " artifacts\n";
+        } else {
+            print "Carp java class path order: no file $javaorder\n";
+        }
         my %candidates;
         opendir(my $dir, $modules) or exit 0;
         my @names = sort grep { !/^\./ && -d "$modules/$_" } readdir($dir);
@@ -100,19 +135,60 @@ if [ -d "$dependency_dir/modules" ]; then
         for my $relative (sort keys %candidates) {
             my @list = @{$candidates{$relative}};
             next if @list < 2;
-            my $best = $list[0];
+            my $old = $list[0];
             for my $module (@list[1..$#list]) {
-                my ($a, $b) = (stub($best), stub($module));
+                my ($a, $b) = (stub($old), stub($module));
                 if ($a != $b) {
-                    $best = $module if $a;
-                } elsif (members("$modules/$module/$relative") > members("$modules/$best/$relative")) {
-                    $best = $module;
+                    $old = $module if $a;
+                } elsif (members("$modules/$module/$relative") > members("$modules/$old/$relative")) {
+                    $old = $module;
                 }
             }
-            print "Carp duplicate file $relative: using $best (of @list)\n";
+            if (!$javafile || !$usable) {
+                print "Carp duplicate fallback: $relative: no usable java class path order file\n";
+            }
+            my @ranked = sort { $javarank{$a} <=> $javarank{$b} } grep { exists $javarank{$_} } @list;
+            my $best = @ranked ? $ranked[0] : $old;
+            my $by = @ranked ? "java class path" : "language-only: superset rule";
+            print "Carp duplicate file $relative: using $best (of @list) by $by\n";
+            print "Carp duplicate pick differs from the old rule: $relative: class path $best, old rule $old\n" if $best ne $old;
             system("cp", "$modules/$best/$relative", "$target/$relative");
+            # Carp integration s1 of step 2 (Umka precedent): instance methods only a dropped copy has. Java loads only the
+            # picked copy, so a call of one fails (NoSuchMethodError) only when it runs; the generator gets them in jdropped.txt
+            my %kept = map { $_ => 1 } methods("$modules/$best/$relative");
+            my $class = $relative; $class =~ s#^.*/##; $class =~ s#\.carp$##;
+            for my $module (@list) {
+                next if $module eq $best;
+                for my $method (methods("$modules/$module/$relative")) {
+                    next if $kept{$method};
+                    $kept{$method} = 1;
+                    print "Carp duplicate dropped member: $relative $class.$method (only in $module)\n";
+                    if (open(my $dropped, ">>", "$target/jdropped.txt")) { print $dropped "$class $method\n"; close($dropped); }
+                }
+            }
         }
-    ' "$dependency_dir/modules" "$tree"
+        sub methods {
+            my ($file) = @_;
+            my @found;
+            open(my $in, "<", $file) or return @found;
+            while (my $line = <$in>) {
+                next unless $line =~ /^\(defn ([A-Za-z0-9_\$]+) /;
+                my $name = $1;
+                my $at = index($name, "__m_");
+                next if $at < 0;
+                my $method = substr($name, $at + 4);
+                $method =~ s/__[hp].*$//;
+                push @found, $method;
+            }
+            close($in);
+            return @found;
+        }
+    ' "$dependency_dir/modules" "$tree" "$java_order_file")"
+    echo "$duplicates"
+    fallbacks="$(echo "$duplicates" | grep -c -E '^Carp duplicate fallback:')"
+    if [ "$fallbacks" != "0" ]; then
+        fail "duplicate: $fallbacks dependency file copies chosen without a usable class path order"
+    fi
 fi
 cp -R "$source_dir/." "$tree/"
 echo "Carp files: $(find "$source_dir" -type f -name '*.carp' | wc -l)"
@@ -123,15 +199,6 @@ short_tree="$(mktemp -d /tmp/carpXXXXXX)"
 trap 'rm -rf "$short_tree"' EXIT
 cp -R "$tree/." "$short_tree/"
 cd "$short_tree" || exit 1
-
-fail() {
-    echo "Carp errors: $1"
-    echo "Carp build failed: $artifact" >&2
-    if [ "$fail_on_error" = "true" ]; then
-        exit 1
-    fi
-    exit 0
-}
 
 java -Xmx3g "$generator" . jprogram.carp -clinits parts > generator.out 2>&1
 generator_status=$?

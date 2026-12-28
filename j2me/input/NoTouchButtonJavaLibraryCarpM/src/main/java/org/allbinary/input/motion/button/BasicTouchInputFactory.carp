@@ -15,7 +15,7 @@
 ; Generated Code Do Not Modify
 ; jpackage org.allbinary.input.motion.button
 ; jclass BasicTouchInputFactory extends Object
-; jfield BasicTouchInputFactory logUtil SPECIAL_BUTTON_SIX SPECIAL_BUTTON_FIVE SPECIAL_BUTTON_FOUR SPECIAL_BUTTON_THREE SPECIAL_BUTTON_TWO SPECIAL_BUTTON_ONE UP LEFT RIGHT DOWN NONE initialized list
+; jfield BasicTouchInputFactory lockObject logUtil SPECIAL_BUTTON_SIX SPECIAL_BUTTON_FIVE SPECIAL_BUTTON_FOUR SPECIAL_BUTTON_THREE SPECIAL_BUTTON_TWO SPECIAL_BUTTON_ONE UP LEFT RIGHT DOWN NONE initialized list
 (def BasicTouchInputFactory__sinit 0l)
 (def BasicTouchInputFactory__sv_instance 0l)
 (register BasicTouchInputFactory__sget_instance (Fn [] Long) "BasicTouchInputFactory__sget_instance")
@@ -48,11 +48,18 @@
 (register BasicTouchInputFactory__initFields (Fn [Long] Long) "BasicTouchInputFactory__initFields")
 (defn BasicTouchInputFactory__initFields [this]
   (let-do [jret 0l jx 0l]
-    (ignore (BasicTouchInputFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+    (ignore (BasicTouchInputFactory__uset_lockObject this (SynchObject__new_0)))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
         (set! jx 1l)))
+    (when (Long.= jx 0l)
+      (do
+        (ignore (BasicTouchInputFactory__uset_logUtil this (LogUtil__s_getInstance_0)))
+        (when (not (Long.= jexc 0l))
+          (do
+            (set! jret 0l)
+            (set! jx 1l)))))
     (when (Long.= jx 0l)
       (do
         (ignore (BasicTouchInputFactory__uset_SPECIAL_BUTTON_SIX this (TouchButtonInput__new_2 (ji (Long.- (jgetf_MAX (InputFactory__s_getInstance_0)) 30l)) (jr_str "Button 6"))))
@@ -300,7 +307,7 @@
     jret))
 (register BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping (Fn [Long Long Long] Long) "BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping")
 (defn BasicTouchInputFactory__m_updateAllList_2__pOO__xBasicArrayList_InputToGameKeyMapping [this p_list p_inputToGameKeyMapping]
-  (let-do [l_list 0l l_inputToGameKeyMapping 0l l_index 0l jfirst_N71173 false l_touchButtonInput 0l jret 0l jx 0l]
+  (let-do [l_list 0l l_inputToGameKeyMapping 0l l_index 0l jfirst_N71275 false l_touchButtonInput 0l jret 0l jx 0l]
     (set! l_list p_list)
     (set! l_inputToGameKeyMapping p_inputToGameKeyMapping)
     (ignore (jm_putF_3__hSOS (BasicTouchInputFactory__uget_logUtil this) (jm_toString_0 (jm_appendint_1__hI (jm_append_1__hS (StringMaker__new_0) (jgetf_START (CommonLabels__s_getInstance_0))) (jm_size_0 l_list))) this (jr_str "updateAll")))
@@ -311,12 +318,12 @@
     (when (Long.= jx 0l)
       (do
         (set! l_index (ji (Long.- (jm_size_0 l_list) 1l)))
-        (set! jfirst_N71173 true)
+        (set! jfirst_N71275 true)
         (while (Long.= jx 0l)
           (do
-            (when (not jfirst_N71173)
+            (when (not jfirst_N71275)
               (set! l_index (ji (Long.- l_index 1l))))
-            (set! jfirst_N71173 false)
+            (set! jfirst_N71275 false)
             (when (not (jt (jb (not (Long.< l_index 0l)))))
               (set! jx 2l))
             (when (Long.= jx 0l)

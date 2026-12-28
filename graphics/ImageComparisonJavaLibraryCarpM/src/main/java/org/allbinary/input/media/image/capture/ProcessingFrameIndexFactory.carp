@@ -16,6 +16,19 @@
 ; jpackage org.allbinary.input.media.image.capture
 ; jclass ProcessingFrameIndexFactory extends Object
 (def ProcessingFrameIndexFactory__sinit 0l)
+(def ProcessingFrameIndexFactory__sv_CLASS_LOCK_OBJECT 0l)
+(register ProcessingFrameIndexFactory__sget_CLASS_LOCK_OBJECT (Fn [] Long) "ProcessingFrameIndexFactory__sget_CLASS_LOCK_OBJECT")
+(defn ProcessingFrameIndexFactory__sget_CLASS_LOCK_OBJECT []
+  (do
+    (ignore (ProcessingFrameIndexFactory__clinit))
+    ProcessingFrameIndexFactory__sv_CLASS_LOCK_OBJECT))
+(register ProcessingFrameIndexFactory__sset_CLASS_LOCK_OBJECT (Fn [Long] Long) "ProcessingFrameIndexFactory__sset_CLASS_LOCK_OBJECT")
+(defn ProcessingFrameIndexFactory__sset_CLASS_LOCK_OBJECT [v]
+  (do
+    (ignore (ProcessingFrameIndexFactory__clinit))
+    (when (Long.= jexc 0l)
+      (set! ProcessingFrameIndexFactory__sv_CLASS_LOCK_OBJECT v))
+    v))
 (def ProcessingFrameIndexFactory__sv_currentFrame 0l)
 (register ProcessingFrameIndexFactory__sget_currentFrame (Fn [] Long) "ProcessingFrameIndexFactory__sget_currentFrame")
 (defn ProcessingFrameIndexFactory__sget_currentFrame []
@@ -40,6 +53,7 @@
       (do
         (set! ProcessingFrameIndexFactory__sinit 1l)
         (ignore (Object__clinit))
+        (let [jo1 (SynchObject__new_0)] (when (Long.= jexc 0l) (set! ProcessingFrameIndexFactory__sv_CLASS_LOCK_OBJECT jo1)))
         (set! ProcessingFrameIndexFactory__sv_currentFrame 0l)
         (set! jret 0l)
         (set! jx 1l)))
