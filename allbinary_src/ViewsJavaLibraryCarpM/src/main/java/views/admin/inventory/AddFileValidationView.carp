@@ -308,7 +308,7 @@
     jret))
 (register AddFileValidationView__m_validationInfo_0 (Fn [Long] Long) "AddFileValidationView__m_validationInfo_0")
 (defn AddFileValidationView__m_validationInfo_0 [this]
-  (let-do [l_stringBuffer 0l l_command 0l l_basicItemValidation 0l l_storeFrontInterface 0l l_fullCategory 0l l_categoryFile 0l l_e 0l l_anyType 0l l_fileItem 0l l_fileName 0l l_fileItemFieldName 0l l_size 0l jret 0l jx 0l]
+  (let-do [l_stringBuffer 0l l_command 0l jrv_N79375 0l l_basicItemValidation 0l l_storeFrontInterface 0l l_fullCategory 0l l_categoryFile 0l l_e 0l l_anyType 0l l_fileItem 0l l_fileName 0l l_fileItemFieldName 0l l_size 0l jrv_N80637 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_stringBuffer (StringMaker__new_0))
@@ -322,8 +322,13 @@
         (when (Long.= jx 0l)
           (when (jt (jb (or (jt (jm_isEmpty_1__hS (StringValidationUtil__s_getInstance_0) l_command)) (jt (jb (and (jt (jb (not (Long.= (jm_compareTo_1__hS l_command (AddFileValidationView__sget_ADDPRODUCT)) 0l)))) (jt (jb (not (Long.= (jm_compareTo_1__hS l_command (AddFileValidationView__uget_NEXTSTEP this)) 0l))))))))))
             (do
-              (set! jret (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
-              (set! jx 1l))))
+              (set! jrv_N79375 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret jrv_N79375)
+                  (set! jx 1l))))))
         (when (Long.= jx 0l)
           (do
             (set! l_basicItemValidation (BasicItemValidation__new_1 (AddFileValidationView__uget_itemInterface this)))
@@ -430,7 +435,12 @@
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_toString_0 l_stringBuffer))
+            (set! jrv_N80637 (jm_toString_0 l_stringBuffer))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N80637)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

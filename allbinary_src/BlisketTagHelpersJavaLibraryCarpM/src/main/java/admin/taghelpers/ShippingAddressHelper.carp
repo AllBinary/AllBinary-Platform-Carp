@@ -432,7 +432,7 @@
     jret))
 (register ShippingAddressHelper__m_setToBillingAddress_0 (Fn [Long] Long) "ShippingAddressHelper__m_setToBillingAddress_0")
 (defn ShippingAddressHelper__m_setToBillingAddress_0 [this]
-  (let-do [l_streetAddress 0l l_e 0l l_error 0l jret 0l jx 0l]
+  (let-do [l_streetAddress 0l jrv_N78232 0l l_e 0l l_error 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_streetAddress (jm_getDefault_0 (jm_getInstance_1__hS (BillingAddressesEntityFactory__s_getInstance_0) (jm_getUserName_0 (ShippingAddressHelper__uget_weblisketSession this)))))
@@ -449,7 +449,12 @@
               (set! jx 1l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+            (set! jrv_N78232 (jgetf_EMPTY_STRING (StringUtil__s_getInstance_0)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N78232)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

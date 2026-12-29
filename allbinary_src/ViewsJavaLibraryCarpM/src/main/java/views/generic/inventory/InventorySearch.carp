@@ -199,7 +199,7 @@
     jret))
 (register InventorySearch__m_searchSingleDynamicPage_0 (Fn [Long] Long) "InventorySearch__m_searchSingleDynamicPage_0")
 (defn InventorySearch__m_searchSingleDynamicPage_0 [this]
-  (let-do [l_str 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_str 0l jrv_N77192 0l l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_str (jm_search_0 this))
@@ -207,7 +207,12 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jr_aget l_str (jm_intValue_0 (jm_getStartPageInt_0 (jm_getParams_0 (InventorySearch__uget_searchRequest this))))))
+            (set! jrv_N77192 (jr_aget l_str (jm_intValue_0 (jm_getStartPageInt_0 (jm_getParams_0 (InventorySearch__uget_searchRequest this))))))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N77192)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

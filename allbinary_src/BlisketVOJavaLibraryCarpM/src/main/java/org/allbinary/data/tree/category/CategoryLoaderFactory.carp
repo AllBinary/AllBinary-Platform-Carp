@@ -64,7 +64,7 @@
     jret))
 (register CategoryLoaderFactory__s_getInstance_1__pO (Fn [Long] Long) "CategoryLoaderFactory__s_getInstance_1__pO")
 (defn CategoryLoaderFactory__s_getInstance_1__pO [p_categoryFactoryInterface]
-  (let-do [l_categoryFactoryInterface 0l l_logUtil 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_categoryFactoryInterface 0l l_logUtil 0l jrv_N69050 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (ignore (CategoryLoaderFactory__clinit))
     (set! l_categoryFactoryInterface p_categoryFactoryInterface)
     (set! l_logUtil (LogUtil__s_getInstance_0))
@@ -76,8 +76,13 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! jret (CategoryLoader__new_1 l_categoryFactoryInterface))
-            (set! jx 1l)
+            (set! jrv_N69050 (CategoryLoader__new_1 l_categoryFactoryInterface))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N69050)
+                (set! jx 1l)))
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))))

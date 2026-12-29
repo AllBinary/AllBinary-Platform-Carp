@@ -165,7 +165,7 @@
     0l))
 (register UniqueIdGenerator__m_getNext_0 (Fn [Long] Long) "UniqueIdGenerator__m_getNext_0")
 (defn UniqueIdGenerator__m_getNext_0 [this]
-  (let-do [l_idLong 0l l_newValue 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_idLong 0l l_newValue 0l jrv_N75318 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_idLong (jm_get_1__hS (UniqueIdGenerator__uget_idGeneratorEntity this) (UniqueIdGenerator__uget_name this)))
@@ -183,7 +183,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_toString_0 l_idLong))
+            (set! jrv_N75318 (jm_toString_0 l_idLong))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N75318)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

@@ -213,12 +213,17 @@
     jret))
 (register FileLockUtil__m_getLock_1__pO__xAbFile (Fn [Long Long] Long) "FileLockUtil__m_getLock_1__pO__xAbFile")
 (defn FileLockUtil__m_getLock_1__pO__xAbFile [this p_file]
-  (let-do [l_file 0l l_e 0l jsave_N70394 0l jfx_1 0l jret 0l jx 0l]
+  (let-do [l_file 0l jrv_N70405 0l l_e 0l jsave_N70394 0l jfx_1 0l jret 0l jx 0l]
     (set! l_file p_file)
     (while (Long.= jx 0l)
       (do
-        (set! jret (jm_getLock_1__hU this (AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean l_file 1l)))
-        (set! jx 1l)
+        (set! jrv_N70405 (jm_getLock_1__hU this (AbFileOutputStream__s_createFromAbFileAppend_2__hOZ__xAbFile_boolean l_file 1l)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N70405)
+            (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -242,7 +247,7 @@
     (set! jexc 0l)
     (when (Long.= jexc 0l)
       (set! jexc jsave_N70394))
-    (when (Long.= jx 0l) (set! jx jfx_1))
+    (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -302,7 +307,7 @@
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
         (set! jexc jsave_N70601)))
-    (when (Long.= jx 0l) (set! jx jfx_1))
+    (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -362,7 +367,7 @@
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
         (set! jexc jsave_N70908)))
-    (when (Long.= jx 0l) (set! jx jfx_1))
+    (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

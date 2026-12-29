@@ -146,7 +146,7 @@
     jret))
 (register PCClipWavPlayer__init_1 (Fn [Long Long] Long) "PCClipWavPlayer__init_1")
 (defn PCClipWavPlayer__init_1 [this p_inputStream]
-  (let-do [l_inputStream 0l l_bytes 0l l_buffer 0l l_count 0l l_failure 0l jret 0l jx 0l]
+  (let-do [l_inputStream 0l l_audio 0l l_bytes 0l l_buffer 0l l_count 0l jrsave_N85295 0l jfx_2 0l l_failure 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (ignore (BasicPlayer__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -158,40 +158,59 @@
         (ignore (PCClipWavPlayer__initFields this))
         (while (Long.= jx 0l)
           (do
-            (ignore (PCClipWavPlayer__uset_sourceFormat this (jm_getFormat_0 l_audio)))
+            (set! l_audio (AudioSystem__s_getAudioInputStream_1__hO__xInputStream l_inputStream))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! l_bytes (ByteArrayOutputStream__new_0))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))))
-            (when (Long.= jx 0l)
-              (do
-                (set! l_buffer (jr_newArray 8192l))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))))
-            (when (Long.= jx 0l)
-              (do
-                (set! l_count 0l)
-                (while (and (Long.= jx 0l) (jt (jb (not (Long.= (let [jo1 (jm_read_1__hA__xbyteA l_audio l_buffer)] (do (when (Long.= jexc 0l) (set! l_count jo1)) l_count)) -1l)))) (Long.= jexc 0l))
+                (while (Long.= jx 0l)
                   (do
-                    (ignore (jm_write_3__hAII__xbyteA_int_int l_bytes l_buffer 0l l_count))
+                    (ignore (PCClipWavPlayer__uset_sourceFormat this (jm_getFormat_0 l_audio)))
                     (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_bytes (ByteArrayOutputStream__new_0))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_buffer (jr_newArray 8192l))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! l_count 0l)
+                        (while (and (Long.= jx 0l) (jt (jb (not (Long.= (let [jo1 (jm_read_1__hA__xbyteA l_audio l_buffer)] (do (when (Long.= jexc 0l) (set! l_count jo1)) l_count)) -1l)))) (Long.= jexc 0l))
+                          (do
+                            (ignore (jm_write_3__hAII__xbyteA_int_int l_bytes l_buffer 0l l_count))
+                            (when (not (Long.= jexc 0l))
+                              (set! jx 2l))))
+                        (when (Long.= jx 2l) (set! jx 0l))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (PCClipWavPlayer__uset_samples this (jm_toByteArray_0 l_bytes)))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (PCClipWavPlayer__uset_clip this (jm_open_1__hI this (PCClipWavPlayer__sget_NORMAL_RATE))))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
                       (set! jx 2l))))
-                (when (Long.= jx 2l) (set! jx 0l))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))))
-            (when (Long.= jx 0l)
-              (do
-                (ignore (PCClipWavPlayer__uset_samples this (jm_toByteArray_0 l_bytes)))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))))
-            (when (Long.= jx 0l)
-              (do
-                (ignore (PCClipWavPlayer__uset_clip this (jm_open_1__hI this (PCClipWavPlayer__sget_NORMAL_RATE))))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))))
+                (when (Long.= jx 2l) (set! jx 0l))))
+            (set! jfx_2 jx)
+            (set! jx 0l)
+            (set! jrsave_N85295 jexc)
+            (set! jexc 0l)
+            (when (not (Long.= l_audio 0l))
+              (ignore (jm_close_0 l_audio)))
+            (when (not (Long.= jrsave_N85295 0l))
+              (set! jexc jrsave_N85295))
+            (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_2))
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))
@@ -231,7 +250,7 @@
     jret))
 (register PCClipWavPlayer__m_open_1__pI (Fn [Long Long] Long) "PCClipWavPlayer__m_open_1__pI")
 (defn PCClipWavPlayer__m_open_1__pI [this p_newRate]
-  (let-do [l_newRate 0l l_frequency 0l l_playback 0l l_raw 0l l_output 0l l_opened 0l l_failure 0l jret 0l jx 0l]
+  (let-do [l_newRate 0l l_frequency 0l l_playback 0l l_raw 0l l_output 0l l_opened 0l l_stream 0l jrsave_N86385 0l jfx_1 0l l_failure 0l jret 0l jx 0l]
     (set! l_newRate p_newRate)
     (set! l_frequency (jidiv (ji (Long.* (jm_getSampleRate_0 (PCClipWavPlayer__uget_sourceFormat this)) l_newRate)) (PCClipWavPlayer__sget_NORMAL_RATE)))
     (when (not (Long.= jexc 0l))
@@ -270,31 +289,50 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (ignore (jm_open_1__hO__xAudioInputStream l_opened l_stream))
+            (set! l_stream (if (jt (jb (and (jt (jb (Long.= l_newRate (PCClipWavPlayer__sget_NORMAL_RATE)))) (jt (jb (Long.= l_output (PCClipWavPlayer__uget_sourceFormat this))))))) l_raw (AudioSystem__s_getAudioInputStream_2__hOO__xAudioFormat_AudioInputStream l_output l_raw)))
             (when (not (Long.= jexc 0l))
               (set! jx 2l))
             (when (Long.= jx 0l)
-              (when (jt (Boolean__s_getBoolean_1__hS (jr_str "allbinary.test.mute")))
-                (do
-                  (when (jt (jnot (jm_isControlSupported_1__hU l_opened (jgetf_MUTE (BooleanControl__sget_Type)))))
-                    (do
-                      (ignore (jthrow (IllegalStateException__new_1 (jr_str "The test requires a mute-capable mixer"))))
-                      (when (not (Long.= jexc 0l))
-                        (set! jx 2l))))
-                  (when (Long.= jx 0l)
-                    (do
-                      (ignore (jm_setValue_1__hZ (jm_getControl_1__hU l_opened (jgetf_MUTE (BooleanControl__sget_Type))) 1l))
-                      (when (not (Long.= jexc 0l))
-                        (set! jx 2l)))))))
-            (when (Long.= jx 0l)
               (do
-                (ignore (jm_addLineListener_1__hO l_opened this))
-                (when (not (Long.= jexc 0l))
-                  (set! jx 2l))))
-            (when (Long.= jx 0l)
-              (do
-                (set! jret l_opened)
-                (set! jx 1l)))
+                (while (Long.= jx 0l)
+                  (do
+                    (ignore (jm_open_1__hO__xAudioInputStream l_opened l_stream))
+                    (when (not (Long.= jexc 0l))
+                      (set! jx 2l))
+                    (when (Long.= jx 0l)
+                      (when (jt (Boolean__s_getBoolean_1__hS (jr_str "allbinary.test.mute")))
+                        (do
+                          (when (jt (jnot (jm_isControlSupported_1__hU l_opened (jgetf_MUTE (BooleanControl__sget_Type)))))
+                            (do
+                              (ignore (jthrow (IllegalStateException__new_1 (jr_str "The test requires a mute-capable mixer"))))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l))))
+                          (when (Long.= jx 0l)
+                            (do
+                              (ignore (jm_setValue_1__hZ (jm_getControl_1__hU l_opened (jgetf_MUTE (BooleanControl__sget_Type))) 1l))
+                              (when (not (Long.= jexc 0l))
+                                (set! jx 2l)))))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (ignore (jm_addLineListener_1__hO l_opened this))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))))
+                    (when (Long.= jx 0l)
+                      (do
+                        (set! jret l_opened)
+                        (set! jx 1l)))
+                    (when (Long.= jx 0l)
+                      (set! jx 2l))))
+                (when (Long.= jx 2l) (set! jx 0l))))
+            (set! jfx_1 jx)
+            (set! jx 0l)
+            (set! jrsave_N86385 jexc)
+            (set! jexc 0l)
+            (when (not (Long.= l_stream 0l))
+              (ignore (jm_close_0 l_stream)))
+            (when (not (Long.= jrsave_N86385 0l))
+              (set! jexc jrsave_N86385))
+            (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_1))
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))))

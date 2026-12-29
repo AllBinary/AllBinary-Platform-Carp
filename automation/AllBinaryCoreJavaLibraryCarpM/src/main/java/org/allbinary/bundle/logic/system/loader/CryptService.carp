@@ -103,7 +103,7 @@
     jret))
 (register CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream (Fn [Long Long Long Long] Long) "CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream")
 (defn CryptService__m_getDecryptedInputStream_3__pOSO__xAbeClientInformationInterface_String_InputStream [this p_abeClientInformation p_name p_inputStream]
-  (let-do [l_abeClientInformation 0l l_name 0l l_inputStream 0l l_key 0l l_decrypted 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_abeClientInformation 0l l_name 0l l_inputStream 0l l_key 0l l_decrypted 0l jrv_N70813 0l l_e 0l jret 0l jx 0l]
     (set! l_abeClientInformation p_abeClientInformation)
     (set! l_name p_name)
     (set! l_inputStream p_inputStream)
@@ -119,7 +119,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (ByteArrayInputStream__new_1 l_decrypted))
+            (set! jrv_N70813 (ByteArrayInputStream__new_1 l_decrypted))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N70813)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

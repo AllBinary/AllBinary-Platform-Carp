@@ -64,7 +64,7 @@
     jret))
 (register PaymentFactory__s_getInstance_1__pO (Fn [Long] Long) "PaymentFactory__s_getInstance_1__pO")
 (defn PaymentFactory__s_getInstance_1__pO [p_request]
-  (let-do [l_request 0l l_logUtil 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_request 0l l_logUtil 0l jrv_N69053 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (ignore (PaymentFactory__clinit))
     (set! l_request p_request)
     (set! l_logUtil (LogUtil__s_getInstance_0))
@@ -76,8 +76,13 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! jret (Payment__new_1 l_request))
-            (set! jx 1l)
+            (set! jrv_N69053 (Payment__new_1 l_request))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N69053)
+                (set! jx 1l)))
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))))

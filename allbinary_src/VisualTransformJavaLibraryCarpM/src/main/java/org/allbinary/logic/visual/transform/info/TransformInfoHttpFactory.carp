@@ -64,7 +64,7 @@
     jret))
 (register TransformInfoHttpFactory__s_getInstance_2__pOO (Fn [Long Long] Long) "TransformInfoHttpFactory__s_getInstance_2__pOO")
 (defn TransformInfoHttpFactory__s_getInstance_2__pOO [p_propertiesHashMap p_pageContext]
-  (let-do [l_propertiesHashMap 0l l_pageContext 0l l_logUtil 0l l_weblisketSession 0l l_storeFrontInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_propertiesHashMap 0l l_pageContext 0l l_logUtil 0l l_weblisketSession 0l l_storeFrontInterface 0l jrv_N72053 0l jrv_N71862 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (ignore (TransformInfoHttpFactory__clinit))
     (set! l_propertiesHashMap p_propertiesHashMap)
     (set! l_pageContext p_pageContext)
@@ -89,15 +89,25 @@
                   (when (Long.= jx 0l)
                     (if (jt (jb (not (Long.= l_storeFrontInterface 0l))))
                       (do
-                        (set! jret (TransformInfoHttpStore__new_3 l_storeFrontInterface l_propertiesHashMap l_pageContext))
-                        (set! jx 1l))
+                        (set! jrv_N72053 (TransformInfoHttpStore__new_3 l_storeFrontInterface l_propertiesHashMap l_pageContext))
+                        (when (not (Long.= jexc 0l))
+                          (set! jx 2l))
+                        (when (Long.= jx 0l)
+                          (do
+                            (set! jret jrv_N72053)
+                            (set! jx 1l))))
                       (do
                         (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "No StoreFront with: ") (jm_getStoreName_0 l_weblisketSession)))))
                         (when (not (Long.= jexc 0l))
                           (set! jx 2l))))))
                 (do
-                  (set! jret (TransformInfoHttpContext__new_2 l_propertiesHashMap l_pageContext))
-                  (set! jx 1l))))
+                  (set! jrv_N71862 (TransformInfoHttpContext__new_2 l_propertiesHashMap l_pageContext))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! jret jrv_N71862)
+                      (set! jx 1l))))))
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))))

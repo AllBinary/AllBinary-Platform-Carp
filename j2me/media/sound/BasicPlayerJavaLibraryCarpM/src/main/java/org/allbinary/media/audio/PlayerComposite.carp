@@ -275,12 +275,17 @@
     jret))
 (register PlayerComposite__m_setMediaTime_1__pL (Fn [Long Long] Long) "PlayerComposite__m_setMediaTime_1__pL")
 (defn PlayerComposite__m_setMediaTime_1__pL [this p_now]
-  (let-do [l_now 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_now 0l jrv_N81241 0l l_e 0l jret 0l jx 0l]
     (set! l_now p_now)
     (while (Long.= jx 0l)
       (do
-        (set! jret (jm_setMediaTime_1__hL (PlayerComposite__uget_player this) l_now))
-        (set! jx 1l)
+        (set! jrv_N81241 (jm_setMediaTime_1__hL (PlayerComposite__uget_player this) l_now))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N81241)
+            (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))

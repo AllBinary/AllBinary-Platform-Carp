@@ -75,7 +75,7 @@
     jret))
 (register OrderHistoryFactory__s_getInstance_1__pS (Fn [Long] Long) "OrderHistoryFactory__s_getInstance_1__pS")
 (defn OrderHistoryFactory__s_getInstance_1__pS [p_id]
-  (let-do [l_id 0l l_logUtil 0l l_orderHistoryEntityInterface 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_id 0l l_logUtil 0l l_orderHistoryEntityInterface 0l jrv_N74412 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (ignore (OrderHistoryFactory__clinit))
     (set! l_id p_id)
     (set! l_logUtil (LogUtil__s_getInstance_0))
@@ -92,7 +92,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! jret (jm_getOrder_1__hS l_orderHistoryEntityInterface l_id))
+                (set! jrv_N74412 (jm_getOrder_1__hS l_orderHistoryEntityInterface l_id))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N74412)
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (set! jx 2l))))

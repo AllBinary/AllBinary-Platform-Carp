@@ -64,7 +64,7 @@
     jret))
 (register StoreFrontFactory__s_getInstance_1__pS (Fn [Long] Long) "StoreFrontFactory__s_getInstance_1__pS")
 (defn StoreFrontFactory__s_getInstance_1__pS [p_storeName]
-  (let-do [l_storeName 0l l_logUtil 0l l_storeFronts 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_storeName 0l l_logUtil 0l l_storeFronts 0l jrv_N73879 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (ignore (StoreFrontFactory__clinit))
     (set! l_storeName p_storeName)
     (set! l_logUtil (LogUtil__s_getInstance_0))
@@ -81,7 +81,12 @@
               (set! jx 2l))
             (when (Long.= jx 0l)
               (do
-                (set! jret (jm_getStoreFrontInterface_1__hS l_storeFronts l_storeName))
+                (set! jrv_N73879 (jm_getStoreFrontInterface_1__hS l_storeFronts l_storeName))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N73879)
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (set! jx 2l))))

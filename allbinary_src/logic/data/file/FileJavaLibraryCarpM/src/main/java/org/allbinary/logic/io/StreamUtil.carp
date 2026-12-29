@@ -135,7 +135,7 @@
     jret))
 (register StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA (Fn [Long Long Long Long] Long) "StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA")
 (defn StreamUtil__m_getByteArray_3__pOOA__xInputStream_ByteArrayOutputStream_byteA [this p_inputStream p_outputStream2 p_byteArray]
-  (let-do [l_inputStream 0l l_outputStream2 0l l_byteArray 0l l_outputStream 0l l_e 0l jsave_N69233 0l jfx_1 0l jret 0l jx 0l]
+  (let-do [l_inputStream 0l l_outputStream2 0l l_byteArray 0l l_outputStream 0l jrv_N69316 0l l_e 0l jsave_N69233 0l jfx_1 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_outputStream2 p_outputStream2)
     (set! l_byteArray p_byteArray)
@@ -147,7 +147,12 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_toByteArray_0 l_outputStream))
+            (set! jrv_N69316 (jm_toByteArray_0 l_outputStream))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N69316)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -174,7 +179,7 @@
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
         (set! jexc jsave_N69233)))
-    (when (Long.= jx 0l) (set! jx jfx_1))
+    (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

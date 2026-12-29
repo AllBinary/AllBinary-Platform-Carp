@@ -449,7 +449,7 @@
     jret))
 (register StreetAddressesEntity__m_get_1__pO__xInteger (Fn [Long Long] Long) "StreetAddressesEntity__m_get_1__pO__xInteger")
 (defn StreetAddressesEntity__m_get_1__pO__xInteger [this p_index]
-  (let-do [l_index 0l l_keyAndValue 0l l_addressHashMap 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_index 0l l_keyAndValue 0l l_addressHashMap 0l jrv_N79027 0l l_e 0l jret 0l jx 0l]
     (set! l_index p_index)
     (while (Long.= jx 0l)
       (do
@@ -474,8 +474,13 @@
         (when (Long.= jx 0l)
           (if (jt (jb (not (Long.= l_addressHashMap 0l))))
             (do
-              (set! jret (StreetAddress__new_1 l_addressHashMap))
-              (set! jx 1l))
+              (set! jrv_N79027 (StreetAddress__new_1 l_addressHashMap))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret jrv_N79027)
+                  (set! jx 1l))))
             (do
               (set! jret 0l)
               (set! jx 1l))))

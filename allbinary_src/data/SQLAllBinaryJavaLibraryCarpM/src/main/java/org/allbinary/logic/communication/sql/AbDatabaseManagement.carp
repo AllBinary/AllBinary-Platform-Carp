@@ -231,7 +231,7 @@
     jret))
 (register AbDatabaseManagement__m_getHostName_0 (Fn [Long] Long) "AbDatabaseManagement__m_getHostName_0")
 (defn AbDatabaseManagement__m_getHostName_0 [this]
-  (let-do [l_addr 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_addr 0l jrv_N71456 0l l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (set! l_addr (InetAddress__s_getLocalHost_0))
@@ -239,7 +239,12 @@
           (set! jx 2l))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_getHostName_0 l_addr))
+            (set! jrv_N71456 (jm_getHostName_0 l_addr))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N71456)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

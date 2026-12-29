@@ -137,7 +137,7 @@
     jret))
 (register ScrollSelectionForm__s_createForm_6__pSAOIOO (Fn [Long Long Long Long Long Long] Long) "ScrollSelectionForm__s_createForm_6__pSAOIOO")
 (defn ScrollSelectionForm__s_createForm_6__pSAOIOO [p_title p_items p_formPaintableFactory p_border p_backgroundBasicColor p_foregroundBasicColor]
-  (let-do [l_title 0l l_items 0l l_formPaintableFactory 0l l_border 0l l_backgroundBasicColor 0l l_foregroundBasicColor 0l l_commonStrings 0l l_logUtil 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_title 0l l_items 0l l_formPaintableFactory 0l l_border 0l l_backgroundBasicColor 0l l_foregroundBasicColor 0l jrv_N80858 0l l_commonStrings 0l l_logUtil 0l jrv_N80827 0l l_e 0l jret 0l jx 0l]
     (ignore (ScrollSelectionForm__clinit))
     (set! l_title p_title)
     (set! l_items p_items)
@@ -149,8 +149,13 @@
       (do
         (if (jt (jb (Long.= l_formPaintableFactory (ItemPaintableFactory__s_getInstance_0))))
           (do
-            (set! jret (ScrollSelectionForm__new_7 l_title l_items l_formPaintableFactory l_border -3l l_backgroundBasicColor l_foregroundBasicColor))
-            (set! jx 1l))
+            (set! jrv_N80858 (ScrollSelectionForm__new_7 l_title l_items l_formPaintableFactory l_border -3l l_backgroundBasicColor l_foregroundBasicColor))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N80858)
+                (set! jx 1l))))
           (do
             (set! l_commonStrings (CommonStrings__s_getInstance_0))
             (when (not (Long.= jexc 0l))
@@ -167,7 +172,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! jret (PaintableForm__s_getNullPaintableForm_0))
+                (set! jrv_N80827 (PaintableForm__s_getNullPaintableForm_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N80827)
                 (set! jx 1l)))))
         (when (Long.= jx 0l)
           (set! jx 2l))))

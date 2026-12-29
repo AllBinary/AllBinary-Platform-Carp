@@ -215,7 +215,7 @@
     jret))
 (register GitProcessHelper__m_isTracked_1__pO__xAbFile (Fn [Long Long] Long) "GitProcessHelper__m_isTracked_1__pO__xAbFile")
 (defn GitProcessHelper__m_isTracked_1__pO__xAbFile [this p_file]
-  (let-do [l_file 0l l_nativeFile 0l l_parentFile 0l l_process 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_file 0l l_nativeFile 0l l_parentFile 0l l_process 0l jrv_N79269 0l l_e 0l jret 0l jx 0l]
     (set! l_file p_file)
     (while (Long.= jx 0l)
       (do
@@ -239,7 +239,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jb (Long.= (jm_waitFor_0 l_process) 0l)))
+            (set! jrv_N79269 (jb (Long.= (jm_waitFor_0 l_process) 0l)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N79269)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

@@ -175,7 +175,7 @@
     jret))
 (register AbFileSystem__m_readAsString_2__pSA__xString_byteA (Fn [Long Long Long] Long) "AbFileSystem__m_readAsString_2__pSA__xString_byteA")
 (defn AbFileSystem__m_readAsString_2__pSA__xString_byteA [this p_fileName p_bytes]
-  (let-do [l_fileName 0l l_bytes 0l l_closeable 0l l_idFile 0l l_size 0l l_e 0l jsave_N70595 0l jfx_1 0l jret 0l jx 0l]
+  (let-do [l_fileName 0l l_bytes 0l l_closeable 0l l_idFile 0l l_size 0l jrv_N70800 0l l_e 0l jsave_N70595 0l jfx_1 0l jret 0l jx 0l]
     (set! l_fileName p_fileName)
     (set! l_bytes p_bytes)
     (set! l_closeable (jgetf_NULL_OBJECT (NullUtil__s_getInstance_0)))
@@ -199,8 +199,13 @@
             (when (Long.= jx 0l)
               (when (jt (jb (Long.> l_size 0l)))
                 (do
-                  (set! jret (jr_newString3 l_bytes 0l l_size))
-                  (set! jx 1l))))
+                  (set! jrv_N70800 (jr_newString3 l_bytes 0l l_size))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! jret jrv_N70800)
+                      (set! jx 1l))))))
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))))
@@ -226,7 +231,7 @@
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
         (set! jexc jsave_N70595)))
-    (when (Long.= jx 0l) (set! jx jfx_1))
+    (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_1))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

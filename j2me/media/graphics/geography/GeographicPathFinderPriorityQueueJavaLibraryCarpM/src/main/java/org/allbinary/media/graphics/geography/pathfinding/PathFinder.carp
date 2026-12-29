@@ -200,14 +200,19 @@
     jret))
 (register PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int (Fn [Long Long Long Long] Long) "PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int")
 (defn PathFinder__m_searchTotalPath_3__pOOI__xBasicArrayList_BasicArrayList_int [this p_startPathFindingNodeList p_endPathFindingNodeList p_totalPaths]
-  (let-do [l_startPathFindingNodeList 0l l_endPathFindingNodeList 0l l_totalPaths 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_startPathFindingNodeList 0l l_endPathFindingNodeList 0l l_totalPaths 0l jrv_N72695 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (set! l_startPathFindingNodeList p_startPathFindingNodeList)
     (set! l_endPathFindingNodeList p_endPathFindingNodeList)
     (set! l_totalPaths p_totalPaths)
     (while (Long.= jx 0l)
       (do
-        (set! jret (jm_search_2__hOO__xPathFindingNode_PathFindingNode this (jm_get_1__hI l_startPathFindingNodeList 0l) (jm_get_1__hI l_endPathFindingNodeList 0l)))
-        (set! jx 1l)
+        (set! jrv_N72695 (jm_search_2__hOO__xPathFindingNode_PathFindingNode this (jm_get_1__hI l_startPathFindingNodeList 0l) (jm_get_1__hI l_endPathFindingNodeList 0l)))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N72695)
+            (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))

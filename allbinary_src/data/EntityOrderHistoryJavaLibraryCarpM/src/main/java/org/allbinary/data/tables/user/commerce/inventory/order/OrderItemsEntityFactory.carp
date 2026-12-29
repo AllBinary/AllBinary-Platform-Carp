@@ -64,7 +64,7 @@
     jret))
 (register OrderItemsEntityFactory__s_getInstance_0 (Fn [] Long) "OrderItemsEntityFactory__s_getInstance_0")
 (defn OrderItemsEntityFactory__s_getInstance_0 []
-  (let-do [l_logUtil 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_logUtil 0l jrv_N72541 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (ignore (OrderItemsEntityFactory__clinit))
     (set! l_logUtil (LogUtil__s_getInstance_0))
     (when (not (Long.= jexc 0l))
@@ -75,8 +75,13 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! jret (OrderItemsEntity__new_0))
-            (set! jx 1l)
+            (set! jrv_N72541 (OrderItemsEntity__new_0))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N72541)
+                (set! jx 1l)))
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))))

@@ -314,7 +314,7 @@
     jret))
 (register AllBinaryMediaManager__s_createPlayer_1__pS (Fn [Long] Long) "AllBinaryMediaManager__s_createPlayer_1__pS")
 (defn AllBinaryMediaManager__s_createPlayer_1__pS [p_resource]
-  (let-do [l_resource 0l l_logUtil 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_resource 0l l_logUtil 0l jrv_N77538 0l l_e 0l jret 0l jx 0l]
     (ignore (AllBinaryMediaManager__clinit))
     (set! l_resource p_resource)
     (ignore (AllBinaryMediaManager__sset_mostUsedTotal (ji (Long.+ (AllBinaryMediaManager__sget_mostUsedTotal) 1l))))
@@ -328,8 +328,13 @@
         (do
           (while (Long.= jx 0l)
             (do
-              (set! jret (AndroidMediaPlayerWrapper__new_1 l_resource))
-              (set! jx 1l)
+              (set! jrv_N77538 (AndroidMediaPlayerWrapper__new_1 l_resource))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret jrv_N77538)
+                  (set! jx 1l)))
               (when (Long.= jx 0l)
                 (set! jx 2l))))
           (when (Long.= jx 2l) (set! jx 0l))

@@ -86,7 +86,7 @@
     jret))
 (register StoreUriResolver__m_resolve_2__pSS (Fn [Long Long Long] Long) "StoreUriResolver__m_resolve_2__pSS")
 (defn StoreUriResolver__m_resolve_2__pSS [this p_href p_base]
-  (let-do [l_href 0l l_base 0l l_stringBuffer 0l l_transformInfoHttpStoreInterface 0l l_fileAbPath 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_href 0l l_base 0l l_stringBuffer 0l l_transformInfoHttpStoreInterface 0l l_fileAbPath 0l jrv_N71686 0l l_e 0l jret 0l jx 0l]
     (set! l_href p_href)
     (set! l_base p_base)
     (while (Long.= jx 0l)
@@ -173,7 +173,12 @@
                     (set! jx 2l)))))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (StreamSource__new_1 (jm_getInputStream_1__hO__xAbPath (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0))) l_fileAbPath)))
+            (set! jrv_N71686 (StreamSource__new_1 (jm_getInputStream_1__hO__xAbPath (CryptFileReader__new_2 (jgetf_UNCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0)) (jgetf_ENCRYPTED_EXTENSION (TransformInfoTemplateData__s_getInstance_0))) l_fileAbPath)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N71686)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -209,11 +214,16 @@
     jret))
 (register StoreUriResolver__m_toString_0 (Fn [Long] Long) "StoreUriResolver__m_toString_0")
 (defn StoreUriResolver__m_toString_0 [this]
-  (let-do [l_e 0l jret 0l jx 0l]
+  (let-do [jrv_N71974 0l l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
-        (set! jret (jr_concat (jr_concat (URLGLOBALS__s_getMainPath_0) (jgetf_XSLPATH (FREEBLISKET_PATH_GLOBALS__s_getInstance_0))) (jr_str "{Store Name if Any}/{import url}")))
-        (set! jx 1l)
+        (set! jrv_N71974 (jr_concat (jr_concat (URLGLOBALS__s_getMainPath_0) (jgetf_XSLPATH (FREEBLISKET_PATH_GLOBALS__s_getInstance_0))) (jr_str "{Store Name if Any}/{import url}")))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N71974)
+            (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))

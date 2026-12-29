@@ -123,13 +123,18 @@
     jret))
 (register FileWrapperUtil__s_wrapFile_1__pO (Fn [Long] Long) "FileWrapperUtil__s_wrapFile_1__pO")
 (defn FileWrapperUtil__s_wrapFile_1__pO [p_file]
-  (let-do [l_file 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_file 0l jrv_N67678 0l l_e 0l jret 0l jx 0l]
     (ignore (FileWrapperUtil__clinit))
     (set! l_file p_file)
     (while (Long.= jx 0l)
       (do
-        (set! jret (AbFile__new_1 l_file))
-        (set! jx 1l)
+        (set! jrv_N67678 (AbFile__new_1 l_file))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N67678)
+            (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))

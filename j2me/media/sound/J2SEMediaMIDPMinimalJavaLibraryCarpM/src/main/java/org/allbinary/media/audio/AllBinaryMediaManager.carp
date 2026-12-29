@@ -206,7 +206,7 @@
     jret))
 (register AllBinaryMediaManager__s_createPlayer_1__pS (Fn [Long] Long) "AllBinaryMediaManager__s_createPlayer_1__pS")
 (defn AllBinaryMediaManager__s_createPlayer_1__pS [p_resource]
-  (let-do [l_resource 0l l_inputStream 0l l_bufferedInputStream 0l l_e 0l l_logUtil 0l l_commonString 0l jret 0l jx 0l]
+  (let-do [l_resource 0l l_inputStream 0l l_bufferedInputStream 0l jrv_N88756 0l l_e 0l l_logUtil 0l l_commonString 0l jret 0l jx 0l]
     (ignore (AllBinaryMediaManager__clinit))
     (set! l_resource p_resource)
     (if (jt (jb (and (jt (jb (and (jt (jb (not (Long.= l_resource 0l)))) (jt (jb (not (Long.= (Manager__sget_TONE_DEVICE_LOCATOR) 0l))))))) (jt (jm_startsWith_1__hS l_resource (Manager__sget_TONE_DEVICE_LOCATOR))))))
@@ -227,7 +227,12 @@
                     (set! jx 2l))))
               (when (Long.= jx 0l)
                 (do
-                  (set! jret (PCClipWavPlayer__new_1 l_bufferedInputStream))
+                  (set! jrv_N88756 (PCClipWavPlayer__new_1 l_bufferedInputStream))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret jrv_N88756)
                   (set! jx 1l)))
               (when (Long.= jx 0l)
                 (set! jx 2l))))

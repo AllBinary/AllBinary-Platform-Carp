@@ -100,7 +100,7 @@
     jret))
 (register AbCryptUtil__m_decrypt_2__pOS__xInputStream_String (Fn [Long Long Long] Long) "AbCryptUtil__m_decrypt_2__pOS__xInputStream_String")
 (defn AbCryptUtil__m_decrypt_2__pOS__xInputStream_String [this p_inputStream p_key]
-  (let-do [l_inputStream 0l l_key 0l l_outputStream 0l l_abCrypt 0l jsave_N68465 0l jfx_2 0l jret 0l jx 0l]
+  (let-do [l_inputStream 0l l_key 0l l_outputStream 0l l_abCrypt 0l jrv_N68742 0l jsave_N68465 0l jfx_2 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (set! l_key p_key)
     (set! l_outputStream 0l)
@@ -121,7 +121,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_decrypt_1__hA l_abCrypt (jm_toByteArray_0 l_outputStream)))
+            (set! jrv_N68742 (jm_decrypt_1__hA l_abCrypt (jm_toByteArray_0 l_outputStream)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N68742)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -145,7 +150,7 @@
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
         (set! jexc jsave_N68465)))
-    (when (Long.= jx 0l) (set! jx jfx_2))
+    (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_2))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

@@ -168,7 +168,7 @@
     jret))
 (register UniqueIdGenerator__m_getNext_0 (Fn [Long] Long) "UniqueIdGenerator__m_getNext_0")
 (defn UniqueIdGenerator__m_getNext_0 [this]
-  (let-do [l_idData 0l l_idOutData 0l l_idFile 0l l_idOutFile 0l l_idLong 0l l_e 0l l_commonStrings 0l jsave_N73523 0l jfx_3 0l jret 0l jx 0l]
+  (let-do [l_idData 0l l_idOutData 0l l_idFile 0l l_idOutFile 0l l_idLong 0l jrv_N73963 0l l_e 0l l_commonStrings 0l jsave_N73523 0l jfx_3 0l jret 0l jx 0l]
     (set! l_idData 0l)
     (set! l_idOutData 0l)
     (while (Long.= jx 0l)
@@ -208,7 +208,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_toString_0 l_idLong))
+            (set! jrv_N73963 (jm_toString_0 l_idLong))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N73963)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -255,7 +260,7 @@
     (when (Long.= jx 0l)
       (when (Long.= jexc 0l)
         (set! jexc jsave_N73523)))
-    (when (Long.= jx 0l) (set! jx jfx_3))
+    (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_3))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do

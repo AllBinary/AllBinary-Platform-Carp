@@ -128,7 +128,7 @@
     jret))
 (register JavaHelpUtil__m_getHelpSet_1__pS (Fn [Long Long] Long) "JavaHelpUtil__m_getHelpSet_1__pS")
 (defn JavaHelpUtil__m_getHelpSet_1__pS [this p_filePath]
-  (let-do [l_filePath 0l l_helpSetURI 0l l_helpSetURL 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_filePath 0l l_helpSetURI 0l l_helpSetURL 0l jrv_N69144 0l l_e 0l jret 0l jx 0l]
     (set! l_filePath p_filePath)
     (while (Long.= jx 0l)
       (do
@@ -142,7 +142,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jm_getHelpSet_1__hO__xURL this l_helpSetURL))
+            (set! jrv_N69144 (jm_getHelpSet_1__hO__xURL this l_helpSetURL))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N69144)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -173,12 +178,17 @@
     jret))
 (register JavaHelpUtil__m_getHelpSet_1__pO__xURL (Fn [Long Long] Long) "JavaHelpUtil__m_getHelpSet_1__pO__xURL")
 (defn JavaHelpUtil__m_getHelpSet_1__pO__xURL [this p_url]
-  (let-do [l_url 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_url 0l jrv_N69334 0l l_e 0l jret 0l jx 0l]
     (set! l_url p_url)
     (while (Long.= jx 0l)
       (do
-        (set! jret (HelpSet__new_2 0l l_url))
-        (set! jx 1l)
+        (set! jrv_N69334 (HelpSet__new_2 0l l_url))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N69334)
+            (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))

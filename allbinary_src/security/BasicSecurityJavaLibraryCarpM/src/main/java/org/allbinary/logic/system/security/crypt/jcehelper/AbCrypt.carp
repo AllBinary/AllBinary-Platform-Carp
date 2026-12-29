@@ -167,12 +167,17 @@
     jret))
 (register AbCrypt__m_encrypt_1__pA__xbyteA (Fn [Long Long] Long) "AbCrypt__m_encrypt_1__pA__xbyteA")
 (defn AbCrypt__m_encrypt_1__pA__xbyteA [this p_array]
-  (let-do [l_array 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_array 0l jrv_N68212 0l l_e 0l jret 0l jx 0l]
     (set! l_array p_array)
     (while (Long.= jx 0l)
       (do
-        (set! jret (jm_encrypt_1__hA__xbyteA (AbCrypt__uget_secretComposite this) l_array))
-        (set! jx 1l)
+        (set! jrv_N68212 (jm_encrypt_1__hA__xbyteA (AbCrypt__uget_secretComposite this) l_array))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N68212)
+            (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))
@@ -202,12 +207,17 @@
     jret))
 (register AbCrypt__m_decrypt_1__pA__xbyteA (Fn [Long Long] Long) "AbCrypt__m_decrypt_1__pA__xbyteA")
 (defn AbCrypt__m_decrypt_1__pA__xbyteA [this p_array]
-  (let-do [l_array 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_array 0l jrv_N68436 0l l_e 0l jret 0l jx 0l]
     (set! l_array p_array)
     (while (Long.= jx 0l)
       (do
-        (set! jret (jm_decrypt_1__hA__xbyteA (AbCrypt__uget_secretComposite this) l_array))
-        (set! jx 1l)
+        (set! jrv_N68436 (jm_decrypt_1__hA__xbyteA (AbCrypt__uget_secretComposite this) l_array))
+        (when (not (Long.= jexc 0l))
+          (set! jx 2l))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N68436)
+            (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
     (when (Long.= jx 2l) (set! jx 0l))

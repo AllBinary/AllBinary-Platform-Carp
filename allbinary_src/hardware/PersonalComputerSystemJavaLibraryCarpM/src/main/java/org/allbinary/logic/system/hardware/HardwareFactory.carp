@@ -89,7 +89,7 @@
     jret))
 (register HardwareFactory__s_getInstance_1__pO (Fn [Long] Long) "HardwareFactory__s_getInstance_1__pO")
 (defn HardwareFactory__s_getInstance_1__pO [p_os]
-  (let-do [l_os 0l l_operatingSystems 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_os 0l l_operatingSystems 0l jrv_N68407 0l jrv_N68371 0l l_e 0l jret 0l jx 0l]
     (ignore (HardwareFactory__clinit))
     (set! l_os p_os)
     (while (Long.= jx 0l)
@@ -100,12 +100,22 @@
         (when (Long.= jx 0l)
           (if (jt (jb (Long.= (jm_compareTo_1__hS (jm_getName_0 l_os) (jgetf_LINUX l_operatingSystems)) 0l)))
             (do
-              (set! jret (LinuxHardware__new_0))
-              (set! jx 1l))
+              (set! jrv_N68407 (LinuxHardware__new_0))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret jrv_N68407)
+                  (set! jx 1l))))
             (when (jt (jb (not (Long.< (jm_indexOf_1__hS (jm_getName_0 l_os) (jgetf_WINDOWS l_operatingSystems)) 0l))))
               (do
-                (set! jret (WindowsHardware__new_0))
-                (set! jx 1l)))))
+                (set! jrv_N68371 (WindowsHardware__new_0))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! jret jrv_N68371)
+                    (set! jx 1l)))))))
         (when (Long.= jx 0l)
           (do
             (ignore (jthrow (Exception__new_1 (jr_concat (jr_str "No Hardware Imp for: ") (jm_getName_0 l_os)))))

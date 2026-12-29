@@ -439,7 +439,7 @@
     jret))
 (register FileLog__s_put_4__pSOSO (Fn [Long Long Long Long] Long) "FileLog__s_put_4__pSOSO")
 (defn FileLog__s_put_4__pSOSO [p_specialMessage p_anyType p_functionName p_exception]
-  (let-do [l_specialMessage 0l l_anyType 0l l_functionName 0l l_exception 0l l_length 0l l_className 0l l_message 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_specialMessage 0l l_anyType 0l l_functionName 0l l_exception 0l jrv_N70345 0l l_length 0l jrv_N70505 0l l_className 0l l_message 0l jrv_N71044 0l l_e 0l jret 0l jx 0l]
     (ignore (FileLog__clinit))
     (set! l_specialMessage p_specialMessage)
     (set! l_anyType p_anyType)
@@ -455,8 +455,13 @@
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= (FileLog__s_createLogFile_0) 0l)))
                 (do
-                  (set! jret (jr_newString1 (jr_str "Log File Creation Error")))
-                  (set! jx 1l))))))
+                  (set! jrv_N70345 (jr_newString1 (jr_str "Log File Creation Error")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! jret jrv_N70345)
+                      (set! jx 1l))))))))
         (when (Long.= jx 0l)
           (do
             (set! l_length (jm_length_0 (FileLog__sget_logFile)))
@@ -466,8 +471,13 @@
           (when (jt (jb (Long.> l_length (FileLog__sget_logLength))))
             (when (jt (jb (or (jt (jnot (FileLog__s_createLogFileBackup_0))) (jt (jb (Long.= (FileLog__s_createLogFile_0) 0l))))))
               (do
-                (set! jret (jr_newString1 (jr_str "Couldn't Create a Backup file")))
-                (set! jx 1l)))))
+                (set! jrv_N70505 (jr_newString1 (jr_str "Couldn't Create a Backup file")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! jret jrv_N70505)
+                    (set! jx 1l)))))))
         (when (Long.= jx 0l)
           (do
             (set! l_className (jr_newString1 (jgetf_NULL_STRING (FileLog__uget_stringUtil 0l))))
@@ -513,7 +523,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jr_newString1 (jr_concat (FileLog__sget_ORG_ALLBINARY) l_message)))
+            (set! jrv_N71044 (jr_newString1 (jr_concat (FileLog__sget_ORG_ALLBINARY) l_message)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N71044)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))
@@ -551,7 +566,7 @@
     jret))
 (register FileLog__s_put_4__pSSSO (Fn [Long Long Long Long] Long) "FileLog__s_put_4__pSSSO")
 (defn FileLog__s_put_4__pSSSO [p_specialMessage p_className p_functionName p_exception]
-  (let-do [l_specialMessage 0l l_className 0l l_functionName 0l l_exception 0l l_length 0l l_message 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_specialMessage 0l l_className 0l l_functionName 0l l_exception 0l jrv_N71566 0l l_length 0l jrv_N71726 0l l_message 0l jrv_N72115 0l l_e 0l jret 0l jx 0l]
     (ignore (FileLog__clinit))
     (set! l_specialMessage p_specialMessage)
     (set! l_className p_className)
@@ -567,8 +582,13 @@
             (when (Long.= jx 0l)
               (when (jt (jb (Long.= (FileLog__s_createLogFile_0) 0l)))
                 (do
-                  (set! jret (jr_newString1 (jr_str "Log File Creation Error")))
-                  (set! jx 1l))))))
+                  (set! jrv_N71566 (jr_newString1 (jr_str "Log File Creation Error")))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! jret jrv_N71566)
+                      (set! jx 1l))))))))
         (when (Long.= jx 0l)
           (do
             (set! l_length (jm_length_0 (FileLog__sget_logFile)))
@@ -578,8 +598,13 @@
           (when (jt (jb (Long.> l_length (FileLog__sget_logLength))))
             (when (jt (jb (or (jt (jnot (FileLog__s_createLogFileBackup_0))) (jt (jb (Long.= (FileLog__s_createLogFile_0) 0l))))))
               (do
-                (set! jret (jr_newString1 (jr_str "Couldn't Create a Backup file")))
-                (set! jx 1l)))))
+                (set! jrv_N71726 (jr_newString1 (jr_str "Couldn't Create a Backup file")))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))
+                (when (Long.= jx 0l)
+                  (do
+                    (set! jret jrv_N71726)
+                    (set! jx 1l)))))))
         (when (Long.= jx 0l)
           (when (jt (jb (Long.= l_functionName 0l)))
             (do
@@ -614,7 +639,12 @@
               (set! jx 2l))))
         (when (Long.= jx 0l)
           (do
-            (set! jret (jr_newString1 (jr_concat (FileLog__sget_ORG_ALLBINARY) l_message)))
+            (set! jrv_N72115 (jr_newString1 (jr_concat (FileLog__sget_ORG_ALLBINARY) l_message)))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))))
+        (when (Long.= jx 0l)
+          (do
+            (set! jret jrv_N72115)
             (set! jx 1l)))
         (when (Long.= jx 0l)
           (set! jx 2l))))

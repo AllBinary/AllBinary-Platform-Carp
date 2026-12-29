@@ -64,7 +64,7 @@
     jret))
 (register InventoryViewFactory__s_getInstance_1__pO (Fn [Long] Long) "InventoryViewFactory__s_getInstance_1__pO")
 (defn InventoryViewFactory__s_getInstance_1__pO [p_searchRequest]
-  (let-do [l_searchRequest 0l l_logUtil 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
+  (let-do [l_searchRequest 0l l_logUtil 0l jrv_N69742 0l l_e 0l l_commonStrings 0l jret 0l jx 0l]
     (ignore (InventoryViewFactory__clinit))
     (set! l_searchRequest p_searchRequest)
     (set! l_logUtil (LogUtil__s_getInstance_0))
@@ -76,8 +76,13 @@
       (do
         (while (Long.= jx 0l)
           (do
-            (set! jret (InventorySearch__new_1 l_searchRequest))
-            (set! jx 1l)
+            (set! jrv_N69742 (InventorySearch__new_1 l_searchRequest))
+            (when (not (Long.= jexc 0l))
+              (set! jx 2l))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N69742)
+                (set! jx 1l)))
             (when (Long.= jx 0l)
               (set! jx 2l))))
         (when (Long.= jx 2l) (set! jx 0l))))

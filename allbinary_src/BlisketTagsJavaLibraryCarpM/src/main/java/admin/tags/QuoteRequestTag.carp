@@ -161,7 +161,7 @@
     jret))
 (register QuoteRequestTag__m_doStartTag_0 (Fn [Long] Long) "QuoteRequestTag__m_doStartTag_0")
 (defn QuoteRequestTag__m_doStartTag_0 [this]
-  (let-do [l_e 0l jret 0l jx 0l]
+  (let-do [jrv_N70883 0l l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (when (jt (jb (not (Long.= (jm_getCommand_0 this) 0l))))
@@ -180,8 +180,13 @@
                       (set! jret (QuoteRequestTag__uget_EVAL_BODY_INCLUDE this))
                       (set! jx 1l))))
                 (do
-                  (set! jret (TableTag__m_doStartTag_0 this))
-                  (set! jx 1l))))))
+                  (set! jrv_N70883 (TableTag__m_doStartTag_0 this))
+                  (when (not (Long.= jexc 0l))
+                    (set! jx 2l))
+                  (when (Long.= jx 0l)
+                    (do
+                      (set! jret jrv_N70883)
+                      (set! jx 1l))))))))
         (when (Long.= jx 0l)
           (do
             (set! jret (QuoteRequestTag__uget_SKIP_BODY this))

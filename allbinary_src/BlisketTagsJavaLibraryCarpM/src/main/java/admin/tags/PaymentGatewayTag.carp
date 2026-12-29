@@ -164,7 +164,7 @@
     jret))
 (register PaymentGatewayTag__m_doStartTag_0 (Fn [Long] Long) "PaymentGatewayTag__m_doStartTag_0")
 (defn PaymentGatewayTag__m_doStartTag_0 [this]
-  (let-do [l_output 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_output 0l jrv_N70960 0l l_e 0l jret 0l jx 0l]
     (while (Long.= jx 0l)
       (do
         (when (jt (jm_isEnabled_0 this))
@@ -187,8 +187,13 @@
                     (set! jret (PaymentGatewayTag__uget_EVAL_BODY_INCLUDE this))
                     (set! jx 1l)))))
             (do
-              (set! jret (TableTag__m_doStartTag_0 this))
-              (set! jx 1l))))
+              (set! jrv_N70960 (TableTag__m_doStartTag_0 this))
+              (when (not (Long.= jexc 0l))
+                (set! jx 2l))
+              (when (Long.= jx 0l)
+                (do
+                  (set! jret jrv_N70960)
+                  (set! jx 1l))))))
         (when (Long.= jx 0l)
           (do
             (set! jret (PaymentGatewayTag__uget_SKIP_BODY this))

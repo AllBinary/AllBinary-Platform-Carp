@@ -715,7 +715,7 @@
     jret))
 (register AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion (Fn [Long Long Long] Long) "AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion")
 (defn AbSqlTableUtil__m_restoreTable_2__pOO__xAbSqlTable_Portion [this p_abSqlTable p_portion]
-  (let-do [l_abSqlTable 0l l_portion 0l l_tableName 0l l_path 0l l_current 0l l_backupFile 0l l_bufferedLineReader 0l l_size 0l l_section 0l l_start 0l l_end 0l l_stringBuffer 0l l_line 0l l_e 0l jret 0l jx 0l]
+  (let-do [l_abSqlTable 0l l_portion 0l l_tableName 0l l_path 0l l_current 0l l_backupFile 0l l_bufferedLineReader 0l l_size 0l l_section 0l l_start 0l l_end 0l l_stringBuffer 0l l_line 0l jrv_N80965 0l l_e 0l jret 0l jx 0l]
     (set! l_abSqlTable p_abSqlTable)
     (set! l_portion p_portion)
     (set! l_tableName (jm_getTableName_0 l_abSqlTable))
@@ -852,7 +852,12 @@
                   (set! jx 2l))))
             (when (Long.= jx 0l)
               (do
-                (set! jret (jm_toString_0 l_stringBuffer))
+                (set! jrv_N80965 (jm_toString_0 l_stringBuffer))
+                (when (not (Long.= jexc 0l))
+                  (set! jx 2l))))
+            (when (Long.= jx 0l)
+              (do
+                (set! jret jrv_N80965)
                 (set! jx 1l)))
             (when (Long.= jx 0l)
               (set! jx 2l))))
