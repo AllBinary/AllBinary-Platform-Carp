@@ -192,6 +192,13 @@ if [ -d "$dependency_dir/modules" ]; then
 fi
 cp -R "$source_dir/." "$tree/"
 echo "Carp files: $(find "$source_dir" -type f -name '*.carp' | wc -l)"
+# Carp integration s1 of step 2 (2026-12-29, marker audit): the shared walk writes an "Otherwise - <kind> - <JavaType>" comment
+# where it has no translation, dropping the Java code; any such marker in a project file fails the module
+marker_files="$(grep -r -l -F --include='*.carp' 'Otherwise - ' "$source_dir" | wc -l)"
+if [ "$marker_files" != "0" ]; then
+    grep -r -n -F --include='*.carp' 'Otherwise - ' "$source_dir" | head -10
+    fail "converter fallback markers (Otherwise -) in $marker_files project files"
+fi
 
 # A deep project folder plus a deep package can pass the Windows 260 character path limit, so the program is made in a
 # short temporary copy of the tree
