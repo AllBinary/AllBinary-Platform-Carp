@@ -146,7 +146,7 @@
     jret))
 (register PCClipWavPlayer__init_1 (Fn [Long Long] Long) "PCClipWavPlayer__init_1")
 (defn PCClipWavPlayer__init_1 [this p_inputStream]
-  (let-do [l_inputStream 0l l_audio 0l l_bytes 0l l_buffer 0l l_count 0l jrsave_N85295 0l jfx_2 0l l_failure 0l jret 0l jx 0l]
+  (let-do [l_inputStream 0l l_audio 0l l_bytes 0l l_buffer 0l l_count 0l jrsave_N85816 0l jfx_2 0l l_failure 0l jret 0l jx 0l]
     (set! l_inputStream p_inputStream)
     (ignore (BasicPlayer__init_0 this))
     (when (not (Long.= jexc 0l))
@@ -204,12 +204,12 @@
                 (when (Long.= jx 2l) (set! jx 0l))))
             (set! jfx_2 jx)
             (set! jx 0l)
-            (set! jrsave_N85295 jexc)
+            (set! jrsave_N85816 jexc)
             (set! jexc 0l)
             (when (not (Long.= l_audio 0l))
               (ignore (jm_close_0 l_audio)))
-            (when (not (Long.= jrsave_N85295 0l))
-              (set! jexc jrsave_N85295))
+            (when (not (Long.= jrsave_N85816 0l))
+              (set! jexc jrsave_N85816))
             (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_2))
             (when (Long.= jx 0l)
               (set! jx 2l))))
@@ -250,9 +250,9 @@
     jret))
 (register PCClipWavPlayer__m_open_1__pI (Fn [Long Long] Long) "PCClipWavPlayer__m_open_1__pI")
 (defn PCClipWavPlayer__m_open_1__pI [this p_newRate]
-  (let-do [l_newRate 0l l_frequency 0l l_playback 0l l_raw 0l l_output 0l l_opened 0l l_stream 0l jrsave_N86385 0l jfx_1 0l l_failure 0l jret 0l jx 0l]
+  (let-do [l_newRate 0l l_frequency 0l l_playback 0l l_raw 0l l_output 0l l_opened 0l l_stream 0l jrsave_N86906 0l jfx_1 0l l_failure 0l jret 0l jx 0l]
     (set! l_newRate p_newRate)
-    (set! l_frequency (jidiv (ji (Long.* (jm_getSampleRate_0 (PCClipWavPlayer__uget_sourceFormat this)) l_newRate)) (PCClipWavPlayer__sget_NORMAL_RATE)))
+    (set! l_frequency (jd2f (jd (Double./ (jf (jd2f (jd (Double.* (jf (jm_getSampleRate_0 (PCClipWavPlayer__uget_sourceFormat this))) (jf (jl2d l_newRate)))))) (jf (jl2d (PCClipWavPlayer__sget_NORMAL_RATE)))))))
     (when (not (Long.= jexc 0l))
       (do
         (set! jret 0l)
@@ -326,33 +326,33 @@
                 (when (Long.= jx 2l) (set! jx 0l))))
             (set! jfx_1 jx)
             (set! jx 0l)
-            (set! jrsave_N86385 jexc)
+            (set! jrsave_N86906 jexc)
             (set! jexc 0l)
             (when (not (Long.= l_stream 0l))
               (ignore (jm_close_0 l_stream)))
-            (when (not (Long.= jrsave_N86385 0l))
-              (set! jexc jrsave_N86385))
+            (when (not (Long.= jrsave_N86906 0l))
+              (set! jexc jrsave_N86906))
             (when (and (Long.= jx 0l) (Long.= jexc 0l)) (set! jx jfx_1))
             (when (Long.= jx 0l)
               (set! jx 2l))))
-        (when (Long.= jx 2l) (set! jx 0l))))
-    (when (Long.= jx 0l)
-      (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
-        (do
-          (set! l_failure jexc)
-          (set! jexc 0l)
-          (ignore (jm_close_0 l_opened))
-          (when (not (Long.= jexc 0l))
+        (when (Long.= jx 2l) (set! jx 0l))
+        (when (Long.= jx 0l)
+          (when (and (not (Long.= jexc 0l)) (jr_catch jcid_Exception))
             (do
-              (set! jret 0l)
-              (set! jx 1l)))
-          (when (Long.= jx 0l)
-            (do
-              (ignore (jthrow l_failure))
+              (set! l_failure jexc)
+              (set! jexc 0l)
+              (ignore (jm_close_0 l_opened))
               (when (not (Long.= jexc 0l))
                 (do
                   (set! jret 0l)
-                  (set! jx 1l))))))))
+                  (set! jx 1l)))
+              (when (Long.= jx 0l)
+                (do
+                  (ignore (jthrow l_failure))
+                  (when (not (Long.= jexc 0l))
+                    (do
+                      (set! jret 0l)
+                      (set! jx 1l))))))))))
     (when (Long.= jx 0l)
       (when (not (Long.= jexc 0l))
         (do
@@ -780,7 +780,7 @@
     jret))
 (register PCClipWavPlayer__m_update_1__pO__xLineEvent (Fn [Long Long] Long) "PCClipWavPlayer__m_update_1__pO__xLineEvent")
 (defn PCClipWavPlayer__m_update_1__pO__xLineEvent [this p_event]
-  (let-do [l_event 0l l_size 0l l_index 0l jfirst_N90614 false l_listener 0l jret 0l jx 0l]
+  (let-do [l_event 0l l_size 0l l_index 0l jfirst_N91135 false l_listener 0l jret 0l jx 0l]
     (set! l_event p_event)
     (when (jt (jb (or (jt (jb (not (Long.= (jm_getLine_0 l_event) (PCClipWavPlayer__uget_clip this))))) (jt (jb (Long.= (jm_getState_0 this) (Player__sget_CLOSED)))))))
       (do
@@ -810,12 +810,12 @@
           (when (Long.= jx 0l)
             (do
               (set! l_index 0l)
-              (set! jfirst_N90614 true)
+              (set! jfirst_N91135 true)
               (while (Long.= jx 0l)
                 (do
-                  (when (not jfirst_N90614)
+                  (when (not jfirst_N91135)
                     (set! l_index (ji (Long.+ l_index 1l))))
-                  (set! jfirst_N90614 false)
+                  (set! jfirst_N91135 false)
                   (when (not (jt (jb (Long.< l_index l_size))))
                     (set! jx 2l))
                   (when (Long.= jx 0l)
